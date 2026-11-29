@@ -44,7 +44,9 @@ def main():
                 "predmet": "matematika", "raven": raven, "leto": r.LETO, "rok": r.ROK, "stevilka": st,
                 "naslov": f"Matematika, {ime} raven, {r.ROK} rok {r.LETO}, izpitna pola {st}",
                 "navodilo": NAVODILO[(raven, st)],
-                "pdf": vzor.get("pdf"), "ocenjevanje": vzor.get("ocenjevanje"),
+                # povezave iz vadbene pole istega roka, sicer iz slovarja RIC v datoteki roka
+                "pdf": vzor.get("pdf") or getattr(r, "RIC", {}).get(f"{raven}{st}"),
+                "ocenjevanje": vzor.get("ocenjevanje") or getattr(r, "RIC", {}).get("ocenjevanje"),
                 "vir": VIR.format(rok=r.ROK, leto=r.LETO, raven=ime, st=st),
                 "naloge": json.loads(json.dumps(naloge)),
             })

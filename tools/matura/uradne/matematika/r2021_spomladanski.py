@@ -6,6 +6,13 @@ from lib import U, K, INT, MEJA, LIM, BINOM, SISTEM, naloga, tabela, mreza, kriv
 from slike import krivulja_omejena, crta, puscica, kot_lok, stevilska_premica
 
 LETO, ROK = 2021, "spomladanski"
+RIC = {
+    "osnovna1": "https://www.ric.si/mma/m211-401-1-1-pdf/2021101409035762/?m=1634195037",
+    "osnovna2": "https://www.ric.si/mma/m211-401-1-2-pdf/2021101409035714/?m=1634195037",
+    "visja1": "https://www.ric.si/mma/m211-402-1-1-pdf/2021101409035733/?m=1634195037",
+    "visja2": "https://www.ric.si/mma/m211-402-1-2-pdf/2021101409035701/?m=1634195037",
+    "ocenjevanje": "https://www.ric.si/mma/m211-401-1-3-pdf/2021101409035704/?m=1634195037",
+}
 FUN = "/views/matematika/snov/funkcije/"
 S3 = K("3")
 

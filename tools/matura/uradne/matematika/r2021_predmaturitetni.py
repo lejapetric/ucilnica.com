@@ -6,6 +6,13 @@ from lib import U, K, INT, MEJA, BINOM, SISTEM, naloga, tabela, mreza, krivulja,
 from slike import krivulja_omejena, crta, kot_lok
 
 LETO, ROK = 2021, "predmaturitetni"
+RIC = {
+    "osnovna1": "https://www.ric.si/mma/m210-401-1-1-pdf/2021033016281003/?m=1617114490",
+    "osnovna2": "https://www.ric.si/mma/m210-401-1-2-pdf/2021033016281077/?m=1617114490",
+    "visja1": "https://www.ric.si/mma/m210-402-1-1-pdf/2021033016281087/?m=1617114490",
+    "visja2": "https://www.ric.si/mma/m210-402-1-2-pdf/2021033016281034/?m=1617114490",
+    "ocenjevanje": "https://www.ric.si/mma/m210-401-1-3-pdf/2021033016281060/?m=1617114490",
+}
 FUN = "/views/matematika/snov/funkcije/"
 S3 = K("3")
 
