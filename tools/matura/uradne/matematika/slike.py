@@ -62,3 +62,36 @@ def poligon(tocke, napisi=(), sirina=300, visina=240, polnilo=False, crtkano=())
     for x, y, s in napisi:
         d.append(f'<text x="{x}" y="{y}" font-size="13" fill="currentColor">{s}</text>')
     return svg(sirina, visina, "".join(d), "Slika k nalogi")
+
+
+def krivulja_omejena(X, Y, f, a, b, ymin, ymax, barva=MODRA, n=600):
+    """Graf funkcije na [a, b], ki ga odreže tam, kjer f ni definirana ali je zunaj [ymin, ymax] (poli)."""
+    deli, cur = [], []
+    for i in range(n + 1):
+        x = a + (b - a) * i / n
+        try:
+            y = f(x)
+        except (ZeroDivisionError, ValueError):
+            y = None
+        if y is None or not (ymin <= y <= ymax):
+            if len(cur) > 1:
+                deli.append(cur)
+            cur = []
+        else:
+            cur.append(f"{X(x):.1f},{Y(y):.1f}")
+    if len(cur) > 1:
+        deli.append(cur)
+    return "".join(f'<polyline points="{" ".join(c)}" fill="none" stroke="{barva}" stroke-width="2"/>' for c in deli)
+
+
+def crta(X, Y, x1, y1, x2, y2, barva="currentColor", crtkano=False, debelina=1.5):
+    dash = ' stroke-dasharray="5 4"' if crtkano else ""
+    return f'<line x1="{X(x1):.1f}" y1="{Y(y1):.1f}" x2="{X(x2):.1f}" y2="{Y(y2):.1f}" stroke="{barva}" stroke-width="{debelina}"{dash}/>'
+
+
+def lok(cx, cy, r, a1, a2):
+    """Lok kota v koordinatah slike (os y navzdol); a1, a2 v stopinjah, merjeno matematično (v nasprotni smeri urinega kazalca)."""
+    x1, y1 = cx + r * math.cos(math.radians(a1)), cy - r * math.sin(math.radians(a1))
+    x2, y2 = cx + r * math.cos(math.radians(a2)), cy - r * math.sin(math.radians(a2))
+    velik = 1 if (a2 - a1) % 360 > 180 else 0
+    return f'<path d="M{x1:.1f},{y1:.1f} A{r},{r} 0 {velik} 0 {x2:.1f},{y2:.1f}" fill="none" stroke="currentColor"/>'
