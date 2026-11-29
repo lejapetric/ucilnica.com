@@ -4460,3 +4460,24 @@ html[data-videz="tabla"] .racun-nov .page-header.racun-tabla {
     color: var(--text-muted);
     line-height: 1.5;
 }
+
+/* ============================================================
+   PRODUCTION: »Kmalu na voljo« (api/middleware/kmalu.js)
+   Iskalnik, naročnina in prijava še niso na voljo.
+   ============================================================ */
+.iskalnik,
+.iskalnik-odpri,
+#headerNarocnina,
+#uporabnik {
+    display: none !important;
+}
+.kmalu-oznaka {
+    display: inline-block;
+    margin: var(--space-3) 0 var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: var(--text-sm);
+}
