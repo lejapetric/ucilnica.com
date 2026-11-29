@@ -36,7 +36,9 @@ NAVODILO_DO_2020 = {
 def tocke_pole(leto, raven, st, naloge):
     t = [n["tocke"] for n in naloge]
     if leto <= 2020 and st == 2:
-        assert len(t) == 4, (leto, raven, st, len(t))
+        assert len(t) in (3, 4), (leto, raven, st, len(t))
+        if len(t) == 3:  # starejši roki: tri obvezne strukturirane naloge
+            return sum(t)
         return t[0] + t[1] + max(t[2], t[3])
     return sum(t)
 
@@ -57,7 +59,7 @@ def main():
                 "id": f"ric-matematika-{raven}-{r.LETO}-{r.ROK}-{st}",
                 "predmet": "matematika", "raven": raven, "leto": r.LETO, "rok": r.ROK, "stevilka": st,
                 "naslov": f"Matematika, {ime} raven, {r.ROK} rok {r.LETO}, izpitna pola {st}",
-                "navodilo": (NAVODILO if r.LETO > 2020 else NAVODILO_DO_2020)[(raven, st)],
+                "navodilo": getattr(r, "NAVODILO", {}).get((raven, st)) or (NAVODILO if r.LETO > 2020 else NAVODILO_DO_2020)[(raven, st)],
                 # povezave iz vadbene pole istega roka, sicer iz slovarja RIC v datoteki roka
                 "pdf": vzor.get("pdf") or getattr(r, "RIC", {}).get(f"{raven}{st}"),
                 "ocenjevanje": vzor.get("ocenjevanje") or getattr(r, "RIC", {}).get("ocenjevanje"),
