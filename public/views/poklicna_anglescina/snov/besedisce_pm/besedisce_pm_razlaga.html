@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Besedišče in besedotvorje — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Besedišče in besedotvorje za poklicno maturo iz angleščine: Besede po tematskih področjih, pripone, predpone, frazni glagoli in kolokacije.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <style>
+    .besedisce-iskanje { margin: 0 0 24px; }
+    .besedisce-iskanje label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .besedisce-iskanje input { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
+    .besedisce-iskanje input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .besedisce-iskanje p { margin: 6px 0 0; color: var(--text-secondary); font-size: var(--text-sm); min-height: 1.4em; }
+    .tabela.besedisce { width: 100%; }
+    .stopnja { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: var(--text-xs, 0.75rem); font-weight: 700; letter-spacing: .02em; vertical-align: middle; }
+    .stopnja-n { background: #dcfce7; color: #166534; }
+    .stopnja-p { background: #dbeafe; color: #1e40af; }
+    .stopnja-o { background: #fef3c7; color: #92400e; }
+    .stopnja-v { background: #fce7f3; color: #9d174d; }
+    :root[data-theme="dark"] .stopnja-n { background: #14532d; color: #bbf7d0; }
+    :root[data-theme="dark"] .stopnja-p { background: #1e3a8a; color: #bfdbfe; }
+    :root[data-theme="dark"] .stopnja-o { background: #78350f; color: #fde68a; }
+    :root[data-theme="dark"] .stopnja-v { background: #831843; color: #fbcfe8; }
+    .stopnja-naslov { margin: 22px 0 8px; font-size: var(--text-base, 1rem); color: var(--text-secondary); font-weight: 600; }
+    .stopnja-naslov:first-child { margin-top: 0; }
+    .stopnje-legenda ul { list-style: none; padding: 0; margin: 0 0 10px; }
+    .stopnje-legenda li { margin: 6px 0; }
+    .stopnje-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .stopnje-filter .filter-btn { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); cursor: pointer; }
+    .stopnje-filter .filter-btn.aktiven { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tabela.besedisce th, .tabela.besedisce td { text-align: left; }
+    .tabela.besedisce td:first-child { white-space: nowrap; }
+    .tabela.besedisce td:nth-child(2) { min-width: 9em; }
+    @media (max-width: 640px) {
+      .tabela.besedisce, .tabela.besedisce tbody, .tabela.besedisce tr, .tabela.besedisce td { display: block; width: auto; }
+      .tabela.besedisce thead { display: none; }
+      .tabela.besedisce tr { padding: 10px 12px; border-bottom: 1px solid var(--border-color); }
+      .tabela.besedisce td { border: 0; padding: 2px 0; white-space: normal; min-width: 0; }
+      .tabela.besedisce td:nth-child(2) { color: var(--text-secondary); }
+    }
+  </style>
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Angleščina · Snov · 4.9</span>
+          <h1>Besedišče in besedotvorje</h1>
+          <p>Besedišče po tematskih področjih iz kataloga s prevodi in primeri ter besedotvorje. Na poklicni maturi štejejo besede, označene kot nujne, pogoste in občasne; besede samo za višjo raven splošne mature so izpuščene. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>11</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~55 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>uporablja besedišče splošnih tem: prosti čas, zdravje, družina, okolje, mediji, šola in delo, tehnologija</li>
+              <li>prepozna in tvori besede s priponami in predponami</li>
+              <li>uporablja pogoste frazne glagole in kolokacije</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> Bogato in natančno besedišče je eno od štirih meril daljšega sestavka in eno od petih meril ustnega izpita. Pri vseh izpitnih polah smeš uporabljati enojezični in dvojezični slovar.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Prosti čas in hobiji</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Zdravje in zdrav način življenja</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">3</span> Družina, prijatelji in medsebojni odnosi</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">4</span> Narava in okolje</a></li>
+            <li><a href="#sklop-5"><span class="kazalo-st">5</span> Komunikacija in mediji</a></li>
+            <li><a href="#sklop-6"><span class="kazalo-st">6</span> Šola, delo in prihodnost</a></li>
+            <li><a href="#sklop-7"><span class="kazalo-st">7</span> Znanost, tehnologija in gospodarstvo</a></li>
+            <li><a href="#sklop-8"><span class="kazalo-st">8</span> Uporabne besede za pisanje in govor</a></li>
+            <li><a href="#sklop-9"><span class="kazalo-st">9</span> Pripone in besedne vrste</a></li>
+            <li><a href="#sklop-10"><span class="kazalo-st">10</span> Predpone in nasprotja</a></li>
+            <li><a href="#sklop-11"><span class="kazalo-st">11</span> Frazni glagoli in kolokacije</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 1</span>
+            <h2>Prosti čas in hobiji</h2>
+            <p><span lang="en">Free time, hobbies, sport, travel</span> · 100 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-1-svetla.jpg" src="/videi/anglescina/besedisce/sklop-1-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-1-temna.jpg" src="/videi/anglescina/besedisce/sklop-1-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 59 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>spare time</strong></td><td>prosti čas</td><td lang="en"><em>I spend most of my spare time playing the guitar.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>take up</strong></td><td>začeti (s hobijem)</td><td lang="en"><em>She took up rock climbing last summer.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>be keen on</strong></td><td>navduševati se nad</td><td lang="en"><em>My brother is really keen on football.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>outdoor</strong></td><td>na prostem</td><td lang="en"><em>We prefer outdoor activities like hiking and cycling.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>compete</strong></td><td>tekmovati</td><td lang="en"><em>Over fifty schools will compete in the tournament.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>competition</strong></td><td>tekmovanje; konkurenca</td><td lang="en"><em>She won first prize in a singing competition.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>coach</strong></td><td>trener; avtobus</td><td lang="en"><em>Our coach makes us train four times a week.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>challenge</strong></td><td>izziv</td><td lang="en"><em>Running a marathon was a real challenge for me.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>destination</strong></td><td>cilj potovanja</td><td lang="en"><em>Croatia is a popular holiday destination.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>sightseeing</strong></td><td>ogledovanje znamenitosti</td><td lang="en"><em>We went sightseeing in Rome all day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>accommodation</strong></td><td>nastanitev</td><td lang="en"><em>The price includes flights and accommodation.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>book</strong></td><td>rezervirati</td><td lang="en"><em>I booked a room in a small hotel by the sea.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>luggage</strong></td><td>prtljaga</td><td lang="en"><em>Don&#x27;t leave your luggage unattended at the airport.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>journey</strong></td><td>pot, potovanje</td><td lang="en"><em>The journey from Ljubljana to Vienna takes four hours.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>abroad</strong></td><td>v tujini, v tujino</td><td lang="en"><em>Many students want to study abroad.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>souvenir</strong></td><td>spominek</td><td lang="en"><em>I bought a small souvenir for my grandmother.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>relax</strong></td><td>sprostiti se</td><td lang="en"><em>I usually relax by listening to music.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>entertainment</strong></td><td>zabava</td><td lang="en"><em>The city offers a lot of entertainment for young people.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>volunteer</strong></td><td>prostovoljec; prostovoljno delati</td><td lang="en"><em>I volunteer at an animal shelter on Saturdays.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>hobby</strong></td><td>konjiček, hobi</td><td lang="en"><em>My favourite hobby is photography.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>free-time activity</strong></td><td>prostočasna dejavnost</td><td lang="en"><em>Hiking is my favourite free-time activity.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>hang out (with)</strong></td><td>družiti se, posedati (s prijatelji)</td><td lang="en"><em>We usually hang out in the park after school.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>go out</strong></td><td>iti ven (zabavat se)</td><td lang="en"><em>We go out every Friday night.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>stay in</strong></td><td>ostati doma</td><td lang="en"><em>I was tired, so I decided to stay in and watch a film.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>weekend</strong></td><td>vikend</td><td lang="en"><em>What are you doing at the weekend?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>holiday</strong></td><td>počitnice, dopust</td><td lang="en"><em>We spent our summer holiday on the coast.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>trip</strong></td><td>izlet, krajše potovanje</td><td lang="en"><em>Our class went on a trip to Piran.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>travel</strong></td><td>potovati; potovanje</td><td lang="en"><em>I love travelling by train.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>tourist</strong></td><td>turist</td><td lang="en"><em>The old town is always full of tourists in summer.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>sights</strong></td><td>znamenitosti</td><td lang="en"><em>We saw all the famous sights of Paris in two days.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>team</strong></td><td>ekipa, moštvo</td><td lang="en"><em>I play in the school basketball team.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>match</strong></td><td>tekma</td><td lang="en"><em>We lost the match 2:1.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>win</strong></td><td>zmagati</td><td lang="en"><em>Our team won the championship last year.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>lose</strong></td><td>izgubiti</td><td lang="en"><em>Nobody likes losing an important game.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>train</strong></td><td>trenirati</td><td lang="en"><em>She trains three times a week.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>practise</strong></td><td>vaditi</td><td lang="en"><em>You have to practise the piano every day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>go hiking</strong></td><td>iti na pohod, planinariti</td><td lang="en"><em>We often go hiking in the Julian Alps.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>cycling</strong></td><td>kolesarjenje</td><td lang="en"><em>Cycling to school keeps me fit.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>board game</strong></td><td>družabna igra</td><td lang="en"><em>On rainy days we play board games.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>concert</strong></td><td>koncert</td><td lang="en"><em>I went to my first rock concert at fifteen.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>campsite</strong></td><td>kamp</td><td lang="en"><em>We put up our tent at a campsite near the lake.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>backpack</strong></td><td>nahrbtnik</td><td lang="en"><em>Don&#x27;t forget to pack water in your backpack.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>equipment</strong></td><td>oprema</td><td lang="en"><em>Skiing equipment is very expensive.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>gym</strong></td><td>telovadnica, fitnes</td><td lang="en"><em>I go to the gym before school.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>ticket</strong></td><td>vstopnica, karta</td><td lang="en"><em>The tickets for the festival sold out in an hour.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>popular</strong></td><td>priljubljen</td><td lang="en"><em>Football is the most popular sport in the world.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>boring</strong></td><td>dolgočasen</td><td lang="en"><em>The museum tour was long and boring.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>exciting</strong></td><td>razburljiv</td><td lang="en"><em>Rafting is an exciting experience.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>miss (a bus)</strong></td><td>zamuditi (avtobus)</td><td lang="en"><em>Hurry up or we&#x27;ll miss the bus!</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>take part in</strong></td><td>sodelovati pri</td><td lang="en"><em>Over 200 runners took part in the race.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>join a club</strong></td><td>včlaniti se v klub</td><td lang="en"><em>I joined the school drama club last year.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>talent</strong></td><td>talent, nadarjenost</td><td lang="en"><em>He has a real talent for music.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>be into</strong></td><td>biti navdušen nad</td><td lang="en"><em>I&#x27;m really into graphic novels at the moment.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>spend time</strong></td><td>preživljati čas</td><td lang="en"><em>I spend too much time on my phone.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>waste of time</strong></td><td>izguba časa</td><td lang="en"><em>Some people think video games are a waste of time.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>athlete</strong></td><td>športnik</td><td lang="en"><em>Professional athletes train for hours every day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fan</strong></td><td>navijač, oboževalec</td><td lang="en"><em>Thousands of fans waited outside the stadium.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>stadium</strong></td><td>stadion</td><td lang="en"><em>The new stadium holds 30,000 people.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>score a goal</strong></td><td>zadeti gol</td><td lang="en"><em>He scored the winning goal in the last minute.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 31 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>leisure</strong></td><td>prosti čas, oddih</td><td lang="en"><em>Reading is my favourite leisure activity.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>pastime</strong></td><td>razvedrilo, konjiček</td><td lang="en"><em>Fishing is a popular pastime in our village.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>amateur</strong></td><td>ljubiteljski; ljubitelj</td><td lang="en"><em>He plays in an amateur theatre group.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>spectator</strong></td><td>gledalec (prireditve)</td><td lang="en"><em>Thousands of spectators watched the final.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>referee</strong></td><td>sodnik (pri športu)</td><td lang="en"><em>The referee showed him a red card.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>membership</strong></td><td>članstvo</td><td lang="en"><em>Gym membership is cheaper for students.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>crowded</strong></td><td>natrpan, poln ljudi</td><td lang="en"><em>The beach was so crowded that we couldn&#x27;t find a place.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>guided tour</strong></td><td>voden ogled</td><td lang="en"><em>We joined a guided tour of the castle.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>check in</strong></td><td>prijaviti se (v hotelu, na letališču)</td><td lang="en"><em>We have to check in two hours before the flight.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>departure</strong></td><td>odhod</td><td lang="en"><em>The departure was delayed because of fog.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>arrival</strong></td><td>prihod</td><td lang="en"><em>Please report to the reception on arrival.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>delay</strong></td><td>zamuda; zamuditi</td><td lang="en"><em>There was a two-hour delay at the airport.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>backpacking</strong></td><td>potovanje z nahrbtnikom</td><td lang="en"><em>Backpacking around Europe is cheap and fun.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>breathtaking</strong></td><td>osupljiv, dih jemajoč</td><td lang="en"><em>The view from the top was breathtaking.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>scenery</strong></td><td>pokrajina, razgled</td><td lang="en"><em>The scenery in the Soča valley is stunning.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>picturesque</strong></td><td>slikovit</td><td lang="en"><em>Bled is a picturesque little town.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>unwind</strong></td><td>sprostiti se</td><td lang="en"><em>Yoga helps me unwind after a stressful day.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>adrenaline</strong></td><td>adrenalin</td><td lang="en"><em>Bungee jumping gives you a rush of adrenaline.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>extreme sports</strong></td><td>adrenalinski športi</td><td lang="en"><em>Extreme sports are becoming popular among teenagers.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>participate in</strong></td><td>udeležiti se, sodelovati</td><td lang="en"><em>Students can participate in many after-school activities.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>achieve a goal</strong></td><td>doseči cilj</td><td lang="en"><em>Hard training helped her achieve her goal.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>enthusiastic</strong></td><td>navdušen</td><td lang="en"><em>She is very enthusiastic about dancing.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>passionate about</strong></td><td>strastno predan čemu</td><td lang="en"><em>He&#x27;s passionate about mountain biking.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>screen time</strong></td><td>čas pred zasloni</td><td lang="en"><em>Parents often try to limit their children&#x27;s screen time.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>tournament</strong></td><td>turnir</td><td lang="en"><em>Our school won the regional volleyball tournament.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>championship</strong></td><td>prvenstvo</td><td lang="en"><em>Slovenia hosted the European basketball championship.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>draw</strong></td><td>neodločen izid; igrati neodločeno</td><td lang="en"><em>The match ended in a draw.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>beat</strong></td><td>premagati</td><td lang="en"><em>We beat the best team in the league.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>cheat</strong></td><td>goljufati; goljuf</td><td lang="en"><em>Players who cheat should be banned.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>amusement park</strong></td><td>zabaviščni park</td><td lang="en"><em>We spent the whole day at an amusement park.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>nightlife</strong></td><td>nočno življenje</td><td lang="en"><em>Ljubljana has a lively nightlife.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 9 besed</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>itinerary</strong></td><td>načrt poti</td><td lang="en"><em>Our itinerary includes three days in Rome.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>package holiday</strong></td><td>paketni aranžma</td><td lang="en"><em>Package holidays are cheap but not very adventurous.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>self-catering</strong></td><td>z lastno prehrano (apartma)</td><td lang="en"><em>We rented a self-catering apartment by the sea.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>recharge (your batteries)</strong></td><td>napolniti baterije, spočiti se</td><td lang="en"><em>A weekend in the mountains helps me recharge my batteries.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>couch potato</strong></td><td>lenuh, ki ves čas sedi pred TV</td><td lang="en"><em>Don&#x27;t be a couch potato – go out and play!</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>sportsmanship</strong></td><td>športno obnašanje</td><td lang="en"><em>Shaking hands after the game shows good sportsmanship.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>doping</strong></td><td>doping</td><td lang="en"><em>Several cyclists were caught doping.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>endurance</strong></td><td>vzdržljivost</td><td lang="en"><em>Marathon running requires great endurance.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>leisure centre</strong></td><td>rekreacijski center</td><td lang="en"><em>The new leisure centre has a pool and a climbing wall.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 2</span>
+            <h2>Zdravje in zdrav način življenja</h2>
+            <p><span lang="en">Health and a healthy lifestyle</span> · 95 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-3-svetla.jpg" src="/videi/anglescina/besedisce/sklop-3-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-3-temna.jpg" src="/videi/anglescina/besedisce/sklop-3-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 56 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>balanced diet</strong></td><td>uravnotežena prehrana</td><td lang="en"><em>A balanced diet includes plenty of fruit and vegetables.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>nutritious</strong></td><td>hranljiv</td><td lang="en"><em>Breakfast should be healthy and nutritious.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>junk food</strong></td><td>nezdrava hrana</td><td lang="en"><em>Eating too much junk food can lead to obesity.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>obesity</strong></td><td>debelost</td><td lang="en"><em>Obesity is a serious problem in many countries.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>overweight</strong></td><td>pretežek</td><td lang="en"><em>About a third of adults are overweight.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>work out</strong></td><td>telovaditi, trenirati</td><td lang="en"><em>I work out at the gym three times a week.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>exercise</strong></td><td>gibanje, telesna vadba; vaja</td><td lang="en"><em>Regular exercise improves your mood.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fit</strong></td><td>v dobri telesni pripravljenosti</td><td lang="en"><em>Cycling to school keeps me fit.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>habit</strong></td><td>navada</td><td lang="en"><em>Smoking is a habit that is hard to break.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>addicted to</strong></td><td>zasvojen z</td><td lang="en"><em>He admits he is addicted to his phone.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>illness</strong></td><td>bolezen</td><td lang="en"><em>She missed two weeks of school because of illness.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>disease</strong></td><td>bolezen (resna, nalezljiva)</td><td lang="en"><em>Heart disease is a leading cause of death.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>symptom</strong></td><td>simptom, znak</td><td lang="en"><em>Fever and headache are typical symptoms of flu.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>treatment</strong></td><td>zdravljenje</td><td lang="en"><em>The new treatment has helped many patients.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>recover</strong></td><td>okrevati, ozdraveti</td><td lang="en"><em>It took him a month to recover from the injury.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>injury</strong></td><td>poškodba</td><td lang="en"><em>She had to stop playing because of a knee injury.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>pain</strong></td><td>bolečina</td><td lang="en"><em>I have a terrible pain in my back.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>stress</strong></td><td>stres; poudariti</td><td lang="en"><em>Exercise is a great way to reduce stress.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>mental health</strong></td><td>duševno zdravje</td><td lang="en"><em>Schools should pay more attention to mental health.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>prevent</strong></td><td>preprečiti</td><td lang="en"><em>Washing your hands helps prevent infections.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>vegetarian</strong></td><td>vegetarijanec; vegetarijanski</td><td lang="en"><em>She has been a vegetarian since she was twelve.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>get enough sleep</strong></td><td>dovolj spati</td><td lang="en"><em>Teenagers need to get enough sleep to concentrate.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>health</strong></td><td>zdravje</td><td lang="en"><em>Regular exercise is good for your health.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>healthy</strong></td><td>zdrav</td><td lang="en"><em>A healthy breakfast gives you energy for the day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>unhealthy</strong></td><td>nezdrav</td><td lang="en"><em>Fast food is cheap but unhealthy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>diet</strong></td><td>prehrana; dieta</td><td lang="en"><em>A good diet includes fruit and vegetables.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>be on a diet</strong></td><td>biti na dieti</td><td lang="en"><em>She&#x27;s on a diet because she wants to lose weight.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>lose weight</strong></td><td>shujšati</td><td lang="en"><em>He lost ten kilos by cycling every day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>put on weight</strong></td><td>zrediti se</td><td lang="en"><em>I put on weight during the winter holidays.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fruit and vegetables</strong></td><td>sadje in zelenjava</td><td lang="en"><em>You should eat five portions of fruit and vegetables a day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>vitamins</strong></td><td>vitamini</td><td lang="en"><em>Oranges are full of vitamin C.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>sugar</strong></td><td>sladkor</td><td lang="en"><em>Fizzy drinks contain a lot of sugar.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fat</strong></td><td>maščoba; debel</td><td lang="en"><em>This yoghurt is low in fat.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>snack</strong></td><td>prigrizek</td><td lang="en"><em>I always have a healthy snack between meals.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>allergic to</strong></td><td>alergičen na</td><td lang="en"><em>I&#x27;m allergic to nuts.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>ill / sick</strong></td><td>bolan</td><td lang="en"><em>I was ill, so I stayed at home.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>catch a cold</strong></td><td>prehladiti se</td><td lang="en"><em>I caught a cold after the swimming trip.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>flu</strong></td><td>gripa</td><td lang="en"><em>Half of the class was off with flu.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>headache</strong></td><td>glavobol</td><td lang="en"><em>Too much screen time gives me headaches.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fever / temperature</strong></td><td>vročina</td><td lang="en"><em>She had a high temperature, so she stayed in bed.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>cough</strong></td><td>kašelj; kašljati</td><td lang="en"><em>He has a bad cough.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>hurt</strong></td><td>boleti; poškodovati</td><td lang="en"><em>My knee hurts after running.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>break a leg</strong></td><td>zlomiti nogo</td><td lang="en"><em>He broke his leg skiing.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>first aid</strong></td><td>prva pomoč</td><td lang="en"><em>Everyone should know basic first aid.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>ambulance</strong></td><td>reševalno vozilo</td><td lang="en"><em>Call an ambulance! He&#x27;s not breathing.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>emergency</strong></td><td>nujni primer</td><td lang="en"><em>In an emergency, dial 112.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>patient</strong></td><td>bolnik, pacient</td><td lang="en"><em>The hospital has over 500 patients.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>appointment</strong></td><td>termin, dogovorjeni obisk</td><td lang="en"><em>I have a dentist&#x27;s appointment at three.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>medicine</strong></td><td>zdravilo</td><td lang="en"><em>Take this medicine three times a day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fitness</strong></td><td>telesna pripravljenost</td><td lang="en"><em>Swimming improves your fitness.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>physical activity</strong></td><td>telesna dejavnost</td><td lang="en"><em>Children need an hour of physical activity every day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>smoking</strong></td><td>kajenje</td><td lang="en"><em>Smoking is banned in public places.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>quit / give up</strong></td><td>opustiti, nehati</td><td lang="en"><em>My dad gave up smoking last year.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>alcohol</strong></td><td>alkohol</td><td lang="en"><em>Selling alcohol to minors is illegal.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>drugs</strong></td><td>droge; zdravila</td><td lang="en"><em>Drugs ruin many young lives.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>harmful</strong></td><td>škodljiv</td><td lang="en"><em>Energy drinks can be harmful to teenagers.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 32 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>sedentary</strong></td><td>sedeč (način življenja)</td><td lang="en"><em>Office workers often have a sedentary lifestyle.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>addiction</strong></td><td>zasvojenost</td><td lang="en"><em>Gaming addiction is becoming more common.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>prescription</strong></td><td>recept (zdravniški)</td><td lang="en"><em>You can only get this medicine with a prescription.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>protein</strong></td><td>beljakovine</td><td lang="en"><em>Athletes need a lot of protein.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>processed food</strong></td><td>predelana hrana</td><td lang="en"><em>Processed food often contains too much salt.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>organic</strong></td><td>ekološki, bio</td><td lang="en"><em>Organic food is more expensive.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>calories</strong></td><td>kalorije</td><td lang="en"><em>This burger has over 800 calories.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>skip a meal</strong></td><td>izpustiti obrok</td><td lang="en"><em>Skipping breakfast is a bad habit.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>vegan</strong></td><td>vegan, veganski</td><td lang="en"><em>Vegan food doesn&#x27;t contain any animal products.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>sprain an ankle</strong></td><td>zviniti gleženj</td><td lang="en"><em>She sprained her ankle during the match.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>bruise</strong></td><td>modrica</td><td lang="en"><em>I got a big bruise when I fell off my bike.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>wound</strong></td><td>rana</td><td lang="en"><em>The nurse cleaned the wound.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>bleed</strong></td><td>krvaveti</td><td lang="en"><em>His nose was bleeding after the accident.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>GP (family doctor)</strong></td><td>osebni zdravnik</td><td lang="en"><em>You should see your GP if the pain continues.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>painkiller</strong></td><td>protibolečinsko zdravilo</td><td lang="en"><em>She took a painkiller for her headache.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>side effect</strong></td><td>stranski učinek</td><td lang="en"><em>Some medicines have unpleasant side effects.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>cure</strong></td><td>zdravilo; ozdraviti</td><td lang="en"><em>There is still no cure for the common cold.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>heal</strong></td><td>zaceliti se</td><td lang="en"><em>The wound healed quickly.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>surgery / operation</strong></td><td>operacija</td><td lang="en"><em>He needed surgery on his knee.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>stay in shape</strong></td><td>ostati v formi</td><td lang="en"><em>I go running to stay in shape.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>muscle</strong></td><td>mišica</td><td lang="en"><em>Weight training builds muscle.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>stretch</strong></td><td>raztegniti se</td><td lang="en"><em>Always stretch before you run.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>well-being</strong></td><td>dobro počutje</td><td lang="en"><em>Sport has a positive effect on our well-being.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>burnout</strong></td><td>izgorelost</td><td lang="en"><em>Too much work can lead to burnout.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>mental illness</strong></td><td>duševna bolezen</td><td lang="en"><em>Mental illness is still a taboo for many people.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>depression</strong></td><td>depresija</td><td lang="en"><em>Depression is common among teenagers.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>eating disorder</strong></td><td>motnja hranjenja</td><td lang="en"><em>Anorexia is a serious eating disorder.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>counsellor</strong></td><td>svetovalec</td><td lang="en"><em>The school counsellor helps students with personal problems.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>life expectancy</strong></td><td>pričakovana življenjska doba</td><td lang="en"><em>Life expectancy in Slovenia is over 80 years.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>healthcare</strong></td><td>zdravstvo</td><td lang="en"><em>Slovenia has a public healthcare system.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>vaccine</strong></td><td>cepivo</td><td lang="en"><em>The vaccine protects you against the disease.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>infection</strong></td><td>okužba</td><td lang="en"><em>Wash your hands to prevent infection.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 5 besed</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>health insurance</strong></td><td>zdravstveno zavarovanje</td><td lang="en"><em>Health insurance covers most treatments.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>contagious</strong></td><td>nalezljiv</td><td lang="en"><em>Chickenpox is very contagious.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>chronic</strong></td><td>kroničen</td><td lang="en"><em>She suffers from chronic back pain.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>moderation</strong></td><td>zmernost</td><td lang="en"><em>You can eat chocolate, but in moderation.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>hydrated</strong></td><td>hidriran</td><td lang="en"><em>Drink water to stay hydrated.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 3 -->
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 3</span>
+            <h2>Družina, prijatelji in medsebojni odnosi</h2>
+            <p><span lang="en">Family, friends and relationships</span> · 85 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-4-svetla.jpg" src="/videi/anglescina/besedisce/sklop-4-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-4-temna.jpg" src="/videi/anglescina/besedisce/sklop-4-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 50 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>relative</strong></td><td>sorodnik</td><td lang="en"><em>All our relatives came to my grandfather&#x27;s birthday.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>sibling</strong></td><td>brat ali sestra</td><td lang="en"><em>Do you have any siblings?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>only child</strong></td><td>edinec, edinka</td><td lang="en"><em>As an only child, I never had to share my room.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>bring up</strong></td><td>vzgojiti; načeti (temo)</td><td lang="en"><em>He was brought up by his grandparents.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>raise</strong></td><td>vzgajati; dvigniti; zbrati (denar)</td><td lang="en"><em>It&#x27;s expensive to raise children nowadays.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>get on (well) with</strong></td><td>dobro se razumeti z</td><td lang="en"><em>I get on well with my parents.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fall out with</strong></td><td>spreti se z</td><td lang="en"><em>She fell out with her best friend over a boy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>argue</strong></td><td>prepirati se; trditi</td><td lang="en"><em>My sister and I argue about everything.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>argument</strong></td><td>prepir; argument</td><td lang="en"><em>We had an argument about the housework.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>household chores</strong></td><td>gospodinjska opravila</td><td lang="en"><em>Everyone in our family helps with household chores.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>rely on</strong></td><td>zanašati se na</td><td lang="en"><em>You can always rely on true friends.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>trust</strong></td><td>zaupati; zaupanje</td><td lang="en"><em>It takes years to build trust.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>support</strong></td><td>podpirati; podpora</td><td lang="en"><em>My family supported me when I was ill.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>close</strong></td><td>blizu; tesen, zaupen</td><td lang="en"><em>We are a very close family.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>divorce</strong></td><td>ločitev; ločiti se</td><td lang="en"><em>Her parents got divorced when she was five.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>generation</strong></td><td>generacija, rod</td><td lang="en"><em>Three generations live in the same house.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>jealous</strong></td><td>ljubosumen, nevoščljiv</td><td lang="en"><em>He gets jealous when his girlfriend talks to other boys.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>respect</strong></td><td>spoštovati; spoštovanje</td><td lang="en"><em>Children should respect their elders.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>apologise</strong></td><td>opravičiti se</td><td lang="en"><em>You should apologise for what you said.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>forgive</strong></td><td>odpustiti</td><td lang="en"><em>I can&#x27;t forgive him for lying to me.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>make friends</strong></td><td>spoprijateljiti se, sklepati prijateljstva</td><td lang="en"><em>It&#x27;s easy to make friends at summer camp.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>family</strong></td><td>družina</td><td lang="en"><em>I come from a big family.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>parents</strong></td><td>starši</td><td lang="en"><em>My parents both work in Ljubljana.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>brother / sister</strong></td><td>brat / sestra</td><td lang="en"><em>My little sister is eight.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>grandparents</strong></td><td>stari starši</td><td lang="en"><em>We visit our grandparents every Sunday.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>cousin</strong></td><td>bratranec, sestrična</td><td lang="en"><em>My cousin lives in Canada.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>aunt / uncle</strong></td><td>teta / stric</td><td lang="en"><em>My uncle taught me to fish.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>twins</strong></td><td>dvojčka</td><td lang="en"><em>The twins look exactly the same.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>marry / get married</strong></td><td>poročiti se</td><td lang="en"><em>They got married last summer.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>wedding</strong></td><td>poroka</td><td lang="en"><em>We danced all night at my cousin&#x27;s wedding.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>married</strong></td><td>poročen</td><td lang="en"><em>My brother is married with two children.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>single</strong></td><td>samski</td><td lang="en"><em>He&#x27;s thirty and still single.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>boyfriend / girlfriend</strong></td><td>fant / punca</td><td lang="en"><em>Her boyfriend studies medicine.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>partner</strong></td><td>partner</td><td lang="en"><em>My aunt and her partner live in Maribor.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>relationship</strong></td><td>odnos, zveza</td><td lang="en"><em>I have a good relationship with my parents.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>get along (with)</strong></td><td>razumeti se (s kom)</td><td lang="en"><em>Do you get along with your siblings?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>best friend</strong></td><td>najboljši prijatelj</td><td lang="en"><em>My best friend and I have known each other since kindergarten.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>friendly</strong></td><td>prijazen</td><td lang="en"><em>Our new neighbours are very friendly.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>kind</strong></td><td>dober, prijazen</td><td lang="en"><em>It was very kind of you to help me.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>honest</strong></td><td>pošten, iskren</td><td lang="en"><em>A good friend is always honest with you.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>selfish</strong></td><td>sebičen</td><td lang="en"><em>Don&#x27;t be so selfish – share your sweets.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>caring</strong></td><td>skrben</td><td lang="en"><em>My grandmother is a very caring person.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>strict</strong></td><td>strog</td><td lang="en"><em>My dad is quite strict about homework.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>break up</strong></td><td>razdreti zvezo</td><td lang="en"><em>She broke up with her boyfriend.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>keep in touch</strong></td><td>ostati v stiku</td><td lang="en"><em>We keep in touch on WhatsApp.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>look after</strong></td><td>skrbeti za</td><td lang="en"><em>I look after my little brother after school.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>chores</strong></td><td>hišna opravila</td><td lang="en"><em>Everyone in our family helps with the chores.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>do the washing-up</strong></td><td>pomivati posodo</td><td lang="en"><em>It&#x27;s my turn to do the washing-up.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>independence</strong></td><td>samostojnost</td><td lang="en"><em>Teenagers want more independence.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>neighbour</strong></td><td>sosed</td><td lang="en"><em>Our neighbour waters our plants when we&#x27;re away.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 28 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>upbringing</strong></td><td>vzgoja</td><td lang="en"><em>She had a strict upbringing.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>acquaintance</strong></td><td>znanec</td><td lang="en"><em>He is not a friend, just an acquaintance.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>single-parent family</strong></td><td>enostarševska družina</td><td lang="en"><em>He grew up in a single-parent family.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>loyal</strong></td><td>zvest</td><td lang="en"><em>A loyal friend will never talk behind your back.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>stepmother / stepfather</strong></td><td>mačeha / očim</td><td lang="en"><em>She gets on well with her stepfather.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>extended family</strong></td><td>širša družina</td><td lang="en"><em>In the past, extended families lived together.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>generous</strong></td><td>radodaren</td><td lang="en"><em>He&#x27;s generous – he always pays for everyone.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>stubborn</strong></td><td>trmast</td><td lang="en"><em>My brother is too stubborn to admit he&#x27;s wrong.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>moody</strong></td><td>muhast, slabe volje</td><td lang="en"><em>Teenagers are sometimes moody.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>easy-going</strong></td><td>sproščen, lahkoten</td><td lang="en"><em>My mum is very easy-going.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>quarrel</strong></td><td>prepir; prepirati se</td><td lang="en"><em>My sister and I quarrel about the bathroom every morning.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>make up</strong></td><td>pobotati se</td><td lang="en"><em>They had a fight but made up the next day.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>lose touch</strong></td><td>izgubiti stik</td><td lang="en"><em>We lost touch after primary school.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>take after</strong></td><td>biti podoben (staršu)</td><td lang="en"><em>She takes after her mother.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>look up to</strong></td><td>spoštovati, zgledovati se po</td><td lang="en"><em>I&#x27;ve always looked up to my grandfather.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>let somebody down</strong></td><td>razočarati koga</td><td lang="en"><em>I promised to help and I won&#x27;t let you down.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>count on</strong></td><td>računati na</td><td lang="en"><em>You can always count on me.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>get together</strong></td><td>zbrati se, dobiti se</td><td lang="en"><em>The whole family gets together at Christmas.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>overprotective</strong></td><td>preveč zaščitniški</td><td lang="en"><em>My parents are overprotective.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>strict upbringing</strong></td><td>strogo vzgojo</td><td lang="en"><em>He had a very strict upbringing.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>discipline</strong></td><td>disciplina</td><td lang="en"><em>Children need love and discipline.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>conflict</strong></td><td>spor, konflikt</td><td lang="en"><em>Conflicts between parents and teenagers are normal.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>bond</strong></td><td>vez; navezati se</td><td lang="en"><em>There&#x27;s a strong bond between the twins.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>mutual respect</strong></td><td>medsebojno spoštovanje</td><td lang="en"><em>A good relationship is based on mutual respect.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>empathy</strong></td><td>empatija, sočutje</td><td lang="en"><em>Empathy helps us understand other people.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>adopt</strong></td><td>posvojiti</td><td lang="en"><em>They adopted a baby girl from abroad.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>elderly</strong></td><td>starejši</td><td lang="en"><em>We should take better care of elderly people.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>nursing home</strong></td><td>dom za starejše</td><td lang="en"><em>My great-grandmother lives in a nursing home.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 5 besed</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>in-laws</strong></td><td>tasti, svaki</td><td lang="en"><em>My mum&#x27;s in-laws come for Christmas every year.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>nuclear family</strong></td><td>ožja družina</td><td lang="en"><em>The nuclear family is still the most common type in Europe.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>considerate</strong></td><td>obziren</td><td lang="en"><em>It was considerate of you to call.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>companionship</strong></td><td>družba, tovarištvo</td><td lang="en"><em>Elderly people often need companionship.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>foster family</strong></td><td>rejniška družina</td><td lang="en"><em>She grew up in a foster family.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 4 -->
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 4</span>
+            <h2>Narava in okolje</h2>
+            <p><span lang="en">Nature and the environment</span> · 91 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-6-svetla.jpg" src="/videi/anglescina/besedisce/sklop-6-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-6-temna.jpg" src="/videi/anglescina/besedisce/sklop-6-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 43 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>environment</strong></td><td>okolje</td><td lang="en"><em>We must protect the environment for future generations.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>pollution</strong></td><td>onesnaženje</td><td lang="en"><em>Air pollution is a serious problem in big cities.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>pollute</strong></td><td>onesnažiti</td><td lang="en"><em>Factories pollute rivers with chemicals.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>climate change</strong></td><td>podnebne spremembe</td><td lang="en"><em>Climate change causes more extreme weather.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>global warming</strong></td><td>globalno segrevanje</td><td lang="en"><em>Global warming is melting the polar ice.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>renewable energy</strong></td><td>obnovljiva energija</td><td lang="en"><em>Solar and wind power are renewable energy sources.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fossil fuels</strong></td><td>fosilna goriva</td><td lang="en"><em>We still depend too much on fossil fuels.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>waste</strong></td><td>odpadki; zapravljati</td><td lang="en"><em>We produce too much plastic waste.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>recycle</strong></td><td>reciklirati</td><td lang="en"><em>We recycle paper, glass and plastic at home.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>reduce</strong></td><td>zmanjšati</td><td lang="en"><em>We should reduce the amount of plastic we use.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>endangered species</strong></td><td>ogrožena vrsta</td><td lang="en"><em>The brown bear is no longer an endangered species in Slovenia.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>extinct</strong></td><td>izumrl</td><td lang="en"><em>Dinosaurs became extinct millions of years ago.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>wildlife</strong></td><td>prostoživeče živali in rastline</td><td lang="en"><em>The park is home to a lot of wildlife.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>flood</strong></td><td>poplava; poplaviti</td><td lang="en"><em>Heavy rain caused floods in many towns.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>natural disaster</strong></td><td>naravna nesreča</td><td lang="en"><em>Earthquakes are natural disasters that are hard to predict.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>environmentally friendly</strong></td><td>okolju prijazen</td><td lang="en"><em>Electric cars are more environmentally friendly.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>threat</strong></td><td>grožnja</td><td lang="en"><em>Plastic is a threat to marine life.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>nature</strong></td><td>narava</td><td lang="en"><em>I love spending time in nature.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>weather</strong></td><td>vreme</td><td lang="en"><em>The weather was terrible yesterday.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>sunny / cloudy / rainy</strong></td><td>sončno / oblačno / deževno</td><td lang="en"><em>It&#x27;s cloudy today, but it should be sunny tomorrow.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>storm</strong></td><td>nevihta</td><td lang="en"><em>The storm damaged several roofs.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>temperature</strong></td><td>temperatura</td><td lang="en"><em>Temperatures reached 38 degrees last summer.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>landscape</strong></td><td>pokrajina</td><td lang="en"><em>The landscape here is green and hilly.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>mountain / hill</strong></td><td>gora / hrib</td><td lang="en"><em>We climbed the highest mountain in Slovenia.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>forest</strong></td><td>gozd</td><td lang="en"><em>Over half of Slovenia is covered by forest.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>lake / river</strong></td><td>jezero / reka</td><td lang="en"><em>The river flows into the sea near Koper.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>coast</strong></td><td>obala</td><td lang="en"><em>We spent a week on the coast.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>cave</strong></td><td>jama</td><td lang="en"><em>Postojna Cave is visited by thousands of tourists.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>plant</strong></td><td>rastlina; posaditi</td><td lang="en"><em>We planted trees in the school garden.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>animal</strong></td><td>žival</td><td lang="en"><em>Wild animals should not be kept in cages.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>bee</strong></td><td>čebela</td><td lang="en"><em>Bees are essential for our food production.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>bear</strong></td><td>medved</td><td lang="en"><em>Brown bears live in the forests of southern Slovenia.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>protect</strong></td><td>zaščititi</td><td lang="en"><em>We must protect the rainforests.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>damage</strong></td><td>škoda; poškodovati</td><td lang="en"><em>The flood caused a lot of damage.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>destroy</strong></td><td>uničiti</td><td lang="en"><em>The fire destroyed hundreds of hectares of forest.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>rubbish / litter</strong></td><td>smeti</td><td lang="en"><em>Please don&#x27;t leave litter on the beach.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>plastic</strong></td><td>plastika</td><td lang="en"><em>Plastic takes hundreds of years to break down.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>bin</strong></td><td>koš za smeti</td><td lang="en"><em>Put the bottle in the recycling bin.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>save energy</strong></td><td>varčevati z energijo</td><td lang="en"><em>Turn off the lights to save energy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>electric car</strong></td><td>električni avto</td><td lang="en"><em>Electric cars are becoming cheaper.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>rise</strong></td><td>naraščati; porast</td><td lang="en"><em>Temperatures continue to rise.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>earthquake</strong></td><td>potres</td><td lang="en"><em>The earthquake killed hundreds of people.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>national park</strong></td><td>narodni park</td><td lang="en"><em>Triglav National Park is the only national park in Slovenia.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 39 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>greenhouse gases</strong></td><td>toplogredni plini</td><td lang="en"><em>Cars produce a lot of greenhouse gases.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>carbon footprint</strong></td><td>ogljični odtis</td><td lang="en"><em>Flying increases your carbon footprint.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>emission</strong></td><td>izpust, emisija</td><td lang="en"><em>The EU wants to cut carbon emissions by half.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>habitat</strong></td><td>življenjski prostor</td><td lang="en"><em>Cutting down forests destroys animals&#x27; habitats.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>deforestation</strong></td><td>krčenje gozdov</td><td lang="en"><em>Deforestation is a major cause of climate change.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>drought</strong></td><td>suša</td><td lang="en"><em>The drought destroyed most of the crops.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>sustainable</strong></td><td>trajnosten</td><td lang="en"><em>We need a more sustainable way of living.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>conservation</strong></td><td>ohranjanje, varstvo narave</td><td lang="en"><em>Nature conservation should be taught at school.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>heatwave</strong></td><td>vročinski val</td><td lang="en"><em>Old people suffer most during a heatwave.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>valley</strong></td><td>dolina</td><td lang="en"><em>The village lies in a deep valley.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>species</strong></td><td>vrsta (živalska, rastlinska)</td><td lang="en"><em>Many species are in danger of extinction.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>insect</strong></td><td>žuželka</td><td lang="en"><em>Insects are disappearing at an alarming rate.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>solar panel</strong></td><td>sončna celica, sončni kolektor</td><td lang="en"><em>We installed solar panels on our roof.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>wind turbine</strong></td><td>vetrna turbina</td><td lang="en"><em>Wind turbines produce clean energy.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>air quality</strong></td><td>kakovost zraka</td><td lang="en"><em>Air quality is poor in winter.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>smog</strong></td><td>smog</td><td lang="en"><em>Cars and factories cause smog.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>exhaust fumes</strong></td><td>izpušni plini</td><td lang="en"><em>Exhaust fumes are bad for our lungs.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>toxic</strong></td><td>strupen</td><td lang="en"><em>The factory released toxic chemicals into the river.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>landfill</strong></td><td>odlagališče odpadkov</td><td lang="en"><em>Most of our rubbish ends up in landfill.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>reuse</strong></td><td>ponovno uporabiti</td><td lang="en"><em>You can reuse glass jars.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>single-use</strong></td><td>za enkratno uporabo</td><td lang="en"><em>Single-use plastic bags are now banned.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>packaging</strong></td><td>embalaža</td><td lang="en"><em>There is too much packaging on supermarket products.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>consumption</strong></td><td>poraba</td><td lang="en"><em>We must reduce our energy consumption.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>natural resources</strong></td><td>naravni viri</td><td lang="en"><em>We are using up natural resources too quickly.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>rainforest</strong></td><td>deževni gozd</td><td lang="en"><em>The Amazon rainforest is called the lungs of the Earth.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>ice caps / glaciers</strong></td><td>ledene kape / ledeniki</td><td lang="en"><em>The glaciers in the Alps are melting.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>melt</strong></td><td>topiti se</td><td lang="en"><em>The ice is melting faster than expected.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>sea level</strong></td><td>morska gladina</td><td lang="en"><em>Rising sea levels threaten coastal cities.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>extreme weather</strong></td><td>ekstremni vremenski pojavi</td><td lang="en"><em>Extreme weather is becoming more frequent.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>wildfire</strong></td><td>gozdni požar</td><td lang="en"><em>Wildfires destroyed thousands of homes in Greece.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>hurricane</strong></td><td>orkan</td><td lang="en"><em>The hurricane hit the coast of Florida.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>biodiversity</strong></td><td>biotska raznovrstnost</td><td lang="en"><em>Pesticides reduce biodiversity.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>ecosystem</strong></td><td>ekosistem</td><td lang="en"><em>Plastic is destroying marine ecosystems.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>nature reserve</strong></td><td>naravni rezervat</td><td lang="en"><em>Birds are protected in the nature reserve.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>eco-friendly</strong></td><td>okolju prijazen</td><td lang="en"><em>Cycling is the most eco-friendly way to travel.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>go green</strong></td><td>živeti okolju prijazno</td><td lang="en"><em>Our school has decided to go green.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>climate crisis</strong></td><td>podnebna kriza</td><td lang="en"><em>The climate crisis is the biggest challenge of our time.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>fossil fuel</strong></td><td>fosilno gorivo</td><td lang="en"><em>Coal and oil are fossil fuels.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>alternative energy</strong></td><td>alternativna energija</td><td lang="en"><em>We need to invest in alternative energy.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 5 besed</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>oil spill</strong></td><td>razlitje nafte</td><td lang="en"><em>The oil spill killed thousands of seabirds.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>compost</strong></td><td>kompost</td><td lang="en"><em>We make compost from kitchen waste.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>pesticide</strong></td><td>pesticid</td><td lang="en"><em>Farmers are using fewer pesticides.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>organic farming</strong></td><td>ekološko kmetijstvo</td><td lang="en"><em>Organic farming is better for the soil.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>carbon neutral</strong></td><td>ogljično nevtralen</td><td lang="en"><em>The EU wants to be carbon neutral by 2050.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 5 -->
+        <section class="sklop" id="sklop-5">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 5</span>
+            <h2>Komunikacija in mediji</h2>
+            <p><span lang="en">Communication and the media</span> · 85 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-8-svetla.jpg" src="/videi/anglescina/besedisce/sklop-8-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-8-temna.jpg" src="/videi/anglescina/besedisce/sklop-8-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 50 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>media</strong></td><td>mediji</td><td lang="en"><em>The media have a big influence on public opinion.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>the press</strong></td><td>tisk, novinarji</td><td lang="en"><em>The minister refused to talk to the press.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>newspaper</strong></td><td>časopis</td><td lang="en"><em>Fewer people buy printed newspapers today.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>headline</strong></td><td>naslov (novice)</td><td lang="en"><em>The headline was shocking.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>article</strong></td><td>članek</td><td lang="en"><em>I read an interesting article about space travel.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>journalist</strong></td><td>novinar</td><td lang="en"><em>She works as a journalist for a local newspaper.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>advertisement</strong></td><td>oglas</td><td lang="en"><em>The advertisement promised a free gift.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>advertising</strong></td><td>oglaševanje</td><td lang="en"><em>Advertising aimed at children should be banned.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>audience</strong></td><td>občinstvo</td><td lang="en"><em>The show has a huge audience among teenagers.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>influence</strong></td><td>vplivati; vpliv</td><td lang="en"><em>Influencers influence what young people buy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fake news</strong></td><td>lažne novice</td><td lang="en"><em>Fake news spreads quickly on social media.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>privacy</strong></td><td>zasebnost</td><td lang="en"><em>Many apps don&#x27;t respect users&#x27; privacy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>post</strong></td><td>objaviti; objava</td><td lang="en"><em>She posts photos on Instagram every day.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>share</strong></td><td>deliti</td><td lang="en"><em>Don&#x27;t share your password with anyone.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>download</strong></td><td>prenesti (s spleta)</td><td lang="en"><em>You can download the app for free.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>log in</strong></td><td>prijaviti se</td><td lang="en"><em>You need a password to log in.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>message</strong></td><td>sporočilo</td><td lang="en"><em>I&#x27;ll send you a message when I arrive.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>reply</strong></td><td>odgovoriti; odgovor</td><td lang="en"><em>She hasn&#x27;t replied to my email yet.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>face to face</strong></td><td>iz oči v oči, osebno</td><td lang="en"><em>It&#x27;s better to discuss problems face to face.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>misunderstand</strong></td><td>napačno razumeti</td><td lang="en"><em>I think you misunderstood what I said.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>express</strong></td><td>izraziti</td><td lang="en"><em>It&#x27;s hard to express my feelings in English.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>communicate</strong></td><td>sporazumevati se, komunicirati</td><td lang="en"><em>We communicate mostly through text messages.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>communication</strong></td><td>komunikacija</td><td lang="en"><em>Good communication is the key to a good relationship.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>conversation</strong></td><td>pogovor</td><td lang="en"><em>We had a long conversation about the future.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>mobile phone</strong></td><td>mobilni telefon</td><td lang="en"><em>Please switch off your mobile phones.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>text (message)</strong></td><td>SMS; poslati SMS</td><td lang="en"><em>Text me when you get home.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>call / ring</strong></td><td>poklicati</td><td lang="en"><em>I&#x27;ll call you tomorrow.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>video call</strong></td><td>videoklic</td><td lang="en"><em>I have a video call with my cousin in Australia every week.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>email</strong></td><td>e-pošta; poslati e-pošto</td><td lang="en"><em>I&#x27;ll send you the details by email.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>website</strong></td><td>spletna stran</td><td lang="en"><em>The information is on the school website.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>the internet</strong></td><td>internet</td><td lang="en"><em>The internet has changed the way we learn.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>app</strong></td><td>aplikacija</td><td lang="en"><em>There&#x27;s an app for almost everything.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>password</strong></td><td>geslo</td><td lang="en"><em>Never share your password with anyone.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>account</strong></td><td>račun (uporabniški)</td><td lang="en"><em>I deleted my Facebook account.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>upload</strong></td><td>naložiti (na splet)</td><td lang="en"><em>She uploaded the photos to Instagram.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>like / comment</strong></td><td>všeček / komentar</td><td lang="en"><em>Her video got thousands of likes.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>content</strong></td><td>vsebina</td><td lang="en"><em>They create content for YouTube.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>blog / vlog</strong></td><td>blog / videoblog</td><td lang="en"><em>He writes a travel blog.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>podcast</strong></td><td>podkast</td><td lang="en"><em>I listen to podcasts on the bus.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>TV channel</strong></td><td>televizijski kanal</td><td lang="en"><em>Which TV channel is the match on?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>programme</strong></td><td>oddaja</td><td lang="en"><em>My favourite programme is on at eight.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>the news</strong></td><td>novice, poročila</td><td lang="en"><em>I watched the news last night.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>documentary</strong></td><td>dokumentarni film</td><td lang="en"><em>We watched a documentary about whales.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>series</strong></td><td>serija, nadaljevanka</td><td lang="en"><em>I watched the whole series in one weekend.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>advert / ad</strong></td><td>oglas, reklama</td><td lang="en"><em>There are too many ads on YouTube.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>magazine</strong></td><td>revija</td><td lang="en"><em>She reads a fashion magazine.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>online newspaper</strong></td><td>spletni časopis</td><td lang="en"><em>I read the news in an online newspaper.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>celebrity</strong></td><td>zvezdnik</td><td lang="en"><em>Celebrities are followed by photographers everywhere.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>screen</strong></td><td>zaslon</td><td lang="en"><em>I spend eight hours a day in front of a screen.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>emoji</strong></td><td>emodži</td><td lang="en"><em>Emojis help us show emotions in messages.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 27 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>broadcast</strong></td><td>oddajati; oddaja</td><td lang="en"><em>The match will be broadcast live.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>reliable</strong></td><td>zanesljiv</td><td lang="en"><em>Wikipedia is not always a reliable source.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>source</strong></td><td>vir</td><td lang="en"><em>Always check the source of the information.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>subscribe</strong></td><td>naročiti se</td><td lang="en"><em>I subscribe to several YouTube channels.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>search engine</strong></td><td>spletni iskalnik</td><td lang="en"><em>I found the article using a search engine.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>go viral</strong></td><td>postati viralen</td><td lang="en"><em>The video went viral in two days.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>streaming</strong></td><td>pretakanje</td><td lang="en"><em>Streaming services have replaced DVDs.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>reality show</strong></td><td>resničnostni šov</td><td lang="en"><em>Reality shows are cheap to make.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>commercial</strong></td><td>TV reklama; komercialen</td><td lang="en"><em>The commercial break lasted ten minutes.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>journalism</strong></td><td>novinarstvo</td><td lang="en"><em>I&#x27;d like to study journalism.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>gossip</strong></td><td>opravljanje, trač</td><td lang="en"><em>Magazines are full of celebrity gossip.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>tabloid</strong></td><td>rumeni tisk</td><td lang="en"><em>Tabloids publish sensational stories.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>biased</strong></td><td>pristranski</td><td lang="en"><em>The report was biased.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>objective</strong></td><td>objektiven</td><td lang="en"><em>Journalists should be objective.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>trustworthy</strong></td><td>vreden zaupanja</td><td lang="en"><em>Is Wikipedia a trustworthy source?</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>check the facts</strong></td><td>preveriti dejstva</td><td lang="en"><em>Always check the facts before you share a story.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>misinformation</strong></td><td>napačne informacije, dezinformacije</td><td lang="en"><em>Misinformation spreads quickly online.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>manipulate</strong></td><td>manipulirati</td><td lang="en"><em>Some politicians manipulate the media.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>censorship</strong></td><td>cenzura</td><td lang="en"><em>Censorship limits freedom of speech.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>freedom of the press</strong></td><td>svoboda tiska</td><td lang="en"><em>Freedom of the press is essential in a democracy.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>hacker</strong></td><td>heker</td><td lang="en"><em>Hackers stole millions of passwords.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>personal data</strong></td><td>osebni podatki</td><td lang="en"><em>Apps collect our personal data.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>addictive</strong></td><td>zasvojljiv</td><td lang="en"><em>Social networks are designed to be addictive.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>attention span</strong></td><td>razpon pozornosti</td><td lang="en"><em>Short videos reduce our attention span.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>body language</strong></td><td>govorica telesa</td><td lang="en"><em>Body language says a lot about how you feel.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>misunderstanding</strong></td><td>nesporazum</td><td lang="en"><em>It was just a misunderstanding.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>tone of voice</strong></td><td>ton glasu</td><td lang="en"><em>Her tone of voice showed she was angry.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 5 besed</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>paparazzi</strong></td><td>paparaci</td><td lang="en"><em>The paparazzi followed the actress everywhere.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>cyber security</strong></td><td>kibernetska varnost</td><td lang="en"><em>Companies invest in cyber security.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>digital native</strong></td><td>digitalni domorodec</td><td lang="en"><em>Teenagers today are digital natives.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>algorithm</strong></td><td>algoritem</td><td lang="en"><em>Algorithms decide what we see online.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>clickbait</strong></td><td>vaba za klike</td><td lang="en"><em>The headline was just clickbait.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 6 -->
+        <section class="sklop" id="sklop-6">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 6</span>
+            <h2>Šola, delo in prihodnost</h2>
+            <p><span lang="en">School, work, career</span> · 89 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-9-svetla.jpg" src="/videi/anglescina/besedisce/sklop-9-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-9-temna.jpg" src="/videi/anglescina/besedisce/sklop-9-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 58 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>education</strong></td><td>izobrazba, izobraževanje</td><td lang="en"><em>Education should be free for everyone.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>subject</strong></td><td>predmet (šolski); tema</td><td lang="en"><em>My favourite subject is biology.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>compulsory</strong></td><td>obvezen</td><td lang="en"><em>English is a compulsory subject at the matura.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>optional</strong></td><td>izbiren</td><td lang="en"><em>Psychology is an optional subject.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>timetable</strong></td><td>urnik</td><td lang="en"><em>We have six lessons a day according to our timetable.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>mark</strong></td><td>ocena (šolska)</td><td lang="en"><em>I got a good mark in my maths test.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>pass</strong></td><td>opraviti, narediti (izpit)</td><td lang="en"><em>I hope I pass all my exams.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>fail</strong></td><td>pasti, ne narediti (izpita)</td><td lang="en"><em>He failed his driving test twice.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>revise</strong></td><td>ponavljati (snov)</td><td lang="en"><em>I need to revise for the history test.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>graduate</strong></td><td>diplomirati; diplomant</td><td lang="en"><em>She graduated from university last year.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>degree</strong></td><td>diploma, akademski naziv; stopinja</td><td lang="en"><em>He has a degree in economics.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>skill</strong></td><td>spretnost, veščina</td><td lang="en"><em>Communication skills are important in every job.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>career</strong></td><td>kariera, poklicna pot</td><td lang="en"><em>She wants a career in medicine.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>profession</strong></td><td>poklic (zahteven, z izobrazbo)</td><td lang="en"><em>Teaching is a demanding profession.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>apply for</strong></td><td>prijaviti se za</td><td lang="en"><em>I applied for a summer job at the hotel.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>application</strong></td><td>prijava, vloga; aplikacija</td><td lang="en"><em>Please send your application by Friday.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>interview</strong></td><td>razgovor (za službo); intervju</td><td lang="en"><em>I have a job interview tomorrow morning.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>experience</strong></td><td>izkušnja, izkušnje</td><td lang="en"><em>Do you have any work experience?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>salary</strong></td><td>plača (mesečna)</td><td lang="en"><em>Doctors earn a high salary.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>employer</strong></td><td>delodajalec</td><td lang="en"><em>My employer offers flexible working hours.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>employee</strong></td><td>zaposleni, uslužbenec</td><td lang="en"><em>The company has over 200 employees.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>colleague</strong></td><td>sodelavec</td><td lang="en"><em>I get on well with my colleagues.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>unemployed</strong></td><td>brezposeln</td><td lang="en"><em>He has been unemployed for six months.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>school</strong></td><td>šola</td><td lang="en"><em>I go to a grammar school in Kranj.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>grammar school</strong></td><td>gimnazija</td><td lang="en"><em>After primary school I went to a grammar school.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>primary / secondary school</strong></td><td>osnovna / srednja šola</td><td lang="en"><em>Secondary school lasts four years.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>pupil / student</strong></td><td>učenec / dijak, študent</td><td lang="en"><em>There are 30 students in my class.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>teacher</strong></td><td>učitelj, profesor</td><td lang="en"><em>Our English teacher is very strict.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>classmate</strong></td><td>sošolec</td><td lang="en"><em>My classmates helped me when I was ill.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>lesson</strong></td><td>učna ura</td><td lang="en"><em>We have six lessons today.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>homework</strong></td><td>domača naloga</td><td lang="en"><em>We get too much homework.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>test / exam</strong></td><td>test / izpit</td><td lang="en"><em>I have a maths test tomorrow.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>take an exam</strong></td><td>opravljati izpit</td><td lang="en"><em>I&#x27;m taking my matura exam in May.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>grade / mark</strong></td><td>ocena</td><td lang="en"><em>I got a good grade in history.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>study</strong></td><td>učiti se; študirati</td><td lang="en"><em>I study for two hours every evening.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>learn by heart</strong></td><td>naučiti se na pamet</td><td lang="en"><em>We had to learn the poem by heart.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>school uniform</strong></td><td>šolska uniforma</td><td lang="en"><em>We don&#x27;t wear school uniforms in Slovenia.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>school trip</strong></td><td>šolski izlet</td><td lang="en"><em>Our school trip to London was unforgettable.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>knowledge</strong></td><td>znanje</td><td lang="en"><em>Exams test your knowledge.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>university</strong></td><td>univerza</td><td lang="en"><em>I want to go to university in Ljubljana.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>student exchange</strong></td><td>študentska izmenjava</td><td lang="en"><em>I went on a student exchange to Germany.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>online learning</strong></td><td>učenje na daljavo</td><td lang="en"><em>Online learning became common during the pandemic.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>job</strong></td><td>služba</td><td lang="en"><em>My mum has a new job.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>work</strong></td><td>delo; delati</td><td lang="en"><em>She works in a hospital.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>earn</strong></td><td>zaslužiti</td><td lang="en"><em>How much do you earn?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>full-time / part-time</strong></td><td>polni / skrajšani delovni čas</td><td lang="en"><em>She works part-time in a shop.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>summer job</strong></td><td>počitniško delo</td><td lang="en"><em>I had a summer job as a waiter.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>CV</strong></td><td>življenjepis</td><td lang="en"><em>Send your CV and a cover letter.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>job interview</strong></td><td>zaposlitveni razgovor</td><td lang="en"><em>I was nervous before the job interview.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>apply</strong></td><td>prijaviti se</td><td lang="en"><em>I applied for three jobs.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>retire</strong></td><td>upokojiti se</td><td lang="en"><em>My grandfather retired at 65.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>boss / manager</strong></td><td>šef / vodja</td><td lang="en"><em>My boss is very understanding.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>office</strong></td><td>pisarna</td><td lang="en"><em>He works in an office in the city centre.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>working hours</strong></td><td>delovni čas</td><td lang="en"><em>The working hours are long.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>teamwork</strong></td><td>timsko delo</td><td lang="en"><em>Teamwork is essential in this job.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>deadline</strong></td><td>rok (za oddajo)</td><td lang="en"><em>The deadline for applications is Friday.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>work experience</strong></td><td>delovne izkušnje</td><td lang="en"><em>Employers want candidates with work experience.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>work from home</strong></td><td>delati od doma</td><td lang="en"><em>Many people now work from home.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 28 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>qualification</strong></td><td>kvalifikacija, izobrazba</td><td lang="en"><em>You need good qualifications to get this job.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>work-life balance</strong></td><td>ravnovesje med delom in zasebnim življenjem</td><td lang="en"><em>A good work-life balance is important for your health.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>headteacher</strong></td><td>ravnatelj</td><td lang="en"><em>The headteacher gave a speech at the ceremony.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>skip classes / play truant</strong></td><td>špricati pouk</td><td lang="en"><em>Students who play truant miss important lessons.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>extracurricular activities</strong></td><td>obšolske dejavnosti</td><td lang="en"><em>Extracurricular activities help you make friends.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>report (card)</strong></td><td>spričevalo</td><td lang="en"><em>My parents were happy with my report.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>tuition fees</strong></td><td>šolnina</td><td lang="en"><em>In Britain, tuition fees are very high.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>scholarship</strong></td><td>štipendija</td><td lang="en"><em>She got a scholarship to study in the USA.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>graduate from</strong></td><td>diplomirati na</td><td lang="en"><em>He graduated from the University of Maribor.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>lifelong learning</strong></td><td>vseživljenjsko učenje</td><td lang="en"><em>Lifelong learning is important in a changing world.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>student work</strong></td><td>študentsko delo</td><td lang="en"><em>Student work is very common in Slovenia.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>cover letter</strong></td><td>spremno pismo</td><td lang="en"><em>A good cover letter can get you an interview.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>candidate / applicant</strong></td><td>kandidat</td><td lang="en"><em>There were 50 applicants for the job.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>hire / employ</strong></td><td>zaposliti</td><td lang="en"><em>The company hired ten new workers.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>fire / dismiss</strong></td><td>odpustiti</td><td lang="en"><em>He was fired for being late.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>resign / quit</strong></td><td>dati odpoved</td><td lang="en"><em>She resigned because she was unhappy.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>pension</strong></td><td>pokojnina</td><td lang="en"><em>Pensions are too low in many countries.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>overtime</strong></td><td>nadure</td><td lang="en"><em>She often works overtime.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>well-paid / badly paid</strong></td><td>dobro / slabo plačan</td><td lang="en"><em>Nurses are badly paid for such hard work.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>promotion</strong></td><td>napredovanje</td><td lang="en"><em>He got a promotion after two years.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>career prospects</strong></td><td>poklicne možnosti</td><td lang="en"><em>The job has good career prospects.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>job satisfaction</strong></td><td>zadovoljstvo pri delu</td><td lang="en"><em>Job satisfaction is more important than money.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>working conditions</strong></td><td>delovni pogoji</td><td lang="en"><em>Working conditions in the factory were terrible.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>responsible for</strong></td><td>odgovoren za</td><td lang="en"><em>She is responsible for the marketing department.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>internship</strong></td><td>pripravništvo, praksa</td><td lang="en"><em>I did an internship at a law firm.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>entrepreneur</strong></td><td>podjetnik</td><td lang="en"><em>Young entrepreneurs often start with very little money.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>self-employed</strong></td><td>samozaposlen</td><td lang="en"><em>My father is self-employed.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>career path</strong></td><td>poklicna pot</td><td lang="en"><em>Choosing a career path is not easy.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 1 beseda</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>job security</strong></td><td>varnost zaposlitve</td><td lang="en"><em>Young people have less job security than their parents.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 7 -->
+        <section class="sklop" id="sklop-7">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 7</span>
+            <h2>Znanost, tehnologija in gospodarstvo</h2>
+            <p><span lang="en">Science, technology and the economy</span> · 89 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-11-svetla.jpg" src="/videi/anglescina/besedisce/sklop-11-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-11-temna.jpg" src="/videi/anglescina/besedisce/sklop-11-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 53 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>science</strong></td><td>znanost</td><td lang="en"><em>Science helps us understand the world.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>scientist</strong></td><td>znanstvenik</td><td lang="en"><em>Scientists are looking for a cure for cancer.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>research</strong></td><td>raziskava, raziskovanje; raziskovati</td><td lang="en"><em>The research shows that sleep improves memory.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>experiment</strong></td><td>poskus, eksperiment</td><td lang="en"><em>We did an experiment in chemistry class.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>discover</strong></td><td>odkriti</td><td lang="en"><em>Fleming discovered penicillin in 1928.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>discovery</strong></td><td>odkritje</td><td lang="en"><em>The discovery of DNA changed biology.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>invent</strong></td><td>izumiti</td><td lang="en"><em>Who invented the telephone?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>invention</strong></td><td>izum</td><td lang="en"><em>The printing press was a revolutionary invention.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>device</strong></td><td>naprava</td><td lang="en"><em>Turn off all electronic devices during the exam.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>artificial intelligence</strong></td><td>umetna inteligenca</td><td lang="en"><em>Artificial intelligence can now write texts.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>develop</strong></td><td>razviti</td><td lang="en"><em>The company developed a new type of battery.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>benefit</strong></td><td>korist; imeti korist</td><td lang="en"><em>The benefits of the internet are enormous.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>drawback</strong></td><td>slaba stran, pomanjkljivost</td><td lang="en"><em>One drawback of online shopping is that you can&#x27;t try clothes on.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>economy</strong></td><td>gospodarstvo</td><td lang="en"><em>Tourism is important for the Slovenian economy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>economic</strong></td><td>gospodarski</td><td lang="en"><em>The country is going through an economic crisis.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>company</strong></td><td>podjetje</td><td lang="en"><em>He works for an international company.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>industry</strong></td><td>industrija</td><td lang="en"><em>The car industry employs thousands of people.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>profit</strong></td><td>dobiček</td><td lang="en"><em>The company made a profit of two million euros.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>consumer</strong></td><td>potrošnik</td><td lang="en"><em>Consumers are becoming more environmentally aware.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>technology</strong></td><td>tehnologija</td><td lang="en"><em>Technology makes our lives easier.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>computer</strong></td><td>računalnik</td><td lang="en"><em>I use my computer for school work.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>laptop / tablet</strong></td><td>prenosnik / tablica</td><td lang="en"><em>I take my laptop to school.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>gadget</strong></td><td>naprava, pripomoček</td><td lang="en"><em>He loves the latest gadgets.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>machine</strong></td><td>stroj</td><td lang="en"><em>Machines do most of the work in the factory.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>robot</strong></td><td>robot</td><td lang="en"><em>Robots can now perform operations.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>software</strong></td><td>programska oprema</td><td lang="en"><em>You need to update the software.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>program / code</strong></td><td>program / koda; programirati</td><td lang="en"><em>I&#x27;m learning to code in Python.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>online shopping</strong></td><td>spletno nakupovanje</td><td lang="en"><em>Online shopping is fast and easy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>user</strong></td><td>uporabnik</td><td lang="en"><em>The app has millions of users.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>data</strong></td><td>podatki</td><td lang="en"><em>Scientists analysed the data.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>digital</strong></td><td>digitalen</td><td lang="en"><em>We live in a digital world.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>battery</strong></td><td>baterija</td><td lang="en"><em>My phone battery is almost dead.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>charge</strong></td><td>napolniti (baterijo)</td><td lang="en"><em>I need to charge my phone.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>results</strong></td><td>rezultati</td><td lang="en"><em>The results of the study were surprising.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>prove</strong></td><td>dokazati</td><td lang="en"><em>Scientists proved that the theory was correct.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>space</strong></td><td>vesolje</td><td lang="en"><em>Who was the first woman in space?</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>engineer</strong></td><td>inženir</td><td lang="en"><em>My sister wants to be an engineer.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>money</strong></td><td>denar</td><td lang="en"><em>Money can&#x27;t buy happiness.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>spend</strong></td><td>zapraviti, porabiti</td><td lang="en"><em>I spend a lot on clothes.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>save</strong></td><td>varčevati</td><td lang="en"><em>I&#x27;m saving for a new phone.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>price</strong></td><td>cena</td><td lang="en"><em>Prices have gone up.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>cheap / expensive</strong></td><td>poceni / drag</td><td lang="en"><em>Food is more expensive than last year.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>discount</strong></td><td>popust</td><td lang="en"><em>Students get a 20% discount.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>sale</strong></td><td>razprodaja</td><td lang="en"><em>I bought this jacket in the sales.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>receipt</strong></td><td>račun (blagajniški)</td><td lang="en"><em>Keep the receipt in case you want to return it.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>customer</strong></td><td>stranka, kupec</td><td lang="en"><em>The customer is always right.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>product</strong></td><td>izdelek</td><td lang="en"><em>The company sells eco-friendly products.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>shop / store</strong></td><td>trgovina</td><td lang="en"><em>There&#x27;s a new shop in the centre.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>shopping centre / mall</strong></td><td>nakupovalno središče</td><td lang="en"><em>We spent all afternoon at the shopping centre.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>business</strong></td><td>podjetje; posel</td><td lang="en"><em>My parents run a small business.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>market</strong></td><td>trg</td><td lang="en"><em>There is a big market for electric cars.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>bank</strong></td><td>banka</td><td lang="en"><em>I opened a bank account.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>credit card</strong></td><td>kreditna kartica</td><td lang="en"><em>You can pay by credit card.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 28 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>innovation</strong></td><td>inovacija, novost</td><td lang="en"><em>Innovation is key to economic growth.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>breakthrough</strong></td><td>preboj</td><td lang="en"><em>Scientists have made a breakthrough in cancer research.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>economical</strong></td><td>varčen</td><td lang="en"><em>This car is very economical on petrol.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>growth</strong></td><td>rast</td><td lang="en"><em>The economy showed strong growth last year.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>automation</strong></td><td>avtomatizacija</td><td lang="en"><em>Automation may replace many jobs.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>virtual reality</strong></td><td>navidezna resničnost</td><td lang="en"><em>Virtual reality games are very realistic.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>chatbot</strong></td><td>klepetalni robot</td><td lang="en"><em>I asked a chatbot to explain the problem.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>wireless</strong></td><td>brezžičen</td><td lang="en"><em>Wireless headphones are very popular.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>crash</strong></td><td>sesuti se (računalnik)</td><td lang="en"><em>My computer crashed and I lost my essay.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>laboratory</strong></td><td>laboratorij</td><td lang="en"><em>The experiment was done in a laboratory.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>theory</strong></td><td>teorija</td><td lang="en"><em>Darwin&#x27;s theory of evolution.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>satellite</strong></td><td>satelit</td><td lang="en"><em>Satellites send TV signals around the world.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>renewable</strong></td><td>obnovljiv</td><td lang="en"><em>Solar power is renewable.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>bargain</strong></td><td>ugoden nakup</td><td lang="en"><em>These shoes were a real bargain.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>refund</strong></td><td>vračilo denarja</td><td lang="en"><em>I asked for a refund.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>customer service</strong></td><td>služba za stranke</td><td lang="en"><em>I complained to customer service.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>goods</strong></td><td>blago</td><td lang="en"><em>The goods were delivered on time.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>trade</strong></td><td>trgovina (mednarodna)</td><td lang="en"><em>Trade between the EU and China has grown.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>export / import</strong></td><td>izvoz / uvoz</td><td lang="en"><em>Slovenia exports cars and medicines.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>manufacture</strong></td><td>proizvajati</td><td lang="en"><em>The factory manufactures furniture.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>investment</strong></td><td>naložba</td><td lang="en"><em>The company made a big investment in new technology.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>debt</strong></td><td>dolg</td><td lang="en"><em>He is in debt.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>income</strong></td><td>dohodek</td><td lang="en"><em>Her income has doubled.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>budget</strong></td><td>proračun</td><td lang="en"><em>We have a small budget for the trip.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>competition (economic)</strong></td><td>konkurenca</td><td lang="en"><em>Competition keeps prices low.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>recession</strong></td><td>recesija</td><td lang="en"><em>Many people lost their jobs during the recession.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>start-up</strong></td><td>zagonsko podjetje</td><td lang="en"><em>He works for a tech start-up.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>ethical</strong></td><td>etičen</td><td lang="en"><em>Is it ethical to clone animals?</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 7 besed</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>supply and demand</strong></td><td>ponudba in povpraševanje</td><td lang="en"><em>Prices depend on supply and demand.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>3D printing</strong></td><td>3D-tiskanje</td><td lang="en"><em>3D printing is used in medicine.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>genetics</strong></td><td>genetika</td><td lang="en"><em>Advances in genetics may cure diseases.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>brand loyalty</strong></td><td>zvestoba blagovni znamki</td><td lang="en"><em>Advertising builds brand loyalty.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>cutting-edge</strong></td><td>najsodobnejši</td><td lang="en"><em>The lab uses cutting-edge technology.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>privacy concerns</strong></td><td>skrb za zasebnost</td><td lang="en"><em>Smart speakers raise privacy concerns.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>sustainable development</strong></td><td>trajnostni razvoj</td><td lang="en"><em>Sustainable development is a global goal.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 8 -->
+        <section class="sklop" id="sklop-8">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 8</span>
+            <h2>Uporabne besede za pisanje in govor</h2>
+            <p><span lang="en">Useful words for essays and speaking</span> · 83 besed</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-14-svetla.jpg" src="/videi/anglescina/besedisce/sklop-14-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedisce/sklop-14-temna.jpg" src="/videi/anglescina/besedisce/sklop-14-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3 class="stopnja-naslov" data-stopnja="n"><span class="stopnja stopnja-n">Nujno</span> 45 besed</h3>
+            <div class="tabela-wrap" data-stopnja="n"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="n"><td lang="en"><strong>suggest</strong></td><td>predlagati; nakazovati</td><td lang="en"><em>I suggest that we start the project earlier.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>point of view</strong></td><td>stališče, vidik</td><td lang="en"><em>From my point of view, the plan won&#x27;t work.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>in my opinion</strong></td><td>po mojem mnenju</td><td lang="en"><em>In my opinion, homework should be optional.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>advantage</strong></td><td>prednost</td><td lang="en"><em>One advantage of city life is good public transport.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>disadvantage</strong></td><td>slabost, pomanjkljivost</td><td lang="en"><em>The main disadvantage is the high cost.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>cause</strong></td><td>vzrok; povzročiti</td><td lang="en"><em>Stress can cause headaches.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>affect</strong></td><td>vplivati na</td><td lang="en"><em>The weather affects my mood.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>effect</strong></td><td>učinek, posledica</td><td lang="en"><em>Music has a calming effect on me.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>increase</strong></td><td>povečati (se); povečanje</td><td lang="en"><em>The number of tourists has increased.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>decrease</strong></td><td>zmanjšati (se); zmanjšanje</td><td lang="en"><em>Crime has decreased in recent years.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>essential</strong></td><td>nujen, bistven</td><td lang="en"><em>Water is essential for life.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>obvious</strong></td><td>očiten</td><td lang="en"><em>It is obvious that he is lying.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>however</strong></td><td>vendar, pa</td><td lang="en"><em>The idea is good. However, it is too expensive.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>although</strong></td><td>čeprav</td><td lang="en"><em>Although it was raining, we went for a walk.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>despite</strong></td><td>kljub</td><td lang="en"><em>Despite the rain, the match continued.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>on the other hand</strong></td><td>po drugi strani</td><td lang="en"><em>On the other hand, online learning can be lonely.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>in conclusion</strong></td><td>za konec, skratka</td><td lang="en"><em>In conclusion, I believe the benefits outweigh the drawbacks.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>solution</strong></td><td>rešitev</td><td lang="en"><em>We need to find a solution to this problem.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>encourage</strong></td><td>spodbujati</td><td lang="en"><em>Parents should encourage children to read.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>firstly / secondly</strong></td><td>prvič / drugič</td><td lang="en"><em>Firstly, it is cheaper. Secondly, it is faster.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>finally</strong></td><td>nazadnje, končno</td><td lang="en"><em>Finally, it is better for the environment.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>in addition</strong></td><td>poleg tega</td><td lang="en"><em>In addition, students can learn new skills.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>for example / for instance</strong></td><td>na primer</td><td lang="en"><em>Some sports, for example rugby, are dangerous.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>such as</strong></td><td>kot na primer</td><td lang="en"><em>Countries such as Finland have excellent schools.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>because of</strong></td><td>zaradi</td><td lang="en"><em>The match was cancelled because of the rain.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>even though</strong></td><td>čeprav</td><td lang="en"><em>Even though she was tired, she finished the essay.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>in spite of</strong></td><td>kljub</td><td lang="en"><em>In spite of the cold, we swam.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>on the one hand</strong></td><td>po eni strani</td><td lang="en"><em>On the one hand, the internet is useful.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>to sum up</strong></td><td>če povzamem</td><td lang="en"><em>To sum up, there are more advantages than disadvantages.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>all in all</strong></td><td>vse skupaj</td><td lang="en"><em>All in all, it was a great experience.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>in my view</strong></td><td>po mojem mnenju</td><td lang="en"><em>In my view, school uniforms are unnecessary.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>I strongly believe</strong></td><td>trdno verjamem</td><td lang="en"><em>I strongly believe that education should be free.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>some people claim that</strong></td><td>nekateri trdijo, da</td><td lang="en"><em>Some people claim that video games cause violence.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>it is true that</strong></td><td>res je, da</td><td lang="en"><em>It is true that cities are noisy.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>I agree / disagree that</strong></td><td>strinjam se / ne strinjam se, da</td><td lang="en"><em>I disagree that money brings happiness.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>from my point of view</strong></td><td>z mojega vidika</td><td lang="en"><em>From my point of view, the plan is unrealistic.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>pros and cons</strong></td><td>prednosti in slabosti</td><td lang="en"><em>Let&#x27;s look at the pros and cons.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>problem / solution</strong></td><td>težava / rešitev</td><td lang="en"><em>We need a solution to this problem.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>reason</strong></td><td>razlog</td><td lang="en"><em>There are several reasons for this.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>lead to</strong></td><td>pripeljati do</td><td lang="en"><em>Stress can lead to illness.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>it depends on</strong></td><td>odvisno je od</td><td lang="en"><em>It depends on the weather.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>deal with</strong></td><td>spoprijeti se s</td><td lang="en"><em>We must deal with this problem.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>look forward to hearing from you</strong></td><td>veselim se vašega odgovora</td><td lang="en"><em>I look forward to hearing from you.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>I am writing to</strong></td><td>pišem vam, da bi</td><td lang="en"><em>I am writing to apply for the job.</em></td></tr>
+<tr data-stopnja="n"><td lang="en"><strong>Yours faithfully / sincerely</strong></td><td>lep pozdrav (formalno)</td><td lang="en"><em>Yours faithfully, Ana Novak</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="p"><span class="stopnja stopnja-p">Pogosto</span> 31 besed</h3>
+            <div class="tabela-wrap" data-stopnja="p"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="p"><td lang="en"><strong>claim</strong></td><td>trditi; trditev</td><td lang="en"><em>Scientists claim that the drug is safe.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>consequence</strong></td><td>posledica</td><td lang="en"><em>Lack of sleep has serious consequences.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>significant</strong></td><td>pomemben, znaten</td><td lang="en"><em>There has been a significant rise in prices.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>whereas</strong></td><td>medtem ko (nasprotje)</td><td lang="en"><em>I like tea, whereas my sister prefers coffee.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>moreover</strong></td><td>poleg tega</td><td lang="en"><em>The hotel was cheap. Moreover, it was close to the beach.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>therefore</strong></td><td>zato, torej</td><td lang="en"><em>He was ill and therefore missed the exam.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>furthermore</strong></td><td>nadalje, poleg tega</td><td lang="en"><em>Furthermore, the project is cheap.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>what is more</strong></td><td>še več, povrh tega</td><td lang="en"><em>What is more, it&#x27;s fun.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>due to</strong></td><td>zaradi (formalno)</td><td lang="en"><em>The flight was delayed due to fog.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>as a result</strong></td><td>posledično</td><td lang="en"><em>He didn&#x27;t study. As a result, he failed.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>consequently</strong></td><td>posledično</td><td lang="en"><em>Prices rose; consequently, sales fell.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>nevertheless</strong></td><td>kljub temu</td><td lang="en"><em>It was raining. Nevertheless, we went out.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>in contrast</strong></td><td>nasprotno, v nasprotju</td><td lang="en"><em>In contrast, rural areas are quiet.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>it is often argued that</strong></td><td>pogosto se trdi, da</td><td lang="en"><em>It is often argued that technology makes us lonely.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>there is no doubt that</strong></td><td>ni dvoma, da</td><td lang="en"><em>There is no doubt that smoking is harmful.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>to a certain extent</strong></td><td>do neke mere</td><td lang="en"><em>I agree with this statement to a certain extent.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>result in</strong></td><td>imeti za posledico</td><td lang="en"><em>The storm resulted in power cuts.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>have an impact on</strong></td><td>vplivati na</td><td lang="en"><em>Social media has an impact on our mood.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>play an important role</strong></td><td>igrati pomembno vlogo</td><td lang="en"><em>Parents play an important role in education.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>tackle</strong></td><td>lotiti se (problema)</td><td lang="en"><em>The government must tackle unemployment.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>take into account</strong></td><td>upoštevati</td><td lang="en"><em>We should take everyone&#x27;s opinion into account.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>raise awareness</strong></td><td>ozaveščati</td><td lang="en"><em>The campaign raises awareness of climate change.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>take measures</strong></td><td>sprejeti ukrepe</td><td lang="en"><em>Governments should take measures to reduce pollution.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>crucial</strong></td><td>ključen</td><td lang="en"><em>Education is crucial for the future.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>beneficial</strong></td><td>koristen</td><td lang="en"><em>Exercise is beneficial to health.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>controversial</strong></td><td>sporen</td><td lang="en"><em>It&#x27;s a controversial topic.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>widespread</strong></td><td>razširjen</td><td lang="en"><em>The use of smartphones is widespread.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>a wide range of</strong></td><td>širok nabor</td><td lang="en"><em>The school offers a wide range of activities.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>the majority of</strong></td><td>večina</td><td lang="en"><em>The majority of students agree.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>in recent years</strong></td><td>v zadnjih letih</td><td lang="en"><em>In recent years, prices have risen.</em></td></tr>
+<tr data-stopnja="p"><td lang="en"><strong>I would be grateful if</strong></td><td>hvaležen bi bil, če</td><td lang="en"><em>I would be grateful if you could send me more information.</em></td></tr>
+</tbody></table></div>
+            <h3 class="stopnja-naslov" data-stopnja="o"><span class="stopnja stopnja-o">Občasno</span> 2 besedi</h3>
+            <div class="tabela-wrap" data-stopnja="o"><table class="tabela besedisce"><thead><tr><th>Beseda</th><th>Prevod</th><th>Primer v povedi</th></tr></thead><tbody>
+<tr data-stopnja="o"><td lang="en"><strong>considerable</strong></td><td>precejšen</td><td lang="en"><em>It costs a considerable amount of money.</em></td></tr>
+<tr data-stopnja="o"><td lang="en"><strong>undeniably</strong></td><td>nedvomno</td><td lang="en"><em>Undeniably, technology has changed our lives.</em></td></tr>
+</tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 9 -->
+        <section class="sklop" id="sklop-9">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 9</span>
+            <h2>Pripone in besedne vrste</h2>
+            <p>Kako iz ene besede dobiš celo družino.</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedotvorje/sklop-1-svetla.jpg" src="/videi/anglescina/besedotvorje/sklop-1-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedotvorje/sklop-1-temna.jpg" src="/videi/anglescina/besedotvorje/sklop-1-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Iz</th><th>V</th><th>Pripone</th><th>Primeri</th></tr></thead><tbody><tr><td>glagola</td><td>samostalnik</td><td>-tion, -sion, -ment, -ance, -ence, -al, -ure</td><td>inform → information, decide → decision, develop → development, arrive → arrival</td></tr><tr><td>glagola</td><td>oseba</td><td>-er, -or, -ant, -ee</td><td>teach → teacher, act → actor, assist → assistant, employ → employee</td></tr><tr><td>pridevnika</td><td>samostalnik</td><td>-ness, -ity, -ance, -ence, -dom</td><td>happy → happiness, able → ability, free → freedom, important → importance</td></tr><tr><td>samostalnika</td><td>pridevnik</td><td>-ful, -less, -ous, -al, -ic, -y, -ly</td><td>care → careful/careless, danger → dangerous, nation → national, science → scientific</td></tr><tr><td>glagola</td><td>pridevnik</td><td>-able, -ible, -ive, -ing, -ed</td><td>rely → reliable, create → creative, interest → interesting/interested</td></tr><tr><td>pridevnika / samostalnika</td><td>glagol</td><td>-en, -ise/-ize, -ify, en-</td><td>wide → widen, modern → modernise, simple → simplify, courage → encourage</td></tr><tr><td>pridevnika</td><td>prislov</td><td>-ly</td><td>quick → quickly, happy → happily, basic → basically</td></tr></tbody></table></div>
+            <h4>Pridevniki na -ed in -ing</h4>
+            <p><em>-ing</em> opisuje stvar, ki povzroča občutek (<em>a boring lesson</em>), <em>-ed</em> osebo, ki ga čuti (<em>I was bored</em>).</p>
+            <div class="pazi"><strong>Pazi:</strong> Pogoste spremembe črkovanja: <em>-y</em> → <em>-i-</em> (<em>beauty → beautiful</em>), izpad <em>-e</em> (<em>create → creation</em>), podvojitev (<em>begin → beginning</em>). Na maturi je napačno črkovana beseda napačna.</div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Besedotvorje (word formation)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Use the word in brackets to form a word that fits the gap: <em>The (1) ___ (organise) of the festival was excellent, but the food was (2) ___ (disappoint) and many visitors were (3) ___ (satisfy).</em></p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> ob vrzeli je osnovna beseda v oklepaju (ali VELIKIH črkah na koncu vrstice), ki jo moraš spremeniti.</p><ul class="kljucne"><li>„form a word“</li><li>„word in brackets“</li><li>„word formation“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Določi besedno vrsto po okolici vrzeli.</p><div class="na-nalogi"><p>1: za <em>the</em>, pred <em>of</em> → samostalnik. 2: za <em>was</em> → pridevnik. 3: za <em>were</em> → pridevnik.</p></div></li>
+              <li><p class="korak">Izberi pripono iz preglednice.</p><div class="na-nalogi"><p><em>organise → organisation</em>; <em>disappoint → disappointing</em> (hrana povzroča občutek).</p></div></li>
+              <li><p class="korak">Preveri pomen: ali sobesedilo zahteva nikalno predpono?</p><div class="na-nalogi"><p><em>but … many visitors were</em> → negativno: <em>dissatisfied</em>.</p></div></li>
+              <li><p class="korak">Preveri število in črkovanje.</p><div class="na-nalogi"><p><em>organisation, disappointing, dissatisfied</em>.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5>
+              <div class="primer"><p><strong>Primer 1:</strong> <em>He drove ___ (care) and caused an accident.</em></p><p>Prislov + negativen pomen: <em>carelessly</em>.</p></div>
+              <div class="primer"><p><strong>Primer 2:</strong> <em>There has been a big ___ (grow) in tourism.</em></p><p>Samostalnik: <em>growth</em>.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 10 -->
+        <section class="sklop" id="sklop-10">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 10</span>
+            <h2>Predpone in nasprotja</h2>
+            <p>Un-, in-, dis-, mis-, re-, over-, under-.</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedotvorje/sklop-2-svetla.jpg" src="/videi/anglescina/besedotvorje/sklop-2-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedotvorje/sklop-2-temna.jpg" src="/videi/anglescina/besedotvorje/sklop-2-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Predpona</th><th>Pomen</th><th>Primeri</th></tr></thead><tbody><tr><td>un-</td><td>ne-</td><td>unhappy, unusual, unemployed, unbelievable</td></tr><tr><td>in-, im- (pred p, m), il- (pred l), ir- (pred r)</td><td>ne-</td><td>incorrect, impossible, illegal, irregular, irresponsible</td></tr><tr><td>dis-</td><td>ne-, nasprotno dejanje</td><td>dishonest, disagree, disappear, dislike</td></tr><tr><td>mis-</td><td>napačno</td><td>misunderstand, misspell, mislead</td></tr><tr><td>re-</td><td>ponovno</td><td>rewrite, rebuild, recycle</td></tr><tr><td>over- / under-</td><td>preveč / premalo</td><td>overestimate, overcrowded, underpaid</td></tr><tr><td>pre- / post-</td><td>pred / po</td><td>prehistoric, postgraduate</td></tr><tr><td>co-, inter-, multi-, self-</td><td>skupaj, med, več, samo</td><td>co-operate, international, multicultural, self-confident</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- SKLOP 11 -->
+        <section class="sklop" id="sklop-11">
+          <header class="sklop-header">
+            <span class="sklop-num">4.9 · 11</span>
+            <h2>Frazni glagoli in kolokacije</h2>
+            <p>Besede, ki gredo skupaj.</p>
+          </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/anglescina/besedotvorje/sklop-3-svetla.jpg" src="/videi/anglescina/besedotvorje/sklop-3-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/anglescina/besedotvorje/sklop-3-temna.jpg" src="/videi/anglescina/besedotvorje/sklop-3-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <h4>Pogosti frazni glagoli</h4>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Glagol</th><th>Pomen</th><th>Glagol</th><th>Pomen</th></tr></thead><tbody><tr><td>give up</td><td>opustiti, nehati</td><td>look after</td><td>skrbeti za</td></tr><tr><td>find out</td><td>ugotoviti</td><td>look forward to</td><td>veseliti se</td></tr><tr><td>turn down</td><td>zavrniti; utišati</td><td>put off</td><td>preložiti</td></tr><tr><td>carry on</td><td>nadaljevati</td><td>run out of</td><td>zmanjkati</td></tr><tr><td>set up</td><td>ustanoviti</td><td>bring up</td><td>vzgojiti; načeti temo</td></tr><tr><td>come up with</td><td>domisliti se</td><td>get on (well) with</td><td>dobro se razumeti</td></tr><tr><td>take up</td><td>začeti (hobi)</td><td>break down</td><td>pokvariti se; zlomiti se</td></tr><tr><td>cut down on</td><td>zmanjšati</td><td>deal with</td><td>ukvarjati se z, rešiti</td></tr></tbody></table></div>
+            <h4>Make ali do</h4>
+            <ul><li><strong>make</strong>: a decision, a mistake, an effort, progress, money, friends, a noise, a phone call, an excuse, sure</li><li><strong>do</strong>: homework, housework, the shopping, a course, research, business, damage, your best, someone a favour</li></ul>
+            <h4>Druge pogoste kolokacije</h4>
+            <p><em>take a photo / a break / an exam / part in / care of</em>; <em>pay attention / a visit / a compliment</em>; <em>have fun / a good time / an argument</em>; <em>heavy rain / traffic</em>; <em>strong coffee / opinion</em>; <em>highly recommended</em>; <em>deeply concerned</em>.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Izbirni tip z besediščem (multiple choice cloze)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Choose the best option: <em>Many young people find it hard to (1) ___ a decision about their future.</em> A do B make C take D give</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v besedilu so oštevilčene vrzeli, za vsako so štiri možnosti, ki so si po pomenu blizu.</p><ul class="kljucne"><li>„choose the best option“</li><li>„A, B, C or D“</li><li>„circle“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Preberi poved in poišči besedo, s katero se vrzel veže.</p><div class="na-nalogi"><p><em>___ a decision</em>.</p></div></li>
+              <li><p class="korak">Pomisli na kolokacijo, frazni glagol ali predlog, ki gre s to besedo.</p><div class="na-nalogi"><p><em>make a decision</em>.</p></div></li>
+              <li><p class="korak">Izloči možnosti, ki so slovnično ali pomensko nemogoče.</p><div class="na-nalogi"><p><em>do/take/give a decision</em> ni ustaljeno.</p></div></li>
+              <li><p class="korak">Preberi poved z izbrano možnostjo.</p><div class="na-nalogi"><p>B <em>make</em>.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5>
+              <div class="primer"><p><strong>Primer 1:</strong> <em>We've run ___ of milk.</em> A off B out C away D down</p><p>B <em>out</em> (<em>run out of</em>).</p></div>
+              <div class="primer"><p><strong>Primer 2:</strong> <em>The concert was ___ because of the storm.</em> A put off B put up C put on D put out</p><p>A <em>put off</em> (preložen).</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>„form a word“, „word in brackets“, „word formation“</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>„choose the best option“, „A, B, C or D“, „circle“</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Dobesedno prevajaš iz slovenščine (make a photo namesto take a photo).</li>
+              <li>Zamenjaš lažne prijatelje (actual ≠ aktualen, eventually ≠ eventualno).</li>
+              <li>Isto besedo ponavljaš (good, nice) namesto sopomenk.</li>
+              <li>Pri frazni glagolih izpustiš predlog (look for, take up).</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Vadi naprej</h2>
+            <p>Ko predelaš razlago, preveri znanje z nalogami.</p>
+          </div>
+          <div class="link-list">
+            <a class="link-item" href="/views/poklicna_anglescina/naloge/naloge.html?snov=besedisce_pm">
+              <span class="link-item-text">
+                <strong>Naloge za vajo</strong>
+                <small>Naloge iz tega poglavja z rešitvami in postopki</small>
+              </span>
+              <span class="arrow">→</span>
+            </a>
+            <a class="link-item" href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=besedisce_pm">
+              <span class="link-item-text">
+                <strong>Maturitetne naloge iz te snovi</strong>
+                <small>Naloge iz pol poklicne mature</small>
+              </span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>
