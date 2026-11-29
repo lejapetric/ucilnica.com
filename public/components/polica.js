@@ -76,7 +76,9 @@
     italijanscina: { snov: ["izpit_italijanscina", "razumevanje_it", "pisno_sporocanje_it", "ustni_izpit_it"] },
     spanscina: { snov: ["izpit_es", "razumevanje_es", "pisno_sporocanje_es", "ustni_izpit_es"] },
     filozofija: { snov: ["komentar_besedila", "filozofski_esej", "seminarska_naloga"] },
-    poklicna_slovenscina: { snov: ["izpit_pm_slovenscina", "razclemba_besedila", "tvorba_besedila"] }
+    poklicna_slovenscina: { snov: ["izpit_pm_slovenscina", "razclemba_besedila", "tvorba_besedila"] },
+    poklicna_anglescina: { snov: ["izpit_pm_anglescina", "bralno_razumevanje_pm", "slusno_razumevanje_pm", "krajsi_sestavek_pm",
+      "daljsi_sestavek_pm", "ustni_izpit_pm", "strokovna_anglescina_pm"] }
   };
   function slugPoglavja(href) {
     var m = /\/snov\/([a-z0-9_]+)\//.exec(pot(href));
