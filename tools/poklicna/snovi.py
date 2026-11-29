@@ -76,6 +76,12 @@ SNOVI = {
   ],
 }
 
+# predmeti, ki imajo zaenkrat samo snov (predmeti_pm/)
+from predmeti_pm import vsi  # noqa: E402
+
+for _slug, _cfg, _poglavja in vsi():
+    SNOVI[_slug] = [(p.sklop, p.slug, p.naslov, p.opis) for p in _poglavja]
+
 if __name__ == "__main__":
     pot = os.path.join(KOREN, "api", "data", "snovi.json")
     snovi = [s for s in json.load(open(pot, encoding="utf-8")) if not s["predmet"].startswith("poklicna_")]

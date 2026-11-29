@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tehnična dokumentacija in strojni elementi — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Tehnična dokumentacija in strojni elementi za poklicno maturo iz mehatronike: Projekcije, prerezi, kotiranje, tolerance in ujemi, vijaki, ležaji, gredi, gonila.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Mehatronika · Snov · 4.1</span>
+          <h1>Tehnična dokumentacija in strojni elementi</h1>
+          <p>Branje risb in izbira strojnih elementov sta osnova vsake mehatronske naprave. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>bere in riše pravokotne projekcije, prereze in kotirane risbe,</li>
+              <li>razloži tolerance, ujeme in hrapavost,</li>
+              <li>pozna vezne in prenosne elemente: vijake, zatiče, ležaje, gredi, zobnike, jermene.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. del pole in ustni izpit ob risbi. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Tehnična risba, tolerance in ujemi</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Strojni elementi</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 1</span>
+            <h2>Tehnična risba, tolerance in ujemi</h2>
+            <p>Projekcije, kote, ISO tolerance.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Pravokotna projekcija</strong> (evropski način): naris, tloris pod narisom, stranski ris desno od narisa. Prerez pokaže notranjost; šrafura pod 45°.</p>
+            <p><strong>Toleranca</strong> = zgornja − spodnja mejna mera. Zapis ISO: Ø30 H7 (črka = lega tolerančnega polja, številka = kakovost).</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Ujem</th><th>Lastnost</th><th>Primer</th></tr></thead>
+                <tbody>
+                  <tr><td>ohlapni</td><td>vedno zračnost</td><td>H7/g6 (drsni ležaj)</td></tr>
+                  <tr><td>prehodni</td><td>zračnost ali presek</td><td>H7/k6 (zobnik na gredi s peresom)</td></tr>
+                  <tr><td>tesni</td><td>vedno presek</td><td>H7/s6 (stiskanje)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Hrapavost Ra [µm]: manjša številka = gladkejša površina.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Izračunaj zračnost ujema</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izvrtina Ø20 +0,021/0, gred Ø20 −0,007/−0,020. Največja in najmanjša zračnost?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »zračnost«, »ujem«.</p><ul class="kljucne"><li>„toleranca“</li><li>„ujem“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Mejne mere.</p><div class="na-nalogi"><p>Izvrtina 20,000–20,021; gred 19,980–19,993.</p></div></li>
+              <li><p class="korak">Največja zračnost.</p><div class="na-nalogi"><p>20,021 − 19,980 = 0,041 mm.</p></div></li>
+              <li><p class="korak">Najmanjša zračnost.</p><div class="na-nalogi"><p>20,000 − 19,993 = 0,007 mm → ohlapni ujem.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 2</span>
+            <h2>Strojni elementi</h2>
+            <p>Vezni, nosilni in prenosni elementi.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Skupina</th><th>Elementi</th></tr></thead>
+                <tbody>
+                  <tr><td>razstavljive zveze</td><td>vijaki in matice (M10 × 1,5), zatiči, mozniki, peresa, utori</td></tr>
+                  <tr><td>nerazstavljive</td><td>zvari, kovice, lepljenje, stiskanje</td></tr>
+                  <tr><td>nosilni</td><td>gredi, osi, kotalni in drsni ležaji</td></tr>
+                  <tr><td>prenosni</td><td>zobniki, jermeni, verige, sklopke</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pazi"><strong>Prestavno razmerje:</strong> i = n₁/n₂ = z₂/z₁ = d₂/d₁. <strong>Obodna hitrost:</strong> v = π d n / 60.</div>
+            <p>Vijak se računa na nateg: σ = F/A_s ≤ σ_dop. Kotalni ležaji: kroglični (radialne sile, hitri), valjčni (večje sile), stožčasti (radialne + aksialne).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Prestava zobniškega gonila</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pogonski zobnik z₁ = 18, gnani z₂ = 54, n₁ = 1440 min⁻¹. Izračunaj i in n₂.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »prestavno razmerje«.</p><ul class="kljucne"><li>„gonilo“</li><li>„prestava“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Prestava.</p><div class="na-nalogi"><p>i = 54/18 = 3.</p></div></li>
+              <li><p class="korak">Vrtljaji gnanega.</p><div class="na-nalogi"><p>n₂ = 1440/3 = 480 min⁻¹.</p></div></li>
+              <li><p class="korak">Navor (brez izgub).</p><div class="na-nalogi"><p>Navor se poveča trikrat.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Izračunaj zračnost ujema</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Prestava zobniškega gonila</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Ujem H7/g6 imenuješ prehodni (je ohlapni).</li>
+              <li>Pri prerezu šrafiraš tudi gred in vijake, ki jih ne režemo vzdolžno.</li>
+              <li>Prestavno razmerje obrneš.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

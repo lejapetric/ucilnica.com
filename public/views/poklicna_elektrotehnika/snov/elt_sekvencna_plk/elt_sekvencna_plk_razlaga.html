@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sekvenčna vezja in krmilniki — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Sekvenčna vezja in krmilniki za poklicno maturo iz elektrotehnike: Flip-flopi, števci, registri, programirljivi logični krmilnik (PLK).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Elektrotehnika · Snov · 4.6</span>
+          <h1>Sekvenčna vezja in krmilniki</h1>
+          <p>Vezja s pomnjenjem in krmiljenje procesov s PLK. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pozna RS, D, JK in T flip-flop ter njihove tabele,</li>
+              <li>opiše števce in pomikalne registre,</li>
+              <li>zgradi in razloži preprost program za PLK (lestvični diagram, samodržanje, časovnik).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. in 2. del pole, ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Flip-flopi in števci</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Programirljivi logični krmilnik</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 1</span>
+            <h2>Flip-flopi in števci</h2>
+            <p>Pomnilni elementi.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Flip-flop</th><th>Lastnost</th></tr></thead>
+                <tbody>
+                  <tr><td>RS</td><td>S postavi 1, R postavi 0; S = R = 1 prepovedano</td></tr>
+                  <tr><td>D</td><td>ob uri prepiše vhod D na izhod Q</td></tr>
+                  <tr><td>JK</td><td>kot RS, pri J = K = 1 preklopi (toggle)</td></tr>
+                  <tr><td>T</td><td>ob vsakem impulzu preklopi: delilnik frekvence z 2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Števec</strong> iz n flip-flopov šteje do 2ⁿ − 1 (asinhroni ali sinhroni, navzgor ali navzdol). <strong>Pomikalni register</strong> pomika bite ob vsakem taktu (serijsko ↔ vzporedno).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Koliko flip-flopov za števec</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko flip-flopov potrebuješ za števec do 100?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »števec«, »število flip-flopov«.</p><ul class="kljucne"><li>„števec“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Poišči najmanjši n, da 2ⁿ > 100.</p><div class="na-nalogi"><p>2⁶ = 64, 2⁷ = 128.</p></div></li>
+              <li><p class="korak">Odgovor.</p><div class="na-nalogi"><p>7 flip-flopov.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 2</span>
+            <h2>Programirljivi logični krmilnik</h2>
+            <p>PLK, lestvični diagram, samodržanje.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>PLK ciklično <strong>prebere vhode</strong>, <strong>izvede program</strong> in <strong>zapiše izhode</strong> (cikel nekaj ms). Vhodi: tipke, končna stikala, senzorji; izhodi: kontaktorji, ventili, signalke.</p>
+            <ul>
+              <li><strong>samodržanje</strong>: tipka VKLOP (delovni kontakt) vzporedno s kontaktom izhoda, zaporedno tipka IZKLOP (mirovni kontakt),</li>
+              <li><strong>časovniki</strong>: z zakasnitvijo vklopa (TON) ali izklopa (TOF),</li>
+              <li><strong>števci</strong>: CTU, CTD,</li>
+              <li>jeziki: lestvični diagram (LAD), funkcijski bločni (FBD), strukturirani tekst (ST).</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Samodržanje motorja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nariši lestvični diagram za vklop motorja s tipko S1 in izklop s tipko S0.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »samodržanje«, »lestvični diagram«.</p><ul class="kljucne"><li>„PLK“</li><li>„samodržanje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vhodi in izhod.</p><div class="na-nalogi"><p>I0.0 = S0 (mirovni), I0.1 = S1, Q0.0 = motor.</p></div></li>
+              <li><p class="korak">Vzporedno S1 in Q0.0.</p><div class="na-nalogi"><p>Ko spustiš S1, kontakt Q0.0 drži tok.</p></div></li>
+              <li><p class="korak">Zaporedno S0.</p><div class="na-nalogi"><p>Pritisk S0 prekine vejo, motor se ustavi.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Koliko flip-flopov za števec</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Samodržanje motorja</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Pri RS flip-flopu pozabiš na prepovedano stanje.</li>
+              <li>Pri samodržanju ni izklopne tipke kot mirovnega kontakta.</li>
+              <li>Zamenjaš vhodne in izhodne naslove PLK.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

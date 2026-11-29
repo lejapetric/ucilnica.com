@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hibridni in električni pogon — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Hibridni in električni pogon za poklicno maturo iz avtomehatronike: Vrste hibridov, visokonapetostni sistem, baterije, rekuperacija, varno delo z VN.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Avtomehatronika · Snov · 4.3</span>
+          <h1>Hibridni in električni pogon</h1>
+          <p>Električni pogoni so vse pogostejši; katalog zahteva poznavanje sistemov in varnega dela. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>loči blage, polne in priključne hibride ter električna vozila,</li>
+              <li>pozna zgradbo VN sistema: baterija, pretvornik, elektromotor, polnjenje,</li>
+              <li>pozna postopek breznapetostnega stanja pri VN vozilih.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> pola 1 in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Vrste pogonov</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Varno delo z visoko napetostjo</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 1</span>
+            <h2>Vrste pogonov</h2>
+            <p>Hibridi in BEV.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Vrsta</th><th>Lastnost</th></tr></thead>
+                <tbody>
+                  <tr><td>blagi hibrid (MHEV, 48 V)</td><td>starter-generator pomaga, ne vozi samo električno</td></tr>
+                  <tr><td>polni hibrid (HEV)</td><td>kratke razdalje samo električno, baterija se polni med vožnjo</td></tr>
+                  <tr><td>priključni hibrid (PHEV)</td><td>večja baterija, polnjenje iz omrežja</td></tr>
+                  <tr><td>električno vozilo (BEV)</td><td>samo elektromotor in baterija</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Rekuperacija</strong>: pri zaviranju elektromotor deluje kot generator in polni baterijo. <strong>Polnjenje</strong>: AC (vgrajeni polnilnik, do 22 kW), DC hitro (polnilnica, 50–350 kW).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Primerjaj pogona</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Primerjaj HEV in PHEV.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »primerjaj«, »hibrid«.</p><ul class="kljucne"><li>„hibrid“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Baterija.</p><div class="na-nalogi"><p>HEV majhna, PHEV večja (10–20 kWh).</p></div></li>
+              <li><p class="korak">Polnjenje.</p><div class="na-nalogi"><p>HEV le med vožnjo, PHEV tudi iz omrežja.</p></div></li>
+              <li><p class="korak">Električni doseg.</p><div class="na-nalogi"><p>HEV nekaj km, PHEV 40–80 km.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 2</span>
+            <h2>Varno delo z visoko napetostjo</h2>
+            <p>VN nad 60 V DC / 30 V AC.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Visokonapetostni vodniki so <strong>oranžni</strong>. Delo sme opravljati samo usposobljena oseba.</p>
+            <h4>Breznapetostno stanje (5 pravil)</h4>
+            <ul>
+              <li>izklopi (vžig, servisni konektor, odklopnik),</li>
+              <li>zavaruj pred ponovnim vklopom (ključ stran, ključavnica, opozorilna tabla),</li>
+              <li>ugotovi breznapetostno stanje z ustreznim merilnikom,</li>
+              <li>ozemlji in kratko sklopi (kjer je predpisano),</li>
+              <li>zavaruj sosednje dele pod napetostjo.</li>
+            </ul>
+            <p>Osebna zaščitna oprema: izolirane rokavice (razred 0), zaščita obraza, izolirano orodje.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Postopek pred popravilom VN</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na električnem vozilu moraš zamenjati klimatski kompresor (VN). Opiši postopek.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »visoka napetost«, »varno delo«.</p><ul class="kljucne"><li>„VN“</li><li>„breznapetostno stanje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Priprava.</p><div class="na-nalogi"><p>Usposobljenost, zaščitna oprema, tehnična navodila proizvajalca.</p></div></li>
+              <li><p class="korak">Izklop in zavarovanje.</p><div class="na-nalogi"><p>Servisni konektor ven, ključ stran, oznaka.</p></div></li>
+              <li><p class="korak">Preverjanje.</p><div class="na-nalogi"><p>Počakaj na izpraznitev kondenzatorjev, izmeri 0 V.</p></div></li>
+              <li><p class="korak">Delo in ponovni zagon.</p><div class="na-nalogi"><p>Po popravilu meritev izolacije, nato vklop.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Primerjaj pogona</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Postopek pred popravilom VN</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Delo na VN sistemu brez usposobljenosti in izklopa.</li>
+              <li>Zamenjaš AC in DC polnjenje.</li>
+              <li>Rekuperacijo opišeš kot polnjenje iz motorja z notranjim zgorevanjem.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

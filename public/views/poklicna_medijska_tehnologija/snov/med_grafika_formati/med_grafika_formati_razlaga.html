@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formati, vektorska in bitna grafika — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Formati, vektorska in bitna grafika za poklicno maturo iz medijske in grafične tehnologije: Formati papirja A, B, C, ločljivost, vektorska in bitna slika, datotečni formati, stiskanje, rastriranje.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Medijska in grafična tehnologija · Snov · 4.4</span>
+          <h1>Formati, vektorska in bitna grafika</h1>
+          <p>Pravilni formati in ločljivost zagotovijo kakovosten izdelek. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pozna standardne formate papirja in izračuna mere,</li>
+              <li>loči vektorsko in bitno grafiko ter izračuna ločljivost in velikost datoteke,</li>
+              <li>pozna datotečne formate, stiskanje in rastriranje v tisku (lpi, kot rastra).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (izračuni) in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Formati in ločljivost</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Datoteke in rastriranje</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 1</span>
+            <h2>Formati in ločljivost</h2>
+            <p>A-vrsta, ppi.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Formati A</strong>: A0 = 1 m² (841 × 1189 mm), vsak naslednji je polovica: A4 = 210 × 297 mm, A5 = 148 × 210 mm, A3 = 297 × 420 mm. Razmerje stranic 1 : √2. B (večji, plakati), C (kuverte, C5 za A5/prepognjen A4).</p>
+            <div class="pazi"><strong>Potrebni piksli</strong> = velikost [inch] · ločljivost [ppi]; 1 inch = 2,54 cm. Tisk 300 ppi, splet glede na zaslon.</div>
+            <p><strong>Bitna (rastrska)</strong> slika: mreža pikslov, izgubi kakovost pri povečavi (JPG, PNG, TIFF). <strong>Vektorska</strong>: matematični opis, poljubno povečljiva (SVG, AI, EPS, PDF) – logotipi, ikone.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Ločljivost za tisk</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fotografija bo natisnjena v velikosti 15 × 10 cm pri 300 ppi. Koliko pikslov potrebuješ?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »ločljivost«, »tisk«.</p><ul class="kljucne"><li>„ppi“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">V inčih.</p><div class="na-nalogi"><p>15/2,54 = 5,91; 10/2,54 = 3,94.</p></div></li>
+              <li><p class="korak">Piksli.</p><div class="na-nalogi"><p>5,91 · 300 ≈ 1772; 3,94 · 300 ≈ 1181.</p></div></li>
+              <li><p class="korak">Rezultat.</p><div class="na-nalogi"><p>Vsaj 1772 × 1181 px.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 2</span>
+            <h2>Datoteke in rastriranje</h2>
+            <p>Formati, stiskanje, raster.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Format</th><th>Lastnost</th></tr></thead>
+                <tbody>
+                  <tr><td>JPG</td><td>izgubno stiskanje, fotografije</td></tr>
+                  <tr><td>PNG</td><td>brez izgub, prosojnost, splet</td></tr>
+                  <tr><td>TIFF</td><td>brez izgub, tisk</td></tr>
+                  <tr><td>SVG</td><td>vektor za splet</td></tr>
+                  <tr><td>PDF/X</td><td>standard za oddajo v tisk</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Rastriranje</strong>: tiskarski stroj ne more tiskati sivin, zato tone razdeli v rastrske pike. <strong>Linijatura</strong> [lpi]: časopis 85–100, revije 150, umetniški tisk 175+. Pravilo: ppi ≈ 2 · lpi. AM raster (spremenljiva velikost pik), FM (stohastični). Koti rastra CMYK različni (npr. 15°, 75°, 0°, 45°), da ni moire.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Velikost datoteke</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Slika 3000 × 2000 px, 24-bitna RGB, nestisnjena. Velikost v MB?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »velikost datoteke«.</p><ul class="kljucne"><li>„bitna slika“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Piksli.</p><div class="na-nalogi"><p>6 000 000.</p></div></li>
+              <li><p class="korak">Bajti.</p><div class="na-nalogi"><p>· 3 = 18 000 000 B.</p></div></li>
+              <li><p class="korak">MB.</p><div class="na-nalogi"><p>≈ 17,2 MiB (18 MB).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Ločljivost za tisk</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Velikost datoteke</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Za tisk uporabiš sliko 72 ppi.</li>
+              <li>Logotip shraniš kot JPG namesto vektorsko.</li>
+              <li>Ppi in lpi zamenjana.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

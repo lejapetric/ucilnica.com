@@ -31,7 +31,11 @@
   };
   var OBVEZNI = ["slovenscina", "matematika", "anglescina", "poklicna_slovenscina"];
   // predmeti poklicne mature (poklicna_<predmet>) imajo barvo in znak osnovnega predmeta
-  function osnova(slug) { return (slug || "").replace(/^poklicna_/, ""); }
+  // (strokovni predmeti brez para na splošni maturi: sorodnega predmeta, glej tema.js)
+  function osnova(slug) {
+    var s = (slug || "").replace(/^poklicna_/, "");
+    return (window.piflarPmOsnova && window.piflarPmOsnova[s]) || s;
+  }
   var VISINE = [312, 296, 324, 288, 306, 318, 292, 330, 300, 284];
   // Odtenki barve predmeta za knjige poglavij: + primeša belo, - črno (v %).
   // Sosednje knjige se opazno razlikujejo.
