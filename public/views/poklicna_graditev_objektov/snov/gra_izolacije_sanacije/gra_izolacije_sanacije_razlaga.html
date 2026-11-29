@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izolacije, rosišče in sanacije — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Izolacije, rosišče in sanacije za poklicno maturo iz graditve objektov: Toplotna prehodnost U, sestava zunanje stene, difuzija vodne pare, rosišče, hidroizolacije, zvočna zaščita, sanacije vlage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Graditev objektov · Snov · 4.3</span>
+          <h1>Izolacije, rosišče in sanacije</h1>
+          <p>Gradbena fizika zagotavlja udobje, nizko porabo energije in obstojnost konstrukcije. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>izračuna toplotni upor in toplotno prehodnost U večslojne konstrukcije,</li>
+              <li>razloži difuzijo vodne pare in kondenzacijo (rosišče) ter vlogo parne zapore,</li>
+              <li>pozna hidroizolacije, zvočno zaščito in sanacije vlažnih in poškodovanih konstrukcij.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (izračun U) in ustni izpit. Dovoljena sta žepno računalo in geometrijsko orodje.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Toplotna zaščita</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Vlaga, rosišče, sanacije</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 1</span>
+            <h2>Toplotna zaščita</h2>
+            <p>R, U, sestave.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Toplotni upor sloja:</strong> R = d/λ. <strong>Skupni:</strong> R_T = R_si + ΣR + R_se (R_si = 0,13, R_se = 0,04 m²K/W). <strong>Toplotna prehodnost:</strong> U = 1/R_T [W/m²K].</div>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Material</th><th>λ [W/mK]</th></tr></thead>
+                <tbody>
+                  <tr><td>armirani beton</td><td>2,3</td></tr>
+                  <tr><td>opeka (modularna)</td><td>0,6–0,8</td></tr>
+                  <tr><td>EPS, mineralna volna</td><td>0,035–0,040</td></tr>
+                  <tr><td>ometi</td><td>0,7–1,0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Zahteva za zunanjo steno novogradnje U ≤ 0,28 W/m²K (PURES). Toplotni mostovi: balkoni, preklade, vogali.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Izračunaj U stene</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Stena: omet 1 cm (λ = 0,8), opeka 25 cm (λ = 0,6), EPS 15 cm (λ = 0,036), zunanji omet zanemari. U?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »toplotna prehodnost«.</p><ul class="kljucne"><li>„U-vrednost“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Upori slojev.</p><div class="na-nalogi"><p>0,01/0,8 = 0,013; 0,25/0,6 = 0,417; 0,15/0,036 = 4,167.</p></div></li>
+              <li><p class="korak">Skupni upor.</p><div class="na-nalogi"><p>0,13 + 0,013 + 0,417 + 4,167 + 0,04 = 4,77 m²K/W.</p></div></li>
+              <li><p class="korak">U.</p><div class="na-nalogi"><p>1/4,77 = 0,21 W/m²K ≤ 0,28 ✓.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 2</span>
+            <h2>Vlaga, rosišče, sanacije</h2>
+            <p>Kondenzacija, hidroizolacija.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Vodna para difundira iz toplega (notranjega) proti hladnemu. Ko temperatura v konstrukciji pade pod <strong>rosišče</strong>, para kondenzira → plesen, poškodbe. Rešitev: zunanja izolacija, <strong>parna zapora na topli strani</strong>, paroprepustni sloji navzven, prezračevanje.</p>
+            <p><strong>Hidroizolacije</strong>: horizontalna (proti kapilarnemu dvigu) in vertikalna (kletne stene, bitumenski trakovi, drenaža). <strong>Sanacije</strong>: vlažni zidovi (injektiranje, žaganje in vstavljanje izolacije, sanirni ometi), razpoke (injektiranje), korozija armature (odstranitev, zaščita, reprofilacija). Zvočna zaščita: masa, plavajoči pod, ločitev konstrukcij.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Sanacija plesni</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V spalnici je plesen v zgornjem zunanjem vogalu. Vzrok in sanacija?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »plesen«, »rosišče«.</p><ul class="kljucne"><li>„rosišče“</li><li>„toplotni most“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vzrok.</p><div class="na-nalogi"><p>Toplotni most, površinska temperatura pod rosiščem, visoka vlaga.</p></div></li>
+              <li><p class="korak">Takoj.</p><div class="na-nalogi"><p>Odstrani plesen, zračenje, ogrevanje.</p></div></li>
+              <li><p class="korak">Trajno.</p><div class="na-nalogi"><p>Zunanja toplotna izolacija vogala/venca.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Izračunaj U stene</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Sanacija plesni</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Debelino vstaviš v cm.</li>
+              <li>Parno zaporo postaviš na hladno stran.</li>
+              <li>Pozabiš na prestopna upora R_si in R_se.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>
