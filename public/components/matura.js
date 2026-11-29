@@ -14,7 +14,11 @@
 const koren = document.getElementById("matura");
 const parametri = new URLSearchParams(location.search);
 const predmet = koren?.dataset.predmet ?? "matematika";
-const OSNOVA = `/views/${predmet}/matura`;
+// data-vrsta="uradna" (privzeto): prave pole RIC na straneh matura/pole in matura/po_snovi;
+// data-vrsta="vadbena": vadbene pole Učilnica.com na straneh matura/vaja/pole in matura/vaja/po_snovi
+const VRSTA = koren?.dataset.vrsta === "vadbena" ? "vadbena" : "uradna";
+const OSNOVA = `/views/${predmet}/matura${VRSTA === "vadbena" ? "/vaja" : ""}`;
+const URL_VAJE = `/views/${predmet}/matura/vaja/pole/pole.html`;
 
 const SKLOPI_PREDMETA = {
   matematika: {
@@ -136,6 +140,17 @@ function povezava(href, besedilo, razred) {
   return a;
 }
 
+// Prazna stran pravih pol: povezava na vadbene pole (Vaja za maturo)
+function prazno(besedilo) {
+  const p = el("p", "mn-prazno", besedilo);
+  if (VRSTA === "uradna") {
+    p.append(" Do takrat vadi na ");
+    p.append(povezava(URL_VAJE, "vadbenih polah"));
+    p.append(".");
+  }
+  return p;
+}
+
 const tocke = (t) => (t === 1 ? "1 točka" : t === 2 ? "2 točki" : t <= 4 ? `${t} točke` : `${t} točk`);
 const steviloNalog = (n) => (n === 1 ? "1 naloga" : n === 2 ? "2 nalogi" : n === 3 || n === 4 ? `${n} naloge` : `${n} nalog`);
 // Povezava do razlage snovi: naloga.snov (točna podstran) ali razlaga poglavja
@@ -212,7 +227,7 @@ let prijavljen = false;
 const kljuc = (naloga) => `${naloga.pola.id}-${naloga.id}`;
 
 async function naloziNapredek() {
-  const res = await fetch(`/api/napredek?vir=matura&predmet=${predmet}`).catch(() => null);
+  const res = await fetch(`/api/napredek?vir=${VRSTA === "uradna" ? "uradna" : "matura"}&predmet=${predmet}`).catch(() => null);
   if (!res?.ok) return;
   prijavljen = true;
   for (const z of await res.json()) if (z.stanje) napredek.set(z.naloga, z.stanje);
@@ -883,7 +898,7 @@ function kazaloPol(skupine) {
 async function stranPole() {
   const leto = parametri.get("leto");
   const [pole, snovi] = await Promise.all([
-    api(`/api/matura?predmet=${predmet}&naloge=1${leto ? `&leto=${encodeURIComponent(leto)}` : ""}`),
+    api(`/api/matura?predmet=${predmet}&vrsta=${VRSTA}&naloge=1${leto ? `&leto=${encodeURIComponent(leto)}` : ""}`),
     api(`/api/snovi?predmet=${predmet}`).catch(() => []),
   ]);
   SNOVI = Object.fromEntries(snovi.map((s) => [s.slug, s]));
@@ -892,7 +907,7 @@ async function stranPole() {
     document.title = `Matura ${leto}: maturitetne pole | Učilnica.com`;
   }
   if (!pole.length) {
-    koren.replaceChildren(el("p", "mn-prazno", "Pole za to leto še pripravljamo."));
+    koren.replaceChildren(prazno(VRSTA === "uradna" ? "Prave pole tega leta še prepisujemo." : "Pole za to leto še pripravljamo."));
     return;
   }
 
@@ -954,7 +969,7 @@ async function stranPole() {
 // Stran: seznam let (Maturitetne pole)
 // ------------------------------------------------------------
 async function stranLeta() {
-  const pole = await api(`/api/matura?predmet=${predmet}`);
+  const pole = await api(`/api/matura?predmet=${predmet}&vrsta=${VRSTA}`);
   const leta = [...new Set(pole.map((p) => p.leto))];
   const seznam = el("div", "link-list");
   for (const leto of leta) {
@@ -967,7 +982,7 @@ async function stranLeta() {
     a.querySelector("small").textContent = `${roki}${ravni}`;
     seznam.append(a);
   }
-  if (!leta.length) seznam.append(el("p", "mn-prazno", "Pole še pripravljamo."));
+  if (!leta.length) seznam.append(prazno(VRSTA === "uradna" ? "Prave pole tega predmeta še prepisujemo." : "Pole še pripravljamo."));
   koren.replaceChildren(seznam);
 }
 
@@ -997,7 +1012,7 @@ async function stranSnov() {
     opis.append(povezava(tema ? `${urlSnovi(poglavje.slug)}#sklop-${tema.sklop}` : urlSnovi(poglavje.slug), "Preberi razlago"), ".");
   }
 
-  let naloge = await api(`/api/matura/naloge?predmet=${predmet}&poglavje=${izbrana.map((s) => s.slug).join(",")}`);
+  let naloge = await api(`/api/matura/naloge?predmet=${predmet}&vrsta=${VRSTA}&poglavje=${izbrana.map((s) => s.slug).join(",")}`);
   if (tema) naloge = naloge.filter((n) => [n.tema ?? []].flat().includes(tema.id));
   const ravni = [["", "Vse ravni"], ["osnovna", "Osnovna"], ["visja", "Višja"]];
   let raven = RAVNI[parametri.get("raven")] ? parametri.get("raven") : "";
@@ -1025,9 +1040,9 @@ async function stranSnov() {
       seznam.forEach((n, i) => vsebina.append(renderNaloga(n, { naslov: n.oznaka ? `Naloga ${i + 1} · ${n.oznaka}` : `Naloga ${i + 1}`, vir: true })));
     }
     if (!vsebina.hasChildNodes())
-      vsebina.append(el("p", "mn-prazno", stanje === "neuspesno"
-        ? "Tu ni nobene neuspešno rešene naloge. Odlično!"
-        : stanje ? "Nobena naloga ne ustreza izbiri." : "Za to izbiro še ni maturitetnih nalog."));
+      vsebina.append(stanje === "neuspesno"
+        ? el("p", "mn-prazno", "Tu ni nobene neuspešno rešene naloge. Odlično!")
+        : stanje ? el("p", "mn-prazno", "Nobena naloga ne ustreza izbiri.") : prazno("Za to izbiro še ni maturitetnih nalog."));
     typeset(vsebina);
   }
 
@@ -1058,7 +1073,7 @@ async function stranSnov() {
 async function stranSklopi() {
   const [snovi, naloge] = await Promise.all([
     api(`/api/snovi?predmet=${predmet}`),
-    api(`/api/matura/naloge?predmet=${predmet}`),
+    api(`/api/matura/naloge?predmet=${predmet}&vrsta=${VRSTA}`),
   ]);
   const stevilo = (slug) => naloge.filter((n) => [n.poglavje].flat().includes(slug)).length;
   const strani = `${OSNOVA}/po_snovi/naloge.html`;
