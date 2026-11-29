@@ -62,7 +62,7 @@ POGLAVJA = [
       "obe poli in ustni izpit.",
       ["Pasjo kugo zamenjaš s steklino.", "Mlečno vročico pripišeš okužbi (je pomanjkanje kalcija).", "Prijavljive bolezni ne javiš."],
       [D("Splošna stanja in bolezni", "Vnetje, šok, presnovne bolezni.", """
-**Vnetje**: rdečina, oteklina, vročina, bolečina, motena funkcija. **Šok**: bledе sluznice, podaljšan kapilarni čas (> 2 s), hiter šibek utrip, hladne okončine. **Dehidracija**: kožna guba se počasi vrača, suhe sluznice.
+**Vnetje**: rdečina, oteklina, vročina, bolečina, motena funkcija. **Šok**: blede sluznice, podaljšan kapilarni čas (> 2 s), hiter šibek utrip, hladne okončine. **Dehidracija**: kožna guba se počasi vrača, suhe sluznice.
 
 | Bolezen | Vrsta | Znaki |
 | mlečna vročica (hipokalcemija) | krave po telitvi | ležanje, nizka temperatura |

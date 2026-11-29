@@ -64,6 +64,29 @@
   // izposodijo pri sorodnem predmetu. Seznam zapiše tools/poklicna/strani.py.
   var PM_OSNOVA = {
     /* PM_OSNOVA */
+    madzarscina: "slovenscina",
+    avtomehatronika: "fizika",
+    elektrotehnika: "fizika",
+    farmacija: "kemija",
+    frizerstvo: "kemija",
+    gastronomija_turisticne: "geografija",
+    gastronomija_turizem: "ekonomija",
+    gospodarstvo: "ekonomija",
+    graditev_objektov: "matematika",
+    kmetijstvo: "biologija",
+    kozmetika: "kemija",
+    logistika: "geografija",
+    medijska_tehnologija: "umetnostna_zgodovina",
+    mehatronika: "fizika",
+    naravovarstvo: "biologija",
+    aranzerstvo: "umetnostna_zgodovina",
+    racunalnistvo: "informatika",
+    strojnistvo: "fizika",
+    veterinarstvo: "biologija",
+    predsolska_vzgoja: "psihologija",
+    zasebno_varovanje: "sociologija",
+    zdravstvena_nega: "biologija",
+    zivilstvo: "kemija",
     /* /PM_OSNOVA */
   };
   window.piflarPmOsnova = PM_OSNOVA;
