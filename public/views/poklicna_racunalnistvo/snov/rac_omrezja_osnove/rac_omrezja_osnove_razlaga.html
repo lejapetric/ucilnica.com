@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omrežni modeli in naprave — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Omrežni modeli in naprave za poklicno maturo iz računalništva: OSI in TCP/IP, protokoli, MAC naslov, stikalo, usmerjevalnik, mediji, brezžična omrežja.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Računalništvo · Snov · 4.2</span>
+          <h1>Omrežni modeli in naprave</h1>
+          <p>Kako podatki potujejo po omrežju in katera naprava dela na kateri plasti. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>našteje plasti modela OSI in TCP/IP ter protokole,</li>
+              <li>loči stikalo, usmerjevalnik, dostopno točko in požarni zid,</li>
+              <li>pozna prenosne medije (UTP, optika) in brezžična omrežja Wi-Fi.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. del pole in ustni izpit.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Modeli in protokoli</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Naprave in mediji</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 1</span>
+            <h2>Modeli in protokoli</h2>
+            <p>OSI, TCP/IP.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>OSI plast</th><th>Enota</th><th>Primeri</th></tr></thead>
+                <tbody>
+                  <tr><td>7 aplikacijska</td><td>podatki</td><td>HTTP(S), DNS, SMTP, FTP, SSH</td></tr>
+                  <tr><td>6 predstavitvena, 5 sejna</td><td></td><td>TLS, kodiranje</td></tr>
+                  <tr><td>4 transportna</td><td>segment</td><td>TCP (zanesljiv, povezava), UDP (hiter, brez potrditev)</td></tr>
+                  <tr><td>3 omrežna</td><td>paket</td><td>IP, ICMP; usmerjevalnik</td></tr>
+                  <tr><td>2 povezavna</td><td>okvir</td><td>Ethernet, MAC naslov; stikalo</td></tr>
+                  <tr><td>1 fizična</td><td>bit</td><td>kabel, radijski signal</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Vrata: HTTP 80, HTTPS 443, SSH 22, DNS 53, DHCP 67/68. <strong>DHCP</strong> dodeli IP naslove, <strong>DNS</strong> prevaja imena v IP, <strong>ARP</strong> IP v MAC.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Umesti protokol</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na kateri plasti dela in kaj počne DNS?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »plast«, »protokol«.</p><ul class="kljucne"><li>„OSI“</li><li>„DNS“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Plast.</p><div class="na-nalogi"><p>Aplikacijska (7).</p></div></li>
+              <li><p class="korak">Transport.</p><div class="na-nalogi"><p>Običajno UDP, vrata 53.</p></div></li>
+              <li><p class="korak">Naloga.</p><div class="na-nalogi"><p>Prevede www.primer.si v IP naslov.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 2</span>
+            <h2>Naprave in mediji</h2>
+            <p>Stikalo, usmerjevalnik, kabli, Wi-Fi.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <ul>
+              <li><strong>stikalo</strong> (switch): posreduje okvirje po MAC tabeli znotraj LAN,</li>
+              <li><strong>usmerjevalnik</strong> (router): povezuje omrežja, izbira pot po usmerjevalni tabeli, pogosto NAT,</li>
+              <li><strong>požarni zid</strong>: filtrira promet po pravilih,</li>
+              <li><strong>dostopna točka</strong>: brezžični dostop, standardi Wi-Fi 5 (802.11ac), Wi-Fi 6 (ax); zaščita WPA2/WPA3,</li>
+              <li>mediji: <strong>UTP</strong> Cat5e/6 (do 100 m), <strong>optika</strong> (enorodovna za velike razdalje, večrodovna), topologije zvezda, obroč, mreža.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Izberi napravo</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dve ločeni omrežji 192.168.1.0/24 in 192.168.2.0/24 morata komunicirati. Katera naprava?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »poveži omrežji«.</p><ul class="kljucne"><li>„usmerjevalnik“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Ugotovi.</p><div class="na-nalogi"><p>Različni podomrežji → potrebna 3. plast.</p></div></li>
+              <li><p class="korak">Naprava.</p><div class="na-nalogi"><p>Usmerjevalnik (ali L3 stikalo).</p></div></li>
+              <li><p class="korak">Nastavitev.</p><div class="na-nalogi"><p>Vsak računalnik ima privzeti prehod = vmesnik usmerjevalnika.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Umesti protokol</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Izberi napravo</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Stikalo umestiš na 3. plast (dela z MAC na 2.).</li>
+              <li>TCP in UDP zamenjana (TCP zanesljiv, UDP brez potrditev).</li>
+              <li>DNS in DHCP zamenjana.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

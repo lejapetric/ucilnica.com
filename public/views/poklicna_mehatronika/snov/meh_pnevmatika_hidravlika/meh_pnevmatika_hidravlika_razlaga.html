@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pnevmatika in hidravlika — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Pnevmatika in hidravlika za poklicno maturo iz mehatronike: Priprava zraka, valji, ventili, sheme, elektropnevmatika, hidravlični sistemi, izračun sil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Mehatronika · Snov · 4.4</span>
+          <h1>Pnevmatika in hidravlika</h1>
+          <p>Fluidna tehnika poganja prijemala, stiskalnice in transportne sisteme. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pozna pripravo stisnjenega zraka in pnevmatske elemente,</li>
+              <li>bere in riše pnevmatske in elektropnevmatske sheme (označevanje ventilov 5/2, 3/2),</li>
+              <li>izračuna silo valja in pozna hidravlične elemente.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. in 2. del pole (shema, izračun). Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Pnevmatski elementi in sheme</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Sile in hidravlika</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 1</span>
+            <h2>Pnevmatski elementi in sheme</h2>
+            <p>Ventili, valji, krmiljenje.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Priprava zraka: kompresor, sušilnik, rezervoar, <strong>pripravna grupa</strong> (filter, regulator tlaka, manometer, oljevalnik). Delovni tlak ~6 bar.</p>
+            <p><strong>Ventil x/y</strong>: x = število priključkov, y = število položajev. Oznake priključkov: 1 tlak, 2 in 4 delovna, 3 in 5 odzračevanje, 12/14 krmilna.</p>
+            <ul>
+              <li>enosmerni valj (vzmet), dvosmerni valj,</li>
+              <li>dušilno-protipovratni ventil za hitrost giba,</li>
+              <li>logični ventili: dvotlačni (IN), izmenični (ALI),</li>
+              <li><strong>elektropnevmatika</strong>: elektromagnetni ventil (Y1), končna stikala/senzorji (B1, B2), krmiljenje z releji ali PLK.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Pnevmatska shema s pogojem</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Valj naj gre ven samo, ko sta pritisnjeni obe tipki. Kako?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »obe tipki«, »varnostni vklop«.</p><ul class="kljucne"><li>„pnevmatika“</li><li>„IN“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Logična funkcija.</p><div class="na-nalogi"><p>IN.</p></div></li>
+              <li><p class="korak">Element.</p><div class="na-nalogi"><p>Dvotlačni ventil (ali zaporedna 3/2 ventila).</p></div></li>
+              <li><p class="korak">Shema.</p><div class="na-nalogi"><p>Izhod dvotlačnega ventila krmili 5/2 ventil, ta dvosmerni valj.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 2</span>
+            <h2>Sile in hidravlika</h2>
+            <p>F = p · A.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Sila valja:</strong> F = p · A · η; pri izvleku A = π D²/4, pri uvleku A = π (D² − d²)/4. 1 bar = 10⁵ Pa = 10 N/cm².</div>
+            <p>Hidravlika: tlaki 100–300 bar, velike sile, hidravlično olje, črpalka, varnostni ventil (omejevalnik tlaka), potni ventili, valji, hidromotorji. <strong>Prostorninski pretok</strong> Q = A · v.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Sila pnevmatskega valja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Valj D = 50 mm, d = 20 mm, p = 6 bar, η = 0,9. Sila pri izvleku in uvleku?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »sila valja«.</p><ul class="kljucne"><li>„sila“</li><li>„tlak“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Površina bata.</p><div class="na-nalogi"><p>A = π · 5²/4 = 19,6 cm².</p></div></li>
+              <li><p class="korak">Izvlek.</p><div class="na-nalogi"><p>F = 60 N/cm² · 19,6 · 0,9 ≈ 1060 N.</p></div></li>
+              <li><p class="korak">Uvlek.</p><div class="na-nalogi"><p>A = π(5² − 2²)/4 = 16,5 cm² → F ≈ 890 N.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Pnevmatska shema s pogojem</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Sila pnevmatskega valja</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Ventil 5/2 opišeš kot 2 priključka in 5 položajev.</li>
+              <li>Pri sili ob povratnem gibu pozabiš odšteti površino bata batnice.</li>
+              <li>Pnevmatika in hidravlika zamenjana pri tlakih (6 bar proti 100+ bar).</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

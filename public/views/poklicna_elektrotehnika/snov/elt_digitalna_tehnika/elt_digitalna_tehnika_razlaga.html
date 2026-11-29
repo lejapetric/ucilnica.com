@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Številski sistemi in logične funkcije — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Številski sistemi in logične funkcije za poklicno maturo iz elektrotehnike: Dvojiški, šestnajstiški sistem, BCD, logična vrata, Boolova algebra, Karnaughov diagram.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Elektrotehnika · Snov · 4.5</span>
+          <h1>Številski sistemi in logične funkcije</h1>
+          <p>Osnove digitalne tehnike: zapis števil in kombinacijska vezja. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pretvarja števila med desetiškim, dvojiškim in šestnajstiškim sistemom,</li>
+              <li>zapiše pravilnostno tabelo in logično funkcijo ter jo poenostavi,</li>
+              <li>nariše vezje z logičnimi vrati (IN, ALI, NE, NIN, NALI, XOR).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. del pole in 2. del z načrtovanjem kombinacijskega vezja. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Številski sistemi</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Logične funkcije</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.5 · 1</span>
+            <h2>Številski sistemi</h2>
+            <p>Dvojiški, šestnajstiški, BCD.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Desetiško</th><th>Dvojiško</th><th>Šestnajstiško</th></tr></thead>
+                <tbody>
+                  <tr><td>10</td><td>1010</td><td>A</td></tr>
+                  <tr><td>15</td><td>1111</td><td>F</td></tr>
+                  <tr><td>200</td><td>1100 1000</td><td>C8</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li>iz desetiškega v dvojiško: deli z 2, ostanke beri <strong>od spodaj navzgor</strong>,</li>
+              <li>dvojiško → šestnajstiško: skupine po 4 bite od desne,</li>
+              <li><strong>BCD</strong>: vsaka desetiška števka posebej v 4 bitih (25 → 0010 0101),</li>
+              <li>negativna števila: dvojiški komplement (obrni bite + 1).</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Pretvori število</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pretvori 45 v dvojiški in šestnajstiški zapis.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »pretvori«, »binarno«.</p><ul class="kljucne"><li>„številski sistem“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Deli z 2 in zapisuj ostanke.</p><div class="na-nalogi"><p>45→1, 22→0, 11→1, 5→1, 2→0, 1→1.</p></div></li>
+              <li><p class="korak">Beri od spodaj.</p><div class="na-nalogi"><p>101101₂.</p></div></li>
+              <li><p class="korak">Skupine po 4.</p><div class="na-nalogi"><p>0010 1101 → 2D₁₆.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.5 · 2</span>
+            <h2>Logične funkcije</h2>
+            <p>Vrata, Boolova algebra, Karnaugh.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Vrata</th><th>Funkcija</th><th>Izhod 1, ko …</th></tr></thead>
+                <tbody>
+                  <tr><td>IN (AND)</td><td>Y = A·B</td><td>sta oba vhoda 1</td></tr>
+                  <tr><td>ALI (OR)</td><td>Y = A+B</td><td>je vsaj en vhod 1</td></tr>
+                  <tr><td>NE (NOT)</td><td>Y = A̅</td><td>je vhod 0</td></tr>
+                  <tr><td>NIN (NAND)</td><td>Y = (A·B)̅</td><td>ni oba 1</td></tr>
+                  <tr><td>NALI (NOR)</td><td>Y = (A+B)̅</td><td>sta oba 0</td></tr>
+                  <tr><td>XOR</td><td>Y = A⊕B</td><td>sta vhoda različna</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>De Morgan</strong>: (A·B)̅ = A̅ + B̅, (A+B)̅ = A̅ · B̅. <strong>Karnaughov diagram</strong>: sosednje enice združuj v zanke po 1, 2, 4, 8 (potence 2), čim večje; vsaka zanka da en člen.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Od tabele do vezja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vezje z vhodi A, B, C da 1, ko sta vsaj dva vhoda 1. Zapiši in poenostavi funkcijo.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »pravilnostna tabela«, »poenostavi«.</p><ul class="kljucne"><li>„logična funkcija“</li><li>„Karnaugh“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Tabela: enice pri 011, 101, 110, 111.</p><div class="na-nalogi"><p>4 vrstice z Y = 1.</p></div></li>
+              <li><p class="korak">Karnaughov diagram, tri zanke po 2.</p><div class="na-nalogi"><p>AB, AC, BC.</p></div></li>
+              <li><p class="korak">Funkcija in vezje.</p><div class="na-nalogi"><p>Y = AB + AC + BC: trije IN in en ALI.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Pretvori število</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Od tabele do vezja</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Pri pretvorbi prebereš ostanke v napačnem vrstnem redu.</li>
+              <li>Karnaughovo zanko narišeš z 3 ali 6 polji.</li>
+              <li>Zamenjaš NIN in NALI.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

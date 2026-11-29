@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tvorba zmesi, vžig in izpušni plini — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Tvorba zmesi, vžig in izpušni plini za poklicno maturo iz avtomehatronike: Vbrizg bencina in dizla, lambda, vžigalni sistem, katalizator, DPF, SCR, EGR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Avtomehatronika · Snov · 4.2</span>
+          <h1>Tvorba zmesi, vžig in izpušni plini</h1>
+          <p>Priprava zmesi, vžig in čiščenje izpušnih plinov so temelj sodobne motorne elektronike. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>opiše posredni in neposredni vbrizg bencina ter common rail,</li>
+              <li>razloži razmernik zraka λ in delovanje lambda sonde,</li>
+              <li>pozna sestavine izpušnih plinov in sisteme za njihovo zmanjšanje.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> pola 1, pola 2 in ustni izpit ob diagnostičnih podatkih. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Vbrizg in razmernik zraka</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Izpušni plini</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 1</span>
+            <h2>Vbrizg in razmernik zraka</h2>
+            <p>λ, sonda, common rail.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Stehiometrično razmerje bencina: 14,7 kg zraka na 1 kg goriva → <strong>λ = 1</strong>. λ < 1 bogata zmes (več goriva), λ > 1 revna.</p>
+            <ul>
+              <li><strong>posredni vbrizg</strong> v sesalni kanal, <strong>neposredni</strong> (GDI) v valj, višji tlak,</li>
+              <li><strong>common rail</strong> (dizel): skupni tlačni vod do 2500 bar, elektromagnetni ali piezo injektorji, več vbrizgov na takt,</li>
+              <li><strong>lambda sonda</strong> pred katalizatorjem meri kisik v izpuhu; krmilnik popravlja količino goriva (zaprta zanka),</li>
+              <li>vžig: tuljava na vsaki svečki, kot predvžiga glede na vrtljaje in obremenitev, senzor detonacij.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Razloži odčitek lambde</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Diagnostika kaže λ = 0,85 v prostem teku. Kaj to pomeni in kje iščeš napako?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »lambda«, »bogata zmes«.</p><ul class="kljucne"><li>„lambda“</li><li>„diagnostika“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Razloži vrednost.</p><div class="na-nalogi"><p>λ < 1: bogata zmes, preveč goriva.</p></div></li>
+              <li><p class="korak">Možni vzroki.</p><div class="na-nalogi"><p>Puščajoč injektor, previsok tlak goriva, napačen signal senzorja temperature ali MAF.</p></div></li>
+              <li><p class="korak">Postopek.</p><div class="na-nalogi"><p>Odčitaj napake, preveri tlak, senzorje, injektorje.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 2</span>
+            <h2>Izpušni plini</h2>
+            <p>CO, HC, NOx, trdni delci.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Snov</th><th>Nastane</th><th>Zmanjšanje</th></tr></thead>
+                <tbody>
+                  <tr><td>CO</td><td>nepopolno zgorevanje (bogata zmes)</td><td>oksidacijski/tristezni katalizator</td></tr>
+                  <tr><td>HC</td><td>neizgorelo gorivo</td><td>katalizator</td></tr>
+                  <tr><td>NOx</td><td>visoka temperatura zgorevanja</td><td>tristezni katalizator (bencin), EGR, SCR z AdBlue (dizel)</td></tr>
+                  <tr><td>trdni delci (saje)</td><td>dizel, neposredni vbrizg</td><td>filter trdnih delcev (DPF/GPF), regeneracija</td></tr>
+                  <tr><td>CO₂</td><td>vsako zgorevanje ogljikovodikov</td><td>le manjša poraba</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Izberi sistem za NOx</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako dizelski motor zmanjša emisije NOx?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »NOx«, »dizel«.</p><ul class="kljucne"><li>„NOx“</li><li>„SCR“</li><li>„EGR“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vzrok.</p><div class="na-nalogi"><p>Visoke temperature in presežek kisika.</p></div></li>
+              <li><p class="korak">Ukrep v motorju.</p><div class="na-nalogi"><p>EGR: del izpušnih plinov nazaj v sesanje, nižja temperatura.</p></div></li>
+              <li><p class="korak">Ukrep v izpuhu.</p><div class="na-nalogi"><p>SCR: vbrizg sečnine (AdBlue), NOx → N₂ + H₂O.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Razloži odčitek lambde</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Izberi sistem za NOx</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>λ > 1 imenuješ bogata zmes (je revna).</li>
+              <li>Tristezni katalizator deluje le okoli λ = 1.</li>
+              <li>DPF zamenjaš s SCR.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

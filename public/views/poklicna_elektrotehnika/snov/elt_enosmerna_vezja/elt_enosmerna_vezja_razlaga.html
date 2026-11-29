@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enosmerna vezja — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Enosmerna vezja za poklicno maturo iz elektrotehnike: Ohmov zakon, Kirchhoffova zakona, zaporedna in vzporedna vezava, delilnik, moč in energija.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Elektrotehnika · Snov · 4.1</span>
+          <h1>Enosmerna vezja</h1>
+          <p>Osnovni zakoni električnih vezij, na katerih stoji vsa elektrotehnika. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>uporablja Ohmov in Kirchhoffova zakona,</li>
+              <li>izračuna nadomestno upornost, tokove in napetosti v zaporedni, vzporedni in mešani vezavi,</li>
+              <li>izračuna moč, energijo, izkoristek in upornost vodnika.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> računske naloge v 1. in 2. delu pole. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Zakoni vezij</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Realni vir, moč in izkoristek</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 1</span>
+            <h2>Zakoni vezij</h2>
+            <p>Ohm, Kirchhoff, vezave uporov.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Ohmov zakon:</strong> U = R · I. <strong>Moč:</strong> P = U · I = I² · R = U²/R. <strong>Energija:</strong> W = P · t (kWh = 3,6 MJ).</div>
+            <p><strong>1. Kirchhoffov zakon</strong> (vozlišče): vsota tokov v vozlišče = vsota tokov iz vozlišča. <strong>2. Kirchhoffov zakon</strong> (zanka): vsota napetosti v zaključeni zanki je nič.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Vezava</th><th>Upornost</th><th>Tok in napetost</th></tr></thead>
+                <tbody>
+                  <tr><td>zaporedna</td><td>R = R₁ + R₂ + …</td><td>isti tok, napetosti se seštejejo</td></tr>
+                  <tr><td>vzporedna</td><td>1/R = 1/R₁ + 1/R₂ + …; za dva: R = R₁R₂/(R₁+R₂)</td><td>ista napetost, tokovi se seštejejo</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Delilnik napetosti</strong>: U₂ = U · R₂/(R₁ + R₂). <strong>Delilnik toka</strong>: I₁ = I · R₂/(R₁ + R₂).</p>
+            <p><strong>Upornost vodnika</strong>: R = ρ · l / A (baker ρ = 0,0175 Ω mm²/m); s temperaturo: R = R₂₀ (1 + α Δϑ).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Mešana vezava</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>R₁ = 10 Ω je zaporedno z vzporedno vezavo R₂ = 30 Ω in R₃ = 60 Ω, U = 30 V. Izračunaj tok vira in napetost na R₂.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »nadomestna upornost«, »izračunaj tokove«.</p><ul class="kljucne"><li>„vezava uporov“</li><li>„Ohmov zakon“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Združi vzporedni del.</p><div class="na-nalogi"><p>R₂₃ = 30·60/90 = 20 Ω.</p></div></li>
+              <li><p class="korak">Seštej zaporedno.</p><div class="na-nalogi"><p>R = 10 + 20 = 30 Ω.</p></div></li>
+              <li><p class="korak">Tok vira po Ohmu.</p><div class="na-nalogi"><p>I = 30/30 = 1 A.</p></div></li>
+              <li><p class="korak">Napetost na vzporednem delu.</p><div class="na-nalogi"><p>U₂ = 1 · 20 = 20 V.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 2</span>
+            <h2>Realni vir, moč in izkoristek</h2>
+            <p>Notranja upornost, prilagoditev, izkoristek.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Realni vir ima gonilno napetost E in notranjo upornost Rₙ: U = E − I · Rₙ. <strong>Kratek stik</strong>: I_k = E/Rₙ. <strong>Največja moč</strong> na bremenu, ko je R_b = Rₙ (prilagoditev), izkoristek je takrat 50 %.</p>
+            <div class="pazi"><strong>Izkoristek:</strong> η = P_izh / P_vh; izgube P_izg = P_vh − P_izh.</div>
+            <p>Viri zaporedno: napetosti se seštejejo; vzporedno (enaki): tok se poveča, napetost ostane.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Napetost realnega vira</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Akumulator E = 12,6 V, Rₙ = 0,05 Ω daje tok 40 A. Kolikšna je napetost na sponkah in moč izgub?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »notranja upornost«, »napetost na sponkah«.</p><ul class="kljucne"><li>„realni vir“</li><li>„izgube“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Padec na notranji upornosti.</p><div class="na-nalogi"><p>ΔU = 40 · 0,05 = 2 V.</p></div></li>
+              <li><p class="korak">Napetost na sponkah.</p><div class="na-nalogi"><p>U = 12,6 − 2 = 10,6 V.</p></div></li>
+              <li><p class="korak">Izgube.</p><div class="na-nalogi"><p>P = I² Rₙ = 1600 · 0,05 = 80 W.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Mešana vezava</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Napetost realnega vira</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Vzporedno vezavo seštevaš kot zaporedno.</li>
+              <li>Pozabiš pretvoriti mA, kΩ, mm².</li>
+              <li>Napačna smer toka pri Kirchhoffovem zakonu, predznak ni dosleden.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

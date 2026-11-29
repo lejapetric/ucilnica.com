@@ -1023,7 +1023,7 @@ function initBranje() {
 // izbrani maturi (če ga ima) ali naslovnico.
 // ============================================================
 const MATURA_KLJUC = "ucilnica-matura";
-const PM_PREDMETI = ["matematika", "slovenscina", "anglescina", "kemija"];
+const PM_PREDMETI = ["matematika", "slovenscina", "italijanscina", "anglescina", "kemija"];
 
 function nastaviMaturo(matura) {
   document.documentElement.dataset.matura = matura;

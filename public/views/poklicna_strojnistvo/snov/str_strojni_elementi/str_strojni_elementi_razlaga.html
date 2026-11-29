@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strojni elementi — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Strojni elementi za poklicno maturo iz strojništva: Vijačne zveze, zatiči, peresa, gredi, ležaji, sklopke, zobniška in jermenska gonila.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Strojništvo · Snov · 4.3</span>
+          <h1>Strojni elementi</h1>
+          <p>Dimenzioniranje in izbira standardnih strojnih delov. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>izračuna vijak na nateg in pozna oznake trdnostnih razredov (8.8),</li>
+              <li>dimenzionira gred na torzijo in izbere kotalni ležaj,</li>
+              <li>izračuna prestavo in osnovne mere zobniškega gonila.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> izpitna pola 2 in ustni izpit. Dovoljena sta žepno računalo in strojniški priročnik.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Vijaki in gredi</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Gonila</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 1</span>
+            <h2>Vijaki in gredi</h2>
+            <p>Trdnostni razred, torzija.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Oznaka <strong>8.8</strong>: R_m = 8 · 100 = 800 N/mm², R_e = 0,8 · 800 = 640 N/mm². Vijak računamo na nateg z napetostnim prerezom A_s (M10: 58 mm², M12: 84,3 mm²).</p>
+            <div class="pazi"><strong>Gred:</strong> M_t = P/ω = 9550 · P[kW]/n [Nm]; τ = M_t/W_p ≤ τ_dop; d ≥ ∛(16 M_t / (π τ_dop)).</div>
+            <p>Ležaji: kotalni (kroglični, valjčni, stožčasti, igličasti) in drsni. Izbira po obremenitvi (dinamična nosilnost C) in vrtljajih.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Premer gredi</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gred prenaša 7,5 kW pri 300 min⁻¹, τ_dop = 40 N/mm². Premer?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »gred«, »torzija«.</p><ul class="kljucne"><li>„gred“</li><li>„torzija“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Torzijski moment.</p><div class="na-nalogi"><p>M_t = 9550 · 7,5/300 = 238,75 Nm = 238 750 Nmm.</p></div></li>
+              <li><p class="korak">Premer.</p><div class="na-nalogi"><p>d = ∛(16 · 238 750 / (π · 40)) ≈ 31,2 mm.</p></div></li>
+              <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>d = 32 mm (oslabitev z utorom → 35 mm).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 2</span>
+            <h2>Gonila</h2>
+            <p>Zobniki, jermeni, verige.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Zobnik:</strong> d = m · z, d_a = m (z + 2), d_f = m (z − 2,5), korak p = π m; osna razdalja a = (d₁ + d₂)/2. <strong>Prestava</strong> i = z₂/z₁ = n₁/n₂.</div>
+            <p>Vrste: čelni (ravni, poševni), stožčasti (osi se sekata), polžni (velika prestava, samozapornost), planetni. Jermeni: klinasti, zobati (brez zdrsa), ploščati. Verige za velike sile pri majhnih hitrostih.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Mere zobniškega para</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>m = 3 mm, z₁ = 20, z₂ = 60. Izračunaj premera, osno razdaljo in prestavo.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »modul«, »osna razdalja«.</p><ul class="kljucne"><li>„zobnik“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Razdelna premera.</p><div class="na-nalogi"><p>d₁ = 60 mm, d₂ = 180 mm.</p></div></li>
+              <li><p class="korak">Osna razdalja.</p><div class="na-nalogi"><p>a = (60 + 180)/2 = 120 mm.</p></div></li>
+              <li><p class="korak">Prestava.</p><div class="na-nalogi"><p>i = 60/20 = 3.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Premer gredi</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Mere zobniškega para</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Pri vijaku računaš s premerom namesto z napetostnim prerezom A_s.</li>
+              <li>Modul zobnika zamenjaš z razdaljo med zobmi.</li>
+              <li>Moč gredi brez ω (P = M·ω).</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>
