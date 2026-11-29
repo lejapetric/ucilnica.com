@@ -30,14 +30,16 @@ function prikazPole(pola, uporabnik, zNalogami) {
   return rezultat;
 }
 
-function filtriraj(pole, { predmet, raven, leto }) {
+// vrsta: "uradna" (prave pole RIC) ali "vadbena" (vaja za maturo); brez vrste vse
+function filtriraj(pole, { predmet, raven, leto, vrsta }) {
+  if (vrsta) pole = pole.filter((p) => p.vrsta === vrsta);
   if (predmet) pole = pole.filter((p) => p.predmet === predmet);
   if (raven) pole = pole.filter((p) => p.raven === raven);
   if (leto) pole = pole.filter((p) => String(p.leto) === String(leto));
   return pole;
 }
 
-// GET /api/matura?predmet=matematika&raven=osnovna&leto=2026&naloge=1
+// GET /api/matura?predmet=matematika&raven=osnovna&leto=2026&vrsta=uradna&naloge=1
 const maturaList = (req, res) => {
   const zNalogami = req.query.naloge === "1";
   const pole = filtriraj(razvrscene, req.query);
@@ -53,7 +55,7 @@ const maturaNaloge = (req, res) => {
     const odklenjena = lahkoVidiResitve(req.uporabnik, pola, javne);
     const vir = {
       id: pola.id, leto: pola.leto, rok: pola.rok, raven: pola.raven, stevilka: pola.stevilka,
-      izvedba: pola.izvedba, pdf: pola.pdf ?? null, vir: pola.vir,
+      izvedba: pola.izvedba, pdf: pola.pdf ?? null, vir: pola.vir, vrsta: pola.vrsta,
     };
     for (const naloga of pola.naloge ?? []) {
       if (izbrana && !poglavjaNaloge(naloga).some((p) => izbrana.has(p))) continue;
