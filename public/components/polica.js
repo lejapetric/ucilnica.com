@@ -171,19 +171,23 @@
   function vKnjigo(a, p, i) {
     a.classList.add("knjiga");
     var dolg = p.naslov.length > 19;
-    if (dolg) a.classList.add("knjiga--dolga");
     var sirina = p.sirina || (dolg ? 66 : i % 3 === 1 ? 64 : 58);
     a.dataset.sirina = sirina;
     a.dataset.ime = p.naslov;
     a.dataset.opis = p.opis || "";
     a.style.setProperty("--barva", p.barva);
     var visina = p.visina || VISINE[i % VISINE.length];
+    // dolg naslov ostane v eni vrstici: knjiga je višja, da gre ves naslov nanjo
+    var potrebna = dolzinaNaslova(p.naslov) + 120;
+    if (potrebna > visina) {
+      visina = Math.ceil(potrebna);
+      a.classList.add("knjiga--visoka");
+    }
     a.style.setProperty("--visina", visina + "px");
     // na telefonu knjige ležijo: dolžina hrbta kot delež širine police
     a.style.setProperty("--dolzina", (visina / 330).toFixed(3));
     a.style.setProperty("--sirina", sirina + "px");
     if (p.svetlost) a.style.setProperty("--svetlost", p.svetlost);
-    if (p.naslov.length > 13 && !dolg) a.style.setProperty("--velikost", "16px");
     a.setAttribute("aria-label", p.naslov + (p.opis ? ": " + p.opis : ""));
     a.appendChild(el("span", "knjiga-oznaka", p.oznaka || ""));
     a.appendChild(el("span", "knjiga-naslov", p.naslov));
@@ -193,6 +197,22 @@
     nalepka.setAttribute("aria-hidden", "true");
     a.appendChild(nalepka);
     return a;
+  }
+
+  // Dolžina naslova na hrbtu (px) pri pisavi 18px, velike črke, razmik 0.08em.
+  var platno = null;
+  function dolzinaNaslova(naslov) {
+    var besedilo = naslov.toUpperCase();
+    var razmik = besedilo.length * 0.08 * 18;
+    try {
+      platno = platno || document.createElement("canvas").getContext("2d");
+      platno.font = "700 18px 'Barlow Condensed', 'Arial Narrow', sans-serif";
+      var w = platno.measureText(besedilo).width;
+      // če Barlow še ni naložen, meri širša nadomestna pisava: vzemi manjšo od obeh ocen
+      return Math.min(w, besedilo.length * 0.62 * 18) + razmik;
+    } catch (e) {
+      return besedilo.length * 0.55 * 18 + razmik;
+    }
   }
 
   // Nova povezava-knjiga (za police, zgrajene iz drugih seznamov).
@@ -451,14 +471,16 @@
       vse.forEach(function (a, i) {
         var slug = predmetIz(a.getAttribute("href"));
         var naslov = besedilo(a, "h3");
+        var jeObvezni = obvezni.indexOf(a) >= 0;
         predmeti.push(vKnjigo(a, {
-          oznaka: obvezni.indexOf(a) >= 0 ? "Obvezni" : "",
+          oznaka: jeObvezni ? "Obvezni" : "",
+          sirina: jeObvezni ? 74 : 0,
+          visina: jeObvezni ? [356, 348, 362, 352][i % 4] : 0,
           naslov: naslov,
           znak: osnova(slug),
           opis: besedilo(a, "p"),
           barva: jePredmet(a) ? (BARVA[osnova(slug)] || "#2F55D4") : odtenek(BARVA[osnova(slug)] || "#2F55D4", i)
         }, i));
-        if (obvezni.length && a === obvezni[obvezni.length - 1]) predmeti.push(el("span", "polica-razmik"));
       });
       var ovoj = polica(predmeti, {
         namig: predmetna ? "Izberi predmet s police." : "Izberi poglavje.",
