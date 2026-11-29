@@ -9,7 +9,7 @@ from lib import svg, krivulja, tocka, mreza, MODRA, RDECA  # noqa: E402,F401
 PI_OZN = {-6: "−3π", -5: "−5π/2", -4: "−2π", -3: "−3π/2", -2: "−π", -1: "−π/2", 1: "π/2", 2: "π", 3: "3π/2", 4: "2π", 5: "5π/2", 6: "3π"}
 
 
-def trig_graf(funkcije, xr, yr, korak_pol=1, sirina=480, visina=210, prazen=False, opis="Graf funkcije"):
+def trig_graf(funkcije, xr, yr, korak_pol=1, sirina=480, visina=210, prazen=False, opis="Graf funkcije", risbe=None):
     """Koordinatni sistem z oznakami π/2 na abscisi. xr v enotah π/2, yr v enotah. funkcije: [(f, barva)], f(x) z x v radianih."""
     x0, x1 = xr
     y0, y1 = yr
@@ -32,6 +32,8 @@ def trig_graf(funkcije, xr, yr, korak_pol=1, sirina=480, visina=210, prazen=Fals
     if not prazen:
         for f, barva in funkcije:
             d.append(krivulja(X, Y, lambda t: f(t * math.pi / 2), x0, x1, barva, 600))
+    if risbe:
+        d.append(risbe(X, Y))
     return svg(sirina, visina, "".join(d), opis)
 
 
