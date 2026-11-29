@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regulacije, robotika in vzdrževanje — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Regulacije, robotika in vzdrževanje za poklicno maturo iz mehatronike: Krmiljenje in regulacija, regulacijska zanka, P, I, D, roboti, varnost, vzdrževanje.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Mehatronika · Snov · 4.6</span>
+          <h1>Regulacije, robotika in vzdrževanje</h1>
+          <p>Kako sistem sam drži želeno vrednost in kako delujejo industrijski roboti. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>loči odprto krmiljenje in zaprto regulacijsko zanko,</li>
+              <li>razloži P, PI in PID regulator in odziv sistema,</li>
+              <li>pozna zgradbo in vrste robotov, koordinatne sisteme, varnost in vrste vzdrževanja.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. del pole in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Regulacija</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Robotika in vzdrževanje</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 1</span>
+            <h2>Regulacija</h2>
+            <p>Regulacijska zanka, regulatorji.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Krmiljenje</strong>: odprta veriga, brez povratne informacije. <strong>Regulacija</strong>: zaprta zanka: merilni člen izmeri <strong>regulirano veličino</strong>, primerja jo z <strong>želeno vrednostjo</strong>, <strong>regulator</strong> iz pogreška določi <strong>postavno veličino</strong>.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Regulator</th><th>Učinek</th></tr></thead>
+                <tbody>
+                  <tr><td>P</td><td>hiter odziv, ostane pogrešek</td></tr>
+                  <tr><td>I</td><td>odpravi pogrešek, počasnejši, lahko niha</td></tr>
+                  <tr><td>D</td><td>odziv na hitrost spremembe, duši</td></tr>
+                  <tr><td>PID</td><td>kombinacija: hitro, natančno, stabilno</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Dvopoložajni regulator (termostat): vklop/izklop s histerezo.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Opiši regulacijsko zanko</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Opiši regulacijo temperature v peči.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »regulacijska zanka«.</p><ul class="kljucne"><li>„regulacija“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Regulirana veličina in senzor.</p><div class="na-nalogi"><p>Temperatura, termočlen ali Pt100.</p></div></li>
+              <li><p class="korak">Regulator in pogrešek.</p><div class="na-nalogi"><p>Želeno 200 °C, izmerjeno 190 °C, pogrešek 10 °C → PID.</p></div></li>
+              <li><p class="korak">Postavni člen.</p><div class="na-nalogi"><p>Moč grelca prek tiristorskega regulatorja.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 2</span>
+            <h2>Robotika in vzdrževanje</h2>
+            <p>Roboti, varnost, TPM.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Industrijski robot: manipulator (osi, zglobi), krmilnik, učna enota, prijemalo (mehansko, vakuumsko, magnetno). Vrste: <strong>zglobni</strong> (6 osi), <strong>SCARA</strong>, <strong>kartezični</strong>, <strong>delta</strong>; sodelujoči roboti (coboti).</p>
+            <p>Koordinatni sistemi: svetovni, bazni, orodja (TCP). Varnost: ograja, svetlobne zavese, varnostna stikala, zasilni izklop, zmanjšana hitrost pri učenju.</p>
+            <p>Vzdrževanje: <strong>korektivno</strong> (po okvari), <strong>preventivno</strong> (po intervalu), <strong>prediktivno</strong> (po stanju: vibracije, temperatura), TPM.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Načrtuj vzdrževanje</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako bi uvedel prediktivno vzdrževanje na ležaju motorja?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »vzdrževanje«, »prediktivno«.</p><ul class="kljucne"><li>„vzdrževanje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Merjena veličina.</p><div class="na-nalogi"><p>Vibracije in temperatura ležaja.</p></div></li>
+              <li><p class="korak">Meja in alarm.</p><div class="na-nalogi"><p>Trend nad mejo → nalog za zamenjavo.</p></div></li>
+              <li><p class="korak">Prednost.</p><div class="na-nalogi"><p>Zamenjava pred okvaro, brez nepotrebnih menjav.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Opiši regulacijsko zanko</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Načrtuj vzdrževanje</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Krmiljenje in regulacijo zamenjaš (regulacija ima povratno vezavo).</li>
+              <li>P regulator naj odpravi pogrešek v ustaljenem stanju (to naredi I del).</li>
+              <li>Robotsko celico vklopiš brez varnostne ograje.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

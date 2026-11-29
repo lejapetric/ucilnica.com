@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Električno in magnetno polje — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Električno in magnetno polje za poklicno maturo iz elektrotehnike: Kondenzator, kapacitivnost, magnetno polje toka, indukcija, tuljava, sila na vodnik.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Elektrotehnika · Snov · 4.2</span>
+          <h1>Električno in magnetno polje</h1>
+          <p>Polji, na katerih temeljijo kondenzatorji, tuljave, motorji in transformatorji. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>izračuna kapacitivnost, naboj in energijo kondenzatorja ter vezave kondenzatorjev,</li>
+              <li>opiše magnetno polje toka in silo na vodnik,</li>
+              <li>razloži zakon indukcije in samoindukcijo.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. del pole in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Električno polje in kondenzator</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Magnetno polje in indukcija</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 1</span>
+            <h2>Električno polje in kondenzator</h2>
+            <p>Q = C · U.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Kapacitivnost:</strong> C = Q/U = ε₀ εᵣ A / d; <strong>energija:</strong> W = ½ C U².</div>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Vezava</th><th>Kapacitivnost</th></tr></thead>
+                <tbody>
+                  <tr><td>vzporedna</td><td>C = C₁ + C₂</td></tr>
+                  <tr><td>zaporedna</td><td>1/C = 1/C₁ + 1/C₂ (isti naboj)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Polnjenje prek upora: časovna konstanta <strong>τ = R · C</strong>; po 5τ je kondenzator praktično poln.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Vezava kondenzatorjev</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>C₁ = 4 µF in C₂ = 12 µF zaporedno na 32 V. Izračunaj skupno C, naboj in napetost na C₁.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »zaporedno«, »naboj«.</p><ul class="kljucne"><li>„kondenzator“</li><li>„vezava“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Skupna kapacitivnost.</p><div class="na-nalogi"><p>C = 4·12/16 = 3 µF.</p></div></li>
+              <li><p class="korak">Naboj.</p><div class="na-nalogi"><p>Q = 3 µF · 32 V = 96 µC.</p></div></li>
+              <li><p class="korak">Napetost na C₁.</p><div class="na-nalogi"><p>U₁ = 96/4 = 24 V.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 2</span>
+            <h2>Magnetno polje in indukcija</h2>
+            <p>B, Φ, sila, inducirana napetost.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Okoli vodnika s tokom je magnetno polje (pravilo desne roke). Gostota <strong>B</strong> [T], fluks <strong>Φ = B · A</strong> [Wb]. Tuljava: H = N·I/l, B = µ₀ µᵣ H.</p>
+            <ul>
+              <li><strong>sila na vodnik</strong>: F = B · I · l (načelo motorja),</li>
+              <li><strong>zakon indukcije</strong>: u = −N · ΔΦ/Δt (načelo generatorja in transformatorja); Lenzovo pravilo: inducirani tok nasprotuje spremembi,</li>
+              <li><strong>induktivnost</strong>: L = N Φ / I [H]; energija W = ½ L I²; samoindukcija u = −L · Δi/Δt.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Inducirana napetost</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tuljava z 200 ovoji, fluks se v 0,02 s spremeni za 4 mWb. Inducirana napetost?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »inducirana napetost«, »sprememba fluksa«.</p><ul class="kljucne"><li>„indukcija“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Zapiši zakon.</p><div class="na-nalogi"><p>u = N ΔΦ/Δt.</p></div></li>
+              <li><p class="korak">Vstavi v osnovnih enotah.</p><div class="na-nalogi"><p>200 · 0,004 / 0,02.</p></div></li>
+              <li><p class="korak">Rezultat.</p><div class="na-nalogi"><p>u = 40 V.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Vezava kondenzatorjev</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Inducirana napetost</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Kondenzatorje vežeš kot upore (vzporedno se kapacitivnosti seštejejo).</li>
+              <li>Zamenjaš pravilo desne roke za smer polja in silo.</li>
+              <li>Pozabiš, da se inducira le pri spremembi fluksa.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

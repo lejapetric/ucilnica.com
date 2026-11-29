@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP naslavljanje, podomrežja in VLAN — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="IP naslavljanje, podomrežja in VLAN za poklicno maturo iz računalništva: IPv4, maska, CIDR, podomrežja, zasebni naslovi, NAT, IPv6, VLAN, varnost omrežij.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Računalništvo · Snov · 4.3</span>
+          <h1>IP naslavljanje, podomrežja in VLAN</h1>
+          <p>Najpogostejša računska naloga: razdelitev naslovnega prostora na podomrežja. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>izračuna omrežni in razpršeni naslov, število gostiteljev in obseg naslovov,</li>
+              <li>razdeli omrežje na podomrežja (tudi VLSM),</li>
+              <li>pozna IPv6 zapis, VLAN in osnovne varnostne ukrepe (ACL, VPN, segmentacija).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (naslavljanje) in ustni izpit.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> IPv4 in podomrežja</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> IPv6, VLAN in varnost</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 1</span>
+            <h2>IPv4 in podomrežja</h2>
+            <p>Maska, CIDR, izračun.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>IPv4: 32 bitov, 4 okteti. <strong>Maska</strong> loči omrežni in gostiteljski del: /24 = 255.255.255.0.</p>
+            <div class="pazi"><strong>Število gostiteljev:</strong> 2^(32 − n) − 2. <strong>Velikost bloka</strong> v zadnjem oktetu: 256 − vrednost maske.</div>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>CIDR</th><th>Maska</th><th>Gostiteljev</th></tr></thead>
+                <tbody>
+                  <tr><td>/24</td><td>255.255.255.0</td><td>254</td></tr>
+                  <tr><td>/25</td><td>.128</td><td>126</td></tr>
+                  <tr><td>/26</td><td>.192</td><td>62</td></tr>
+                  <tr><td>/27</td><td>.224</td><td>30</td></tr>
+                  <tr><td>/30</td><td>.252</td><td>2 (povezava med usmerjevalnikoma)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Zasebni naslovi: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; v internet prek <strong>NAT</strong>.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Izračunaj podomrežje</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Naslov 192.168.10.77/27. Omrežni, razpršeni naslov in obseg gostiteljev?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »omrežni naslov«, »broadcast«.</p><ul class="kljucne"><li>„IPv4“</li><li>„podomrežje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Velikost bloka.</p><div class="na-nalogi"><p>/27 → maska .224 → blok 32.</p></div></li>
+              <li><p class="korak">Omrežje.</p><div class="na-nalogi"><p>77 leži v bloku 64–95 → 192.168.10.64.</p></div></li>
+              <li><p class="korak">Razpršeni in obseg.</p><div class="na-nalogi"><p>192.168.10.95; gostitelji .65–.94 (30).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 2</span>
+            <h2>IPv6, VLAN in varnost</h2>
+            <p>Novejši naslovi in segmentacija.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>IPv6</strong>: 128 bitov, 8 skupin po 4 šestnajstiške števke: 2001:0db8:0000:0000:0000:ff00:0042:8329 → 2001:db8::ff00:42:8329 (vodilne ničle izpustiš, en sam :: za zaporedje ničel). Predpona običajno /64. Vrste: globalni unicast, link-local (fe80::), multicast.</p>
+            <p><strong>VLAN</strong> loči eno fizično stikalo na več logičnih omrežij (oddelki, gostje); trunk povezava prenaša več VLAN-ov (802.1Q); med VLAN-i usmerja usmerjevalnik.</p>
+            <p>Varnost: močna gesla, WPA3, posodobitve, ACL, požarni zid, VPN, segmentacija, varnostne kopije, zaščita pred zlonamerno kodo in lažnim predstavljanjem (phishing).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Skrajšaj IPv6</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skrajšaj 2001:0db8:0000:0000:0001:0000:0000:0001.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »skrajšaj«, »IPv6«.</p><ul class="kljucne"><li>„IPv6“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Odstrani vodilne ničle.</p><div class="na-nalogi"><p>2001:db8:0:0:1:0:0:1.</p></div></li>
+              <li><p class="korak">Najdaljše zaporedje ničel nadomesti s ::.</p><div class="na-nalogi"><p>Dve enako dolgi: izberi prvo.</p></div></li>
+              <li><p class="korak">Rezultat.</p><div class="na-nalogi"><p>2001:db8::1:0:0:1.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Izračunaj podomrežje</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Skrajšaj IPv6</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Pozabiš odšteti 2 naslova (omrežni in razpršeni).</li>
+              <li>Maska /26 = 255.255.255.192 (ne .128).</li>
+              <li>IPv6 skrajšaš z več kot enim ::.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>
