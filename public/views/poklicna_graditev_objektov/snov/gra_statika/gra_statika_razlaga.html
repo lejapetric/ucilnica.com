@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statika — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Statika za poklicno maturo iz graditve objektov: Sile in momenti, ravnotežje, podpore, reakcije, notranje sile, diagrami prečnih sil in momentov, obtežbe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Graditev objektov · Snov · 4.7</span>
+          <h1>Statika</h1>
+          <p>Statika izračuna sile, ki delujejo na nosilne konstrukcije. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>sestavi in razstavi sile ter izračuna momente,</li>
+              <li>izračuna reakcije prostoležečega nosilca in previsnega nosilca pri točkovni in enakomerni obtežbi,</li>
+              <li>nariše diagrame prečnih sil in upogibnih momentov ter določi največji moment.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (izračun nosilca). Dovoljena sta žepno računalo in geometrijsko orodje.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Reakcije</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Notranje sile</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.7 · 1</span>
+            <h2>Reakcije</h2>
+            <p>Ravnotežne enačbe.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Ravnotežje:</strong> ΣF_x = 0, ΣF_y = 0, ΣM = 0.</div>
+            <p>Podpore: nepomična (dve reakciji), pomična (ena), vpetje (dve reakciji in moment). Enakomerna obtežba q [kN/m] na dolžini l ima rezultanto Q = q · l v sredini.</p>
+            <p>Obtežbe: lastna teža, koristna (stanovanja 2 kN/m²), sneg, veter, potres.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Reakcije nosilca z enakomerno obtežbo</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prostoležeči nosilec l = 6 m, q = 10 kN/m. Reakcije in največji moment?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »reakcije«, »moment«.</p><ul class="kljucne"><li>„nosilec“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Rezultanta.</p><div class="na-nalogi"><p>Q = 60 kN v sredini.</p></div></li>
+              <li><p class="korak">Reakcije.</p><div class="na-nalogi"><p>A = B = 30 kN (simetrija).</p></div></li>
+              <li><p class="korak">Največji moment.</p><div class="na-nalogi"><p>M = q l²/8 = 10 · 36/8 = 45 kNm.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.7 · 2</span>
+            <h2>Notranje sile</h2>
+            <p>Prečne sile, momenti, diagrami.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Prečna sila</strong> V v prerezu = vsota navpičnih sil na eni strani prereza. <strong>Upogibni moment</strong> M = vsota momentov sil na eni strani.</p>
+            <ul>
+              <li>pri točkovni sili: diagram V se skokovito spremeni, M je lomljena črta,</li>
+              <li>pri enakomerni obtežbi: V linearno, M parabola,</li>
+              <li><strong>M_max je tam, kjer je V = 0</strong>,</li>
+              <li>previsni nosilec: največji moment v vpetju M = F · l (točkovna) ali q l²/2.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Moment točkovne sile</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prostoležeči nosilec 5 m, sila 20 kN na razdalji 2 m od A. Reakcije in M pod silo?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »točkovna sila«, »moment«.</p><ul class="kljucne"><li>„notranje sile“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Reakcija B.</p><div class="na-nalogi"><p>B · 5 = 20 · 2 → B = 8 kN.</p></div></li>
+              <li><p class="korak">Reakcija A.</p><div class="na-nalogi"><p>A = 12 kN.</p></div></li>
+              <li><p class="korak">Moment pod silo.</p><div class="na-nalogi"><p>M = A · 2 = 24 kNm.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Reakcije nosilca z enakomerno obtežbo</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Moment točkovne sile</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Enakomerno obtežbo ne nadomestiš z rezultanto na sredini.</li>
+              <li>Napačen predznak momentov.</li>
+              <li>Največji moment iščeš drugje kot tam, kjer je prečna sila nič.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

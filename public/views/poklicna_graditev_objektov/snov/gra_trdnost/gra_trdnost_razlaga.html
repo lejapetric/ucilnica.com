@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trdnost in dimenzioniranje — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Trdnost in dimenzioniranje za poklicno maturo iz graditve objektov: Napetosti, tlačni in natezni elementi, upogib, odpornostni moment, dimenzioniranje lesenih in jeklenih nosilcev, uklon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Graditev objektov · Snov · 4.8</span>
+          <h1>Trdnost in dimenzioniranje</h1>
+          <p>Iz notranjih sil izračunamo napetosti in izberemo prerez. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>izračuna normalne napetosti pri nategu in tlaku,</li>
+              <li>izračuna upogibne napetosti z odpornostnim momentom in dimenzionira nosilec,</li>
+              <li>pozna uklon tlačenih palic in lastnosti gradiv (les, jeklo, beton).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (dimenzioniranje). Dovoljena sta žepno računalo in geometrijsko orodje.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Napetosti</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Gradiva</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.8 · 1</span>
+            <h2>Napetosti</h2>
+            <p>Nateg, tlak, upogib.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Nateg/tlak:</strong> σ = N/A. <strong>Upogib:</strong> σ = M/W; pravokotnik W = b · h²/6; krog W = π d³/32.</div>
+            <p>Pogoj: σ ≤ σ_dop (ali f_d po Evrokodu). Les C24: f_m ≈ 24 MPa (karakteristična); jeklo S235: f_y = 235 MPa.</p>
+            <p><strong>Uklon</strong>: vitek tlačen steber se ukloni pred dosegom trdnosti; nevarnost raste z dolžino in podajnostjo podpor (uklonska dolžina).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Dimenzioniraj leseni tram</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tram M = 12 kNm, dopustna napetost 10 MPa, širina b = 12 cm. Potrebna višina?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »dimenzioniraj«, »odpornostni moment«.</p><ul class="kljucne"><li>„upogib“</li><li>„W“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Potreben W.</p><div class="na-nalogi"><p>W = M/σ = 12·10⁶ Nmm / 10 = 1,2·10⁶ mm³.</p></div></li>
+              <li><p class="korak">Višina.</p><div class="na-nalogi"><p>h = √(6W/b) = √(6 · 1,2·10⁶/120) ≈ 245 mm.</p></div></li>
+              <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>12/26 cm.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.8 · 2</span>
+            <h2>Gradiva</h2>
+            <p>Les, jeklo, beton.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Gradivo</th><th>Lastnosti</th><th>Uporaba</th></tr></thead>
+                <tbody>
+                  <tr><td>les</td><td>lahek, dober v nategu in tlaku vzdolž vlaken, gorljiv, vlaga</td><td>ostrešja, stropovi, lepljen lameliran les</td></tr>
+                  <tr><td>jeklo</td><td>velika trdnost, duktilno, korozija, požar</td><td>hale, mostovi, armatura</td></tr>
+                  <tr><td>beton</td><td>dober v tlaku, slab v nategu</td><td>z armaturo: AB konstrukcije</td></tr>
+                  <tr><td>opeka</td><td>tlak, toplotna akumulacija</td><td>nosilne stene</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Izberi gradivo</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za streho hale razpona 30 m izberi nosilno gradivo.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi gradivo«.</p><ul class="kljucne"><li>„gradiva“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Zahteve.</p><div class="na-nalogi"><p>Velik razpon, majhna teža.</p></div></li>
+              <li><p class="korak">Možnosti.</p><div class="na-nalogi"><p>Jeklena paličja ali lepljen lameliran les.</p></div></li>
+              <li><p class="korak">Utemelji.</p><div class="na-nalogi"><p>Velika nosilnost glede na težo, hitra montaža.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Dimenzioniraj leseni tram</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Izberi gradivo</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Odpornostni moment pravokotnika b·h²/6 zamenjaš z b²·h/6.</li>
+              <li>Enote: kNm v Nmm (× 10⁶).</li>
+              <li>Uklona vitkega stebra ne preveriš.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

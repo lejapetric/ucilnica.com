@@ -76,7 +76,7 @@ test("vrsta: prave pole RIC (uradna) in vadbene pole (vaja za maturo) sta ločen
 });
 
 test("leto 2021: predmaturitetni preizkus pred spomladanskim in jesenskim rokom", () => {
-  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2021", raven: "osnovna" } });
+  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2021", raven: "osnovna", vrsta: "vadbena" } });
   assert.deepEqual(body.map((p) => p.rok), ["predmaturitetni", "predmaturitetni", "spomladanski", "spomladanski", "jesenski", "jesenski"]);
 });
 

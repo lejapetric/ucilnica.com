@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podatkovne baze in SQL — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Podatkovne baze in SQL za poklicno maturo iz računalništva: ER model, relacijski model, ključi, normalizacija, SQL: SELECT, JOIN, GROUP BY, DML, DDL, NoSQL.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Računalništvo · Snov · 4.4</span>
+          <h1>Podatkovne baze in SQL</h1>
+          <p>Načrtovanje baze in poizvedbe SQL so stalni del 2. dela pole. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>nariše ER diagram z entitetami, atributi in povezavami (1:1, 1:N, M:N),</li>
+              <li>pretvori ER model v relacijske tabele s primarnimi in tujimi ključi ter normalizira do 3NF,</li>
+              <li>napiše poizvedbe SQL (SELECT, JOIN, GROUP BY, HAVING, INSERT, UPDATE, DELETE, CREATE TABLE) in pozna NoSQL.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (načrt baze, poizvedbe).</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Načrtovanje baze</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> SQL</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 1</span>
+            <h2>Načrtovanje baze</h2>
+            <p>ER, relacije, normalizacija.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Entiteta</strong> (dijak), <strong>atribut</strong> (ime), <strong>povezava</strong> (dijak – obiskuje – predmet). Kardinalnost 1:1, 1:N, M:N.</p>
+            <p>Pretvorba v tabele: vsaka entiteta tabela; 1:N → tuji ključ na strani N; <strong>M:N → vmesna tabela</strong> s tujima ključema.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Normalna oblika</th><th>Pogoj</th></tr></thead>
+                <tbody>
+                  <tr><td>1NF</td><td>atomarne vrednosti, brez ponavljajočih skupin</td></tr>
+                  <tr><td>2NF</td><td>1NF + vsi atributi odvisni od celega ključa</td></tr>
+                  <tr><td>3NF</td><td>2NF + ni tranzitivnih odvisnosti</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Integriteta: primarni ključ enoličen in ne NULL, tuji ključ kaže na obstoječi zapis.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Od ER do tabel</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dijak se lahko vpiše v več krožkov, krožek ima več dijakov. Zapiši tabele.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »relacijski model«, »M:N«.</p><ul class="kljucne"><li>„ER“</li><li>„M:N“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Entitete.</p><div class="na-nalogi"><p>Dijak(id, ime, priimek), Krozek(id, naziv).</p></div></li>
+              <li><p class="korak">Povezava M:N.</p><div class="na-nalogi"><p>Vmesna tabela Vpis(dijak_id, krozek_id, datum).</p></div></li>
+              <li><p class="korak">Ključi.</p><div class="na-nalogi"><p>PK v Vpis = (dijak_id, krozek_id), oba sta tudi FK.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 2</span>
+            <h2>SQL</h2>
+            <p>Poizvedbe in spremembe.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Ukaz</th><th>Primer</th></tr></thead>
+                <tbody>
+                  <tr><td>SELECT … WHERE … ORDER BY</td><td>SELECT ime FROM Dijak WHERE razred = '4A' ORDER BY priimek;</td></tr>
+                  <tr><td>JOIN</td><td>SELECT d.ime, k.naziv FROM Dijak d JOIN Vpis v ON d.id = v.dijak_id JOIN Krozek k ON k.id = v.krozek_id;</td></tr>
+                  <tr><td>agregati</td><td>COUNT, SUM, AVG, MIN, MAX</td></tr>
+                  <tr><td>GROUP BY … HAVING</td><td>SELECT razred, COUNT(*) FROM Dijak GROUP BY razred HAVING COUNT(*) > 25;</td></tr>
+                  <tr><td>DML</td><td>INSERT INTO …, UPDATE … SET … WHERE …, DELETE FROM … WHERE …</td></tr>
+                  <tr><td>DDL</td><td>CREATE TABLE, ALTER TABLE, DROP TABLE</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>NoSQL</strong>: dokumentne (MongoDB, JSON), ključ-vrednost (Redis), stolpčne, grafne baze; prilagodljiva shema, horizontalno skaliranje.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Poizvedba z združevanjem</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izpiši naziv vsakega krožka in število vpisanih dijakov, samo krožke z vsaj 10 dijaki.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »število«, »za vsak«, »vsaj«.</p><ul class="kljucne"><li>„SQL“</li><li>„GROUP BY“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Tabele in povezava.</p><div class="na-nalogi"><p>Krozek JOIN Vpis ON k.id = v.krozek_id.</p></div></li>
+              <li><p class="korak">Združevanje.</p><div class="na-nalogi"><p>GROUP BY k.naziv, COUNT(v.dijak_id).</p></div></li>
+              <li><p class="korak">Pogoj nad agregatom.</p><div class="na-nalogi"><p>HAVING COUNT(v.dijak_id) >= 10.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Od ER do tabel</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Poizvedba z združevanjem</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Povezavo M:N pustiš brez vmesne tabele.</li>
+              <li>WHERE namesto HAVING pri pogoju nad agregatom.</li>
+              <li>Pri JOIN pozabiš pogoj povezovanja.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

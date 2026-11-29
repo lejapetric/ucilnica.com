@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senzorji, aktuatorji, vodila in diagnostika — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Senzorji, aktuatorji, vodila in diagnostika za poklicno maturo iz avtomehatronike: Senzorji in aktuatorji, krmilnik, CAN, LIN, OBD, branje napak, osciloskop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Avtomehatronika · Snov · 4.7</span>
+          <h1>Senzorji, aktuatorji, vodila in diagnostika</h1>
+          <p>Sodobno vozilo vodijo krmilniki, povezani z vodili; serviser dela z diagnostiko. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>opiše delovanje pogostih senzorjev (Hall, induktivni, NTC, MAF, tlačni) in aktuatorjev,</li>
+              <li>razloži prenos podatkov po CAN in LIN,</li>
+              <li>zna izvesti diagnostiko: branje in brisanje napak, dejanske vrednosti, osciloskop.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> pola 1, pola 2 in ustni izpit ob diagnostičnem izpisu. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Senzorji in aktuatorji</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Vodila in diagnostika</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.7 · 1</span>
+            <h2>Senzorji in aktuatorji</h2>
+            <p>Vhodi in izhodi krmilnika.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Senzor</th><th>Načelo</th><th>Uporaba</th></tr></thead>
+                <tbody>
+                  <tr><td>induktivni</td><td>izmenična napetost ob zobnatem kolesu</td><td>vrtljaji ročične gredi, ABS (starejši)</td></tr>
+                  <tr><td>Hallov</td><td>digitalni signal ob magnetu</td><td>odmična gred, ABS</td></tr>
+                  <tr><td>NTC</td><td>upornost pada s temperaturo</td><td>temperatura hladilne tekočine, zraka</td></tr>
+                  <tr><td>MAF (vroča folija)</td><td>ohlajanje grelca</td><td>masa sesanega zraka</td></tr>
+                  <tr><td>piezo</td><td>napetost ob tlaku/vibraciji</td><td>senzor detonacij</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Aktuatorji: injektorji, elektromagnetni ventili, koračni motorji, releji, dušilna loputa. Krmilnik dela po načelu <strong>vhod – obdelava – izhod</strong> (EVA).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Preveri NTC senzor</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako preveriš senzor temperature hladilne tekočine?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »NTC«, »preveri senzor«.</p><ul class="kljucne"><li>„NTC“</li><li>„meritev“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Dejanska vrednost v diagnostiki.</p><div class="na-nalogi"><p>Hladen motor ≈ zunanja temperatura.</p></div></li>
+              <li><p class="korak">Meritev upornosti pri dveh temperaturah.</p><div class="na-nalogi"><p>20 °C ≈ 2,5 kΩ, 80 °C ≈ 0,3 kΩ (podatki proizvajalca).</p></div></li>
+              <li><p class="korak">Preveri vodnike in vtič.</p><div class="na-nalogi"><p>Padec napetosti, korozija.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.7 · 2</span>
+            <h2>Vodila in diagnostika</h2>
+            <p>CAN, LIN, OBD.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>CAN</strong> (Controller Area Network): dva prepletena vodnika CAN-H in CAN-L, diferenčni signal, zaključna upora 120 Ω (skupaj 60 Ω), hitrost do 500 kbit/s. <strong>LIN</strong>: en vodnik, počasen, za udobje (stikala, ogledala). <strong>FlexRay, Ethernet</strong>: hitri sistemi.</p>
+            <p><strong>OBD</strong> (On-Board Diagnosis): 16-polna vtičnica, standardizirane kode P0xxx (pogon), Cxxxx (podvozje), Bxxxx (karoserija), Uxxxx (omrežje). Postopek: odčitaj napake in zamrznjene podatke → preveri dejanske vrednosti → meritve (multimeter, osciloskop) → popravilo → brisanje → preizkusna vožnja.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Preveri CAN vodilo</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Več krmilnikov ne komunicira. Kako preveriš CAN vodilo?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »CAN«, »ni komunikacije«.</p><ul class="kljucne"><li>„CAN“</li><li>„meritev“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Upornost med CAN-H in CAN-L (vozilo izklopljeno).</p><div class="na-nalogi"><p>Pričakovano 60 Ω; 120 Ω = manjka zaključni upor.</p></div></li>
+              <li><p class="korak">Napetosti proti masi.</p><div class="na-nalogi"><p>CAN-H ≈ 2,6 V, CAN-L ≈ 2,4 V v mirovanju.</p></div></li>
+              <li><p class="korak">Osciloskop.</p><div class="na-nalogi"><p>Zrcalna signala; iskanje kratkega stika ali prekinitve.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Preveri NTC senzor</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Preveri CAN vodilo</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Kodo napake zamenjaš z okvarjenim delom (koda kaže na tokokrog).</li>
+              <li>Brišeš napake pred zapisom in preizkusno vožnjo.</li>
+              <li>CAN-High in CAN-Low zamenjaš pri meritvi.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

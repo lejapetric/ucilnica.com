@@ -25,6 +25,20 @@ NAVODILO = {
     ("visja", 1): "90 minut (del B 45 minut, del C 45 minut), 60 točk. Računalo ni dovoljeno.",
     ("visja", 2): "90 minut (del B 45 minut, del C 45 minut), 60 točk. Računalo je dovoljeno.",
 }
+# do leta 2020: ena pola za obe ravni (12 kratkih nalog, 80 točk), na višji ravni še pola 2 (4 naloge, 3. ali 4. izbirna)
+NAVODILO_DO_2020 = {
+    ("osnovna", 1): "120 minut, 12 kratkih nalog, 80 točk. Računalo je dovoljeno.",
+    ("visja", 1): "90 minut, 12 kratkih nalog, 80 točk. Računalo je dovoljeno.",
+    ("visja", 2): "90 minut, 4 strukturirane naloge, 40 točk. Prvi dve nalogi sta obvezni, med 3. in 4. izberete eno. Računalo je dovoljeno.",
+}
+
+
+def tocke_pole(leto, raven, st, naloge):
+    t = [n["tocke"] for n in naloge]
+    if leto <= 2020 and st == 2:
+        assert len(t) == 4, (leto, raven, st, len(t))
+        return t[0] + t[1] + max(t[2], t[3])
+    return sum(t)
 
 
 def main():
@@ -35,16 +49,18 @@ def main():
         r = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(r)
         for raven, st, naloge in r.POLE:
-            tocke = sum(n["tocke"] for n in naloge)
-            assert tocke == 60, (r.LETO, r.ROK, raven, st, tocke)
+            tocke = tocke_pole(r.LETO, raven, st, naloge)
+            assert tocke == (60 if r.LETO > 2020 else (80 if st == 1 else 40)), (r.LETO, r.ROK, raven, st, tocke)
             vzor = vadbene.get(f"matematika-{raven}-{r.LETO}-{r.ROK}-{st}", {})  # povezave na PDF RIC
             ime = "osnovna" if raven == "osnovna" else "višja"
             pole.append({
                 "id": f"ric-matematika-{raven}-{r.LETO}-{r.ROK}-{st}",
                 "predmet": "matematika", "raven": raven, "leto": r.LETO, "rok": r.ROK, "stevilka": st,
                 "naslov": f"Matematika, {ime} raven, {r.ROK} rok {r.LETO}, izpitna pola {st}",
-                "navodilo": NAVODILO[(raven, st)],
-                "pdf": vzor.get("pdf"), "ocenjevanje": vzor.get("ocenjevanje"),
+                "navodilo": (NAVODILO if r.LETO > 2020 else NAVODILO_DO_2020)[(raven, st)],
+                # povezave iz vadbene pole istega roka, sicer iz slovarja RIC v datoteki roka
+                "pdf": vzor.get("pdf") or getattr(r, "RIC", {}).get(f"{raven}{st}"),
+                "ocenjevanje": vzor.get("ocenjevanje") or getattr(r, "RIC", {}).get("ocenjevanje"),
                 "vir": VIR.format(rok=r.ROK, leto=r.LETO, raven=ime, st=st),
                 "naloge": json.loads(json.dumps(naloge)),
             })

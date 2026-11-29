@@ -95,3 +95,44 @@ def lok(cx, cy, r, a1, a2):
     x2, y2 = cx + r * math.cos(math.radians(a2)), cy - r * math.sin(math.radians(a2))
     velik = 1 if (a2 - a1) % 360 > 180 else 0
     return f'<path d="M{x1:.1f},{y1:.1f} A{r},{r} 0 {velik} 0 {x2:.1f},{y2:.1f}" fill="none" stroke="currentColor"/>'
+
+
+def puscica(X, Y, x1, y1, x2, y2, napis="", nx=None, ny=None, barva=MODRA, crtkano=False):
+    """Vektor od (x1, y1) do (x2, y2) v koordinatah mreže, z ostjo in oznako pri (nx, ny)."""
+    a, b, c, d = X(x1), Y(y1), X(x2), Y(y2)
+    kot = math.atan2(d - b, c - a)
+    k1 = (c - 9 * math.cos(kot - 0.4), d - 9 * math.sin(kot - 0.4))
+    k2 = (c - 9 * math.cos(kot + 0.4), d - 9 * math.sin(kot + 0.4))
+    dash = ' stroke-dasharray="5 4"' if crtkano else ""
+    t = (f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{c:.1f}" y2="{d:.1f}" stroke="{barva}" stroke-width="2"{dash}/>'
+         f'<polygon points="{c:.1f},{d:.1f} {k1[0]:.1f},{k1[1]:.1f} {k2[0]:.1f},{k2[1]:.1f}" fill="{barva}"/>')
+    if napis:
+        t += f'<text x="{X(nx):.1f}" y="{Y(ny):.1f}" font-size="13" font-style="italic" fill="currentColor">{napis}</text>'
+    return t
+
+
+def kot_lok(c, p1, p2, r=18):
+    """Lok kota z vrhom c med poltrakoma proti p1 in p2 (koordinate slike, os y navzdol), manjši od 180°."""
+    a1 = math.degrees(math.atan2(c[1] - p1[1], p1[0] - c[0]))
+    a2 = math.degrees(math.atan2(c[1] - p2[1], p2[0] - c[0]))
+    if (a2 - a1) % 360 > 180:
+        a1, a2 = a2, a1
+    return lok(c[0], c[1], r, a1, a2)
+
+
+def stevilska_premica(intervali, od=-3, do=7, sirina=360):
+    """Številska premica; intervali: [(a, b, zaprt_a, zaprt_b, barva)], a ali b je lahko None (neskončno)."""
+    L, R, y = 20, sirina - 20, 30
+    X = lambda x: L + (x - od) / (do - od) * (R - L)
+    d = [f'<line x1="{L - 10}" y1="{y}" x2="{R + 10}" y2="{y}" stroke="currentColor"/>']
+    for i in range(od, do + 1):
+        d.append(f'<line x1="{X(i):.1f}" y1="{y - 4}" x2="{X(i):.1f}" y2="{y + 4}" stroke="currentColor"/>'
+                 f'<text x="{X(i):.1f}" y="{y + 18}" font-size="11" text-anchor="middle" fill="currentColor">{str(i).replace("-", "−")}</text>')
+    for a, b, za, zb, barva in intervali:
+        xa = (X(a) + (0 if za else 4)) if a is not None else L - 10
+        xb = (X(b) - (0 if zb else 4)) if b is not None else R + 10
+        d.append(f'<line x1="{xa:.1f}" y1="{y}" x2="{xb:.1f}" y2="{y}" stroke="{barva}" stroke-width="4"/>')
+        for v, z in ((a, za), (b, zb)):
+            if v is not None:
+                d.append(f'<circle cx="{X(v):.1f}" cy="{y}" r="4" fill="{barva if z else "none"}" stroke="{barva}" stroke-width="2"/>')
+    return svg(sirina, 50, "".join(d), "Številska premica")

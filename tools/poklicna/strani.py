@@ -224,11 +224,17 @@ def zgradi(slug, cfg):
           <h3>Kako poteka izpit?</h3>{izpit}
         </div>
 """
-    telo += sekcija("Kje začeti", "Snov, naloge za vajo in matura.", '          <div class="two-col">\n'
-                    + povezava(f"/views/{slug}/snov/snov.html", "Snov", f"{n} poglavij z razlagami, tipi nalog in primeri")
-                    + povezava(f"/views/{slug}/naloge/naloge.html", "Naloge", "Naloge za vajo po snovi in težavnosti")
-                    + povezava(f"/views/{slug}/matura/matura.html", "Matura", "Pole z rešitvami in maturitetne naloge po snovi")
-                    + "          </div>\n")
+    if cfg.get("samo_snov"):
+        telo += sekcija("Kje začeti", "Snov z razlagami po katalogu. Naloge za vajo in pole pridejo kmalu.", '          <div class="two-col">\n'
+                        + povezava(f"/views/{slug}/snov/snov.html", "Snov", f"{n} poglavij z razlagami, tipi nalog in primeri")
+                        + povezava(cfg["katalog"][1], "Izpitni katalog", "Uradni katalog in pretekle pole na strani RIC")
+                        + "          </div>\n")
+    else:
+        telo += sekcija("Kje začeti", "Snov, naloge za vajo in matura.", '          <div class="two-col">\n'
+                        + povezava(f"/views/{slug}/snov/snov.html", "Snov", f"{n} poglavij z razlagami, tipi nalog in primeri")
+                        + povezava(f"/views/{slug}/naloge/naloge.html", "Naloge", "Naloge za vajo po snovi in težavnosti")
+                        + povezava(f"/views/{slug}/matura/matura.html", "Matura", "Pole z rešitvami in maturitetne naloge po snovi")
+                        + "          </div>\n")
     telo += sekcija("Poglavja", f"{n} poglavij po predmetnem izpitnem katalogu za poklicno maturo.", seznam_poglavij(slug))
     telo += f"""
         <div class="note-band">
@@ -246,6 +252,8 @@ def zgradi(slug, cfg):
     telo += sekcija("Sklopi", "Poglavja, razvrščena po vsebinskih sklopih kataloga.", kartice_sklopov(slug, cfg))
     telo += sekcija("Vsa poglavja", "Po vrsti, kot si sledijo v katalogu.", seznam_poglavij(slug))
     stran(f"views/{slug}/snov/snov.html", f"{ime}: pregled snovi (poklicna matura)", cfg["opis"], telo)
+    if cfg.get("samo_snov"):
+        return
 
     # naloge za vajo
     telo = glava(f"{eyebrow} · Naloge", "Naloge za vajo",
@@ -404,34 +412,12 @@ def leta_pol(slug):
     return sorted({p["leto"] for p in json.load(open(pot, encoding="utf-8"))}, reverse=True)
 
 
-def meni(slug, cfg):
-    ime = cfg["ime"]
-    snov = "".join(f'\n          <a href="{url_snovi(slug, p["slug"])}">{p["naslov"]}</a>' for p in poglavja(slug))
+def meni_ostalo(slug):
+    """Naloge in matura v meniju (predmeti s samo snovjo jih nimajo)."""
     naloge = "".join(f'\n          <a href="/views/{slug}/naloge/naloge.html?snov={p["slug"]}">{p["naslov"]}</a>' for p in poglavja(slug))
     leta = "".join(f'\n              <a href="/views/{slug}/matura/pole/leto.html?leto={l}">Matura {l}</a>' for l in leta_pol(slug))
     po_snovi = "".join(f'\n              <a href="/views/{slug}/matura/po_snovi/naloge.html?poglavje={p["slug"]}">{p["naslov"]}</a>' for p in poglavja(slug))
-    return f"""
-  <div class="nav-group">
-    <div class="nav-group-header">
-      <a href="/views/{slug}/{slug}.html" class="nav-group-title">
-        <span class="label">{ime}</span>
-      </a>
-      <button class="dropdown-toggle" data-target="{slug}-sub" aria-label="Razširi: {ime.lower()}">
-        {PUSCICA[16]}
-      </button>
-    </div>
-
-    <div class="nav-sub" id="{slug}-sub">
-      <div class="nav-sub-group">
-        <div class="nav-sub-header">
-          <a href="/views/{slug}/snov/snov.html" class="label">Snov</a>
-          <button class="dropdown-toggle" data-target="{slug}-snov" aria-label="Razširi snov">{PUSCICA[14]}</button>
-        </div>
-        <div class="nav-sub-list" id="{slug}-snov">{snov}
-        </div>
-      </div>
-
-      <div class="nav-sub-group">
+    return f"""      <div class="nav-sub-group">
         <div class="nav-sub-header">
           <a href="/views/{slug}/naloge/naloge.html" class="label">Naloge</a>
           <button class="dropdown-toggle" data-target="{slug}-naloge" aria-label="Razširi naloge">{PUSCICA[14]}</button>
@@ -464,7 +450,35 @@ def meni(slug, cfg):
           </div>
         </div>
       </div>
+"""
+
+
+def meni(slug, cfg):
+    ime = cfg["ime"]
+    ostalo = "" if cfg.get("samo_snov") else meni_ostalo(slug)
+    snov = "".join(f'\n          <a href="{url_snovi(slug, p["slug"])}">{p["naslov"]}</a>' for p in poglavja(slug))
+    return f"""
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/{slug}/{slug}.html" class="nav-group-title">
+        <span class="label">{ime}</span>
+      </a>
+      <button class="dropdown-toggle" data-target="{slug}-sub" aria-label="Razširi: {ime.lower()}">
+        {PUSCICA[16]}
+      </button>
     </div>
+
+    <div class="nav-sub" id="{slug}-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/{slug}/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="{slug}-snov" aria-label="Razširi snov">{PUSCICA[14]}</button>
+        </div>
+        <div class="nav-sub-list" id="{slug}-snov">{snov}
+        </div>
+      </div>
+
+{ostalo}    </div>
   </div>
 """
 
@@ -476,8 +490,17 @@ def zamenjaj_med(pot, zacetek, konec, vsebina):
         f.write(s[:i] + vsebina + s[j:])
 
 
-# vrstni red: obvezni predmet, tretji predmet (matematika ali angleščina), drugi (strokovni) predmet
-VRSTNI_RED = ["poklicna_slovenscina", "poklicna_matematika", "poklicna_anglescina", "poklicna_kemija"]
+from predmeti_pm import vsi  # noqa: E402
+
+# predmeti, ki imajo zaenkrat samo snov (brez nalog in pol)
+for _slug, _cfg, _ in vsi():
+    PREDMETI[_slug] = dict(_cfg, samo_snov=True)
+
+# vrstni red: prvi predmet, tretji predmet (matematika ali angleščina), drugi (strokovni) predmeti po abecedi
+PRVI = ["poklicna_slovenscina", "poklicna_italijanscina", "poklicna_madzarscina"]
+TRETJI = ["poklicna_matematika", "poklicna_anglescina"]
+VRSTNI_RED = ([s for s in PRVI if s in PREDMETI] + TRETJI
+              + sorted((s for s in PREDMETI if s not in PRVI + TRETJI), key=lambda s: PREDMETI[s]["ime"].replace("Ž", "Zz")))
 
 KARTICE = {
     "poklicna_slovenscina": "Razčlemba neumetnostnega besedila, tvorba krajšega besedila, jezik, interpretacija in literarnozgodovinski sklopi.",
@@ -485,6 +508,7 @@ KARTICE = {
     "poklicna_anglescina": "Tretji predmet namesto matematike: bralno in slušno razumevanje, pisni sestavki, jezik, ustni izpit s strokovnimi temami.",
     "poklicna_kemija": "Drugi predmet za kemijske tehnike: splošna, anorganska, fizikalna in organska kemija ter kemijsko računstvo.",
 }
+KARTICE.update({s: c["kartica"] for s, c in PREDMETI.items() if "kartica" in c})
 
 
 def naslovnica():
@@ -495,7 +519,7 @@ def naslovnica():
                         <span class="chapter-num">{n} poglavij</span>
                         <h3>{PREDMETI[slug]["ime"]}</h3>
                         <p>{KARTICE[slug]}</p>
-                        <div class="chapter-meta"><span>Snov, naloge, matura</span><span class="arrow">→</span></div>
+                        <div class="chapter-meta"><span>{"Snov" if PREDMETI[slug].get("samo_snov") else "Snov, naloge, matura"}</span><span class="arrow">→</span></div>
                     </a>
 """
     zamenjaj_med(os.path.join(PUBLIC, "index.html"), "<!-- POKLICNA MATURA: PREDMETI -->\n", "                    <!-- /POKLICNA MATURA: PREDMETI -->", kartice)
@@ -507,4 +531,9 @@ if __name__ == "__main__":
     zamenjaj_med(os.path.join(PUBLIC, "components", "sidebar.html"), "<!-- POKLICNA MATURA -->\n", "  <!-- /POKLICNA MATURA -->",
                  "".join(meni(s, PREDMETI[s]) for s in VRSTNI_RED) + "\n")
     naslovnica()
+    samo_snov = [(s, c) for s, c in PREDMETI.items() if c.get("samo_snov")]
+    zamenjaj_med(os.path.join(PUBLIC, "components", "tema.js"), "/* PM_OSNOVA */\n", "    /* /PM_OSNOVA */",
+                 "".join(f'    {s.removeprefix("poklicna_")}: "{c["osnova"]}",\n' for s, c in samo_snov if c["osnova"] != s.removeprefix("poklicna_")))
+    zamenjaj_med(os.path.join(PUBLIC, "components", "priprava.js"), "// PM_IMENA (zapiše tools/poklicna/strani.py)\n", "  // /PM_IMENA",
+                 "".join(f'  {s}: "{c["ime"]}",\n' for s, c in samo_snov))
     print("ok")
