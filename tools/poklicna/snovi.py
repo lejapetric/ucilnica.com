@@ -61,6 +61,19 @@ SNOVI = {
     (4, "biomolekule_pm", "Ogljikovi hidrati, lipidi in dušikove spojine", "Monosaharidi, disaharidi, polisaharidi, maščobe, milo, amini, aminokisline, beljakovine."),
     (4, "polimeri_pm", "Polimeri", "Monomer in polimer, adicijska in kondenzacijska polimerizacija, uporaba in okolje."),
   ],
+  "poklicna_anglescina": [
+    (1, "izpit_pm_anglescina", "Izpit iz angleščine na poklicni maturi", "Tri izpitne pole in ustni izpit, točke, čas, slovar, merila za pisanje in govorjenje."),
+    (1, "bralno_razumevanje_pm", "Bralno razumevanje", "Izpitna pola 1: strategije branja, kratki odgovori, izbirni tip, povezovanje in vstavljanje."),
+    (1, "slusno_razumevanje_pm", "Slušno razumevanje", "Izpitna pola 2: priprava na poslušanje, tipi nalog, zapisovanje ključnih informacij."),
+    (2, "krajsi_sestavek_pm", "Krajši pisni sestavek (50–70 besed)", "Kratko e-sporočilo, sporočilo, obvestilo, vabilo, razglednica in odgovor na oglas."),
+    (2, "daljsi_sestavek_pm", "Daljši pisni sestavek (150–180 besed)", "Formalno in neformalno pismo, članek, poročilo in esej; zgradba, vezljivost, merila."),
+    (3, "glagolski_casi_pm", "Glagolski časi in modalni glagoli", "Sedanjost, preteklost, prihodnost, present perfect, modalni glagoli in glagolski vzorci."),
+    (3, "pogojniki_trpnik_pm", "Pogojniki, trpnik in poročani govor", "Štirje pogojniki, želje, trpnik v vseh časih, poročani govor in vprašanja."),
+    (3, "besedne_vrste_pm", "Členi, predlogi, pridevniki in vprašanja", "Členi, predlogi, oziralni odvisniki, primerjava, too in enough, vprašanja in vprašalni dodatki."),
+    (3, "besedisce_pm", "Besedišče in besedotvorje", "Besede po tematskih področjih, pripone, predpone, frazni glagoli in kolokacije."),
+    (4, "ustni_izpit_pm", "Ustni izpit in splošne teme", "Izpitni listek, pogovor ob iztočnici in sliki, predstavitev teme, splošne teme kataloga."),
+    (4, "strokovna_anglescina_pm", "Angleščina stroke in poslovna komunikacija", "Strokovno izrazoslovje, poslovna komunikacija, IKT, okolje, varnost pri delu, znanost in tehnologija."),
+  ],
 }
 
 if __name__ == "__main__":

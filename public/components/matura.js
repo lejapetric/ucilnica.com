@@ -71,6 +71,12 @@ const SKLOPI_PREDMETA = {
     3: "Fizikalna kemija",
     4: "Organska kemija",
   },
+  poklicna_anglescina: {
+    1: "Izpit ter bralno in slušno razumevanje",
+    2: "Pisno sporočanje (izpitna pola 3)",
+    3: "Jezik",
+    4: "Ustni izpit",
+  },
   anglescina: {
     1: "Poznavanje in raba jezika",
     2: "Bralno in slušno razumevanje",

@@ -14,7 +14,7 @@ const PREDMETI = {
   francoscina: "Francoščina", italijanscina: "Italijanščina", spanscina: "Španščina",
   psihologija: "Psihologija", sociologija: "Sociologija", filozofija: "Filozofija",
   ekonomija: "Ekonomija", glasba: "Glasba", umetnostna_zgodovina: "Umetnostna zgodovina",
-  poklicna_matematika: "Matematika", poklicna_slovenscina: "Slovenščina", poklicna_kemija: "Kemija",
+  poklicna_matematika: "Matematika", poklicna_slovenscina: "Slovenščina", poklicna_anglescina: "Angleščina", poklicna_kemija: "Kemija",
 };
 const imePredmeta = (p) => PREDMETI[p] ?? p.replaceAll("_", " ");
 const opisIzpita = (i) => i.opis ?? imePredmeta(i.predmet);
