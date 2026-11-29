@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import ctrl from "../api/controllers/matura.js";
 
 // Ti testi preverjajo pravila zaklepa, zato ga vklopimo (privzeto je začasno izklopljen).
@@ -42,14 +43,36 @@ test("zadnja rešena pola je odklenjena za vse, seznam ne vsebuje rešitev", () 
 });
 
 test("pole leta: spomladanski rok pred jesenskim, z nalogami samo na zahtevo", () => {
-  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2025", raven: "osnovna", naloge: "1" } });
+  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2025", raven: "osnovna", vrsta: "vadbena", naloge: "1" } });
   assert.deepEqual(body.map((p) => p.rok), ["spomladanski", "spomladanski", "jesenski", "jesenski"]);
   assert.deepEqual(body.map((p) => p.stevilka), [1, 2, 1, 2]);
   assert.ok(body.every((p) => p.leto === 2025 && Array.isArray(p.naloge)));
   assert.equal(body[0].naloge[0].razlaga, undefined); // gost, starejša pola
 
-  const zadnje = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2026", raven: "osnovna", naloge: "1" } }).body;
+  const zadnje = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2026", raven: "osnovna", vrsta: "vadbena", naloge: "1" } }).body;
   assert.ok(zadnje.length > 0 && zadnje.every((p) => p.naloge[0].razlaga)); // gost, zadnji rešeni rok
+});
+
+test("vrsta: prave pole RIC (uradna) in vadbene pole (vaja za maturo) sta ločeni", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "matematika", vrsta: "uradna" } }).body;
+  const vadbene = poklici(ctrl.maturaList, { query: { predmet: "matematika", vrsta: "vadbena" } }).body;
+  assert.ok(vadbene.length > 0);
+  // Veja production nima pravih pol (api/data/uradne/), dokler dovoljenje RIC ni podpisano:
+  // takrat API ne sme vrniti nobene prave pole ali naloge.
+  if (!existsSync(new URL("../api/data/uradne/", import.meta.url))) {
+    assert.equal(uradne.length, 0);
+    assert.equal(poklici(ctrl.maturaNaloge, { query: { predmet: "matematika", vrsta: "uradna" } }).body.length, 0);
+    assert.ok(vadbene.every((p) => p.vrsta === "vadbena" && !p.id.startsWith("ric-")));
+    return;
+  }
+  assert.ok(uradne.length > 0);
+  assert.ok(uradne.every((p) => p.vrsta === "uradna" && p.id.startsWith("ric-")));
+  assert.ok(vadbene.every((p) => p.vrsta === "vadbena" && !p.id.startsWith("ric-")));
+  // zadnja rešena prava pola je javna tudi, ko obstaja vadbena pola istega roka
+  const zadnja = poklici(ctrl.maturaReadOne, { params: { maturaId: uradne[0].id } }).body;
+  assert.equal(zadnja.odklenjena, true);
+  const naloge = poklici(ctrl.maturaNaloge, { query: { predmet: "matematika", vrsta: "uradna" } }).body;
+  assert.ok(naloge.length > 0 && naloge.every((n) => n.pola.vrsta === "uradna"));
 });
 
 test("leto 2021: predmaturitetni preizkus pred spomladanskim in jesenskim rokom", () => {

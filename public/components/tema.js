@@ -71,8 +71,7 @@
   }
   if (matura) shrani("ucilnica-matura", matura);
   else matura = preberi("ucilnica-matura");
-  // Produkcija: samo splošna matura (gimnazija), poklicne mature še ni na strani.
-  html.dataset.matura = "splosna";
+  html.dataset.matura = matura === "poklicna" ? "poklicna" : "splosna";
 
   // Videz »Tabla in polica« (preizkus): privzeto vklopljen. Primerjava s
   // starim videzom: ?videz=osnovni (izbira se zapomni), nazaj z ?videz=tabla.

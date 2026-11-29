@@ -14,7 +14,7 @@ const PREDMETI = {
   francoscina: "Francoščina", italijanscina: "Italijanščina", spanscina: "Španščina",
   psihologija: "Psihologija", sociologija: "Sociologija", filozofija: "Filozofija",
   ekonomija: "Ekonomija", glasba: "Glasba", umetnostna_zgodovina: "Umetnostna zgodovina",
-  poklicna_matematika: "Matematika", poklicna_slovenscina: "Slovenščina", poklicna_kemija: "Kemija",
+  poklicna_matematika: "Matematika", poklicna_slovenscina: "Slovenščina", poklicna_anglescina: "Angleščina", poklicna_kemija: "Kemija",
 };
 const imePredmeta = (p) => PREDMETI[p] ?? p.replaceAll("_", " ");
 const opisIzpita = (i) => i.opis ?? imePredmeta(i.predmet);
@@ -460,6 +460,7 @@ function obrazecNastavitev({ predmeti, izbrani, tempo, rok, datumMature, priporo
 
   const skupine = [
     ["Splošna matura", predmeti.filter((p) => !p.startsWith("poklicna_"))],
+    ["Poklicna matura", predmeti.filter((p) => p.startsWith("poklicna_"))],
   ].filter(([, s]) => s.length);
   for (const [ime, seznam] of skupine) {
     const skupina = el("fieldset", "priprava-predmeti");
