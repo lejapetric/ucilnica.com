@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algoritmi in programiranje — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Algoritmi in programiranje za poklicno maturo iz računalništva: Diagram poteka, spremenljivke, pogoji, zanke, funkcije, tabele, iskanje in urejanje, OOP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Računalništvo · Snov · 4.5</span>
+          <h1>Algoritmi in programiranje</h1>
+          <p>Branje in pisanje kode ter algoritmično razmišljanje. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>zapiše algoritem z diagramom poteka ali psevdokodo,</li>
+              <li>uporablja spremenljivke, pogojne stavke, zanke, funkcije in tabele,</li>
+              <li>pozna linearno in dvojiško iskanje, urejanje ter osnove objektnega programiranja (razred, objekt, dedovanje).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (sledenje kodi, dopolnjevanje, pisanje) in ustni izpit.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Osnove programiranja</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Objektno programiranje</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.5 · 1</span>
+            <h2>Osnove programiranja</h2>
+            <p>Kontrolne strukture in funkcije.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Struktura</th><th>Primer (Python)</th></tr></thead>
+                <tbody>
+                  <tr><td>pogoj</td><td>if x > 0: … elif x == 0: … else: …</td></tr>
+                  <tr><td>zanka s štetjem</td><td>for i in range(1, 11):</td></tr>
+                  <tr><td>zanka s pogojem</td><td>while vsota < 100:</td></tr>
+                  <tr><td>funkcija</td><td>def ploscina(a, b): return a * b</td></tr>
+                  <tr><td>seznam (tabela)</td><td>t = [3, 7, 1]; t[0] je prvi element</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Sledenje kodi</strong>: tabela vrednosti spremenljivk po vsakem koraku. Iskanje: <strong>linearno</strong> O(n), <strong>dvojiško</strong> O(log n) na urejeni tabeli. Urejanje: mehurčno, z vstavljanjem, izbiranjem O(n²), quicksort/mergesort O(n log n).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Sledi kodi</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kaj izpiše: s = 0; for i in range(1, 6): if i % 2 == 1: s += i; print(s)?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »kaj izpiše«, »sledenje«.</p><ul class="kljucne"><li>„zanka“</li><li>„pogoj“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vrednosti i.</p><div class="na-nalogi"><p>1, 2, 3, 4, 5.</p></div></li>
+              <li><p class="korak">Liha i prištej.</p><div class="na-nalogi"><p>s = 1 + 3 + 5.</p></div></li>
+              <li><p class="korak">Izpis.</p><div class="na-nalogi"><p>9.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.5 · 2</span>
+            <h2>Objektno programiranje</h2>
+            <p>Razred, objekt, enkapsulacija, dedovanje, polimorfizem.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Razred</strong> je načrt (lastnosti in metode), <strong>objekt</strong> je primerek razreda. Načela:</p>
+            <ul>
+              <li><strong>enkapsulacija</strong>: podatki so skriti (private), dostop prek metod (get/set),</li>
+              <li><strong>dedovanje</strong>: podrazred prevzame lastnosti nadrazreda (Avto extends Vozilo),</li>
+              <li><strong>polimorfizem</strong>: ista metoda se v podrazredih obnaša različno (prekrivanje),</li>
+              <li><strong>konstruktor</strong> ustvari in inicializira objekt.</li>
+            </ul>
+            <p>Primer: razred Racun z atributom stanje in metodama polog(znesek) ter dvig(znesek), ki preveri, ali je stanja dovolj.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Načrtuj razred</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši razred Pravokotnik z atributoma a, b in metodo ploscina.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »razred«, »metoda«.</p><ul class="kljucne"><li>„OOP“</li><li>„razred“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Konstruktor.</p><div class="na-nalogi"><p>def __init__(self, a, b): self.a = a; self.b = b</p></div></li>
+              <li><p class="korak">Metoda.</p><div class="na-nalogi"><p>def ploscina(self): return self.a * self.b</p></div></li>
+              <li><p class="korak">Uporaba.</p><div class="na-nalogi"><p>p = Pravokotnik(3, 4); p.ploscina() → 12.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Sledi kodi</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Načrtuj razred</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Zanka teče eno ponovitev preveč (indeksi od 0).</li>
+              <li>Dvojiško iskanje na neurejeni tabeli.</li>
+              <li>Razred in objekt zamenjana.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

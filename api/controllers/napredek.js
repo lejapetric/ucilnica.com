@@ -16,7 +16,9 @@ export function opis(z) {
   if (vir === "matura") {
     const m = maturitetne.get(z.naloga);
     if (!m) return { vir, predmet: z.predmet, poglavja: z.poglavja?.length ? z.poglavja : [z.poglavje] };
-    return { vir, predmet: m.pola.predmet, poglavja: [m.naloga.poglavje ?? []].flat() };
+    // Naloge pravih pol RIC se shranijo kot "matura", prikažejo pa kot "uradna" (vadbene ostanejo "matura")
+    const v = m.pola.vrsta === "uradna" ? "uradna" : vir;
+    return { vir: v, predmet: m.pola.predmet, poglavja: [m.naloga.poglavje ?? []].flat() };
   }
   const n = vaje.get(z.naloga);
   if (!n) return { vir, predmet: z.predmet, poglavja: z.poglavja?.length ? z.poglavja : [z.poglavje] };

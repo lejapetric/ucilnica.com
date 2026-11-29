@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delovanje motorja z notranjim zgorevanjem — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Delovanje motorja z notranjim zgorevanjem za poklicno maturo iz avtomehatronike: Štiritaktni bencinski in dizelski motor, kompresijsko razmerje, moč in navor, krmiljenje ventilov.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Avtomehatronika · Snov · 4.1</span>
+          <h1>Delovanje motorja z notranjim zgorevanjem</h1>
+          <p>Kako motor iz goriva naredi mehansko delo in s katerimi podatki ga opišemo. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>opiše štiri takte bencinskega in dizelskega motorja ter razlike,</li>
+              <li>izračuna delovno prostornino, kompresijsko razmerje, moč in navor,</li>
+              <li>pozna dele motorja in krmiljenje ventilov (odmična gred, jermen, veriga).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> pola 1 in strukturirane naloge pole 2 (izračuni). Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Štiritaktni motor</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Moč, navor in poraba</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 1</span>
+            <h2>Štiritaktni motor</h2>
+            <p>Sesanje, kompresija, delovni takt, izpuh.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Takt</th><th>Bencinski motor (Otto)</th><th>Dizelski motor</th></tr></thead>
+                <tbody>
+                  <tr><td>1. sesanje</td><td>sesa zmes ali zrak (neposredni vbrizg)</td><td>sesa samo zrak</td></tr>
+                  <tr><td>2. kompresija</td><td>ε ≈ 10–13</td><td>ε ≈ 16–20, zrak se segreje nad 600 °C</td></tr>
+                  <tr><td>3. delovni takt</td><td>vžig s svečko</td><td>samovžig vbrizganega goriva</td></tr>
+                  <tr><td>4. izpuh</td><td>izpušni ventil odprt</td><td>izpušni ventil odprt</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Ena delovna doba = 2 vrtljaja ročične gredi. Deli: blok, glava, bat z obročki, ojnica, ročična gred, vztrajnik, odmična gred, ventili.</p>
+            <div class="pazi"><strong>Delovna prostornina:</strong> V_h = π d²/4 · s; skupna V_H = i · V_h. <strong>Kompresijsko razmerje:</strong> ε = (V_h + V_c)/V_c.</div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Kompresijsko razmerje</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vrtina 80 mm, gib 90 mm, kompresijski prostor 50 cm³. Izračunaj V_h in ε.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »kompresijsko razmerje«, »delovna prostornina«.</p><ul class="kljucne"><li>„ε“</li><li>„prostornina“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Delovna prostornina.</p><div class="na-nalogi"><p>V_h = π · 8²/4 · 9 = 452 cm³.</p></div></li>
+              <li><p class="korak">Kompresijsko razmerje.</p><div class="na-nalogi"><p>ε = (452 + 50)/50 ≈ 10,0.</p></div></li>
+              <li><p class="korak">Preveri smiselnost.</p><div class="na-nalogi"><p>Ustreza bencinskemu motorju.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 2</span>
+            <h2>Moč, navor in poraba</h2>
+            <p>Karakteristika motorja.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Moč:</strong> P = M · ω = M · 2π n / 60 (n v min⁻¹). P[kW] = M[Nm] · n / 9550.</div>
+            <p>Največji navor je pri nižjih vrtljajih kot največja moč. <strong>Specifična poraba</strong> goriva [g/kWh] je najmanjša v območju največjega navora. Izkoristek bencinskega motorja okoli 30–35 %, dizelskega do 40–45 %.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Moč iz navora</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Motor ima pri 4000 min⁻¹ navor 250 Nm. Kolikšna je moč?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »moč«, »navor«, »vrtljaji«.</p><ul class="kljucne"><li>„moč“</li><li>„navor“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Formula.</p><div class="na-nalogi"><p>P = M · n / 9550.</p></div></li>
+              <li><p class="korak">Izračun.</p><div class="na-nalogi"><p>P = 250 · 4000 / 9550 ≈ 105 kW.</p></div></li>
+              <li><p class="korak">V KM.</p><div class="na-nalogi"><p>≈ 143 KM (1 kW = 1,36 KM).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Kompresijsko razmerje</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Moč iz navora</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Zamenjaš delovno in skupno prostornino valja.</li>
+              <li>Moč iz navora računaš brez kotne hitrosti (n v min⁻¹ pretvori).</li>
+              <li>Pri dizlu omenjaš svečko za vžig.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

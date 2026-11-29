@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termodinamika — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Termodinamika za poklicno maturo iz strojništva: Plinski zakoni, stanja plina, p-V diagram, prvi in drugi zakon, krožni procesi, izkoristek.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Strojništvo · Snov · 4.4</span>
+          <h1>Termodinamika</h1>
+          <p>Termodinamika opisuje pretvarjanje toplote v delo v motorjih, kompresorjih in hladilnih napravah. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>uporablja splošno plinsko enačbo in posebne spremembe stanja,</li>
+              <li>riše in bere p-V diagram ter izračuna delo,</li>
+              <li>razloži krožne procese (Carnot, Otto, Diesel, Rankine) in izkoristek ter hladilni proces.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> izpitna pola 2 (izračuni) in ustni izpit. Dovoljena sta žepno računalo in strojniški priročnik.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Plinski zakoni</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Krožni procesi</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 1</span>
+            <h2>Plinski zakoni</h2>
+            <p>Spremembe stanja idealnega plina.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Splošna plinska enačba:</strong> p · V = m · R · T; p₁V₁/T₁ = p₂V₂/T₂ (T v K, T = t + 273).</div>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Sprememba</th><th>Konstantno</th><th>Zakon</th><th>Delo</th></tr></thead>
+                <tbody>
+                  <tr><td>izotermna</td><td>T</td><td>pV = konst. (Boyle)</td><td>W = p₁V₁ ln(V₂/V₁)</td></tr>
+                  <tr><td>izobarna</td><td>p</td><td>V/T = konst.</td><td>W = p (V₂ − V₁)</td></tr>
+                  <tr><td>izohorna</td><td>V</td><td>p/T = konst.</td><td>W = 0</td></tr>
+                  <tr><td>adiabatna</td><td>brez izmenjave toplote</td><td>pV^κ = konst. (κ zraka = 1,4)</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Prvi zakon</strong>: Q = ΔU + W. Specifična toplota: Q = m c ΔT.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Izohorno segrevanje</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Jeklenka 20 L, zrak 150 bar pri 20 °C se segreje na 50 °C. Tlak?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »tlak po segrevanju«, »zaprta posoda«.</p><ul class="kljucne"><li>„izohora“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Sprememba.</p><div class="na-nalogi"><p>V = konst. → p/T = konst.</p></div></li>
+              <li><p class="korak">Temperature v K.</p><div class="na-nalogi"><p>293 K → 323 K.</p></div></li>
+              <li><p class="korak">Tlak.</p><div class="na-nalogi"><p>p₂ = 150 · 323/293 ≈ 165 bar.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4 · 2</span>
+            <h2>Krožni procesi</h2>
+            <p>Carnot, Otto, Diesel, parni proces, hladilni proces.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Izkoristek Carnota:</strong> η_C = 1 − T_h/T_v (najvišji možen med dvema temperaturama).</div>
+            <ul>
+              <li><strong>Otto</strong>: 2 adiabati + 2 izohori, η = 1 − 1/ε^(κ−1),</li>
+              <li><strong>Diesel</strong>: dovajanje toplote pri p = konst.,</li>
+              <li><strong>Rankine (parni)</strong>: kotel, turbina, kondenzator, črpalka (termoelektrarne),</li>
+              <li><strong>hladilni proces / toplotna črpalka</strong>: kompresor, kondenzator, ekspanzijski ventil, uparjalnik; grelno število COP = Q_v/W.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Carnotov izkoristek</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Toplotni stroj dela med 500 °C in 30 °C. Največji izkoristek?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izkoristek«, »Carnot«.</p><ul class="kljucne"><li>„Carnot“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Temperature v K.</p><div class="na-nalogi"><p>773 K in 303 K.</p></div></li>
+              <li><p class="korak">Izkoristek.</p><div class="na-nalogi"><p>η = 1 − 303/773 ≈ 0,61.</p></div></li>
+              <li><p class="korak">Razlaga.</p><div class="na-nalogi"><p>Realni stroji imajo manj zaradi izgub.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Izohorno segrevanje</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Carnotov izkoristek</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Temperaturo vstaviš v °C namesto v K.</li>
+              <li>Izohoro zamenjaš z izobaro.</li>
+              <li>Izkoristek Carnota računaš s °C.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

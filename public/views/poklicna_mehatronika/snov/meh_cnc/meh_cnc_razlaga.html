@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obdelava in CNC — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Obdelava in CNC za poklicno maturo iz mehatronike: Postopki odrezovanja, rezalni parametri, zgradba CNC stroja, koordinatni sistem, G- in M-koda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Mehatronika · Snov · 4.2</span>
+          <h1>Obdelava in CNC</h1>
+          <p>Računalniško krmiljeni obdelovalni stroji so tipična mehatronska naprava. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pozna postopke struženja, frezanja, vrtanja in brušenja,</li>
+              <li>izračuna rezalno hitrost in vrtljaje,</li>
+              <li>razloži koordinatni sistem in ničelne točke ter napiše preprost CNC program.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. in 2. del pole (program, izračun) in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Rezalni parametri in stroj</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> CNC programiranje</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 1</span>
+            <h2>Rezalni parametri in stroj</h2>
+            <p>v_c, n, f, a_p.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Rezalna hitrost:</strong> v_c = π · d · n / 1000 [m/min] → n = 1000 · v_c / (π · d).</div>
+            <p>CNC stroj: krmilje, servo motorji z merilnimi sistemi (enkoderji, linearna merila), kroglično navojno vreteno, menjalnik orodja. <strong>Ničelne točke</strong>: M (strojna), W (obdelovanca), R (referenčna). Osi: Z v smeri vretena, X, Y pravokotno.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Vrtljaji pri struženju</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Struženje Ø50 mm z v_c = 180 m/min. Vrtljaji?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »vrtljaji«, »rezalna hitrost«.</p><ul class="kljucne"><li>„rezalni parametri“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Formula.</p><div class="na-nalogi"><p>n = 1000 · 180 / (π · 50).</p></div></li>
+              <li><p class="korak">Izračun.</p><div class="na-nalogi"><p>n ≈ 1146 min⁻¹.</p></div></li>
+              <li><p class="korak">Nastavitev.</p><div class="na-nalogi"><p>Na stroju G96 (konstantna v_c) ali G97 S1150.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 2</span>
+            <h2>CNC programiranje</h2>
+            <p>G- in M-funkcije.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Ukaz</th><th>Pomen</th></tr></thead>
+                <tbody>
+                  <tr><td>G00</td><td>hitri gib (brez rezanja)</td></tr>
+                  <tr><td>G01</td><td>linearna interpolacija s podajanjem F</td></tr>
+                  <tr><td>G02 / G03</td><td>krožna interpolacija v smeri / proti smeri urinega kazalca</td></tr>
+                  <tr><td>G90 / G91</td><td>absolutne / inkrementalne mere</td></tr>
+                  <tr><td>G41 / G42 / G40</td><td>korekcija radija levo / desno / izklop</td></tr>
+                  <tr><td>M03 / M05</td><td>vreteno desno / stop</td></tr>
+                  <tr><td>M06</td><td>menjava orodja</td></tr>
+                  <tr><td>M30</td><td>konec programa</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Programski stavek: N10 G01 X40 Z−20 F0.2.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Napiši odsek programa</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Frezaj ravno pot od (0,0) do (50,0) s podajanjem 200 mm/min na globini Z−2.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »program«, »G01«.</p><ul class="kljucne"><li>„CNC“</li><li>„G-koda“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Hitri pomik nad začetek.</p><div class="na-nalogi"><p>G00 X0 Y0 Z2</p></div></li>
+              <li><p class="korak">Pogrezanje.</p><div class="na-nalogi"><p>G01 Z−2 F100</p></div></li>
+              <li><p class="korak">Rezanje in umik.</p><div class="na-nalogi"><p>G01 X50 F200 / G00 Z50</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Vrtljaji pri struženju</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Napiši odsek programa</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Pri G02/G03 zamenjaš smer krožnega giba.</li>
+              <li>Rezalno hitrost vstaviš v m/min, premer v mm brez pretvorbe.</li>
+              <li>Pozabiš na korekcijo radija orodja.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

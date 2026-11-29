@@ -31,7 +31,11 @@
   };
   var OBVEZNI = ["slovenscina", "matematika", "anglescina", "poklicna_slovenscina"];
   // predmeti poklicne mature (poklicna_<predmet>) imajo barvo in znak osnovnega predmeta
-  function osnova(slug) { return (slug || "").replace(/^poklicna_/, ""); }
+  // (strokovni predmeti brez para na splošni maturi: sorodnega predmeta, glej tema.js)
+  function osnova(slug) {
+    var s = (slug || "").replace(/^poklicna_/, "");
+    return (window.piflarPmOsnova && window.piflarPmOsnova[s]) || s;
+  }
   var VISINE = [312, 296, 324, 288, 306, 318, 292, 330, 300, 284];
   // Odtenki barve predmeta za knjige poglavij: + primeša belo, - črno (v %).
   // Sosednje knjige se opazno razlikujejo.
@@ -76,7 +80,9 @@
     italijanscina: { snov: ["izpit_italijanscina", "razumevanje_it", "pisno_sporocanje_it", "ustni_izpit_it"] },
     spanscina: { snov: ["izpit_es", "razumevanje_es", "pisno_sporocanje_es", "ustni_izpit_es"] },
     filozofija: { snov: ["komentar_besedila", "filozofski_esej", "seminarska_naloga"] },
-    poklicna_slovenscina: { snov: ["izpit_pm_slovenscina", "razclemba_besedila", "tvorba_besedila"] }
+    poklicna_slovenscina: { snov: ["izpit_pm_slovenscina", "razclemba_besedila", "tvorba_besedila"] },
+    poklicna_anglescina: { snov: ["izpit_pm_anglescina", "bralno_razumevanje_pm", "slusno_razumevanje_pm", "krajsi_sestavek_pm",
+      "daljsi_sestavek_pm", "ustni_izpit_pm", "strokovna_anglescina_pm"] }
   };
   function slugPoglavja(href) {
     var m = /\/snov\/([a-z0-9_]+)\//.exec(pot(href));

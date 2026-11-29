@@ -116,11 +116,38 @@ async function loadComponent(ime) {
 // ============================================================
 // 3. SIDEBAR (odpri/zapri, podmeniji, aktivna povezava)
 // ============================================================
+// Pod Maturo vsakega predmeta doda »Vaja za maturo« (vadbene pole po letih in po snovi),
+// za skupino »Maturitetne naloge po snovi«. Sidebar.html tako ostane enak za vse predmete.
+function dodajVajoVMeni(sidebar) {
+  const puscica =
+    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+  for (const meni of sidebar.querySelectorAll('.nav-sub[id$="-matura"]')) {
+    const predmet = meni.id.slice(0, -"-matura".length);
+    if (!/^[a-z_]+$/.test(predmet) || document.getElementById(`${predmet}-matura-vaja`)) continue;
+    const poSnovi = meni.querySelector(`a[href="/views/${predmet}/matura/po_snovi/po_snovi.html"]`)?.closest(".nav-sub-sub-group");
+    if (!poSnovi) continue;
+    const vaja = `/views/${predmet}/matura/vaja`;
+    const skupina = document.createElement("div");
+    skupina.className = "nav-sub-sub-group";
+    skupina.innerHTML = `
+      <div class="nav-sub-sub-header">
+        <a href="${vaja}/pole/pole.html" class="label">Vaja za maturo</a>
+        <button class="dropdown-toggle" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
+      </div>
+      <div class="nav-sub-sub-list" id="${predmet}-matura-vaja">
+        <a href="${vaja}/pole/pole.html">Vadbene pole</a>
+        <a href="${vaja}/po_snovi/po_snovi.html">Vadbene naloge po snovi</a>
+      </div>`;
+    poSnovi.after(skupina);
+  }
+}
+
 function initSidebar() {
   const sidebar = document.getElementById("sidebar");
   const mainContent = document.getElementById("mainContent");
   const menuBtn = document.getElementById("openSidebar");
   if (!sidebar) return;
+  dodajVajoVMeni(sidebar);
 
   const overlay = document.createElement("div");
   overlay.className = "overlay";
@@ -854,31 +881,44 @@ async function initMaturaPovezava() {
   const glava = document.querySelector(".view .page-header");
   if (!m || !glava) return;
   const [, predmet, slug] = m;
-  let stevilo;
+  // Prave pole RIC (matura/po_snovi) in vadbene pole (Vaja za maturo, matura/vaja/po_snovi)
+  const vrste = [
+    ["uradna", "Maturitetne naloge iz te snovi", "iz preteklih pol", `/views/${predmet}/matura/po_snovi/naloge.html`],
+    ["vadbena", "Vaja za maturo iz te snovi", "na vadbenih polah", `/views/${predmet}/matura/vaja/po_snovi/naloge.html`],
+  ];
+  let stevila;
   try {
-    const odg = await fetch(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}`);
-    if (!odg.ok) return;
-    stevilo = (await odg.json())[slug];
+    stevila = await Promise.all(
+      vrste.map(async ([vrsta]) => {
+        const odg = await fetch(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=${vrsta}`);
+        return odg.ok ? (await odg.json())[slug] ?? 0 : 0;
+      })
+    );
   } catch {
     return;
   }
-  if (!stevilo) return;
   const naslov = glava.querySelector("h1")?.textContent.trim() ?? "";
-  const a = document.createElement("a");
-  a.className = "link-item matura-povezava";
-  a.href = `/views/${predmet}/matura/po_snovi/naloge.html?poglavje=${encodeURIComponent(slug)}`;
-  const besedilo = document.createElement("span");
-  besedilo.className = "link-item-text";
-  const krepko = document.createElement("strong");
-  krepko.textContent = "Maturitetne naloge iz te snovi";
-  const opis = document.createElement("small");
-  opis.textContent = `${steviloNalogBesedilo(stevilo)} iz preteklih pol${naslov ? `: ${naslov}` : ""}`;
-  besedilo.append(krepko, opis);
-  const puscica = document.createElement("span");
-  puscica.className = "arrow";
-  puscica.textContent = "→";
-  a.append(besedilo, puscica);
-  (document.querySelector(".naloge-povezava") ?? glava).after(a);
+  let za = document.querySelector(".naloge-povezava") ?? glava;
+  vrste.forEach(([, ime, kje, url], i) => {
+    const stevilo = stevila[i];
+    if (!stevilo) return;
+    const a = document.createElement("a");
+    a.className = "link-item matura-povezava";
+    a.href = `${url}?poglavje=${encodeURIComponent(slug)}`;
+    const besedilo = document.createElement("span");
+    besedilo.className = "link-item-text";
+    const krepko = document.createElement("strong");
+    krepko.textContent = ime;
+    const opis = document.createElement("small");
+    opis.textContent = `${steviloNalogBesedilo(stevilo)} ${kje}${naslov ? `: ${naslov}` : ""}`;
+    besedilo.append(krepko, opis);
+    const puscica = document.createElement("span");
+    puscica.className = "arrow";
+    puscica.textContent = "→";
+    a.append(besedilo, puscica);
+    za.after(a);
+    za = a;
+  });
 }
 
 // ============================================================
@@ -983,7 +1023,7 @@ function initBranje() {
 // izbrani maturi (če ga ima) ali naslovnico.
 // ============================================================
 const MATURA_KLJUC = "ucilnica-matura";
-const PM_PREDMETI = ["matematika", "slovenscina", "kemija"];
+const PM_PREDMETI = ["matematika", "slovenscina", "italijanscina", "anglescina", "kemija"];
 
 function nastaviMaturo(matura) {
   document.documentElement.dataset.matura = matura;

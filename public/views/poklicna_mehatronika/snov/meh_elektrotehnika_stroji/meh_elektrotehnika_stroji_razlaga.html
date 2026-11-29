@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elektrotehnika in električni stroji — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Elektrotehnika in električni stroji za poklicno maturo iz mehatronike: Ohmov zakon, izmenični in trifazni tok, motorji, frekvenčni pretvornik, koračni in servo motor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Mehatronika · Snov · 4.3</span>
+          <h1>Elektrotehnika in električni stroji</h1>
+          <p>Električni del mehatronskih naprav: napajanje in pogoni. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>računa enosmerna in izmenična vezja ter moči,</li>
+              <li>pozna enosmerne, asinhronske, koračne in servo motorje,</li>
+              <li>razloži krmiljenje vrtljajev s frekvenčnim pretvornikom in vezavo zvezda/trikot.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. in 2. del pole. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Vezja in moč</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Električni stroji</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 1</span>
+            <h2>Vezja in moč</h2>
+            <p>Ohm, Kirchhoff, izmenični tok.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi">U = R · I; P = U · I; izmenično P = U I cos φ; trifazno P = √3 · U · I · cos φ.</div>
+            <p>Omrežje: 230 V fazna, 400 V medfazna, 50 Hz. Nadomestna upornost: zaporedno R = R₁ + R₂, vzporedno 1/R = 1/R₁ + 1/R₂.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Tok trifaznega motorja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Motor 4 kW, 400 V, cos φ = 0,82, η = 0,87. Tok iz omrežja?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »trifazni«, »tok motorja«.</p><ul class="kljucne"><li>„trifazna moč“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vhodna moč.</p><div class="na-nalogi"><p>P₁ = 4000/0,87 ≈ 4598 W.</p></div></li>
+              <li><p class="korak">Tok.</p><div class="na-nalogi"><p>I = 4598/(√3 · 400 · 0,82) ≈ 8,1 A.</p></div></li>
+              <li><p class="korak">Zaščita.</p><div class="na-nalogi"><p>Motorsko zaščitno stikalo nastavljeno na nazivni tok s tablice.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 2</span>
+            <h2>Električni stroji</h2>
+            <p>Motorji v mehatroniki.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Motor</th><th>Lastnost</th><th>Uporaba</th></tr></thead>
+                <tbody>
+                  <tr><td>enosmerni</td><td>enostavno krmiljenje vrtljajev z napetostjo</td><td>majhni pogoni</td></tr>
+                  <tr><td>asinhronski</td><td>robusten, n ≈ n_s = 60f/p, slip</td><td>črpalke, transporterji</td></tr>
+                  <tr><td>koračni</td><td>premik v korakih, odprta zanka</td><td>3D tiskalniki, pozicioniranje</td></tr>
+                  <tr><td>servo</td><td>povratna zanka (enkoder), natančen</td><td>CNC, roboti</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Frekvenčni pretvornik</strong> spreminja frekvenco in napetost (U/f) → zvezno krmiljenje vrtljajev, mehak zagon. <strong>Zvezda-trikot</strong> zagon zmanjša zagonski tok na tretjino.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Izberi motor</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za natančno pozicioniranje osi CNC stroja izberi motor in utemelji.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi pogon«.</p><ul class="kljucne"><li>„servo motor“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Zahteva.</p><div class="na-nalogi"><p>Natančnost, dinamika, ponovljivost.</p></div></li>
+              <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>Servo motor z enkoderjem.</p></div></li>
+              <li><p class="korak">Utemeljitev.</p><div class="na-nalogi"><p>Zaprta zanka popravi odstopanje, koračni lahko izgubi korak.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Tok trifaznega motorja</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Izberi motor</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Moči trifaznega motorja ne računaš s √3.</li>
+              <li>Koračnemu motorju pripišeš povratno zanko.</li>
+              <li>Vezava zvezda/trikot zamenjana pri napetosti 400 V.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

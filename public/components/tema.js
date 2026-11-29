@@ -60,12 +60,42 @@
   // naslovnici), privzeto splošna. Predmeti poklicne mature imajo videz
   // osnovnega predmeta (data-predmet), pot pa je /views/poklicna_<predmet>/
   // (data-slug).
+  // Predmeti poklicne mature brez para na splošni maturi (strokovni predmeti) si videz
+  // izposodijo pri sorodnem predmetu. Seznam zapiše tools/poklicna/strani.py.
+  var PM_OSNOVA = {
+    /* PM_OSNOVA */
+    madzarscina: "slovenscina",
+    avtomehatronika: "fizika",
+    elektrotehnika: "fizika",
+    farmacija: "kemija",
+    frizerstvo: "kemija",
+    gastronomija_turisticne: "geografija",
+    gastronomija_turizem: "ekonomija",
+    gospodarstvo: "ekonomija",
+    graditev_objektov: "matematika",
+    kmetijstvo: "biologija",
+    kozmetika: "kemija",
+    logistika: "geografija",
+    medijska_tehnologija: "umetnostna_zgodovina",
+    mehatronika: "fizika",
+    naravovarstvo: "biologija",
+    aranzerstvo: "umetnostna_zgodovina",
+    racunalnistvo: "informatika",
+    strojnistvo: "fizika",
+    veterinarstvo: "biologija",
+    predsolska_vzgoja: "psihologija",
+    zasebno_varovanje: "sociologija",
+    zdravstvena_nega: "biologija",
+    zivilstvo: "kemija",
+    /* /PM_OSNOVA */
+  };
+  window.piflarPmOsnova = PM_OSNOVA;
   var pm = pot.match(/^\/views\/poklicna_([a-z_]+)\//);
   var matura = null;
   if (pm) {
     matura = "poklicna";
     html.dataset.slug = "poklicna_" + pm[1];
-    if (!html.dataset.predmet) slogPredmeta(pm[1]);
+    if (!html.dataset.predmet) slogPredmeta(PM_OSNOVA[pm[1]] || pm[1]);
   } else if (/^\/views\/[a-z_]+\//.test(pot)) {
     matura = "splosna";
   }

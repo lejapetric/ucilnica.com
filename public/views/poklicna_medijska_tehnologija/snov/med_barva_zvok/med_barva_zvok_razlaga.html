@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Svetloba, barva in zvok — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Svetloba, barva in zvok za poklicno maturo iz medijske in grafične tehnologije: Svetloba in vid, aditivno in subtraktivno mešanje, RGB, CMYK, barvni prostori, upravljanje barv, zvok in digitalizacija.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Medijska in grafična tehnologija · Snov · 4.2</span>
+          <h1>Svetloba, barva in zvok</h1>
+          <p>Barva in zvok sta osnovni gradnik medijskih izdelkov. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>razloži aditivno in subtraktivno mešanje barv ter modele RGB, CMYK, HSB, Lab,</li>
+              <li>pozna upravljanje barv (ICC profili, kalibracija, gamut) in Pantone,</li>
+              <li>pozna lastnosti zvoka in digitalni zapis (vzorčenje, bitna globina, formati).</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. in 2. del pole. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Barve</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Zvok</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 1</span>
+            <h2>Barve</h2>
+            <p>RGB, CMYK, upravljanje barv.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Model</th><th>Mešanje</th><th>Uporaba</th></tr></thead>
+                <tbody>
+                  <tr><td>RGB</td><td>aditivno (svetloba), R+G+B = bela</td><td>zasloni, splet, video</td></tr>
+                  <tr><td>CMYK</td><td>subtraktivno (pigmenti), C+M+Y ≈ črna, K za globino</td><td>tisk</td></tr>
+                  <tr><td>HSB/HSL</td><td>ton, nasičenost, svetlost</td><td>izbira barv</td></tr>
+                  <tr><td>Lab</td><td>neodvisen od naprave</td><td>pretvorbe med prostori</td></tr>
+                  <tr><td>Pantone (spot)</td><td>posebne barve</td><td>celostne podobe</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Gamut</strong>: obseg barv, ki jih naprava prikaže; RGB je širši od CMYK. <strong>Upravljanje barv</strong>: kalibracija monitorja, <strong>ICC profili</strong> (npr. FOGRA39 za premazni papir), soft proof.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Priprava barv za tisk</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Logotip je narejen v RGB z živo zeleno. Kaj narediš pred tiskom?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »tisk«, »barvni prostor«.</p><ul class="kljucne"><li>„CMYK“</li><li>„gamut“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Težava.</p><div class="na-nalogi"><p>Živa RGB zelena je zunaj CMYK gamuta.</p></div></li>
+              <li><p class="korak">Rešitev.</p><div class="na-nalogi"><p>Pretvorba v CMYK s pravim ICC profilom, preverba (soft proof).</p></div></li>
+              <li><p class="korak">Alternativa.</p><div class="na-nalogi"><p>Pantone barva kot dodatna (spot) barva.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 2</span>
+            <h2>Zvok</h2>
+            <p>Valovanje, digitalizacija.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Zvok je mehansko valovanje: <strong>frekvenca</strong> [Hz] določa višino (sluh 20 Hz–20 kHz), <strong>amplituda</strong> glasnost [dB].</p>
+            <div class="pazi"><strong>Velikost nestisnjenega zvoka:</strong> frekvenca vzorčenja · bitna globina · število kanalov · čas. Primer CD: 44,1 kHz, 16 bit, stereo.</div>
+            <p>Formati: WAV, AIFF (nestisnjeni), FLAC (brez izgub), MP3, AAC (z izgubami). <strong>Bitna hitrost</strong> [kbit/s] pri stisnjenih formatih.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Velikost zvočne datoteke</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>3 minute stereo, 44,1 kHz, 16 bit. Velikost v MB?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »velikost«, »zvok«.</p><ul class="kljucne"><li>„digitalni zvok“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Biti na sekundo.</p><div class="na-nalogi"><p>44 100 · 16 · 2 = 1 411 200 bit/s.</p></div></li>
+              <li><p class="korak">Čas.</p><div class="na-nalogi"><p>· 180 s = 254 016 000 bit.</p></div></li>
+              <li><p class="korak">V MB.</p><div class="na-nalogi"><p>/8 = 31,75 MB.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Priprava barv za tisk</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Velikost zvočne datoteke</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Tiskovino pripraviš v RGB.</li>
+              <li>Bitno hitrost zamenjaš s frekvenco vzorčenja.</li>
+              <li>Črno besedilo v štirih barvah (bogata črna) za drobno pisavo.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

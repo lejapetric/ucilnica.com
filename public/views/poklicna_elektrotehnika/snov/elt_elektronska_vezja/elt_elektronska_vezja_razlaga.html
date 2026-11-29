@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elektronska vezja — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Elektronska vezja za poklicno maturo iz elektrotehnike: Dioda, usmerniki, stabilizator, tranzistor kot stikalo in ojačevalnik, operacijski ojačevalnik.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Elektrotehnika · Snov · 4.7</span>
+          <h1>Elektronska vezja</h1>
+          <p>Elektronski sestavni deli in osnovna vezja napajalnikov in ojačevalnikov. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>opiše diodo, Zenerjevo diodo, LED in usmerniške vezave,</li>
+              <li>izračuna stabilizator z Zenerjevo diodo in predupor LED,</li>
+              <li>razloži tranzistor kot stikalo in ojačevalnik ter izračuna ojačenje vezij z operacijskim ojačevalnikom.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. in 2. del pole (izračuni vezij). Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Diode in napajalniki</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Tranzistor in operacijski ojačevalnik</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.7 · 1</span>
+            <h2>Diode in napajalniki</h2>
+            <p>Usmernik, gladilni kondenzator, stabilizator.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Vezje</th><th>Lastnost</th></tr></thead>
+                <tbody>
+                  <tr><td>polvalni usmernik</td><td>ena dioda, prevaja polovico periode</td></tr>
+                  <tr><td>polnovalni (Graetzov mostič)</td><td>4 diode, obe polperiodi; Û_izh = Û − 2·0,7 V</td></tr>
+                  <tr><td>gladilni kondenzator</td><td>zmanjša valovitost</td></tr>
+                  <tr><td>Zenerjeva dioda</td><td>v zaporni smeri drži stalno napetost U_Z</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pazi"><strong>Predupor LED:</strong> R = (U − U_LED)/I_LED. <strong>Zenerjev stabilizator:</strong> R = (U_vh − U_Z)/(I_Z + I_b).</div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Predupor za LED</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>LED (2 V, 20 mA) na 12 V. Izračunaj predupor in njegovo moč.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »predupor«, »LED«.</p><ul class="kljucne"><li>„dioda“</li><li>„upor“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Napetost na uporu.</p><div class="na-nalogi"><p>12 − 2 = 10 V.</p></div></li>
+              <li><p class="korak">Upornost.</p><div class="na-nalogi"><p>R = 10/0,02 = 500 Ω (izberi 510 Ω).</p></div></li>
+              <li><p class="korak">Moč.</p><div class="na-nalogi"><p>P = 10 · 0,02 = 0,2 W → upor 0,25 W.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.7 · 2</span>
+            <h2>Tranzistor in operacijski ojačevalnik</h2>
+            <p>Stikalo, ojačevalnik, OP.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Bipolarni tranzistor</strong> (NPN): I_C = β · I_B; <strong>kot stikalo</strong>: dovolj velik I_B, da je v nasičenju (U_CE ≈ 0,2 V). <strong>MOSFET</strong> krmilimo z napetostjo na vratih.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Vezava OP</th><th>Ojačenje</th></tr></thead>
+                <tbody>
+                  <tr><td>invertirajoči</td><td>A = −R_f / R₁</td></tr>
+                  <tr><td>neinvertirajoči</td><td>A = 1 + R_f / R₁</td></tr>
+                  <tr><td>napetostni sledilnik</td><td>A = 1</td></tr>
+                  <tr><td>primerjalnik</td><td>izhod v nasičenje glede na to, kateri vhod je večji</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Ojačenje OP</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Invertirajoči ojačevalnik: R₁ = 10 kΩ, R_f = 47 kΩ, U_vh = 0,2 V. U_izh?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »operacijski ojačevalnik«, »ojačenje«.</p><ul class="kljucne"><li>„OP“</li><li>„ojačenje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vezava.</p><div class="na-nalogi"><p>Invertirajoča.</p></div></li>
+              <li><p class="korak">Ojačenje.</p><div class="na-nalogi"><p>A = −47/10 = −4,7.</p></div></li>
+              <li><p class="korak">Izhod.</p><div class="na-nalogi"><p>U_izh = −4,7 · 0,2 = −0,94 V.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Predupor za LED</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Ojačenje OP</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Pozabiš na padec napetosti na diodi (0,7 V, LED okoli 2 V).</li>
+              <li>Zamenjaš invertirajoči in neinvertirajoči ojačevalnik.</li>
+              <li>Pri tranzistorju kot stikalu ne preveriš nasičenja.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>
