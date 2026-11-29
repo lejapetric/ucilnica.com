@@ -986,7 +986,7 @@ input:focus-visible {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1.4fr repeat(9, 1fr);
+    grid-template-columns: 1fr;
     gap: var(--space-6);
 }
 
@@ -1028,7 +1028,7 @@ input:focus-visible {
 }
 
 .footer-brand {
-    max-width: 320px;
+    max-width: 640px;
 }
 
 .footer-logo {
