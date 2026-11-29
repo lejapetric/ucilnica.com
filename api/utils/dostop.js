@@ -11,7 +11,7 @@
 
 export const PREDMETI = ["matematika", "fizika", "anglescina", "slovenscina"];
 export const PAKETI = ["brezplacno", "osnovni", "premium"];
-export const PAKET_OSNOVNI = ["matematika", "anglescina", "slovenscina", "poklicna_matematika", "poklicna_slovenscina", "poklicna_anglescina"];
+export const PAKET_OSNOVNI = ["matematika", "anglescina", "slovenscina", "poklicna_matematika", "poklicna_slovenscina", "poklicna_italijanscina", "poklicna_madzarscina", "poklicna_anglescina"];
 
 function paketVeljaven(uporabnik, zdaj) {
   return !uporabnik.paketVelja || new Date(uporabnik.paketVelja) >= zdaj;

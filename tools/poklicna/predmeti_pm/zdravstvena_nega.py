@@ -14,7 +14,7 @@ PREDMET = dict(
         2: ("Zdravstvena nega odraslega", "Internistična, kirurška, onkološka, infekcijska nega in duševno zdravje."),
         3: ("Posebne skupine pacientov", "Žena in otročnica, otrok, starostnik, paliativna oskrba."),
     },
-    meta=[("110 min", "Pisno"), ("70 %", "Pisno"), ("30 %", "Ustno"), ("2.", "Predmet PM")],
+    meta=[("110 min", "Pisni izpit"), ("70 %", "Pisno"), ("30 %", "Ustno"), ("2.", "Predmet PM")],
     izpit=[
         "Zdravstvena nega je <strong>drugi predmet</strong> poklicne mature v programu <strong>tehnik zdravstvene nege</strong>. Pisni izpit traja <strong>110 minut</strong> in šteje <strong>70 %</strong>, ustni <strong>30 %</strong>.",
         "Pisni izpit ima <strong>dva dela</strong>: 1. del (35 točk) naloge kratkih odgovorov iz vseh štirinajstih področij, 2. del (35 točk) strukturirane naloge ob opisu pacienta (negovalne diagnoze, intervencije, postopki, izračun odmerka). Dovoljeno je žepno računalo.",
