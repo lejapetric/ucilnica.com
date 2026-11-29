@@ -19,10 +19,17 @@ const VIRI = {
     url: (predmet, snov, stanje) =>
       `/views/${predmet}/naloge/naloge.html?${snov ? `snov=${snov}&` : ""}stanje=${stanje}`,
   },
-  matura: {
+  // Prave pole RIC (Maturitetne naloge po snovi)
+  uradna: {
     ime: "Maturitetne naloge",
     url: (predmet, snov, stanje) =>
       `/views/${predmet}/matura/po_snovi/naloge.html?${snov ? `poglavje=${snov}&` : ""}stanje=${stanje}`,
+  },
+  // Vadbene pole Učilnica.com (Vaja za maturo)
+  matura: {
+    ime: "Vaja za maturo",
+    url: (predmet, snov, stanje) =>
+      `/views/${predmet}/matura/vaja/po_snovi/naloge.html?${snov ? `poglavje=${snov}&` : ""}stanje=${stanje}`,
   },
 };
 
