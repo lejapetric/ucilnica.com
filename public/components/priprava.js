@@ -460,7 +460,6 @@ function obrazecNastavitev({ predmeti, izbrani, tempo, rok, datumMature, priporo
 
   const skupine = [
     ["Splošna matura", predmeti.filter((p) => !p.startsWith("poklicna_"))],
-    ["Poklicna matura", predmeti.filter((p) => p.startsWith("poklicna_"))],
   ].filter(([, s]) => s.length);
   for (const [ime, seznam] of skupine) {
     const skupina = el("fieldset", "priprava-predmeti");
