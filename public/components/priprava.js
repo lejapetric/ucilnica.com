@@ -15,6 +15,9 @@ const PREDMETI = {
   psihologija: "Psihologija", sociologija: "Sociologija", filozofija: "Filozofija",
   ekonomija: "Ekonomija", glasba: "Glasba", umetnostna_zgodovina: "Umetnostna zgodovina",
   poklicna_matematika: "Matematika", poklicna_slovenscina: "Slovenščina", poklicna_anglescina: "Angleščina", poklicna_kemija: "Kemija",
+  // PM_IMENA (zapiše tools/poklicna/strani.py)
+  poklicna_italijanscina: "Italijanščina",
+  // /PM_IMENA
 };
 const imePredmeta = (p) => PREDMETI[p] ?? p.replaceAll("_", " ");
 const opisIzpita = (i) => i.opis ?? imePredmeta(i.predmet);
