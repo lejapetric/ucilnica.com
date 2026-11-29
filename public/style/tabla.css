@@ -515,6 +515,10 @@ html[data-videz="tabla"] .knjiga-naslov {
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
     margin: auto 0;
 }
+/* dolg naslov: knjiga je točno tako visoka kot naslov (polica.js), brez rezanja */
+html[data-videz="tabla"] .polica > .knjiga--visoka .knjiga-naslov {
+    max-height: none;
+}
 /* znak predmeta, narisan belo naravnost na hrbet */
 html[data-videz="tabla"] .knjiga-nalepka {
     flex: none;
@@ -722,7 +726,7 @@ html[data-videz="tabla"] .polica-napis-vrsta {
         height: var(--visina, 300px);
     }
     html[data-videz="tabla"] .polica--predmeti .knjiga--visoka .knjiga-naslov {
-        max-height: calc(var(--visina, 300px) - 110px);
+        max-height: none;
     }
     html[data-videz="tabla"] .hero-inner {
         margin-bottom: 26px;

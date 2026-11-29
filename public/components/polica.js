@@ -177,6 +177,7 @@
     a.dataset.opis = p.opis || "";
     a.style.setProperty("--barva", p.barva);
     var visina = p.visina || VISINE[i % VISINE.length];
+    a.dataset.osnovna = visina;
     // dolg naslov ostane v eni vrstici: knjiga je višja, da gre ves naslov nanjo
     var potrebna = dolzinaNaslova(p.naslov) + 120;
     if (potrebna > visina) {
@@ -213,6 +214,35 @@
     } catch (e) {
       return besedilo.length * 0.55 * 18 + razmik;
     }
+  }
+
+  // Višino knjig z dolgim naslovom prilagodi izmerjenemu naslovu (ko je knjiga
+  // v strani in pisava naložena), da nad in pod naslovom ni praznega prostora.
+  function prilagodiVisine(ovoj) {
+    if (telefon()) return;
+    ovoj._predmeti.forEach(function (k) {
+      if (!k.classList || !k.classList.contains("knjiga")) return;
+      var naslov = k.querySelector(".knjiga-naslov");
+      if (!naslov) return;
+      // višina, ki bi jo knjiga imela brez prilagoditve (naslovnica jo še zniža)
+      var osnovna = +k.dataset.osnovna || 300;
+      k.classList.remove("knjiga--visoka");
+      k.style.setProperty("--visina", osnovna + "px");
+      var obicajna = k.getBoundingClientRect().height;
+      k.style.height = "auto";
+      naslov.style.maxHeight = "none";
+      naslov.style.margin = "0";
+      var izmerjena = k.getBoundingClientRect().height;
+      k.style.height = "";
+      naslov.style.maxHeight = "";
+      naslov.style.margin = "";
+      if (!izmerjena) return; // knjiga še ni na polici
+      var potrebna = Math.ceil(izmerjena) + 10;
+      var visina = potrebna > obicajna ? potrebna : osnovna;
+      k.classList.toggle("knjiga--visoka", potrebna > obicajna);
+      k.style.setProperty("--visina", visina + "px");
+      k.style.setProperty("--dolzina", (visina / 330).toFixed(3));
+    });
   }
 
   // Nova povezava-knjiga (za police, zgrajene iz drugih seznamov).
@@ -366,9 +396,13 @@
     else starsev.appendChild(ovoj);
     ovoji.push(ovoj);
     razporedi(ovoj);
+    prilagodiVisine(ovoj);
     izberiObDrsenju();
   }
   var cakaj;
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { ovoji.forEach(prilagodiVisine); });
+  }
   // stikalo splošna/poklicna matura pokaže skrito polico, ki še nima razporeda
   window.addEventListener("ucilnica:matura", function () {
     requestAnimationFrame(function () { ovoji.forEach(razporedi); });
