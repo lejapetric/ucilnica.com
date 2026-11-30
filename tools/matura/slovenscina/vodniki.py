@@ -335,13 +335,26 @@ ODPRTA = {
             "Natančno, jasno in jedrnato; pravilen zapis zemljepisnih imen, števil in letnic; upoštevaj obseg.",
         ]),
     ]),
+    "lastni_zivljenjepis": ("Življenjepis (k prošnji)", [
+        ("Zgradba", [
+            "**Naslov** ŽIVLJENJEPIS, nato vsaj trije odstavki, na koncu **lastnoročni podpis** desno spodaj (kraj in datum).",
+            "**Osebni podatki**: datum in kraj rojstva, kraj bivanja.",
+            "**Socialne razmere** (ker gre k prošnji za študentski dom): družinski člani, zaposlitev staršev, dohodek, "
+            "posebne okoliščine.",
+            "**Izobrazba in dejavnosti**: šole, uspehi, priznanja, zunajšolske dejavnosti; **nameravani študij**.",
+        ]),
+        ("Slog in jezik", [
+            "Prva oseba, a objektivno: dejstva brez čustvenih izrazov (ne »mamica«, ne »se lepo razumemo«).",
+            "Brez glave dopisa, prilog in zaključne zahvale ali pozdrava, ker je življenjepis samostojna priloga.",
+        ]),
+    ]),
 }
 
 
 def vrsta_odprte(besedilo):
     """Iz navodila odprte naloge ugane besedilno vrsto (ključ v ODPRTA)."""
     b = besedilo.lower()
-    for kljuc, vzorec in (("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
+    for kljuc, vzorec in (("lastni_zivljenjepis", "priložili prošnji"), ("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
                           ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj")):
