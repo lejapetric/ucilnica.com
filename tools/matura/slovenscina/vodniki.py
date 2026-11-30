@@ -264,6 +264,18 @@ ODPRTA = {
             "Bralce nagovoriš neposredno (//Vabimo vas, da …// · //Prosimo, da …//); velelnik je dovoljen v navodilih (//Zapišite …//).",
         ]),
     ]),
+    "enciklopedija": ("Enciklopedijski članek (objektivna predstavitev osebe)", [
+        ("Zgradba", [
+            "Na začetku **ime osebe** (lahko kot geslo ali naslov), za njim letnici in kraja rojstva in smrti ter poklic.",
+            "**Življenje** v časovnem zaporedju: izvor, šolanje, pomembni dogodki, smrt.",
+            "**Delo**: najpomembnejša dela z letnicami, temeljne teme in značilnosti.",
+            "**Pomen**: odmevnost v svojem času in danes.",
+        ]),
+        ("Slog in jezik", [
+            "Strogo **objektivno**: samo preverjeni, bistveni podatki, brez mnenj, ugibanj in čustvenih besed.",
+            "Jedrnato in natančno (letnice, kraji); preteklik za življenje, sedanjik za današnji pomen.",
+        ]),
+    ]),
 }
 
 
@@ -273,7 +285,7 @@ def vrsta_odprte(besedilo):
     for kljuc, vzorec in (("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
-                          ("poziv", "poziv"), ("dopis", "dopis")):
+                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij")):
         if vzorec in b:
             return kljuc
     raise KeyError(f"neznana besedilna vrsta odprte naloge: {besedilo[:80]!r}")
