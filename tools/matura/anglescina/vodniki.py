@@ -143,7 +143,28 @@ LIT = [
     ]),
 ]
 
-VODNIKI_PISANJE = {"E-mail": EMAIL, "Report": REPORT, "Article": ARTICLE, "esej": ESEJ, "lit": LIT}
+LETTER = [
+    ("Formalno pismo: zgradba", [
+        "**Naslov pošiljatelja** desno zgoraj (ulica, kraj, poštna številka), pod njim **datum** (30th August 2016).",
+        "**Naslov prejemnika** levo, pod datumom (ime ustanove, ulica, kraj).",
+        "**Nagovor**: »Dear Mr Smith,« (če poznaš ime) ali »Dear Sir or Madam,« (če ga ne poznaš).",
+        "**Uvodni odstavek**: zakaj pišeš (I am writing in response to … / I am writing to thank you for …).",
+        "**Jedro**: vsaka iztočnica v svojem odstavku, s konkretnimi podatki in utemeljitvami.",
+        "**Sklep in pozdrav**: I look forward to hearing from you. »Yours faithfully,« (Dear Sir or Madam) ali »Yours sincerely,« (Dear Mr Smith), nato ime in priimek.",
+    ]),
+    ("Uporabne zveze", [
+        "I would like to point out that … · In my opinion, … · I would suggest that …",
+        "Firstly, … Secondly, … Moreover, … Therefore, …",
+        "I am deeply grateful for … · I would be glad to help with …",
+    ]),
+    ("Pogoste napake", [
+        "Manjkata naslova ali datum; ime pošiljatelja nad naslovom namesto pod pozdravom.",
+        "Skrajšane oblike in pogovorni izrazi v formalnem pismu.",
+        "»Yours sincerely« za »Dear Sir or Madam« (pravilno je Yours faithfully).",
+    ]),
+]
+
+VODNIKI_PISANJE = {"E-mail": EMAIL, "Report": REPORT, "Article": ARTICLE, "Letter": LETTER, "esej": ESEJ, "lit": LIT}
 
 # ---------------------------------------------------------------- strategije za naloge pol 1 in 2
 TIPI = {

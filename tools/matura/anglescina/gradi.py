@@ -511,7 +511,7 @@ def izdelaj_pisanje(n, raven, primer=None):
         zahteve = [f'{n["oblika"]} ({n["besede"]} words), {slog}'] + [a.rstrip(",.") for a in n["alineje"]]
         vodnik = vodniki.VODNIKI_PISANJE[n["oblika"]]
         vnaslov = {"E-mail": "Kako napišeš formalno e-pismo", "Report": "Kako napišeš poročilo (report)",
-                   "Article": "Kako napišeš članek (article)"}[n["oblika"]]
+                   "Article": "Kako napišeš članek (article)", "Letter": "Kako napišeš formalno pismo"}[n["oblika"]]
     elif v == "esej":
         zahteve = ["Choose ONE title and underline it.", "State clearly how far you agree or disagree.",
                    "Support your opinion with arguments and examples.", f'Write {n["besede"]} words.']
