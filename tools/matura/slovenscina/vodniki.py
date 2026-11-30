@@ -135,6 +135,19 @@ ODPRTA = {
             "Utemeljitve so stvarne: koristi za naslovnika, za dijake, za kraj.",
         ]),
     ]),
+    "obvestilo": ("Javno obvestilo", [
+        ("Zgradba javnega obvestila", [
+            "**Naslov** besedilne vrste ali izrek obvestila (//Obvestilo// · //Obveščamo vas, da …//).",
+            "**Naslovnik** (npr. občani, obiskovalci) in **sporočevalec** (ustanova, društvo), navadno v glavi ali podpisu.",
+            "**Podatki o dogodku**: kateri dogodek, kdaj bi bil, kaj se spremeni (npr. odpade) in **smiseln razlog**.",
+            "**Nadomestna rešitev** z vsemi podatki: nov datum, ura, kraj ali kje dobiti informacije.",
+            "**Sklep**: prošnja za razumevanje; pregledna členitev, pomembni podatki poudarjeni.",
+        ]),
+        ("Slog in jezik", [
+            "Obveščevalno, enogovorno, jedrnato in natančno; brez ponavljanja.",
+            "Ne začni s predstavljanjem sporočevalca (//Smo zavod …//) in ne vabi: obvestilo ni vabilo.",
+        ]),
+    ]),
     "javno_vabilo": ("Javno vabilo", [
         ("Zgradba javnega vabila", [
             "**Naslov** (privlačen, a stvaren) in **kdo vabi** (društvo, krožek, šola).",
@@ -369,7 +382,7 @@ def vrsta_odprte(besedilo):
     for kljuc, vzorec in (("lastni_zivljenjepis", "priložili prošnji"), ("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
-                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj"), ("oseba", "predstavitev osebe")):
+                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj"), ("oseba", "predstavitev osebe"), ("obvestilo", "obvestil")):
         if vzorec in b:
             return kljuc
     raise KeyError(f"neznana besedilna vrsta odprte naloge: {besedilo[:80]!r}")
