@@ -15,6 +15,9 @@
 #   VIRI = {"naslov naloge": ("vir", "kratek opis")}       podatki o izhodiščnih besedilih
 #   OR = {1: [...], 2: [...], 3: [...]}, VR = {...}        naloge (kot pri vadbenih polah)
 #   TOCKE = {("OR", 1): 50, ("VR", 1): 50, ...}           neobvezno, za preverjanje vsot
+#   CAS = {("OR", 1): "80 minut (40 + 40)", ...}          neobvezno, čas reševanja starejših pol
+#   DELI = {("OR", 3): {"A": "A) VODENI SPIS"}, ...}      neobvezno, naslovi delov starejših pol
+#   Pri pisanju (pola 3) lahko naloga nosi "tocke", npr. {**PIS(...), "tocke": 17}.
 import glob
 import html
 import importlib.util
@@ -86,7 +89,14 @@ def zgradi(pot):
             seznam = ns[kljuc][st]
             _trenutno["pdf"] = ric.get(kljuc, {}).get(st)
             if st == 3:
-                naloge = [{"id": f"{d}1", **ag.izdelaj_pisanje(n, raven)} for d, n in zip("AB", seznam)]
+                naloge = []
+                for d, n in zip("AB", seznam):
+                    izid = ag.izdelaj_pisanje(n, raven)
+                    if n.get("tocke"):  # starejše pole: npr. vodeni spis za 17 točk
+                        izid["tocke"] = n["tocke"]
+                    if d == "A" and izid["oznaka"].startswith("B)"):  # starejše pole VR: esej je v delu A
+                        izid["oznaka"] = "A)" + izid["oznaka"][2:]
+                    naloge.append({"id": f"{d}1", **izid})
             else:
                 naloge, stevci = [], {}
                 for n in seznam:
@@ -118,10 +128,12 @@ def zgradi(pot):
             else:
                 cas = "90 minut"
                 opis = f"Dva pisna sestavka, {vsota} točk."
+            cas = ns.get("CAS", {}).get((kljuc, st), cas)  # starejše pole: drugačen čas reševanja
             opis_roka = f"{rok} rok {leto}{', ' + str(izvedba) + '. izpitni dan' if izvedba > 1 else ''}, {raven} raven"
             deli = dict(ag.DELI[st])
             if st == 3 and raven == "visja":
                 deli["B"] = "B) PISNI SESTAVEK NA TEMO IZ KNJIŽEVNOSTI"
+            deli.update(ns.get("DELI", {}).get((kljuc, st), {}))  # starejše pole: drugačni naslovi delov
             pole.append({
                 "id": f"ric-anglescina-{raven}-{leto}-{rok}{'-' + str(izvedba) if izvedba > 1 else ''}-{st}",
                 "predmet": "anglescina", "raven": raven, "leto": leto, "rok": rok, "izvedba": izvedba,
