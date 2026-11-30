@@ -82,6 +82,14 @@
     --header-height: 60px;
 }
 
+/* Telefon v ležečem položaju: iOS Safari (in Chrome na Androidu) sicer
+   samodejno poveča besedilo, da je skoraj nič ne gre na zaslon. */
+html {
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
     font-family: var(--font-body);
     font-size: var(--text-base);
