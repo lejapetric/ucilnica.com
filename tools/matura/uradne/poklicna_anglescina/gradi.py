@@ -118,6 +118,12 @@ def _posnetek(n):
             f'<h4 class="ang-naslov">{oblikuj(n["naslov"])}</h4>')
 
 
+def _vrzeli(q):
+    """__9__ in ___ v vprašanju izrišemo kot vrzel (oblikuj bi __…__ podčrtal)."""
+    q = re.sub(r"__(\d+)__", r"(\1) ……", q or "")
+    return re.sub(r"(\(\d+\) )?_{3,}", lambda m: (m.group(1) or "") + "……", q)
+
+
 def _moznosti(m):
     return "".join(f'<span class="ang-moznost"><b>{c}</b> {oblikuj(t)}</span>' for c, t in zip("ABCD", m))
 
@@ -133,15 +139,18 @@ def naloga(n, st, zacetek):
     li, odgovori, razlage = [], [], []
     if n["primer"]:
         q, o = n["primer"]
+        q = _vrzeli(q)
         li.append(f'<li class="ang-primer"><span class="ang-st">0.</span><span>{oblikuj(q)}'
                   f'{"<br>" if q else ""}<em class="ang-primer-odg">{oblikuj(o)}</em></span></li>')
     for i, p in enumerate(n["postavke"]):
         st_ = zacetek + i
         if v in ("mc", "lmc"):
             q, m, o, r = p
+            q = _vrzeli(q)
             telo = f"{oblikuj(q)}<br>{_moznosti(m)}"
         else:
             q, o, r = p
+            q = _vrzeli(q)
             telo = oblikuj(q) + (' <span class="ang-tf">T / F</span>' if v in ("tf", "ltf") else "")
         li.append(f'<li><span class="ang-st">{st_}.</span><span>{telo}</span></li>')
         odgovori.append(o)
