@@ -284,6 +284,338 @@
   ]
  },
  {
+  "id": "ric-poklicna_slovenscina-2025-spomladanski-1",
+  "predmet": "poklicna_slovenscina",
+  "raven": "enotna",
+  "leto": 2025,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "četrtek, 29. maj 2025",
+  "ocenjevanje": "https://www.ric.si/mma/P251-A101-1-3.pdf/2025101007152125/?m=1760073321",
+  "stevilka": 1,
+  "pdf": "https://www.ric.si/mma/P251-A101-1-1.pdf/2025101007152107/?m=1760073321",
+  "naslov": "Slovenščina, poklicna matura, spomladanski rok 2025, izpitna pola 1: razčlemba neumetnostnega besedila",
+  "navodilo": "60 minut, 22 nalog, 60 točk. Naloge se nanašajo na izhodiščno besedilo v prilogi; zadnja naloga je tvorba krajšega neumetnostnega besedila (12 točk). Dovoljen pripomoček: nalivno pero ali kemični svinčnik.",
+  "vir": "Prava pola poklicne mature (slovenščina, spomladanski rok 2025, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Rešitve so po uradnih navodilih za ocenjevanje, razlage in načrti so delo Učilnica.com. Izhodiščnega besedila ne objavljamo; je v uradni poli.",
+  "priloga": "<div class=\"sl-priloga\"><p class=\"sl-priloga-oznaka\">Priloga k izpitni poli 1</p><h3 class=\"sl-priloga-naslov\">Navdihujoče življenje Slovenke, ki je napisala nepozabno Muco Copatarico</h3><p class=\"sl-priloga-avtor\">Petra Kušar, 6. 1. 2023</p><p class=\"sl-priloga-vir\">Prirejeno po spletni reviji Onaplus (onaplus.delo.si)</p><p>Članek o življenju in delu pisateljice Ele Peroci (1922–2001): otroštvo in šolanje, delo z invalidno mladino, urednica pri Mladinski knjigi in na radiu, materinstvo in nastanek Muce Copatarice, druge pravljice in prevodi. Besedilo ima mednaslove v krepkem tisku, spominsko znamko Pošte Slovenije s pisateljičinim portretom in ilustracijo Muce Copatarice (Ančka Gošnik Godec).</p><p>Izhodiščno besedilo ima svojega avtorja, zato ga tu ne objavljamo. Preberi ga v uradni poli (priloga na perforiranem listu) in nato reši naloge.</p><p><a href=\"https://www.ric.si/mma/P251-A101-1-1.pdf/2025101007152107/?m=1760073321\" target=\"_blank\" rel=\"noopener\">Odpri uradno polo RIC (PDF)</a>.</p></div>",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 2,
+    "besedilo": "<p>Odgovorite na vprašanja o okoliščinah nastanka izhodiščnega besedila.</p><p>Kdo je tvoril besedilo? ……<br>Komu je namenjeno? ……<br>Kdaj in kje je bilo objavljeno? ……</p>",
+    "rezultat": "Petra Kušar; bralcem revije Onaplus (ljubiteljem pravljic Ele Peroci); 6. januarja 2023 v spletni reviji Onaplus",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Petra Kušar; bralcem revije Onaplus (ljubiteljem pravljic Ele Peroci); 6. januarja 2023 v spletni reviji Onaplus</span></div><div class=\"rk-kom\">4 pravilni podatki 2 točki, 3 ali 2 pravilni 1 točka.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "publicisticna_strokovna"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/publicisticna_strokovna/publicisticna_strokovna_razlaga.html",
+    "snovNaslov": "Publicistična in strokovna besedila",
+    "tocke": 2,
+    "besedilo": "<p>Dopolnite preglednico o nebesednih spremljevalcih in njihovi vlogi v izhodiščnem besedilu.</p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>Nebesedni spremljevalec</th><th>Vloga v izhodiščnem besedilu</th></tr><tr><td></td><td>popestritev besedila in ponazoritev podteme</td></tr><tr><td>krepki tisk</td><td></td></tr></table></div>",
+    "rezultat": "slika (znamka in ilustracija Muce Copatarice); poudarjanje naslova in mednaslovov (pritegne bralce)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">slika (znamka in ilustracija Muce Copatarice); poudarjanje naslova in mednaslovov (pritegne bralce)</span></div><div class=\"rk-kom\">Vsaka pravilna rešitev 1 točka.</div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "publicisticna_strokovna",
+     "besedje_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/publicisticna_strokovna/publicisticna_strokovna_razlaga.html",
+    "snovNaslov": "Publicistična in strokovna besedila",
+    "tocke": 2,
+    "besedilo": "<p>Preberite naslov izhodiščnega besedila in rešite nalogo.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Iz naslova izpišite besedi, s katerima avtorica izrazi svoje mnenje o pisateljici in njenem delu. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Podčrtajte pravilno rešitev ob poševnici.<br><br><em>Avtorica je pisateljici in njenemu delu naklonjena / nenaklonjena.</em> <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> navdihujoče; nepozabno<br><strong>3.2.</strong> naklonjena",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">navdihujoče; nepozabno</span></div><div class=\"rk-kom\">Vrednotenjska pridevnika. Točka za obe.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">naklonjena</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "uradna_javna_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/uradna_javna_besedila/uradna_javna_besedila_razlaga.html",
+    "snovNaslov": "Uradni dopisi in javna besedila",
+    "tocke": 1,
+    "besedilo": "<p>Preberite 1. odstavek izhodiščnega besedila (<em>Ela Peroci se je rodila …</em>) in obkrožite črko pred pravilnim odgovorom.</p><p>1. odstavek ima značilnosti<br>A predstavitve osebe.<br>B nekrologa.<br>C komentarja.<br>Č življenjepisa.</p>",
+    "rezultat": "Č",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Č</span></div><div class=\"rk-kom\">Časovno zaporedje podatkov: rojstvo, šolanje, zaposlitve.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 3,
+    "besedilo": "<p>Na podlagi izhodiščnega besedila opišite in označite Elo Peroci. V vsak stolpec napišite tri podatke.</p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>Opis</th><th>Oznaka</th></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table></div>",
+    "rezultat": "opis: npr. sivi valoviti lasje, okrogel obraz, temne oči; oznaka: npr. nežna, sočutna, nadarjena",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">Opis (zunanjost s portreta na znamki): sivi, srednje dolgi, rahlo valoviti lasje; okrogel obraz; temne oči (ozke ustnice, jamice v licih).</div><div class=\"rk-kom\">Opis = zunanjost, kar vidimo na sliki.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Oznaka (notranje lastnosti iz besedila): nežna, čustvena, sočutna (srčna, empatična, nadarjena, z bujno domišljijo).</div><div class=\"rk-kom\">Oznaka = značaj.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">opis: npr. sivi valoviti lasje, okrogel obraz, temne oči; oznaka: npr. nežna, sočutna, nadarjena</span></div><div class=\"rk-kom\">6 pravilnih 3 točke, 5 ali 4 pravilni 2 točki, 3 ali 2 pravilni 1 točka.</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 2,
+    "besedilo": "<p>Kaj je Ela Peroci delala v navedenih ustanovah? Dopolnite povedi.</p><p>V domu za invalidno mladino je …… .<br>Pri Založbi Mladinska knjiga je …… .<br>Na filozofski fakulteti je …… .<br>Na RTV Slovenija je …… .</p>",
+    "rezultat": "poučevala; bila urednica revij Pionir in Ciciban; diplomirala iz pedagogike; urejala oddajo Radijska šola",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">poučevala; bila urednica revij Pionir in Ciciban; diplomirala iz pedagogike; urejala oddajo Radijska šola</span></div><div class=\"rk-kom\">4 pravilne 2 točki, 3 ali 2 pravilne 1 točka.</div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 2,
+    "besedilo": "<p>Obkrožite DA, če je trditev v skladu z izhodiščnim besedilom, ali NE, če ni.</p><p>– Ela Peroci je odraščala ob številnih knjigah iz domače knjižnice. DA / NE<br>– Pisateljica je svoj umetniški dar odkrila po rojstvu hčera. DA / NE<br>– Muco Copatarico poznajo tudi izven slovenskih meja. DA / NE<br>– Pravljica Muca Copatarica je bila tudi dramatizirana. DA / NE<br>– Pravljica Moj dežnik je lahko balon je izšla pred Muco Copatarico. DA / NE</p>",
+    "rezultat": "NE, NE, DA, DA, DA",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NE, NE, DA, DA, DA</span></div><div class=\"rk-kom\">Starši ji niso mogli kupovati knjig; dar je odkrila že kot šolarka; lutkovne predstave doma in v tujini; Moj dežnik je bila njena prva objavljena pravljica. 5 pravilnih 2 točki, 4 ali 3 pravilne 1 točka.</div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 1,
+    "besedilo": "<p>Česa iz izhodiščnega besedila o Muci Copatarici ne izvemo?</p><p>Iz izhodiščnega besedila ne izvemo,<br>A kaj je pisateljico spodbudilo, da je pravljico napisala.<br>B kdaj je izšla v knjižni obliki.<br>C kdo je slikanico ilustriral.<br>Č kolikokrat je bila slikanica do danes ponatisnjena.</p>",
+    "rezultat": "Č",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Č</span></div><div class=\"rk-kom\">Izvemo le za 15 ponatisov do leta 2007, ne do danes.</div></div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 2,
+    "besedilo": "<p>Navedite tri različne priložnosti, ob katerih je pisateljica dobivala zamisli za pisanje pravljic.</p>",
+    "rezultat": "ob delu z invalidno mladino; ob pripovedovanju (sprehodih) s hčerama; ob opazovanju sodobnih mestnih otrok",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ob delu z invalidno mladino; ob pripovedovanju (sprehodih) s hčerama; ob opazovanju sodobnih mestnih otrok</span></div><div class=\"rk-kom\">3 pravilne 2 točki, 2 ali 1 pravilna 1 točka.</div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 4,
+    "besedilo": "<p>V povedi/povedih napišite vsaj dve posebni značilnosti pravljic Ele Peroci in dva podatka, ki dokazujeta, da so njene pravljice priljubljene med bralci.</p>",
+    "rezultat": "Pravljice Ele Peroci so nežne, tople in prežete s čustvi. Priljubljenost dokazujejo številni ponatisi in prevodi v tuje jezike, Muco Copatarico pa so uprizorili tudi kot lutkovno predstavo doma in v tujini.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Pravljice Ele Peroci so nežne, tople in prežete s čustvi. Priljubljenost dokazujejo številni ponatisi in prevodi v tuje jezike, Muco Copatarico pa so uprizorili tudi kot lutkovno predstavo doma in v tujini.</span></div><div class=\"rk-kom\">1 za dve značilnosti, 2 za dva podatka o priljubljenosti, 1 za jezik (le, če sta za pomen vsaj 2 točki).</div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": [
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html",
+    "snovNaslov": "Razčlemba neumetnostnega besedila",
+    "tocke": 2,
+    "besedilo": "<p>Ali ste v otroštvu raje poslušali pravljice ali gledali risanke? Svoj odgovor utemeljite v povedi/povedih.</p>",
+    "rezultat": "Npr. Raje sem poslušala pravljice, saj sem si ob poslušanju like in prizore lahko predstavljala po svoje.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Npr. Raje sem poslušala pravljice, saj sem si ob poslušanju like in prizore lahko predstavljala po svoje.</span></div><div class=\"rk-kom\">1 za pomen, 1 za jezik.</div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": [
+     "besedje_pm",
+     "pravopis_slog_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/besedje_pm/besedje_pm_razlaga.html",
+    "snovNaslov": "Besedje in poimenovalna zmožnost",
+    "tocke": 3,
+    "besedilo": "<p>Preberite slovarski sestavek in rešite nalogo.</p><blockquote class=\"sl-slovar\"><strong>právljica</strong> -e ž lat. ‛fabula’ (19. stol.), právljičen, právljičar.<br>Nastalo iz *pra̋vl'ica, manjšalnice od *pra̋vl'a ‛govorjenje’, kar je izpeljanka (tipa káplja) iz *pra̋viti ‛govoriti’ (M. F. pri Be III, 106).</blockquote><p class=\"pola-vprasanje\"><strong>12.1.</strong> Iz katerega jezikovnega priročnika je slovarski sestavek?<br><br>A Slovarja slovenskega knjižnega jezika.<br>B Slovenskega pravopisa.<br>C Slovenskega etimološkega slovarja.<br>Č Slovarja tujk. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.2.</strong> Obkrožite DA, če je trditev pravilna, ali NE, če ni.<br><br>– V slovarskem sestavku je predstavljen pomen besede <em>pravljica</em>. DA / NE<br>– Beseda <em>pravljica</em> je domača. DA / NE<br>– Besedo <em>pravljica</em> lahko naglasimo na dva načina. DA / NE<br>– Iz slovarskega sestavka lahko razberemo spol besede <em>pravljica</em>. DA / NE <em>(2 točki)</em></p>",
+    "rezultat": "<strong>12.1.</strong> C<br><strong>12.2.</strong> NE, DA, NE, DA",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Sestavek razlaga izvor besede.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NE, DA, NE, DA</span></div><div class=\"rk-kom\">Sestavek govori o izvoru, ne o pomenu; nastala je iz praviti; ž = ženski spol. 4 pravilne 2 točki, 3 ali 2 pravilne 1 točka.</div></div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": [
+     "besedje_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/besedje_pm/besedje_pm_razlaga.html",
+    "snovNaslov": "Besedje in poimenovalna zmožnost",
+    "tocke": 2,
+    "besedilo": "<p>Izpisanim besedam pripišite protipomenke.</p><p>pogosto ……<br>večkrat ……<br>kasneje ……<br>naprej ……</p>",
+    "rezultat": "redko; manjkrat (enkrat); prej; nazaj",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">redko; manjkrat (enkrat); prej; nazaj</span></div><div class=\"rk-kom\">Samo pravopisno pravilne rešitve. 4 pravilne 2 točki, 3 ali 2 pravilne 1 točka.</div></div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": [
+     "besedje_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/besedje_pm/besedje_pm_razlaga.html",
+    "snovNaslov": "Besedje in poimenovalna zmožnost",
+    "tocke": 2,
+    "besedilo": "<p>Napišite, kaj pomeni podčrtani del v vsaki povedi.</p><p><em>Imela je <u>posluh za</u> otroški domišljijski svet.</em> ……<br><em>Otroški domišljiji je treba <u>dati prosto pot</u>.</em> ……</p>",
+    "rezultat": "razumela je; je treba pustiti svobodo (ne smemo je omejevati)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">razumela je; je treba pustiti svobodo (ne smemo je omejevati)</span></div><div class=\"rk-kom\">1 + 1 točka.</div></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": [
+     "besedje_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/besedje_pm/besedje_pm_razlaga.html",
+    "snovNaslov": "Besedje in poimenovalna zmožnost",
+    "tocke": 3,
+    "besedilo": "<p>Rešite nalogo o tvorjenkah.</p><p class=\"pola-vprasanje\"><strong>15.1.</strong> Iz skladenjskih podstav tvorite ustrezne besede.<br><br>tak, ki je od otroka ……<br>tak, ki je za otroka ……<br>tak, ki je kot otrok …… <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>15.2.</strong> V katero besedotvorno vrsto spadajo besede, ki ste jih tvorili?<br><br>A zloženke.<br>B izpeljanke.<br>C sklopi.<br>D sestavljenke. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>15.1.</strong> otrokov; otroški; otročji<br><strong>15.2.</strong> B",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">otrokov; otroški; otročji</span></div><div class=\"rk-kom\">Svojilni, vrstni in lastnostni pridevnik. 3 pravilne 2 točki, 2 ali 1 pravilna 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\">Ena podstava + pripona (-ov, -ski, -ji).</div></div></div>"
+   },
+   {
+    "id": "16",
+    "poglavje": [
+     "skladnja_pm",
+     "razclemba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/skladnja_pm/skladnja_pm_razlaga.html",
+    "snovNaslov": "Skladnja in povedi",
+    "tocke": 3,
+    "besedilo": "<p>Preberite povedi in rešite nalogo o zaimkih.</p><p><em>Rodila je hčeri Jelko in Anko. Pogosto <u>jima</u> je pripovedovala pravljice, ki si <u>jih</u> je sama izmislila.</em></p><p class=\"pola-vprasanje\"><strong>16.1.</strong> Na kateri besedi se navezujeta podčrtana zaimka?<br><br>jima ……<br>jih …… <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>16.2.</strong> Katero skupno slovnično lastnost imata zaimka?<br><br>A sklon<br>B število<br>C osebo <em>(1 točka)</em></p>",
+    "rezultat": "<strong>16.1.</strong> hčeri (Jelko in Anko); pravljice<br><strong>16.2.</strong> C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">hčeri (Jelko in Anko); pravljice</span></div><div class=\"rk-kom\">1 + 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Oba sta v 3. osebi; jima je dvojina in dajalnik, jih množina in rodilnik.</div></div></div>"
+   },
+   {
+    "id": "17",
+    "poglavje": [
+     "skladnja_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/skladnja_pm/skladnja_pm_razlaga.html",
+    "snovNaslov": "Skladnja in povedi",
+    "tocke": 3,
+    "besedilo": "<p>Besede v oklepajih postavite v pravilno obliko.</p><p><em>Ela Peroci je bila pisateljica, ki je rada delala z …… (otrok), saj so iskreni in prisrčni. Pogosto je pravljice najprej pripovedovala …… (hči) Jelki in Anki, ki sta ponosni na zapuščino svoje …… (mati). Ko so bile njene pravljice izdane v knjigah, so doživele velik uspeh ne le pri …… (otrok), ampak tudi pri njihovih …… (starši).</em></p>",
+    "rezultat": "otroki; hčerama; matere; otrocih; starših",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">otroki; hčerama; matere; otrocih; starših</span></div><div class=\"rk-kom\">Otrok ima v množini osnovo otroc-/otrok-; hči in mati podaljšujeta osnovo (-er-). 5 pravilnih 3 točke, 4 pravilne 2 točki, 3 ali 2 pravilni 1 točka.</div></div></div>"
+   },
+   {
+    "id": "18",
+    "poglavje": [
+     "skladnja_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/skladnja_pm/skladnja_pm_razlaga.html",
+    "snovNaslov": "Skladnja in povedi",
+    "tocke": 2,
+    "besedilo": "<p>Preberite poved in podčrtano osebno glagolsko obliko postavite v sedanjik, velelnik in pogojnik.</p><p><em>Nekoč <u>sva</u> v vozičku <u>peljali</u> na sprehod mlajšo sestrico.</em></p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th></th><th>Sedanjik</th><th>Velelnik</th><th>Pogojnik</th></tr><tr><td>sva peljali</td><td></td><td></td><td></td></tr></table></div>",
+    "rezultat": "peljeva; peljiva; bi peljali",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">peljeva; peljiva; bi peljali</span></div><div class=\"rk-kom\">Ohraniti je treba dvojino. 3 pravilne 2 točki, 2 ali 1 pravilna 1 točka.</div></div></div>"
+   },
+   {
+    "id": "19",
+    "poglavje": [
+     "skladnja_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/skladnja_pm/skladnja_pm_razlaga.html",
+    "snovNaslov": "Skladnja in povedi",
+    "tocke": 2,
+    "besedilo": "<p>Obkrožite jedra podčrtanih stavčnih členov.</p><p><em><u>Pošta Slovenije</u> je <u>ob 100-letnici rojstva Ele Peroci</u> izdala <u>spominsko znamko</u>.</em></p>",
+    "rezultat": "Pošta; (ob) 100-letnici; znamko",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Pošta; (ob) 100-letnici; znamko</span></div><div class=\"rk-kom\">Jedro je odločilna beseda člena, prilastki so ob njem. 3 pravilne 2 točki, 2 ali 1 pravilna 1 točka.</div></div></div>"
+   },
+   {
+    "id": "20",
+    "poglavje": [
+     "skladnja_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/skladnja_pm/skladnja_pm_razlaga.html",
+    "snovNaslov": "Skladnja in povedi",
+    "tocke": 3,
+    "besedilo": "<p>Preberite poved in rešite nalogo.</p><p><em>Ideje za pisanje so se ji pogosto utrnile, <u>medtem ko je opazovala sodobne mestne otroke</u>.</em></p><p class=\"pola-vprasanje\"><strong>20.1.</strong> Poimenujte podčrtani odvisnik. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>20.2.</strong> Poved pretvorite v enostavčno. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>20.1.</strong> časovni odvisnik<br><strong>20.2.</strong> Ideje za pisanje so se ji pogosto utrnile med opazovanjem sodobnih mestnih otrok.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">20.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">časovni odvisnik</span></div><div class=\"rk-kom\">Kdaj so se ji utrnile?</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">20.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ideje za pisanje so se ji pogosto utrnile med opazovanjem sodobnih mestnih otrok.</span></div><div class=\"rk-kom\">1 za pretvorbo, 1 za jezik.</div></div></div>"
+   },
+   {
+    "id": "21",
+    "poglavje": [
+     "pravopis_slog_pm"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/pravopis_slog_pm/pravopis_slog_pm_razlaga.html",
+    "snovNaslov": "Pravopis, pravorečje in slog",
+    "tocke": 2,
+    "besedilo": "<p>Obkrožite štiri besede, v katerih se izgovarja polglasnik.</p><p><em>pretresti, dežnik, mezinec, srebrne, pravljice, trenutek, urednica, materinstvo</em></p>",
+    "rezultat": "dežnik, mezinec, srebrne, trenutek",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dežnik, mezinec, srebrne, trenutek</span></div><div class=\"rk-kom\">dežnik [ə], mezinec [-nəc], srebrne [-bər-], trenutek [-tək]. 4 pravilne 2 točki, 3 ali 2 pravilne 1 točka; več kot štiri obkrožene 0 točk.</div></div></div>"
+   },
+   {
+    "id": "22",
+    "poglavje": [
+     "tvorba_besedila"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/tvorba_besedila/tvorba_besedila_razlaga.html",
+    "snovNaslov": "Tvorba krajšega neumetnostnega besedila",
+    "tocke": 12,
+    "besedilo": "<p>Napišite uradno prošnjo.</p><p>Zamislite si, da ste Zarja/Svit Orehek, članica/član dramskega krožka na Šoli za storitvene dejavnosti (Trg mladosti 3, 3320 Velenje). Prvič boste uprizorili lutkovno predstavo. Scenografinjo Marino Hrovatin, avtorico lutk v predstavi Muca Copatarica, prosite za izvedbo krajše delavnice o izdelavi lutk. Pišite ji v Lutkovno gledališče FRU-FRU (Komenskega ulica 9, 1000 Ljubljana). V prošnji utemeljite tudi, zakaj ste za izvajalko izbrali prav njo.</p>",
+    "rezultat": "Uradna prošnja z glavo, zadevo, izrekom prošnje, razlogom, podatki o delavnici, utemeljitvijo izbire, pozdravom in podpisom z vlogo.",
+    "razlaga": "<div class=\"pis-seznam\"><h5>Kaj zahteva navodilo: kontrolni seznam</h5><p>Vsaka vrstica je ena zahteva. Vsaka mora biti v tvojem besedilu jasno vidna; ko jo napišeš, jo odkljukaj.</p><ol><li>Napišite uradno prošnjo.</li><li>Zamislite si, da ste Zarja/Svit Orehek, članica/član dramskega krožka na Šoli za storitvene dejavnosti (Trg mladosti 3, 3320 Velenje).</li><li>Prvič boste uprizorili lutkovno predstavo.</li><li>Scenografinjo Marino Hrovatin, avtorico lutk v predstavi Muca Copatarica, prosite za izvedbo krajše delavnice o izdelavi lutk.</li><li>Pišite ji v Lutkovno gledališče FRU-FRU (Komenskega ulica 9, 1000 Ljubljana).</li><li>V prošnji utemeljite tudi, zakaj ste za izvajalko izbrali prav njo.</li></ol></div><details class=\"pis-vodnik\" open><summary>Kako napišeš besedilno vrsto: uradna prošnja</summary><h5>Zgradba uradne prošnje</h5><ul><li><strong>Glava</strong>: levo zgoraj pošiljatelj (ime, priimek, funkcija, ustanova, naslov), pod njim ali desno kraj in datum (<em>Ljubljana, 3. 3. 2026</em>), nato naslovnik (naziv, ime, ustanova, naslov). Sledi <strong>zadeva</strong>: kratka samostalniška zveza brez glagola in brez pike (<em>Zadeva: Prošnja za predavanje</em>).</li><li><strong>Nagovor</strong>: <em>Spoštovani gospod …,</em> / <em>Spoštovana gospa …,</em> ali <em>Spoštovani,</em>. Za nagovorom je vejica, besedilo se nadaljuje v novi vrstici z <strong>malo</strong> začetnico.</li><li><strong>Zaključek</strong>: prošnja za odgovor ali potrditev, zahvala vnaprej, pozdrav (<em>Lep pozdrav</em> ali <em>S spoštovanjem</em>) in podpis z imenom in funkcijo.</li><li><strong>Osrednji del</strong> (najmanj toliko besed, kot zahteva navodilo): 1) kdo prosi in v čigavem imenu, 2) <strong>kaj</strong> natančno prosiš, 3) <strong>zakaj</strong> (utemeljitev z razlogi, ki jih zahteva navodilo), 4) podrobnosti (termin, število ljudi, znesek), 5) prošnja za odgovor.</li></ul><h5>Slog in jezik</h5><ul><li>Vljudno, a jasno: <em>Prosimo vas, da …</em> · <em>Obračamo se na vas s prošnjo …</em> · <em>Veseli bomo, če …</em></li><li>Vikanje z <strong>malo</strong> začetnico (vas, vam, vaš); brez skrajšav, pogovornih besed in čustvenih pretiravanj.</li><li>Utemeljitve so stvarne: koristi za naslovnika, za dijake, za kraj.</li></ul><h5>Kaj ocenjevalci gledajo</h5><ul><li><strong>Vsebina</strong>: vsaka zahteva iz navodila (npr. »navedite dva razloga«, »predlagajte termin«) je ena ali več točk. Če zahteva manjka, točke izgubiš, tudi če je besedilo sicer odlično. Kjer navodilo reče »dva«, napiši <strong>dva jasno ločena</strong>.</li><li><strong>Zgradba in oblika</strong>: besedilna vrsta ima predpisane dele (pri uradnem dopisu glava, zadeva, nagovor, pozdrav, podpis; pri novici naslov in odgovori na vprašanja kdo, kaj, kdaj, kje). Besedilo je razdeljeno na odstavke.</li><li><strong>Slog</strong>: ustrezen naslovniku in namenu (uradno, vljudno, jedrnato; brez pogovornih besed in čustvenih pretiravanj).</li><li><strong>Jezikovna pravilnost</strong>: pravopis, slovnica, ločila. Ta del prinese veliko točk, zato pusti 5 minut za pregled.</li><li><strong>Obseg</strong>: preštej besede <strong>osrednjega dela</strong> (brez glave, pozdrava in podpisa). Premalo besed pomeni odbitek.</li></ul><h5>Postopek v 20–25 minutah</h5><ul><li>Navodilo preberi in <strong>vsako zahtevo podčrtaj ter oštevilči</strong>. To je tvoj kontrolni seznam (za to nalogo je pripravljen zgoraj).</li><li>V nekaj besedah si zapiši, kaj boš napisal pri vsaki zahtevi. Manjkajoče podatke (imena, datume, naslove) si izmisli, a naj bodo verjetni.</li><li>Napiši besedilo: vsaka zahteva dobi svoj odstavek ali vsaj svojo poved.</li><li>Preveri: ali je vsaka zahteva odkljukana, ali so začetnice in vejice pravilne, ali je dovolj besed.</li></ul></details><h5 class=\"pis-podnaslov\">Načrt rešitve po korakih</h5><div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Zgradba (4 točke)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Naslov sporočevalca in naslovnika, kraj in datum.</div><div class=\"rk-kom\">2 točki.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Zadeva z izraženo temo (Prošnja za izvedbo delavnice) in nagovor (Spoštovana gospa Hrovatin!).</div><div class=\"rk-kom\">1 točka za obe prvini.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Vljudnostni zaključek, pozdrav in podpis z vlogo (članica dramskega krožka).</div><div class=\"rk-kom\">1 točka za obe prvini.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Vsebina (4 točke)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Izrek prošnje (prosim, prosimo) in razlog: prva lutkovna predstava.</div><div class=\"rk-kom\">1 točka.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Kraj in čas delavnice.</div><div class=\"rk-kom\">1 točka.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Dva podatka o delavnici: trajanje, udeleženci, število udeležencev, izdelava lutk.</div><div class=\"rk-kom\">1 točka.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Zakaj prav ona: avtorica lutk za Muco Copatarico.</div><div class=\"rk-kom\">1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Jezik in slog (4 točke)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Jezikovna pravilnost: vsaki 2 napaki −1 točka.</div><div class=\"rk-kom\">Do 2 točki.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Slog: spoštljiv nagovor in pozdrav (ne Ljuba Marina!), brez ponavljanja in zastranitev, pišeš kot član krožka.</div><div class=\"rk-kom\">Do 2 točki.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Uradna prošnja z glavo, zadevo, izrekom prošnje, razlogom, podatki o delavnici, utemeljitvijo izbire, pozdravom in podpisom z vlogo.</span></div><div class=\"rk-kom\">Druga besedilna vrsta (npr. vabilo, obvestilo) 0 točk.</div></div></div><div class=\"pis-primer\"><h5>Primer besedila: uradna prošnja</h5><div class=\"pis-primer-glava\">Šola za storitvene dejavnosti<br>Trg mladosti 3<br>3320 Velenje<br>Velenje, 25. 4. 2025<br><br>Gospa Marina Hrovatin<br>Lutkovno gledališče FRU-FRU<br>Komenskega ulica 9<br>1000 Ljubljana<br><br><strong>PROŠNJA ZA IZVEDBO DELAVNICE</strong><br><br>Spoštovana gospa Hrovatin!</div><p>Na naši šoli že vrsto let uprizarjamo gledališke predstave. Letos smo se člani dramskega krožka prvič odločili za uprizoritev lutkovne predstave. Ker še ne znamo izdelovati lutk, vas prosimo za sodelovanje.</p><p>Veseli bi bili, če bi nam priskočili na pomoč z nasveti in če bi bili pripravljeni izvesti poldnevno delavnico, na kateri bi se naučili izdelovati preproste lutke. Navdušeni smo namreč nad vašimi lutkami, ki ste jih oblikovali za predstavo Muca Copatarica. Delavnico s 15 udeleženci bi radi izvedli v prvem tednu v maju v šolski knjižnici, vendar lahko termin prilagodimo vašim obveznostim.</p><div class=\"pis-primer-konec\">Upam, da se boste na našo prošnjo odzvali, in vas lepo pozdravljam.<br><br>Zarja Orehek,<br>članica dramskega krožka</div><p class=\"pis-primer-opomba\">Število besed v osrednjem delu (brez glave, pozdrava in podpisa): 93. Zgled je eden od mogočih odgovorov; tvoje besedilo je lahko drugačno, a mora izpolniti vse zahteve iz navodila.</p></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-poklicna_slovenscina-2025-spomladanski-2",
+  "predmet": "poklicna_slovenscina",
+  "raven": "enotna",
+  "leto": 2025,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "četrtek, 29. maj 2025",
+  "ocenjevanje": "https://www.ric.si/mma/P251-A101-1-3.pdf/2025101007152125/?m=1760073321",
+  "stevilka": 2,
+  "pdf": "https://www.ric.si/mma/P251-A101-1-2.pdf/2025101007152138/?m=1760073321",
+  "naslov": "Slovenščina, poklicna matura, spomladanski rok 2025, izpitna pola 2: interpretacija (odlomka) umetnostnega besedila",
+  "navodilo": "60 minut, 30 točk. Izberete en odlomek in napišete eno interpretacijo, vodeno (1.) ali samostojno (2.), najmanj 400 besed. Dovoljen pripomoček: nalivno pero ali kemični svinčnik.",
+  "vir": "Prava pola poklicne mature (slovenščina, spomladanski rok 2025, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Rešitve so po uradnih navodilih za ocenjevanje, razlage in načrti so delo Učilnica.com. Literarnih odlomkov ne objavljamo; so v uradni poli.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "interpretacija_pm",
+     "knjizevnost_druga_polovica"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/knjizevnost_druga_polovica/knjizevnost_druga_polovica_razlaga.html",
+    "snovNaslov": "Druga polovica 20. stoletja in sodobnost",
+    "tocke": 30,
+    "tip": "esej",
+    "oznaka": "1. Vodena interpretacija",
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>VODENA INTERPRETACIJA</strong></p><p class=\"sl-delo\">Marjan Žiberna: DEDIČ (odlomek, Nič)</p><p class=\"sl-odlomki\">Mladi kolesar, ki z očetom že dolgo ne govori (oče ga prezira, kolesarstvo ima za »pedrski šport«, nikoli ne pride na dirke), mora v imenu kluba, ki je izgubil sponzorja, prositi očeta za pomoč. Premaga ponos, ga prvič po letih pokliče »tata« in nazadnje skoraj v joku moleduje vsaj za svoje kolo, oče pa se ne odzove – samo sedi pred televizijo. <em>(Marjan Žiberna: Dedič. Maribor: Litera, 2021, str. 197–199)</em> Odlomek ima svojega avtorja, zato ga tu ne objavljamo; natisnjen je v uradni poli. <a href=\"https://www.ric.si/mma/P251-A101-1-2.pdf/2025101007152138/?m=1760073321\" target=\"_blank\" rel=\"noopener\">Odpri uradno polo RIC (PDF)</a>.</p><p><strong>NAVODILA</strong></p><ul><li>Opredelite odlomek glede na književno zvrst in ga povzemite.</li><li>Razložite problem v odlomku: Zakaj sta se oče in sin odtujila? Kako sin doživlja svojega očeta? Zakaj se pred njim poniža? Citirajte poved, ki njegovo ponižanje najbolje izrazi.</li><li>Povzemite ugotovitve in izrazite svoje mnenje o očetovem odnosu do sina. Ob primeru iz življenja presodite, ali znajo starši sprejeti otroka, če ne izpolnjuje njihovih pričakovanj.</li><li>Svoje besedilo ustrezno členite, pri pisanju upoštevajte slovnična in pravopisna pravila ter slogovno ustreznost.</li></ul><p>Točkovanje RIC (30 točk): opredelitev zvrsti 2, povzetek odlomka 4, razlaga problema po vprašanjih iz navodil (3 × 2), utemeljitev s citatom 2, povzetek ugotovitev 2, mnenje o problemu v odlomku 2, presoja problema na splošno 2, primer iz življenja 2, logična členitev 2, slovnična in pravopisna pravilnost ter slogovna ustreznost 3 × 2. Pod 400 besed je za zgradbo največ 1 točka.</p>",
+    "rezultat": "Po navodilih RIC: zvrst, povzetek; razlaga odtujitve, sinovega doživljanja očeta in vzroka za ponižanje; citat »Stal sem pred njim, polnoleten, skoraj pol glave višji od običajnega odraslega moškega, in moledoval kot trileten otrok.«; povzetek, mnenje o očetu, presoja s primerom; členitev, jezik.",
+    "razlaga": "<h5 class=\"pis-podnaslov\">Načrt interpretacije po korakih</h5><div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Uvod: zvrst (2) in povzetek (4)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Epika (roman), prvoosebni pripovedovalec; dialog doda dramatičnost, notranji občutki pa liričnost.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Sin, ki z očetom skoraj ne govori, ga zaradi kluba brez sponzorja prosi za denar za kolesa; prosi vse bolj ponižno, oče pa ne odgovori.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Jedro: razlaga (3 × 2) in citat (2)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Odtujitev: sin je nehal s košarko in začel kolesariti, kar oče prezira; vsak živi svoje življenje, ni skupnih trenutkov.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Sinov pogled na očeta: hladen, nedostopen, pijan, posmehljiv; sin ga sovraži, a si hkrati želi njegove pozornosti (da bi prišel na dirko).</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Ponižanje: brez kolesa ne more na svetovno prvenstvo; kolesarstvo mu pomeni vse, zato požre ponos in moleduje.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Citat: »Stal sem pred njim, polnoleten, skoraj pol glave višji od običajnega odraslega moškega, in moledoval kot trileten otrok.«</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Sklep: povzetek, mnenje, presoja s primerom (po 2)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Povzetek: odlomek pokaže boleče razmerje, v katerem oče z molkom kaznuje sina, ker ni tak, kot si ga je želel.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Mnenje: oče je krut in sebičen; molk je hujši od jeze, ker sinu odvzame vrednost.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Presoja: mnogi starši otroka podprejo, nekateri pa vsiljujejo svoje želje (poklic, šport).</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Primer: opišeš prijatelja, ki je moral vpisati šolo po volji staršev, ali Cankarjevega Martina Kačurja.</div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "interpretacija_pm",
+     "knjizevnost_druga_polovica"
+    ],
+    "snov": "/views/poklicna_slovenscina/snov/knjizevnost_druga_polovica/knjizevnost_druga_polovica_razlaga.html",
+    "snovNaslov": "Druga polovica 20. stoletja in sodobnost",
+    "tocke": 30,
+    "tip": "esej",
+    "oznaka": "2. Samostojna interpretacija",
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>SAMOSTOJNA INTERPRETACIJA</strong></p><p class=\"sl-delo\">Feri Lainšček: HIT POLETJA (odlomek)</p><p class=\"sl-odlomki\">Matjaž dekletu prizna, da težko sprejme, da je postala znana pevka in da je vedno na očeh javnosti; mislil je, da bo »malo pela« in jo bo minilo. Ona je ogorčena, a spozna, da je bila preveč zaposlena s sabo. Pobotata se, ona pa razmišlja, kako bi lahko živela skupaj dva svetova: njegove sanje o hišici na hribu in njene sanje o pevski karieri. <em>(Feri Lainšček: Hit poletja. Ljubljana: Cankarjeva založba, 2008, str. 102–104)</em> Odlomek ima svojega avtorja, zato ga tu ne objavljamo; natisnjen je v uradni poli. <a href=\"https://www.ric.si/mma/P251-A101-1-2.pdf/2025101007152138/?m=1760073321\" target=\"_blank\" rel=\"noopener\">Odpri uradno polo RIC (PDF)</a>.</p><p><strong>NAVODILA</strong></p><p>Opredelite odlomek glede na književno zvrst in ga povzemite. Izberite problem oziroma prvino odlomka in ga/jo razložite. Razlago utemeljite s primerom iz odlomka. Povzemite ugotovitve in napišite svoje mnenje o problemu oziroma prvini v odlomku in na splošno. Mnenje utemeljite s primerom iz lastnih ali tujih izkušenj ali iz kakega drugega književnega besedila. Svoje besedilo ustrezno členite, pri pisanju upoštevajte pravopisna in slovnična pravila ter slogovno ustreznost. Interpretacijo lahko tudi izvirno naslovite.</p><p>Točkovanje RIC (30 točk): opredelitev zvrsti 2, povzetek odlomka 4, izbira problema ali prvine 3 (vse točke le za osrednji problem odlomka), razlaga 3, utemeljitev s citatom ali primerom iz odlomka 2, povzetek ugotovitev 2, mnenje o problemu v odlomku 2, presoja na splošno 2, primer iz življenja ali drugega dela 2, logična členitev 2, slovnična in pravopisna pravilnost ter slogovna ustreznost 3 × 2. Pod 400 besed je za zgradbo največ 1 točka.</p>",
+    "rezultat": "Po navodilih RIC: zvrst, povzetek; osrednji problem različna pričakovanja v partnerski zvezi, razlaga in citat (npr. »Moral pa je tudi obstajati način, ko sta lahko tako skupaj zaživela dva svetova …«); povzetek, mnenje, presoja s primerom; členitev, jezik.",
+    "razlaga": "<h5 class=\"pis-podnaslov\">Načrt interpretacije po korakih</h5><div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Uvod: zvrst (2) in povzetek (4)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Epika (roman), veliko dialoga (dramatične prvine), pripovedovalec v 3. osebi.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Matjaž prizna, da ga moti njena slava; dekle je jezno, nato se pobotata, ona pa upa, da bosta združila svoja svetova.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Jedro: problem (3), razlaga (3), citat (2)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Problem: različna pričakovanja v partnerski zvezi.</div><div class=\"rk-kom\">»Pomanjkljiva komunikacija« le 2, »sprejemanje slave« 1 točka.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Razlaga: on sanja o mirnem življenju, ona o pevski karieri; o tem nista govorila, zato je težava rasla.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Citat: »Moral pa je tudi obstajati način, ko sta lahko tako skupaj zaživela dva svetova.«</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">Sklep: povzetek, mnenje, presoja, primer (po 2)</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Povzetek: ljubezen sama ne reši razlik v življenjskih ciljih.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Mnenje: oba bi morala prej odkrito govoriti; kompromis je mogoč, če se spoštujeta.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Presoja: pari z različnimi cilji (kariera, družina, kraj bivanja) uspejo le s pogovorom.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Primer: znani par, ki je uskladil kariero, ali par iz okolice, ki se je razšel.</div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ },
+ {
   "id": "ric-poklicna_slovenscina-2025-jesenski-1",
   "predmet": "poklicna_slovenscina",
   "raven": "enotna",
