@@ -276,6 +276,19 @@ ODPRTA = {
             "Jedrnato in natančno (letnice, kraji); preteklik za življenje, sedanjik za današnji pomen.",
         ]),
     ]),
+    "pritozba": ("Uradna pritožba", [
+        ("Zgradba", [
+            "**Glava**: naslov pošiljatelja (ime, funkcija, ustanova), naslov naslovnika, kraj in datum.",
+            "**Ime besedilne vrste** (PRITOŽBA) ali zadeva, spoštljiv nagovor.",
+            "**Okoliščine**: kdo se pritožuje, v čigavem imenu, kdaj in zakaj ste o problemu govorili.",
+            "**Predmet in utemeljitev**: na kaj se pritožujete in zakaj (dejstva, posledice).",
+            "**Predlog rešitve**, vljudnostni zaključek, podpis z imenom in funkcijo.",
+        ]),
+        ("Slog in jezik", [
+            "Uradovalno, vljudno in stvarno, brez žaljivk in čustvenih izbruhov.",
+            "Natančno, jedrnato, jasno; enoten nagovor z vikanjem.",
+        ]),
+    ]),
     "nasvet": ("Nasvet (v šolskem glasilu)", [
         ("Zgradba", [
             "**Naslov** (npr. Nasvet za popotnike) ali nagovor bralcev.",
@@ -297,7 +310,7 @@ def vrsta_odprte(besedilo):
     for kljuc, vzorec in (("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
-                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet")):
+                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb")):
         if vzorec in b:
             return kljuc
     raise KeyError(f"neznana besedilna vrsta odprte naloge: {besedilo[:80]!r}")
