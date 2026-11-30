@@ -1,5 +1,6 @@
 # Jesenski rok 2025, poklicna matura, prava pola RIC P252-C101-1-1; rešitve po navodilih P252-C101-1-3.
 import math
+from pm_slike import stolpicni
 from lib import U, naloga, tabela, mreza, krivulja, tocka, svg, MODRA, RDECA
 from slike import krivulja_omejena, crta
 
@@ -7,24 +8,6 @@ LETO, ROK = 2025, "jesenski"
 DATUM = "ponedeljek, 25. avgust 2025"
 RIC = {"pola": "https://www.ric.si/mma/P252-C101-1-1.pdf/2026040909045294/?m=1775718292",
        "ocenjevanje": "https://www.ric.si/mma/P252-C101-1-3.pdf/2026040909045241/?m=1775718292"}
-
-
-def stolpicni(kategorije, vrednosti, os_y, ymax, korak, sirina=420, visina=230):
-    L, B, T = 40, 36, 14
-    W, H = sirina - L - 10, visina - B - T
-    d = [f'<line x1="{L}" y1="{T}" x2="{L}" y2="{T + H}" stroke="currentColor"/>', f'<line x1="{L}" y1="{T + H}" x2="{L + W}" y2="{T + H}" stroke="currentColor"/>']
-    for v in range(0, ymax + 1, korak):
-        y = T + H - v / ymax * H
-        d.append(f'<line x1="{L - 3}" y1="{y:.1f}" x2="{L + W}" y2="{y:.1f}" stroke="currentColor" stroke-opacity="0.12"/>')
-        d.append(f'<text x="{L - 6}" y="{y + 3.5:.1f}" font-size="10" text-anchor="end" fill="currentColor">{v}</text>')
-    s = W / len(kategorije)
-    for i, (k, v) in enumerate(zip(kategorije, vrednosti)):
-        x = L + i * s + s * 0.2
-        h = v / ymax * H
-        d.append(f'<rect x="{x:.1f}" y="{T + H - h:.1f}" width="{s * 0.6:.1f}" height="{h:.1f}" fill="{MODRA}" fill-opacity="0.75"/>')
-        d.append(f'<text x="{x + s * 0.3:.1f}" y="{T + H + 14}" font-size="10" text-anchor="middle" fill="currentColor">{k}</text>')
-    d.append(f'<text x="{L + 4}" y="{T - 3}" font-size="10" fill="currentColor">{os_y}</text>')
-    return svg(sirina, visina, "".join(d), "Stolpčni diagram")
 
 
 def _lik(X, Y):
