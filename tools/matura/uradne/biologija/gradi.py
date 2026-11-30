@@ -73,6 +73,23 @@ def opis(besedilo):
     return f'<p class="mn-opis-slike"><em>Slika v uradni poli:</em> {besedilo}</p>'
 
 
+_AK = {"F": "fenilalanin", "L": "levcin", "I": "izolevcin", "M": "metionin", "V": "valin", "S": "serin", "P": "prolin",
+       "T": "treonin", "A": "alanin", "Y": "tirozin", "*": "stop", "H": "histidin", "Q": "glutamin", "N": "asparagin",
+       "K": "lizin", "D": "asparaginska kislina", "E": "glutaminska kislina", "C": "cistein", "W": "triptofan", "R": "arginin",
+       "G": "glicin"}
+_KOD = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"
+
+
+def genski_kod():
+    """Preglednica genskega koda (kodoni mRNA), 16 vrstic po 4 kodone."""
+    b = "UCAG"
+    vrstice = []
+    for i in b:
+        for k in b:
+            vrstice.append([f"{i}{j}{k} {_AK[_KOD[16 * b.index(i) + 4 * b.index(j) + b.index(k)]]}" for j in b])
+    return g.tabela(["U na 2. mestu", "C na 2. mestu", "A na 2. mestu", "G na 2. mestu"], vrstice)
+
+
 _RIM = ["I", "II", "III", "IV", "V", "VI", "VII"]
 
 
@@ -153,7 +170,7 @@ def drevo(koren, napis=None, stevilke=True, dx=46, dy=24):
 
 def zgradi(pot):
     ns = runpy.run_path(pot, init_globals={
-        "M": M, "S": S, "P": P, "tab_izbire": tab_izbire, "drevo": drevo, "opis": opis, "rodovnik_ric": rodovnik_ric,
+        "M": M, "S": S, "P": P, "tab_izbire": tab_izbire, "drevo": drevo, "genski_kod": genski_kod, "opis": opis, "rodovnik_ric": rodovnik_ric,
         "tabela": g.tabela, "graf": g.graf,
         **{k: v for k, v in vars(slike).items() if not k.startswith("_") and callable(v)}})
     leto, rok, izvedba, datum, ric = ns["LETO"], ns["ROK"], ns.get("IZVEDBA", 1), ns["DATUM"], ns["RIC"]

@@ -243,7 +243,7 @@ POLA2 = [
         P(1, "Ribosomi so strukture, zgrajene iz beljakovin in molekul rRNA (ribosomskih RNA). V rastlinski celici so ribosomi prosto v citosolu in vezani na endoplazemski retikel. Kje v rastlinski celici so geni, ki kodirajo ribosomske beljakovine in molekule rRNA navedenih ribosomov?",
           "Geni za ribosomske beljakovine so v jedru; geni za rRNA so v jedru (jedrcu).",
           "Citosolni ribosomi so sestavljeni iz jedrnih genov: rRNA se prepisuje v jedrcu, beljakovine pa nastanejo v citoplazmi in se vrnejo v jedrce, kjer se ribosomske podenote sestavijo."),
-        P(1, "Prikazani del zaporedja DNA: –TACTTGCCTGGGATAACA– encim RNA-polimeraza prepiše v mRNA, ki se na ribosomu prevede v beljakovino. Z uporabo preglednice genskega koda (v uradni poli je celotna preglednica 64 kodonov) zapišite prvo in drugo aminokislino te beljakovine.",
+        P(1, "Prikazani del zaporedja DNA: –TACTTGCCTGGGATAACA– encim RNA-polimeraza prepiše v mRNA, ki se na ribosomu prevede v beljakovino. Z uporabo preglednice genskega koda zapišite prvo in drugo aminokislino te beljakovine." + genski_kod(),
           "metionin, asparagin", [("TAC TTG CCT …", "Matrična veriga DNA, beremo po tri baze."), ("AUG AAC GGA …", "Komplementarna mRNA (A–U, T–A, C–G, G–C)."),
                                   ("AUG = metionin, AAC = asparagin", "")]),
         P(1, "V molekuli DNA, v genu za sintezo prenašalne RNA (tRNA), je prišlo na mestu, ki določa prvi nukleotid antikodona, do zamenjave. Nemutirana tRNA prenaša na ribosom aminokislino triptofan, mutirana pa glicin. Opišite točkovno mutacijo v genu za sintezo tRNA, ki je povzročila spremembo aminokisline.",
