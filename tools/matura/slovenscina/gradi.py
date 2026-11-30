@@ -189,7 +189,15 @@ def vodnik_html(naslov, odseki, odprt=True):
 
 def kontrolni_seznam(navodilo):
     """Navodilo razdeli na posamezne zahteve (povedi) in jih izpiše kot seznam za odkljukanje."""
-    povedi = [p.strip() for p in re.split(r"(?<=[.?!])\s+(?=[A-ZČŠŽ»])", " ".join(navodilo.split())) if p.strip()]
+    povedi = []
+    for p in re.split(r"(?<=[.?!])\s+(?=[A-ZČŠŽ»])", " ".join(navodilo.split())):
+        if not p.strip():
+            continue
+        # okrajšave (dr., npr., t. i. …) ne končajo povedi
+        if povedi and re.search(r"(?:^|\s)(?:dr|mag|prof|npr|oz|t\. i|itd|ipd|št|str)\.$", povedi[-1]):
+            povedi[-1] += " " + p.strip()
+        else:
+            povedi.append(p.strip())
     li = "".join(f"<li>{oblikuj(p)}</li>" for p in povedi)
     return ('<div class="pis-seznam"><h5>Kaj zahteva navodilo: kontrolni seznam</h5>'
             '<p>Vsaka vrstica je ena zahteva. Vsaka mora biti v tvojem besedilu jasno vidna; ko jo napišeš, jo odkljukaj.</p>'

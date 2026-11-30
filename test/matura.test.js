@@ -190,7 +190,7 @@ test("informatika: 12 pol, zadnji rok je javen, starejši zaklenjen (informatika
 });
 
 test("slovenščina: 34 pol (esej + razčlemba), pola 2 s prilogo, zadnji rok javen, starejši zaklenjen", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "slovenscina" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "slovenscina", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 34);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -213,9 +213,19 @@ test("slovenščina: 34 pol (esej + razčlemba), pola 2 s prilogo, zadnji rok ja
   const osnovni = poklici(ctrl.maturaReadOne, { params: { maturaId: id }, uporabnik: { paket: "osnovni" } });
   assert.equal(osnovni.body.odklenjena, true);
 
-  const naloge = poklici(ctrl.maturaNaloge, { query: { predmet: "slovenscina", poglavje: "esej" }, uporabnik: { paket: "premium" } });
+  const naloge = poklici(ctrl.maturaNaloge, { query: { predmet: "slovenscina", poglavje: "esej", vrsta: "vadbena" }, uporabnik: { paket: "premium" } });
   assert.equal(naloge.body.length, 36);
   assert.ok(naloge.body.every((n) => n.snov.startsWith("/views/slovenscina/snov/esej/esej_razlaga.html#dela-")));
+});
+
+test("slovenščina, prave pole RIC: esej + razčlemba, izhodiščnega besedila ne objavimo, povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "slovenscina", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-slovenscina-") && p.raven === "enotna"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-slovenscina-2026-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.ok(pola2.pdf.startsWith("https://www.ric.si/") && pola2.vir.includes("z dovoljenjem RIC"));
+  assert.ok(pola2.priloga.includes("ne objavljamo") && !pola2.priloga.includes("Besedomat je preizkus"));
+  assert.equal(pola2.naloge.filter((n) => !n.neobvezna).reduce((s, n) => s + n.tocke, 0), 90);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.snov && n.tema?.length));
 });
 
 test("število nalog po snovi se ujema s stranjo poglavja (naloga v več snoveh šteje pri vsaki)", () => {
