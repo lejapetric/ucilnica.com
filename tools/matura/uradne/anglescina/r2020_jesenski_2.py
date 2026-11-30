@@ -1,0 +1,266 @@
+# Angleščina, jesenski rok 2020, 2. izvedba (M202-241-2-1/2/3 osnovna, M202-242-2-1/2/3 višja raven). Naloge RIC,
+# rešitve po navodilih za ocenjevanje M202-241-2-4; razlage so naše. Izhodiščnih besedil in posnetkov ne objavljamo.
+LETO, ROK, IZVEDBA = 2020, "jesenski", 2
+DATUM = "petek, 28. avgust 2020"
+RIC = {
+    "OR": {1: "https://www.ric.si/mma/m202-241-2-1-pdf/2021042913072048/?m=1619694440", 2: "https://www.ric.si/mma/m202-241-2-2-pdf/2021042913072025/?m=1619694440", 3: "https://www.ric.si/mma/m202-241-2-3-pdf/2021042913072061/?m=1619694440"},
+    "VR": {1: "https://www.ric.si/mma/m202-242-2-1-pdf/2021042921343362/?m=1619724873", 2: "https://www.ric.si/mma/m202-242-2-2-pdf/2021042913072021/?m=1619694440", 3: "https://www.ric.si/mma/m202-242-2-3-pdf/2021042913072047/?m=1619694440"},
+    "ocenjevanje": "https://www.ric.si/mma/m202-241-2-4-pdf/2021042913072031/?m=1619694440",
+}
+TOCKE = {("OR", 1): 47, ("OR", 2): 18, ("OR", 3): 40, ("VR", 1): 50, ("VR", 2): 17, ("VR", 3): 45}
+
+VIRI = {
+    "‘Reindeer don’t like people’ – and other things we learned on a family holiday to Finnish Lapland": ("Adapted from an article in The Telegraph, 20 September 2017, by Ben Ross",
+        "Potopis o družinskih velikonočnih počitnicah v finski Laponski (hotel Harriniva, severni jeleni, haskiji)."),
+    "Air pollution made Beijing unbearable. Britain should watch and learn": ("Adapted from an article in The Guardian, 6 April 2017, by Tania Branigan",
+        "Novinarka o življenju v onesnaženem Pekingu in o tem, kaj se lahko nauči Britanija. Deli povedi A–N so pod besedilom."),
+    "Language is dying out – the last two speakers aren’t talking": ("Adapted from an article in The Guardian, 13 April 2011, by Jo Tuckman",
+        "Članek o mehiškem jeziku ayapaneco, ki ga govorita le še dva moška, ki se ne pogovarjata."),
+    "Helen Mirren plays a Jewish woman from whom the Nazis stole a famous painting. Is it schmaltzy or substantive?": ("Adapted from www.bbc.com, 2 April 2015, by Owen Gleiberman",
+        "Filmska kritika filma Woman in Gold s Helen Mirren. Besede v oklepajih so ob vrzelih."),
+    "Literature and the Arts": ("Adapted from various sources",
+        "Slovar pojmov (aluzija, antiteza, jukstapozicija), odlomek o Pridigarju 3, opis Bourgeoisine skulpture Maman in odlomek iz romana Origin Dana Browna."),
+    "Treaties": ("Adapted from various sources",
+        "Opis štirih zgodovinskih mirovnih pogodb (A–D): Tordesillas, vestfalski mir, pariška pogodba 1783, dunajski kongres."),
+    "Are soundtracked books a stunt or the future of e-books?": ("Adapted from an article in The Independent, 30 December 2015, by Alex Lawson",
+        "Članek o e-knjigah z zvočno spremljavo (Booktrack)."),
+    "Feminism doesn’t need more female statues – it needs political action": ("Adapted from an article in The Guardian, 27 March 2017, by Jonathan Jones",
+        "Kolumna o kipih žensk v javnem prostoru (Sofija, London). Besede v oklepajih so ob vrzelih."),
+}
+
+SLIKE = REC("Paintings", "You will hear three speakers talking about three different paintings.", None)
+AGRAWAL = REC("Roma Agrawal", "You will hear an interview with Roma Agrawal, a structural engineer.", None)
+AGRAWAL_POSTAVKE = [
+    ("What is Agrawal particularly interested in?", "Concrete.", "»a concrete is a particular favourite of mine«."),
+    ("Why are Agrawal’s knowledge and research possibilities limited?", "Lack of information.", "»we’ve lost information from big chunks of time«."),
+    ("Who invented the material that made underwater constructions possible?", "The Romans.", "Rimski beton z vulkanskim pepelom se je strdil pod vodo."),
+    ("Which animal-based component is found in the building material of the Taj Mahal?", "Egg whites.", "V kupoli so sladkor, gumi in beljaki."),
+    ("When constructing the Great Wall, what did the Chinese prevent by adding sticky rice to the mortar?", "Cracking.", "Malta dovoli malo gibanja in manj poka."),
+    ("Which feature of skyscrapers remains unnoticed if they are constructed well?", "That they sway / move.", "Shard se ziblje do enega metra, a tega ne čutiš."),
+    ("What does Agrawal compare skyscrapers with when discussing their structure?", "Trees.", "»their stability system is like that of a tree«: deblo v sredini stavbe."),
+    ("What does progress in modern engineering depend on?", "Technology.", "»lots of amazing technology … gonna allow us to evolve«."),
+]
+AGRAWAL_PRIMER = ("What is the main idea about buildings in Roma Agrawal’s book?", "Not frozen images in time.")
+
+OR = {
+    1: [
+        SA("‘Reindeer don’t like people’ – and other things we learned on a family holiday to Finnish Lapland", None, [
+            ("How did Father Christmas become the resident of Rovaniemi?", "The Finns stole him.", "Prej je živel na severnem tečaju, »before the Finns snatched him«."),
+            ("Who are the target customers of The Harriniva hotel?", "Those who like winter activities.", "Hotel ponuja »access to all sorts of winter activities«."),
+            ("What is the otherwise idyllic image of the hotel spoilt by?", "The car park.", "»The rather graceless car park at the front aside«."),
+            ("Why was the family’s chosen route on the first evening potentially risky?", "The river was partially frozen.", "Sprehod po »partially frozen river«."),
+            ("Why did the boys find the bridge interesting?", "It led to another country.", "Most čez reko vodi na Švedsko."),
+            ("Why do people generally misunderstand the real nature of reindeer?", "Because of the film industry.", "Mladi oboževalci Disneyja bi radi pobožali Rudolfa."),
+            ("When do reindeer become more approachable?", "When being fed.", "Mah je skoraj edino, kar imajo radi."),
+            ("What is Darren’s wife preoccupied with in wintertime?", "Being an elf.", "Pozimi je škrat Božička."),
+            ("Why would tourists still enjoy their time in Lapland even in the absence of Father Christmas’ magic?", "Because of the nature.",
+             "»perfect happens pretty regularly round here«: nočna vožnja s haskiji po zamrznjenih jezerih."),
+        ], ("What shows that Father Christmas has been commercialised in Lapland?", "Tourist packages.")),
+        GAPS("Air pollution made Beijing unbearable. Britain should watch and learn", None, {
+            "A": "when things changed",
+            "B": "how good it feels to breathe clean air",
+            "C": "the smog lay thick in its bottom",
+            "D": "and even save lives",
+            "E": "that they had to take action",
+            "F": "and locked themselves indoors",
+            "G": "had usually turned charcoal grey",
+            "H": "but most residents regarded it as inevitable, like bad weather",
+            "I": "but it is necessary to help everyone breathe clean air",
+            "J": "and are by definition less able to afford even partial remedies",
+            "K": "my spirits lowered",
+            "L": "it had not occurred to me that it was just mist",
+            "M": "that they showed that people were recognising the problem",
+            "N": "when pollution levels soared off the scale",
+        }, [
+            ("G", "Filtri naj bi zdržali pol leta, a so bili po dveh mesecih sivi."),
+            ("K", "Po nizu slabih dni mu je upadlo razpoloženje; »I longed to see the sky«."),
+            ("C", "»to my horror«: mislil je, da je na dnu doline smog."),
+            ("L", "Onesnaženje je postalo normalno, zato ni pomislil, da je to le megla."),
+            ("B", "V Londonu vsako jutro opazi, kako dobro je dihati čist zrak."),
+            ("H", "Zraka nihče ni maral, a so ga imeli za neizogibnega; maske so bile čudaštvo."),
+            ("A", "»It’s hard to pinpoint exactly when things changed«."),
+            ("J", "Revni živijo ob cestah in tovarnah in si ne morejo privoščiti zaščite."),
+            ("E", "Del vodstva je spoznal, da mora ukrepati."),
+            ("D", "Maske in čistilci pomagajo posameznikom in celo rešijo življenja; »But they are not enough«."),
+            ("M", "Pravi pomen: pokazali so, da ljudje priznavajo problem."),
+        ], "N"),
+        GF("Language is dying out – the last two speakers aren’t talking", None, [
+            ("of", "primer: The language of Ayapaneco"),
+            ("at / facing", "»it’s at risk of extinction«."),
+            ("but / yet / though", "Nasprotje: ni jasno, ali sta sprta, a se nikoli nista marala."),
+            ("before / but", "»before it is definitively too late«."),
+            ("with", "»it might die with me«."),
+            ("by", "»by conversing with his brother«."),
+            ("a", "»a linguistic island«."),
+            ("in", "»education in Spanish«."),
+            ("will", "Prihodnost: slovar bo vseboval obe različici."),
+            ("which / hope", "»classes in which the last two … can pass their knowledge on«."),
+            ("to", "»due to lack of funding«."),
+            ("then / later / soon / eventually", "Časovno zaporedje: najprej polni, potem prazni razredi."),
+            ("what", "»rich in what he calls …«."),
+            ("as", "»translated as ‘to gobble like a turkey’«."),
+        ], "gf"),
+        GF("Helen Mirren plays a Jewish woman from whom the Nazis stole a famous painting. Is it schmaltzy or substantive?", None, [
+            ("drastically", "primer: DRASTIC → drastically"),
+            ("thought", "THINK → samostalnik: »the thought of«."),
+            ("delightful", "DELIGHT → pridevnik po »a most«."),
+            ("survivor", "SURVIVE → oseba: preživela holokavst."),
+            ("rightful", "RIGHT → zakonita lastnica."),
+            ("understanding", "UNDERSTAND → samostalnik po »rich«."),
+            ("primarily", "PRIMARY → prislov: »not primarily after the money«."),
+            ("intention / intentions", "INTEND → »no intention of«."),
+            ("inexperienced", "EXPERIENCE → nikalni pridevnik: mlad odvetnik."),
+            ("acquaintance", "ACQUAINT → »an old acquaintance«."),
+            ("intelligence", "INTELLIGENT → samostalnik po »the«."),
+            ("glistening", "GLISTEN → pridevnik (deležnik) pred »eyes«."),
+            ("brutality", "BRUTAL → samostalnik po »their«."),
+            ("skilfully / skillfully", "SKILL → prislov ob »fall into place«."),
+            ("murderous", "MURDER → pridevnik pred »crimes«."),
+        ], "wf"),
+    ],
+    2: [
+        {**LSC(SLIKE, [
+            ("Ariadne is emotionally distressed because ___ her.", "her husband left", "Mož jo je zapustil in odplul."),
+            ("Bacchus falls in love with Ariadne, who is startled by the fact that he is almost ___.", "naked", "»he’s naked apart from a … piece of pink drapery«."),
+            ("Despite the painting being a marriage portrait, the couple ___.", "look sad", "»they don’t look too happy, do they?«"),
+            ("The couple were painted individually and posed for the portrait ___.", "inside", "»he almost certainly painted them inside, one at a time«."),
+            ("The painter draws the viewer’s attention to Mrs Andrews’s face by adding ___ to the picture.", "a dog", "Pasji smrček kaže kot puščica na njen obraz."),
+            ("The painting is open to many interpretations because it was ___.", "unfinished", "Na njenih rokah je nedokončan del: fazan ali nosečnost?"),
+            ("The painter indicated Christina’s marital status with ___.", "her clothes", "Nosi vdovska oblačila (in poročni prstan)."),
+            ("Hans Holbein was sent all the way from ___ to take a portrait of Christina of Denmark.", "London", "Holbein je delal v Londonu za Henrika VIII."),
+            ("Henry VIII first reacted to the painting by ___.", "kissing it", "Sliko je poljubil na ustnice."),
+            ("Christina of Denmark later expressed ___ about not having married Henry VIII.", "no regret / happiness", "Bila je vesela, ker ji je »glava« ostala na ramenih."),
+        ], ("The painting depicts the very first ___ between Ariadne, a mortal female, and god Bacchus.", "meeting")), "besede": "1–3"},
+        LNOTE(AGRAWAL, AGRAWAL_POSTAVKE, AGRAWAL_PRIMER),
+    ],
+    3: [
+        PIS("E-mail", """SPEND YOUR HOLIDAYS IN PARADISE
+The Barbados National Trust is looking for volunteers to help keep computerised records of animal species and measure the effects of climate change on a Caribbean island. Good English and computer skills are essential.
+
+You have just seen the advertisement in a newspaper and you have decided to apply for the job. Write an e-mail of application of 120–150 words in which you:""", [
+            "explain why you are interested in the job;",
+            "describe your skills and qualities that are necessary for the job;",
+            "suggest how you could contribute to team work.",
+        ], "120–150", [
+            "## Zgradba prošnje",
+            ("I am writing to apply for the volunteer position advertised in …", "Namen in vir oglasa."),
+            ("Interest: I care about the environment and would love to learn about Caribbean wildlife.", "1. iztočnica."),
+            ("Skills: good English (B2), spreadsheets and databases, patience and precision.", "2. iztočnica: veščine in lastnosti."),
+            ("Team work: I could share photos on social media and help organise data.", "3. iztočnica."),
+            ("I look forward to hearing from you. Yours faithfully, Dominik(a) Novak", "»Dear Sir or Madam« → Yours faithfully."),
+        ], "Formalna prošnja z vsemi tremi iztočnicami v odstavkih in ustreznim zaključkom; 120–150 besed.",
+            glava="TO: volunteers@bnt.com\nSUBJECT: application\nDear Sir or Madam,"),
+        ESEJ(["Young people read less and less", "Zoos no longer serve their purpose"], "220–250", [
+            "## Načrt",
+            ("Uvod: preoblikuj trditev in povej stališče.", "How far do you agree."),
+            ("1. naslov: manj knjig, a veliko branja na spletu; zaslon, kratki formati, domače branje.", "Argument, protiargument, primer."),
+            ("2. naslov: varstvo ogroženih vrst in izobraževanje proti ujetništvu in komercialnosti.", "Primeri prepričajo."),
+            ("Sklep: stališče z drugimi besedami.", ""),
+        ], "Argumentativni esej na enega od naslovov z jasnim stališčem, argumenti in primeri; 220–250 besed."),
+    ],
+}
+
+VR = {
+    1: [
+        SA("Literature and the Arts", None, [
+            ("What is in sharp contrast with the complexity behind Hamlet’s question?", "Simple form / language.", "»Though the line is quite simple in form«."),
+            ("Which element do juxtaposition and antithesis both build on?", "Contrast.", "Oboje postavi dve stvari skupaj, da poudari razliko."),
+            ("What makes the effect of antithesis stronger than that of juxtaposition?", "It requires complete opposites.",
+             "Jukstapozicija ne obravnava nujno popolnih nasprotij kot antiteza."),
+            ("Why is juxtaposition ideal for proverbs?", "It provides a lesson.", "»the contrasts between concepts can provide a lesson«."),
+            ("What shows that the verses from Ecclesiastes are an evergreen favourite?", "A song in the Sixties.", "Pogosto citirani; The Byrds so jih uglasbili."),
+            ("What is the real message of Ecclesiastes?", "No profit for humankind.", "»there is no profit in these things«."),
+            ("Which profession does Louise Bourgeois allude to with her spiders?", "Weavers.", "Poklon materi, ki je bila tkalka."),
+            ("Why is Maman an unconventional symbol of maternity?", "She is also the killer.", "Pajek je hkrati zaščitnik in plenilec."),
+            ("Why does Langdon refuse to use Maman as an example in class?", "He is a classicist.", "»As a classicist, I’m a bit of a fish out of the water«; raje ima Davida."),
+            ("Where can it be best observed that David is fully focussed on his task?", "In his eyes.", "»David’s eyes radiate lethal determination«."),
+            ("According to the texts, which masculine characteristic do both David and Maman highlight?", "Deadliness.",
+             "David je »delicate and deadly«, Maman »predator and progenitor«."),
+        ], ("Why do the glossary definitions use writer/artist and reader/observer?", "To include literature and arts.")),
+        MATCH("Treaties", None, {
+            "A": ("Treaty of Tordesillas (1494)", ""), "B": ("The Peace of Westphalia (1648)", ""),
+            "C": ("The Treaty of Paris (1783)", ""), "D": ("The Congress of Vienna (1814–15)", ""),
+        }, [
+            ("eventually led to a century without wars?", "D", "»prevented the outbreak of a major European war for a hundred years«."),
+            ("used geographic coordinates to set the boundaries?", "A", "Črta pri »46°30′ W of Greenwich«."),
+            ("was signed with the active participation of the defeated country?", "D", "»all parties, including defeated France, were part of the negotiations«."),
+            ("laid the foundation for the present-day legal status of an independent state?", "B", "Načela ozemeljske suverenosti so danes globalne norme."),
+            ("shows that one party saw its opponent as a potential future ally?", "C", "Britanci so menili, da je močna Amerika v njihovem interesu."),
+            ("undermined the dominance of the then leading religion?", "B", "Katoliška ponovna osvojitev Evrope je izginila, protestantizem je ostal."),
+            ("was agreed on at the expense of the inhabitants?", "D", "Ozemlja so menjavali brez upoštevanja želja prebivalcev."),
+            ("involved outmanoeuvring the collaborating parties?", "C", "Američani so mimo zaveznikov Francije in Španije sklenili ločen mir."),
+            ("proved particularly troublesome for the locals during its preparation?", "B", "Tisoče diplomatov so štiri leta hranili kljub lakoti v okolici."),
+        ], [("was eventually violated by one of the parties?", "A")]),
+        GF("Are soundtracked books a stunt or the future of e-books?", None, [
+            ("with", "primer: tempting readers with"),
+            ("have", "»may just have found«."),
+            ("to", "»the second-keenest nation … to wrap«."),
+            ("since", "»increased 13 times since July«."),
+            ("though", "»haven’t been … welcomed …, though«: na koncu povedi."),
+            ("from", "»distract from the written word«."),
+            ("we / people / readers", "»changing the way we read«."),
+            ("without", "»the only mainstream medium without synchronised sound«."),
+            ("it", "»Trying it out«."),
+            ("to", "»risen to prominence«."),
+            ("own", "»create their own«."),
+            ("which", "»than e-books, which … have suffered«."),
+            ("at", "»aimed at a more youthful audience«."),
+            ("just / only", "»in just a few years«."),
+            ("what", "»beyond what the printed book can offer«."),
+        ], "gf"),
+        GF("Feminism doesn’t need more female statues – it needs political action", None, [
+            ("rightly", "primer: RIGHT → rightly"),
+            ("monumental", "MONUMENT → pridevnik pred »artworks«."),
+            ("timely", "TIME → pridevnik: pravočasen protest."),
+            ("injustice", "JUSTICE → nikalni samostalnik: zgodovinska krivica."),
+            ("campaigners", "CAMPAIGN → osebe, množina."),
+            ("insistence", "INSIST → samostalnik po »my«."),
+            ("unnoticed", "NOTICE → »goes unnoticed«."),
+            ("scenery", "SCENE → samostalnik: kulisa našega življenja."),
+            ("pilgrimages", "PILGRIM → »make pilgrimages«."),
+            ("presence", "PRESENT → samostalnik po »strong«."),
+            ("imbalance", "BALANCE → nikalni samostalnik: neravnovesje spolov."),
+            ("effective", "EFFECT → pridevnik ob »commemorated«."),
+            ("historian", "HISTORY → oseba."),
+            ("wittily", "WIT → prislov pred »satirised«."),
+            ("familiarity", "FAMILY → samostalnik po »dull«."),
+            ("intervention", "INTERVENE → samostalnik po »Erka’s«."),
+            ("strength", "STRONG → samostalnik po »Its«."),
+        ], "wf"),
+    ],
+    2: [
+        LMATCH(SLIKE, {"A": "Bacchus and Ariadne by Titian", "B": "Mr and Mrs Andrews by Thomas Gainsborough", "C": "Portrait of Christina of Denmark by Hans Holbein"}, [
+            ("The painting does not reflect the setting in which it was created.", "B", "Slikal ju je v notranjosti, pokrajino je dodal pozneje."),
+            ("The painting was ordered for practical reasons.", "C", "Henrik VIII. je hotel videti, ali mu je bodoča žena všeč."),
+            ("The painter purposefully arranged elements to draw the viewer’s attention.", "B", "Pes s smrčkom kot puščico."),
+            ("The characters in the painting show contrasting emotions.", "A", "Ariadna je prestrašena in joka, Bakhus je zaljubljen."),
+            ("The background suggests the subject’s source of income.", "B", "Pokrajina za njim je njegovo posestvo: bil je kmet."),
+            ("A viewer can easily identify with the situation depicted in the painting.", "A", "»that’s something that we can all relate to«."),
+            ("There are many different interpretations regarding the painting.", "B", "Nedokončan del: fazan ali nosečnost."),
+            ("The subject appears to be satisfied with their current social status.", "C", "Ne zdi se ji hudo, da je vdova; spet je na trgu porok."),
+            ("The scenery shows consequences of a violent act.", "A", "Bakhovi spremljevalci so raztrgali živali."),
+        ], ("The owner reacted emotionally to the finished painting.", "C")),
+        LNOTE(AGRAWAL, AGRAWAL_POSTAVKE, AGRAWAL_PRIMER),
+    ],
+    3: [
+        PIS("Article", """Your school debate club was invited to participate in a panel discussion on inclusive education organised by Open Society Foundations. The editor of the Education Today magazine, who moderated the discussion, invited the participating clubs to write articles on the topic for the next edition of the magazine. The articles should reflect the opinions of the debate clubs’ members.
+
+Write an article of 150–180 words, reflecting the opinion of your debate club. Use one of the following headings:
+Children with special needs benefit more from attending mainstream schools
+or
+Children with special needs benefit more from attending special needs schools""", [], "150–180", [
+            "## Zgradba članka",
+            ("Naslov: izberi enega od danih naslovov in ga zapiši nad članek.", "Naslov je predpisan."),
+            ("Uvod: okrogla miza in stališče debatnega kluba (»we«).", "Mnenje kluba, ne le tvoje."),
+            ("Jedro: socialna vključenost, sprejemanje drugačnosti proti strokovni podpori, prilagojenemu tempu, manjšim razredom.", "Utemeljeno mnenje s primeri."),
+            ("Sklep: poziv šolam ali odločevalcem.", "Spoštljiv jezik (children with special needs)."),
+        ], "Članek z izbranim naslovom, ki odraža mnenje debatnega kluba, z uvodom, utemeljenimi argumenti in sklepom; 150–180 besed."),
+        LIT("Discuss leadership skills in Animal Farm.", "George Orwell: Animal Farm", "250–300", [
+            "## Načrt eseja",
+            ("Teza: vodje na farmi uspejo z različnimi veščinami, a Napoleon zmaga z nasiljem in manipulacijo.", "Teza, brez obnove."),
+            ("Old Major: navdih in vizija; Snowball: govorništvo, načrtovanje, bitka za hlev.", "Prizori + razlaga."),
+            ("Napoleon: psi, strah, Squealerjeva propaganda, prevzemanje zaslug.", "Prizori + razlaga."),
+            ("Sklep: kaj roman pove o oblasti in vodenju.", "Brez splošnega pisanja o Orwellu."),
+        ], "Esej o veščinah vodenja (Major, Snowball, Napoleon) s tezo, prizori in razlago; 250–300 besed, brez obnove."),
+    ],
+}
