@@ -1,7 +1,7 @@
 # Angleščina, jesenski rok 2009, 2. izpitni dan (M092-241-2-1/2/3 osnovna, M092-242-2-1/3 višja raven; pola 2 je skupna).
 # Naloge RIC, rešitve po navodilih za ocenjevanje M092-241-2-4; razlage so naše. Izhodiščnih besedil in posnetkov ne objavljamo.
 # Starejša zgradba izpita: pola 1 traja 80 minut in ima v delu B tri naloge, pola 3 OR ima vodeni spis (pismo, 17 točk).
-LETO, ROK = 2009, "jesenski"
+LETO, ROK, IZVEDBA = 2009, "jesenski", 2
 DATUM = "sobota, 29. avgust 2009"
 RIC = {
     "OR": {1: "https://www.ric.si/mma/m092-241-2-1/2010100109583700/?m=1285919917", 2: "https://www.ric.si/mma/m092-241-2-2/2010100109590162/?m=1285919941", 3: "https://www.ric.si/mma/m092-241-2-3/2010100110000832/?m=1285920008"},

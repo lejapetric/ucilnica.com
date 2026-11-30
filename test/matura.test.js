@@ -136,7 +136,7 @@ test("kemija: 36 pol, zadnji rok je javen, starejši zaklenjen (kemija ni v osno
 });
 
 test("biologija: 32 pol, zadnji rok je javen, starejši zaklenjen (biologija ni v osnovnem paketu)", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "biologija" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "biologija", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 32);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -153,6 +153,17 @@ test("biologija: 32 pol, zadnji rok je javen, starejši zaklenjen (biologija ni 
   const premium = poklici(ctrl.maturaReadOne, { params: { maturaId: id }, uporabnik: { paket: "premium" } });
   assert.equal(premium.body.odklenjena, true);
   assert.ok(premium.body.naloge[0].razlaga);
+});
+
+test("biologija, prave pole RIC: 40 izbirnih nalog in 7 strukturiranih po 10 točk, povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "biologija", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-biologija-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-biologija-2025-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola1.naloge.length, 40);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-biologija-2025-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola2.naloge.map((n) => n.tocke), [10, 10, 10, 10, 10, 10, 10]);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
 });
 
 test("z izklopljenim zaklepom (ZAKLEP ni 1) gost vidi rešitve vseh rešenih pol", () => {

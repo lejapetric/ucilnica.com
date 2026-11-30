@@ -182,6 +182,8 @@ def main():
     for pot in sorted(glob.glob(os.path.join(TU, "r*.py"))):
         pole += zgradi(pot)
     pole.sort(key=lambda p: (-p["leto"], ROK_RED[p["rok"]], p["izvedba"], p["raven"] != "osnovna", p["stevilka"]))
+    podvojeni = sorted({p["id"] for p in pole if sum(q["id"] == p["id"] for q in pole) > 1})
+    assert not podvojeni, f"podvojeni id-ji (manjka IZVEDBA = 2?): {podvojeni}"
     os.makedirs(os.path.dirname(IZHOD), exist_ok=True)
     with open(IZHOD, "w", encoding="utf-8") as f:
         json.dump(pole, f, ensure_ascii=False, indent=1)
