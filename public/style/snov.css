@@ -1734,6 +1734,14 @@ mjx-container[display="true"] {
     font-weight: 600;
 }
 
+/* opis slike iz uradne pole RIC, ki je ne objavljamo */
+.mn-opis-slike {
+    border-left: 3px solid var(--border, currentColor);
+    padding: 0.4rem 0.8rem;
+    margin: var(--space-2) 0 var(--space-3);
+    opacity: 0.9;
+}
+
 @media print {
     .mn-snov { display: none; }
 }
