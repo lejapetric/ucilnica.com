@@ -143,7 +143,28 @@ LIT = [
     ]),
 ]
 
-VODNIKI_PISANJE = {"E-mail": EMAIL, "Report": REPORT, "Article": ARTICLE, "esej": ESEJ, "lit": LIT}
+LETTER = [
+    ("Formalno pismo: zgradba", [
+        "**Naslov pošiljatelja** desno zgoraj (ulica, kraj, poštna številka), pod njim **datum** (30th August 2016).",
+        "**Naslov prejemnika** levo, pod datumom (ime ustanove, ulica, kraj).",
+        "**Nagovor**: »Dear Mr Smith,« (če poznaš ime) ali »Dear Sir or Madam,« (če ga ne poznaš).",
+        "**Uvodni odstavek**: zakaj pišeš (I am writing in response to … / I am writing to thank you for …).",
+        "**Jedro**: vsaka iztočnica v svojem odstavku, s konkretnimi podatki in utemeljitvami.",
+        "**Sklep in pozdrav**: I look forward to hearing from you. »Yours faithfully,« (Dear Sir or Madam) ali »Yours sincerely,« (Dear Mr Smith), nato ime in priimek.",
+    ]),
+    ("Uporabne zveze", [
+        "I would like to point out that … · In my opinion, … · I would suggest that …",
+        "Firstly, … Secondly, … Moreover, … Therefore, …",
+        "I am deeply grateful for … · I would be glad to help with …",
+    ]),
+    ("Pogoste napake", [
+        "Manjkata naslova ali datum; ime pošiljatelja nad naslovom namesto pod pozdravom.",
+        "Skrajšane oblike in pogovorni izrazi v formalnem pismu.",
+        "»Yours sincerely« za »Dear Sir or Madam« (pravilno je Yours faithfully).",
+    ]),
+]
+
+VODNIKI_PISANJE = {"E-mail": EMAIL, "Report": REPORT, "Article": ARTICLE, "Letter": LETTER, "esej": ESEJ, "lit": LIT}
 
 # ---------------------------------------------------------------- strategije za naloge pol 1 in 2
 TIPI = {
@@ -175,6 +196,11 @@ TIPI = {
         "**Postopek**: preberi besedilo pred vrzeljo in za njo. Ugotovi, kaj mora slediti **slovnično** (oziralni zaimek, nedoločnik, veznik) in **pomensko** (razlog, nasprotje, posledica).",
         "**Zakaj je odgovor pravilen**: pravilen del se slovnično nadaljuje (npr. za samostalnikom kraja sledi »where …«, za »so« pa »that …«) in pomensko poveže misel pred vrzeljo in za njo.",
         "**Preverjanje**: ko vstaviš vse dele, preberi celo besedilo; ostala dva dela ne smeta pasati nikamor.",
+    ],
+    "mcgf": [
+        "**Kaj zahteva naloga**: za vsako vrzel v besedilu izbrati eno od štirih možnosti (A, B, C ali D).",
+        "**Postopek**: preberi celo poved okoli vrzeli. Ugotovi, katera besedna vrsta manjka, nato izloči možnosti, ki se slovnično ali pomensko ne ujemajo (predlog, ustaljena zveza, oblika glagola).",
+        "**Zakaj je odgovor pravilen**: razlaga pove slovnično pravilo ali ustaljeno zvezo, ki izloči ostale tri možnosti.",
     ],
     "gf": [
         "**Kaj zahteva naloga**: v vsako vrzel napisati **eno** besedo. Navadno manjkajo slovnične besede: členi (a, the), predlogi (in, on, at), vezniki (although, because), oziralni zaimki (who, which, that), pomožni glagoli (have, is, did), primerjave (as, than).",

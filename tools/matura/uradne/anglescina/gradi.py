@@ -15,6 +15,11 @@
 #   VIRI = {"naslov naloge": ("vir", "kratek opis")}       podatki o izhodiščnih besedilih
 #   OR = {1: [...], 2: [...], 3: [...]}, VR = {...}        naloge (kot pri vadbenih polah)
 #   TOCKE = {("OR", 1): 50, ("VR", 1): 50, ...}           neobvezno, za preverjanje vsot
+#   CAS = {("OR", 1): "80 minut (40 + 40)", ...}          neobvezno, čas reševanja starejših pol
+#   DELI = {("OR", 3): {"A": "A) VODENI SPIS"}, ...}      neobvezno, naslovi delov starejših pol
+#   Pri pisanju (pola 3) lahko naloga nosi "tocke", npr. {**PIS(...), "tocke": 17}.
+#   TFNG(naslov, postavke, primer): bralna naloga TRUE / FALSE / NOT GIVEN (pole 2008 in starejše); postavka
+#   (trditev, "T" | "F" | "NG", razlaga), primer (trditev, odgovor).
 import glob
 import html
 import importlib.util
@@ -36,6 +41,14 @@ RAVNI = {"OR": "osnovna", "VR": "visja"}
 ROK_RED = {"spomladanski": 0, "jesenski": 1}
 
 _trenutno = {}
+
+
+def TFNG(naslov, postavke, primer):
+    """Bralno razumevanje TRUE / FALSE / NOT GIVEN (starejše pole); izrisano kot izbirni tip s tremi možnostmi."""
+    moz = ["TRUE", "FALSE", "NOT GIVEN"]
+    polno = {"T": "TRUE", "F": "FALSE", "NG": "NOT GIVEN"}
+    return {**ag.MC(naslov, None, [(q, moz, polno[o], r) for q, o, r in postavke], (primer[0], moz, polno[primer[1]])),
+            "tfng": True}
 
 
 def _besedilo(naslov, _besedilo_):
@@ -74,7 +87,7 @@ def _ogrodje(n):
 
 
 def zgradi(pot):
-    ns = __import__("runpy").run_path(pot, init_globals=dict(ag.GRADNIKI))
+    ns = __import__("runpy").run_path(pot, init_globals=dict(ag.GRADNIKI, TFNG=TFNG))
     leto, rok, izvedba, datum = ns["LETO"], ns["ROK"], ns.get("IZVEDBA", 1), ns["DATUM"]
     ric = ns["RIC"]
     _trenutno.update(pot=pot, viri=ns.get("VIRI", {}))
@@ -86,7 +99,14 @@ def zgradi(pot):
             seznam = ns[kljuc][st]
             _trenutno["pdf"] = ric.get(kljuc, {}).get(st)
             if st == 3:
-                naloge = [{"id": f"{d}1", **ag.izdelaj_pisanje(n, raven)} for d, n in zip("AB", seznam)]
+                naloge = []
+                for d, n in zip("AB", seznam):
+                    izid = ag.izdelaj_pisanje(n, raven)
+                    if n.get("tocke"):  # starejše pole: npr. vodeni spis za 17 točk
+                        izid["tocke"] = n["tocke"]
+                    if d == "A" and izid["oznaka"].startswith("B)"):  # starejše pole VR: esej je v delu A
+                        izid["oznaka"] = "A)" + izid["oznaka"][2:]
+                    naloge.append({"id": f"{d}1", **izid})
             else:
                 naloge, stevci = [], {}
                 for n in seznam:
@@ -100,10 +120,29 @@ def zgradi(pot):
                     if n.get("besede") == "":  # navodilo brez omejitve števila besed
                         izid["besedilo"] = izid["besedilo"].replace(
                             " Use 1–5 words for each answer. All contracted forms with the exception of can’t count as two words.", "")
+                    elif n.get("besede") == "ONE":  # starejše pole: ena beseda
+                        izid["besedilo"] = izid["besedilo"].replace("Use 1–5 words for each answer.", "Use ONE word only for each gap.")
+                    if n.get("tfng"):
+                        izid["oznaka"] = izid["oznaka"].replace("Multiple choice questions", "True / False / Not given")
+                        izid["besedilo"] = izid["besedilo"].replace(
+                            "Read the text below and choose the correct answer (A, B, C or D). There is an example at the beginning (0).",
+                            "Read the text below and decide whether the statements are TRUE, FALSE or NOT GIVEN. "
+                            "There is an example at the beginning (0).")
+                        z = izid["razlaga"]
+                        a, b = z.find("<ul>") + 4, z.find("</ul>")
+                        izid["razlaga"] = z[:a] + (
+                            "<li><strong>Kaj zahteva naloga</strong>: za vsako trditev odločiti, ali se z besedilom ujema (TRUE), "
+                            "mu nasprotuje (FALSE) ali besedilo o tem ne pove ničesar (NOT GIVEN).</li>"
+                            "<li><strong>Postopek</strong>: v besedilu poišči mesto, kjer je govora o isti stvari, in primerjaj pomen, "
+                            "ne posameznih besed.</li><li><strong>Zakaj je odgovor pravilen</strong>: FALSE pomeni, da besedilo trdi "
+                            "nasprotno; NOT GIVEN pa, da podatka ni, čeprav se tema omenja. Ne sklepaj iz lastnega znanja.</li>") + z[b:]
                     elif n.get("besede"):  # npr. slušno razumevanje VR: 1–3 besede
                         izid["besedilo"] = izid["besedilo"].replace("Use 1–5 words", f"Use {n['besede']} words")
                     naloge.append({"id": f"{d}{stevci[d]}", **izid})
             vsota = sum(n["tocke"] for n in naloge)
+            # Nalogo, ki jo je RIC iz objavljene pole odstranil zaradi avtorskih pravic, izpustimo, a jo štejemo v točke pole.
+            odstranjeno = ns.get("ODSTRANJENO", {}).get((kljuc, st), [])
+            vsota += sum(t for _, t in odstranjeno)
             pricakovano = ns.get("TOCKE", {}).get((kljuc, st))
             assert pricakovano is None or vsota == pricakovano, f"{pot} {kljuc} pola {st}: {vsota} točk namesto {pricakovano}"
             if st == 1:
@@ -113,10 +152,12 @@ def zgradi(pot):
             else:
                 cas = "90 minut"
                 opis = f"Dva pisna sestavka, {vsota} točk."
+            cas = ns.get("CAS", {}).get((kljuc, st), cas)  # starejše pole: drugačen čas reševanja
             opis_roka = f"{rok} rok {leto}{', ' + str(izvedba) + '. izpitni dan' if izvedba > 1 else ''}, {raven} raven"
             deli = dict(ag.DELI[st])
             if st == 3 and raven == "visja":
                 deli["B"] = "B) PISNI SESTAVEK NA TEMO IZ KNJIŽEVNOSTI"
+            deli.update(ns.get("DELI", {}).get((kljuc, st), {}))  # starejše pole: drugačni naslovi delov
             pole.append({
                 "id": f"ric-anglescina-{raven}-{leto}-{rok}{'-' + str(izvedba) if izvedba > 1 else ''}-{st}",
                 "predmet": "anglescina", "raven": raven, "leto": leto, "rok": rok, "izvedba": izvedba,
@@ -127,7 +168,9 @@ def zgradi(pot):
                 "pdf": ric.get(kljuc, {}).get(st), "ocenjevanje": ric.get("ocenjevanje"),
                 "vir": VIR.format(opis=f"{opis_roka}, izpitna pola {st}")
                        + (" Izhodiščnih besedil ne objavljamo; so v uradni poli." if st == 1 else "")
-                       + (" Posnetkov RIC ne objavlja." if st == 2 else ""),
+                       + (" Posnetkov RIC ne objavlja." if st == 2 else "")
+                       + "".join(f" Naloge »{ime}« ({t} točk) ni v objavljeni poli, ker jo je RIC odstranil zaradi avtorskih pravic."
+                                 for ime, t in odstranjeno),
                 "deli": deli,
                 "naloge": naloge,
             })

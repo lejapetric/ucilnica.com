@@ -1,0 +1,242 @@
+# Angleščina, jesenski rok 2012 (M122-241-1-1/2/3 osnovna, M122-242-1-1/2/3 višja raven). Naloge RIC,
+# rešitve po navodilih za ocenjevanje M122-241-1-4; razlage so naše. Izhodiščnih besedil in posnetkov ne objavljamo.
+LETO, ROK = 2012, "jesenski"
+DATUM = "torek, 28. avgust 2012"
+RIC = {
+    "OR": {1: "https://www.ric.si/mma/m122-241-1-1/2013100914330921/?m=1381321989", 2: "https://www.ric.si/mma/m122-241-1-2/2013100914331047/?m=1381321990", 3: "https://www.ric.si/mma/m122-241-1-3/2013100914331174/?m=1381321991"},
+    "VR": {1: "https://www.ric.si/mma/m122-242-1-1/2013100914331782/?m=1381321997", 2: "https://www.ric.si/mma/m122-242-1-2/2013100914331803/?m=1381321998", 3: "https://www.ric.si/mma/m122-242-1-3/2013100914331950/?m=1381321999"},
+    "ocenjevanje": "https://www.ric.si/mma/m122-241-1-4/2013100914331280/?m=1381321992",
+}
+TOCKE = {("OR", 1): 45, ("OR", 2): 14, ("OR", 3): 40, ("VR", 1): 45, ("VR", 2): 14, ("VR", 3): 45}
+
+VIRI = {
+    "Yakutsk: Journey to the coldest city on earth": ("Adapted from an article in The Independent, 21 January 2008, by Shaun Walker",
+        "Reportaža o življenju in gradnji v najhladnejšem mestu na svetu."),
+    "Saving the elephants of Botswana": ("Adapted from an article in The Telegraph, 23 September 2010, by Leah Hyslop",
+        "Članek o raziskovalki, ki v Bocvani preučuje slone. Deli povedi A–L so pod besedilom."),
+    "Not every airport tale is bad": ("Adapted from an article in The Independent, 7 September 2010, by Dominic Lawson",
+        "Avtor opisuje, kako mu je taksist pomagal, ko je v Amsterdamu izgubil potni list."),
+    "I took my kids offline": ("Adapted from an article in The Guardian, 1 January 2011, by Melissa McClements",
+        "Mati za šest mesecev doma prepove vso tehnologijo. Besede v oklepajih so ob vrzelih."),
+    "Running the Polar Circle marathon": ("Adapted from an article in The Observer, 23 November 2010, by Nick Mead",
+        "Avtor opisuje maraton čez grenlandski ledeni pokrov."),
+    "Films": ("Adapted from film reviews in The Independent",
+        "Štiri filmske kritike: Splice, Knight and Day, Metropolis, Made in Dagenham."),
+    "Blood, sweat and tears: The truth about how your sportswear is made": ("Adapted from an article in The Independent, 1 October 2011, by Martin Hickman",
+        "Članek o izkoriščanju delavcev v tovarnah športnih oblačil."),
+    "A best friend and a carer": ("Adapted from an article in The Telegraph, 30 December 2010, by Iain Hollingshead",
+        "Članek o psih pomočnikih za invalide. Besede v oklepajih so ob vrzelih."),
+}
+
+MAIMONE = REC("Dani Maimone, a hot-air balloonist", "You will hear an interview with Dani Maimone, a hot-air balloonist.", None)
+KRVAVITEV = REC("A woman who suffered from severe brain haemorrhage", "You will hear an interview with a woman who suffered from severe brain haemorrhage.", None)
+KRVAVITEV_POSTAVKE = [
+    ("Why did she take her headache for a migraine attack?", "She had never had a migraine before.", "Ker migrene ni poznala, je ni znala ločiti. Bolečina ni pravi odgovor."),
+    ("How did she at first try to overcome her pain?", "She had some rest.", "Za konec tedna je šla v posteljo."),
+    ("What did her dental treatment include at the time?", "An injection.", "Pri zobozdravniku je dobila injekcije v usta."),
+    ("Why was the dye injected into her blood vessels?", "To show the bleeding.", "Angiogram pokaže, ali kri uhaja. Samo »to see blood« ni dovolj."),
+    ("What were her chances of surviving the operation?", "Small.", "Lahko bi izkrvavela in umrla."),
+    ("How desperate was she after being diagnosed?", "Not very.", "Sprijaznila se je in bila hvaležna, da vedo, kaj ji je."),
+    ("What were her family informed about?", "The procedures.", "Družini so podrobno razložili postopke."),
+]
+KRVAVITEV_PRIMER = ("What does she compare her pain to?", "Squashing a grape.")
+
+OR = {
+    1: [
+        SA("Yakutsk: Journey to the coldest city on earth", None, [
+            ("Why have the Yakuts been so attentive to nature?", "Because of its power.", "»because they know how powerful it can be«."),
+            ("What makes the coldness in Yakutsk bearable?", "No wind.", "»it’s nice cold we have here because we don’t have wind«."),
+            ("What modern household appliance do the buildings in Yakutsk lack?", "Air conditioning.", "»None of the buildings is equipped with air conditioning«."),
+            ("What pesters Yakutsk residents during hot summers?", "Midges and mosquitoes.", "Roji žuželk. Vročina ni pravi odgovor."),
+            ("What is the inhabitants' main preoccupation during the summer?", "Preparing for the winter.", "Zaloge za vasi, popravila toplovodov."),
+            ("Which factor makes building in Yakutsk difficult?", "Permafrost.", "Večno zamrznjena tla."),
+            ("Which process threatens the stability of buildings?", "Ice melting.", "Toplota stavbe stali led v tleh. »Warmth« ni proces."),
+            ("What determines the length of the stilts?", "The size of the building.", "Od 6 do 8 metrov za hišo do 25 metrov za elektrarno."),
+            ("Why do Siberian cities have a wasteful effect on the Russian economy?", "Expensive to maintain.", "Samo nujne dostave goriva stanejo 350 milijonov funtov na leto."),
+            ("According to Gaddy, how do the Russians understand land ownership?", "Land must be populated.", "»you don’t really possess land unless you have people there«."),
+        ], ("What is Yakutsk known as?", "The coldest city on earth.")),
+        GAPS("Saving the elephants of Botswana", None, {
+            "A": "but she can't imagine living anywhere else",
+            "B": "so the areas we deem suitable for wildlife conservation meet their needs",
+            "C": "rather than just coming in and doing everything ourselves",
+            "D": "you're so in touch with nature",
+            "E": "about whose lives relatively little is known",
+            "F": "why she can't imagine doing anything else",
+            "G": "but Evans says this is not the most serious problem in Botswana",
+            "H": "and has been highlighted as a priority area for the elephant conservation",
+            "I": "both of which they hate",
+            "J": "and gives seminars to the local population",
+            "K": "because they quickly learn that their tusks won't conduct electricity",
+            "L": "I knew I wanted to make them my life",
+        }, [
+            ("H", "Bocvana ima največjo populacijo »and has been highlighted … by the World Wildlife Fund«."),
+            ("B", "Razumeti potrebe slonov, da bodo zavarovana območja ustrezala."),
+            ("G", "Spopad spomni na krivolov, a glavni problem je uničevanje pridelka."),
+            ("K", "Zakaj električne ograje ne delujejo."),
+            ("I", "Čebele in čili: »both of which they hate«."),
+            ("A", "»a little antisocial, but she can’t imagine living anywhere else«."),
+            ("D", "Nasprotje zaprtih oken v Angliji: v stiku z naravo."),
+            ("E", "Mladi samci, o katerih vemo malo."),
+            ("J", "»She has a PhD, and gives seminars«."),
+            ("C", "Ljudem dati orodja, namesto da bi vse naredili sami."),
+        ], "L", odvecnih=1),
+        GF("Not every airport tale is bad", None, [
+            ("for", "primer: reasons for"),
+            ("the / that", "»the open friendliness«."),
+            ("into / inside / in / to", "»got into the taxi«."),
+            ("an / one", "»over an hour«."),
+            ("had / already", "Predpreteklik: »the flight we had booked«."),
+            ("be / start", "»Why should I be panicking?«"),
+            ("on", "»insisted on abandoning«."),
+            ("as / or / for", "»a local person as an ally«."),
+            ("there", "»there is such a person«: inverzija za »Most unusually«."),
+            ("have", "»would have meant«."),
+            ("which", "Oziralni zaimek za številko potnega lista."),
+            ("to", "Namen: »questions to test«."),
+            ("at / to", "»looking at his watch«."),
+            ("all / out / over", "»handed him all the remaining euros«."),
+            ("would / might / could / should", "»It would make me feel much better«."),
+            ("have / actually / just / somehow / only", "Sedanji dovršnik: »We have managed«."),
+        ], "gf"),
+        GF("I took my kids offline", None, [
+            ("dinner", "primer: dinner table"),
+            ("anxious", "Pridevnik po »was«."),
+            ("physically", "Prislov pred »attached«."),
+            ("awareness", "»a dawning awareness«."),
+            ("collection / collective / collectivity", "»a collection of individuals«."),
+            ("authentic / authentication", "Pridevnik pred »way«."),
+            ("action", "»take action«; množina ni sprejeta."),
+            ("deprivation / deprivations / depriving", "»technological deprivation«."),
+            ("regularly", "Prislov: redneje."),
+            ("literate", "»technologically literate«."),
+            ("unfamiliar", "»unfamiliar with« boredom."),
+        ], "wf"),
+    ],
+    2: [
+        TF(MAIMONE, [
+            ("The first flight in a hot-air balloon was given to Dani as a present.", "F", "Polet je zamenjala za fotografije."),
+            ("Hot-air balloon pilots offer various services.", "T", "Prevoz potnikov, poleti s šampanjcem, oglaševanje."),
+            ("Dani's career started with flights in Africa.", "F", "Pred tem je letela že v mnogih državah."),
+            ("It took Dani a long time to get a flying job in Kenya.", "F", "Po enem klicu so jo že vprašali, kdaj pride."),
+            ("Because of her demanding job, Dani had to leave her son behind.", "F", "Sina je vzela s seboj."),
+            ("The conversion exam was inappropriate for a hot-air balloon pilot.", "T", "Vprašanja so bila za pilote letal, npr. o lučeh na stezi."),
+            ("Dani had a modest accommodation in her second base.", "T", "Prvih deset tednov sta živela v šotoru."),
+        ], ("Dani got a licence to be a hot-air balloon pilot in 1981.", "T")),
+        LNOTE(KRVAVITEV, KRVAVITEV_POSTAVKE, KRVAVITEV_PRIMER),
+    ],
+    3: [
+        PIS("E-mail", """Due to your father's new job, you and your family are moving to England for a year and you are taking your dog Rex with you as well. You will all be busy with work commitments and studying, but you want to make sure your dog is not missing out on regular walks and socialisation.
+You have seen an advertisement for Happy Paws Pet Care and Dog Walking service. Write an e-mail of 100–120 words to Happy Paws in which you:""", [
+            "describe your dog and his character,",
+            "explain your requirements about the way your dog should be taken for exercise,",
+            "enquire about the price.",
+        ], "100–120", [
+            "## Zgradba e-pisma",
+            ("I am writing to enquire about your dog walking service.", "Namen v prvi povedi."),
+            ("Rex is a three-year-old Labrador, friendly and playful, but he pulls on the lead.", "1. alineja."),
+            ("He needs an hour-long walk every afternoon, preferably in a park where he can play with other dogs.", "2. alineja."),
+            ("Could you tell me how much this would cost per week?", "3. alineja."),
+            ("I look forward to hearing from you. Yours faithfully,", "Formalni zaključek."),
+        ], "Formalno e-pismo z opisom psa, zahtevami in vprašanjem o ceni; 100–120 besed.",
+            glava="TO: info@happypaws.com\nSUBJECT: enquiry\nDear Sir or Madam,"),
+        ESEJ(["Buying cheap clothes produced in inhumane conditions is unethical", "Young people should leave the nest when coming of age"], "220–250", [
+            "## Načrt",
+            ("Uvod: preoblikuj trditev in povej stališče.", "How far do you agree."),
+            ("1. naslov: izkoriščanje delavcev proti omejenemu proračunu kupcev; pravična trgovina kot rešitev.", "Argument, protiargument, primer."),
+            ("2. naslov: samostojnost in odgovornost proti stroškom stanovanja in študiju.", "Primeri prepričajo."),
+            ("Sklep: stališče z drugimi besedami.", ""),
+        ], "Argumentativni esej na enega od naslovov z jasnim stališčem, argumenti in primeri; 220–250 besed."),
+    ],
+}
+
+VR = {
+    1: [
+        SA("Running the Polar Circle marathon", None, [
+            ("Why did the Polar Circle marathon meet the author's expectations?", "It was tough.", "»always promised to be tough – and … didn’t disappoint«."),
+            ("What counterbalanced the author's agony?", "The beauty and silence.", "»the beauty … was worth the pain – the eerie silence«."),
+            ("Why were numerous expressions for snow irrelevant to the participants?", "There was no snow.", "Dobro vreme, ni bilo snega."),
+            ("How are new words constructed in Inuit languages?", "By adding suffixes.", "Koren in pripone."),
+            ("What intensified the feeling of extreme cold?", "The wind.", "»a biting wind … making it feel far colder«."),
+            ("Which footwear does the author regret not taking with him?", "Mountain boots and crampons.", "»I might have been faster in mountain boots and crampons«."),
+            ("Where did the author plan to gain an advantage?", "On the downhill section.", "Upal je, da si bo opomogel na spustu."),
+            ("Why did the author go off track?", "He fell (slid).", "Spodrsnilo mu je na ledu in zdrsnil je 30 čevljev."),
+            ("What was the author's fatal mistake during the marathon?", "Continuing the race.", "Če bi obležal z nogo na ledu, bi bilo stegno morda v redu."),
+            ("Besides coming in 6th, what was the author's other achievement?", "Losing weight.", "Je lažji za štiri kamne in pol in bolj pripravljen."),
+        ], ("How long did Nick practise for the marathon?", "A year.")),
+        MATCH("Films", None, {
+            "A": ("Splice (2009)", ""), "B": ("Knight and Day (2010)", ""), "C": ("Metropolis (2010)", ""), "D": ("Made in Dagenham (2010)", ""),
+        }, [
+            ("Which film is based on real events?", "D", "»The true story of the 1968 Ford Dagenham Strike«."),
+            ("Which film fails to live up to the spectator's expectations?", "B", "»you’d expect it to be … well, not Knight and Day«."),
+            ("Which film handles social misfortunes with an air of cheerfulness?", "D", "»told in genteel almost jolly fashion«."),
+            ("Which film has been remade twice?", "C", "Barvna skrajšana različica v 80. letih in nova obnova."),
+            ("Which film makes references to other films?", "A", "»numerous allusions to other movies of its kind«."),
+            ("Which characters meet accidentally?", "B", "»These two strangers bump into each other in a Kansas airport«."),
+            ("Which characters face opposition from their superiors?", "A / D", "Podjetje Elsi in Clivu prepove poskus; šefi Forda šiviljam."),
+            ("Which characters face opposition from their superiors?", "D / A", "Glej prejšnjo postavko: odgovora sta zamenljiva."),
+            ("Which character plans the destruction of the civic community?", "C", "Rotwang z robotom sproži urbano apokalipso."),
+            ("Which character is a fugitive?", "B", "»a secret agent on the run«."),
+        ], [("Which film involves a lot of action?", "B"), ("Which film set a new trend in film-making?", "C / A")]),
+        GF("Blood, sweat and tears: The truth about how your sportswear is made", None, [
+            ("earn", "primer: earn"),
+            ("whose", "»281 rogue factories, whose failings ranged …«."),
+            ("hours / shifts / days / work / workhours / workdays / worktime / working-hours", "»Low pay and long hours«."),
+            ("force / tell / intimidate / send", "»force women to undergo pregnancy testing«."),
+            ("their", "»their own reports«."),
+            ("where / whose", "»countries where trade unions are banned«."),
+            ("the", "»half the amount«."),
+            ("were / are / run / ran / own / owned / include / included / have / had / use / used", "»some of their supplier factories were sweatshops«."),
+            ("up / close", "»affecting up to 280,000 workers«."),
+            ("without", "»seven days a week without a break«."),
+            ("out", "»carried out pregnancy tests«."),
+            ("with / by", "»by keeping two sets of time records«."),
+            ("being / now / specially / specifically / well / also / regularly / getting", "»with workers being coached«."),
+            ("rights", "»violations of workers’ rights«."),
+            ("had", "»they had not acknowledged«: predpreteklik v odvisnem govoru."),
+            ("to", "»the right to freedom of association«."),
+        ], "gf"),
+        GF("A best friend and a carer", None, [
+            ("generously", "primer: generously"),
+            ("companionship / company / companions", "»welcome companionship«."),
+            ("executive", "»chief executive«."),
+            ("instinctively", "Prislov: »knows instinctively«."),
+            ("uncomfortable / discomfort", "»feel uncomfortable«."),
+            ("intervention", "»state intervention«."),
+            ("solutions", "Množina: »new … solutions«."),
+            ("supportive / supporting", "»a secondary, supportive role«."),
+            ("anxiety / anxiousness", "»the stress and anxiety of work«."),
+            ("beneficial", "»the beneficial effect«."),
+            ("socialise / socialize / socialising / socializing", "»help socialise a child«."),
+        ], "wf"),
+    ],
+    2: [
+        {**LSC(MAIMONE, [
+            ("A professional hot-air balloon pilot flies passengers or ___ products.", "advertises / promotes", "Leti z oglaševalskimi baloni."),
+            ("Robin has a ___ reputation among hot-air balloon pilots.", "good", "»very well known in the ballooning world«."),
+            ("Dani considered Robin's advice because of his vivid ___.", "descriptions / stories", "Živo je opisal levje rjovenje ponoči."),
+            ("Her role as a ___ made Dani's job in Africa more demanding.", "mother / parent", "S seboj je imela petletnega sina."),
+            ("In Dani's opinion, the exam was mostly ___ for hot-air balloon pilots.", "inappropriate / unnecessary", "Vprašanja so bila za pilote letal."),
+            ("Dani was the ___ pilot in her second base.", "only", "»it was just me on my own with my son«."),
+            ("Dani had a ___ accommodation in her second base.", "modest / tent / separate", "Prvih deset tednov sta živela v šotoru."),
+        ], ("Dani swapped some photographs for a ___.", "flight")), "besede": "ONE"},
+        LNOTE(KRVAVITEV, KRVAVITEV_POSTAVKE, KRVAVITEV_PRIMER),
+    ],
+    3: [
+        PIS("Article", """The Town Council is considering building a new motorway through your neighbourhood. To make room for it, the Town Council is planning to demolish the old city park. As a local student representative you strongly opposed the proposed plan at the Council meeting. The editor of the Slovenian Times liked your argumentation and asked you to write an article about the issue for the newspaper.
+Find an appropriate heading for the article.
+Write an article of 150–180 words for the Slovenian Times.""", [], "150–180", [
+            "## Zgradba članka",
+            ("Save Our Park!", "Svoj, kratek naslov."),
+            ("Uvod: kaj namerava mestni svet.", "Bralca hitro uvede v problem."),
+            ("Argumenti: zelena pljuča mesta, prostor za otroke in starejše, hrup in onesnaženje avtoceste.", "Odstavek za vsako misel."),
+            ("Predlog: obvoznica zunaj naselja; poziv bralcem, naj podprejo peticijo.", "Sklep."),
+        ], "Članek z ustreznim naslovom, jasnim stališčem proti načrtu in argumenti v odstavkih; 150–180 besed."),
+        LIT("Discuss Holden's attempt to remain innocent.", "J. D. Salinger: The Catcher in the Rye", "250–300", [
+            "## Načrt eseja",
+            ("Teza: Holden se boji odraslosti in hoče ohraniti nedolžnost sebe in drugih.", "Teza, brez obnove."),
+            ("Lovilec v rži, Allie, Phoebe in brisanje kletvic z zidov.", "Prizori + razlaga."),
+            ("Prirodoslovni muzej, kjer se nič ne spremeni; Sunny in nelagodje ob spolnosti.", "Prizori + razlaga."),
+            ("Vrtiljak: spozna, da mora otroke pustiti seči po zlatem obroču.", "Brez splošnega pisanja o Salingerju."),
+        ], "Esej o Holdnovem prizadevanju za nedolžnost s tezo, prizori in razlago; 250–300 besed, brez obnove."),
+    ],
+}

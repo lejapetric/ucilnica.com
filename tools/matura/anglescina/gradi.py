@@ -80,6 +80,11 @@ def GAPS(naslov, besedilo, deli, odgovori, primer, vrsta="sentence parts", odvec
                    odvecnih=odvecnih)
 
 
+def MCGF(naslov, besedilo, postavke, primer):
+    """Izbirni tip pri rabi jezika: za vsako vrzel štiri možnosti; postavka (možnosti, črka, razlaga)."""
+    return _naloga("mcgf", naslov=naslov, besedilo=besedilo, postavke=postavke, primer=primer)
+
+
 def GF(naslov, besedilo, odgovori, vrsta="gf", podnaslov=""):
     return _naloga(vrsta, naslov=naslov, besedilo=besedilo, odgovori=odgovori, podnaslov=podnaslov)
 
@@ -100,8 +105,10 @@ def LNOTE(posnetek, postavke, primer):
     return _naloga("lnote", posnetek=posnetek, postavke=postavke, primer=primer)
 
 
-def LMATCH(posnetek, govorci, postavke, primer):
-    return _naloga("lmatch", posnetek=posnetek, govorci=govorci, postavke=postavke, primer=primer)
+def LMATCH(posnetek, govorci, postavke, primer, navodilo=None, vprasanje=None):
+    # navodilo/vprasanje: za starejše pole, kjer se povedi povezujejo s konci povedi namesto z govorci
+    return _naloga("lmatch", posnetek=posnetek, govorci=govorci, postavke=postavke, primer=primer,
+                   navodilo=navodilo, vprasanje=vprasanje)
 
 
 def LMC(posnetek, postavke, primer):
@@ -122,12 +129,12 @@ def LIT(navodilo, delo, besede, koraki, rezultat):
 
 
 GRADNIKI = {k: v for k, v in globals().items() if k in
-            ("SA", "SC", "MC", "MATCH", "GAPS", "GF", "REC", "TF", "LSC", "LNOTE", "LMATCH", "LMC", "PIS", "ESEJ", "LIT")}
+            ("SA", "SC", "MC", "MCGF", "MATCH", "GAPS", "GF", "REC", "TF", "LSC", "LNOTE", "LMATCH", "LMC", "PIS", "ESEJ", "LIT")}
 
 # ---------------------------------------------------------------- izris
 NASLOVI = {
     "sa": "Short answers", "sc": "Sentence completion", "mc": "Multiple choice questions",
-    "match": "Matching", "gf": "Gap fill", "wf": "Gap fill (word formation)", "vb": "Gap fill (verbs)",
+    "match": "Matching", "mcgf": "Multiple choice", "gf": "Gap fill", "wf": "Gap fill (word formation)", "vb": "Gap fill (verbs)",
     "tf": "True or false", "lsc": "Sentence completion", "lnote": "Short answers", "lmatch": "Matching", "lmc": "Multiple choice questions",
 }
 SNOVI = {
@@ -137,6 +144,7 @@ SNOVI = {
     "match": ("bralno_razumevanje", 4, "Bralno razumevanje: povezovanje"),
     "gaps": ("bralno_razumevanje", 4, "Bralno razumevanje: vstavljanje"),
     "gf": ("cleni_predlogi_odvisniki", 1, "Členi, predlogi in odvisniki"),
+    "mcgf": ("cleni_predlogi_odvisniki", 1, "Členi, predlogi in odvisniki"),
     "wf": ("besedotvorje", 1, "Besedotvorje: pripone in besedne vrste"),
     "vb": ("glagolski_casi", 1, "Glagolski časi"),
     "tf": ("slusno_razumevanje", 2, "Slušno razumevanje: tipi nalog"),
@@ -154,9 +162,10 @@ DELA_SKLOP = {"An Ideal Husband": 2, "Animal Farm": 3, "Lord of the Flies": 4, "
 # Naloge, ki preverjajo tudi druga poglavja (prikaz na straneh po snovi)
 DODATNA = {
     "gf": ["glagolski_casi", "modalni_glagoli"],
+    "mcgf": ["besedotvorje", "glagolski_casi"],
     "vb": ["trpnik_porocani_govor", "modalni_glagoli", "pogojniki"],
 }
-TOCNO = {"mc", "match", "gaps", "gf", "wf", "vb", "tf", "lmatch", "lmc"}
+TOCNO = {"mcgf", "mc", "match", "gaps", "gf", "wf", "vb", "tf", "lmatch", "lmc"}
 
 
 def besedilo_bralno(naslov, besedilo):
@@ -374,6 +383,17 @@ def izdelaj(n, st, raven, dod=None):
         odv = n.get("odvecnih", 2)
         assert len(n["deli"]) == len(odgovori) + odv + 1, f"{n['naslov']}: delov mora biti za {odv} več (+ primer)"
         assert len(set(odgovori + [n["primer"]])) == len(odgovori) + 1, f"{n['naslov']}: ponovljena črka"
+    elif v == "mcgf":
+        zgoraj.append(navodilo("For each gap, choose the answer (A, B, C or D) which fits according to the text. There is an example at the beginning: Gap 0."))
+        zgoraj.append(besedilo_bralno(n["naslov"], n["besedilo"]))
+        moz = lambda m: "".join(f'<span class="ang-moznost"><b>{c}</b> {oblikuj(t)}</span>' for c, t in zip("ABCD", m))
+        pr = n["primer"]
+        li = [f'<li class="ang-primer"><span class="ang-st">0.</span><span>{moz(pr[0])}<br><em class="ang-primer-odg">Answer: {pr[1]}</em></span></li>']
+        for i, (m, c, r) in enumerate(n["postavke"], 1):
+            li.append(f'<li><span class="ang-st">{i}.</span><span>{moz(m)}</span></li>')
+            odgovori.append(c)
+            razlage.append(r)
+        zgoraj.append(f'<ol class="ang-vprasanja ang-mc">{"".join(li)}</ol>')
     elif v in ("gf", "wf", "vb"):
         if v == "gf":
             zgoraj.append(navodilo("Read the text below and write the missing words in the spaces provided. There is one word missing in each gap. "
@@ -397,7 +417,7 @@ def izdelaj(n, st, raven, dod=None):
         zgoraj.append(posnetek_html(rec, f"{st}"))
         if v == "lmatch":
             crke = ", ".join(n["govorci"])
-            zgoraj.append(navodilo(f"As you listen to the recording, match the statements to the speakers ({crke}). "
+            zgoraj.append(navodilo(n.get("navodilo") or f"As you listen to the recording, match the statements to the speakers ({crke}). "
                                    "There is an example at the beginning: 0."))
             gov = "".join(f'<li><span class="ang-crka">{c}</span><span>{oblikuj(t)}</span></li>' for c, t in n["govorci"].items())
             zgoraj.append(f'<ol class="ang-deli">{gov}</ol>')
@@ -407,7 +427,7 @@ def izdelaj(n, st, raven, dod=None):
                 li.append(f'<li><span class="ang-st">{i}.</span><span>{oblikuj(q)}</span></li>')
                 odgovori.append(o)
                 razlage.append(r)
-            zgoraj.append(f'<p class="ang-navodilo"><strong>Which speaker …</strong></p><ol class="ang-vprasanja">{"".join(li)}</ol>')
+            zgoraj.append(f'<p class="ang-navodilo"><strong>{n.get("vprasanje") or "Which speaker …"}</strong></p><ol class="ang-vprasanja">{"".join(li)}</ol>')
         elif v == "lmc":
             k = len(n["primer"][1])
             crke = ", ".join("ABCD"[:k - 1]) + " or " + "ABCD"[k - 1]
@@ -491,7 +511,7 @@ def izdelaj_pisanje(n, raven, primer=None):
         zahteve = [f'{n["oblika"]} ({n["besede"]} words), {slog}'] + [a.rstrip(",.") for a in n["alineje"]]
         vodnik = vodniki.VODNIKI_PISANJE[n["oblika"]]
         vnaslov = {"E-mail": "Kako napišeš formalno e-pismo", "Report": "Kako napišeš poročilo (report)",
-                   "Article": "Kako napišeš članek (article)"}[n["oblika"]]
+                   "Article": "Kako napišeš članek (article)", "Letter": "Kako napišeš formalno pismo"}[n["oblika"]]
     elif v == "esej":
         zahteve = ["Choose ONE title and underline it.", "State clearly how far you agree or disagree.",
                    "Support your opinion with arguments and examples.", f'Write {n["besede"]} words.']
@@ -508,10 +528,10 @@ def izdelaj_pisanje(n, raven, primer=None):
     poglavja = [poglavje]
     if v == "lit":
         dela = [d for d in DELA_SKLOP if d in n["delo"]]
-        assert dela, f"neznano delo: {n['delo']}"
-        poglavje, snov_naslov = "knjizevna_dela", "Književna dela: " + " in ".join(dela)
-        sklop = 8 if len(dela) > 1 else DELA_SKLOP[dela[0]]
-        poglavja = [poglavje, "daljsi_pisni_sestavek"]
+        if dela:  # delo, ki ni več predpisano (starejše pole), ostane le pod daljšim pisnim sestavkom
+            poglavje, snov_naslov = "knjizevna_dela", "Književna dela: " + " in ".join(dela)
+            sklop = 8 if len(dela) > 1 else DELA_SKLOP[dela[0]]
+            poglavja = [poglavje, "daljsi_pisni_sestavek"]
     return {
         "oznaka": oznaka,
         "poglavje": poglavja,
