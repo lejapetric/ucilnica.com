@@ -12,6 +12,7 @@
 #   PRIMER_ODPRTA = """…"""               zgledno besedilo odprte naloge iz navodil za ocenjevanje RIC (oblika kot PRIMERI["odprta"])
 #   DODATNA = N(...) ali None                neobvezna dodatna naloga (od leta 2025)
 #   TOCKE2 = 90 (privzeto)
+#   MINUTE1 = 120 (privzeto), OBSEG1 = "od 700 do 1000 besed"   za starejše roke (do 2011 150 minut, 700–1000 besed)
 #
 # Izhodiščna besedila (članki, literarni odlomki) imajo svoje avtorje, zato jih ne objavljamo, ampak kažemo na
 # uradno polo RIC. Kratki navedki v samih nalogah so del nalog RIC.
@@ -60,6 +61,8 @@ def zgradi(pot):
         e["besede"] = e.get("besede") or besede
         st = "2" if e["vrsta"] == "interpretativni" else ("1" if len(razp) == 1 else f"1{'ab'[razp.index(e)]}")
         n = sg.esej(e, leto)
+        if ns.get("OBSEG1"):
+            n["besedilo"] = n["besedilo"].replace(f"najmanj {e['besede']} besed", ns["OBSEG1"])
         if ns.get("ODLOMKI"):
             n["besedilo"] = n["besedilo"].replace('<p class="sl-delo">', f'<p class="sl-odlomki">{sg.oblikuj(ns["ODLOMKI"])}</p><p class="sl-delo">', 1) \
                 if 'class="sl-delo"' in n["besedilo"] else n["besedilo"] + f'<p class="sl-odlomki">{sg.oblikuj(ns["ODLOMKI"])}</p>'
@@ -69,7 +72,7 @@ def zgradi(pot):
     pole = [{
         "id": f"ric-slovenscina-{leto}-{rok}-1", **skupno, "stevilka": 1, "datum": ns["DATUM1"],
         "naslov": f"Slovenščina, {rok} rok {leto}, izpitna pola 1: šolski esej",
-        "navodilo": f"120 minut, šolski esej (najmanj {besede} besed), 50 točk. Izberete enega od {izbira}.",
+        "navodilo": f"{ns.get('MINUTE1', 120)} minut, šolski esej ({ns.get('OBSEG1', f'najmanj {besede} besed')}), 50 točk. Izberete enega od {izbira}.",
         "pdf": ric.get("pola1"), "ocenjevanje": ric.get("ocenjevanje1"),
         "vir": VIR.format(rok=rok, leto=leto, st=1) + " Izhodiščnih literarnih odlomkov ne objavljamo; so v uradni poli in v izdaji dela.",
         "naloge": naloge1,
