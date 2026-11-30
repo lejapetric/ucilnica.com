@@ -264,16 +264,100 @@ ODPRTA = {
             "Bralce nagovoriš neposredno (//Vabimo vas, da …// · //Prosimo, da …//); velelnik je dovoljen v navodilih (//Zapišite …//).",
         ]),
     ]),
+    "enciklopedija": ("Enciklopedijski članek (objektivna predstavitev osebe)", [
+        ("Zgradba", [
+            "Na začetku **ime osebe** (lahko kot geslo ali naslov), za njim letnici in kraja rojstva in smrti ter poklic.",
+            "**Življenje** v časovnem zaporedju: izvor, šolanje, pomembni dogodki, smrt.",
+            "**Delo**: najpomembnejša dela z letnicami, temeljne teme in značilnosti.",
+            "**Pomen**: odmevnost v svojem času in danes.",
+        ]),
+        ("Slog in jezik", [
+            "Strogo **objektivno**: samo preverjeni, bistveni podatki, brez mnenj, ugibanj in čustvenih besed.",
+            "Jedrnato in natančno (letnice, kraji); preteklik za življenje, sedanjik za današnji pomen.",
+        ]),
+    ]),
+    "pritozba": ("Uradna pritožba", [
+        ("Zgradba", [
+            "**Glava**: naslov pošiljatelja (ime, funkcija, ustanova), naslov naslovnika, kraj in datum.",
+            "**Ime besedilne vrste** (PRITOŽBA) ali zadeva, spoštljiv nagovor.",
+            "**Okoliščine**: kdo se pritožuje, v čigavem imenu, kdaj in zakaj ste o problemu govorili.",
+            "**Predmet in utemeljitev**: na kaj se pritožujete in zakaj (dejstva, posledice).",
+            "**Predlog rešitve**, vljudnostni zaključek, podpis z imenom in funkcijo.",
+        ]),
+        ("Slog in jezik", [
+            "Uradovalno, vljudno in stvarno, brez žaljivk in čustvenih izbruhov.",
+            "Natančno, jedrnato, jasno; enoten nagovor z vikanjem.",
+        ]),
+    ]),
+    "zivljenjepis": ("Objektivni življenjepis", [
+        ("Zgradba", [
+            "**Naslov** (npr. ime osebe ali Življenjepis).",
+            "Podatki v **časovnem zaporedju**: rojstvo in smrt, mladost, šolanje, služba.",
+            "**Delo** po vrstah (učbeniki, strokovna, literarna dela) z letnicami; vse podatke iz navodila.",
+            "**Sklep**: družbeni pomen osebe; odstavki in predpisani obseg.",
+        ]),
+        ("Slog in jezik", [
+            "Tretja oseba, preteklik; objektivno, natančno, brez mnenj in brez prvin drugih vrst (npr. glave dopisa).",
+            "Jasno navezovanje med povedmi (on, Erjavec, pisatelj) in pravilen zapis letnic in naslovov del.",
+        ]),
+    ]),
+    "turisticna": ("Vabljiva (subjektivna) turistična predstavitev", [
+        ("Zgradba", [
+            "**Naslov** ali nagovor, ki pritegne pozornost.",
+            "**Jedro**: vsi zahtevani izzivi (npr. pet: narava, kultura, hrana, zdravje, zabava), vsak živo in prepričljivo opisan.",
+            "**Sklep**: poziv bralcu, naj kraj obišče.",
+        ]),
+        ("Slog in jezik", [
+            "Subjektivno, živo in duhovito: pridevniki, ki vrednotijo, nagovor bralca, vzkliki in retorična vprašanja.",
+            "Kljub temu jasno, jedrnato in knjižno; upoštevaj obseg.",
+        ]),
+    ]),
+    "nasvet": ("Nasvet (v šolskem glasilu)", [
+        ("Zgradba", [
+            "**Naslov** (npr. Nasvet za popotnike) ali nagovor bralcev.",
+            "**Uvod**: kratko lastna izkušnja ali okoliščine, zaradi katerih svetuješ.",
+            "**Jedro**: nasveti v logičnem zaporedju (najprej …, nato …), vsak v svojem odstavku, vse zahteve iz navodila.",
+            "**Sklep**: povzetek ali poziv bralcem (npr. naj si vnaprej pripravijo kopije dokumentov).",
+        ]),
+        ("Slog in jezik", [
+            "Jasno in razumljivo, prilagojeno vrstnikom; enoten nagovor (ti ali vi).",
+            "Glagoli svetovanja in navodila: **svetujem, priporočam, moraš, obrni se**; velelnik ali naklonski izrazi.",
+        ]),
+    ]),
+    "kraj": ("Objektivna predstavitev kraja", [
+        ("Zgradba", [
+            "**Naslov** (ime kraja) in smiselni odstavki.",
+            "**Uvod**: ime kraja, zemljepisna lega, vrsta naselja, število prebivalcev ali upravni status.",
+            "**Jedro**: naravne značilnosti, kulturne in športne zanimivosti, gospodarstvo, zgodovina in razvoj kraja.",
+        ]),
+        ("Slog in jezik", [
+            "Objektivno ubeseditveno stališče: tretja oseba, dejstva in podatki, brez vrednotenja in vabljenja.",
+            "Natančno, jasno in jedrnato; pravilen zapis zemljepisnih imen, števil in letnic; upoštevaj obseg.",
+        ]),
+    ]),
+    "lastni_zivljenjepis": ("Življenjepis (k prošnji)", [
+        ("Zgradba", [
+            "**Naslov** ŽIVLJENJEPIS, nato vsaj trije odstavki, na koncu **lastnoročni podpis** desno spodaj (kraj in datum).",
+            "**Osebni podatki**: datum in kraj rojstva, kraj bivanja.",
+            "**Socialne razmere** (ker gre k prošnji za študentski dom): družinski člani, zaposlitev staršev, dohodek, "
+            "posebne okoliščine.",
+            "**Izobrazba in dejavnosti**: šole, uspehi, priznanja, zunajšolske dejavnosti; **nameravani študij**.",
+        ]),
+        ("Slog in jezik", [
+            "Prva oseba, a objektivno: dejstva brez čustvenih izrazov (ne »mamica«, ne »se lepo razumemo«).",
+            "Brez glave dopisa, prilog in zaključne zahvale ali pozdrava, ker je življenjepis samostojna priloga.",
+        ]),
+    ]),
 }
 
 
 def vrsta_odprte(besedilo):
     """Iz navodila odprte naloge ugane besedilno vrsto (ključ v ODPRTA)."""
     b = besedilo.lower()
-    for kljuc, vzorec in (("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"),
+    for kljuc, vzorec in (("lastni_zivljenjepis", "priložili prošnji"), ("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
-                          ("poziv", "poziv"), ("dopis", "dopis")):
+                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj")):
         if vzorec in b:
             return kljuc
     raise KeyError(f"neznana besedilna vrsta odprte naloge: {besedilo[:80]!r}")
