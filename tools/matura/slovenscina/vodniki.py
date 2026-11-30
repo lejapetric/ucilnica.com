@@ -301,6 +301,18 @@ ODPRTA = {
             "Jasno navezovanje med povedmi (on, Erjavec, pisatelj) in pravilen zapis letnic in naslovov del.",
         ]),
     ]),
+    "oseba": ("Predstavitev osebe (opis in označitev)", [
+        ("Zgradba", [
+            "**Naslov**, ki izraža temo (ime osebe, ne le »Predstavitev«), in smiselni odstavki.",
+            "**Opis**: zunanji videz in izvor (družina, okolje).",
+            "**Označitev**: značajske lastnosti, podprte z dejanji osebe.",
+            "**Življenje in dosežki**: pomembni dogodki v časovnem zaporedju in to, po čemer je oseba znana.",
+        ]),
+        ("Slog in jezik", [
+            "Enogovorno publicistično besedilo, tretja oseba, preteklik; brez prvin uradnega pisma.",
+            "Natančni podatki (letnice, kraji), brez ponavljanja besed; upoštevaj obseg.",
+        ]),
+    ]),
     "turisticna": ("Vabljiva (subjektivna) turistična predstavitev", [
         ("Zgradba", [
             "**Naslov** ali nagovor, ki pritegne pozornost.",
@@ -357,7 +369,7 @@ def vrsta_odprte(besedilo):
     for kljuc, vzorec in (("lastni_zivljenjepis", "priložili prošnji"), ("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
-                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj")):
+                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj"), ("oseba", "predstavitev osebe")):
         if vzorec in b:
             return kljuc
     raise KeyError(f"neznana besedilna vrsta odprte naloge: {besedilo[:80]!r}")
