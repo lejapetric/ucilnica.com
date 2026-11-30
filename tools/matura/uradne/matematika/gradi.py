@@ -52,7 +52,8 @@ def main():
         spec.loader.exec_module(r)
         for raven, st, naloge in r.POLE:
             tocke = tocke_pole(r.LETO, raven, st, naloge)
-            assert tocke == (60 if r.LETO > 2020 else (80 if st == 1 else 40)), (r.LETO, r.ROK, raven, st, tocke)
+            pricakovano = getattr(r, "TOCKE", {}).get((raven, st), 60 if r.LETO > 2020 else (80 if st == 1 else 40))
+            assert tocke == pricakovano, (r.LETO, r.ROK, raven, st, tocke)
             vzor = vadbene.get(f"matematika-{raven}-{r.LETO}-{r.ROK}-{st}", {})  # povezave na PDF RIC
             ime = "osnovna" if raven == "osnovna" else "višja"
             pole.append({
@@ -62,7 +63,9 @@ def main():
                 "navodilo": getattr(r, "NAVODILO", {}).get((raven, st)) or (NAVODILO if r.LETO > 2020 else NAVODILO_DO_2020)[(raven, st)],
                 # povezave iz vadbene pole istega roka, sicer iz slovarja RIC v datoteki roka
                 "pdf": vzor.get("pdf") or getattr(r, "RIC", {}).get(f"{raven}{st}"),
-                "ocenjevanje": vzor.get("ocenjevanje") or getattr(r, "RIC", {}).get("ocenjevanje"),
+                # RIC lahko za posamezno polo navede svoje navodilo (ali None, če ga RIC ni objavil)
+                "ocenjevanje": (getattr(r, "RIC", {})[f"ocenjevanje_{raven}{st}"] if f"ocenjevanje_{raven}{st}" in getattr(r, "RIC", {})
+                                else vzor.get("ocenjevanje") or getattr(r, "RIC", {}).get("ocenjevanje")),
                 "vir": VIR.format(rok=r.ROK, leto=r.LETO, raven=ime, st=st),
                 "naloge": json.loads(json.dumps(naloge)),
             })
