@@ -5,6 +5,7 @@
 # vadbenih polah (tools/matura/slovenscina/gradi.py, tam je opis oznak). Datoteka roka določi:
 #   LETO, ROK, DATUM1, DATUM2
 #   RIC = {"pola1": url, "pola2": url, "ocenjevanje1": url, "ocenjevanje2": url}   uradni PDF-ji
+#         (2004: priloge so ločeni PDF-ji, zato še "priloga1" in "priloga2"; PRILOGA strani je tedaj None)
 #   ESEJI = [E(...), E(...)]                 naslovi in navodila esejev (prepisani z uradne pole 1)
 #   ODLOMKI = "…"                            kratek opis izhodiščnih odlomkov v poli 1 (samih odlomkov ne objavljamo)
 #   PRILOGA = (naslov, avtor, vir, strani)   podatki o izhodiščnem besedilu pole 2 (besedila ne objavljamo)
@@ -36,7 +37,7 @@ VIR = ("Prava pola splošne mature ({rok} rok {leto}, izpitna pola {st}). Avtor 
 
 def priloga_html(p, pdf, oznaka):
     naslov, avtor, vir, strani = p
-    povezava = (f'<p><a href="{pdf}" target="_blank" rel="noopener">Odpri uradno polo RIC (PDF)</a>'
+    povezava = (f'<p><a href="{pdf}" target="_blank" rel="noopener">Odpri uradno {"polo" if strani else "prilogo"} RIC (PDF)</a>'
                 f'{f", izhodiščno besedilo je na straneh {strani}" if strani else ""}.</p>') if pdf else ""
     return ('<div class="sl-priloga">'
             f'<p class="sl-priloga-oznaka">Priloga k izpitni poli 2 ({oznaka})</p>'
@@ -92,7 +93,7 @@ def zgradi(pot):
         "navodilo": f"90 minut, {len(ns['POLA2'])} nalog{' in neobvezna dodatna naloga' if ns.get('DODATNA') else ''}, {tock2} točk.",
         "pdf": ric.get("pola2"), "ocenjevanje": ric.get("ocenjevanje2"),
         "vir": VIR.format(rok=rok, leto=leto, st=2),
-        "priloga": priloga_html(ns["PRILOGA"], ric.get("pola2"), f"{kod}-2"),
+        "priloga": priloga_html(ns["PRILOGA"], ric.get("priloga2") or ric.get("pola2"), f"{kod}-2"),
         "naloge": naloge2,
     })
     return pole

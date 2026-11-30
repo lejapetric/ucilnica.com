@@ -324,6 +324,17 @@ ODPRTA = {
             "Glagoli svetovanja in navodila: **svetujem, priporočam, moraš, obrni se**; velelnik ali naklonski izrazi.",
         ]),
     ]),
+    "kraj": ("Objektivna predstavitev kraja", [
+        ("Zgradba", [
+            "**Naslov** (ime kraja) in smiselni odstavki.",
+            "**Uvod**: ime kraja, zemljepisna lega, vrsta naselja, število prebivalcev ali upravni status.",
+            "**Jedro**: naravne značilnosti, kulturne in športne zanimivosti, gospodarstvo, zgodovina in razvoj kraja.",
+        ]),
+        ("Slog in jezik", [
+            "Objektivno ubeseditveno stališče: tretja oseba, dejstva in podatki, brez vrednotenja in vabljenja.",
+            "Natančno, jasno in jedrnato; pravilen zapis zemljepisnih imen, števil in letnic; upoštevaj obseg.",
+        ]),
+    ]),
 }
 
 
@@ -333,7 +344,7 @@ def vrsta_odprte(besedilo):
     for kljuc, vzorec in (("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
-                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo")):
+                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj")):
         if vzorec in b:
             return kljuc
     raise KeyError(f"neznana besedilna vrsta odprte naloge: {besedilo[:80]!r}")
