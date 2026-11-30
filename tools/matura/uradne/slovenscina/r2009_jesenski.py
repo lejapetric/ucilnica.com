@@ -18,7 +18,7 @@ ODLOMKI = ("Tema: Jane Austen, Prevzetnost in pristranost, in Andrej Hieng, Čud
            "objavljamo; preberi ga v uradni poli ali v svoji izdaji romana.")
 
 ESEJI = [
-    E("razpravljalni", ["realizem", "slovensko_pripovednistvo_20"],
+    E("razpravljalni", ["evropska_romantika", "slovensko_pripovednistvo_20"],
       "SESTRE IZ DVEH RAZLIČNIH SVETOV",
       "Na življenje sester v obeh romanih vplivajo predvsem družinske in družbene razmere. Primerjajte družinske razmere in "
       "družbeno okolje, v katerih odraščajo sestre Bennet in sestri Kalmus. Razložite, kako na življenje mladostnic vpliva "
@@ -47,7 +47,7 @@ ESEJI = [
       "B) vpliv družbenega okolja (do 3 + do 3); C) kako se vpliv zrcali v ravnanju (do 6 + do 4); Č) presoja zrelosti "
       "(do 3 + do 3). Jezik do 20 točk.",
       delo="Jane Austen: Prevzetnost in pristranost · Andrej Hieng: Čudežni Feliks"),
-    E("interpretativni", ["realizem"],
+    E("interpretativni", ["evropska_romantika"],
       "Jane Austen: Prevzetnost in pristranost (odlomek)",
       "V odlomku Elizabeth obišče bolno Jane, ki je v gosteh pri novih najemnikih Netherfielda. Kako Elizabeth po prihodu "
       "doživi člane družine Bingley? Primerjajte, kako obiskovalko ocenjujejo prebivalci graščine. Bi znali pojasniti, zakaj "

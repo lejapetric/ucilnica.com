@@ -18,7 +18,7 @@ ODLOMKI = ("Tema: Andrej Hieng, Čudežni Feliks, in Jane Austen, Prevzetnost in
            "v svoji izdaji romana.")
 
 ESEJI = [
-    E("razpravljalni", ["slovensko_pripovednistvo_20", "realizem"],
+    E("razpravljalni", ["slovensko_pripovednistvo_20", "evropska_romantika"],
       "LJUBEZEN V ROMANIH ČUDEŽNI FELIKS TER PREVZETNOST IN PRISTRANOST",
       "Ljubezen je v obeh romanih gibalo dogajanja, saj zaznamuje življenjske poti romanesknih oseb. Ali bi znali pojasniti, "
       "katere pomembne preobrate v romanih povzroči? Primerjajte, kako na ljubezenske poti Feliksa ter Elizabeth in Jane "
