@@ -65,7 +65,7 @@ NALOGE = [
            r"Ploščina trapeza \(ABCD\) je \(20\ \mathrm{cm}^2\), višina trapeza je \(7\ \mathrm{cm}\), ploščina trikotnika \(ABD\) pa je \(14\ \mathrm{cm}^2\). Izračunajte dolžino osnovnic \(a\) in \(c\) trapeza.",
            r"\(a = 4\ \mathrm{cm}\), \(c = \dfrac{12}{7}\ \mathrm{cm} \doteq 1{,}71\ \mathrm{cm}\)",
            [(None, "Trikotnik ABD ima osnovnico a = |AB| in enako višino kot trapez."),
-            ("a · 7/2 = 14  ⇒  !a = 4 cm", ""), ("(4 + c)/2 · 7 = 20  ⇒  4 + c = 40/7", "Ploščina trapeza."), ("!c = " + U("12", "7") + " cm ≐ 1,71 cm", "")]),
+            ("!a · 7/2 = 14  ⇒  a = 4 cm", ""), ("(4 + c)/2 · 7 = 20  ⇒  4 + c = 40/7", "Ploščina trapeza."), ("!c = " + U("12", "7") + " cm ≐ 1,71 cm", "")]),
     naloga("A10", "polinomi_racionalna", 6,
            r"Dana je racionalna funkcija \(f(x) = \dfrac{(x + 2)(x^2 + 1)}{x^3 - 3}\). Izračunajte presečišči grafa funkcije \(f\) s koordinatnima osema.",
            r"\(P_y\left(0, -\dfrac{2}{3}\right)\), \(P_x(-2, 0)\)",
@@ -80,7 +80,7 @@ NALOGE = [
            + mreza((-4.5, 4.5), (-2.5, 5.5), lambda X, Y: krivulja(X, Y, _fb1, -1.6, 3.6) + tocka(X, Y, 2, 3, "A(2, 3)"), sirina=260)
            + r"1.1. Zapišite vrednost konstante \(c\), koordinati temena, največji interval, na katerem \(f\) narašča, in vsa realna števila \(x\), za katera je \(f\) pozitivna. (4 točke)<br>1.2. Napišite enačbo tangente na graf funkcije \(f\) v točki \(A\). (6 točk)",
            r"1.1. \(c = 3\), \(T(1, 4)\), \((-\infty, 1]\), \(x \in (-1, 3)\) &nbsp; 1.2. \(y = -2x + 7\)",
-           ["## 1.1", ("−4 + 4 + c = 3  ⇒  !c = 3", "Točka A leži na grafu."), ("!T(1, 4)", "p = −b/(2a) = 1, q = f(1) = 4."),
+           ["## 1.1", ("!−4 + 4 + c = 3  ⇒  c = 3", "Točka A leži na grafu."), ("!T(1, 4)", "p = −b/(2a) = 1, q = f(1) = 4."),
             ("!(−∞, 1]", "Parabola je obrnjena navzdol, narašča levo od temena."), ("!x ∈ (−1, 3)", "Ničli −1 in 3; med njima je graf nad osjo x."),
             "## 1.2", ("f′(x) = −2x + 2", ""), ("k = f′(2) = −2", ""), ("3 = −2 · 2 + n  ⇒  n = 7", ""), ("!y = −2x + 7", "")]),
     naloga("B2", ["trikotnik_kotne", "povrsine_prostornine"], 10,

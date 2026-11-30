@@ -131,7 +131,7 @@ NALOGE = [
            + r"3.1. Izračunajte aritmetično sredino, mediano in modus temperature ob 13.00. (4 točke)<br>3.2. Dopolnite preglednico tako, da bo aritmetična sredina temperatur v soboto \(10\ ^\circ\mathrm{C}\) in modus temperatur ob 19.00 \(7\ ^\circ\mathrm{C}\). Narišite stolpčni prikaz temperatur ob 13.00. (6 točk)",
            r"3.1. \(\bar{x} \doteq 12{,}7\ ^\circ\mathrm{C}\), \(Me = 12\ ^\circ\mathrm{C}\), \(Mo = 10\ ^\circ\mathrm{C}\) &nbsp; 3.2. sobota 7.00: \(8\); torek in četrtek 19.00: \(7\)",
            ["## 3.1", ("!x̄ = 89/7 ≐ 12,7 °C", ""), ("9, 10, 10, 12, 13, 16, 19", "Urejene vrednosti."), ("!Me = 12 °C, Mo = 10 °C", ""),
-            "## 3.2", ("(x + 13 + 9)/3 = 10  ⇒  !x = 8", "Sobota ob 7.00."),
+            "## 3.2", ("!(x + 13 + 9)/3 = 10  ⇒  x = 8", "Sobota ob 7.00."),
             ("!torek 19.00: 7, četrtek 19.00: 7", "Tako se 7 pojavi trikrat, več kot katera koli druga vrednost."),
             ("@slika", stolpicni(["pon", "tor", "sre", "čet", "pet", "sob", "ned"], _ob13, "°C ob 13.00", 20, 2))]),
 ]

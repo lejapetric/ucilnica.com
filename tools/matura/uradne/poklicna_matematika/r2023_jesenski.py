@@ -64,7 +64,7 @@ NALOGE = [
     naloga("A9", "obsegi_ploscine", 5,
            r"Vrvico, dolgo \(136\ \mathrm{cm}\), razrežemo na dva enaka dela. Iz prvega oblikujemo romb, iz drugega krožnico. Izračunajte dolžino stranice romba in polmer krožnice.",
            r"\(a = 17\ \mathrm{cm}\), \(r \doteq 10{,}8\ \mathrm{cm}\)",
-           [("136 : 2 = 68 cm", ""), ("4a = 68  ⇒  !a = 17 cm", "Obseg romba."), ("2πr = 68  ⇒  !r ≐ 10,8 cm", "Obseg kroga.")]),
+           [("136 : 2 = 68 cm", ""), ("!4a = 68  ⇒  a = 17 cm", "Obseg romba."), ("!2πr = 68  ⇒  r ≐ 10,8 cm", "Obseg kroga.")]),
     naloga("A10", "linearna_funkcija", 6,
            r"Mira je kupila \(6\ \mathrm{m}^3\) drv. Preglednica kaže količino drv v drvarnici v odvisnosti od števila tednov od nakupa."
            + tabela(["Število tednov", "3", "5", "9"], [["Količina drv (m³)", "4,8", "4", "2,4"]])
