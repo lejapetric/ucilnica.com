@@ -38,7 +38,7 @@ const ustniStevilo = (req, res) => {
 
 // GET /api/ustni/napredek?predmet=matematika  (samo prijavljeni)
 const ustniNapredek = async (req, res) => {
-  const { predmet } = req.query;
+  const predmet = typeof req.query.predmet === "string" ? req.query.predmet : "";
   const zapisi = await Ustni.find({ uporabnik: req.uporabnik._id, ...(predmet ? { predmet } : {}) })
     .select("-_id vprasanje predmet poglavje ocena ponovitve stevci zadnjic")
     .lean();

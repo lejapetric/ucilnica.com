@@ -226,8 +226,14 @@
         }
         if (res?.ok) {
           // Vrni se samo na stran na tej domeni
+          // (tudi "/\\tuja.si" brskalnik razume kot "//tuja.si", zato preverimo končni naslov)
           const naprej = new URLSearchParams(location.search).get("naprej");
-          location.href = naprej?.startsWith("/") && !naprej.startsWith("//") ? naprej : "/";
+          let cilj = "/";
+          try {
+            const url = new URL(naprej ?? "/", location.origin);
+            if (naprej?.startsWith("/") && url.origin === location.origin) cilj = url.pathname + url.search + url.hash;
+          } catch {}
+          location.href = cilj;
           return;
         }
         const napaka = await res?.json().catch(() => null);

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import apiRouter from "./api/routes/api.js";
 import ctrlPlacila from "./api/controllers/placila.js";
 import errorHandler from "./api/middleware/error-handler.js";
+import { varnostneGlave, preveriIzvor } from "./api/middleware/varnost.js";
 import { javniNaslov, kanonicnaPot, naslovnicaHtml, robotsTxt, sitemapXml, straniZaZemljevid } from "./api/utils/seo.js";
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -15,6 +16,12 @@ const publicDir = fileURLToPath(new URL("./public", import.meta.url));
 
 const app = express();
 app.disable("x-powered-by");
+// Railway je pred aplikacijo en posrednik (proxy): req.ip je tako pravi IP obiskovalca (za omejitev
+// poskusov prijave), req.secure pa pove, ali je obiskovalec prišel prek HTTPS.
+app.set("trust proxy", Number(process.env.TRUST_PROXY ?? 1));
+
+// Varnostne glave na vseh odgovorih (CSP, prepoved tujih okvirjev, HSTS …)
+app.use(varnostneGlave);
 
 // Stiskanje odgovorov (gzip/brotli): HTML, CSS, JS in JSON so 4- do 10-krat manjši (meni sidebar.html
 // 174 kB → okoli 15 kB). Slike in videi so že stisnjeni, zato jih filter izpusti.
@@ -25,7 +32,8 @@ app.post("/api/placila/webhook", express.raw({ type: "application/json" }), ctrl
 
 // API
 // 200 kB: profilna slika (pomanjšana v brskalniku) pride kot data URL
-app.use("/api", express.json({ limit: "200kb" }), apiRouter);
+// preveriIzvor: zahteve, ki kaj spremenijo, sprejme samo s te strani (zaščita pred CSRF)
+app.use("/api", preveriIzvor, express.json({ limit: "200kb" }), apiRouter);
 
 // Za iskalnike: robots.txt, sitemap.xml (vse javne strani, preberejo se ob zagonu) in naslovnica
 // z absolutnimi naslovi (kanonični naslov, Open Graph, strukturirani podatki). Domena je iz JAVNI_URL.
