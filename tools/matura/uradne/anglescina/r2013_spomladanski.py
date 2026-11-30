@@ -1,0 +1,256 @@
+# Angleščina, spomladanski rok 2013 (M131-241-1-1/2/3 osnovna, M131-242-1-1/2/3 višja raven). Naloge RIC,
+# rešitve po navodilih za ocenjevanje M131-241-1-4; razlage so naše. Izhodiščnih besedil in posnetkov ne objavljamo.
+LETO, ROK = 2013, "spomladanski"
+DATUM = "sobota, 1. junij 2013"
+RIC = {
+    "OR": {1: "https://www.ric.si/mma/m131-241-1-1/2013100914385445/?m=1381322334", 2: "https://www.ric.si/mma/m131-241-1-2/2013100914385500/?m=1381322335", 3: "https://www.ric.si/mma/m131-241-1-3/2013100914385647/?m=1381322336"},
+    "VR": {1: "https://www.ric.si/mma/m131-242-1-1/2013100914385802/?m=1381322338", 2: "https://www.ric.si/mma/m131-242-1-2/2013100914385918/?m=1381322339", 3: "https://www.ric.si/mma/m131-242-1-3/2013100914390090/?m=1381322340"},
+    "ocenjevanje": "https://www.ric.si/mma/m131-241-1-4/2013100914385786/?m=1381322337",
+}
+TOCKE = {("OR", 1): 46, ("OR", 2): 17, ("OR", 3): 40, ("VR", 1): 47, ("VR", 2): 16, ("VR", 3): 45}
+
+VIRI = {
+    "Hell on wheels": ("Adapted from an article in The Independent, 22 November 2011, by James Moore",
+        "Novinar na invalidskem vozičku opisuje, kako težko je uporabljati londonsko podzemno železnico."),
+    "Customer Reviews": ("Adapted from www.amazon.com",
+        "Sedem kupcev (A–G) ocenjuje družabno igro Forbidden Island."),
+    "Art galleries should be like cinemas – open to audiences every night of the week": ("Adapted from an article in The Independent, 12 November 2011, by David Lister",
+        "Komentar, da bi morale galerije biti odprte vsak večer."),
+    "Running with the Kenyans": ("Adapted from an article in The Guardian, 4 January 2011, by Adharanand Finn",
+        "Tekač se z družino odpravlja v Kenijo, da bi odkril skrivnost kenijskih tekačev. Glagoli v oklepajih so ob vrzelih."),
+    "Original Sin": ("The extract is taken from the book Original Sin, by P. D. James",
+        "Odlomek iz kriminalnega romana, ki predstavi tajnico Mandy in njeno delodajalko."),
+    "The Elegance of the Hedgehog": ("Adapted from reviews of the book The Elegance of the Hedgehog",
+        "Devet kratkih ocen (A–I) romana Muriel Barbery."),
+    "Truancy report reveals uncomfortable truths": ("Adapted from an article in The Guardian, 5 December 2011, by Fran Abrams",
+        "Članek o raziskavi med mladimi, ki redno izostajajo od pouka."),
+    "Annalena McAfee: 'I see myself as a recovering journalist'": ("Adapted from an article in The Observer, 10 April 2011, by Lisa O'Kelly",
+        "Intervju z novinarko, ki je napisala prvi roman. Glagoli v oklepajih so ob vrzelih."),
+}
+
+GOODALL = REC("An interview with Felicity Goodall", "You will hear an interview with Felicity Goodall about her trip to Burma.", None)
+WATSON = REC("An interview with Paul Watson", "You will hear an interview with Paul Watson, a footballer.", None)
+WATSON_POSTAVKE = [
+    ("At which level did Paul compete in England?", "Semi-professional.", "»he managed some semi-professional games«. Samo »semi« ni dovolj."),
+    ("What kind of international team was Paul looking for?", "A low-ranking team.", "Iskal je ekipo tako nizko na lestvici, da bi ga sprejela."),
+    ("Why was it difficult for Pohnpei to establish a national team?", "Not enough players.", "Igralo jih je manj kot enajst."),
+    ("What often happened to the ball during the practice?", "It got stuck in puddles.", "Krastače so jo odbile ali pa je obtičala v lužah."),
+    ("What condition was the gym in?", "Bad (rusty, barely a roof).", "Zarjavela oprema, skoraj brez strehe. Samo »no roof« ni sprejeto."),
+    ("What was founded a few months after Paul's arrival in Pohnpei?", "A league.", "»we set up a league«."),
+    ("What made marking the pitch hard work?", "The heat.", "Skoraj 40 stopinj, le s čopiči in barvo. Samo »sun« ni dovolj."),
+    ("How did marking the pitch affect Paul's health?", "He got sunburnt.", "»I burnt terribly«."),
+]
+WATSON_PRIMER = ("What has Paul Watson dreamed about since being a young boy?", "Being an international football player.")
+
+OR = {
+    1: [
+        MC("Hell on wheels", None, [
+            ("It seems that the biggest test for the Paralympic game participants will be", ["facing the public.", "winning the events.", "travelling around London.", "competing in wheelchairs."], "C",
+             "Premikanje po mestu bi bilo lahko težje od tekmovanja."),
+            ("In paragraph 4, the author notes that the Tube", ["provides an efficient non-stop service to its users.", "has too many drawbacks to be considered useful.", "is a comfortable means of transport during rush-hours.", "links famous sightseeing sites in central London."], "D",
+             "Postaje na nekaj sto metrov vodijo do številnih znamenitosti."),
+            ("The opening of the first Tube station", ["had been voted for by British women in 1863.", "occurred in the second half of the 18th century.", "shortly preceded the ending of slavery in the USA.", "was high on the political agenda of the government."], "C",
+             "1863, dve leti pred odpravo suženjstva v ZDA."),
+            ("Most of the Tube stations in the Zone One area", ["have been recently modernized.", "allow the users step-free access.", "are not properly accessible for the disabled.", "are to the east of the Liverpool Street station."], "C",
+             "Le peščica postaj v coni 1 je brez stopnic."),
+            ("The author managed the escalator with the help of", ["a saintly woman.", "a pair of crutches.", "his new flying ability.", "his friendly nephew."], "B",
+             "Pomoč ženske je zavrnil in šel z berglami; »flying« je ironija."),
+            ("The author finds the Tube map", ["useful for the disabled.", "accurate for the disabled.", "faultless for the disabled.", "misleading for the disabled."], "D",
+             "Zmedena mešanica barvnih pik in črk; zaradi nje se je zmotil."),
+            ("Docklands Light Railway", ["allows charge-free access to the ExCel Centre.", "efficiently connects all the main sporting stations.", "provides better service to users than the Tube.", "runs non-stop from Olympic Way to Stratford."], "C",
+             "»modern, access-friendly« v nasprotju s staro podzemno."),
+            ("By using \"people like him\" in line 48, Ian Macrae refers to", ["people who criticise TfL's policy.", "people who have sight problems.", "people who are mobility impaired.", "people who work as magazine editors."], "B",
+             "Sam je slabovideč; zanje so uvedli zvočna obvestila."),
+        ], ("The \"mind the gap\" warning, the Tube's trademark,", ["alerts the disabled to be more careful.", "sounds charming to the author.", "marks the closing of the doors.", "typically passes unnoticed."], "D")),
+        MATCH("Customer Reviews", None, {
+            k: (f"Reviewer {k}", "") for k in "ABCDEFG"
+        }, [
+            ("appreciate the simple rules of the game?", "E / G", "»The rules are very simple« in »very easy to pick up the essentials«."),
+            ("appreciate the simple rules of the game?", "G / E", "Glej prejšnjo postavko: odgovora sta zamenljiva."),
+            ("compare the game with other board games?", "B / E", "Oba omenita igro Pandemic."),
+            ("compare the game with other board games?", "E / B", "Glej prejšnjo postavko: odgovora sta zamenljiva."),
+            ("consider the game's price inexpensive?", "D / F", "»the cost of this purchase is small« in »I can’t believe it’s so cheap«."),
+            ("consider the game's price inexpensive?", "F / D", "Glej prejšnjo postavko: odgovora sta zamenljiva."),
+            ("had no trouble winning the game?", "C", "»We won easily on ‘Expert’ level«."),
+            ("never obtained what (s)he ordered?", "D", "Namesto igre je dobil kuharsko knjigo in CD."),
+            ("plans to find more co-operative games?", "F", "»after playing this little gem, I will look for more«."),
+            ("has played the game only with another player?", "B", "»as a 2 player game about 6 or 7 times«. C je igral tudi v treh."),
+            ("wanted to put an end to competitive games?", "A", "Po solzah ob tekmovalnih igrah je poiskal sodelovalne."),
+        ], [("bought the game because of good customer evaluations?", "C"), ("like the game's playing time?", "A / G")]),
+        GF("Art galleries should be like cinemas – open to audiences every night of the week", None, [
+            ("there", "primer: there were threats"),
+            ("the / his / my / one / our / this", "»belong to the nation«."),
+            ("that / who", "Oziralni zaimek za »people«."),
+            ("be / get", "Trpnik po »should«."),
+            ("other", "»Every other art form«."),
+            ("off / during / from", "»take time off work«."),
+            ("they / galleries / many / some", "Osebek: galerije."),
+            ("a / the / any / our / some / that / this", "Določilo pred »gallery«."),
+            ("that / so / too", "»An added irony is that …«."),
+            ("its / also / at / even / for / found / noticed / saw / spotted", "»the Tate and its various outposts«."),
+            ("more", "»more adventurous … than«."),
+            ("like", "»should be like cinemas«."),
+            ("but", "»but only in the last two weeks«."),
+            ("from", "»stopping … from doing«."),
+            ("why", "»why not close two mornings a week?«"),
+            ("to", "»worth that small sacrifice for galleries to enable«."),
+        ], "gf"),
+        GF("Running with the Kenyans", None, [
+            ("lined", "primer: lined up"),
+            ("stood / were standing / had stood / had been standing / standing", "Preteklik ali predpreteklik."),
+            ("could be heard", "Trpnik z modalnim glagolom v pretekliku."),
+            ("run", "Sedanjik: splošna resnica o Kenijcih."),
+            ("winning / having won", "»used to them winning«: glagolnik."),
+            ("surrounds / is surrounding / has surrounded / has been surrounding", "Sedanje stanje."),
+            ("to discover", "Namen: »a mission to discover«."),
+            ("weren't / wasn't", "Drugi pogojnik: »if I weren’t«."),
+            ("have never visited / had never visited", "Izkušnja do zdaj: »before«."),
+            ("would be / was / is / was going to be", "Odvisni govor."),
+            ("looking", "Deležnik: »pulled her thoughtful face, looking up«."),
+            ("makes / is making / has made / has been making", "»what makes them tick«."),
+            ("sampling / having sampled", "Glagolnik po »By«."),
+        ], "vb"),
+    ],
+    2: [
+        TF(GOODALL, [
+            ("Felicity's book is based on imaginary events taking place in Burma.", "F", "Knjiga opisuje resnični beg civilistov leta 1942."),
+            ("Felicity's father was wounded during his service in Burma.", "T", "Brazgotina na roki: Japonci so ga ustrelili."),
+            ("Felicity has been determined to make a trip to Burma since her childhood.", "F", "Nikoli ni mislila, da bo šla tja."),
+            ("Felicity avoided travelling off-the-beaten track.", "F", "Šla je daleč stran od turističnih poti."),
+            ("Felicity hired a well-maintained car.", "F", "»a very battered Toyota Corolla«."),
+            ("Felicity went to Burma in the dry season.", "T", "Marec in april nista deževna sezona."),
+            ("Felicity could sense the hostile attitude of the local people.", "F", "Navdušeno so ji mahali nazaj."),
+            ("Local children were playing by the side of the road.", "F", "Otroci so popravljali cesto."),
+            ("The place where her father had crossed the river made Felicity feel dreadful.", "F", "Bila je ganjena; »dreadful« se nanaša na njena posnetka očetu."),
+        ], ("The attack on Burma came as a surprise.", "T")),
+        LNOTE(WATSON, WATSON_POSTAVKE, WATSON_PRIMER),
+    ],
+    3: [
+        PIS("E-mail", """You are a member of a local Film Club Society. You have invited the famous film actor, Julian Fellowes, presently attending the Venice film festival, to have a talk at your club. He has kindly accepted your invitation. Look at a relevant section of his e-mail below and your comment, and then reply to his inquiries.
+Write an e-mail of about 100–120 words.
+
+Dear all, I thank you again for your kind invitation to your club meeting. I will be arriving in your town on Friday, June 25 by train at 5.45 from Venice. Could you, please, meet me at the railway station? (your comment: “Can't, exam at 5.00, Alenka will …”) Which topic may be interesting for your club members? Why?""", [], "100–120", [
+            "## Zgradba e-pisma",
+            ("Thank you for accepting our invitation. We are all looking forward to your talk.", "Zahvala."),
+            ("Unfortunately, I cannot meet you as I have an exam at 5 p.m., but my friend Alenka will wait for you on the platform.", "Odgovor na prvo vprašanje in komentar."),
+            ("Our members would love to hear how you write screenplays, because many of us want to make our own short films.", "Tema in zakaj."),
+            ("Best regards,", "Zaključek."),
+        ], "E-pismo, ki odgovori na obe vprašanji in upošteva komentar; 100–120 besed.",
+            glava="TO: julian.fellowes@bcas.uk\nSUBJECT: re: inquiries\nDear Mr Fellowes,"),
+        ESEJ(["People prefer to listen to fairy tales rather than listen to the truth", "Globalization leads to a loss of cultural identity"], "220–250", [
+            "## Načrt",
+            ("Uvod: preoblikuj trditev in povej stališče.", "How far do you agree."),
+            ("1. naslov: politične obljube, oglasi in družbena omrežja proti iskanju resnice v znanosti in novinarstvu.", "Argument, protiargument, primer."),
+            ("2. naslov: ista hrana, glasba in jezik povsod proti oživljanju lokalnih navad in jezika.", "Primeri prepričajo."),
+            ("Sklep: stališče z drugimi besedami.", ""),
+        ], "Argumentativni esej na enega od naslovov z jasnim stališčem, argumenti in primeri; 220–250 besed."),
+    ],
+}
+
+VR = {
+    1: [
+        MC("Original Sin", None, [
+            ("Mandy's unconventional hat made her look", ["captivating.", "grotesque.", "immature.", "ridiculous."], "A",
+             "»She should have looked ridiculous … Instead she looked enchanting.«"),
+            ("Mandy's Yamaha motor bike", ["was expected by the roommates to be parked in the hall.", "turned Mandy's roommates green with envy.", "provoked long-standing quarrels among the roommates.", "was bought by her father on her sixteenth birthday."], "C",
+             "»the main cause of the perpetual dispute«."),
+            ("According to Mrs Chilcroft, language proficiency is the most important for those", ["who climb high up the social ladder.", "who have high professional ambitions.", "who live off their partner or the state.", "who want to impress their employers."], "C",
+             "»you’ll need it even more« za tiste, ki jih bo vzdrževal mož ali država."),
+            ("Facility in line 30 refers to", ["the computer software for secretaries.", "the ability to use computer applications.", "the opportunity to learn about computers.", "the place that offers computer services."], "B",
+             "»a facility with various types of word processor«: spretnost."),
+            ("Working for the Nonesuch Agency made it possible for Mandy", ["to obtain the best assignments.", "to seduce male employers.", "to get a permanent position.", "to have plenty of free time."], "A",
+             "»one could be sure of getting the pick of the jobs«."),
+            ("Mrs Crealey's main problem was that she", ["at the same time both hated and needed men.", "could not employ more workers like Mandy.", "showed no compassion towards other people.", "was being turned out by her office landlord."], "A",
+             "Moškim ni zaupala, a brez njih ni mogla."),
+            ("Mrs. Crealey's love-life", ["filled Mandy with disgust and concern.", "must have involved at least fifty elderly men.", "seemed beyond Mandy's comprehension.", "was repugnant and bizarre to elderly men."], "C",
+             "Mandy tega ni razumela: »too bizarre to warrant serious contemplation«."),
+            ("In the extract, Mandy is portrayed as", ["ignorant rather than stubborn.", "opinionated and eccentric.", "peculiar but professional.", "young as well as flirtatious."], "C",
+             "Nenavaden videz, a odlična in iskana tajnica."),
+        ], ("Mandy was dressed in", ["boots, a skirt and a jacket.", "boots, a skirt and a sweater.", "boots, trousers and a blouse.", "boots, trousers and a jacket."], "A")),
+        MATCH("The Elegance of the Hedgehog", None, {
+            k: (f"Review {k}", "") for k in "ABCDEFGHI"
+        }, [
+            ("The main characters both consider good writing skills essential.", "B", "»share an allergy to grammatical errors«."),
+            ("The two protagonists are a well-balanced combination of intelligence and emotions.", "A", "Nikoli preveč intelektualna ali sentimentalna."),
+            ("The final aim of the book is to comfort the reader.", "F", "»transport, educate and, ultimately, console«."),
+            ("The reader can relate to the world the book is set in.", "F", "»much less foreign than familiar«."),
+            ("The story progresses at an unhurried pace.", "C", "»a quiet, slow-moving book«."),
+            ("The book addresses the reasons why bonds between people can be broken.", "H", "»assumptions we make that distort relationships«."),
+            ("One of the truths the book conveys is that things seem different from what they really are.", "G", "»Appearances can be deceptive«."),
+            ("The book depicts beautiful moments of life as frozen in time.", "I", "»perfect moments in which everything hangs suspended«."),
+            ("Some readers might find the book too sophisticated.", "D", "Filozofski deli lahko odvrnejo bralce, ki želijo zgodbo."),
+            ("The author's sense of humor makes the book an enjoyable reading.", "B / H", "»Barbery’s sly wit« in »delightfully … funny«."),
+            ("The author's sense of humor makes the book an enjoyable reading.", "H / B", "Glej prejšnjo postavko: odgovora sta zamenljiva."),
+            ("The book combines the banal and the sophisticated aspects of life.", "E", "»mixing the profound with the ordinary, Mozart’s Requiem with Eminem«."),
+        ], [("Reading the novel is similar to going through a diary.", "H"), ("The style in which the novel is written resembles other literary genres.", "G / I")]),
+        GF("Truancy report reveals uncomfortable truths", None, [
+            ("at", "primer: at the Huddersfield Central Youth Club"),
+            ("along / another / one / texting / and / occupied / playing / then", "»fiddling with the remote control, another with her phone«."),
+            ("So / But / And / Yet / However / Actually / Fortunately / Obviously / Surely / Only / Therefore / Just / Simply / Thus / Consequently / Maybe / Even / Merely", "Povezovalni prislov na začetku povedi."),
+            ("after / following / in / concluding / from / within / during", "»chill-out time after a full morning«."),
+            ("used / chose / happened / opted / decided / liked / preferred / wanted / had / needed / tended / wished", "Glagol v pretekliku: »I used to just lie in bed«."),
+            ("and / or / to", "»pull me down and make me depressed«."),
+            ("as", "»run … as an alternative«."),
+            ("why / how / when / if / whether", "»asked … why they skipped school«."),
+            ("to / in / from / answering / taking / completing / finishing", "»respondents to Rathbone’s survey«."),
+            ("they", "»aware they were truanting«."),
+            ("for / while / whilst / during / when / checking / monitoring", "»stopped by the police for truanting«."),
+            ("from / off / above / over / showing / revealing / uncovering", "»pulled back from her face«."),
+            ("whom", "»some of whom«."),
+            ("if / though / when", "»as if she was going to school«."),
+            ("about / of", "»were talked about«."),
+            ("do / actually / must / surely / already / may / now / theoretically / also / might / still / too / certainly", "Poudarni »do«: »they do have procedures«."),
+        ], "gf"),
+        GF("Annalena McAfee: 'I see myself as a recovering journalist'", None, [
+            ("having", "primer: having a husband"),
+            ("Having spent / Spending", "Deležniški stavek: ker je preživela."),
+            ("has already generated / is already generating", "Sedanji dovršnik s »already«."),
+            ("Called", "Trpni deležnik: »Called The Spoiler«. »Being called« ni sprejeto."),
+            ("are based / were based / have been based", "Trpnik: »which figures the characters are based on«."),
+            ("thought / was to think / were to think", "Drugi pogojnik."),
+            ("lining", "Deležnik: police, ki obdajajo stene."),
+            ("to have based / to have been basing", "Pretekli nedoločnik po »is said«."),
+            ("have never played", "Sedanji dovršnik: »never … since«."),
+            ("to write", "»the mental space to write«."),
+            ("hooked", "»remain hooked on print«."),
+            ("describes / described", "Sedanjik pri opisu knjige."),
+            ("was coming / would come / was going to come / would be coming / was about to come", "Prihodnost v preteklosti."),
+        ], "vb"),
+    ],
+    2: [
+        {**LSC(GOODALL, [
+            ("Some civilians in Burma decided to ___ the country.", "leave", "Pol milijona jih je zbežalo v Indijo."),
+            ("Felicity ___ the hardships of the civilians during the war.", "wrote about", "O begu je napisala knjigo Exodus Burma."),
+            ("Felicity's father ___ during his military service in Burma.", "was wounded", "Ustrelili so ga v roko. »In the forehead« ni pravilno."),
+            ("Going to Burma ___ Felicity's life-long project.", "had never been", "Nikoli ni mislila, da bo šla."),
+            ("Felicity's father ___ her decision to undertake the journey.", "disapproved of", "Tudi oče je mislil, da je nora."),
+            ("Felicity's journey around Burma was uncomfortable due to ___.", "bad roads and a battered car", "Obe stvari sta potrebni; dež in blato nista pravilna odgovora."),
+            ("The children that Felicity met were busy with ___.", "repairing the road", "Otroci so delali na cesti."),
+            ("Felicity could easily relate to her father's feelings while admiring the river ___.", "at dawn", "Oče je ob zori čakal na prečkanje reke."),
+        ], ("The Japanese invaded Burma ___.", "70 years ago")), "besede": "1–5"},
+        LNOTE(WATSON, WATSON_POSTAVKE, WATSON_PRIMER),
+    ],
+    3: [
+        PIS("E-mail", """You have recently started a 3-month summer job for a foreign employer, but now you have come to realise that you cannot cope with the workload; therefore, you want to quit.
+Write an e-mail to your employer of about 150–180 words, in which you:""", [
+            "explain why you have taken up the job,",
+            "explain why you cannot cope with the workload,",
+            "ask about the possible consequences of quitting.",
+        ], "150–180", [
+            "## Zgradba e-pisma",
+            ("I am writing to inform you that I would like to resign from my summer job.", "Namen v prvi povedi."),
+            ("I took up the job to improve my English and save money for my studies.", "1. alineja."),
+            ("However, the twelve-hour shifts and weekend work leave me exhausted.", "2. alineja."),
+            ("Could you tell me whether I would lose my wages or need to pay for the accommodation?", "3. alineja: vljudno vprašanje."),
+            ("I apologise for any inconvenience. Yours sincerely,", "Formalni zaključek."),
+        ], "Formalno e-pismo z odpovedjo, ki pokrije vse tri alineje; 150–180 besed.",
+            glava="TO: jason.smith@gmail.com\nSUBJECT: resignation\nDear Mr Smith,"),
+        LIT("Discuss the moral corruptness of the Washingtons.", "F. Scott Fitzgerald: The Diamond as Big as the Ritz", "250–300", [
+            "## Načrt eseja",
+            ("Teza: Washingtonovi žrtvujejo vse, tudi ljudi, da ohranijo skrivnost bogastva.", "Teza, brez obnove."),
+            ("Umori gostov, ujetniki v jami, sužnji.", "Prizori + razlaga."),
+            ("Braddock poskuša podkupiti Boga; hčeri sprejemata zlo kot samoumevno.", "Prizori + razlaga."),
+            ("Sklep: bogastvo jih je razčlovečilo.", "Brez splošnega pisanja o Fitzgeraldu."),
+        ], "Esej o moralni pokvarjenosti Washingtonovih s tezo, prizori in razlago; 250–300 besed, brez obnove."),
+    ],
+}
