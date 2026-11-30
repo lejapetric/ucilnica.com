@@ -105,8 +105,10 @@ def LNOTE(posnetek, postavke, primer):
     return _naloga("lnote", posnetek=posnetek, postavke=postavke, primer=primer)
 
 
-def LMATCH(posnetek, govorci, postavke, primer):
-    return _naloga("lmatch", posnetek=posnetek, govorci=govorci, postavke=postavke, primer=primer)
+def LMATCH(posnetek, govorci, postavke, primer, navodilo=None, vprasanje=None):
+    # navodilo/vprasanje: za starejše pole, kjer se povedi povezujejo s konci povedi namesto z govorci
+    return _naloga("lmatch", posnetek=posnetek, govorci=govorci, postavke=postavke, primer=primer,
+                   navodilo=navodilo, vprasanje=vprasanje)
 
 
 def LMC(posnetek, postavke, primer):
@@ -415,7 +417,7 @@ def izdelaj(n, st, raven, dod=None):
         zgoraj.append(posnetek_html(rec, f"{st}"))
         if v == "lmatch":
             crke = ", ".join(n["govorci"])
-            zgoraj.append(navodilo(f"As you listen to the recording, match the statements to the speakers ({crke}). "
+            zgoraj.append(navodilo(n.get("navodilo") or f"As you listen to the recording, match the statements to the speakers ({crke}). "
                                    "There is an example at the beginning: 0."))
             gov = "".join(f'<li><span class="ang-crka">{c}</span><span>{oblikuj(t)}</span></li>' for c, t in n["govorci"].items())
             zgoraj.append(f'<ol class="ang-deli">{gov}</ol>')
@@ -425,7 +427,7 @@ def izdelaj(n, st, raven, dod=None):
                 li.append(f'<li><span class="ang-st">{i}.</span><span>{oblikuj(q)}</span></li>')
                 odgovori.append(o)
                 razlage.append(r)
-            zgoraj.append(f'<p class="ang-navodilo"><strong>Which speaker …</strong></p><ol class="ang-vprasanja">{"".join(li)}</ol>')
+            zgoraj.append(f'<p class="ang-navodilo"><strong>{n.get("vprasanje") or "Which speaker …"}</strong></p><ol class="ang-vprasanja">{"".join(li)}</ol>')
         elif v == "lmc":
             k = len(n["primer"][1])
             crke = ", ".join("ABCD"[:k - 1]) + " or " + "ABCD"[k - 1]
