@@ -1,5 +1,359 @@
 [
  {
+  "id": "ric-poklicna_kemija-2026-spomladanski",
+  "predmet": "poklicna_kemija",
+  "raven": "enotna",
+  "leto": 2026,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "torek, 9. junij 2026",
+  "ocenjevanje": "https://www.ric.si/mma/P261-F101-1-2.pdf/2026100609045845/?m=1791270298",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/P261-F101-1-1.pdf/2026100609045888/?m=1791270298",
+  "naslov": "Kemija, poklicna matura, spomladanski rok 2026",
+  "navodilo": "120 minut, 70 točk. 1. del: 20 nalog izbirnega tipa (20 točk). 2. del: 15 nalog (50 točk). Dovoljeni so žepno računalo (v 2. delu oziroma izpitni poli 2) in priloga s periodnim sistemom.",
+  "vir": "Prava pola poklicne mature (kemija, spomladanski rok 2026). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "deli": {
+   "A": "1. DEL (20 nalog izbirnega tipa, 20 točk)",
+   "B": "2. DEL (15 nalog, 50 točk)"
+  },
+  "naloge": [
+   {
+    "id": "A1",
+    "poglavje": "atom_periodni_sistem",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera trditev pravilno opisuje α radioaktivni razpad?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Masno število se zmanjša za 2, vrstno za 4.</span></li><li><span class=\"izbira-crka\">B</span><span>Masno število ostane enako, vrstno se poveča za 1.</span></li><li><span class=\"izbira-crka\">C</span><span>Masno število se zmanjša za 4, vrstno za 2.</span></li><li><span class=\"izbira-crka\">D</span><span>Masno število se zmanjša za 1, vrstno ostane enako.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Masno število se zmanjša za 4, vrstno za 2.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Delec α je jedro helija <sup>4</sup>He (2 protona in 2 nevtrona), zato se masno število zmanjša za 4, vrstno pa za 2.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Zgradba atoma: Z protonov, A − Z nevtronov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A2",
+    "poglavje": "reakcije_energija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj od navedenega je kemijska sprememba?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Kondenzacija vodne pare.</span></li><li><span class=\"izbira-crka\">B</span><span>Sublimacija joda.</span></li><li><span class=\"izbira-crka\">C</span><span>Praznjenje baterije.</span></li><li><span class=\"izbira-crka\">D</span><span>Razredčevanje raztopine natrijevega klorida.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Praznjenje baterije.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Pri praznjenju baterije potekajo redoks reakcije, nastajajo nove snovi. Ostalo so fizikalne spremembe.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A3",
+    "poglavje": "atom_periodni_sistem",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Bor ima tri izotope: <sup>9</sup>B, <sup>10</sup>B in <sup>11</sup>B. Izberite pravilno trditev.<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Izotopi so enako razširjeni v naravi.</span></li><li><span class=\"izbira-crka\">B</span><span>Izotopi imajo različno masno število.</span></li><li><span class=\"izbira-crka\">C</span><span>Izotopi imajo enako število nevtronov.</span></li><li><span class=\"izbira-crka\">D</span><span>Izotopi imajo različne kemijske lastnosti.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Izotopi imajo različno masno število.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Izotopi imajo enako število protonov in različno število nevtronov, zato različno masno število. Kemijske lastnosti so enake.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Zgradba atoma: Z protonov, A − Z nevtronov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A4",
+    "poglavje": "vezi_zgradba_molekul",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "V kateri molekuli je kot med vezmi 120°?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Voda.</span></li><li><span class=\"izbira-crka\">B</span><span>Amonijak.</span></li><li><span class=\"izbira-crka\">C</span><span>Metan.</span></li><li><span class=\"izbira-crka\">D</span><span>Metanal.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Metanal.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">V metanalu, HCHO, ima ogljik tri elektronske skupine (dvojna vez z O in dve vezi s H), zato je molekula trikotna planarna.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Oblika molekul (teorija VSEPR)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A5",
+    "poglavje": "vezi_zgradba_molekul",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj imajo skupnega molekule CO<sub>2</sub>, C<sub>2</sub>H<sub>2</sub> in HCN?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Vse tri molekule so nepolarne.</span></li><li><span class=\"izbira-crka\">B</span><span>Vse tri molekule so linearne oblike.</span></li><li><span class=\"izbira-crka\">C</span><span>V vseh treh molekulah so med atomi tudi ionske vezi.</span></li><li><span class=\"izbira-crka\">D</span><span>Vse tri molekule imajo nevezne elektronske pare.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Vse tri molekule so linearne oblike.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Osrednji atomi imajo po dve elektronski skupini, zato so molekule linearne. HCN je polaren, C<sub>2</sub>H<sub>2</sub> nima neveznih parov.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Oblika molekul (teorija VSEPR)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A6",
+    "poglavje": "anorganska_nomenklatura",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera trditev o kislini in njeni soli je pravilna?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>HCl je klorovodikova kislina, njene soli so klorati(I).</span></li><li><span class=\"izbira-crka\">B</span><span>HClO<sub>3</sub> je klorova(III) kislina, njene soli so klorati(III).</span></li><li><span class=\"izbira-crka\">C</span><span>HNO<sub>2</sub> je dušikova(III) kislina, njene soli so nitridi.</span></li><li><span class=\"izbira-crka\">D</span><span>H<sub>2</sub>SO<sub>4</sub> je žveplova(VI) kislina, njene soli so sulfati(VI).</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; H<sub>2</sub>SO<sub>4</sub> je žveplova(VI) kislina, njene soli so sulfati(VI).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Soli HCl so kloridi, HClO<sub>3</sub> je klorova(V) kislina, soli HNO<sub>2</sub> so nitriti (nitrati(III)).<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Določanje oksidacijskih števil</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A7",
+    "poglavje": "redoks_elektrokemija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "V kateri snovi ima klor najvišje oksidacijsko število?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Ba(ClO<sub>4</sub>)<sub>2</sub></span></li><li><span class=\"izbira-crka\">B</span><span>HCl</span></li><li><span class=\"izbira-crka\">C</span><span>NaClO<sub>2</sub></span></li><li><span class=\"izbira-crka\">D</span><span>ClO<sub>2</sub></span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Ba(ClO<sub>4</sub>)<sub>2</sub>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">ClO<sub>4</sub><sup>−</sup>: x + 4 · (−2) = −1 ⇒ x = +7</div><div class=\"rk-kom\">V HCl je −1, v NaClO<sub>2</sub> +3, v ClO<sub>2</sub> +4.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Določanje oksidacijskih števil</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A8",
+    "poglavje": "halogenirani_kisikove",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera funkcionalna skupina je v dani spojini? (V poli je model s kroglicami: veriga treh ogljikovih atomov, na koncu je kisikov atom z vodikom, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH.)<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Hidrofilna.</span></li><li><span class=\"izbira-crka\">B</span><span>Hidroksilna.</span></li><li><span class=\"izbira-crka\">C</span><span>Karbonilna.</span></li><li><span class=\"izbira-crka\">D</span><span>Etrska.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Hidroksilna.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Skupina –OH na ogljikovem atomu je hidroksilna skupina; spojina je propan-1-ol.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Funkcionalne skupine in razredi organskih spojin</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A9",
+    "poglavje": "biomolekule_pm",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Koliko vodikovih atomov je v molekuli askorbinske kisline? (V poli je skeletna formula: petčlenski lakton z dvojno vezjo C=C, na kateri sta dve skupini –OH, in stranska veriga –CH(OH)–CH<sub>2</sub>OH.)<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>4</span></li><li><span class=\"izbira-crka\">B</span><span>6</span></li><li><span class=\"izbira-crka\">C</span><span>8</span></li><li><span class=\"izbira-crka\">D</span><span>10</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; 8",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></div><div class=\"rk-kom\">Štirje H so v skupinah –OH, ostali štirje so vezani na ogljik (dva na CH<sub>2</sub>, po en na obeh CH).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A10",
+    "poglavje": "halogenirani_kisikove",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera vrsta reakcije je pretvorba pentan-2-ona v pentan-2-ol?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Eliminacija.</span></li><li><span class=\"izbira-crka\">B</span><span>Elektrofilna adicija.</span></li><li><span class=\"izbira-crka\">C</span><span>Redukcija.</span></li><li><span class=\"izbira-crka\">D</span><span>Nukleofilna substitucija.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Redukcija.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Keton sprejme vodik in nastane sekundarni alkohol; ogljiku se oksidacijsko število zniža.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Oksidacija alkoholov in aldehidov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A11",
+    "poglavje": "redoks_elektrokemija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Izberite pravilno trditev za dano enačbo redoks reakcije: Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>1 mol Fe<sub>2</sub>O<sub>3</sub> reagira z 1 mol CO.</span></li><li><span class=\"izbira-crka\">B</span><span>Fe<sub>2</sub>O<sub>3</sub> je oksidant.</span></li><li><span class=\"izbira-crka\">C</span><span>V spojini CO<sub>2</sub> ima ogljik oksidacijsko število +2.</span></li><li><span class=\"izbira-crka\">D</span><span>Ogljiku se oksidacijsko število zniža.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Fe<sub>2</sub>O<sub>3</sub> je oksidant.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">Fe: +3 → 0, C: +2 → +4</div><div class=\"rk-kom\">Železo se reducira, zato je Fe<sub>2</sub>O<sub>3</sub> oksidant.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Oksidacija je oddajanje, redukcija sprejemanje elektronov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A12",
+    "poglavje": "hitrost_ravnotezje",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera sprememba vpliva na ravnotežje pridobivanja amonijaka, če želimo, da nastane večja količina produkta? 3H<sub>2</sub>(g) + N<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g), ΔH<sub>r</sub> < 0<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Znižamo tlak.</span></li><li><span class=\"izbira-crka\">B</span><span>Povišamo temperaturo.</span></li><li><span class=\"izbira-crka\">C</span><span>Dodamo katalizator.</span></li><li><span class=\"izbira-crka\">D</span><span>Iz sistema sproti odstranjujemo amonijak.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Iz sistema sproti odstranjujemo amonijak.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Če odstranjujemo produkt, se ravnotežje premika v desno. Nižji tlak in višja temperatura ga premakneta v levo, katalizator ga ne premakne.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Le Chatelierovo načelo</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A13",
+    "poglavje": "mnozina_stehiometrija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Koliko atomov vodika je v 20 g metana?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>6,02 · 10<sup>23</sup></span></li><li><span class=\"izbira-crka\">B</span><span>6,02 · 10<sup>24</sup></span></li><li><span class=\"izbira-crka\">C</span><span>3,01 · 10<sup>24</sup></span></li><li><span class=\"izbira-crka\">D</span><span>3,01 · 10<sup>22</sup></span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; 3,01 · 10<sup>24</sup>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">n(CH<sub>4</sub>) = <span class=\"ul\"><span>20 g</span><span>16,04 g/mol</span></span> = 1,25 mol</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Množina snovi n = m/M</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\">N(H) = 4 · 1,25 mol · 6,022 · 10<sup>23</sup> mol<sup>−1</sup> = 3,01 · 10<sup>24</sup></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Avogadrova konstanta N = nN<sub>A</sub></span><span class=\"rk-list rk-da\">podatek je v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A14",
+    "poglavje": "racunanje_raztopine",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "V kolikih g vode moramo raztopiti 10 g sladkorja, da dobimo 25 % raztopino?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>30</span></li><li><span class=\"izbira-crka\">B</span><span>40</span></li><li><span class=\"izbira-crka\">C</span><span>25</span></li><li><span class=\"izbira-crka\">D</span><span>50</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; 30",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">m(raztopine) = <span class=\"ul\"><span>10 g</span><span>0,25</span></span> = 40 g</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Masni delež w = m(topljenec)/m(raztopina)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\">m(vode) = 40 g − 10 g = 30 g</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A15",
+    "poglavje": "polimeri_pm",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera trditev je pravilna za dani polimer –[O–CH₂–C₆H₁₀–CH₂–O–CO–C₆H₄–CO]ₙ– (cikloheksanski obroč s skupinama CH<sub>2</sub> na položajih 1,4 in benzenski obroč s skupinama CO na položajih 1,4)?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Polimer nastane z adicijsko polimerizacijo.</span></li><li><span class=\"izbira-crka\">B</span><span>Prikazani polimer uvrščamo med poliestre.</span></li><li><span class=\"izbira-crka\">C</span><span>Eden od monomerov je cikloheksan-1,4-diol.</span></li><li><span class=\"izbira-crka\">D</span><span>Prikazana je struktura najlona.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Prikazani polimer uvrščamo med poliestre.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Monomerne enote povezujejo estrske skupine –CO–O–. Monomera sta cikloheksan-1,4-diildimetanol in benzen-1,4-dikarboksilna kislina; polimer nastane s kondenzacijo.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Kondenzacija in hidroliza (amidna, glikozidna vez)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A16",
+    "poglavje": "kovine_pm",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere elementarne kovine NE dokazujemo s plamenskimi reakcijami?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Ca</span></li><li><span class=\"izbira-crka\">B</span><span>Li</span></li><li><span class=\"izbira-crka\">C</span><span>K</span></li><li><span class=\"izbira-crka\">D</span><span>Mg</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Mg",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Magnezij ne obarva plamena; Ca obarva plamen opečnato rdeče, Li škrlatno rdeče, K vijolično.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A17",
+    "poglavje": "zrak_voda_nekovine",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera od navedenih oblik fosforja NI alotropska modifikacija fosforja?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Beli fosfor.</span></li><li><span class=\"izbira-crka\">B</span><span>Rdeči fosfor.</span></li><li><span class=\"izbira-crka\">C</span><span>Zeleni fosfor.</span></li><li><span class=\"izbira-crka\">D</span><span>Črni fosfor.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Zeleni fosfor.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Fosfor poznamo v beli, rdeči in črni modifikaciji.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A18",
+    "poglavje": "halogenirani_kisikove",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Halogeniranih ogljikovodikov NE pridobimo z reakcijo<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>eliminacije halogenoalkanov.</span></li><li><span class=\"izbira-crka\">B</span><span>radikalske substitucije alkanov.</span></li><li><span class=\"izbira-crka\">C</span><span>elektrofilne adicije alkenov.</span></li><li><span class=\"izbira-crka\">D</span><span>elektrofilne substitucije benzena.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; eliminacije halogenoalkanov.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Pri eliminaciji iz halogenoalkana nastane alken, halogen se odcepi.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Eliminacija (nastanek dvojne vezi)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A19",
+    "poglavje": "zrak_voda_nekovine",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Volumen kapljice vode je konstanten zaradi<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>štirih vodikovih vezi.</span></li><li><span class=\"izbira-crka\">B</span><span>površinske napetosti.</span></li><li><span class=\"izbira-crka\">C</span><span>visoke izparilne toplote.</span></li><li><span class=\"izbira-crka\">D</span><span>nizke molske mase molekule vode.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; površinske napetosti.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Površinska napetost teži k čim manjši površini, zato je kapljica okrogla in drži skupaj.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Medmolekulske sile in vodikove vezi</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A20",
+    "poglavje": "halogenirani_kisikove",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera od navedenih organskih kisikovih spojin ima najvišje vrelišče?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>2-metilpropan-2-ol.</span></li><li><span class=\"izbira-crka\">B</span><span>Butan-2-ol.</span></li><li><span class=\"izbira-crka\">C</span><span>Butan-1-ol.</span></li><li><span class=\"izbira-crka\">D</span><span>Butan-1,4-diol.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Butan-1,4-diol.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Diol ima dve skupini –OH in tvori največ vodikovih vezi med molekulami.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Medmolekulske sile in vodikove vezi</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B1",
+    "poglavje": [
+     "atom_periodni_sistem"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Neki element ima samo en naravni izotop. V jedru tega izotopa je skupaj 197 delcev.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Ugotovite število protonov in nevtronov v jedru tega izotopa. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Koliko lupin zasedajo elektroni v atomu tega elementa v osnovnem stanju? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>1.1.</strong> 79 protonov, 118 nevtronov<br><strong>1.2.</strong> 6",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">A<sub>r</sub> ≈ 197 ⇒ zlato, Z = 79</div><div class=\"rk-kom\">Element z enim izotopom ima relativno atomsko maso skoraj enako masnemu številu.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Zgradba periodnega sistema (skupine, periode)</span><span class=\"rk-list rk-da\">podatek je v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">protoni: 79; nevtroni: 197 − 79 = 118</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Zgradba atoma: Z protonov, A − Z nevtronov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">6 lupin</span></div><div class=\"rk-kom\">Zlato je v 6. periodi.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Elektronska konfiguracija in valenčni elektroni</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div></div>"
+   },
+   {
+    "id": "B2",
+    "poglavje": [
+     "vezi_zgradba_molekul"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Dane so naslednje snovi: CH<sub>3</sub>OH, CO<sub>2</sub>, C, Fe, SiO<sub>2</sub>, I<sub>2</sub>, CsF.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Napišite formulo snovi, ki ima med naštetimi snovmi najnižje vrelišče. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Prikazani model predstavlja alotropno modifikacijo ene izmed danih snovi. Napišite ime te alotropne modifikacije.<p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> model s kroglicami in paličicami: vsak atom je povezan s štirimi sosednjimi atomi v tetraedru, ki se ponavlja v treh smereh.</p> <em>(1 točka)</em></p>",
+    "rezultat": "<strong>2.1.</strong> CO<sub>2</sub><br><strong>2.2.</strong> diamant",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">CO<sub>2</sub></span></div><div class=\"rk-kom\">Nepolarne majhne molekule s šibkimi medmolekulskimi silami; pri sobni temperaturi je plin.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Medmolekulske sile in vodikove vezi</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">diamant</span></div><div class=\"rk-kom\">Vsak ogljikov atom je tetraedrično povezan s štirimi drugimi (kovalentni kristal).<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Vrste kristalov (ionski, kovalentni, molekulski, kovinski)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div></div>"
+   },
+   {
+    "id": "B3",
+    "poglavje": [
+     "halogenirani_kisikove"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Spojino poimenujte ali napišite racionalno / skeletno formulo spojine.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> CH<sub>3</sub>CH<sub>2</sub>–CH(CH<sub>2</sub>CH<sub>3</sub>)–CH(CH<sub>3</sub>)–CH(CH<sub>3</sub>)–COOH · cikloheksanon s skupino –OH na nasprotnem ogljiku obroča (skeletna formula) · metanal · N,N-dimetilanilin <em>(2 točki)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 4-etil-2,3-dimetilheksanojska kislina; 4-hidroksicikloheksanon; HCHO; C<sub>6</sub>H<sub>5</sub>–N(CH<sub>3</sub>)<sub>2</sub>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4-etil-2,3-dimetilheksanojska kislina</span></div><div class=\"rk-kom\">Glavna veriga ima 6 C-atomov, C-1 je karboksilni ogljik.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Poimenovanje po IUPAC</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4-hidroksicikloheksan-1-on (4-hidroksicikloheksanon)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">HCHO</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Funkcionalne skupine in razredi organskih spojin</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C<sub>6</sub>H<sub>5</sub>–N(CH<sub>3</sub>)<sub>2</sub></span></div><div class=\"rk-kom\">Na dušiku anilina sta namesto vodikov dve metilni skupini.</div></div></div>"
+   },
+   {
+    "id": "B4",
+    "poglavje": [
+     "redoks_elektrokemija"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Dana je enačba redoks reakcije: __FeSO<sub>4</sub> + __KMnO<sub>4</sub> + __H<sub>2</sub>SO<sub>4</sub> → __K<sub>2</sub>SO<sub>4</sub> + __MnSO<sub>4</sub> + __Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + __H<sub>2</sub>O</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Uredite enačbo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Kakšne barve je raztopina MnSO<sub>4</sub>? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> 10, 2, 8, 1, 2, 5, 8<br><strong>4.2.</strong> brezbarvna",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Mn: +7 → +2 (sprejme 5 e<sup>−</sup>); Fe: +2 → +3 (odda 1 e<sup>−</sup>)</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Določanje oksidacijskih števil</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\">2 KMnO<sub>4</sub> sprejmeta 10 e<sup>−</sup>, odda jih 10 FeSO<sub>4</sub></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Urejanje enačb: ohranitev atomov in naboja</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10FeSO<sub>4</sub> + 2KMnO<sub>4</sub> + 8H<sub>2</sub>SO<sub>4</sub> → K<sub>2</sub>SO<sub>4</sub> + 2MnSO<sub>4</sub> + 5Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 8H<sub>2</sub>O</span></div><div class=\"rk-kom\">Na koncu uredimo S, H in O.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">brezbarvna (zelo bledo rožnata)</span></div><div class=\"rk-kom\">Zato se pri titraciji vijolična barva permanganata razbarva.</div></div></div>"
+   },
+   {
+    "id": "B5",
+    "poglavje": [
+     "raztopine_pm",
+     "kisline_baze_pm"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Dane imamo naslednje snovi: A NaNO<sub>3</sub>, B AgNO<sub>3</sub>, C K<sub>2</sub>SO<sub>4</sub>, D CH<sub>3</sub>COONa.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Raztopino katere snovi moramo dodati raztopini kalijevega klorida, da bo nastala bela oborina? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Zapišite reakcijo nastanka bele oborine z agregatnimi stanji. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>5.1.</strong> B, AgNO<sub>3</sub><br><strong>5.2.</strong> KCl(aq) + AgNO<sub>3</sub>(aq) → AgCl(s) + KNO<sub>3</sub>(aq)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (AgNO<sub>3</sub>)</span></div><div class=\"rk-kom\">Srebrov klorid je v vodi netopen.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Obarjanje: topne in netopne soli</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">KCl(aq) + AgNO<sub>3</sub>(aq) → AgCl(s) + KNO<sub>3</sub>(aq)</span></div><div class=\"rk-kom\">Ionsko: Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s).</div></div></div>"
+   },
+   {
+    "id": "B6",
+    "poglavje": [
+     "reakcije_energija"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Pri nastanku železovega(III) oksida iz elementov se sprosti 1648,4 kJ toplote.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Napišite in uredite enačbo reakcije. Označite agregatna stanja. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Koliko toplote se sprosti, če nastane 50 g produkta? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> 4Fe(s) + 3O<sub>2</sub>(g) → 2Fe<sub>2</sub>O<sub>3</sub>(s)<br><strong>6.2.</strong> 258,05 kJ",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4Fe(s) + 3O<sub>2</sub>(g) → 2Fe<sub>2</sub>O<sub>3</sub>(s)</span></div><div class=\"rk-kom\">Toplota 1648,4 kJ se sprosti, ko nastaneta 2 mol Fe<sub>2</sub>O<sub>3</sub>.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">n(Fe<sub>2</sub>O<sub>3</sub>) = <span class=\"ul\"><span>50 g</span><span>159,7 g/mol</span></span> = 0,3131 mol</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Množina snovi n = m/M</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Q = <span class=\"ul\"><span>0,3131 mol</span><span>2 mol</span></span> · 1648,4 kJ = 258,05 kJ</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Eksotermna (ΔH < 0) in endotermna (ΔH > 0) reakcija</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div></div>"
+   },
+   {
+    "id": "B7",
+    "poglavje": [
+     "mnozina_stehiometrija"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Dana je urejena enačba reakcije: CS<sub>2</sub> + 3Cl<sub>2</sub> → CCl<sub>4</sub> + S<sub>2</sub>Cl<sub>2</sub></p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Izračunajte število molekul tetraklorometana, ki nastane iz 2,2 mol klora. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Izračunajte prostornino klora, ki ga potrebujemo za nastanek 20 g dižveplovega diklorida pri 45 °C in 101,3 kPa. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> 4,41 · 10<sup>23</sup><br><strong>7.2.</strong> 11,6 L",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">n(CCl<sub>4</sub>) = <span class=\"ul\"><span>2,2 mol</span><span>3</span></span> = 0,733 mol</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Razmerje množin po urejeni enačbi</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">N = 0,733 mol · 6,022 · 10<sup>23</sup> mol<sup>−1</sup> = 4,41 · 10<sup>23</sup></span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Avogadrova konstanta N = nN<sub>A</sub></span><span class=\"rk-list rk-da\">podatek je v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">n(S<sub>2</sub>Cl<sub>2</sub>) = <span class=\"ul\"><span>20 g</span><span>135,0 g/mol</span></span> = 0,148 mol ⇒ n(Cl<sub>2</sub>) = 3 · 0,148 mol = 0,444 mol</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">V = <span class=\"ul\"><span>0,444 mol · 8,314 kPa L/(mol K) · 318,15 K</span><span>101,3 kPa</span></span> = 11,6 L</span></div><div class=\"rk-kom\">Navodila RIC navajajo 11,59 L (razlika je zaradi zaokroževanja).<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Splošna plinska enačba pV = nRT</span><span class=\"rk-list rk-da\">podatek je v prilogi</span></span></div></div></div>"
+   },
+   {
+    "id": "B8",
+    "poglavje": [
+     "mnozina_stehiometrija"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Po enačbi SiO<sub>2</sub> + 3C → SiC + 2CO reagira 15 g SiO<sub>2</sub> in 15 g C.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Kateri reaktant je v presežku in koliko (v gramih) ga je? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Koliko g SiC pri tem nastane? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>8.1.</strong> ogljik, 6 g<br><strong>8.2.</strong> 10 g",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">n(SiO<sub>2</sub>) = <span class=\"ul\"><span>15 g</span><span>60,09 g/mol</span></span> = 0,250 mol; n(C) = <span class=\"ul\"><span>15 g</span><span>12,01 g/mol</span></span> = 1,249 mol</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Množina snovi n = m/M</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\">Za 0,250 mol SiO<sub>2</sub> potrebujemo 3 · 0,250 = 0,749 mol C</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Reaktant v prebitku in omejujoči reaktant</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">presežek C: (1,249 − 0,749) mol · 12,01 g/mol = 6,0 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">m(SiC) = 0,250 mol · 40,10 g/mol = 10,0 g</span></div><div class=\"rk-kom\">Računamo z omejujočim reaktantom SiO<sub>2</sub>.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Razmerje množin po urejeni enačbi</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div></div>"
+   },
+   {
+    "id": "B9",
+    "poglavje": [
+     "kovine_pm"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Rešite nalogo o alkalijskih kovinah.</p><p class=\"pola-vprasanje\"><strong>9.1.</strong> Napisane so trditve. Napišite kombinacijo pravilnih trditev.<br>A Alkalijske kovine najdemo v naravi v elementarnem stanju.<br>B Tališče kalija je višje kakor tališče železa.<br>C Alkalijske kovine so zelo reaktivne, reaktivnost pada po skupini navzdol.<br>D Pri reakciji alkalijskih kovin s kisikom nastanejo ionske spojine.<br>E Alkalijske kovine imajo bazične lastnosti, oksidi alkalijskih kovin pa kisle lastnosti.<br>F Če vodi dodamo kapljico fenolftaleina in košček natrija, se raztopina obarva vijolično. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.2.</strong> Ena od alkalijskih kovin obarva plamen vijolično. Napišite ime ali simbol te kovine. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>9.1.</strong> D, F<br><strong>9.2.</strong> kalij, K",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D, F</span></div><div class=\"rk-kom\">Alkalijske kovine so v naravi samo v spojinah, so mehke z nizkim tališčem, reaktivnost narašča navzdol, njihovi oksidi so bazični. Z vodo nastane hidroksid, fenolftalein se obarva vijolično (rožnato).<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Lastnosti alkalijskih kovin in halogenov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">kalij (K)</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B10",
+    "poglavje": [
+     "biomolekule_pm"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Dano imamo prikazano spojino.</p><svg class=\"mn-slika\" viewBox=\"0 0 200 172\" width=\"200\" style=\"max-width:100%;height:auto\" role=\"img\" aria-label=\"Fischerjeva projekcijska formula aldopentoze\"><title>Fischerjeva projekcijska formula aldopentoze</title><text x=\"90\" y=\"20\" font-size=\"13\" text-anchor=\"middle\" font-family=\"inherit\" fill=\"currentColor\">CHO</text><line x1=\"90\" y1=\"26\" x2=\"90\" y2=\"136\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"52\" y1=\"51\" x2=\"128\" y2=\"51\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"48\" y=\"55.5\" font-size=\"13\" text-anchor=\"end\" font-family=\"inherit\" fill=\"currentColor\">H</text><text x=\"132\" y=\"55.5\" font-size=\"13\" text-anchor=\"start\" font-family=\"inherit\" fill=\"currentColor\">OH</text><line x1=\"52\" y1=\"85\" x2=\"128\" y2=\"85\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"48\" y=\"89.5\" font-size=\"13\" text-anchor=\"end\" font-family=\"inherit\" fill=\"currentColor\">HO</text><text x=\"132\" y=\"89.5\" font-size=\"13\" text-anchor=\"start\" font-family=\"inherit\" fill=\"currentColor\">H</text><line x1=\"52\" y1=\"119\" x2=\"128\" y2=\"119\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"48\" y=\"123.5\" font-size=\"13\" text-anchor=\"end\" font-family=\"inherit\" fill=\"currentColor\">HO</text><text x=\"132\" y=\"123.5\" font-size=\"13\" text-anchor=\"start\" font-family=\"inherit\" fill=\"currentColor\">H</text><text x=\"90\" y=\"154\" font-size=\"13\" text-anchor=\"middle\" font-family=\"inherit\" fill=\"currentColor\">CH₂OH</text></svg><p class=\"pola-vprasanje\"><strong>10.1.</strong> Katera trditev je pravilna?<br>A Spojina je D-glukoza.<br>B Spojina je aldoza in pentasaharid.<br>C Spojina je funkcionalni izomer fruktoze.<br>D Spojina reagira s Fehlingovim reagentom. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>10.2.</strong> Koliko optičnih izomerov lahko tvori dana spojina? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>10.1.</strong> D<br><strong>10.2.</strong> 8",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\">Spojina ima pet C-atomov in aldehidno skupino: je aldopentoza (monosaharid), zato reducira Fehlingov reagent. Fruktoza ima šest C-atomov.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Ogljikovi hidrati, maščobe in beljakovine</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2<sup>3</sup> = 8</span></div><div class=\"rk-kom\">Trije kiralni ogljikovi atomi.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Strukturna izomerija in stereoizomerija</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div></div>"
+   },
+   {
+    "id": "B11",
+    "poglavje": [
+     "hitrost_ravnotezje"
+    ],
+    "tocke": 6,
+    "besedilo": "<p>V zaprti posodi s prostornino 10,0 L imamo 2,0 mol ogljikovega(II) oksida in 4,0 mol vodika. Posodo segrejemo na 900 K in začne nastajati metanol. Ko se vzpostavi ravnotežje, je v zmesi še 80 % začetne množine vodika.</p><p class=\"pola-vprasanje\"><strong>11.1.</strong> Napišite enačbo dane ravnotežne reakcije in označite agregatna stanja. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.2.</strong> Izračunajte ravnotežno množino metanola. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.3.</strong> Izračunajte ravnotežno koncentracijo vodika. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.4.</strong> Zapišite izraz za konstanto ravnotežja in konstanto izračunajte. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>11.5.</strong> Kako povečanje tlaka vpliva na koncentracijo ogljikovega(II) oksida in metanola pri vzpostavljanju novega ravnotežja? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>11.1.</strong> CO(g) + 2H<sub>2</sub>(g) ⇌ CH<sub>3</sub>OH(g)<br><strong>11.2.</strong> 0,4 mol<br><strong>11.3.</strong> 0,32 mol/L<br><strong>11.4.</strong> K<sub>c</sub> = [CH<sub>3</sub>OH]/([CO][H<sub>2</sub>]<sup>2</sup>) = 2,44<br><strong>11.5.</strong> CO se zmanjša, metanol se poveča",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">CO(g) + 2H<sub>2</sub>(g) ⇌ CH<sub>3</sub>OH(g)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">n(H<sub>2</sub>) = 0,80 · 4,0 mol = 3,2 mol; porabi se 0,8 mol H<sub>2</sub></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Razmerje množin po urejeni enačbi</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">n(CH<sub>3</sub>OH) = <span class=\"ul\"><span>0,8 mol</span><span>2</span></span> = 0,4 mol</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">[H<sub>2</sub>] = <span class=\"ul\"><span>3,2 mol</span><span>10,0 L</span></span> = 0,32 mol/L</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Množinska koncentracija c = n/V</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">K<sub>c</sub> = <span class=\"ul\"><span> [CH<sub>3</sub>OH] </span><span> [CO][H<sub>2</sub>]<sup>2</sup> </span></span></span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Konstanta ravnotežja K<sub>c</sub> = [produkti]/[reaktanti] s potencami koeficientov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\">[CO] = <span class=\"ul\"><span>2,0 − 0,4</span><span>10,0</span></span> mol/L = 0,16 mol/L; [CH<sub>3</sub>OH] = 0,04 mol/L</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">K<sub>c</sub> = <span class=\"ul\"><span>0,04</span><span>0,16 · 0,32<sup>2</sup></span></span> = 2,44</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">CO: zmanjša; CH<sub>3</sub>OH: poveča</span></div><div class=\"rk-kom\">Na desni je 1 mol plina, na levi 3 mol; višji tlak premakne ravnotežje v desno.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Le Chatelierovo načelo</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div></div>"
+   },
+   {
+    "id": "B12",
+    "poglavje": [
+     "redoks_elektrokemija"
+    ],
+    "tocke": 6,
+    "besedilo": "<p>Galvanski člen je sestavljen iz cinkovega in srebrovega polčlena. E°(Zn/Zn<sup>2+</sup>) = −0,76 V, E°(Ag/Ag<sup>+</sup>) = 0,80 V.</p><p class=\"pola-vprasanje\"><strong>12.1.</strong> Določite, kateri polčlen se reducira in kateri oksidira. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.2.</strong> Napišite enačbo reakcije na obeh elektrodah. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.3.</strong> Napišite celotno enačbo reakcije v galvanskem členu. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.4.</strong> Katera elektroda se tanjša in katera se debeli? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.5.</strong> Izračunajte standardno napetost galvanskega člena. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.6.</strong> Napišite simbolni zapis galvanskega člena. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>12.1.</strong> Ag se reducira, Zn oksidira<br><strong>12.2.</strong> katoda: Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s); anoda: Zn(s) → Zn<sup>2+</sup>(aq) + 2e<sup>−</sup><br><strong>12.3.</strong> 2Ag<sup>+</sup>(aq) + Zn(s) → 2Ag(s) + Zn<sup>2+</sup>(aq)<br><strong>12.4.</strong> Zn se tanjša, Ag se debeli<br><strong>12.5.</strong> 1,56 V<br><strong>12.6.</strong> Zn | Zn<sup>2</sup>+ || Ag<sup>+</sup> | Ag",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">srebrov polčlen se reducira (katoda), cinkov oksidira (anoda)</span></div><div class=\"rk-kom\">Polčlen z višjim potencialom je katoda.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Galvanski člen: anoda (oksidacija), katoda (redukcija), napetost E = E<sub>katode</sub> − E<sub>anode</sub></span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">katoda: Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">anoda: Zn(s) → Zn<sup>2+</sup>(aq) + 2e<sup>−</sup></span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2Ag<sup>+</sup>(aq) + Zn(s) → 2Ag(s) + Zn<sup>2+</sup>(aq)</span></div><div class=\"rk-kom\">Število elektronov izenačimo z množenjem katodne reakcije z 2.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">cinkova se tanjša, srebrova se debeli</span></div><div class=\"rk-kom\">Cink prehaja v raztopino, srebro se izloča na elektrodi.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">U = E°_katode − E°_anode = 0,80 V − (−0,76 V) = 1,56 V</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Zn | Zn<sup>2+</sup> || Ag<sup>+</sup> | Ag</span></div><div class=\"rk-kom\">Anoda levo, katoda desno, || je solni most.</div></div></div>"
+   },
+   {
+    "id": "B13",
+    "poglavje": [
+     "raztopine_pm",
+     "racunanje_raztopine",
+     "kisline_baze_pm"
+    ],
+    "tocke": 6,
+    "besedilo": "<p>Graf v uradni poli prikazuje topnost snovi (g topljenca / 100 g vode) v odvisnosti od temperature. Približne vrednosti, odčitane z grafa:<table class=\"mn-tabela\"><tr><th>Snov</th><th>0 °C</th><th>20 °C</th><th>60 °C</th><th>100 °C</th></tr><tr><td>KI</td><td>128</td><td>144</td><td>nad 150</td><td>nad 150</td></tr><tr><td>NaNO<sub>3</sub></td><td>73</td><td>88</td><td>124</td><td>nad 150</td></tr><tr><td>KNO<sub>3</sub></td><td>13</td><td>32</td><td>110</td><td>nad 150</td></tr><tr><td>NH<sub>4</sub>Cl</td><td>29</td><td>37</td><td>55</td><td>77</td></tr><tr><td>KCl</td><td>28</td><td>34</td><td>46</td><td>57</td></tr><tr><td>NaCl</td><td>36</td><td>36</td><td>37</td><td>39</td></tr><tr><td>KClO<sub>3</sub></td><td>3</td><td>10</td><td>26</td><td>57</td></tr><tr><td>HCl (plin)</td><td>82</td><td>72</td><td>55</td><td>43</td></tr><tr><td>NH<sub>3</sub> (plin)</td><td>89</td><td>52</td><td>20</td><td>7</td></tr><tr><td>SO<sub>2</sub> (plin)</td><td>23</td><td>11</td><td>4</td><td>2</td></tr></table></p><p class=\"pola-vprasanje\"><strong>13.1.</strong> Koliko odstotna je raztopina kalijevega nitrata(V) pri 60 °C (nasičena)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.2.</strong> Koliko vode potrebujemo, da pri 20 °C raztopimo 23 g kalijevega klorata(V)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.3.</strong> Zapišite enačbo protolitske reakcije amonijaka z vodo in označite agregatna stanja. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.4.</strong> Sol, katere vodna raztopina ima pH manjši od 7, je ___ (ime). Nastane pri nevtralizaciji med ___ (formula kisline) in ___ (formula baze). Sol je pri ___ °C enako topna kakor HCl. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>13.5.</strong> Katere od naštetih trditev so pravilne?<br>A Amonijak je bolje topen kakor žveplov dioksid.<br>B Kalijev jodid je kisla sol.<br>C Natrijev nitrat je bazična, kalijev nitrat pa nevtralna sol.<br>D Temperatura najmanj vpliva na topnost natrijevega klorida.<br>E Amonijak je šibka baza, klorovodikova kislina pa močna kislina. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>13.1.</strong> 52,38 %<br><strong>13.2.</strong> 230 g<br><strong>13.3.</strong> NH<sub>3</sub>(g) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)<br><strong>13.4.</strong> amonijev klorid; HCl; NH<sub>3</sub>; 60<br><strong>13.5.</strong> A, D, E",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Pri 60 °C se raztopi 110 g KNO<sub>3</sub> v 100 g vode.</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Topnost (g snovi na 100 g vode)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">w = <span class=\"ul\"><span>110 g</span><span>210 g</span></span> = 52,38 %</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Masni delež w = m(topljenec)/m(raztopina)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">Topnost KClO<sub>3</sub> pri 20 °C je 10 g / 100 g vode.</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">m(vode) = 23 g · <span class=\"ul\"><span>100 g</span><span>10 g</span></span> = 230 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NH<sub>3</sub>(g) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)</span></div><div class=\"rk-kom\">Amonijak sprejme proton, je šibka baza.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Protolitska reakcija: kislina odda, baza sprejme proton</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">amonijev klorid</span></div><div class=\"rk-kom\">Sol močne kisline in šibke baze hidrolizira kislo.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Kislost in bazičnost raztopin soli</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">HCl in NH<sub>3</sub></span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">60 °C</span></div><div class=\"rk-kom\">Krivulji NH<sub>4</sub>Cl in HCl se sekata pri približno 60 °C.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A, D, E</span></div><div class=\"rk-kom\">KI, NaNO<sub>3</sub> in KNO<sub>3</sub> so soli močnih kislin in močnih baz, zato so nevtralne. Krivulja NaCl je skoraj vodoravna.</div></div></div>"
+   },
+   {
+    "id": "B14",
+    "poglavje": [
+     "halogenirani_kisikove"
+    ],
+    "tocke": 6,
+    "besedilo": "<p>Dana je reakcijska shema: CH<sub>3</sub>–CHCl–CH<sub>3</sub> →(NaOH(aq)) A →(KMnO<sub>4</sub> / H<sup>+</sup>) B →(CN<sup>−</sup> / H<sup>+</sup>) C →(H<sub>2</sub>O / H<sup>+</sup>) D</p><p class=\"pola-vprasanje\"><strong>14.1.</strong> Napišite racionalno formulo spojine A, skeletno formulo spojine B, racionalno formulo spojine C in ime spojine D. <em>(4 točke)</em></p><p class=\"pola-vprasanje\"><strong>14.2.</strong> Določite tip (mehanizem) reakcije nastanka spojine A in spojine B. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>14.1.</strong> A CH<sub>3</sub>CH(OH)CH<sub>3</sub>; B propanon; C (CH<sub>3</sub>)<sub>2</sub>C(OH)CN; D 2-hidroksi-2-metilpropanojska kislina<br><strong>14.2.</strong> A nukleofilna substitucija, B oksidacija",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A: CH<sub>3</sub>–CH(OH)–CH<sub>3</sub> (propan-2-ol)</span></div><div class=\"rk-kom\">Hidroksidni ion zamenja klor.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B: propanon, CH<sub>3</sub>–CO–CH<sub>3</sub> (skeletno: lomljenka z dvojno vezjo na kisik na sredini)</span></div><div class=\"rk-kom\">Sekundarni alkohol se oksidira v keton.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Oksidacija alkoholov in aldehidov</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C: (CH<sub>3</sub>)<sub>2</sub>C(OH)–CN</span></div><div class=\"rk-kom\">Cianidni ion se adira na karbonilno skupino, nastane cianohidrin.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D: 2-hidroksi-2-metilpropanojska kislina, (CH<sub>3</sub>)<sub>2</sub>C(OH)–COOH</span></div><div class=\"rk-kom\">Hidroliza nitrilne skupine da karboksilno skupino.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A: nukleofilna substitucija (S<sub>N</sub>)</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Substitucija (radikalska, nukleofilna, elektrofilna aromatska)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B: oksidacija</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B15",
+    "poglavje": [
+     "biomolekule_pm"
+    ],
+    "tocke": 6,
+    "besedilo": "<p>Napisana je skeletna formula aminokisline valin (Val): (CH<sub>3</sub>)<sub>2</sub>CH–CH(NH<sub>2</sub>)–COOH.</p><p class=\"pola-vprasanje\"><strong>15.1.</strong> Zapišite ime aminokisline valin po nomenklaturi IUPAC. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.2.</strong> Napišite molekulsko formulo valina. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.3.</strong> Izračunajte masni delež kisika v molekuli valina. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.4.</strong> Zapišite racionalno formulo valina v obliki iona dvojčka. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.5.</strong> Dopolnite: Aminokisline se povezujejo s ___ vezjo, ki jo zapišemo s formulo ___. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.6.</strong> Aminokislino valin uvrščamo med<br>A bazične alifatske aminokisline.<br>B kisle alifatske aminokisline.<br>C nevtralne alifatske aminokisline.<br>D nevtralne aromatske aminokisline. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>15.1.</strong> 2-amino-3-metilbutanojska kislina<br><strong>15.2.</strong> C<sub>5</sub>H<sub>11</sub>NO<sub>2</sub><br><strong>15.3.</strong> 27,3 %<br><strong>15.4.</strong> (CH<sub>3</sub>)<sub>2</sub>CH–CH(NH<sub>3</sub><sup>+</sup>)–COO<sup>−</sup><br><strong>15.5.</strong> peptidno; –CONH–<br><strong>15.6.</strong> C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2-amino-3-metilbutanojska kislina</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Poimenovanje po IUPAC</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C<sub>5</sub>H<sub>11</sub>NO<sub>2</sub></span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">M(C<sub>5</sub>H<sub>11</sub>NO<sub>2</sub>) = 5 · 12,01 + 11 · 1,008 + 14,01 + 2 · 16,00 = 117,15 g/mol</div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Molska masa: vsota relativnih atomskih mas (g/mol)</span><span class=\"rk-list rk-da\">podatek je v prilogi</span></span></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">w(O) = <span class=\"ul\"><span>32,00</span><span>117,15</span></span> = 0,273 = 27,3 %</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Masni delež w = m(topljenec)/m(raztopina)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">(CH<sub>3</sub>)<sub>2</sub>CH–CH(NH<sub>3</sub><sup>+</sup>)–COO<sup>−</sup></span></div><div class=\"rk-kom\">Karboksilna skupina odda proton amino skupini.<span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Ogljikovi hidrati, maščobe in beljakovine</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">peptidno (amidno) vezjo, –CO–NH–</span></div><div class=\"rk-kom\"><span class=\"rk-pravilo\"><span class=\"rk-pravilo-ime\">Kondenzacija in hidroliza (amidna, glikozidna vez)</span><span class=\"rk-list rk-ne\">ni v prilogi</span></span></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Stranska veriga je nepolarna alkilna skupina brez dodatnih kislih ali bazičnih skupin.</div></div></div>"
+   }
+  ]
+ },
+ {
   "id": "ric-poklicna_kemija-2025-predmaturitetni-1",
   "predmet": "poklicna_kemija",
   "raven": "enotna",
