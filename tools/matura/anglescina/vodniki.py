@@ -209,6 +209,11 @@ TIPI = {
         "**Postopek**: pred poslušanjem preberi trditve in podčrtaj ključne besede. Pri prvem poslušanju si ob vsakem govorcu zapiši bistvo, pri drugem poveži trditve.",
         "**Zakaj je odgovor pravilen**: razlaga navede, kaj je rekel govorec. Trditve so pogosto parafraze, zato išči pomen, ne istih besed.",
     ],
+    "lmc": [
+        "**Kaj zahteva naloga**: med poslušanjem izbrati pravilen odgovor (A, B, C ali D).",
+        "**Postopek**: pred poslušanjem preberi vprašanja in možnosti ter podčrtaj, v čem se razlikujejo. Pri prvem poslušanju izloči napačne, pri drugem potrdi pravilno.",
+        "**Zakaj je odgovor pravilen**: razlaga navede, kaj je govorec rekel. Napačne možnosti pogosto uporabijo besede s posnetka, a z drugim pomenom.",
+    ],
     "lnote": [
         "**Kaj zahteva naloga**: med poslušanjem kratko odgovoriti na vprašanja (note form).",
         "**Postopek**: pred poslušanjem podčrtaj vprašalnice; med poslušanjem zapiši samo bistvo. Vprašanja si sledijo v vrstnem redu posnetka.",
