@@ -100,6 +100,8 @@ def zgradi(pot):
                     if n.get("besede") == "":  # navodilo brez omejitve števila besed
                         izid["besedilo"] = izid["besedilo"].replace(
                             " Use 1–5 words for each answer. All contracted forms with the exception of can’t count as two words.", "")
+                    elif n.get("besede") == "ONE":  # starejše pole: ena beseda
+                        izid["besedilo"] = izid["besedilo"].replace("Use 1–5 words for each answer.", "Use ONE word only for each gap.")
                     elif n.get("besede"):  # npr. slušno razumevanje VR: 1–3 besede
                         izid["besedilo"] = izid["besedilo"].replace("Use 1–5 words", f"Use {n['besede']} words")
                     naloge.append({"id": f"{d}{stevci[d]}", **izid})
