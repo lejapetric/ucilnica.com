@@ -97,7 +97,10 @@ def zgradi(pot):
                     d = "A" if (st == 1 and n["vrsta"] in ("sa", "sc", "mc", "match", "gaps")) or (st == 2 and not naloge) else "B"
                     stevci[d] = stevci.get(d, 0) + 1
                     izid = ag.izdelaj(n, stevci[d], raven)
-                    if n.get("besede"):  # npr. slušno razumevanje VR: 1–3 besede
+                    if n.get("besede") == "":  # navodilo brez omejitve števila besed
+                        izid["besedilo"] = izid["besedilo"].replace(
+                            " Use 1–5 words for each answer. All contracted forms with the exception of can’t count as two words.", "")
+                    elif n.get("besede"):  # npr. slušno razumevanje VR: 1–3 besede
                         izid["besedilo"] = izid["besedilo"].replace("Use 1–5 words", f"Use {n['besede']} words")
                     naloge.append({"id": f"{d}{stevci[d]}", **izid})
             vsota = sum(n["tocke"] for n in naloge)
