@@ -1,8 +1,10 @@
 // api/controllers/avtentikacija.js
 import crypto from "node:crypto";
+import bcrypt from "bcryptjs";
 import Uporabnik from "../models/uporabnik.js";
 import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
 import { posljiPotrditev } from "../utils/eposta.js";
+import { javniNaslov } from "../utils/seo.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const POTRDITEV_VELJA_MS = 24 * 60 * 60 * 1000;
@@ -16,7 +18,8 @@ export function napakaGesla(geslo) {
   return null;
 }
 
-const javniUrl = (req) => process.env.JAVNI_URL || `${req.protocol}://${req.get("host")}`;
+// Povezava v e-pošti mora kazati na pravo domeno (JAVNI_URL), ne na glavo Host iz zahteve
+const javniUrl = (req) => javniNaslov(req);
 const hash = (zeton) => crypto.createHash("sha256").update(zeton).digest("hex");
 
 // Shrani nov žeton in pošlje e-pošto. Napaka pri pošiljanju (npr. Resend zavrne pošiljatelja)
@@ -73,14 +76,24 @@ const registracija = async (req, res) => {
   res.status(201).json({ email: uporabnik.email, potrditev: true, poslano });
 };
 
-// POST /api/potrdi-email  { zeton }  → potrdi e-naslov in prijavi uporabnika
+// POST /api/potrdi-email  { zeton, geslo }  → potrdi e-naslov in prijavi uporabnika
+// Geslo iz registracije je obvezno: nepotrjen račun lahko kdorkoli znova registrira z istim
+// e-naslovom in svojim geslom. Brez preverjanja gesla bi lastnik e-naslova s klikom na povezavo
+// potrdil račun z geslom napadalca, ta pa bi se nato lahko prijavil vanj.
 const potrdiEmail = async (req, res) => {
-  const { zeton } = req.body ?? {};
+  const { zeton, geslo } = req.body ?? {};
   if (typeof zeton !== "string" || zeton.length < 20 || zeton.length > 100)
     return res.status(400).json({ message: "Povezava ni veljavna." });
-  const uporabnik = await Uporabnik.findOne({ potrditevHash: hash(zeton) }).select("+potrditevVelja");
+  if (typeof geslo !== "string" || !geslo)
+    return res.status(400).json({ message: "Vpiši geslo, ki si ga izbral(a) ob registraciji.", geslo: true });
+  const uporabnik = await Uporabnik.findOne({ potrditevHash: hash(zeton) }).select("+potrditevVelja +gesloHash");
   if (!uporabnik || !(uporabnik.potrditevVelja > new Date()))
     return res.status(400).json({ message: "Povezava ni veljavna ali je potekla. Zahtevaj novo." });
+  if (!(await uporabnik.preveriGeslo(geslo)))
+    return res.status(400).json({
+      message: "Geslo se ne ujema z geslom iz registracije. Če ga ne veš več, se registriraj znova z istim e-naslovom.",
+      geslo: true,
+    });
   uporabnik.emailPotrjen = true;
   uporabnik.potrditevHash = undefined;
   uporabnik.potrditevVelja = undefined;
@@ -100,14 +113,25 @@ const ponovnoPotrditev = async (req, res) => {
   res.status(200).json({ message: "Če račun čaka na potrditev, smo ti poslali novo povezavo." });
 };
 
+// Za neobstoječ e-naslov vseeno preverimo geslo (proti izmišljeni zgoščeni vrednosti), da odgovor
+// traja enako dolgo in iz časa ni mogoče ugotoviti, kateri e-naslovi imajo račun.
+let laznaZgoscena = null;
+const laznoPreverjanje = async (geslo) => {
+  laznaZgoscena ??= await bcrypt.hash(crypto.randomBytes(16).toString("hex"), 12);
+  await bcrypt.compare(geslo, laznaZgoscena);
+  return false;
+};
+
 // POST /api/prijava  { email, geslo }
 const prijava = async (req, res) => {
   const { email, geslo } = req.body ?? {};
-  if (typeof email !== "string" || typeof geslo !== "string")
+  if (typeof email !== "string" || typeof geslo !== "string" || !email.trim() || !geslo)
     return res.status(400).json({ message: "Vpiši e-naslov in geslo." });
-  const uporabnik = await Uporabnik.findOne({ email: email.toLowerCase().trim() }).select("+gesloHash");
-  if (!uporabnik || !(await uporabnik.preveriGeslo(geslo)))
+  if (email.length > 254 || geslo.length > 200)
     return res.status(401).json({ message: "Napačen e-naslov ali geslo." });
+  const uporabnik = await Uporabnik.findOne({ email: email.toLowerCase().trim() }).select("+gesloHash");
+  const pravilno = uporabnik ? await uporabnik.preveriGeslo(geslo) : await laznoPreverjanje(geslo);
+  if (!pravilno) return res.status(401).json({ message: "Napačen e-naslov ali geslo." });
   if (uporabnik.emailPotrjen === false)
     return res.status(403).json({
       message: "E-naslov še ni potrjen. Klikni na povezavo, ki smo ti jo poslali po e-pošti.",

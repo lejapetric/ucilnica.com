@@ -49,7 +49,7 @@ const maturaList = (req, res) => {
 // GET /api/matura/naloge?predmet=matematika&poglavje=diferencialni_racun,integralski_racun&raven=visja
 // Naloge iz vseh pol, ki spadajo v izbrana poglavja (brez poglavja: vse naloge predmeta).
 const maturaNaloge = (req, res) => {
-  const izbrana = req.query.poglavje ? new Set(req.query.poglavje.split(",")) : null;
+  const izbrana = req.query.poglavje ? new Set(String(req.query.poglavje).split(",")) : null;
   const naloge = [];
   for (const pola of filtriraj(razvrscene, req.query)) {
     const odklenjena = lahkoVidiResitve(req.uporabnik, pola, javne);

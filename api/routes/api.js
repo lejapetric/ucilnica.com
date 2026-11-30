@@ -11,26 +11,41 @@ import ctrlIskanje from "../controllers/iskanje.js";
 import ctrlUstni from "../controllers/ustni.js";
 import ctrlPriprava from "../controllers/priprava.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo } from "../middleware/uporabnik.js";
+import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
+
+// Omejitve poskusov: ugibanje gesel, množično ustvarjanje računov in pošiljanje e-pošte.
+// Na IP so meje višje, ker si cel razred na šoli lahko deli en IP naslov.
+const MIN = 60 * 1000;
+const URA = 60 * MIN;
+const prijavaIp = omejitev({ ime: "prijava-ip", najvec: 60, oknoMs: 15 * MIN });
+const prijavaEmail = omejitev({ ime: "prijava-email", najvec: 10, oknoMs: 15 * MIN, kljuc: poEmailu });
+const registracijaIp = omejitev({ ime: "registracija-ip", najvec: 20, oknoMs: URA });
+const registracijaEmail = omejitev({ ime: "registracija-email", najvec: 10, oknoMs: URA, kljuc: poEmailu });
+const potrdiIp = omejitev({ ime: "potrdi-ip", najvec: 30, oknoMs: 15 * MIN });
+const ponovnoIp = omejitev({ ime: "ponovno-ip", najvec: 10, oknoMs: URA });
+const ponovnoEmail = omejitev({ ime: "ponovno-email", najvec: 3, oknoMs: URA, kljuc: poEmailu });
+const gesloUporabnik = omejitev({ ime: "geslo-uporabnik", najvec: 10, oknoMs: 15 * MIN, kljuc: poUporabniku });
+const placilaUporabnik = omejitev({ ime: "placila-uporabnik", najvec: 20, oknoMs: URA, kljuc: poUporabniku });
 
 const router = Router();
 
 router.use(naloziUporabnika);
 
 // UPORABNIKI
-router.post("/registracija", zahtevajBazo, ctrlAvt.registracija);
-router.post("/potrdi-email", zahtevajBazo, ctrlAvt.potrdiEmail);
-router.post("/potrdi-email/ponovno", zahtevajBazo, ctrlAvt.ponovnoPotrditev);
-router.post("/prijava", zahtevajBazo, ctrlAvt.prijava);
+router.post("/registracija", registracijaIp, registracijaEmail, zahtevajBazo, ctrlAvt.registracija);
+router.post("/potrdi-email", potrdiIp, zahtevajBazo, ctrlAvt.potrdiEmail);
+router.post("/potrdi-email/ponovno", ponovnoIp, ponovnoEmail, zahtevajBazo, ctrlAvt.ponovnoPotrditev);
+router.post("/prijava", prijavaIp, prijavaEmail, zahtevajBazo, ctrlAvt.prijava);
 router.post("/odjava", ctrlAvt.odjava);
 router.get("/jaz", zahtevajPrijavo, ctrlAvt.jaz);
 router.patch("/jaz", zahtevajPrijavo, ctrlProfil.posodobi);
-router.post("/jaz/geslo", zahtevajPrijavo, ctrlProfil.spremeniGeslo);
-router.delete("/jaz", zahtevajPrijavo, ctrlProfil.izbrisi);
+router.post("/jaz/geslo", zahtevajPrijavo, gesloUporabnik, ctrlProfil.spremeniGeslo);
+router.delete("/jaz", zahtevajPrijavo, gesloUporabnik, ctrlProfil.izbrisi);
 
 // PLAČILA (webhook je v app.js)
 router.get("/placila/cenik", ctrlPlacila.cenikGet);
-router.post("/placila/checkout", zahtevajBazo, zahtevajPrijavo, ctrlPlacila.checkout);
-router.post("/placila/portal", zahtevajBazo, zahtevajPrijavo, ctrlPlacila.portal);
+router.post("/placila/checkout", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.checkout);
+router.post("/placila/portal", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.portal);
 
 // SNOV
 router.get("/snovi", ctrlSnovi.snoviList);

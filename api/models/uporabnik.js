@@ -20,6 +20,8 @@ const uporabnikSchema = new mongoose.Schema(
     // sha256 žetona iz povezave v e-pošti (sam žeton gre samo v e-pošto)
     potrditevHash: { type: String, select: false, index: { sparse: true } },
     potrditevVelja: { type: Date, select: false },
+    // Poveča se ob spremembi gesla: vse prej izdane prijave (piškotki) prenehajo veljati
+    sejaVerzija: { type: Number, default: 0 },
 
     // Profil
     slika: { type: String, maxlength: 120_000 }, // data:image/jpeg;base64,… (pomanjšana v brskalniku)
@@ -51,6 +53,7 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.potrditevVelja;
         delete ret.obdelanaPlacila;
         delete ret.stripeKupec;
+        delete ret.sejaVerzija;
         delete ret.__v;
         return ret;
       },
