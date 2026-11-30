@@ -270,7 +270,7 @@ ODPRTA = {
 def vrsta_odprte(besedilo):
     """Iz navodila odprte naloge ugane besedilno vrsto (ključ v ODPRTA)."""
     b = besedilo.lower()
-    for kljuc, vzorec in (("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"),
+    for kljuc, vzorec in (("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
                           ("poziv", "poziv"), ("dopis", "dopis")):
