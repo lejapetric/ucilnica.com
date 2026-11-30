@@ -24,6 +24,17 @@
           <span class="page-eyebrow">Račun</span>
           <h1 id="naslov">Potrjujem e-naslov …</h1>
         </header>
+        <form id="obrazec" class="racun-tabla-obrazec" hidden novalidate>
+          <p class="racun-tabla-pod">Za potrditev vpiši geslo, ki si ga izbral(a) ob registraciji.</p>
+          <label class="prijava-polje">
+            <span>Geslo</span>
+            <input name="geslo" type="password" autocomplete="current-password" required maxlength="200">
+          </label>
+          <p id="sporociloObrazca" class="prijava-sporocilo" role="alert"></p>
+          <div class="racun-tabla-gumbi">
+            <button type="submit" id="potrdi" class="btn btn-primary">Potrdi e-naslov</button>
+          </div>
+        </form>
         <section id="napaka" class="prijava-poslano" hidden>
           <p id="sporocilo" class="prijava-sporocilo" role="alert"></p>
           <a href="/prijava.html" class="btn btn-primary">Na prijavo</a>
@@ -36,26 +47,58 @@
 
   <script src="/components/components.js"></script>
   <script>
-    (async () => {
+    (() => {
       // Žeton odstranimo iz naslova, da ne ostane v zgodovini brskalnika
       const zeton = new URLSearchParams(location.search).get("zeton");
       history.replaceState(null, "", location.pathname);
-      const res = zeton
-        ? await fetch("/api/potrdi-email", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ zeton }),
-          }).catch(() => null)
-        : null;
-      if (res?.ok) {
-        location.replace("/");
+      const naslov = document.getElementById("naslov");
+      const form = document.getElementById("obrazec");
+      const sporociloObrazca = document.getElementById("sporociloObrazca");
+
+      function napaka(besedilo) {
+        naslov.textContent = "Potrditev ni uspela";
+        form.hidden = true;
+        document.getElementById("sporocilo").textContent = besedilo;
+        document.getElementById("napaka").hidden = false;
+      }
+
+      if (!zeton) {
+        napaka("Povezava ni veljavna. Prijavi se in zahtevaj novo povezavo.");
         return;
       }
-      const napaka = await res?.json().catch(() => null);
-      document.getElementById("naslov").textContent = "Potrditev ni uspela";
-      document.getElementById("sporocilo").textContent =
-        napaka?.message || "Povezava ni veljavna. Prijavi se in zahtevaj novo povezavo.";
-      document.getElementById("napaka").hidden = false;
+      // Geslo iz registracije: e-naslov potrdi samo tisti, ki je račun ustvaril
+      naslov.textContent = "Potrdi e-naslov";
+      form.hidden = false;
+      form.geslo.focus();
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        sporociloObrazca.textContent = "";
+        if (!form.geslo.value) {
+          sporociloObrazca.textContent = "Vpiši geslo.";
+          return;
+        }
+        const gumb = document.getElementById("potrdi");
+        gumb.disabled = true;
+        const res = await fetch("/api/potrdi-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ zeton, geslo: form.geslo.value }),
+        }).catch(() => null);
+        gumb.disabled = false;
+        if (res?.ok) {
+          location.replace("/");
+          return;
+        }
+        const telo = await res?.json().catch(() => null);
+        // Napačno geslo: lahko poskusi znova; neveljavna povezava: konec
+        if (telo?.geslo || res?.status === 429) {
+          sporociloObrazca.textContent = telo?.message || "Poskusi znova.";
+          form.geslo.select();
+          return;
+        }
+        napaka(telo?.message || "Povezava ni veljavna. Prijavi se in zahtevaj novo povezavo.");
+      });
     })();
   </script>
 </body>

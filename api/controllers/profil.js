@@ -6,7 +6,7 @@ import Ustni from "../models/ustni.js";
 import Priprava from "../models/priprava.js";
 import Branje from "../models/branje.js";
 import { napakaGesla } from "./avtentikacija.js";
-import { pobrisiPrijavo } from "../utils/zeton.js";
+import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
 
 const SLIKA = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const MAX_SLIKA = 120_000;
@@ -78,8 +78,11 @@ const spremeniGeslo = async (req, res) => {
   const napaka = napakaGesla(novo);
   if (napaka) return res.status(400).json({ message: napaka });
   await u.nastaviGeslo(novo);
+  // Odjavi vse ostale naprave (tudi morebitni ukradeni piškotek), ta ostane prijavljena
+  u.sejaVerzija = (u.sejaVerzija ?? 0) + 1;
   await u.save();
-  res.status(200).json({ message: "Geslo je spremenjeno." });
+  nastaviPrijavo(res, u);
+  res.status(200).json({ message: "Geslo je spremenjeno. Na drugih napravah si odjavljen(a)." });
 };
 
 // DELETE /api/jaz  { geslo }  → izbriše račun in napredek

@@ -1,14 +1,20 @@
 // api/middleware/uporabnik.js
 import Uporabnik from "../models/uporabnik.js";
 import { bazaPovezana, razlogBrezBaze } from "../db.js";
-import { preberiZeton } from "../utils/zeton.js";
+import { preberiZeton, verzijaSeje } from "../utils/zeton.js";
 
 // Nastavi req.uporabnik (ali null za gosta) na vsaki API zahtevi
 export async function naloziUporabnika(req, res, next) {
   req.uporabnik = null;
   if (!bazaPovezana()) return next();
-  const id = preberiZeton(req);
-  if (id) req.uporabnik = await Uporabnik.findById(id);
+  const zeton = preberiZeton(req);
+  if (zeton) {
+    const uporabnik = await Uporabnik.findById(zeton.id);
+    // Prijava, izdana pred zadnjo spremembo gesla, ne velja več
+    if (uporabnik && verzijaSeje(uporabnik) === zeton.v) req.uporabnik = uporabnik;
+  }
+  // Odgovori prijavljenemu so osebni: ne sme jih shraniti noben vmesni predpomnilnik
+  if (req.uporabnik || zeton) res.setHeader("Cache-Control", "private, no-store");
   next();
 }
 
