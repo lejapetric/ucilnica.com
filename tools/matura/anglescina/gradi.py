@@ -526,10 +526,10 @@ def izdelaj_pisanje(n, raven, primer=None):
     poglavja = [poglavje]
     if v == "lit":
         dela = [d for d in DELA_SKLOP if d in n["delo"]]
-        assert dela, f"neznano delo: {n['delo']}"
-        poglavje, snov_naslov = "knjizevna_dela", "Književna dela: " + " in ".join(dela)
-        sklop = 8 if len(dela) > 1 else DELA_SKLOP[dela[0]]
-        poglavja = [poglavje, "daljsi_pisni_sestavek"]
+        if dela:  # delo, ki ni več predpisano (starejše pole), ostane le pod daljšim pisnim sestavkom
+            poglavje, snov_naslov = "knjizevna_dela", "Književna dela: " + " in ".join(dela)
+            sklop = 8 if len(dela) > 1 else DELA_SKLOP[dela[0]]
+            poglavja = [poglavje, "daljsi_pisni_sestavek"]
     return {
         "oznaka": oznaka,
         "poglavje": poglavja,

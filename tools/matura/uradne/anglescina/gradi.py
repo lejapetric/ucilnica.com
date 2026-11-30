@@ -106,6 +106,9 @@ def zgradi(pot):
                         izid["besedilo"] = izid["besedilo"].replace("Use 1–5 words", f"Use {n['besede']} words")
                     naloge.append({"id": f"{d}{stevci[d]}", **izid})
             vsota = sum(n["tocke"] for n in naloge)
+            # Nalogo, ki jo je RIC iz objavljene pole odstranil zaradi avtorskih pravic, izpustimo, a jo štejemo v točke pole.
+            odstranjeno = ns.get("ODSTRANJENO", {}).get((kljuc, st), [])
+            vsota += sum(t for _, t in odstranjeno)
             pricakovano = ns.get("TOCKE", {}).get((kljuc, st))
             assert pricakovano is None or vsota == pricakovano, f"{pot} {kljuc} pola {st}: {vsota} točk namesto {pricakovano}"
             if st == 1:
@@ -129,7 +132,9 @@ def zgradi(pot):
                 "pdf": ric.get(kljuc, {}).get(st), "ocenjevanje": ric.get("ocenjevanje"),
                 "vir": VIR.format(opis=f"{opis_roka}, izpitna pola {st}")
                        + (" Izhodiščnih besedil ne objavljamo; so v uradni poli." if st == 1 else "")
-                       + (" Posnetkov RIC ne objavlja." if st == 2 else ""),
+                       + (" Posnetkov RIC ne objavlja." if st == 2 else "")
+                       + "".join(f" Naloge »{ime}« ({t} točk) ni v objavljeni poli, ker jo je RIC odstranil zaradi avtorskih pravic."
+                                 for ime, t in odstranjeno),
                 "deli": deli,
                 "naloge": naloge,
             })
