@@ -80,6 +80,11 @@ def GAPS(naslov, besedilo, deli, odgovori, primer, vrsta="sentence parts", odvec
                    odvecnih=odvecnih)
 
 
+def MCGF(naslov, besedilo, postavke, primer):
+    """Izbirni tip pri rabi jezika: za vsako vrzel štiri možnosti; postavka (možnosti, črka, razlaga)."""
+    return _naloga("mcgf", naslov=naslov, besedilo=besedilo, postavke=postavke, primer=primer)
+
+
 def GF(naslov, besedilo, odgovori, vrsta="gf", podnaslov=""):
     return _naloga(vrsta, naslov=naslov, besedilo=besedilo, odgovori=odgovori, podnaslov=podnaslov)
 
@@ -122,12 +127,12 @@ def LIT(navodilo, delo, besede, koraki, rezultat):
 
 
 GRADNIKI = {k: v for k, v in globals().items() if k in
-            ("SA", "SC", "MC", "MATCH", "GAPS", "GF", "REC", "TF", "LSC", "LNOTE", "LMATCH", "LMC", "PIS", "ESEJ", "LIT")}
+            ("SA", "SC", "MC", "MCGF", "MATCH", "GAPS", "GF", "REC", "TF", "LSC", "LNOTE", "LMATCH", "LMC", "PIS", "ESEJ", "LIT")}
 
 # ---------------------------------------------------------------- izris
 NASLOVI = {
     "sa": "Short answers", "sc": "Sentence completion", "mc": "Multiple choice questions",
-    "match": "Matching", "gf": "Gap fill", "wf": "Gap fill (word formation)", "vb": "Gap fill (verbs)",
+    "match": "Matching", "mcgf": "Multiple choice", "gf": "Gap fill", "wf": "Gap fill (word formation)", "vb": "Gap fill (verbs)",
     "tf": "True or false", "lsc": "Sentence completion", "lnote": "Short answers", "lmatch": "Matching", "lmc": "Multiple choice questions",
 }
 SNOVI = {
@@ -137,6 +142,7 @@ SNOVI = {
     "match": ("bralno_razumevanje", 4, "Bralno razumevanje: povezovanje"),
     "gaps": ("bralno_razumevanje", 4, "Bralno razumevanje: vstavljanje"),
     "gf": ("cleni_predlogi_odvisniki", 1, "Členi, predlogi in odvisniki"),
+    "mcgf": ("cleni_predlogi_odvisniki", 1, "Členi, predlogi in odvisniki"),
     "wf": ("besedotvorje", 1, "Besedotvorje: pripone in besedne vrste"),
     "vb": ("glagolski_casi", 1, "Glagolski časi"),
     "tf": ("slusno_razumevanje", 2, "Slušno razumevanje: tipi nalog"),
@@ -154,9 +160,10 @@ DELA_SKLOP = {"An Ideal Husband": 2, "Animal Farm": 3, "Lord of the Flies": 4, "
 # Naloge, ki preverjajo tudi druga poglavja (prikaz na straneh po snovi)
 DODATNA = {
     "gf": ["glagolski_casi", "modalni_glagoli"],
+    "mcgf": ["besedotvorje", "glagolski_casi"],
     "vb": ["trpnik_porocani_govor", "modalni_glagoli", "pogojniki"],
 }
-TOCNO = {"mc", "match", "gaps", "gf", "wf", "vb", "tf", "lmatch", "lmc"}
+TOCNO = {"mcgf", "mc", "match", "gaps", "gf", "wf", "vb", "tf", "lmatch", "lmc"}
 
 
 def besedilo_bralno(naslov, besedilo):
@@ -374,6 +381,17 @@ def izdelaj(n, st, raven, dod=None):
         odv = n.get("odvecnih", 2)
         assert len(n["deli"]) == len(odgovori) + odv + 1, f"{n['naslov']}: delov mora biti za {odv} več (+ primer)"
         assert len(set(odgovori + [n["primer"]])) == len(odgovori) + 1, f"{n['naslov']}: ponovljena črka"
+    elif v == "mcgf":
+        zgoraj.append(navodilo("For each gap, choose the answer (A, B, C or D) which fits according to the text. There is an example at the beginning: Gap 0."))
+        zgoraj.append(besedilo_bralno(n["naslov"], n["besedilo"]))
+        moz = lambda m: "".join(f'<span class="ang-moznost"><b>{c}</b> {oblikuj(t)}</span>' for c, t in zip("ABCD", m))
+        pr = n["primer"]
+        li = [f'<li class="ang-primer"><span class="ang-st">0.</span><span>{moz(pr[0])}<br><em class="ang-primer-odg">Answer: {pr[1]}</em></span></li>']
+        for i, (m, c, r) in enumerate(n["postavke"], 1):
+            li.append(f'<li><span class="ang-st">{i}.</span><span>{moz(m)}</span></li>')
+            odgovori.append(c)
+            razlage.append(r)
+        zgoraj.append(f'<ol class="ang-vprasanja ang-mc">{"".join(li)}</ol>')
     elif v in ("gf", "wf", "vb"):
         if v == "gf":
             zgoraj.append(navodilo("Read the text below and write the missing words in the spaces provided. There is one word missing in each gap. "

@@ -176,6 +176,11 @@ TIPI = {
         "**Zakaj je odgovor pravilen**: pravilen del se slovnično nadaljuje (npr. za samostalnikom kraja sledi »where …«, za »so« pa »that …«) in pomensko poveže misel pred vrzeljo in za njo.",
         "**Preverjanje**: ko vstaviš vse dele, preberi celo besedilo; ostala dva dela ne smeta pasati nikamor.",
     ],
+    "mcgf": [
+        "**Kaj zahteva naloga**: za vsako vrzel v besedilu izbrati eno od štirih možnosti (A, B, C ali D).",
+        "**Postopek**: preberi celo poved okoli vrzeli. Ugotovi, katera besedna vrsta manjka, nato izloči možnosti, ki se slovnično ali pomensko ne ujemajo (predlog, ustaljena zveza, oblika glagola).",
+        "**Zakaj je odgovor pravilen**: razlaga pove slovnično pravilo ali ustaljeno zvezo, ki izloči ostale tri možnosti.",
+    ],
     "gf": [
         "**Kaj zahteva naloga**: v vsako vrzel napisati **eno** besedo. Navadno manjkajo slovnične besede: členi (a, the), predlogi (in, on, at), vezniki (although, because), oziralni zaimki (who, which, that), pomožni glagoli (have, is, did), primerjave (as, than).",
         "**Postopek**: preberi celo poved; ugotovi, katera **besedna vrsta** manjka. Nato preveri ustaljene zveze (depend **on**, used **to**, as … **as**).",
