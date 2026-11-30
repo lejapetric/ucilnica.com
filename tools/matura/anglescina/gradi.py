@@ -75,8 +75,9 @@ def MATCH(naslov, uvod, odstavki_, postavke, primeri):
     return _naloga("match", naslov=naslov, uvod=uvod, odstavki=odstavki_, postavke=postavke, primeri=primeri)
 
 
-def GAPS(naslov, besedilo, deli, odgovori, primer, vrsta="sentence parts"):
-    return _naloga("gaps", naslov=naslov, besedilo=besedilo, deli=deli, odgovori=odgovori, primer=primer, oblika=vrsta)
+def GAPS(naslov, besedilo, deli, odgovori, primer, vrsta="sentence parts", odvecnih=2):
+    return _naloga("gaps", naslov=naslov, besedilo=besedilo, deli=deli, odgovori=odgovori, primer=primer, oblika=vrsta,
+                   odvecnih=odvecnih)
 
 
 def GF(naslov, besedilo, odgovori, vrsta="gf", podnaslov=""):
@@ -356,7 +357,7 @@ def izdelaj(n, st, raven, dod=None):
         kaj = "sentence parts" if n["oblika"] == "sentence parts" else "sentences"
         ena = "sentence part" if kaj == "sentence parts" else "sentence"
         zgoraj.append(navodilo(f"Read the text and choose from the {kaj} below the one that fits each gap. Each {ena} can be used only once. "
-                               f"There are two extra {kaj} which you do not need to use. There is an example at the beginning: Gap 0 ({n['primer']})."))
+                               f"There {'is one extra ' + ena if n.get('odvecnih', 2) == 1 else 'are two extra ' + kaj} which you do not need to use. There is an example at the beginning: Gap 0 ({n['primer']})."))
         zgoraj.append(besedilo_bralno(n["naslov"], n["besedilo"]))
         li = "".join(f'<li><span class="ang-crka">{c}</span><span>{oblikuj(t)}</span></li>' for c, t in n["deli"].items())
         zgoraj.append(f'<ol class="ang-deli">{li}</ol>')
@@ -365,7 +366,8 @@ def izdelaj(n, st, raven, dod=None):
             razlage.append(r)
         stevilo_vrzeli = len(re.findall(r"\[(\d+)\]", n["besedilo"])) - 1
         assert stevilo_vrzeli == len(odgovori), f"{n['naslov']}: {stevilo_vrzeli} vrzeli, {len(odgovori)} odgovorov"
-        assert len(n["deli"]) == len(odgovori) + 3, f"{n['naslov']}: delov mora biti za 2 več (+ primer)"
+        odv = n.get("odvecnih", 2)
+        assert len(n["deli"]) == len(odgovori) + odv + 1, f"{n['naslov']}: delov mora biti za {odv} več (+ primer)"
         assert len(set(odgovori + [n["primer"]])) == len(odgovori) + 1, f"{n['naslov']}: ponovljena črka"
     elif v in ("gf", "wf", "vb"):
         if v == "gf":
