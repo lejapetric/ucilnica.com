@@ -115,11 +115,11 @@ OR = {
     2: [
         TF(SARWER, [
             ("To Jeff, games reflect the real world.", "T", "Igre so svet v malem."),
-            ("Jeff started playing chess late in his life.", "F", "Začel je kot majhen otrok."),
-            ("Jeff's father initiated his love for chess.", "F", "Oče ga ni prvi navdušil za šah."),
+            ("Jeff started playing chess late in his life.", "F", "Začel je pri približno štirih letih."),
+            ("Jeff's father initiated his love for chess.", "F", "Pravila ga je naučila sestra."),
             ("Jeff's family surroundings were ideal for the future chess player.", "T", "Okolje doma je bilo idealno."),
-            ("To be excellent at chess, you need to be a classical musician.", "F", "Glasba in šah uporabljata isti del možganov, a glasbenik ni pogoj."),
-            ("Jeff's father chose his children's professions early in their lives.", "F", "Oče ju je oblikoval v čudežna otroka, ne izbral poklica."),
+            ("To be excellent at chess, you need to be a classical musician.", "F", "Glasba in šah uporabljata podoben del uma, a glasbenik ni pogoj."),
+            ("Jeff's father chose his children's professions early in their lives.", "F", "Oče je želel, da bi bila čudežna otroka v čemer koli; poklica ni izbral."),
             ("Jeff would play chess with several people simultaneously.", "T", "Kot otrok je igral s 40 odraslimi hkrati."),
         ], ("Jeff likes playing various games.", "T")),
         LNOTE(ALLEN_KING, JILL_POSTAVKE, JILL_PRIMER),
