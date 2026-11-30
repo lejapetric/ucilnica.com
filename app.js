@@ -2,11 +2,13 @@
 // Express aplikacija brez zagona strežnika (zažene jo server.js, testi jo uvozijo).
 import express from "express";
 import compression from "compression";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import apiRouter from "./api/routes/api.js";
 import ctrlPlacila from "./api/controllers/placila.js";
 import errorHandler from "./api/middleware/error-handler.js";
+import { javniNaslov, kanonicnaPot, naslovnicaHtml, robotsTxt, sitemapXml, straniZaZemljevid } from "./api/utils/seo.js";
 
 const isProduction = process.env.NODE_ENV === "production";
 const publicDir = fileURLToPath(new URL("./public", import.meta.url));
@@ -25,6 +27,21 @@ app.post("/api/placila/webhook", express.raw({ type: "application/json" }), ctrl
 // 200 kB: profilna slika (pomanjšana v brskalniku) pride kot data URL
 app.use("/api", express.json({ limit: "200kb" }), apiRouter);
 
+// Za iskalnike: robots.txt, sitemap.xml (vse javne strani, preberejo se ob zagonu) in naslovnica
+// z absolutnimi naslovi (kanonični naslov, Open Graph, strukturirani podatki). Domena je iz JAVNI_URL.
+const straniZemljevida = straniZaZemljevid(publicDir);
+const naslovnica = readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain").send(robotsTxt(javniNaslov(req)));
+});
+app.get("/sitemap.xml", (req, res) => {
+  res.type("application/xml").send(sitemapXml(javniNaslov(req), straniZemljevida));
+});
+app.get(["/", "/index.html"], (req, res) => {
+  res.setHeader("Cache-Control", "no-cache");
+  res.type("html").send(naslovnicaHtml(naslovnica, javniNaslov(req)));
+});
+
 // Statične datoteke iz public/. Strani, skripte, slogi in podatki (HTML, JS, CSS, JSON) se
 // spreminjajo z vsako objavo, zato jih brskalnik vsakič preveri (no-cache z ETag, 304, če se niso
 // spremenili). Sicer bi po objavi še en dan kazal star meni in stare skripte. Slike in pisave
@@ -34,6 +51,12 @@ app.use(express.static(publicDir, {
   maxAge: isProduction ? "1d" : 0,
   setHeaders(res, pot) {
     if (VEDNO_PREVERI.test(pot)) res.setHeader("Cache-Control", "no-cache");
+    // Kanonični naslov strani (Google ga upošteva tudi v glavi odgovora): ena različica brez ?…
+    // (deli strani v components/ niso strani, zato jih izpusti)
+    const { req } = res;
+    if (pot.endsWith(".html") && !req.path.startsWith("/components/")) {
+      res.setHeader("Link", `<${javniNaslov(req) + encodeURI(kanonicnaPot(decodeURIComponent(req.path)))}>; rel="canonical"`);
+    }
   },
 }));
 
