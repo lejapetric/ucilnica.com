@@ -1,10 +1,11 @@
 // api/controllers/placila.js
 import Uporabnik from "../models/uporabnik.js";
+import { javniNaslov } from "../utils/seo.js";
 import {
   stripeKlient, cenaId, paketZaCeno, podaljsaj, kasnejsi, OBDOBJA, PLACLJIVI_PAKETI,
 } from "../utils/placila.js";
 
-const javniUrl = (req) => process.env.JAVNI_URL || `${req.protocol}://${req.get("host")}`;
+const javniUrl = (req) => javniNaslov(req);
 
 function zahtevajStripe(res) {
   const stripe = stripeKlient();
