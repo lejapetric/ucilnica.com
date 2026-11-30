@@ -444,7 +444,7 @@ def izdelaj(n, st, raven, dod=None):
         elif v == "tf":
             zgoraj.append(navodilo("As you listen to the recording, decide whether the following statements are true (T) or false (F)."))
             li = [f'<li class="ang-primer"><span class="ang-st">0.</span><span>{oblikuj(n["primer"][0])} '
-                  f'<em class="ang-primer-odg">({n["primer"][1]})</em></span></li>']
+                  f'<em class="ang-primer-odg">({n["primer"][1]})</em></span></li>'] if n["primer"] else []
             for i, (q, o, r) in enumerate(n["postavke"], 1):
                 li.append(f'<li><span class="ang-st">{i}.</span><span>{oblikuj(q)} <span class="ang-tf">T / F</span></span></li>')
                 odgovori.append(o)
