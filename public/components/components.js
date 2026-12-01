@@ -1275,9 +1275,35 @@ function initPrikazGesla(koren = document) {
 }
 
 // ============================================================
+// OBISK: strežniku sporoči, da je stran res prikazana (za štetje obiskovalcev na admin strani).
+// Roboti JavaScripta navadno ne izvedejo, avtomatizirani brskalniki (navigator.webdriver) se ne štejejo.
+// Pošlje se samo pot strani in od kod je obiskovalec prišel (brez piškotkov).
+// ============================================================
+function sporociObisk() {
+  if (navigator.webdriver) return;
+  const poslji = () => {
+    const telo = JSON.stringify({ pot: location.pathname, vir: document.referrer || "" });
+    const blob = new Blob([telo], { type: "application/json" });
+    if (!navigator.sendBeacon?.("/api/obisk", blob))
+      fetch("/api/obisk", { method: "POST", headers: { "Content-Type": "application/json" }, body: telo, keepalive: true }).catch(() => {});
+  };
+  // Stran, ki jo brskalnik naloži vnaprej ali v ozadju, se šteje šele, ko jo obiskovalec res odpre
+  if (document.visibilityState === "visible") poslji();
+  else {
+    const ob = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", ob);
+      poslji();
+    };
+    document.addEventListener("visibilitychange", ob);
+  }
+}
+
+// ============================================================
 // ZAGON
 // ============================================================
 async function init() {
+  sporociObisk();
   const kazalo = pripraviKazaloStrani();
   loadMathJax();
   initPosterji();

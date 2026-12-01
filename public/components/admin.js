@@ -67,6 +67,21 @@
     return sez.map(([besedilo, vrsta]) => el("span", { className: `admin-oznaka admin-oznaka--${vrsta}` }, besedilo));
   }
 
+  // Država po slovensko ("SI" → "Slovenija")
+  const imenaDrzav = (() => {
+    try {
+      return new Intl.DisplayNames(["sl"], { type: "region" });
+    } catch {
+      return null;
+    }
+  })();
+  const drzava = (k) => (k ? (imenaDrzav?.of(k) ?? k) : "");
+  const lokacijaBesedilo = (z) => [z.mesto, drzava(z.drzava)].filter(Boolean).join(", ") || "neznano";
+  const NAPRAVE = { racunalnik: "računalnik", telefon: "telefon", tablica: "tablica" };
+  const napravaBesedilo = (z) => [z.brskalnik, z.sistem, NAPRAVE[z.naprava]].filter((x) => x && x !== "drugo").join(" · ") || "—";
+  const casBesedilo = (d) => new Date(d).toLocaleString("sl-SI", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+  const NAZIVI_DOGODKOV = { ogled: "Ogled", prijava: "Prijava", registracija: "Registracija" };
+
   // ============================================================
   // STATISTIKA
   // ============================================================
@@ -82,6 +97,7 @@
     $("statDan").textContent = datum(s.danes.dan);
     $("ploscice").replaceChildren(
       ploscica("Obiskovalci danes", stevilo(s.danes.obiskovalci), `${stevilo(s.danes.ogledi)} odprtih strani`),
+      ploscica("Roboti danes", stevilo(s.danes.roboti), "brez JavaScripta, niso šteti med obiskovalce"),
       ploscica("Prijavljeni danes", stevilo(u.aktivniDanes), `${stevilo(s.danes.registracije)} novih registracij`),
       ploscica("Obiskovalci, 7 dni", stevilo(s.zadnjih7.obiskovalci), `${stevilo(s.zadnjih7.ogledi)} odprtih strani`),
       ploscica("Vsi uporabniki", stevilo(u.skupaj), `${stevilo(u.potrjeni)} potrjenih, ${stevilo(u.nepotrjeni)} nepotrjenih`),
@@ -120,6 +136,115 @@
         el("tr", {}, el("td", {}, datum(d.dan)), el("td", {}, stevilo(d.obiskovalci)), el("td", {}, stevilo(d.prijavljeni)), el("td", {}, stevilo(d.ogledi)), el("td", {}, stevilo(d.registracije)))))
     );
   }
+
+
+  // ============================================================
+  // OD KOD SO OBISKOVALCI (povzetek)
+  // ============================================================
+  function seznamIzvora(naslov, vrstice, besedilo) {
+    return el("div", { className: "admin-izvor-stolpec" },
+      el("h3", {}, naslov),
+      vrstice?.length
+        ? el("ol", {}, vrstice.map((v) =>
+            el("li", {}, el("span", { className: "admin-izvor-ime" }, besedilo(v.kljuc)),
+              el("span", { className: "admin-izvor-st", title: `${stevilo(v.obiskovalci)} obiskovalcev, ${stevilo(v.ogledi)} ogledov` }, stevilo(v.obiskovalci)))))
+        : el("p", { className: "admin-prazno" }, "Še ni podatkov."));
+  }
+
+  async function naloziIzvor() {
+    const dni = document.querySelector('input[name="obdobje"]:checked')?.value ?? "1";
+    const p = await api("GET", `/ogledi/povzetek?dni=${dni}`);
+    $("izvor").replaceChildren(
+      seznamIzvora("Prišli iz", p.viri, (k) => k || "neposredno (vpisan naslov, zaznamek)"),
+      seznamIzvora("Mesta", p.mesta, (k) => {
+        const [mesto, d] = String(k).split("|");
+        return [mesto, drzava(d)].filter(Boolean).join(", ") || "neznano";
+      }),
+      seznamIzvora("Države", p.drzave, (k) => drzava(k) || "neznano"),
+      seznamIzvora("Strani", p.strani, (k) => k || "—"),
+      seznamIzvora("Naprave", p.naprave, (k) => NAPRAVE[k] ?? k ?? "—"),
+      seznamIzvora("Brskalniki", p.brskalniki, (k) => k || "—"),
+      seznamIzvora("IP z največ obiskovalci", p.ip, (k) => k || "—")
+    );
+  }
+  document.querySelectorAll('input[name="obdobje"]').forEach((r) => r.addEventListener("change", () => naloziIzvor().catch(prikaziNapako)));
+
+  // ============================================================
+  // DNEVNIK OBISKOV
+  // ============================================================
+  const obiskiFilter = $("obiskiFilter");
+  const obiskiStanje = { stran: 1, strani: 1, uporabnik: "", obiskovalec: "", opis: "" };
+
+  async function naloziObiske() {
+    const q = new URLSearchParams({
+      dogodek: obiskiFilter.dogodek.value,
+      kdo: obiskiFilter.kdo.value,
+      ip: obiskiFilter.ip.value.trim(),
+      uporabnik: obiskiStanje.uporabnik,
+      obiskovalec: obiskiStanje.obiskovalec,
+      stran: obiskiStanje.stran,
+    });
+    const d = await api("GET", `/ogledi?${q}`);
+    obiskiStanje.strani = d.strani;
+    $("obiskiSkupaj").textContent = `(${stevilo(d.skupaj)}${obiskiStanje.opis ? `, ${obiskiStanje.opis}` : ""})`;
+    $("obiskiStran").textContent = `Stran ${d.stran} od ${d.strani}`;
+    $("obiskiPrejsnja").disabled = d.stran <= 1;
+    $("obiskiNaslednja").disabled = d.stran >= d.strani;
+    $("obiskiPonastavi").hidden = !(obiskiStanje.uporabnik || obiskiStanje.obiskovalec || obiskiFilter.ip.value.trim());
+    $("obiski").replaceChildren(
+      ...(d.zapisi.length
+        ? d.zapisi.map((z) => {
+            const kdo = z.oseba
+              ? el("button", { type: "button", className: "admin-povezava", dataset: { uporabnik: z.oseba.id, opis: z.oseba.ime } }, z.oseba.ime || z.oseba.email)
+              : el("button", { type: "button", className: "admin-povezava admin-povezava--tiho", dataset: { obiskovalec: z.obiskovalec ?? "", opis: "en gost" }, title: "Obiski tega gosta danes" }, `gost ${String(z.obiskovalec ?? "").slice(2, 7)}`);
+            const kaj = z.dogodek === "ogled"
+              ? el("span", { className: "admin-pot", title: z.pot ?? "" }, z.pot ?? "—")
+              : el("span", { className: `admin-oznaka admin-oznaka--${z.dogodek === "prijava" ? "paket" : "ok"}` }, NAZIVI_DOGODKOV[z.dogodek]);
+            return el("tr", {},
+              el("td", { className: "admin-cas" }, casBesedilo(z.cas)),
+              el("td", {}, kdo),
+              el("td", {}, kaj),
+              el("td", {}, lokacijaBesedilo(z)),
+              el("td", {}, napravaBesedilo(z)),
+              el("td", { className: "admin-email", title: z.vir ?? "" }, z.vir ?? (z.dogodek === "ogled" ? "neposredno" : "")),
+              el("td", {}, z.ip ? el("button", { type: "button", className: "admin-povezava admin-povezava--tiho", dataset: { ip: z.ip } }, z.ip) : "—"));
+          })
+        : [el("tr", {}, el("td", { colSpan: 7, className: "admin-prazno" }, "Ni obiskov."))])
+    );
+  }
+
+  const ponovnoObiske = () => {
+    obiskiStanje.stran = 1;
+    naloziObiske().catch(prikaziNapako);
+  };
+  let zakasnitevObiskov;
+  obiskiFilter.addEventListener("input", () => {
+    clearTimeout(zakasnitevObiskov);
+    zakasnitevObiskov = setTimeout(ponovnoObiske, 300);
+  });
+  obiskiFilter.addEventListener("submit", (e) => e.preventDefault());
+  $("obiskiPrejsnja").addEventListener("click", () => {
+    obiskiStanje.stran = Math.max(1, obiskiStanje.stran - 1);
+    naloziObiske().catch(prikaziNapako);
+  });
+  $("obiskiNaslednja").addEventListener("click", () => {
+    obiskiStanje.stran = Math.min(obiskiStanje.strani, obiskiStanje.stran + 1);
+    naloziObiske().catch(prikaziNapako);
+  });
+  function filtrirajObiske({ uporabnik = "", obiskovalec = "", ip = "", opis = "" }) {
+    Object.assign(obiskiStanje, { uporabnik, obiskovalec, opis });
+    obiskiFilter.ip.value = ip;
+    ponovnoObiske();
+    $("obiskiNaslov").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("obiski").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.ip) filtrirajObiske({ ip: b.dataset.ip });
+    else if (b.dataset.uporabnik) filtrirajObiske({ uporabnik: b.dataset.uporabnik, opis: b.dataset.opis });
+    else if (b.dataset.obiskovalec) filtrirajObiske({ obiskovalec: b.dataset.obiskovalec, opis: b.dataset.opis });
+  });
+  $("obiskiPonastavi").addEventListener("click", () => filtrirajObiske({}));
 
   // ============================================================
   // SEZNAM UPORABNIKOV
@@ -212,6 +337,17 @@
     ];
     if (u.blokiran) vrstice.push(["Blokiran", `${datum(u.blokiranOb)}${u.blokiranRazlog ? `: ${u.blokiranRazlog}` : ""}`]);
     $("oknoDejavnost").replaceChildren(...vrstice.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
+    if (u.prijave) {
+      $("oknoPrijave").hidden = false;
+      $("oknoPrijaveSeznam").replaceChildren(
+        ...(u.prijave.length
+          ? u.prijave.map((p) =>
+              el("li", {},
+                el("strong", {}, casBesedilo(p.cas)),
+                ` ${p.dogodek === "registracija" ? "(potrditev registracije) " : ""}· ${lokacijaBesedilo(p)} · ${napravaBesedilo(p)} · ${p.ip ?? ""}`))
+          : [el("li", {}, "V zadnjih 30 dneh se ni prijavil(a).")])
+      );
+    }
 
     for (const k of ["ime", "priimek", "starost", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket"])
       form[k].value = u[k] ?? (k === "tipSole" ? "gimnazija" : k === "paket" ? "brezplacno" : "");
@@ -240,6 +376,11 @@
   const osvezi = async () => {
     await Promise.all([naloziUporabnike(), naloziDnevnik()]).catch(prikaziNapako);
   };
+
+  $("oknoObiski").addEventListener("click", () => {
+    okno.close();
+    filtrirajObiske({ uporabnik: izbran._id, opis: [izbran.ime, izbran.priimek].filter(Boolean).join(" ") });
+  });
 
   okno.addEventListener("click", (e) => {
     if (e.target === okno || e.target.closest("[data-zapri]")) okno.close();
@@ -342,7 +483,7 @@
       jaz = j;
       izrisiStatistiko(s);
       $("admin").hidden = false;
-      await Promise.all([naloziUporabnike(), naloziDnevnik()]);
+      await Promise.all([naloziUporabnike(), naloziDnevnik(), naloziIzvor(), naloziObiske()]);
     } catch (err) {
       prikaziNapako(err);
     }

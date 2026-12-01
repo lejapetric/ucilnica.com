@@ -8,6 +8,7 @@ import Obisk from "../models/obisk.js";
 import Napredek from "../models/napredek.js";
 import Ustni from "../models/ustni.js";
 import AdminDnevnik from "../models/admin-dnevnik.js";
+import Ogled, { HRAMBA_DNI } from "../models/ogled.js";
 import { PAKETI } from "../utils/dostop.js";
 import { jeAdmin, adminEmaili } from "../utils/admin.js";
 import { dan, izprazniObiske } from "../utils/obiski.js";
@@ -105,11 +106,16 @@ const statistika = async (req, res) => {
     Obisk.aggregate([
       { $match: { dan: { $gte: dnevi[0] } } },
       {
+        // clovek: brskalnik je izvedel JavaScript. Zapisi pred to spremembo polja nimajo in se štejejo kot prej.
         $group: {
           _id: "$dan",
-          obiskovalci: { $sum: 1 },
-          prijavljeni: { $sum: { $cond: [{ $ifNull: ["$uporabnik", false] }, 1, 0] } },
-          ogledi: { $sum: "$ogledi" },
+          obiskovalci: { $sum: { $cond: [{ $ne: ["$clovek", false] }, 1, 0] } },
+          prijavljeni: {
+            $sum: { $cond: [{ $and: [{ $ne: ["$clovek", false] }, { $ifNull: ["$uporabnik", false] }] }, 1, 0] },
+          },
+          ogledi: { $sum: { $cond: [{ $ne: ["$clovek", false] }, "$ogledi", 0] } },
+          roboti: { $sum: { $cond: [{ $eq: ["$clovek", false] }, 1, 0] } },
+          zahteve: { $sum: { $ifNull: ["$zahteve", 0] } },
         },
       },
     ]),
@@ -144,6 +150,8 @@ const statistika = async (req, res) => {
     obiskovalci: obiski.get(d)?.obiskovalci ?? 0,
     prijavljeni: obiski.get(d)?.prijavljeni ?? 0,
     ogledi: obiski.get(d)?.ogledi ?? 0,
+    roboti: obiski.get(d)?.roboti ?? 0,
+    zahteve: obiski.get(d)?.zahteve ?? 0,
     registracije: registracije.get(d) ?? 0,
   }));
   const zadnjih7 = poDnevih.slice(-7);
@@ -151,7 +159,7 @@ const statistika = async (req, res) => {
   const placljivi = Object.fromEntries(paketi.map((p) => [p._id, p.n]));
 
   res.status(200).json({
-    danes: poDnevih.at(-1) ?? { dan: danes, obiskovalci: 0, prijavljeni: 0, ogledi: 0, registracije: 0 },
+    danes: poDnevih.at(-1) ?? { dan: danes, obiskovalci: 0, prijavljeni: 0, ogledi: 0, roboti: 0, zahteve: 0, registracije: 0 },
     zadnjih7: { obiskovalci: vsota(zadnjih7, "obiskovalci"), ogledi: vsota(zadnjih7, "ogledi") },
     uporabniki: {
       skupaj,
@@ -228,7 +236,7 @@ const podrobnosti = async (req, res) => {
     .lean();
   if (!u) return res.status(404).json({ message: "Uporabnik ne obstaja." });
   const oid = new mongoose.Types.ObjectId(id);
-  const [naloge, resene, ustni, obiski, dnevnik] = await Promise.all([
+  const [naloge, resene, ustni, obiski, dnevnik, prijave] = await Promise.all([
     Napredek.countDocuments({ uporabnik: oid }),
     Napredek.countDocuments({ uporabnik: oid, reseno: true }),
     Ustni.countDocuments({ uporabnik: oid }),
@@ -237,6 +245,11 @@ const podrobnosti = async (req, res) => {
       { $group: { _id: null, dni: { $sum: 1 }, ogledi: { $sum: "$ogledi" } } },
     ]),
     AdminDnevnik.find({ uporabnik: oid }).sort({ cas: -1 }).limit(20).lean(),
+    Ogled.find({ uporabnik: oid, dogodek: { $in: ["prijava", "registracija"] } })
+      .sort({ cas: -1 })
+      .limit(10)
+      .select("cas dogodek ip drzava regija mesto brskalnik sistem naprava")
+      .lean(),
   ]);
   const { stripeKupec, ...ostalo } = u;
   res.status(200).json({
@@ -250,6 +263,7 @@ const podrobnosti = async (req, res) => {
       ogledi30: obiski[0]?.ogledi ?? 0,
     },
     dnevnik,
+    prijave,
   });
 };
 
@@ -379,4 +393,84 @@ const dnevnik = async (req, res) => {
   res.status(200).json({ zapisi, skupaj, stran, strani: Math.max(1, Math.ceil(skupaj / NA_STRAN)) });
 };
 
-export default { statistika, seznam, podrobnosti, uredi, blokiraj, odblokiraj, odjavi, izbrisi, dnevnik };
+// GET /api/admin/ogledi?dogodek=vsi|ogled|prijava|registracija&kdo=vsi|prijavljeni|gostje&ip=&uporabnik=&stran=1
+// Dnevnik posameznih obiskov (zadnjih 30 dni) z napravo, IP in približno lokacijo.
+const DOGODKI = ["ogled", "prijava", "registracija"];
+const OGLEDOV_NA_STRAN = 25;
+const ogledi = async (req, res) => {
+  await izprazniObiske();
+  const stran = Math.max(1, Math.min(10_000, Number.parseInt(req.query.stran, 10) || 1));
+  const pogoj = {};
+  if (DOGODKI.includes(String(req.query.dogodek))) pogoj.dogodek = String(req.query.dogodek);
+  if (req.query.kdo === "prijavljeni") pogoj.uporabnik = { $exists: true, $ne: null };
+  if (req.query.kdo === "gostje") pogoj.uporabnik = null;
+  if (typeof req.query.ip === "string" && req.query.ip.trim()) pogoj.ip = req.query.ip.trim().slice(0, 64);
+  if (typeof req.query.obiskovalec === "string" && req.query.obiskovalec) pogoj.obiskovalec = req.query.obiskovalec.slice(0, 40);
+  if (ID.test(String(req.query.uporabnik ?? ""))) pogoj.uporabnik = new mongoose.Types.ObjectId(String(req.query.uporabnik));
+
+  const [zapisi, skupaj] = await Promise.all([
+    Ogled.find(pogoj).sort({ cas: -1 }).skip((stran - 1) * OGLEDOV_NA_STRAN).limit(OGLEDOV_NA_STRAN).lean(),
+    Ogled.countDocuments(pogoj),
+  ]);
+  // Imena prijavljenih
+  const ids = [...new Set(zapisi.filter((z) => z.uporabnik).map((z) => String(z.uporabnik)))];
+  const uporabniki = ids.length ? await Uporabnik.find({ _id: { $in: ids } }).select("ime priimek email").lean() : [];
+  const imena = new Map(uporabniki.map((u) => [String(u._id), u]));
+  res.status(200).json({
+    zapisi: zapisi.map(({ _id, __v, ...z }) => {
+      const u = z.uporabnik ? imena.get(String(z.uporabnik)) : null;
+      return {
+        ...z,
+        id: String(_id),
+        oseba: u ? { id: String(u._id), ime: [u.ime, u.priimek].filter(Boolean).join(" "), email: u.email } : null,
+      };
+    }),
+    skupaj,
+    stran,
+    strani: Math.max(1, Math.ceil(skupaj / OGLEDOV_NA_STRAN)),
+    hrambaDni: HRAMBA_DNI,
+  });
+};
+
+// GET /api/admin/ogledi/povzetek?dni=1|7|30  → od kod prihajajo, kje so, katere strani, naprave
+const POVZETEK_DNI = new Set([1, 7, 30]);
+const povzetek = async (req, res) => {
+  await izprazniObiske();
+  const dni = POVZETEK_DNI.has(Number(req.query.dni)) ? Number(req.query.dni) : 1;
+  // "1" = danes (od polnoči po slovenskem času), sicer zadnjih n dni
+  const od = dni === 1 ? zacetekDneva() : new Date(Date.now() - dni * DAN_MS);
+  const skupina = (polje, n = 10) => [
+    { $group: { _id: polje, obiskovalci: { $addToSet: "$obiskovalec" }, ogledi: { $sum: 1 } } },
+    { $project: { _id: 0, kljuc: "$_id", obiskovalci: { $size: "$obiskovalci" }, ogledi: 1 } },
+    { $sort: { obiskovalci: -1, ogledi: -1 } },
+    { $limit: n },
+  ];
+  const [r] = await Ogled.aggregate([
+    { $match: { cas: { $gte: od }, dogodek: "ogled" } },
+    {
+      $facet: {
+        viri: skupina({ $ifNull: ["$vir", ""] }),
+        drzave: skupina({ $ifNull: ["$drzava", ""] }),
+        mesta: skupina({ $concat: [{ $ifNull: ["$mesto", ""] }, "|", { $ifNull: ["$drzava", ""] }] }),
+        strani: skupina("$pot"),
+        naprave: skupina("$naprava", 5),
+        brskalniki: skupina("$brskalnik", 8),
+        ip: skupina("$ip", 10),
+      },
+    },
+  ]);
+  res.status(200).json({ dni, od, ...(r ?? {}) });
+};
+
+// Polnoč danes po slovenskem času
+function zacetekDneva(zdaj = new Date()) {
+  const danes = dan(zdaj);
+  for (let ura = -2; ura <= 2; ura++) {
+    const kandidat = new Date(`${danes}T00:00:00${ura <= 0 ? "-" : "+"}${String(Math.abs(ura)).padStart(2, "0")}:00`);
+    // prvi trenutek, ki je že "danes" po slovenskem času
+    if (dan(kandidat) === danes && dan(new Date(kandidat.getTime() - 1)) !== danes) return kandidat;
+  }
+  return new Date(zdaj.getTime() - DAN_MS);
+}
+
+export default { ogledi, povzetek, statistika, seznam, podrobnosti, uredi, blokiraj, odblokiraj, odjavi, izbrisi, dnevnik };

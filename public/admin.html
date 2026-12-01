@@ -41,6 +41,52 @@
             </details>
           </section>
 
+          <section class="racun-kartica" aria-labelledby="izvorNaslov">
+            <div class="admin-glava-razdelka">
+              <h2 id="izvorNaslov">Od kod so obiskovalci</h2>
+              <div class="racun-izbira" role="radiogroup" aria-label="Obdobje">
+                <label><input type="radio" name="obdobje" value="1" checked><span>Danes</span></label>
+                <label><input type="radio" name="obdobje" value="7"><span>7 dni</span></label>
+                <label><input type="radio" name="obdobje" value="30"><span>30 dni</span></label>
+              </div>
+            </div>
+            <p>Samo pravi obiskovalci (brskalnik je prikazal stran). Lokacija je približna, določena iz IP naslova.</p>
+            <div id="izvor" class="admin-izvor"></div>
+          </section>
+
+          <section class="racun-kartica" aria-labelledby="obiskiNaslov">
+            <h2 id="obiskiNaslov">Dnevnik obiskov <small id="obiskiSkupaj"></small></h2>
+            <p>Vsak ogled strani, prijava in registracija v zadnjih 30 dneh, nato se zapisi izbrišejo. Klikni IP ali osebo, da vidiš samo njihove obiske.</p>
+            <form id="obiskiFilter" class="admin-orodja" role="search">
+              <select name="dogodek" aria-label="Dogodek">
+                <option value="vsi">Vsi dogodki</option>
+                <option value="ogled">Ogledi strani</option>
+                <option value="prijava">Prijave</option>
+                <option value="registracija">Registracije</option>
+              </select>
+              <select name="kdo" aria-label="Kdo">
+                <option value="vsi">Vsi obiskovalci</option>
+                <option value="prijavljeni">Prijavljeni</option>
+                <option value="gostje">Gostje</option>
+              </select>
+              <input name="ip" type="search" placeholder="IP naslov" maxlength="64" aria-label="IP naslov">
+              <button type="button" id="obiskiPonastavi" class="btn btn-secondary" hidden>Pokaži vse</button>
+            </form>
+            <div class="admin-tabela-ovoj">
+              <table class="admin-tabela admin-obiski">
+                <thead>
+                  <tr><th>Čas</th><th>Kdo</th><th>Kaj</th><th>Lokacija</th><th>Naprava</th><th>Prišel iz</th><th>IP</th></tr>
+                </thead>
+                <tbody id="obiski"></tbody>
+              </table>
+            </div>
+            <div class="admin-strani">
+              <button type="button" id="obiskiPrejsnja" class="btn btn-secondary">Nazaj</button>
+              <span id="obiskiStran"></span>
+              <button type="button" id="obiskiNaslednja" class="btn btn-secondary">Naprej</button>
+            </div>
+          </section>
+
           <section class="racun-kartica" aria-labelledby="uporabnikiNaslov">
             <h2 id="uporabnikiNaslov">Uporabniki <small id="uporabnikiSkupaj"></small></h2>
             <form id="iskanje" class="admin-orodja" role="search">
@@ -98,6 +144,11 @@
     </div>
     <ul id="oknoOznake" class="admin-oznake"></ul>
     <dl id="oknoDejavnost" class="admin-dejavnost"></dl>
+    <div id="oknoPrijave" class="admin-prijave" hidden>
+      <h3>Zadnje prijave</h3>
+      <ul id="oknoPrijaveSeznam"></ul>
+      <button type="button" id="oknoObiski" class="racun-povezava">Pokaži vse obiske te osebe</button>
+    </div>
 
     <form id="urejanje" class="admin-urejanje" novalidate>
       <h3>Podatki</h3>

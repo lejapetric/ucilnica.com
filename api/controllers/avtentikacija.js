@@ -6,6 +6,7 @@ import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
 import { posljiPotrditev } from "../utils/eposta.js";
 import { javniNaslov } from "../utils/seo.js";
 import { jeAdmin } from "../utils/admin.js";
+import { zabeleziDogodek } from "../utils/obiski.js";
 
 const BLOKIRAN = "Tvoj račun je blokiran. Če misliš, da gre za napako, nam piši.";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -102,6 +103,7 @@ const potrdiEmail = async (req, res) => {
   uporabnik.potrditevVelja = undefined;
   await uporabnik.save();
   nastaviPrijavo(res, uporabnik);
+  zabeleziDogodek(req, "registracija", uporabnik);
   res.status(200).json(uporabnik);
 };
 
@@ -142,6 +144,7 @@ const prijava = async (req, res) => {
     });
   if (uporabnik.blokiran) return res.status(403).json({ message: BLOKIRAN, blokiran: true });
   nastaviPrijavo(res, uporabnik);
+  zabeleziDogodek(req, "prijava", uporabnik);
   res.status(200).json(uporabnik);
 };
 
