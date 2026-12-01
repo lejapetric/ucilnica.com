@@ -92,4 +92,3 @@ html[data-predmet="italijanscina"] .tip-naloga { border-left-color: var(--oliva)
 html[data-predmet="italijanscina"] .tip-naloga-oznaka, html[data-predmet="italijanscina"] .tip-naloge h5 { color: var(--oliva); }
 html[data-predmet="italijanscina"] .tip-naloge ol.postopek > li::before { background: var(--limona); color: #2C221C; }
 html[data-predmet="italijanscina"] .kazalo .kazalo-st { color: var(--primary); font-family: var(--font-display); font-weight: 700; }
-html[data-predmet="italijanscina"][data-theme="dark"] .menu-btn { color: #1E1712; }

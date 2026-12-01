@@ -91,4 +91,3 @@ html[data-predmet="psihologija"] .tip-naloga { border-left-color: var(--breskev)
 html[data-predmet="psihologija"] .tip-naloga-oznaka, html[data-predmet="psihologija"] .tip-naloge h5 { color: var(--primary); text-transform: none; letter-spacing: 0.02em; font-weight: 800; }
 html[data-predmet="psihologija"] .tip-naloge ol.postopek > li::before { background: linear-gradient(135deg, var(--primary), var(--breskev)); color: #fff; }
 html[data-predmet="psihologija"] .kazalo .kazalo-st { color: var(--breskev); font-weight: 800; }
-html[data-predmet="psihologija"][data-theme="dark"] .menu-btn { color: #16131F; }

@@ -94,4 +94,3 @@ html[data-predmet="spanscina"] .tip-naloga-oznaka, html[data-predmet="spanscina"
 html[data-predmet="spanscina"] .tip-naloge ol.postopek > li::before { background: var(--primary); color: #fff; border-radius: 3px; transform: rotate(45deg) scale(0.86); }
 html[data-predmet="spanscina"][data-theme="dark"] .tip-naloge ol.postopek > li::before { color: #0F1726; }
 html[data-predmet="spanscina"] .kazalo .kazalo-st { color: var(--zafran); font-weight: 800; }
-html[data-predmet="spanscina"][data-theme="dark"] .menu-btn { color: #0F1726; }

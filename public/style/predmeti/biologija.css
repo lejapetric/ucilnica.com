@@ -107,4 +107,3 @@ html[data-predmet="biologija"] .link-item:hover { border-color: var(--primary); 
 html[data-predmet="biologija"] .kazalo .kazalo-st { color: var(--jagoda); }
 html[data-predmet="biologija"] .matura-formule { border-left-color: var(--jagoda); }
 html[data-predmet="biologija"] .slika { border-radius: 16px; }
-html[data-predmet="biologija"][data-theme="dark"] .menu-btn { color: #0E1912; }
