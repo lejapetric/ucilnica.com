@@ -96,7 +96,7 @@ test("vse izpitne pole zadnjega rešenega roka so javne", async () => {
 });
 
 test("fizika: 36 pol, zadnji rok je javen, starejši zaklenjen (fizika ni v osnovnem paketu)", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "fizika" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "fizika", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 36);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -175,6 +175,17 @@ test("kemija, prave pole RIC: 35 izbirnih nalog in 15 strukturiranih za 45 točk
   const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-kemija-2025-jesenski-2" }, uporabnik: { paket: "premium" } }).body;
   assert.equal(pola2.naloge.length, 15);
   assert.equal(pola2.naloge.reduce((s, n) => s + n.tocke, 0), 45);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
+});
+
+test("fizika, prave pole RIC: 35 izbirnih nalog in 6 strukturiranih po 15 točk, povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "fizika", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-fizika-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-fizika-2025-jesenski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola1.naloge.length, 35);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-fizika-2025-jesenski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola2.naloge.map((n) => n.tocke), [15, 15, 15, 15, 15, 15]);
   assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
 });
 

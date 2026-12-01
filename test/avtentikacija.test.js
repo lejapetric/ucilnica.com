@@ -180,7 +180,7 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   assert.equal((await (await get("/napredek?stanje=neuspesno", piskotek)).json()).length, 0);
 
   // Maturitetna izbirna naloga: napačen odgovor je neuspešen, pravilen uspešen
-  const mat = await (await get("/matura/naloge?predmet=fizika", piskotek)).json();
+  const mat = await (await get("/matura/naloge?predmet=fizika&vrsta=vadbena", piskotek)).json();
   const izbirna = mat.find((n) => n.odklenjena && n.odgovor?.tip === "izbira" && !n.odgovor.vec);
   assert.ok(izbirna, "odklenjena izbirna naloga iz fizike");
   const kljuc = `${izbirna.pola.id}-${izbirna.id}`;
