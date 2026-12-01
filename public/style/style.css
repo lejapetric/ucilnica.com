@@ -5003,3 +5003,190 @@ html[data-theme="dark"] .logo-znak {
 @media (max-width: 480px) {
     .header .logo-znak { width: 28px; height: 28px; margin-right: 6px; }
 }
+
+/* ============================================================
+   IZBIRA TEME V NASTAVITVAH — kartice s predogledom (nastavitve.html)
+   ============================================================ */
+.tema-kartice {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 520px) {
+    .tema-kartice {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tema-kartica {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tema-kartica:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border-color));
+}
+
+.tema-kartica input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tema-kartica:has(input:checked) {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.tema-kartica:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* kljukica na izbrani kartici */
+.tema-kartica:has(input:checked)::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.tema-ime {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 4px 2px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.tema-ime small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* predogled: pomanjšana stran (glava, naslov, vrstice besedila, kartici) */
+.tema-predogled {
+    position: relative;
+    display: block;
+    height: 104px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.tema-predogled .tema-mini {
+    --m-ozadje: #f6f4ef;
+    --m-glava: #ffffff;
+    --m-crta: #d9d5cc;
+    --m-besedilo: #1b1b1f;
+    --m-kartica: #ffffff;
+    --m-poudarek: #2f55d4;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--m-ozadje);
+}
+
+.tp-temna .tema-mini {
+    --m-ozadje: #121417;
+    --m-glava: #1b1e23;
+    --m-crta: #353a42;
+    --m-besedilo: #e9e9ec;
+    --m-kartica: #20242a;
+    --m-poudarek: #8fa6ff;
+}
+
+.tm-glava {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 18px;
+    padding: 0 8px;
+    background: var(--m-glava);
+    border-bottom: 1px solid var(--m-crta);
+}
+
+.tm-glava i {
+    display: block;
+    width: 9px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--m-poudarek);
+}
+
+.tm-glava i + i {
+    width: 34px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--m-crta);
+}
+
+.tm-telo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+}
+
+.tm-naslov {
+    width: 58%;
+    height: 9px;
+    border-radius: 4px;
+    background: var(--m-besedilo);
+}
+
+.tm-vrstica {
+    width: 82%;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--m-crta);
+}
+
+.tm-kratka {
+    width: 64%;
+}
+
+.tm-kartice {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.tm-kartice i {
+    flex: 1;
+    height: 22px;
+    border-radius: 4px;
+    background: var(--m-kartica);
+    border: 1px solid var(--m-crta);
+    border-top: 3px solid var(--m-poudarek);
+}
+
+/* Kot naprava: leva polovica svetla, desna temna, ločeni s poševnico */
+.tp-naprava .tp-pol {
+    position: absolute;
+    inset: 0;
+}
+
+.tp-naprava .tp-temna {
+    clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+}
