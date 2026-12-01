@@ -1100,6 +1100,363 @@
   ]
  },
  {
+  "id": "ric-informatika-2024-spomladanski-1",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2024,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "sreda, 12. junij 2024",
+  "ocenjevanje": "https://www.ric.si/mma/M241-451-1-3.pdf/2024100320222291/?m=1727979742",
+  "stevilka": 1,
+  "pdf": "https://www.ric.si/mma/M241-451-1-1.pdf/2024100320222201/?m=1727979742",
+  "naslov": "Informatika, spomladanski rok 2024, izpitna pola 1",
+  "navodilo": "90 minut, 15 nalog, 36 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, spomladanski rok 2024, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "zvok"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-4",
+    "snovNaslov": "Zvočna predstavitev",
+    "tocke": 1,
+    "besedilo": "<p>Posnetek koncerta simfoničnega orkestra shranimo v digitalnem zapisu. Zvok vzorčimo, pri čemer vsak vzorec zapišemo z nizom bitov. Za kakovost zvoka sta pomembna dva od spodaj naštetih podatkov. Obkrožite ju.</p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>čas trajanja koncerta</span></li><li><span class=\"izbira-crka\">B</span><span>število bitov za zapis enega vzorca</span></li><li><span class=\"izbira-crka\">C</span><span>število instrumentov v orkestru</span></li><li><span class=\"izbira-crka\">D</span><span>frekvenca vzorčenja</span></li><li><span class=\"izbira-crka\">E</span><span>velikost diska, na katerem so zapisani vzorci</span></li></ol>",
+    "rezultat": "B in D",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B in D</span></div><div class=\"rk-kom\">Število bitov za vzorec določa natančnost posameznega odčitka, frekvenca vzorčenja pa, kako pogosto odčitamo. Ostalo vpliva le na velikost zapisa ali ni povezano z digitalizacijo.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "osnove_informatike",
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "druzbeni_vidiki",
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-2",
+    "snovNaslov": "Družbeni vidiki informatike",
+    "tocke": 1,
+    "besedilo": "<p>Butalski župan je slišal, da imata pri digitalnem podpisovanju dokumentov svojo vlogo javni in zasebni ključ. Pri Petru je naročil oba ključa in odslej podpisoval vse uradne dokumente samo še s svojim javnim ključem. Zakaj so podpisi na tako podpisanih dokumentih neustrezni? Utemeljite odgovor s primerom.</p>",
+    "rezultat": "Javni ključ je dostopen vsakomur, zato bi lahko dokument v županovem imenu »podpisal« kdorkoli.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Javni ključ je dostopen vsakomur, zato bi lahko dokument v županovem imenu »podpisal« kdorkoli.</span></div><div class=\"rk-kom\">Pravilno podpisujemo z zasebnim ključem (ima ga le podpisnik), podpis pa drugi preverijo z javnim ključem. Primer: Cefizelj vzame županov javni ključ in podpiše odlok, ki ga župan nikoli ni izdal.</div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "zgradba_racunalnika"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-2",
+    "snovNaslov": "Zgradba in delovanje računalnika",
+    "tocke": 1,
+    "besedilo": "<p>V sodobnih procesorjih lahko strojni ukazi izrecno zapišejo rezultate operacij na različna mesta. Obkrožite vsa ustrezna mesta.</p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>pomnilnik SSD</span></li><li><span class=\"izbira-crka\">B</span><span>delovni pomnilnik</span></li><li><span class=\"izbira-crka\">C</span><span>procesorski register</span></li><li><span class=\"izbira-crka\">D</span><span>predpomnilnik</span></li><li><span class=\"izbira-crka\">E</span><span>bralni pomnilnik</span></li></ol>",
+    "rezultat": "B in C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B in C</span></div><div class=\"rk-kom\">Ukaz lahko rezultat zapiše v register ali na naslov v delovnem pomnilniku. Predpomnilnik upravlja strojna oprema sama (ukaz ga ne naslavlja izrecno), na SSD pišemo prek V/I, bralni pomnilnik (ROM) pa je samo za branje.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "slika",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 1,
+    "besedilo": "<p>Metka Hitra je za šolski časopis napisala prispevek. Ker je bila datoteka <code class=\"k\">sportni_tabor.docx</code> velika, jo je stisnila in poslala mentorici. Nato je stisnila še dve sliki v formatu jpg, vendar je ugotovila, da stiskanje v tem primeru nima želenega učinka. Napišite, kaj je razlog za to.</p>",
+    "rezultat": "Podatki v datotekah jpg so že stisnjeni, zato jih programi za stiskanje ne morejo več bistveno zmanjšati.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Podatki v datotekah jpg so že stisnjeni, zato jih programi za stiskanje ne morejo več bistveno zmanjšati.</span></div><div class=\"rk-kom\">Stisnjeni podatki nimajo več ponavljanj, ki bi jih lahko izkoristili.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "video"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-5",
+    "snovNaslov": "Gibljiva slika",
+    "tocke": 1,
+    "besedilo": "<p>Peter Zmeda je želel digitalizirati filme nemih burlesk Charlieja Chaplina. S kakšno frekvenco bo tipično vzorčil filme pri digitalizaciji? Utemeljite odgovor.</p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>2,4 Hz</span></li><li><span class=\"izbira-crka\">B</span><span>4,8 Hz</span></li><li><span class=\"izbira-crka\">C</span><span>24 Hz</span></li><li><span class=\"izbira-crka\">D</span><span>480 Hz</span></li><li><span class=\"izbira-crka\">E</span><span>24 kHz</span></li><li><span class=\"izbira-crka\">F</span><span>48 kHz</span></li></ol>",
+    "rezultat": "C (24 Hz)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (24 Hz)</span></div><div class=\"rk-kom\">Filmi so nemi, zato vzorčimo le sliko, in to s 24 sličicami na sekundo. (Če bi imel film zvočno spremljavo, bi zvok vzorčil z 48 kHz.)</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "osnove_informatike",
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "druzbeni_vidiki",
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-2",
+    "snovNaslov": "Družbeni vidiki informatike",
+    "tocke": 2,
+    "besedilo": "<p>Da zagotovimo varnost pri komunikaciji v omrežjih, uporabljamo identifikacijo in overjanje. Z identifikacijo se prejemnik in pošiljatelj prepričata o identiteti drug drugega, z overjanjem pa to tudi dokažeta.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Luka Kratkohlačnica je nastavil uporabniško ime in geslo na <code class=\"k\">9vdo5s5m</code> in <code class=\"k\">euh7fyz9</code>. Zdaj je pozabil, kateri niz je uporabniško ime in kateri geslo. Mu lahko pomagate? Utemeljite odgovor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Peter Zmeda je za butalsko šolo izdelal e-redovalnico, pri tem pa predvidel samo eno vrsto pravice za dostop. Zakaj je njegova odločitev pomanjkljiva? Navedite konkreten primer. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> Ne (iz nizov samih ne moremo ugotoviti).<br><strong>6.2.</strong> Učitelji morajo ocene spreminjati, dijaki in starši pa jih smejo le brati.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne (iz nizov samih ne moremo ugotoviti).</span></div><div class=\"rk-kom\">Oba sta enako naključna niza. Lahko pa poskusi obe možnosti.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Učitelji morajo ocene spreminjati, dijaki in starši pa jih smejo le brati.</span></div><div class=\"rk-kom\">Z eno vrsto pravic bi lahko dijak spremenil svojo oceno.</div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "osnove_informatike"
+    ],
+    "tema": [
+     "temeljni_pojmi"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-1",
+    "snovNaslov": "Temeljni pojmi",
+    "tocke": 2,
+    "besedilo": "<p>V butalski šoli vsak oddelek izvoli predsednika, tajnika in blagajnika. V razredu je 32 učencev. Vsak učenec na listek napiše svoje ime, listke dajo v vrečko in jih vlečejo. Vsak učenec je lahko izvoljen le za eno funkcijo, zato izvlečenih listkov ne vračajo.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Najprej volijo predsednika. Koliko bitov informacije dobijo, ko izvejo, da je na izžrebanem listku ime Anžeta Meketača? Odgovor računsko utemeljite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Po predsedniku izžrebajo še tajnika in blagajnika. Ali so, ko so izvedeli ime blagajnika, dobili več, manj ali enako informacije kot pri imenu predsednika? Odgovor utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> I = log<sub>2</sub> 32 = 5 bitov<br><strong>7.2.</strong> Manj.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">I = log<sub>2</sub> 32 = 5 bitov</span></div><div class=\"rk-kom\">32 enako verjetnih možnosti.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">log<sub>2</sub> 30 ≈ 4,91 &lt; 5</div><div class=\"rk-kom\">Pri blagajniku je v vrečki le še 30 listkov.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Manj.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "slika"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 2,
+    "besedilo": "<p>Pri pouku umetnosti je profesorica dala učencem sliko metulja v datotekah Metulj-1 in Metulj-2; ena je v formatu SVG, druga v JPEG. Metka je pogledala detajl slike Metulj-2 v zelo povečani obliki in bila presenečena nad nejasnimi obrisi.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> Dve enaki sliki metulja. Povečan detajl slike Metulj-1 ima ostre, gladke obrise, povečan detajl slike Metulj-2 pa zabrisane, kockaste obrise.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> V katerem formatu je zapisana slika Metulj-2? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Zapišite dve značilnosti zapisa slike v datoteki Metulj-2, ki ju format slike Metulj-1 nima. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>8.1.</strong> JPEG<br><strong>8.2.</strong> Slika je zapisana s posameznimi slikovnimi točkami (rastrsko) in je stisnjena z izgubami.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">JPEG</span></div><div class=\"rk-kom\">Rastrska slika pri povečavi pokaže posamezne točke.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Slika je zapisana s posameznimi slikovnimi točkami (rastrsko) in je stisnjena z izgubami.</span></div><div class=\"rk-kom\">SVG opisuje like z geometrijo in ne izgublja podatkov.</div></div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "baze"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-5",
+    "snovNaslov": "Podatkovna baza",
+    "tocke": 2,
+    "besedilo": "<p>Peter je na spletu našel naslednji metazapis podatkovne baze:</p><pre class=\"koda\"><code>+-------------------+           +------------------------+\n| Banka             |           | Avtomobil              |\n|-------------------|1         N|------------------------|\n| --- Oznaka banke  |-----------| --- Financirala banka  |\n|     Obrestna mera |           |     Model              |\n|     Znesek posojila           | --- Registrska številka|\n|     Odplačilna doba           |     Leto               |\n+-------------------+           +------------------------+</code></pre><p class=\"pola-vprasanje\"><strong>9.1.</strong> Petru pomagajte določiti v metamodelu: entitete, atribute v posameznih entitetah, primarna ključa, tuje ključe (in primarni ključ, na katerega se nanašajo) ter števnost odnosa. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>9.1.</strong> Števnost: Banka 1 : N Avtomobil",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Entiteti: Banka, Avtomobil</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Banka: Oznaka banke, Obrestna mera, Znesek posojila, Odplačilna doba; Avtomobil: Financirala banka, Model, Registrska številka, Leto</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">PK: Banka – Oznaka banke; Avtomobil – Registrska številka</span></div><div class=\"rk-kom\">Ti atributi enolično določajo zapis.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">FK: Avtomobil.Financirala banka → Banka.Oznaka banke (Banka nima tujega ključa)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Števnost: Banka 1 : N Avtomobil</span></div><div class=\"rk-kom\">Ena banka financira več avtomobilov.</div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 4,
+    "besedilo": "<p>Peter Zmeda je našel listek, na katerem je napisana spodnja programska koda.</p><pre class=\"koda\"><code> 1  def krneki(y):\n 2      k = 3\n 3      y = y - k\n 4      print(y)\n 5      y = 2**y - y**2\n 6      print(y)\n 7      if y % 2 != 0:\n 8          print(y // k)\n 9      elif y % 3 != 0:\n10          print(y)\n11      elif y % 7 == 0:\n12          print(y % k)\n13      else:\n14          print(y**k)\n15      print((y - k)**k)</code></pre><p class=\"pola-vprasanje\"><strong>10.1.</strong> Kaj izpiše funkcija, če jo kličemo z vrednostjo 8, <code class=\"k\">krneki(8)</code>? Utemeljite odgovor. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>10.2.</strong> Peter bo vrstice od 7 do 14 nadomestil s klicem nove funkcije <code class=\"k\">delaneki</code>, ki naj se obnaša enako. Napišite funkcijo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>10.3.</strong> Popravite funkcijo <code class=\"k\">krneki</code> tako, da vrstice od 7 do 14 nadomestite s klicem funkcije <code class=\"k\">delaneki</code>. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>10.1.</strong> 5, 7, 2, 64<br><strong>10.2.</strong> <pre class=\"koda\"><code>def delaneki(y, k):\n    if y % 2 != 0:\n        print(y // k)\n    elif y % 3 != 0:\n        print(y)\n    elif y % 7 == 0:\n        print(y % k)\n    else:\n        print(y**k)</code></pre><br><strong>10.3.</strong> <pre class=\"koda\"><code>def krneki(y):\n    k = 3\n    y = y - k\n    print(y)\n    y = 2**y - y**2\n    print(y)\n    delaneki(y, k)\n    print((y - k)**k)</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">y = 8 − 3 = 5</div><div class=\"rk-kom\">vrstica 4 izpiše 5</div></div><div class=\"rk-korak\"><div class=\"rk-v\">y = 2<sup>5</sup> − 5<sup>2</sup> = 32 − 25 = 7</div><div class=\"rk-kom\">vrstica 6 izpiše 7</div></div><div class=\"rk-korak\"><div class=\"rk-v\">7 % 2 = 1 ≠ 0 → 7 // 3 = 2</div><div class=\"rk-kom\">vrstica 8</div></div><div class=\"rk-korak\"><div class=\"rk-v\">(7 − 3)<sup>3</sup> = 64</div><div class=\"rk-kom\">vrstica 15</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">5, 7, 2, 64</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.2.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def delaneki(y, k):\n    if y % 2 != 0:\n        print(y // k)\n    elif y % 3 != 0:\n        print(y)\n    elif y % 7 == 0:\n        print(y % k)\n    else:\n        print(y**k)</code></pre></div><div class=\"rk-kom\">Funkcija potrebuje obe vrednosti, y in k, zato ju podamo kot parametra.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.3.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def krneki(y):\n    k = 3\n    y = y - k\n    print(y)\n    y = 2**y - y**2\n    print(y)\n    delaneki(y, k)\n    print((y - k)**k)</code></pre></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "zgradba_racunalnika",
+     "strojna_oprema"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-2",
+    "snovNaslov": "Zgradba in delovanje računalnika",
+    "tocke": 3,
+    "besedilo": "<p>Različne vrste pomnilnikov so v računalniku organizirane v pomnilniško hierarhijo: nivo A je najhitrejši in najmanjši, nivo C pa počasnejši in večji. Za vsako trojico dopolnite nivoja A in B.</p><p class=\"pola-vprasanje\"><strong>11.1.</strong> Nivo C: trdi disk <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.2.</strong> Nivo C: shramba v oblaku <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.3.</strong> Nivo C: glavni pomnilnik <em>(1 točka)</em></p>",
+    "rezultat": "<strong>11.1.</strong> A: predpomnilnik, B: glavni pomnilnik<br><strong>11.2.</strong> A: glavni pomnilnik, B: trdi disk<br><strong>11.3.</strong> A: registri, B: predpomnilnik",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A: predpomnilnik, B: glavni pomnilnik</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A: glavni pomnilnik, B: trdi disk</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A: registri, B: predpomnilnik</span></div><div class=\"rk-kom\">Hierarhija: registri → predpomnilnik → glavni pomnilnik → disk → oblak.</div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 3,
+    "besedilo": "<p>Lan je dobil nalogo, da izdela kodni tabeli, s katerima bo mogoče enolično zakodirati in odkodirati besedo ANANAS. Kode so sestavljene iz znakov O in X. Pri prvi tabeli naj bodo kode enako dolge, pri drugi so lahko različno dolge. V obeh primerih naj bo kodiran zapis besede čim krajši.</p><p class=\"pola-vprasanje\"><strong>12.1.</strong> Pomagajte Lanu in zapišite kode za znake A, N in S v obeh tabelah. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>12.2.</strong> Pri kodah z različno dolžino mora veljati pravilo, da nobena koda ni predpona druge. Ponazorite s primerom, kaj gre lahko narobe, če pravilo ni izpolnjeno. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>12.1.</strong> Različno dolge: A = O, N = XO, S = XX<br><strong>12.2.</strong> Zapis se ne da enolično odkodirati.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">A × 3, N × 2, S × 1</div><div class=\"rk-kom\">Pogostejšim znakom damo krajše kode.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Enako dolge: A = OO, N = OX, S = XO</span></div><div class=\"rk-kom\">Trije znaki potrebujejo 2 znaka kode (12 znakov za besedo).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Različno dolge: A = O, N = XO, S = XX</span></div><div class=\"rk-kom\">Nobena koda ni začetek druge; beseda ima 3 + 4 + 2 = 9 znakov.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Zapis se ne da enolično odkodirati.</span></div><div class=\"rk-kom\">Npr. O = O, R = OX, P = XXX, T = XXO: ROPOT = OX O XXX O XXO in RRTT = OX OX XXO XXO dasta isti niz OXOXXXOXXO.</div></div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 4,
+    "besedilo": "<p>Imamo tri funkcije: <code class=\"k\">vsota(a, b, c)</code> vrne vsoto števil a, b in c; <code class=\"k\">produkt(a, b)</code> vrne produkt števil a in b; <code class=\"k\">ostanek(a, b)</code> vrne ostanek pri celoštevilskem deljenju a z b.</p><p class=\"pola-vprasanje\"><strong>13.1.</strong> Kaj vrne klic <code class=\"k\">ostanek(17, 6)</code>? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.2.</strong> Kaj vrne klic <code class=\"k\">produkt(ostanek(11, 4), vsota(-4, 5, 0))</code>? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.3.</strong> Kaj vrne klic <code class=\"k\">produkt(vsota(ostanek(vsota(7, 5, 3), ostanek(27, 23)), -2, -3), 5)</code>? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.4.</strong> Kaj vrne klic <code class=\"k\">vsota(vsota(6, 8, 2), produkt(-2, -3), 5, 4)</code>? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>13.1.</strong> 5<br><strong>13.2.</strong> 3<br><strong>13.3.</strong> produkt(−2, 5) = −10<br><strong>13.4.</strong> Napako, ker ima zunanji klic funkcije vsota štiri argumente namesto treh.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">5</span></div><div class=\"rk-kom\">17 = 2 · 6 + 5</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">produkt(3, 1)</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">vsota(7, 5, 3) = 15, ostanek(27, 23) = 4, ostanek(15, 4) = 3</div><div class=\"rk-kom\">Računamo od znotraj navzven.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">vsota(3, −2, −3) = −2</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">produkt(−2, 5) = −10</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Napako, ker ima zunanji klic funkcije vsota štiri argumente namesto treh.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 5,
+    "besedilo": "<p>Omrežno komuniciranje pomeni prenos podatkov med napravami, ki so prek omrežja povezane med sabo. Delovanje omrežja je večplastno.</p><p class=\"pola-vprasanje\"><strong>14.1.</strong> Aplikacijska plast je vrhnji del modela omrežnih plasti. Kateri od naštetih protokolov spadajo v to plast: a) DNS, b) TRR, c) FTP, d) HTTP, e) DDR3, f) SMTP, g) SSD, h) SSH? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>14.2.</strong> Na shematskem prikazu omrežja so vozlišča in povezave za prenos podatkov. Kako imenujemo naprave v vozliščih? Naštejte vsaj dva možna medija za prenos podatkov med vozlišči. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>14.3.</strong> V vozlišču A je paket, ki mora priti do vozlišča C, v vozlišču B pa paket, ki mora priti do vozlišča D. Ali se lahko prenosa izvedeta glede na shemo? Če se prenos ne more izvesti, ustrezno popravite shemo. <em>(1 točka)</em></p><svg class=\"mn-graf in-slika\" viewBox=\"0 0 420 260\" width=\"420\" role=\"img\" aria-label=\"Shema omrežja\" style=\"max-width:100%;height:auto;display:block;margin:0.5rem 0\"><line x1=\"40\" y1=\"150\" x2=\"120\" y2=\"95\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"150\" x2=\"110\" y2=\"225\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"120\" y1=\"95\" x2=\"110\" y2=\"225\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"40\" x2=\"250\" y2=\"60\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"40\" x2=\"240\" y2=\"160\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"60\" x2=\"330\" y2=\"45\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"330\" y1=\"45\" x2=\"380\" y2=\"140\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"240\" y1=\"160\" x2=\"380\" y2=\"140\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"60\" x2=\"240\" y2=\"160\" style=\"stroke:currentColor\" stroke-width=\"1.4\"/><circle cx=\"40\" cy=\"150\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"40\" y=\"154.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">A</text><circle cx=\"150\" cy=\"40\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"150\" y=\"44.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">B</text><circle cx=\"120\" cy=\"95\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"120\" y=\"99.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">E</text><circle cx=\"110\" cy=\"225\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"110\" y=\"229.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">F</text><circle cx=\"250\" cy=\"60\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"250\" y=\"64.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">G</text><circle cx=\"240\" cy=\"160\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"240\" y=\"164.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><circle cx=\"300\" cy=\"220\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"300\" y=\"224.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">C</text><circle cx=\"380\" cy=\"140\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"380\" y=\"144.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">D</text><circle cx=\"330\" cy=\"45\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"330\" y=\"49.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">I</text></svg>",
+    "rezultat": "<strong>14.1.</strong> a), c), d), f), h)<br><strong>14.2.</strong> Mediji: žična (bakrena), optična, brezžična povezava.<br><strong>14.3.</strong> A → C: ni možen, A je v ločenem delu omrežja; dodati moramo povezavo (npr. F–C).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">a), c), d), f), h)</span></div><div class=\"rk-kom\">DNS (imena), FTP (datoteke), HTTP (splet), SMTP (pošta), SSH (oddaljen dostop). TRR je bančni račun, DDR3 vrsta pomnilnika, SSD disk.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Usmerjevalniki.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Mediji: žična (bakrena), optična, brezžična povezava.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B → D: možen (npr. B–G–I–D ali B–H–D).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A → C: ni možen, A je v ločenem delu omrežja; dodati moramo povezavo (npr. F–C).</span></div><div class=\"rk-kom\">Shema je naša poenostavljena risba z enako lastnostjo kot uradna.</div></div><div class=\"rk-slika\"><svg class=\"mn-graf in-slika\" viewBox=\"0 0 420 260\" width=\"420\" role=\"img\" aria-label=\"Shema omrežja\" style=\"max-width:100%;height:auto;display:block;margin:0.5rem 0\"><line x1=\"40\" y1=\"150\" x2=\"120\" y2=\"95\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"40\" y1=\"150\" x2=\"110\" y2=\"225\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"120\" y1=\"95\" x2=\"110\" y2=\"225\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"150\" y1=\"40\" x2=\"250\" y2=\"60\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"150\" y1=\"40\" x2=\"240\" y2=\"160\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"250\" y1=\"60\" x2=\"330\" y2=\"45\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"330\" y1=\"45\" x2=\"380\" y2=\"140\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"240\" y1=\"160\" x2=\"380\" y2=\"140\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"250\" y1=\"60\" x2=\"240\" y2=\"160\" style=\"stroke:currentColor\" stroke-width=\"1.4\" stroke-opacity=\"0.3\" stroke-dasharray=\"4 4\"/><line x1=\"110\" y1=\"225\" x2=\"300\" y2=\"220\" style=\"stroke:var(--crnilo, #1D3C9E)\" stroke-width=\"3.5\"/><circle cx=\"40\" cy=\"150\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"40\" y=\"154.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">A</text><circle cx=\"150\" cy=\"40\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"150\" y=\"44.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">B</text><circle cx=\"120\" cy=\"95\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"120\" y=\"99.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">E</text><circle cx=\"110\" cy=\"225\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"110\" y=\"229.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">F</text><circle cx=\"250\" cy=\"60\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"250\" y=\"64.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">G</text><circle cx=\"240\" cy=\"160\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"240\" y=\"164.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">H</text><circle cx=\"300\" cy=\"220\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"300\" y=\"224.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">C</text><circle cx=\"380\" cy=\"140\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"380\" y=\"144.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">D</text><circle cx=\"330\" cy=\"45\" r=\"15\" style=\"fill:var(--papir, var(--bg-card))\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"330\" y=\"49.5\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"700\">I</text></svg></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": [
+     "osnove_informatike"
+    ],
+    "tema": [
+     "druzbeni_vidiki"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-2",
+    "snovNaslov": "Družbeni vidiki informatike",
+    "tocke": 4,
+    "besedilo": "<p>Z razvojem digitalne tehnologije se povečuje količina informacij, ki so na voljo.</p><p class=\"pola-vprasanje\"><strong>15.1.</strong> Ko imamo na voljo množico zanesljivih in nezanesljivih podatkov, govorimo o (izberite najustreznejši odgovor): <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>informacijski onesnaženosti.</span></li><li><span class=\"izbira-crka\">B</span><span>računalniškem oblaku.</span></li><li><span class=\"izbira-crka\">C</span><span>zgoščeni množici.</span></li><li><span class=\"izbira-crka\">D</span><span>podatkovni preobilnosti.</span></li><li><span class=\"izbira-crka\">E</span><span>informacijski pismenosti.</span></li></ol><p class=\"pola-vprasanje\"><strong>15.2.</strong> Pojasnite preostale štiri pojme, pri čemer naj iz pojasnila izhaja, da pri posameznem pojmu ne gre za razpolaganje z množico zanesljivih in nezanesljivih podatkov. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>15.1.</strong> A<br><strong>15.2.</strong> informacijska pismenost: sposobnost razlikovanja med zanesljivimi in nezanesljivimi podatki",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">računalniški oblak: shranjevanje podatkov in dostop do njih na strežnikih ponudnikov prek omrežja</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">zgoščena množica: strnjena skupina podatkov</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">podatkovna preobilnost: tako velika količina podatkov, da jo težko obdelamo</span></div><div class=\"rk-kom\">Ne glede na zanesljivost.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">informacijska pismenost: sposobnost razlikovanja med zanesljivimi in nezanesljivimi podatki</span></div><div class=\"rk-kom\">To je spretnost osebe, ne lastnost podatkov.</div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-informatika-2024-spomladanski-2",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2024,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "sreda, 12. junij 2024",
+  "ocenjevanje": "https://www.ric.si/mma/M241-451-1-3.pdf/2024100320222291/?m=1727979742",
+  "stevilka": 2,
+  "pdf": "https://www.ric.si/mma/M241-451-1-2.pdf/2024100320222221/?m=1727979742",
+  "naslov": "Informatika, spomladanski rok 2024, izpitna pola 2",
+  "navodilo": "90 minut, 6 strukturiranih nalog, 44 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, spomladanski rok 2024, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "predstavitev_informacije",
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "zapis_podatkov",
+     "strojna_oprema"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 5,
+    "besedilo": "<p>Podatki v pomnilnih enotah računalnika so zapisani v dvojiški obliki. Da jih lahko uporabljamo, morajo biti ustrezno urejeni, označeni in poimenovani.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Datoteka je osnovna enota za trajno hranjenje podatkov. Peter je v svojem mobilnem telefonu iskal trdi disk, a ga seveda ni našel. Na katerem mediju se hranijo datoteke s fotografijami v telefonu? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> V datotekah so shranjeni podatki različne vrste. Poleg videa naštejte še tri vrste podatkov. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Ime datoteke sestoji iz imena in podaljška, ločenih s piko. Kaj nam običajno pove podaljšek? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.4.</strong> Ali nam podaljšek vedno pove, ali so shranjeni podatki zgoščeni? Odgovor utemeljite s primerom. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>1.1.</strong> Na bliskovnem pomnilniku (SSD oz. pomnilniški kartici).<br><strong>1.2.</strong> besedilo, slike, zvok<br><strong>1.3.</strong> Vrsto podatkov v datoteki in s tem, s katerim programom jo odpremo.<br><strong>1.4.</strong> Ne vedno: podaljšek lahko poljubno spremenimo, vsebina pa ostane enaka.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Na bliskovnem pomnilniku (SSD oz. pomnilniški kartici).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">besedilo, slike, zvok</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vrsto podatkov v datoteki in s tem, s katerim programom jo odpremo.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne vedno: podaljšek lahko poljubno spremenimo, vsebina pa ostane enaka.</span></div><div class=\"rk-kom\">Npr. datoteko slika.jpg preimenujemo v slika.bmp, pa je še vedno stisnjena.</div></div><div class=\"rk-kom rk-sam\">Običajno pa podaljšek ustreza vsebini: bmp je nestisnjena slika, jpg stisnjena.</div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 5,
+    "besedilo": "<p>Peter Zmeda se je ob prenovi ušarnice odločil vgraditi mrežo za osem naprav (A–H). Izbira med tremi topologijami: <strong>vodilo</strong> (vse naprave na enem skupnem vodu), <strong>zvezda</strong> (vse naprave na enem stikalu) in <strong>drevo</strong> (osrednje stikalo, nanj dve notranji stikali, na prvem A–D, na drugem E–H). Pri primerjavah opazujte prepustnost (količina prenesenih podatkov na časovno enoto) in zakasnitev (čas prenosa od izvora do ponora). Podatek se pri prehodu skozi notranje stikalo dodatno zamudi, skozenj pa lahko hkrati potujeta dva podatka.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> V katerem primeru je boljša topologija vodila od topologije zvezde? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> V katerem primeru je boljša topologija zvezde od topologije vodila? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> V katerem primeru je boljša topologija drevesa od topologije zvezde? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.4.</strong> V ušarnici je šest kamer in dve podatkovni skladišči posnetkov. Predlagajte Petru topologijo in razporeditev kamer in skladišč, da bo prepustnost čim večja. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> Ko komunicirata samo dve napravi: vodilo ima manjšo zakasnitev (ni stikala).<br><strong>2.2.</strong> Ko hkrati komunicirata dva para naprav: zvezda ima večjo prepustnost.<br><strong>2.3.</strong> Ko komunicirajo pari naprav na istem notranjem stikalu (npr. A–B, C–D, E–F, G–H): drevo ima največjo prepustnost.<br><strong>2.4.</strong> Drevo: kamere na A, B, C in njihovo skladišče na D; kamere na E, F, G in skladišče na H.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ko komunicirata samo dve napravi: vodilo ima manjšo zakasnitev (ni stikala).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ko hkrati komunicirata dva para naprav: zvezda ima večjo prepustnost.</span></div><div class=\"rk-kom\">Po vodilu lahko naenkrat potuje le en podatek.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ko komunicirajo pari naprav na istem notranjem stikalu (npr. A–B, C–D, E–F, G–H): drevo ima največjo prepustnost.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Drevo: kamere na A, B, C in njihovo skladišče na D; kamere na E, F, G in skladišče na H.</span></div><div class=\"rk-kom\">Promet vsake polovice ostane na svojem notranjem stikalu, zato se ne ovirata.</div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-2",
+    "snovNaslov": "Algoritem",
+    "tocke": 5,
+    "besedilo": "<p>Peter Zmeda je ob hiši zgradil pameten rezervoar za deževnico. Senzorji vsako minuto odčitajo prostornino vode. Če se prostornina v zadnjih petih minutah poveča za kritično vrednost (20 litrov) ali več, se sproži alarm.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Senzorji so po minutah 0 do 10 odčitali (v litrih): 2, 11, 13, 14, 19, 23, 24, 25, 27, 30, 31. Kdaj se je sprožil alarm? <em>(1 točka)</em></p><p>Peter je v rezervoar vgradil črpalko, ki izčrpa 3 litre vode na minuto. Senzorji so po minutah 0 do 12 odčitali: 1, 4, 5, 7, 8, 12, 10, 9, 6, 10, 11, 14, 16.</p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Ali je možno, da je bila črpalka vključena med 4. in 5. minuto? Utemeljite odgovor. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Najmanj koliko vode je črpalka izčrpala med 6. in 8. minuto? Utemeljite odgovor. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>3.1.</strong> Po 5. minuti.<br><strong>3.2.</strong> Da, možno je.<br><strong>3.3.</strong> vsaj 4 litre",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">23 − 2 = 21 ≥ 20</div><div class=\"rk-kom\">V 5. minuti glede na minuto 0. Pozneje je povečanje v petih minutah največ 13 L (npr. 24 − 11 v 6. minuti).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Po 5. minuti.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Da, možno je.</span></div><div class=\"rk-kom\">Prostornina se je povečala z 8 na 12 L. Če je črpalka izčrpala 3 L, je v tem času priteklo 7 L vode.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">10 L → 6 L: razlika 4 L</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">vsaj 4 litre</span></div><div class=\"rk-kom\">Če ni nič priteklo, je izčrpala 4 L; ker črpa 3 L na minuto, je lahko izčrpala tudi 6 L in sta pritekla 2 L. RIC prizna oba odgovora z utemeljitvijo.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "splet"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-7",
+    "snovNaslov": "Predstavitev na svetovnem spletu",
+    "tocke": 9,
+    "besedilo": "<p>Knjižničarka Anka je začela izdelovati spletno stran z naslovi najbolj branih knjig, vendar se ji je pri nekaterih ukazih zataknilo. Stran naj bo videti tako:</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> Tabela z robom. V prvi vrstici je čez oba stolpca velik naslov »Najbolj brane knjige«. V drugi vrstici je levo oštevilčen seznam (1. Harry Potter, 2. Norišnica, 3. Dnevnik Ane Frank), desno slika knjige. V tretji vrstici je čez oba stolpca besedilo »Spletna stran knjižnice: www.knjiznica.si« (povezava) in »Ime knjižničarke: Ana Knjižničarka« (povezava za e-pošto). V zavihku brskalnika piše »Šolska knjižnica«.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Pomagajte Anki dokončati spletno stran. Dopolnite praznine (označene s ____). <em>(9 točk)</em></p><pre class=\"koda\"><code>&lt;html&gt;\n&lt;head&gt;\n  &lt;____&gt;Šolska knjižnica&lt;____&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;____&gt;\n    &lt;tr&gt;\n      &lt;th colspan=\"____\"&gt;&lt;____&gt;Najbolj brane knjige&lt;/h1&gt;&lt;/th&gt;\n    &lt;/tr&gt;\n    &lt;tr&gt;\n      &lt;td&gt;\n        &lt;____&gt;\n          &lt;h2&gt;&lt;li&gt; Harry Potter&lt;/li&gt;\n          &lt;li&gt; Norišnica &lt;/li&gt;\n          &lt;li&gt; Dnevnik Ane Frank&lt;/li&gt;&lt;/h2&gt;\n        &lt;____&gt;\n      &lt;/td&gt;\n      &lt;td&gt;\n        &lt;____ =\"slika.jpg\" ____=\"Slika najbolj brane knjige\"&gt;\n      &lt;/td&gt;\n    &lt;/tr&gt;\n    &lt;tr&gt;\n      &lt;td colspan=\"____\"&gt;\n        Spletna stran knjižnice:\n        &lt;____ =\"https://www.knjiznica.si\"&gt;www.knjiznica.si&lt;____&gt;&lt;br&gt;\n        Ime knjižničarke: &lt;____ =\"mailto:ime@knjiznica.si\"&gt;Ana Knjižničarka&lt;____&gt;\n      &lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;____&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>",
+    "rezultat": "<strong>4.1.</strong> title, /title; table, /table; colspan = 2 (obakrat); h1; ol, /ol; img src; alt; a href, /a; a href, /a",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">title, /title; table, /table; colspan = 2 (obakrat); h1; ol, /ol; img src; alt; a href, /a; a href, /a</span></div><div class=\"rk-kom\">Po 1 točka za vsako vrstico rešitve.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;Šolska knjižnica&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;table border=\"1\"&gt;\n    &lt;tr&gt;\n      &lt;th colspan=\"2\"&gt;&lt;h1&gt;Najbolj brane knjige&lt;/h1&gt;&lt;/th&gt;\n    &lt;/tr&gt;\n    &lt;tr&gt;\n      &lt;td&gt;\n        &lt;ol&gt;\n          &lt;h2&gt;&lt;li&gt; Harry Potter&lt;/li&gt;\n          &lt;li&gt; Norišnica &lt;/li&gt;\n          &lt;li&gt; Dnevnik Ane Frank&lt;/li&gt;&lt;/h2&gt;\n        &lt;/ol&gt;\n      &lt;/td&gt;\n      &lt;td&gt;\n        &lt;img src=\"slika.jpg\" alt=\"Slika najbolj brane knjige\"&gt;\n      &lt;/td&gt;\n    &lt;/tr&gt;\n    &lt;tr&gt;\n      &lt;td colspan=\"2\"&gt;\n        Spletna stran knjižnice:\n        &lt;a href=\"https://www.knjiznica.si\"&gt;www.knjiznica.si&lt;/a&gt;&lt;br&gt;\n        Ime knjižničarke: &lt;a href=\"mailto:ime@knjiznica.si\"&gt;Ana Knjižničarka&lt;/a&gt;\n      &lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;/table&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre></div><div class=\"rk-kom\">colspan=\"2\" razširi celico čez oba stolpca; oštevilčen seznam je ol; alt je nadomestno besedilo slike.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "baze"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-5",
+    "snovNaslov": "Podatkovna baza",
+    "tocke": 10,
+    "besedilo": "<p>Direktor butalske poliklinike želi nov informacijski sistem. Na polikliniki so zaposleni zdravniki, o vsakem hranijo kontaktne podatke (ime, priimek, naslov, telefonska številka). Vsak zdravnik ima lahko specializacijo z enega ali več področij in za vsako področje je lahko več specialistov. O pacientih hranijo ime, priimek, naslov in številko zdravstvene kartice. Pacienti prihajajo na različne specialistične preglede; vsak pacient je naročen na točno določen dan in uro. Specialist, ki bolnika pregleda, postavi diagnozo in predpiše zdravljenje.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Narišite relacijski podatkovni model. Entitete naj vsebujejo vse atribute, omenjene v besedilu, njihovo število pa lahko po potrebi razširite. <em>(4 točke)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> V diagramu označite števnost in vse števnosti oblike N:M ustrezno razrešite. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Za vsako entiteto označite primarni ključ in za dva od njih utemeljite izbiro. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.4.</strong> Na diagramu označite vse tuje ključe, ki nastopajo v vašem modelu. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>5.1.</strong> Entitete ZDRAVNIK, SPECIALIZACIJA, PACIENT, PREGLED (in vmesna ZDRAVNIK_SPECIALIZACIJA)<br><strong>5.2.</strong> ZDRAVNIK 1 : N PREGLED, PACIENT 1 : N PREGLED<br><strong>5.3.</strong> SPECIALIZACIJA: id_specializacije; PREGLED: id_pregleda<br><strong>5.4.</strong> ZDRAVNIK_SPECIALIZACIJA: id_zdravnika, id_specializacije; PREGLED: id_zdravnika, št_kartice",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-slika\"><div class=\"in-er\"><div class=\"in-entiteta\"><strong>ZDRAVNIK</strong><ul><li><u>id_zdravnika</u> <small>(PK)</small></li><li>ime</li><li>priimek</li><li>naslov</li><li>telefon</li></ul></div><div class=\"in-entiteta\"><strong>SPECIALIZACIJA</strong><ul><li><u>id_specializacije</u> <small>(PK)</small></li><li>področje</li></ul></div><div class=\"in-entiteta\"><strong>ZDRAVNIK_SPECIALIZACIJA</strong><ul><li><u>→id_zdravnika</u> <small>(PK)</small></li><li><u>→id_specializacije</u> <small>(PK)</small></li></ul></div><div class=\"in-entiteta\"><strong>PACIENT</strong><ul><li><u>št_kartice</u> <small>(PK)</small></li><li>ime</li><li>priimek</li><li>naslov</li></ul></div><div class=\"in-entiteta\"><strong>PREGLED</strong><ul><li><u>id_pregleda</u> <small>(PK)</small></li><li><em>id_zdravnika</em> <small>(FK)</small></li><li><em>št_kartice</em> <small>(FK)</small></li><li>datum</li><li>ura</li><li>diagnoza</li><li>zdravljenje</li></ul></div></div><ul class=\"in-razmerja\"><li>ZDRAVNIK 1 : N ZDRAVNIK_SPECIALIZACIJA</li><li>SPECIALIZACIJA 1 : N ZDRAVNIK_SPECIALIZACIJA</li><li>ZDRAVNIK 1 : N PREGLED</li><li>PACIENT 1 : N PREGLED</li></ul></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Entitete ZDRAVNIK, SPECIALIZACIJA, PACIENT, PREGLED (in vmesna ZDRAVNIK_SPECIALIZACIJA)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ZDRAVNIK M : N SPECIALIZACIJA razrešimo z vmesno entiteto ZDRAVNIK_SPECIALIZACIJA (dve razmerji 1 : N).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ZDRAVNIK 1 : N PREGLED, PACIENT 1 : N PREGLED</span></div><div class=\"rk-kom\">Pregled hkrati razreši razmerje M : N med zdravniki in pacienti.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ZDRAVNIK: id_zdravnika</span></div><div class=\"rk-kom\">Noben opisani atribut (ime, priimek …) zdravnika ne določa enolično, zato dodamo umetni ključ.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">PACIENT: št_kartice</span></div><div class=\"rk-kom\">Številka zdravstvene kartice že enolično določa pacienta.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">SPECIALIZACIJA: id_specializacije; PREGLED: id_pregleda</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ZDRAVNIK_SPECIALIZACIJA: id_zdravnika, id_specializacije; PREGLED: id_zdravnika, št_kartice</span></div><div class=\"rk-kom\">ZDRAVNIK, SPECIALIZACIJA in PACIENT tujih ključev nimajo.</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "preglednice"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-6",
+    "snovNaslov": "Preglednica",
+    "tocke": 10,
+    "besedilo": "<p>V Butalah so odprli trgovino z izdelki za zdravo prehrano. Lastnica Marička si je izdelala spodnjo preglednico s seznamom artiklov.</p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela mn-preglednica\"><tr><th class=\"pr-kot\"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr><tr><th>2</th><td></td><td></td><td><strong>DDV:</strong></td><td></td><td>9,50 %</td><td></td><td><strong>Rok uporabe:</strong></td><td>10</td></tr><tr><th>3</th><td></td><td></td><td><strong>Marža:</strong></td><td></td><td>23 %</td><td></td><td></td><td></td></tr><tr><th>4</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>5</th><td></td><td><strong>Koda artikla</strong></td><td><strong>Naziv artikla</strong></td><td><strong>Rok uporabe</strong></td><td><strong>Proizvodna cena</strong></td><td><strong>Prodajna cena</strong></td><td><strong>Nova koda artikla</strong></td><td></td></tr><tr><th>6</th><td></td><td>M0062</td><td>Ovseni kosmiči</td><td>12</td><td>0,74 €</td><td></td><td></td><td></td></tr><tr><th>7</th><td></td><td>M0057</td><td>Ajdova kaša</td><td>10</td><td>0,91 €</td><td></td><td></td><td></td></tr><tr><th>8</th><td></td><td>R0048</td><td>Pirini napihnjenci</td><td>8</td><td>1,18 €</td><td></td><td></td><td></td></tr><tr><th>9</th><td></td><td>F8101</td><td>Proso</td><td>9</td><td>1,25 €</td><td></td><td></td><td></td></tr><tr><th>10</th><td></td><td>T0605</td><td>Indijski oreščki</td><td>6</td><td>2,86 €</td><td></td><td></td><td></td></tr><tr><th>11</th><td></td><td>T0604</td><td>Basmati riž</td><td>10</td><td>0,78 €</td><td></td><td></td><td></td></tr><tr><th>12</th><td></td><td>T0306</td><td>Dimljen tofu</td><td>3</td><td>2,25 €</td><td></td><td></td><td></td></tr></table></div><p>Pomagate si lahko s funkcijami <code class=\"k\">MID(besedilo; zacetek; stevilo)</code>, <code class=\"k\">CONCAT(besedilo1; besedilo2; …)</code>, <code class=\"k\">IF(X; A; B)</code>, <code class=\"k\">COUNTIF(obseg; pogoj)</code> in <code class=\"k\">SUMIF(obseg; pogoj; obseg_seštevanja)</code>.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> V celico F6 vstavite formulo za izračun prodajne cene: prodajna cena = proizvodna cena + proizvodna cena · DDV + (proizvodna cena + proizvodna cena · DDV) · marža. Formulo oblikujte tako, da jo lahko kopirate navzdol. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Nove kode artiklov naj bodo sestavljene iz prvih dveh znakov stare kode, prvega znaka naziva artikla in roka uporabe. V celico G6 vstavite ustrezno formulo, ki jo lahko kopirate navzdol. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> V celico F17 vstavite formulo, ki bo preštela, koliko artiklov ima rok uporabe krajši od roka uporabe v celici H2. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.4.</strong> V celico F19 vstavite formulo, ki bo primerjala rok uporabe ajdove kaše in basmati riža ter izpisala »Ajdova kaša ima daljši rok uporabe.«, »Basmati riž ima daljši rok uporabe.« ali »Ajdova kaša in basmati riž imata enak rok uporabe.« <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.5.</strong> V celico F21 vstavite formulo, ki bo seštela prodajne cene tistih artiklov, ki imajo rok uporabe krajši od roka v celici H2. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>6.1.</strong> =E6+E6*$E$2+(E6+E6*$E$2)*$E$3<br><strong>6.2.</strong> =CONCAT(MID(B6;1;2);MID(C6;1;1);D6)<br><strong>6.3.</strong> =COUNTIF(D6:D12;\"&lt;\"&amp;H2)<br><strong>6.4.</strong> =IF(D7&gt;D11;\"Ajdova kaša ima daljši rok uporabe.\";IF(D7&lt;D11;\"Basmati riž ima daljši rok uporabe.\";\"Ajdova kaša in basmati riž imata enak rok uporabe.\"))<br><strong>6.5.</strong> =SUMIF(D6:D12;\"&lt;\"&amp;H2;F6:F12)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=E6+E6*$E$2+(E6+E6*$E$2)*$E$3</span></div><div class=\"rk-kom\">DDV (E2) in maržo (E3) zaklenemo z $.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=CONCAT(MID(B6;1;2);MID(C6;1;1);D6)</span></div><div class=\"rk-kom\">Za M0062, Ovseni kosmiči, 12 dobimo M0O12.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=COUNTIF(D6:D12;\"&lt;\"&amp;H2)</span></div><div class=\"rk-kom\">ali =COUNTIF(D6:D12;CONCAT(\"&lt;\";H2))</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=IF(D7&gt;D11;\"Ajdova kaša ima daljši rok uporabe.\";IF(D7&lt;D11;\"Basmati riž ima daljši rok uporabe.\";\"Ajdova kaša in basmati riž imata enak rok uporabe.\"))</span></div><div class=\"rk-kom\">Tri možnosti zahtevajo gnezdeni IF. Tu sta roka enaka (10), zato se izpiše tretje besedilo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=SUMIF(D6:D12;\"&lt;\"&amp;H2;F6:F12)</span></div><div class=\"rk-kom\">Pogoj preverjamo v stolpcu D, seštevamo stolpec F.</div></div></div>"
+   }
+  ]
+ },
+ {
   "id": "ric-informatika-2024-jesenski-1",
   "predmet": "informatika",
   "raven": "enotna",
