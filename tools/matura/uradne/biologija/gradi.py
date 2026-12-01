@@ -3,6 +3,8 @@
 #
 # Vsak rok je v svoji datoteki r<leto>_<rok>[_2].py z LETO, ROK, [IZVEDBA], DATUM, RIC (povezave na PDF),
 # POLA1 (40 nalog izbirnega tipa) in POLA2 (7 strukturiranih nalog po 10 točk; del A 1–5, del B 6–7).
+# Starejše pole imajo drugačno zgradbo (glej OBLIKE): 2012–2015 44 izbirnih nalog in 7 strukturiranih po 9 točk
+# (izbereš 4), 2004–2011 40 izbirnih nalog in 9 strukturiranih (izbereš 5, 120 minut; od 2008 po 8 točk).
 # Gradniki so isti kot pri vadbenih polah (tools/matura/biologija/gradi.py), le odgovori se ne premešajo:
 #   M(poglavje, vprasanje, [A, B, C, D], "C", razlaga, slika)   izbire = tab_izbire(glava, vrstice), če so v preglednici
 #   S(naslov, [poglavja], uvod, [P(...), ...], slika)            P(tocke, besedilo, rezultat, razlaga, slika)
@@ -90,7 +92,7 @@ def genski_kod():
     return g.tabela(["U na 2. mestu", "C na 2. mestu", "A na 2. mestu", "G na 2. mestu"], vrstice)
 
 
-_RIM = ["I", "II", "III", "IV", "V", "VI", "VII"]
+_RIM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
 
 
 def rodovnik_ric(osebe, poroke, otroci, napis=None, razmik=34):
@@ -168,6 +170,19 @@ def drevo(koren, napis=None, stevilke=True, dx=46, dy=24):
     return slike.fig(slike._svg(sir + 10, 20 + len(listi) * dy, "Filogenetsko drevo", "".join(d)), napis)
 
 
+# Zgradba pol po letih: (od leta, nalog v poli 1, nalog v poli 2, izbereš, točk na nalogo pole 2 ali None, minut pole 2)
+OBLIKE = [
+    (2016, 40, 7, None, 10, 90),
+    (2012, 44, 7, 4, 9, 90),
+    (2008, 40, 9, 5, 8, 120),
+    (2004, 40, 9, 5, None, 120),
+]
+
+
+def oblika(leto):
+    return next(o for o in OBLIKE if leto >= o[0])
+
+
 def zgradi(pot):
     ns = runpy.run_path(pot, init_globals={
         "M": M, "S": S, "P": P, "tab_izbire": tab_izbire, "drevo": drevo, "genski_kod": genski_kod, "opis": opis, "rodovnik_ric": rodovnik_ric,
@@ -179,26 +194,38 @@ def zgradi(pot):
     skupno = {"predmet": "biologija", "raven": "enotna", "leto": leto, "rok": rok, "izvedba": izvedba, "datum": datum,
               "ocenjevanje": ric.get("ocenjevanje")}
     pole = []
+    _, n1, n2, izberi, tocke2, cas2 = oblika(leto)
     pola1 = ns["POLA1"]
-    assert len(pola1) == 40, f"{pot}: pola 1 ima {len(pola1)} nalog"
+    assert len(pola1) == n1, f"{pot}: pola 1 ima {len(pola1)} nalog"
     pole.append({
         "id": f"ric-biologija-{leto}-{rok}{pripona}-1", **skupno, "stevilka": 1, "pdf": ric.get(1),
         "naslov": f"Biologija, {opis_roka}, izpitna pola 1",
-        "navodilo": "90 minut, 40 nalog izbirnega tipa, vsaka je vredna 1 točko (40 točk). Dovoljeno je računalo.",
+        "navodilo": f"90 minut, {n1} nalog izbirnega tipa, vsaka je vredna 1 točko ({n1} točk). Dovoljeno je računalo.",
         "vir": VIR.format(opis=f"biologija, {opis_roka}, izpitna pola 1"),
         "naloge": [{"id": str(i + 1), **g.izbirna(n)} for i, n in enumerate(pola1)],
     })
     pola2 = ns["POLA2"]
-    assert len(pola2) == 7, f"{pot}: pola 2 ima {len(pola2)} nalog"
+    assert len(pola2) == n2, f"{pot}: pola 2 ima {len(pola2)} nalog"
     naloge = []
     for i, s in enumerate(pola2):
-        s = dict(s, naslov=f"{'Del A' if i < 5 else 'Del B'} · {s['naslov']}")
+        if izberi is None:
+            s = dict(s, naslov=f"{'Del A' if i < 5 else 'Del B'} · {s['naslov']}")
+        else:
+            s = dict(s, naslov=f"{_RIM[i]}. {s['naslov']}")
+        g.TOCKE_STRUKTURIRANE = tocke2 if tocke2 else sum(d["t"] or 0 for d in s["deli"])
         naloge.append({"id": str(i + 1), **g.strukturirana(i + 1, s)})
+    if izberi is None:
+        navodilo2 = ("90 minut, 7 strukturiranih nalog po 10 točk. V delu A (naloge 1–5) izberi in reši 3, "
+                     "v delu B (nalogi 6 in 7) izberi in reši 1 (40 točk). Dovoljeno je računalo.")
+    elif tocke2:
+        navodilo2 = (f"{cas2} minut, {n2} strukturiranih nalog po {tocke2} točk. Izberi in reši {izberi} "
+                     f"({izberi * tocke2} točk). Dovoljeno je računalo.")
+    else:
+        navodilo2 = f"{cas2} minut, {n2} strukturiranih nalog. Izberi in reši {izberi}. Dovoljeno je računalo."
     pole.append({
         "id": f"ric-biologija-{leto}-{rok}{pripona}-2", **skupno, "stevilka": 2, "pdf": ric.get(2),
         "naslov": f"Biologija, {opis_roka}, izpitna pola 2",
-        "navodilo": ("90 minut, 7 strukturiranih nalog po 10 točk. V delu A (naloge 1–5) izberi in reši 3, "
-                     "v delu B (nalogi 6 in 7) izberi in reši 1 (40 točk). Dovoljeno je računalo."),
+        "navodilo": navodilo2,
         "vir": VIR.format(opis=f"biologija, {opis_roka}, izpitna pola 2"),
         "naloge": naloge,
     })
