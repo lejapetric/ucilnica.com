@@ -1459,5 +1459,372 @@
     "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">102 s</span></div><div class=\"rk-kom\">Najmanjši čas (drugi konj).</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">rezultati[1] = rezultati[1] + 6</span></div><div class=\"rk-kom\">Zmagovalec je drugi konj, indeks 1.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def povprecje(rezultati):\n    vsota = 0\n    for i in range(len(rezultati)):\n        vsota = vsota + rezultati[i]\n    return vsota / len(rezultati)</code></pre></div><div class=\"rk-kom\">len(rezultati) namesto 15.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">print(round(povprecje(rezultati), 1))</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">1 min 50 s = 110 s</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">105, 102, 108, 106, 110, 109, 106, 107, 103, 108</div><div class=\"rk-kom\">Časi do vključno 110 s (pred kaznijo).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.6.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def uvrsceni(rezultati, dovoljen_cas):\n    uvrscenih = 0\n    for i in range(len(rezultati)):\n        if rezultati[i] &lt;= dovoljen_cas:\n            uvrscenih = uvrscenih + 1\n    return uvrscenih</code></pre></div><div class=\"rk-kom\">Z &lt;= štejemo tudi konja s točno 110 s, kot pri prejšnjem vprašanju.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">print(str(len(rezultati)) + \", \" + str(uvrsceni(rezultati, 1 * 60 + 50)))</span></div><div class=\"rk-kom\"></div></div></div>"
    }
   ]
+ },
+ {
+  "id": "ric-informatika-2024-jesenski-2-1",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2024,
+  "rok": "jesenski",
+  "izvedba": 2,
+  "datum": "četrtek, 29. avgust 2024",
+  "ocenjevanje": "https://www.ric.si/mma/M242-451-2-3.pdf/2025040611085421/?m=1743930534",
+  "stevilka": 1,
+  "pdf": "https://www.ric.si/mma/M242-451-2-1.pdf/2025040611044488/?m=1743930284",
+  "naslov": "Informatika, jesenski rok 2024, 2. izpitni dan, izpitna pola 1",
+  "navodilo": "90 minut, 15 nalog, 36 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, jesenski rok 2024, 2. izpitni dan, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "osnove_informatike",
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "komuniciranje",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-3",
+    "snovNaslov": "Komuniciranje",
+    "tocke": 1,
+    "besedilo": "<p>Digitalne naprave si izmenjujejo podatkovne pakete iz ničel in enic. Pri prenosu lahko pride do napake, ko se kakšna enica spremeni v ničlo ali nasprotno. Najpreprostejša zaščita, ki omogoča zaznavo takšnih sprememb, je paritetna vsota – vsota ničel in enic po modulu dve. Na primer: paritetna vsota 100110110101 je 1, paritetna vsota 100110110111 pa 0.</p><p>Čim splošneje opišite primer napake v paketu, ki je s pomočjo paritetne vsote ne moremo zaznati.</p>",
+    "rezultat": "Če se spremeni sodo število bitov (npr. dva).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Če se spremeni sodo število bitov (npr. dva).</span></div><div class=\"rk-kom\">Vsaka sprememba bita obrne paritetno vsoto; dve spremembi jo obrneta nazaj, zato se vsota ne spremeni.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 1,
+    "besedilo": "<p>V butalski šoli so se učili o številskih sistemih. Števke so po velikosti 0, 1 in naprej do 9; če je števk premalo, nadaljujemo z A, B in tako naprej po abecedi. Napišite, katero je najmanjše desetiško število, ki je v neznanem številskem sistemu zapisano kot 5A. Utemeljite odgovor.</p>",
+    "rezultat": "65",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">A = 10 → osnova vsaj 11</div><div class=\"rk-kom\">Števka mora biti manjša od osnove; manjša osnova da manjše število.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">5A<sub>11</sub> = 5 · 11 + 10</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">65</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "splet"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-7",
+    "snovNaslov": "Predstavitev na svetovnem spletu",
+    "tocke": 1,
+    "besedilo": "<p>Na sliki je prikazana drevesna struktura map, ki jo uporabljamo pri izdelavi spletne strani. Kje vse je lahko datoteka s spletno stranjo, če je v njej naslov stilne predloge zapisan kot <code class=\"k\">../static/style.css</code>?</p><pre class=\"koda\"><code>projekt\n├── app\n│   └── css\n└── static</code></pre><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span><code class=\"k\">projekt</code></span></li><li><span class=\"izbira-crka\">B</span><span><code class=\"k\">app</code></span></li><li><span class=\"izbira-crka\">C</span><span><code class=\"k\">css</code></span></li><li><span class=\"izbira-crka\">D</span><span><code class=\"k\">static</code></span></li></ol>",
+    "rezultat": "B ali D (v mapi app ali v mapi static)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">../ = projekt</div><div class=\"rk-kom\">Mapa static je v mapi projekt, zato mora biti stran v mapi, katere nadrejena mapa je projekt.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B ali D (v mapi app ali v mapi static)</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "slika",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 1,
+    "besedilo": "<p>Peter Zmeda ima USB-ključek velikosti 1 MiB, na katerem bi rad shranil črno-belo sliko velikosti 1024 × 768 slikovnih točk. Za zapis sivine uporablja 16 bitov na slikovno točko. Ali lahko Peter zapiše sliko na USB-ključek v nestisnjeni obliki? Utemeljite odgovor.</p>",
+    "rezultat": "Ne, 1,5 MiB &gt; 1 MiB.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">1024 · 768 · 2 B = 1 572 864 B = 1,5 MiB</div><div class=\"rk-kom\">16 bitov = 2 bajta; 1 MiB = 1 048 576 B.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne, 1,5 MiB &gt; 1 MiB.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "slika",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 1,
+    "besedilo": "<p>Peter je narisal črno-belo sliko velikosti 521 535 488 slikovnih pik in jo v nestisnjeni obliki, brez dodatnih metapodatkov, shranil v datoteko »mojaslika.bmp«. Katero velikost datoteke je dobil?</p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>63664 KiB</span></li><li><span class=\"izbira-crka\">B</span><span>65,19 MiB</span></li><li><span class=\"izbira-crka\">C</span><span>5,21 GiB</span></li></ol>",
+    "rezultat": "A",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\">1 bit na piko (črna ali bela)</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">521 535 488 / 8 = 65 191 936 B</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">65 191 936 / 1024 = 63 664 KiB</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 2,
+    "besedilo": "<p>Podatke na internetu prenašamo v paketih, ki so omejeno dolgi. Protokol TCP zagotovi, da so podatki dostavljeni od pošiljatelja do prejemnika v istem zaporedju, kot so bili poslani. To doseže v dveh korakih.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> V prvem koraku mora protokol TCP podatke, ki so lahko poljubno dolgi, poslati po paketnem IP-omrežju. Kako to naredi? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> V drugem koraku mora protokol TCP zagotoviti isti vrstni red prejemniku dostavljenih podatkov. Kako to naredi? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> Podatke razdeli na manjše dele (segmente), od katerih vsakega pošlje v svojem IP-paketu.<br><strong>6.2.</strong> Segmente oštevilči; prejemnik jih po zaporednih številkah uredi v prvotni vrstni red.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Podatke razdeli na manjše dele (segmente), od katerih vsakega pošlje v svojem IP-paketu.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Segmente oštevilči; prejemnik jih po zaporednih številkah uredi v prvotni vrstni red.</span></div><div class=\"rk-kom\">Paketi lahko potujejo po različnih poteh in prispejo pomešani.</div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "informacijska_tehnologija",
+     "osnove_informatike"
+    ],
+    "tema": [
+     "omrezja",
+     "temeljni_pojmi"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 2,
+    "besedilo": "<p>V lokalnem omrežju butalske občine so nameščena štiri stikala (angl. switch). Vsako stikalo ima 28 izhodnih UTP-vtičnic. Ena izmed vtičnic se je pokvarila.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Najmanj koliko bitov je dolgo sporočilo sistemskemu administratorju, ki opisuje, katera izmed UTP-vtičnic ne deluje? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Najmanj koliko bitov je dolgo sporočilo, ki opisuje, na katerem stikalu je nedelujoča vtičnica? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> 7 bitov<br><strong>7.2.</strong> 2 bita",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">4 · 28 = 112 vtičnic</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\">2<sup>6</sup> = 64 &lt; 112 ≤ 128 = 2<sup>7</sup></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">7 bitov</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2 bita</span></div><div class=\"rk-kom\">Štiri stikala: log<sub>2</sub> 4 = 2.</div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 2,
+    "besedilo": "<p>V omrežjih uporabljamo različne naslove. Spodaj je napisanih osem naslovov, vendar so nekateri napisani napačno.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Naslove v srednjem stolpcu povežite z ustrezno plastjo (levo) in ustreznim imenom protokola (desno). Plasti: povezavna, mrežna, prenosna. Protokoli: Ethernet (MAC), IPv4, IPv5, IPv6. Naslovi: <code class=\"k\">1.2.3.4.5</code>, <code class=\"k\">1a-2b-3c-4d-5e-6f-ff</code>, <code class=\"k\">4.3.2.31</code>, <code class=\"k\">AAAA::4860::8888</code>, <code class=\"k\">1g-2b-3c-4d-5e-6f</code>, <code class=\"k\">B:4860:EEEE::1</code>, <code class=\"k\">ff-00-1a-2b-3c-4d</code>, <code class=\"k\">2001:0000:4860:fff0:8888:1KKK:0000:EEEE</code>. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>8.1.</strong> ff-00-1a-2b-3c-4d: povezavna plast, Ethernet (MAC)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-kom rk-sam\">Najprej izločimo napačne: 1.2.3.4.5 ima 5 bajtov, 1a-…-ff 7 bajtov, AAAA::4860::8888 dvakrat ::, 1g in 1KKK vsebujeta nešestnajstiške znake.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4.3.2.31: mrežna plast, IPv4</span></div><div class=\"rk-kom\">Štiri desetiška števila 0–255.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B:4860:EEEE::1: mrežna plast, IPv6</span></div><div class=\"rk-kom\">Šestnajstiške skupine z enim ::.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ff-00-1a-2b-3c-4d: povezavna plast, Ethernet (MAC)</span></div><div class=\"rk-kom\">Šest bajtov.</div></div><div class=\"rk-kom rk-sam\">Prenosna plast in IPv5 ostaneta brez naslova (na prenosni plasti so naslovi vrata).</div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 2,
+    "besedilo": "<p>Pri programiranju pogosto uporabljamo spremenljivke, ki hranijo vrednosti, ki se lahko spreminjajo med izvajanjem programa.</p><pre class=\"koda\"><code>x = 41\ny = 7\nz = 0\nwhile x &gt; 0:\n    x = x - y\n    z = z + 1\nx = x * (y - z)</code></pre><p class=\"pola-vprasanje\"><strong>9.1.</strong> Kako se spreminja vrednost spremenljivke x med izvajanjem programa? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>9.1.</strong> 41, 34, 27, 20, 13, 6, −1, −1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">41 → 34 → 27 → 20 → 13 → 6 → −1</div><div class=\"rk-kom\">Šestkrat odštejemo 7, z je takrat 6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">x = −1 · (7 − 6) = −1</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">41, 34, 27, 20, 13, 6, −1, −1</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": [
+     "osnove_informatike"
+    ],
+    "tema": [
+     "komuniciranje"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-3",
+    "snovNaslov": "Komuniciranje",
+    "tocke": 3,
+    "besedilo": "<p>Vsak proces komuniciranja je sestavljen iz več osnovnih elementov.</p><p class=\"pola-vprasanje\"><strong>10.1.</strong> Izberite si primer komuniciranja, ki vsebuje šest osnovnih elementov komuniciranja. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>10.2.</strong> Ob primeru komuniciranja iz prejšnjega vprašanja opredelite, kaj je vsak od osnovnih elementov. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>10.1.</strong> Telefonski pogovor.<br><strong>10.2.</strong> oddajnik: kdor govori; prejemnik: kdor posluša; sporočilo: govor prvega; povratna zveza: odgovor drugega; šum: motnje na zvezi; medij (kanal): telefonska povezava",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Telefonski pogovor.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">oddajnik: kdor govori; prejemnik: kdor posluša; sporočilo: govor prvega; povratna zveza: odgovor drugega; šum: motnje na zvezi; medij (kanal): telefonska povezava</span></div><div class=\"rk-kom\">Za 2 točki pet ali šest elementov.</div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": [
+     "osnove_informatike",
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "druzbeni_vidiki",
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-2",
+    "snovNaslov": "Družbeni vidiki informatike",
+    "tocke": 3,
+    "besedilo": "<p>Varnost v omrežju pomeni, da so uporabniki zaščiteni pred drugimi uporabniki in da jih informacijski sistemi ustrezno prepoznajo. Pri tem pogosto naletimo na pojme avtentikacija, avtorizacija in identifikacija.</p><p class=\"pola-vprasanje\"><strong>11.1.</strong> Vsakemu opisu pripišite ustrezen pojem: (a) ugotavljanje pristnosti identitete; (b) določitev ravni pravic uporabnika; (c) predstavitev identitete v okolju drugim. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>11.2.</strong> Kam spada varnostni način preverjanje v dveh korakih ali dvofaktorska verifikacija? <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Identifikacija.</span></li><li><span class=\"izbira-crka\">B</span><span>Avtentikacija.</span></li><li><span class=\"izbira-crka\">C</span><span>Avtorizacija.</span></li></ol>",
+    "rezultat": "<strong>11.1.</strong> (a) avtentikacija (overovitev), (b) avtorizacija, (c) identifikacija<br><strong>11.2.</strong> B",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">(a) avtentikacija (overovitev), (b) avtorizacija, (c) identifikacija</span></div><div class=\"rk-kom\">Najprej povemo, kdo smo (identifikacija), sistem to preveri (avtentikacija) in nam dodeli pravice (avtorizacija).</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\">Gre za dodatno preverjanje pristnosti identitete.</div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": [
+     "osnove_informatike",
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "temeljni_pojmi",
+     "slika",
+     "pisna"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-1",
+    "snovNaslov": "Temeljni pojmi",
+    "tocke": 3,
+    "besedilo": "<p>Peter je na vrhu gore fotografiral zanimiv prizor. Prijateljici Metki je poslal fotografijo prek socialnega omrežja, dedku, ki zna prebirati le sporočila SMS, pa je poslal sporočilo: »Na vrhu gore je na kamnu počival črn ptič z rumenim kljunom in gledal v modro nebo.«</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> Fotografija črnega ptiča z rumenim kljunom na kamnu pred modrim nebom.</p><p class=\"pola-vprasanje\"><strong>12.1.</strong> Poimenujte in opišite, kakšen način predstavitve informacije je dobila Metka in kakšen Petrov dedek, pri čemer naj vaš odgovor izpostavi različnost oblike informacije. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>12.2.</strong> Petrov dedek je zagotovo dobil slabšo predstavitev informacije kot Metka. Kaj bi moral narediti Peter, da bi za dedka izboljšal predstavitev? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>12.1.</strong> Dedek: pisna (besedilna) predstavitev, opis realnosti z Petrovimi besedami.<br><strong>12.2.</strong> Opis bi moral vsebovati več podatkov (podrobnosti o prizoru).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Metka: slikovna predstavitev, posnetek realnosti, kot jo je videl Peter.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Dedek: pisna (besedilna) predstavitev, opis realnosti z Petrovimi besedami.</span></div><div class=\"rk-kom\">Opis je izbor podatkov, ki se je Petru zdel pomemben.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Opis bi moral vsebovati več podatkov (podrobnosti o prizoru).</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "programska_oprema",
+     "strojna_oprema"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-4",
+    "snovNaslov": "Programska oprema",
+    "tocke": 4,
+    "besedilo": "<p>Pomembno opravilo računalnika je, da so zunanje naprave, ki so priključene nanj, dostopne za aplikacije. Uporabnik na primer pričakuje, da bo lahko uporabljal tiskalnik, ki ga je priključil na računalnik.</p><p class=\"pola-vprasanje\"><strong>13.1.</strong> Na Petrovem računalniku hkrati tečeta dva programa, ki tiskata vsak svoj dokument. V izpisu tiskalnika je pomešano besedilo iz obeh dokumentov. V katerem delu programske opreme je prišlo do napake in zakaj? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.2.</strong> Del programske opreme, ki skrbi za neposredno komunikacijo s tiskalnikom, je gonilnik. Peter je tiskalnik znamke GO zamenjal s tiskalnikom IR in moral zamenjati tudi gonilnik. Zakaj? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.3.</strong> Peter je slišal za datoteke po standardu PDF in PostScript. Ali mu lahko znanje o standardih pomaga pri nakupu naslednjega tiskalnika? Kako? Utemeljite odgovor. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>13.1.</strong> V operacijskem sistemu.<br><strong>13.2.</strong> Tiskalnik drugega proizvajalca uporablja drug protokol (ukaze) za komuniciranje.<br><strong>13.3.</strong> Da: kupi tiskalnik, ki razume enega od standardov (npr. PostScript ali PDF).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">V operacijskem sistemu.</span></div><div class=\"rk-kom\">Operacijski sistem dodeljuje vire (tiskalnik) aplikacijam; očitno ga je hkrati dodelil dvema.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Tiskalnik drugega proizvajalca uporablja drug protokol (ukaze) za komuniciranje.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Da: kupi tiskalnik, ki razume enega od standardov (npr. PostScript ali PDF).</span></div><div class=\"rk-kom\">Tak tiskalnik sprejme dokument v standardnem zapisu, zato ob menjavi ne potrebuje posebnega gonilnika.</div></div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 5,
+    "besedilo": "<p>Peter Zmeda se je pri informatiki učil, da si naprave v omrežju podatke izmenjujejo z uporabo različnih protokolov, ki so razdeljeni v plasti zaradi boljše modularnosti.</p><p class=\"pola-vprasanje\"><strong>14.1.</strong> Navedite po en protokol v treh različnih plasteh in zapišite, čemu je namenjen (kakšno storitev ponuja). <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>14.2.</strong> Za dostop do virov v omrežju potrebujemo nedvoumen naslov, na primer URL <code class=\"k\">ftp://ftp.arnes.si:12345/ubuntu/ubuntu-22.04.2-lts-arm64.img</code>. Del naslova so tudi vrata <strong>12345</strong>. Za katero plast gre in čemu so namenjena vrata? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>14.3.</strong> Peter se je spomnil, da naslovi URL navadno sploh nimajo vrat. Zakaj? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>14.1.</strong> aplikacijska plast: FTP, prenos datotek in pregledovanje oddaljenih map<br><strong>14.2.</strong> Vrata so naslov na prenosni plasti: določajo proces (program) na napravi, ki ponuja vir.<br><strong>14.3.</strong> Za standardne protokole so vrata vnaprej določena, zato jih lahko izpustimo.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">mrežna plast: IP (IPv4), prenos paketa do naslovnika po najboljših močeh</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">prenosna plast: TCP, zanesljiva dostava v istem vrstnem redu</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">aplikacijska plast: FTP, prenos datotek in pregledovanje oddaljenih map</span></div><div class=\"rk-kom\">Sprejemljivi so tudi drugi (Ethernet, UDP, HTTP, DNS …).</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vrata so naslov na prenosni plasti: določajo proces (program) na napravi, ki ponuja vir.</span></div><div class=\"rk-kom\">Tako paket, ki pride na napravo, nedvoumno dostavimo pravemu procesu.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Za standardne protokole so vrata vnaprej določena, zato jih lahko izpustimo.</span></div><div class=\"rk-kom\">Npr. 80 za HTTP, 443 za HTTPS, 21 za FTP, 22 za SSH.</div></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "splet"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-7",
+    "snovNaslov": "Predstavitev na svetovnem spletu",
+    "tocke": 5,
+    "besedilo": "<p>Vzgojiteljica Tinka želi izdelati spletno stran <code class=\"k\">index.html</code> za vrtčevsko skupino VEVERIČKE. V zavihku brskalnika naj se prikaže naslov VEVERIČKE. Stran želi shraniti v mapi <code class=\"k\">splet</code>, ki je tako kot mapa <code class=\"k\">izdelki</code> podmapa mape <code class=\"k\">vrtec</code>. Na vrhu strani naj bo naslov *Likovni izdelki skupine VEVERIČKE*. Na strani naj bodo v obliki seznama prikazana imena otrok (Ana, Urh, Jaka …), od vsakega imena pa povezava na stran z otrokovimi izdelki. Vse strani z izdelki so v mapi <code class=\"k\">izdelki</code>: Anini na <code class=\"k\">ana.html</code>, Urhovi na <code class=\"k\">urh.html</code> in tako naprej.</p><p class=\"pola-vprasanje\"><strong>15.1.</strong> Dopolnite kodo HTML (podani so le elementi <code class=\"k\">&lt;html&gt;</code>, <code class=\"k\">&lt;head&gt;</code> in <code class=\"k\">&lt;body&gt;</code>) z ustreznimi ukazi. <em>(5 točk)</em></p>",
+    "rezultat": "<strong>15.1.</strong> <pre class=\"koda\"><code>&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;VEVERIČKE&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Likovni izdelki skupine VEVERIČKE&lt;/h1&gt;\n  &lt;ul&gt;\n    &lt;li&gt;&lt;a href=\"../izdelki/ana.html\"&gt;Ana&lt;/a&gt;&lt;/li&gt;\n    &lt;li&gt;&lt;a href=\"../izdelki/urh.html\"&gt;Urh&lt;/a&gt;&lt;/li&gt;\n    &lt;li&gt;&lt;a href=\"../izdelki/jaka.html\"&gt;Jaka&lt;/a&gt;&lt;/li&gt;\n  &lt;/ul&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;VEVERIČKE&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Likovni izdelki skupine VEVERIČKE&lt;/h1&gt;\n  &lt;ul&gt;\n    &lt;li&gt;&lt;a href=\"../izdelki/ana.html\"&gt;Ana&lt;/a&gt;&lt;/li&gt;\n    &lt;li&gt;&lt;a href=\"../izdelki/urh.html\"&gt;Urh&lt;/a&gt;&lt;/li&gt;\n    &lt;li&gt;&lt;a href=\"../izdelki/jaka.html\"&gt;Jaka&lt;/a&gt;&lt;/li&gt;\n  &lt;/ul&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre></div><div class=\"rk-kom\">Točke: title v glavi, naslov h1, seznam ul/li, povezave a, pravilen relativni naslov ../izdelki/… (iz mape splet gremo v vrtec in nato v izdelki).</div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-informatika-2024-jesenski-2-2",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2024,
+  "rok": "jesenski",
+  "izvedba": 2,
+  "datum": "četrtek, 29. avgust 2024",
+  "ocenjevanje": "https://www.ric.si/mma/M242-451-2-3.pdf/2025040611085421/?m=1743930534",
+  "stevilka": 2,
+  "pdf": "https://www.ric.si/mma/M242-451-2-2.pdf/2025040611044499/?m=1743930284",
+  "naslov": "Informatika, jesenski rok 2024, 2. izpitni dan, izpitna pola 2",
+  "navodilo": "90 minut, 6 strukturiranih nalog, 44 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, jesenski rok 2024, 2. izpitni dan, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "baze"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-5",
+    "snovNaslov": "Podatkovna baza",
+    "tocke": 5,
+    "besedilo": "<p>Človek nenehno zaznava stvarno okolico. Posamezni deli okolice se posebej vtisnejo v spomin; te elemente imenujemo entitete. Da bi v entitetni množici lahko razlikovali vsako posamezno entiteto, moramo imeti v spominu nekaj lastnosti ali atributov, ki predstavnika entitete delajo edinstvenega.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> Fotografija mestne ulice s stavbami, drevesi, ljudmi in vozili.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Na sliki je upodobljena realna okolica, sestavljena iz entitet z različnimi atributi. Smiselno določite tri entitete. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Za vsako od prej naštetih entitet določite po tri atribute. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Kako rešimo težavo, do katere pride, če imata dva ali več predstavnikov entitete vse vrednosti atributov enake? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>1.1.</strong> stavba, drevo, oseba (ali vozilo)<br><strong>1.2.</strong> oseba: ime, višina, spol (vozilo: tip, letnik, registrska številka)<br><strong>1.3.</strong> Dodamo atribut, ki nedvoumno loči predstavnike (primarni ključ, npr. id).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">stavba, drevo, oseba (ali vozilo)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">stavba: višina, hišna številka, število oken</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">drevo: vrsta, višina, debelina debla</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">oseba: ime, višina, spol (vozilo: tip, letnik, registrska številka)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Dodamo atribut, ki nedvoumno loči predstavnike (primarni ključ, npr. id).</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "informacijska_tehnologija",
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "omrezja",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 5,
+    "besedilo": "<p>Butalska občina je postavila novo lokalno omrežje z osmimi stikali, od katerih ima vsako 24 UTP-priključkov. Lavdon Štimani je predlagal, da vsakemu priključku dodelijo enolično številsko oznako oblike:</p><p>&lt;številka stikala&gt; + 8 · &lt;številka UTP-priključka na stikalu&gt;</p><p>Stikala so oštevilčena od 0 do 7, priključki od 0 do 23.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> O katerem UTP-priključku govorimo, če je označen s številko 83? Utemeljite odgovor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Na petem stikalu se je pokvaril sedemnajsti UTP-priključek. Kakšno oznako ima? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Koliko bitov potrebujemo za enolično označevanje UTP-priključkov? Utemeljite odgovor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.4.</strong> Ali je mogoče enolično označevati UTP-priključke z manj biti? Utemeljite odgovor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.5.</strong> Župan je zapovedal postaviti še tri stikala (skupaj 11). Lavdon predlaga, da se številke priključkov množijo z 11, številke stikal pa so od 0 do 10. Ali je mogoče oznako zapisati z manj biti, kot če uporabimo Lavdonov obrazec? Utemeljite odgovor. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>2.1.</strong> stikalo 3, priključek 10<br><strong>2.2.</strong> 4 + 8 · 16 = 132<br><strong>2.3.</strong> 8 bitov (2<sup>8</sup> = 256 &gt; 191)<br><strong>2.4.</strong> Ne: priključkov je 8 · 24 = 192 &gt; 128 = 2<sup>7</sup>.<br><strong>2.5.</strong> Ne: priključkov je 11 · 24 = 264 &gt; 256, zato potrebujemo vsaj 9 bitov.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">83 = 3 + 8 · 10</div><div class=\"rk-kom\">Ostanek pri deljenju z 8 je številka stikala, količnik številka priključka.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">stikalo 3, priključek 10</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">peto stikalo = 4, sedemnajsti priključek = 16</div><div class=\"rk-kom\">Štejemo od 0.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4 + 8 · 16 = 132</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">največja oznaka: 7 + 8 · 23 = 191</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">8 bitov (2<sup>8</sup> = 256 &gt; 191)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne: priključkov je 8 · 24 = 192 &gt; 128 = 2<sup>7</sup>.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">največja oznaka: 10 + 11 · 23 = 263 → 9 bitov</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne: priključkov je 11 · 24 = 264 &gt; 256, zato potrebujemo vsaj 9 bitov.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "slika",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 5,
+    "besedilo": "<p>Peter je s fotoaparatom slikal drevo pred hišo. Izbral je format RAW z ločljivostjo 4000 × 3000 točk. Ko je želel sliko poslati Metki po e-pošti, je bila e-pošta zavrnjena, ker je priponka presegala dovoljeno velikost 25 MiB.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Pomagajte Petru izračunati velikost datoteke s sliko, če je vsaka točka zapisana s 24 biti. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Na podlagi izračuna dajte Petru dva bistveno različna predloga, kaj naj naredi, da bo Metki lahko poslal sliko v formatu RAW in v enem kosu. Svoja predloga utemeljite. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Peter je drevo ponovno slikal z enako ločljivostjo in bitno globino, a v formatu JPEG. Sliko je sedaj lahko poslal. Pojasnite, zakaj. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.4.</strong> Metka je primerjala prejeti sliki (pomanjšano RAW in JPEG). Zdi se ji, da je slika JPEG najboljša. Ali je to možno? Utemeljite odgovor. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 36 000 000 / 2<sup>20</sup> ≈ 34,33 MiB &gt; 25 MiB<br><strong>3.2.</strong> 2. Zmanjša bitno globino: ≤ 25 · 2<sup>20</sup> · 8 / 12 000 000 ≈ 17,5 bita, torej npr. 16 bitov.<br><strong>3.3.</strong> JPEG uporablja izgubno stiskanje, zato je datoteka bistveno manjša.<br><strong>3.4.</strong> Da.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">4000 · 3000 · 3 B = 36 000 000 B</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">36 000 000 / 2<sup>20</sup> ≈ 34,33 MiB &gt; 25 MiB</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1. Zmanjša ločljivost: število točk ≤ 25 · 2<sup>20</sup> · 8 / 24 ≈ 8,7 milijona (npr. 3400 × 2550).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2. Zmanjša bitno globino: ≤ 25 · 2<sup>20</sup> · 8 / 12 000 000 ≈ 17,5 bita, torej npr. 16 bitov.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">JPEG uporablja izgubno stiskanje, zato je datoteka bistveno manjša.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Da.</span></div><div class=\"rk-kom\">Zmanjšanje ločljivosti ali bitne globine kakovost poslabša bolj kot izgubno stiskanje JPEG, ki odstrani predvsem podrobnosti, ki jih oko slabo zazna.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje",
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 9,
+    "besedilo": "<p>Peter Zmeda je ob hiši zgradil pameten rezervoar za deževnico. Senzorji vsako minuto odčitajo prostornino vode. Če se prostornina v zadnjih petih minutah poveča za kritično vrednost (20 litrov) ali več, se sproži alarm in izpiše sporočilo, da so možne poplave.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Senzorji so odčitali prostornine (v litrih) po minutah 0 do 10: 1, 14, 15, 16, 18, 21, 22, 23, 36, 37, 39. Kdaj vse se je sprožil alarm? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Napišite funkcijo <code class=\"k\">monitor(podatki)</code>, ki bo sprožila alarm in izpisala ustrezno sporočilo, če se prostornina v zadnjih petih minutah poveča za kritično vrednost ali več. Za sprožitev alarma uporabite funkcijo <code class=\"k\">start_alarm()</code>. <em>(3 točke)</em></p><p>Peter je v rezervoar vgradil črpalko, ki izčrpa 3 litre vode na minuto. Senzorji so nato po minutah 0 do 12 odčitali: 1, 4, 5, 7, 8, 12, 10, 9, 7, 10, 11, 14, 16.</p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Kdaj se je črpalka zagotovo prižgala? Utemeljite odgovor. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Najmanj koliko vode je izčrpala črpalka? Utemeljite odgovor. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>4.1.</strong> Po 5. in po 8. minuti.<br><strong>4.2.</strong> <pre class=\"koda\"><code>podatki = [1, 14, 15, 16, 18, 21, 22, 23, 36, 37, 39]\n\ndef monitor(podatki):\n    kriticna_vrednost = 20\n    for i in range(1, len(podatki)):\n        for j in range(max(0, i - 5), i):      # zadnjih 5 minut\n            if podatki[i] - podatki[j] &gt;= kriticna_vrednost:\n                start_alarm()\n                print(\"Minuta:\", i, \"=&gt; možna poplava\")\n                break</code></pre><br><strong>4.3.</strong> Od konca 5. do konca 8. minute.<br><strong>4.4.</strong> vsaj 5 litrov",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">minuta 5: 21 − 1 = 20</div><div class=\"rk-kom\">Primerjamo z vrednostmi v zadnjih petih minutah.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">minuta 8: 36 − 16 = 20 (glede na minuto 3)</div><div class=\"rk-kom\">Pri ostalih minutah je razlika manjša od 20 (npr. minuta 9: 37 − 18 = 19).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Po 5. in po 8. minuti.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>podatki = [1, 14, 15, 16, 18, 21, 22, 23, 36, 37, 39]\n\ndef monitor(podatki):\n    kriticna_vrednost = 20\n    for i in range(1, len(podatki)):\n        for j in range(max(0, i - 5), i):      # zadnjih 5 minut\n            if podatki[i] - podatki[j] &gt;= kriticna_vrednost:\n                start_alarm()\n                print(\"Minuta:\", i, \"=&gt; možna poplava\")\n                break</code></pre></div><div class=\"rk-kom\">Za vsako minuto pregledamo največ pet prejšnjih meritev; break prepreči večkraten alarm v isti minuti.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Od konca 5. do konca 8. minute.</span></div><div class=\"rk-kom\">Takrat se je prostornina zmanjševala (12 → 10 → 9 → 7 L), kar je mogoče le s črpanjem.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">12 L − 7 L = 5 L</div><div class=\"rk-kom\">Najmanj toliko, saj je med črpanjem lahko še pritekalo.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">vsaj 5 litrov</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "predstavitev_informacije",
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "zapis_podatkov",
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 10,
+    "besedilo": "<p>Časovne podatke lahko predstavimo kot zaporedje številskih vrednosti. Absolutna časovna vrsta vsebuje izmerjene vrednosti, relativna pa razlike od prejšnje vrednosti, pri čemer je prva vrednost enaka prvi absolutni.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Dopolnite relativno časovno vrsto za absolutno vrsto 55, 41, 56, 25, 63, 54, 71, 90 (začetek relativne: 55, −14, 15, −31). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Napišite funkcijo <code class=\"k\">izpis_rel_vrednosti(tabela)</code>, ki bo izpisala relativne vrednosti za absolutno časovno vrsto v tabeli. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Najbolj levi bit pomeni predznak, preostali biti pa vrednost (pri 8 bitih je 1 = 00000001, −1 = 10000001). Zapišite v tem 8-bitnem zapisu števila 98, 131 in −56. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>5.4.</strong> Števila v časovni vrsti so predstavljena s 16-bitnim zapisom s predznakom. Obseg pomeni razliko med največjo in najmanjšo vrednostjo. Kateri od obeh zapisov (absolutni ali relativni) ima večji obseg? Utemeljite odgovor. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>5.1.</strong> 55, −14, 15, −31, 38, −9, 17, 19<br><strong>5.2.</strong> <pre class=\"koda\"><code>def izpis_rel_vrednosti(tabela):\n    print(tabela[0])                     # prva ostane enaka\n    for i in range(1, len(tabela)):\n        print(tabela[i] - tabela[i - 1])</code></pre><br><strong>5.3.</strong> −56 = 10111000<br><strong>5.4.</strong> Relativni.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">63 − 25 = 38, 54 − 63 = −9, 71 − 54 = 17, 90 − 71 = 19</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">55, −14, 15, −31, 38, −9, 17, 19</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def izpis_rel_vrednosti(tabela):\n    print(tabela[0])                     # prva ostane enaka\n    for i in range(1, len(tabela)):\n        print(tabela[i] - tabela[i - 1])</code></pre></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">98 = 01100010</span></div><div class=\"rk-kom\">98 = 64 + 32 + 2</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">131: ni mogoče zapisati</span></div><div class=\"rk-kom\">S 7 biti za vrednost je največje število 127.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">−56 = 10111000</span></div><div class=\"rk-kom\">56 = 32 + 16 + 8 = 0111000, spredaj predznak 1.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Relativni.</span></div><div class=\"rk-kom\">Razlike so lahko pozitivne in negativne in so lahko do dvakrat večje od razpona absolutnih vrednosti (v primeru: absolutne 25–90, obseg 65; relativne −31–55, obseg 86).</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "preglednice"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-6",
+    "snovNaslov": "Preglednica",
+    "tocke": 10,
+    "besedilo": "<p>V Butalah so odprli trgovino z izdelki za zdravo prehrano. Lastnica Marička si je izdelala spodnjo preglednico s seznamom artiklov.</p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela mn-preglednica\"><tr><th class=\"pr-kot\"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr><tr><th>2</th><td></td><td></td><td><strong>DDV:</strong></td><td></td><td>8,90 %</td><td></td><td><strong>Rok uporabe:</strong></td><td>8</td></tr><tr><th>3</th><td></td><td></td><td><strong>Marža:</strong></td><td></td><td>25 %</td><td></td><td></td><td></td></tr><tr><th>4</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>5</th><td></td><td><strong>Koda artikla</strong></td><td><strong>Naziv artikla</strong></td><td><strong>Rok uporabe</strong></td><td><strong>Proizvodna cena</strong></td><td><strong>Prodajna cena</strong></td><td><strong>Nova koda artikla</strong></td><td><strong>Izpis nove kode artikla</strong></td></tr><tr><th>6</th><td></td><td>M0062</td><td>Ovseni kosmiči</td><td>12</td><td>0,74 €</td><td></td><td></td><td></td></tr><tr><th>7</th><td></td><td>M0057</td><td>Ajdova kaša</td><td>10</td><td>0,91 €</td><td></td><td></td><td></td></tr><tr><th>8</th><td></td><td>R0048</td><td>Pirini napihnjenci</td><td>8</td><td>1,18 €</td><td></td><td></td><td></td></tr><tr><th>9</th><td></td><td>F8101</td><td>Proso</td><td>9</td><td>1,25 €</td><td></td><td></td><td></td></tr><tr><th>10</th><td></td><td>T0605</td><td>Indijski oreščki</td><td>6</td><td>2,86 €</td><td></td><td></td><td></td></tr><tr><th>11</th><td></td><td>T0604</td><td>Basmati riž</td><td>10</td><td>0,78 €</td><td></td><td></td><td></td></tr><tr><th>12</th><td></td><td>T0306</td><td>Dimljen tofu</td><td>3</td><td>2,25 €</td><td></td><td></td><td></td></tr></table></div><p>Pomagate si lahko s funkcijami <code class=\"k\">MID(besedilo; zacetek; stevilo)</code> (npr. <code class=\"k\">=MID(\"avtomehanik\"; 5; 3)</code> vrne »meh«), <code class=\"k\">CONCAT(besedilo1; besedilo2; …)</code>, <code class=\"k\">IF(X; A; B)</code>, <code class=\"k\">COUNTIF(obseg; pogoj)</code> in <code class=\"k\">SUMIF(obseg; pogoj; obseg_seštevanja)</code>.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> V celico F6 vstavite formulo za izračun prodajne cene: prodajna cena = proizvodna cena + proizvodna cena · DDV + (proizvodna cena + proizvodna cena · DDV) · marža. Formulo oblikujte tako, da jo lahko kopirate navzdol. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Lastnica želi nove kode, sestavljene iz drugega in zadnjega znaka stare kode, tretjega znaka naziva artikla in roka uporabe. V celico G6 vstavite ustrezno formulo, ki jo lahko kopirate navzdol. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> V celico H6 vstavite formulo, ki bo izpisala: »Nova koda artikla Ovseni kosmiči je 02s12.« in jo lahko kopirate navzdol. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.4.</strong> V celico F17 vstavite formulo, ki bo preštela, koliko artiklov ima prodajno ceno nižjo od dveh evrov. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.5.</strong> V celico F21 vstavite formulo, ki bo seštela prodajne cene artiklov, ki imajo rok uporabe krajši od roka v celici H2. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>6.1.</strong> =E6+E6*$E$2+(E6+E6*$E$2)*$E$3<br><strong>6.2.</strong> =CONCAT(MID(B6;2;1);MID(B6;5;1);MID(C6;3;1);D6)<br><strong>6.3.</strong> =CONCAT(\"Nova koda artikla \";C6;\" je \";G6;\".\")<br><strong>6.4.</strong> =COUNTIF(F6:F12;\"&lt;2\")<br><strong>6.5.</strong> =SUMIF(D6:D12;\"&lt;\"&amp;H2;F6:F12)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=E6+E6*$E$2+(E6+E6*$E$2)*$E$3</span></div><div class=\"rk-kom\">DDV in maržo zaklenemo z $.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=CONCAT(MID(B6;2;1);MID(B6;5;1);MID(C6;3;1);D6)</span></div><div class=\"rk-kom\">Stare kode imajo 5 znakov, zato je zadnji znak 5. Za M0062, Ovseni kosmiči, 12 dobimo 02s12.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=CONCAT(\"Nova koda artikla \";C6;\" je \";G6;\".\")</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=COUNTIF(F6:F12;\"&lt;2\")</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">=SUMIF(D6:D12;\"&lt;\"&amp;H2;F6:F12)</span></div><div class=\"rk-kom\">Pogoj preverjamo v stolpcu D, seštevamo stolpec F. Operator &amp; stakne znak &lt; z vrednostjo iz H2.</div></div></div>"
+   }
+  ]
  }
 ]
