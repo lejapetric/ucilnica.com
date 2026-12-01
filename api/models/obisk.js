@@ -9,7 +9,12 @@ const obiskSchema = new mongoose.Schema({
   dan: { type: String, required: true }, // "2026-12-01" (po slovenskem času)
   obiskovalec: { type: String, required: true }, // "u:<id uporabnika>" ali "g:<zgoščena vrednost>"
   uporabnik: { type: mongoose.Schema.Types.ObjectId, ref: "Uporabnik" },
+  // ogledi: strani, ki jih je brskalnik res prikazal (izvedel JavaScript)
+  // zahteve: vse zahteve strani s tega naslova, tudi robotov, ki se izdajajo za brskalnik
   ogledi: { type: Number, default: 0 },
+  zahteve: { type: Number, default: 0 },
+  // true, ko je brskalnik vsaj enkrat izvedel JavaScript strani (pravi obiskovalec, ne robot)
+  clovek: { type: Boolean, default: false },
   zacetek: { type: Date, default: Date.now },
 });
 
