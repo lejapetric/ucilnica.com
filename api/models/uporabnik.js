@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { PAKETI } from "../utils/dostop.js";
 
-// Tipi šol: srednja strokovna šola bo dodana kasneje (podatek se že lahko shrani).
+// Tipi šol: srednja strokovna šola → poklicna matura, gimnazija → splošna matura.
 export const TIPI_SOL = ["gimnazija", "srednja_strokovna"];
 export const RAVNI = ["osnovna", "visja"];
 
@@ -30,6 +30,9 @@ const uporabnikSchema = new mongoose.Schema(
     letoMature: { type: Number, min: 2000, max: 2100 },
     ravenMatematike: { type: String, enum: RAVNI },
     sola: { type: String, trim: true, maxlength: 120, default: "" },
+    // Predmeti, ki jih uporabnik opravlja na maturi (imena map v public/views, npr.
+    // "matematika" ali "poklicna_matematika"); pokažejo se na vrhu naslovnice.
+    predmeti: { type: [String], default: undefined },
 
     // Nastavitve
     nastavitve: {

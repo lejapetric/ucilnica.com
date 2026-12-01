@@ -33,8 +33,15 @@
     window.piflarKomponente[ime].catch(function () {});
   });
 
-  // Temni ali svetli način: shranjena izbira, sicer nastavitev sistema
-  var tema = preberi("piflar-tema");
+  // Temni ali svetli način: privzeto po nastavitvi sistema; drugo izbiro je mogoče
+  // shraniti le v Nastavitvah (ključ piflar-tema-izbira). Stari ključ piflar-tema je
+  // zapisovalo stikalo v glavi, ki ga ni več, zato ga pobrišemo (spet velja sistem).
+  try {
+    localStorage.removeItem("piflar-tema");
+  } catch (e) {
+    /* zasebno okno */
+  }
+  var tema = preberi("piflar-tema-izbira");
   if (tema !== "dark" && tema !== "light") {
     tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }

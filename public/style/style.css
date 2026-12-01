@@ -4468,3 +4468,102 @@ html[data-videz="tabla"] .racun-nov .page-header.racun-tabla {
     color: var(--text-muted);
     line-height: 1.5;
 }
+
+/* ============================================================
+   PRIKAZ GESLA (components.js, initPrikazGesla): gumb z očesom v polju
+   ============================================================ */
+.geslo-ovoj {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.prijava-polje .geslo-ovoj input {
+    width: 100%;
+    padding-right: 44px;
+}
+
+.geslo-oko {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.geslo-oko:hover {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+.geslo-oko:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.geslo-oko .geslo-oko-zaprto,
+.geslo-oko[aria-pressed="true"] .geslo-oko-odprto {
+    display: none;
+}
+
+.geslo-oko[aria-pressed="true"] .geslo-oko-zaprto {
+    display: block;
+}
+
+/* Edge/IE: lasten gumb za prikaz gesla bi bil podvojen */
+.geslo-ovoj input::-ms-reveal {
+    display: none;
+}
+
+/* ============================================================
+   MOJI PREDMETI — izbira v profilu (racun.js) in razdelek na naslovnici (components.js)
+   ============================================================ */
+.racun-predmeti {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 8px;
+}
+
+.racun-predmeti label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.racun-predmeti label:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.racun-predmeti input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    flex: none;
+}
+
+.moji-predmeti-prazno {
+    color: var(--text-secondary);
+}
+
+.moji-predmeti .section-head a,
+.moji-predmeti-prazno a {
+    color: var(--primary);
+    font-weight: 600;
+}

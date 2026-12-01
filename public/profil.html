@@ -62,9 +62,9 @@
               <span>Vrsta šole</span>
               <div class="racun-izbira" role="radiogroup" aria-label="Vrsta šole">
                 <label><input type="radio" name="tipSole" value="gimnazija"><span>Gimnazija</span></label>
-                <label title="Snov za poklicno maturo bo dodana kmalu"><input type="radio" name="tipSole" value="srednja_strokovna"><span>Srednja strokovna šola</span></label>
+                <label><input type="radio" name="tipSole" value="srednja_strokovna"><span>Srednja strokovna šola</span></label>
               </div>
-              <small id="tipSoleOpomba" hidden>Snov za poklicno maturo pripravljamo. Do takrat vidiš snov splošne mature.</small>
+              <small id="tipSoleOpomba">Gimnazija opravlja splošno maturo, srednja strokovna šola poklicno. Po shranjevanju se ti na naslovnici pokaže tvoja matura.</small>
             </div>
             <label class="prijava-polje"><span>Ime šole <span class="prijava-neobvezno">(neobvezno)</span></span>
               <input name="sola" type="text" maxlength="120" placeholder="npr. Gimnazija Bežigrad"></label>
@@ -93,6 +93,12 @@
                 </div>
               </div>
             </div>
+          </section>
+
+          <section class="racun-kartica racun-kartica--siroka" id="predmeti">
+            <h2>Moji predmeti</h2>
+            <p class="racun-opomba" id="predmetiOpomba">Izberi predmete, ki jih opravljaš na maturi. Po shranjevanju se ti pokažejo na vrhu naslovnice.</p>
+            <div id="predmetiIzbira" class="racun-predmeti" role="group" aria-labelledby="predmetiOpomba"></div>
           </section>
 
           <div class="racun-kartica--siroka racun-shrani">
