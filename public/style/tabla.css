@@ -938,3 +938,123 @@ html[data-videz="tabla"] .pola-oznaka {
 html[data-videz="tabla"] details.matura-pola.mn-izbrana {
     outline: none;
 }
+
+/* ---------- Naslovnica pod polico (components/domov.js): tvoja priprava in ponudba na tabli ----------
+   Svetla tema: bela tabla s flomastri, temna: zelena tabla s kredo (kot na vrhu strani).
+   Vzorec table: .domov-vzorec-karo ali .domov-vzorec-crte na <body> (privzeto brez vzorca). */
+html[data-videz="tabla"] {
+    --domov-crta: rgba(22, 24, 27, 0.22);
+    --domov-mreza: rgba(31, 63, 191, 0.07);
+    --domov-stevilo: var(--primary);
+    --domov-povezava: var(--rdeca);
+    --domov-tiho: var(--text-secondary);
+}
+html[data-videz="tabla"][data-theme="dark"] {
+    --domov-crta: rgba(244, 241, 230, 0.32);
+    --domov-mreza: rgba(244, 241, 230, 0.06);
+    --domov-stevilo: #FFE98A;
+    --domov-povezava: #FFE98A;
+    --domov-tiho: rgba(244, 241, 230, 0.7);
+}
+html[data-videz="tabla"] #tvojaPriprava .section-inner,
+html[data-videz="tabla"] .domov-ponudba-odsek .section-inner {
+    background-color: var(--tabla);
+    background-image:
+        radial-gradient(ellipse at 72% 28%, var(--mazilo), transparent 45%),
+        radial-gradient(ellipse at 18% 85%, var(--mazilo), transparent 40%);
+    border: 12px solid var(--okvir);
+    border-radius: 6px;
+    box-shadow: inset 0 0 140px var(--mazilo), 0 30px 40px -30px rgba(0, 0, 0, 0.45);
+    padding: 34px 38px 38px;
+}
+html[data-videz="tabla"] .domov-vzorec-karo #tvojaPriprava .section-inner,
+html[data-videz="tabla"] .domov-vzorec-karo .domov-ponudba-odsek .section-inner {
+    background-image:
+        linear-gradient(var(--domov-mreza) 1px, transparent 1px),
+        linear-gradient(90deg, var(--domov-mreza) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+html[data-videz="tabla"] .domov-vzorec-crte #tvojaPriprava .section-inner,
+html[data-videz="tabla"] .domov-vzorec-crte .domov-ponudba-odsek .section-inner {
+    background-image: repeating-linear-gradient(transparent 0 35px, var(--domov-mreza) 35px 36px);
+}
+html[data-videz="tabla"] #tvojaPriprava h2,
+html[data-videz="tabla"] .domov-ponudba-odsek h2 {
+    font-family: var(--font-roka);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.1;
+}
+html[data-videz="tabla"] #tvojaPriprava .section-head p {
+    font-family: var(--font-roka);
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--domov-tiho);
+}
+html[data-videz="tabla"] .domov-kartica,
+html[data-videz="tabla"] .domov-ponudba-kartica {
+    background: transparent;
+    border: 2px dashed var(--domov-crta);
+    border-radius: 8px;
+    box-shadow: none;
+}
+html[data-videz="tabla"] .domov-kartica:hover,
+html[data-videz="tabla"] .domov-ponudba-kartica:hover {
+    border-color: var(--domov-stevilo);
+    box-shadow: none;
+}
+html[data-videz="tabla"] .domov-oznaka,
+html[data-videz="tabla"] .domov-opis,
+html[data-videz="tabla"] .domov-ponudba-kartica p {
+    color: var(--domov-tiho);
+}
+html[data-videz="tabla"] .domov-naslov,
+html[data-videz="tabla"] .domov-ponudba-kartica h3 {
+    font-family: var(--font-roka);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+html[data-videz="tabla"] .domov-stevilo strong {
+    font-family: var(--font-roka);
+    font-size: 72px;
+    color: var(--domov-stevilo);
+}
+html[data-videz="tabla"] .domov-povezava {
+    color: var(--domov-povezava);
+}
+html[data-videz="tabla"] .domov-teden li {
+    background: transparent;
+    border: 1.5px solid var(--domov-crta);
+}
+html[data-videz="tabla"] .domov-teden li.opravljena {
+    border-color: var(--domov-stevilo);
+    background: transparent;
+}
+html[data-videz="tabla"] .domov-ponudba-ikona {
+    background: transparent;
+    color: var(--domov-stevilo);
+    border: 2px solid var(--domov-stevilo);
+    border-radius: 50%;
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] #tvojaPriprava .section-inner,
+    html[data-videz="tabla"] .domov-ponudba-odsek .section-inner {
+        border-width: 8px;
+        padding: 22px 18px 24px;
+    }
+}
+html[data-videz="tabla"] #tvojaPriprava .step {
+    background: transparent;
+    border: 2px dashed var(--domov-crta);
+    box-shadow: none;
+}
+html[data-videz="tabla"] #tvojaPriprava .step h3 {
+    font-family: var(--font-roka);
+    font-size: 26px;
+    font-weight: 700;
+}
+html[data-videz="tabla"] #tvojaPriprava .step p {
+    color: var(--domov-tiho);
+}
