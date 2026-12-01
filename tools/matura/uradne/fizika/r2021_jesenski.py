@@ -144,7 +144,7 @@ POLA2 = [
             [("@slika", graf(TH, DH, "t [h]", "d [μm]", premica=(1.95, 15.7))),
              ("k = [[Δd|Δt]] = [[35 μm − 15 μm|10 h]] = 2,0 μm h^-1", "Premica ne gre skozi izhodišče.", "graf")]),
           P(2, "Tipalo kamere ima v vrstici 8000 slikovnih elementov, širina tipala 16 mm pa je izmerjena na 10 μm natančno. Ali moramo v napaki premera celice, določeni pri drugem vprašanju, upoštevati tudi napako velikosti slikovnega elementa? Odgovor pojasnite.", "ne",
-            [("Δa = [[10 μm|8000]] ≈ 1 nm", "Napaka velikosti enega slikovnega elementa (na sliki celic, preračunano v enakem razmerju)."),
+            [("Δa = [[10 μm|8000]] ≈ 1 nm", "Napaka širine tipala se porazdeli na 8000 slikovnih elementov."),
              (None, "Za 9 elementov je to nekaj nm, kar je zanemarljivo proti napaki 2 μm = 2000 nm.")]),
       ]),
     S("Mehanika", ["newtonovi_zakoni_gravitacija", "delo_energija", "notranja_energija_toplota"],
