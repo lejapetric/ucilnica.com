@@ -5,7 +5,9 @@ import Uporabnik from "../models/uporabnik.js";
 import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
 import { posljiPotrditev } from "../utils/eposta.js";
 import { javniNaslov } from "../utils/seo.js";
+import { jeAdmin } from "../utils/admin.js";
 
+const BLOKIRAN = "Tvoj račun je blokiran. Če misliš, da gre za napako, nam piši.";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const POTRDITEV_VELJA_MS = 24 * 60 * 60 * 1000;
 
@@ -94,6 +96,7 @@ const potrdiEmail = async (req, res) => {
       message: "Geslo se ne ujema z geslom iz registracije. Če ga ne veš več, se registriraj znova z istim e-naslovom.",
       geslo: true,
     });
+  if (uporabnik.blokiran) return res.status(403).json({ message: BLOKIRAN, blokiran: true });
   uporabnik.emailPotrjen = true;
   uporabnik.potrditevHash = undefined;
   uporabnik.potrditevVelja = undefined;
@@ -137,6 +140,7 @@ const prijava = async (req, res) => {
       message: "E-naslov še ni potrjen. Klikni na povezavo, ki smo ti jo poslali po e-pošti.",
       potrditev: true,
     });
+  if (uporabnik.blokiran) return res.status(403).json({ message: BLOKIRAN, blokiran: true });
   nastaviPrijavo(res, uporabnik);
   res.status(200).json(uporabnik);
 };
@@ -147,9 +151,11 @@ const odjava = (req, res) => {
   res.status(204).end();
 };
 
-// GET /api/jaz
+// GET /api/jaz  (admin: true, če je uporabnik admin, da glava pokaže povezavo na admin stran)
 const jaz = (req, res) => {
-  res.status(200).json(req.uporabnik);
+  const u = req.uporabnik.toJSON();
+  if (jeAdmin(req.uporabnik)) u.admin = true;
+  res.status(200).json(u);
 };
 
 export default { registracija, potrdiEmail, ponovnoPotrditev, prijava, odjava, jaz };

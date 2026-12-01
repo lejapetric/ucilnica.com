@@ -2,10 +2,12 @@
 import "dotenv/config";
 import app from "./app.js";
 import { poveziBazo } from "./api/db.js";
+import { zacniBelezenjeObiskov } from "./api/utils/obiski.js";
 
 const port = process.env.PORT || 3000;
 
 await poveziBazo();
+zacniBelezenjeObiskov();
 
 app.listen(port, () => {
   console.log(
