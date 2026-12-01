@@ -1,0 +1,300 @@
+// Admin stran: kdo je admin (ADMIN_EMAIL), blokiranje, urejanje, izbris, statistika in štetje obiskov.
+// Baza je nadomeščena s seznamom v pomnilniku (MongoDB v testih ni na voljo).
+import { test, before, after, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import mongoose from "mongoose";
+import jwt from "jsonwebtoken";
+
+process.env.JWT_SECRET = "testna-skrivnost";
+process.env.NODE_ENV ??= "test";
+process.env.ADMIN_EMAIL = " Leja@Primer.si , drugi@primer.si";
+const { default: app } = await import("../app.js");
+const { default: Uporabnik } = await import("../api/models/uporabnik.js");
+const { default: Obisk } = await import("../api/models/obisk.js");
+const { default: Napredek } = await import("../api/models/napredek.js");
+const { default: Ustni } = await import("../api/models/ustni.js");
+const { default: Priprava } = await import("../api/models/priprava.js");
+const { default: Branje } = await import("../api/models/branje.js");
+const { default: AdminDnevnik } = await import("../api/models/admin-dnevnik.js");
+const { jeAdmin } = await import("../api/utils/admin.js");
+const obiski = await import("../api/utils/obiski.js");
+const { ponastaviOmejitve } = await import("../api/middleware/varnost.js");
+
+const nov = (podatki) => new Uporabnik({ gesloHash: "x", ...podatki });
+let baza, dnevnik, izbrisano;
+let leja, drugi, ana, nepotrjen;
+
+const zSelect = (v) => ({ select: () => v, lean: () => v, then: (ok, err) => Promise.resolve(v).then(ok, err) });
+Uporabnik.findById = (id) => zSelect(baza.find((u) => String(u._id) === String(id)) ?? null);
+Uporabnik.findOne = (q) => zSelect(baza.find((u) => u.email === q.email) ?? null);
+Uporabnik.prototype.save = async function () {
+  return this;
+};
+Uporabnik.deleteOne = async (q) => void (baza = baza.filter((u) => String(u._id) !== String(q._id)));
+for (const [ime, Model] of Object.entries({ Napredek, Ustni, Priprava, Branje, Obisk }))
+  Model.deleteMany = async (q) => void izbrisano.push([ime, String(q.uporabnik)]);
+AdminDnevnik.create = async (z) => void dnevnik.push(z);
+Object.defineProperty(mongoose.connection, "readyState", { get: () => 1, configurable: true });
+
+beforeEach(async () => {
+  leja = nov({ ime: "Leja", email: "leja@primer.si" });
+  drugi = nov({ ime: "Drugi", email: "drugi@primer.si" });
+  ana = nov({ ime: "Ana", priimek: "Novak", email: "ana@primer.si" });
+  nepotrjen = nov({ ime: "Neža", email: "neza@primer.si", emailPotrjen: false });
+  await ana.nastaviGeslo("Geslo1234");
+  baza = [leja, drugi, ana, nepotrjen];
+  dnevnik = [];
+  izbrisano = [];
+  ponastaviOmejitve();
+});
+
+let server, url;
+before(async () => {
+  server = app.listen(0);
+  await new Promise((r) => server.once("listening", r));
+  url = `http://localhost:${server.address().port}`;
+});
+after(() => server.close());
+
+const piskotek = (u) =>
+  `piflar_zeton=${jwt.sign({ sub: String(u._id), v: u.sejaVerzija ?? 0 }, process.env.JWT_SECRET, { algorithm: "HS256" })}`;
+const zahteva = (metoda, pot, u, telo) =>
+  fetch(url + "/api" + pot, {
+    method: metoda,
+    headers: { ...(u ? { Cookie: piskotek(u) } : {}), ...(telo ? { "Content-Type": "application/json" } : {}) },
+    body: telo ? JSON.stringify(telo) : undefined,
+  });
+
+test("admin je samo potrjen e-naslov iz ADMIN_EMAIL (velike črke in presledki ne motijo)", () => {
+  assert.equal(jeAdmin(nov({ ime: "L", email: "leja@primer.si" })), true);
+  assert.equal(jeAdmin(nov({ ime: "D", email: "drugi@primer.si" })), true);
+  assert.equal(jeAdmin(nov({ ime: "A", email: "ana@primer.si" })), false);
+  assert.equal(jeAdmin(nov({ ime: "L", email: "leja@primer.si", emailPotrjen: false })), false, "nepotrjen ni admin");
+  assert.equal(jeAdmin(nov({ ime: "L", email: "leja@primer.si", blokiran: true })), false);
+  assert.equal(jeAdmin(null), false);
+});
+
+test("admin API: gost dobi 401, navaden uporabnik 404, admin dostop", async () => {
+  assert.equal((await zahteva("GET", "/admin/dnevnik")).status, 401);
+  assert.equal((await zahteva("GET", "/admin/dnevnik", ana)).status, 404);
+  assert.equal((await zahteva("POST", "/admin/uporabniki/" + leja._id + "/blokiraj", ana, {})).status, 404);
+  AdminDnevnik.find = () => ({ sort: () => ({ skip: () => ({ limit: () => ({ lean: async () => [] }) }) }) });
+  AdminDnevnik.countDocuments = async () => 0;
+  const res = await zahteva("GET", "/admin/dnevnik", leja);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { zapisi: [], skupaj: 0, stran: 1, strani: 1 });
+});
+
+test("/api/jaz pove, ali je uporabnik admin", async () => {
+  assert.equal((await (await zahteva("GET", "/jaz", leja)).json()).admin, true);
+  assert.equal((await (await zahteva("GET", "/jaz", ana)).json()).admin, undefined);
+});
+
+test("blokiranje: odjavi z vseh naprav, prepreči prijavo, zapiše v dnevnik; odblokiranje", async () => {
+  const stariPiskotek = piskotek(ana);
+  const res = await zahteva("POST", `/admin/uporabniki/${ana._id}/blokiraj`, leja, { razlog: "  spam  " });
+  assert.equal(res.status, 200);
+  const odg = await res.json();
+  assert.equal(odg.blokiran, true);
+  assert.equal(odg.blokiranRazlog, "spam");
+  assert.equal("sejaVerzija" in odg, false, "admin ne vidi notranjih polj");
+  assert.equal(ana.sejaVerzija, 1);
+  assert.deepEqual(
+    dnevnik.map((z) => [z.admin, z.akcija, z.email, z.podrobnosti]),
+    [["leja@primer.si", "blokiraj", "ana@primer.si", "spam"]]
+  );
+
+  // star piškotek ne velja, nov (s pravo različico) tudi ne, ker je račun blokiran
+  assert.equal((await fetch(url + "/api/jaz", { headers: { Cookie: stariPiskotek } })).status, 401);
+  assert.equal((await zahteva("GET", "/jaz", ana)).status, 401);
+  // prijava s pravim geslom: 403 z razlogom
+  const prijava = await zahteva("POST", "/prijava", null, { email: "ana@primer.si", geslo: "Geslo1234" });
+  assert.equal(prijava.status, 403);
+  assert.equal((await prijava.json()).blokiran, true);
+  // z napačnim geslom ne izda, da je blokiran
+  assert.equal((await zahteva("POST", "/prijava", null, { email: "ana@primer.si", geslo: "Napacno123" })).status, 401);
+
+  const odbl = await zahteva("POST", `/admin/uporabniki/${ana._id}/odblokiraj`, leja, {});
+  assert.equal(odbl.status, 200);
+  assert.equal(ana.blokiran, false);
+  assert.equal(ana.blokiranRazlog, undefined);
+  assert.equal((await zahteva("POST", "/prijava", null, { email: "ana@primer.si", geslo: "Geslo1234" })).status, 200);
+});
+
+test("sebe in drugega admina ni mogoče blokirati, odjaviti ali izbrisati", async () => {
+  for (const cilj of [leja, drugi]) {
+    assert.equal((await zahteva("POST", `/admin/uporabniki/${cilj._id}/blokiraj`, leja, {})).status, 400);
+    assert.equal((await zahteva("POST", `/admin/uporabniki/${cilj._id}/odjavi`, leja, {})).status, 400);
+    assert.equal((await zahteva("DELETE", `/admin/uporabniki/${cilj._id}`, leja, { email: cilj.email })).status, 400);
+  }
+  assert.equal(leja.blokiran, false);
+  assert.equal(dnevnik.length, 0);
+});
+
+test("neznan ali neveljaven id: 404", async () => {
+  assert.equal((await zahteva("POST", "/admin/uporabniki/123/blokiraj", leja, {})).status, 404);
+  assert.equal((await zahteva("PATCH", `/admin/uporabniki/${"a".repeat(24)}`, leja, { ime: "X" })).status, 404);
+});
+
+test("urejanje podatkov in paketa, ročna potrditev e-naslova", async () => {
+  let res = await zahteva("PATCH", `/admin/uporabniki/${ana._id}`, leja, {
+    ime: " Anja ",
+    letnik: "4",
+    tipSole: "srednja_strokovna",
+    paket: "premium",
+    paketVelja: "2027-06-30",
+  });
+  assert.equal(res.status, 200);
+  assert.equal(ana.ime, "Anja");
+  assert.equal(ana.letnik, 4);
+  assert.equal(ana.tipSole, "srednja_strokovna");
+  assert.equal(ana.paket, "premium");
+  assert.equal(ana.paketVelja.toISOString().slice(0, 10), "2027-06-30");
+  assert.equal(dnevnik.length, 1);
+  assert.match(dnevnik[0].podrobnosti, /ime: Ana → Anja/);
+  assert.match(dnevnik[0].podrobnosti, /paket: brezplacno → premium/);
+
+  for (const napacno of [{ paket: "zlati" }, { letnik: 7 }, { ime: "" }, { paketVelja: "jutri" }, { emailPotrjen: false }]) {
+    res = await zahteva("PATCH", `/admin/uporabniki/${ana._id}`, leja, napacno);
+    assert.equal(res.status, 400, JSON.stringify(napacno));
+  }
+
+  res = await zahteva("PATCH", `/admin/uporabniki/${nepotrjen._id}`, leja, { emailPotrjen: true });
+  assert.equal(res.status, 200);
+  assert.equal(nepotrjen.emailPotrjen, true);
+  assert.equal((await res.json()).emailPotrjen, true);
+});
+
+test("odjava z vseh naprav poveča različico seje", async () => {
+  const res = await zahteva("POST", `/admin/uporabniki/${ana._id}/odjavi`, leja, {});
+  assert.equal(res.status, 200);
+  assert.equal(ana.sejaVerzija, 1);
+  assert.equal(dnevnik[0].akcija, "odjavi");
+});
+
+test("izbris zahteva e-naslov za potrditev in pobriše vse podatke", async () => {
+  assert.equal((await zahteva("DELETE", `/admin/uporabniki/${ana._id}`, leja, { email: "napak@primer.si" })).status, 400);
+  assert.ok(baza.includes(ana));
+
+  ana.stripeKupec = "cus_1";
+  ana.paket = "osnovni";
+  const placan = await zahteva("DELETE", `/admin/uporabniki/${ana._id}`, leja, { email: "ANA@primer.si" });
+  assert.equal(placan.status, 409, "plačan paket najprej opozori");
+  assert.ok(baza.includes(ana));
+
+  const res = await zahteva("DELETE", `/admin/uporabniki/${ana._id}`, leja, { email: "ana@primer.si", kljubPaketu: true });
+  assert.equal(res.status, 204);
+  assert.ok(!baza.includes(ana));
+  assert.deepEqual(izbrisano.map(([m]) => m).sort(), ["Branje", "Napredek", "Obisk", "Priprava", "Ustni"]);
+  assert.equal(dnevnik[0].akcija, "izbrisi");
+});
+
+test("statistika: obiski po dnevih in števila uporabnikov", async () => {
+  const danes = obiski.dan();
+  Obisk.aggregate = async () => [{ _id: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40 }];
+  Obisk.bulkWrite = async () => {};
+  const stari = { aggregate: Uporabnik.aggregate, countDocuments: Uporabnik.countDocuments };
+  let klic = 0;
+  Uporabnik.aggregate = async (cevovod) =>
+    cevovod[0].$match.createdAt ? [{ _id: danes, n: 2 }] : [{ _id: "premium", n: 1 }, { _id: "osnovni", n: 4 }];
+  Uporabnik.countDocuments = async () => [100, 7, 2, 30, 55, 9, 20][klic++];
+  try {
+    const res = await zahteva("GET", "/admin/statistika", leja);
+    assert.equal(res.status, 200);
+    const s = await res.json();
+    assert.equal(s.poDnevih.length, 30);
+    assert.equal(s.poDnevih.at(-1).dan, danes);
+    assert.deepEqual(s.danes, { dan: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40, registracije: 2 });
+    assert.equal(s.zadnjih7.obiskovalci, 12);
+    assert.deepEqual(s.uporabniki, {
+      skupaj: 100,
+      potrjeni: 93,
+      nepotrjeni: 7,
+      blokirani: 2,
+      aktivniDanes: 3,
+      aktivni7: 30,
+      aktivni30: 55,
+      novi7: 9,
+      novi30: 20,
+      osnovni: 4,
+      premium: 1,
+    });
+  } finally {
+    Object.assign(Uporabnik, stari);
+  }
+});
+
+test("seznam uporabnikov: iskanje je varno pred regex in vrne strani", async () => {
+  let pogoj;
+  const stari = { find: Uporabnik.find, countDocuments: Uporabnik.countDocuments };
+  Uporabnik.find = (q) => {
+    pogoj = q;
+    const v = [{ ...ana.toObject(), sejaVerzija: 3 }];
+    const veriga = { select: () => veriga, sort: () => veriga, skip: () => veriga, limit: () => veriga, lean: async () => v };
+    return veriga;
+  };
+  Uporabnik.countDocuments = async () => 51;
+  try {
+    const res = await zahteva("GET", "/admin/uporabniki?q=a.*(&filter=blokirani&stran=2", leja);
+    assert.equal(res.status, 200);
+    const s = await res.json();
+    assert.equal(s.strani, 2);
+    assert.equal(s.stran, 2);
+    assert.equal(s.uporabniki[0].email, "ana@primer.si");
+    assert.equal("sejaVerzija" in s.uporabniki[0], false);
+    assert.equal("gesloHash" in s.uporabniki[0], false);
+    assert.equal(pogoj.blokiran, true);
+    assert.equal(pogoj.$or[0].email.source, "a\\.\\*\\(");
+  } finally {
+    Object.assign(Uporabnik, stari);
+  }
+});
+
+test("štetje obiskov: samo strani, brez robotov; gost in prijavljen", async () => {
+  obiski.pocistiObiske();
+  const brskalnik = "Mozilla/5.0 (Windows NT 10.0) Chrome/130";
+  await fetch(url + "/", { headers: { "User-Agent": brskalnik } });
+  await fetch(url + "/prijava.html", { headers: { "User-Agent": brskalnik } });
+  await fetch(url + "/style/style.css", { headers: { "User-Agent": brskalnik } }); // ni stran
+  await fetch(url + "/ne-obstaja.html", { headers: { "User-Agent": brskalnik } }); // 404
+  await fetch(url + "/", { headers: { "User-Agent": "Googlebot/2.1" } }); // robot
+  await fetch(url + "/", { headers: { "User-Agent": brskalnik, "Sec-Fetch-Dest": "iframe" } }); // v okvirju
+  await fetch(url + "/", { headers: { "User-Agent": brskalnik, Cookie: piskotek(ana) } });
+  await new Promise((r) => setTimeout(r, 20));
+
+  const z = obiski.cakajociObiski();
+  assert.equal(z.length, 2, "en gost in en prijavljen");
+  const gost = z.find((o) => o.obiskovalec.startsWith("g:"));
+  assert.equal(gost.ogledi, 2);
+  assert.ok(!gost.obiskovalec.includes("127.0.0.1"), "IP se ne shrani");
+  const prijavljen = z.find((o) => o.obiskovalec.startsWith("u:"));
+  assert.equal(prijavljen.uporabnik, String(ana._id));
+
+  const zapisano = [];
+  Obisk.bulkWrite = async (ops) => void zapisano.push(...ops);
+  const zadnji = [];
+  const stari = Uporabnik.bulkWrite;
+  Uporabnik.bulkWrite = async (ops) => void zadnji.push(...ops);
+  try {
+    await obiski.izprazniObiske();
+  } finally {
+    Uporabnik.bulkWrite = stari;
+  }
+  assert.equal(zapisano.length, 2);
+  assert.equal(zadnji.length, 1);
+  assert.equal(String(zadnji[0].updateOne.filter._id), String(ana._id));
+  assert.equal(obiski.cakajociObiski().length, 0);
+});
+
+test("dan se šteje po slovenskem času", () => {
+  assert.equal(obiski.dan(new Date("2026-12-01T23:30:00Z")), "2026-12-02");
+  assert.equal(obiski.dan(new Date("2026-07-01T21:59:00Z")), "2026-07-01");
+  assert.equal(obiski.jeBot("Mozilla/5.0 (compatible; bingbot/2.0)"), true);
+  assert.equal(obiski.jeBot(""), true);
+  assert.equal(obiski.jeBot("Mozilla/5.0 (iPhone) Safari/604.1"), false);
+});
+
+test("admin.html ni v zemljevidu strani", async () => {
+  const xml = await (await fetch(url + "/sitemap.xml")).text();
+  assert.ok(!xml.includes("admin"));
+});
