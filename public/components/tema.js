@@ -123,7 +123,7 @@
   html.dataset.videz = videz;
   if (videz !== "tabla") return;
   document.write(
-    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Gaegu:wght@400;700&family=Barlow+Condensed:wght@600;700;800&display=swap">' +
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Itim&family=Barlow+Condensed:wght@600;700;800&display=swap">' +
       '<link rel="stylesheet" href="/style/tabla.css">' +
       '<script src="/components/polica.js" defer></scr' + 'ipt>'
   );
