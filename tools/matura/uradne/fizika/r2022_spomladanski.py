@@ -23,7 +23,7 @@ POLA1 = [
     M("sila_navor", "Breme je pritrjeno na kavelj dvigala z dvema vrvema, ki oklepata pravi kot. Leva vrv je dolga in položna, desna kratka in strma. Katera slika pravilno prikazuje sile obeh spodnjih vrvi in navpične vrvi na kavelj? Teža kavlja je zanemarljiva.",
       ["Sila leve (položne) vrvi je večja od sile desne vrvi.", "Sili spodnjih vrvi sta približno enaki, njuni vodoravni komponenti se ne izničita.",
        "Sila desne vrvi je nekoliko večja, a vodoravni komponenti se ne izničita.", "Sila desne (strme) vrvi je večja, vodoravni komponenti se izničita, navpična sila je enaka vsoti navpičnih komponent."], "D",
-      [(None, "Kavelj miruje, zato se vodoravni komponenti sil spodnjih vrvi izničita, navpična vrv pa uravnovesi njuni navpični komponenti.", "ravnovesje_navorov"),
+      [(None, "Kavelj miruje, zato se vodoravni komponenti sil spodnjih vrvi izničita, navpična vrv pa uravnovesi njuni navpični komponenti.", "newton1"),
        (None, "Strma vrv ima majhno vodoravno komponento glede na velikost, zato mora biti njena sila večja, da izniči vodoravno komponento položne vrvi.", "razstavljanje")]),
     M("sila_navor", "Voziček s težo 200 N vlečemo s silo 40 N poševno navzgor. Trenje med vozičkom in podlago je zanemarljivo, voziček se giblje pospešeno v vodoravni smeri. Kolikšna je velikost sile vozička na podlago?",
       ["več kot 200 N", "200 N", "med 160 N in 200 N", "160 N"], "C",
