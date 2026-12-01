@@ -92,4 +92,3 @@ html[data-predmet="francoscina"] .tip-naloga-oznaka, html[data-predmet="francosc
 html[data-predmet="francoscina"] .tip-naloge ol.postopek > li::before { background: none; color: var(--primary); border: 1.5px solid var(--primary); font-family: var(--font-display); font-style: italic; }
 html[data-predmet="francoscina"] .kazalo .kazalo-st { color: var(--rouge); font-family: var(--font-display); font-style: italic; }
 html[data-predmet="francoscina"] .tabela th { font-family: var(--font-display); font-style: italic; }
-html[data-predmet="francoscina"][data-theme="dark"] .menu-btn { color: #121729; }

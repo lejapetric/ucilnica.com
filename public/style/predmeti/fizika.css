@@ -106,5 +106,3 @@ html[data-predmet="fizika"] .tip-naloge ol.postopek > li::before { font-family: 
 html[data-predmet="fizika"][data-theme="dark"] .tip-naloge ol.postopek > li::before { color: #0A1A33; }
 html[data-predmet="fizika"] .kazalo .kazalo-st { font-family: var(--font-oznake); color: var(--oranzna); }
 html[data-predmet="fizika"] .link-item .arrow { color: var(--oranzna); }
-html[data-predmet="fizika"] .menu-btn { background: var(--platnica); }
-html[data-predmet="fizika"][data-theme="dark"] .menu-btn { background: var(--primary); color: #0A1A33; }

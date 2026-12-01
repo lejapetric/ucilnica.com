@@ -116,4 +116,3 @@ html[data-predmet="zgodovina"] .tip-naloge ol.postopek > li { padding-left: 40px
 html[data-predmet="zgodovina"] .kazalo .kazalo-st { font-family: var(--font-display); color: var(--zlato); }
 html[data-predmet="zgodovina"] .slika figcaption { font-style: italic; }
 html[data-predmet="zgodovina"] .link-item .arrow { color: var(--zlato); }
-html[data-predmet="zgodovina"][data-theme="dark"] .menu-btn { color: #1C150F; }

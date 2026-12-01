@@ -92,4 +92,3 @@ html[data-predmet="sociologija"] .tip-naloga-oznaka, html[data-predmet="sociolog
 html[data-predmet="sociologija"] .tip-naloge ol.postopek > li::before { background: var(--bg-card); color: var(--primary); border: 2px solid var(--primary); }
 html[data-predmet="sociologija"] .tip-naloge ol.postopek > li { position: relative; }
 html[data-predmet="sociologija"] .kazalo .kazalo-st { background: var(--primary-soft); color: var(--primary); border-radius: 50%; }
-html[data-predmet="sociologija"][data-theme="dark"] .menu-btn { color: #0F1A1B; }
