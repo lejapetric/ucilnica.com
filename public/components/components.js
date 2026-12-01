@@ -5,32 +5,31 @@
 const MATHJAX_URL = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js";
 const MOBILE_BREAKPOINT = 768;
 const HIDE_HEADER_AFTER = 80; // px
-const TEMA_KLJUC = "piflar-tema";
+const TEMA_KLJUC = "piflar-tema-izbira";
 
 // ============================================================
-// 0. TEMA — začetno temo nastavi tema.js v <head> (pred izrisom), tu je samo stikalo
+// 0. TEMA — začetno temo nastavi tema.js v <head> (pred izrisom). Privzeto velja
+//    nastavitev sistema; svetli ali temni način se izbere samo v Nastavitvah
+//    (racun.js kliče nastaviTemo).
 // ============================================================
 function nastaviTemo(tema) {
   document.documentElement.dataset.theme = tema;
-  const gumb = document.getElementById("temaPreklop");
-  if (!gumb) return;
-  const temna = tema === "dark";
-  gumb.setAttribute("aria-pressed", String(temna));
-  gumb.setAttribute("aria-label", temna ? "Vklopi svetli način" : "Vklopi temni način");
+}
+
+function shranjenaTema() {
+  try {
+    const t = localStorage.getItem(TEMA_KLJUC);
+    return t === "dark" || t === "light" ? t : null;
+  } catch {
+    return null; // zasebno okno
+  }
 }
 
 function initTema() {
-  const gumb = document.getElementById("temaPreklop");
-  if (!gumb) return;
-  nastaviTemo(document.documentElement.dataset.theme);
-  gumb.addEventListener("click", () => {
-    const nova = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    nastaviTemo(nova);
-    try {
-      localStorage.setItem(TEMA_KLJUC, nova);
-    } catch {
-      /* zasebno okno: tema velja do osvežitve */
-    }
+  // Brez izbire v Nastavitvah stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
+  const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+  mq?.addEventListener?.("change", (e) => {
+    if (!shranjenaTema()) nastaviTemo(e.matches ? "dark" : "light");
   });
 }
 
@@ -284,11 +283,15 @@ async function initUporabnik() {
   const el = document.getElementById("uporabnik");
   if (!el) return;
   const res = await fetch("/api/jaz").catch(() => null);
-  if (!res?.ok) return; // gost: ostane povezava "Prijava"
+  if (!res?.ok) return uskladiZUporabnikom(null); // gost: ostane povezava "Prijava"
   const u = await res.json();
   izrisiUporabnika(el, u);
-  // Stran Uredi podatke ob shranjevanju osveži krogec v glavi
-  window.addEventListener("piflar:uporabnik", (e) => izrisiUporabnika(el, e.detail));
+  uskladiZUporabnikom(u);
+  // Stran Uredi podatke ob shranjevanju osveži krogec v glavi, maturo in predmete
+  window.addEventListener("piflar:uporabnik", (e) => {
+    izrisiUporabnika(el, e.detail);
+    uskladiZUporabnikom(e.detail);
+  });
 }
 
 function izrisiUporabnika(el, u) {
@@ -420,6 +423,17 @@ function initIskanje() {
 
   const zacetni = new URLSearchParams(location.search).get(location.pathname === "/iskanje.html" ? "q" : "isci");
   if (zacetni) vnos.value = zacetni;
+  // Smo na strani zadetkov ali na strani, odprti iz zadetka (?isci=): X v iskalniku
+  // vrne na stran, kjer se je iskanje začelo.
+  const vIskanju = Boolean(zacetni);
+  function zapomniIzhodisce() {
+    if (vIskanju) return; // izhodišče je že shranjeno ob prvem iskanju
+    try {
+      sessionStorage.setItem(IZHODISCE_KLJUC, location.pathname + location.search + location.hash);
+    } catch {
+      /* zasebno okno */
+    }
+  }
 
   let zadnji = "", casovnik = null, aktivni = -1, kontroler = null;
 
@@ -513,6 +527,19 @@ function initIskanje() {
   });
   form.addEventListener("submit", (e) => {
     if (vnos.value.trim().length < 2) e.preventDefault();
+    else zapomniIzhodisce();
+  });
+  // klik na predlog (tudi Enter na izbranem predlogu)
+  seznam.addEventListener("click", (e) => {
+    if (e.target.closest("a[href]")) zapomniIzhodisce();
+  });
+  // X v iskalnem polju (dogodek "search" s praznim poljem)
+  vnos.addEventListener("search", () => {
+    if (vnos.value) return;
+    zadnji = "";
+    zapri();
+    if (vIskanju) nazajIzIskanja();
+    else if (header?.classList.contains("header--iskanje")) nastaviMobilno(false);
   });
   document.addEventListener("click", (e) => {
     if (!form.contains(e.target) && !odpri?.contains(e.target)) {
@@ -529,6 +556,23 @@ function initIskanje() {
     else zapri();
   }
   odpri?.addEventListener("click", () => nastaviMobilno(!header?.classList.contains("header--iskanje")));
+}
+
+// Stran, s katere je uporabnik začel iskati (zapiše jo initIskanje).
+const IZHODISCE_KLJUC = "ucilnica-pred-iskanjem";
+function nazajIzIskanja() {
+  let cilj = null;
+  try {
+    cilj = sessionStorage.getItem(IZHODISCE_KLJUC);
+    sessionStorage.removeItem(IZHODISCE_KLJUC);
+  } catch {
+    /* zasebno okno */
+  }
+  // samo poti na tej strani (brez //drug-streznik)
+  if (!cilj || !/^\/(?!\/)/.test(cilj)) {
+    cilj = location.pathname === "/iskanje.html" ? "/" : location.pathname;
+  }
+  location.href = cilj;
 }
 
 // ============================================================
@@ -1021,11 +1065,10 @@ function initBranje() {
 // STIKALO SPLOŠNA / POKLICNA MATURA
 // Stikala (.matura-stikalo) so v meniju, v glavi in na naslovnici. Izbira se
 // zapiše v <html data-matura> in localStorage; CSS skrije vsebino druge mature
-// ([data-matura-del]). Na strani predmeta druge mature odpre isti predmet na
-// izbrani maturi (če ga ima) ali naslovnico.
+// ([data-matura-del]). Na vseh drugih straneh preklop odpre naslovnico izbrane mature.
 // ============================================================
 const MATURA_KLJUC = "ucilnica-matura";
-const PM_PREDMETI = ["matematika", "slovenscina", "italijanscina", "anglescina", "kemija"];
+const jeNaslovnica = () => location.pathname === "/" || location.pathname === "/index.html";
 
 function nastaviMaturo(matura) {
   document.documentElement.dataset.matura = matura;
@@ -1050,16 +1093,9 @@ function initMaturaStikalo() {
     const matura = b.dataset.izberi;
     if (matura === document.documentElement.dataset.matura) return;
     nastaviMaturo(matura);
-    const m = location.pathname.match(/^\/views\/(poklicna_)?([a-z_]+)\//);
-    if (!m) return;
-    const naPoklicni = Boolean(m[1]);
-    if (naPoklicni === (matura === "poklicna")) return;
-    const predmet = m[2];
-    if (matura === "poklicna") {
-      location.href = PM_PREDMETI.includes(predmet) ? `/views/poklicna_${predmet}/poklicna_${predmet}.html` : "/#predmeti";
-    } else {
-      location.href = `/views/${predmet}/${predmet}.html`;
-    }
+    // Na naslovnici se vsebina zamenja na mestu; z vseh drugih strani (predmet,
+    // iskanje, profil …) gremo na naslovnico izbrane mature.
+    if (!jeNaslovnica()) location.href = "/";
   });
   // puščici levo/desno premakneta izbiro (radio skupina)
   document.addEventListener("keydown", (e) => {
@@ -1070,6 +1106,164 @@ function initMaturaStikalo() {
     drugi?.focus();
     drugi?.click();
   });
+}
+
+// ============================================================
+// PODATKI IZ PROFILA NA STRANI
+// - vrsta šole izbere maturo: srednja strokovna → poklicna, gimnazija → splošna
+//   (ob prvi prijavi in vsakič, ko se vrsta šole v profilu spremeni; vmes lahko
+//   uporabnik maturo prosto preklaplja s stikalom)
+// - izbrani predmeti se pokažejo na vrhu naslovnice (razdelek Moji predmeti).
+//   Seznam se hrani tudi v brskalniku, da se razdelek izriše takoj, preden
+//   polica.js iz kart naredi knjige (glej konec datoteke).
+// ============================================================
+const MOJI_PREDMETI_KLJUC = "ucilnica-moji-predmeti";
+const MATURA_PROFIL_KLJUC = "ucilnica-matura-profil";
+
+function preberiShranjeno(kljuc) {
+  try {
+    return localStorage.getItem(kljuc);
+  } catch {
+    return null;
+  }
+}
+function zapisiShranjeno(kljuc, vrednost) {
+  try {
+    if (vrednost === null) localStorage.removeItem(kljuc);
+    else localStorage.setItem(kljuc, vrednost);
+  } catch {
+    /* zasebno okno */
+  }
+}
+
+function shranjeniPredmeti() {
+  try {
+    const p = JSON.parse(preberiShranjeno(MOJI_PREDMETI_KLJUC) || "[]");
+    return Array.isArray(p) ? p.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function uskladiZUporabnikom(u) {
+  // izbrani predmeti
+  const predmeti = u?.predmeti ?? [];
+  if (JSON.stringify(predmeti) !== JSON.stringify(shranjeniPredmeti())) {
+    zapisiShranjeno(MOJI_PREDMETI_KLJUC, predmeti.length ? JSON.stringify(predmeti) : null);
+    if (jeNaslovnica()) izrisiMojePredmete(predmeti, true);
+  }
+  if (!u) return;
+
+  // vrsta šole → matura
+  const tip = u.tipSole || "gimnazija";
+  const prej = preberiShranjeno(MATURA_PROFIL_KLJUC);
+  if (tip === prej) return;
+  zapisiShranjeno(MATURA_PROFIL_KLJUC, tip);
+  // ob prvem obisku po tej spremembi ne preklapljamo gimnazijcev, ki so si sami izbrali poklicno
+  if (prej === null && tip === "gimnazija") return;
+  const matura = tip === "srednja_strokovna" ? "poklicna" : "splosna";
+  // na strani predmeta matura sledi strani; izbira velja od naslednje splošne strani naprej
+  if (/^\/views\//.test(location.pathname)) zapisiShranjeno(MATURA_KLJUC, matura);
+  else nastaviMaturo(matura);
+}
+
+// Karte predmetov z naslovnice (slug → karta), prebrane pred polico
+let predlogeKart = null;
+function preberiPredlogeKart() {
+  if (predlogeKart) return predlogeKart;
+  predlogeKart = new Map();
+  for (const a of document.querySelectorAll("#predmeti a.chapter-card")) {
+    const m = a.getAttribute("href")?.match(/^\/views\/([a-z_]+)\/\1\.html$/);
+    if (m) predlogeKart.set(m[1], a.cloneNode(true));
+  }
+  return predlogeKart;
+}
+
+function izrisiMojePredmete(predmeti, poPolici = false) {
+  const karte = preberiPredlogeKart();
+  document.getElementById("mojiPredmeti")?.remove();
+  const izbrani = predmeti.filter((p) => karte.has(p));
+  if (!izbrani.length) return;
+  const vsiPredmeti = document.getElementById("predmeti");
+  if (!vsiPredmeti) return;
+
+  const odsek = document.createElement("section");
+  odsek.className = "section moji-predmeti";
+  odsek.id = "mojiPredmeti";
+  odsek.setAttribute("aria-labelledby", "mojiPredmetiNaslov");
+  const notranji = document.createElement("div");
+  notranji.className = "section-inner";
+  const glava = document.createElement("div");
+  glava.className = "section-head";
+  const h2 = document.createElement("h2");
+  h2.id = "mojiPredmetiNaslov";
+  h2.textContent = "Moji predmeti";
+  const opis = document.createElement("p");
+  const uredi = document.createElement("a");
+  uredi.href = "/profil.html#predmeti";
+  uredi.textContent = "Uredi izbiro";
+  opis.append("Predmeti, ki si jih izbral(a) v profilu. ", uredi);
+  glava.append(h2, opis);
+  notranji.append(glava);
+
+  for (const matura of ["splosna", "poklicna"]) {
+    const del = document.createElement("div");
+    del.dataset.maturaDel = matura;
+    const moji = izbrani.filter((p) => p.startsWith("poklicna_") === (matura === "poklicna"));
+    if (moji.length) {
+      const seznam = document.createElement("div");
+      seznam.className = "chapters";
+      seznam.append(...moji.map((p) => karte.get(p).cloneNode(true)));
+      del.append(seznam);
+    } else {
+      const prazno = document.createElement("p");
+      prazno.className = "moji-predmeti-prazno";
+      prazno.append(
+        `Za ${matura === "poklicna" ? "poklicno" : "splošno"} maturo še nisi izbral(a) predmetov. `,
+        Object.assign(document.createElement("a"), { href: "/profil.html#predmeti", textContent: "Izberi jih v profilu." })
+      );
+      del.append(prazno);
+    }
+    notranji.append(del);
+  }
+  odsek.append(notranji);
+  vsiPredmeti.before(odsek);
+  // videz »Tabla in polica«: polica je že postavljena, zato knjige za ta razdelek dodamo posebej
+  if (poPolici) window.piflarPolica?.naslovnica(odsek);
+}
+
+// ============================================================
+// PRIKAZ GESLA — gumb z očesom v vsakem polju za geslo (prijava,
+// registracija, potrditev e-naslova, sprememba gesla, izbris računa)
+// ============================================================
+const IKONA_OKO =
+  '<svg class="geslo-oko-odprto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>' +
+  '<svg class="geslo-oko-zaprto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9"></path><path d="M9.9 5.2A9.4 9.4 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2"></path><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>';
+
+function initPrikazGesla(koren = document) {
+  for (const vnos of koren.querySelectorAll('input[type="password"]')) {
+    if (vnos.closest(".geslo-ovoj")) continue;
+    const ovoj = document.createElement("span");
+    ovoj.className = "geslo-ovoj";
+    vnos.replaceWith(ovoj);
+    const gumb = document.createElement("button");
+    gumb.type = "button";
+    gumb.className = "geslo-oko";
+    gumb.innerHTML = IKONA_OKO;
+    const nastavi = (viden) => {
+      vnos.type = viden ? "text" : "password";
+      gumb.setAttribute("aria-pressed", String(viden));
+      gumb.setAttribute("aria-label", viden ? "Skrij geslo" : "Pokaži geslo");
+      gumb.title = viden ? "Skrij geslo" : "Pokaži geslo";
+    };
+    nastavi(false);
+    // klik ne sme vzeti fokusa polju (na telefonu bi se tipkovnica skrila)
+    gumb.addEventListener("mousedown", (e) => e.preventDefault());
+    gumb.addEventListener("click", () => nastavi(vnos.type === "password"));
+    // po ponastavitvi obrazca (npr. uspešna sprememba gesla) je geslo spet skrito
+    vnos.form?.addEventListener("reset", () => nastavi(false));
+    ovoj.append(vnos, gumb);
+  }
 }
 
 // ============================================================
@@ -1091,6 +1285,7 @@ async function init() {
   initMaturaStikalo();
   initUporabnik();
   initTema();
+  initPrikazGesla();
   initIskanje();
   initKazaloStrani(kazalo);
   initMaturaPovezava();
@@ -1099,6 +1294,13 @@ async function init() {
   initBranje();
   initCasovniTrak();
   oznaciIskanje();
+}
+
+// Naslovnica: Moji predmeti iz brskalnika takoj (skripta je na koncu <body>, karte že
+// obstajajo), da jih polica.js, ki teče pred DOMContentLoaded, zloži na polico.
+if (jeNaslovnica() && document.getElementById("predmeti")) {
+  preberiPredlogeKart();
+  izrisiMojePredmete(shranjeniPredmeti());
 }
 
 if (document.readyState === "loading") {

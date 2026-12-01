@@ -232,11 +232,14 @@ test("urejanje profila, nastavitve, sprememba gesla in izbris računa", async ()
   assert.equal((await zahteva("PATCH", "/jaz", { tipSole: "fakulteta" }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { ime: " " }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { slika: "javascript:alert(1)" }, piskotek)).status, 400);
+  assert.equal((await zahteva("PATCH", "/jaz", { predmeti: ["matematika", "../admin"] }, piskotek)).status, 400);
+  assert.equal((await zahteva("PATCH", "/jaz", { predmeti: "matematika" }, piskotek)).status, 400);
 
   const slika = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
   const res = await zahteva("PATCH", "/jaz", {
     ime: "Bor", priimek: "Kos", letnik: "4", tipSole: "srednja_strokovna", letoMature: "2027",
     ravenMatematike: "visja", sola: "Gimnazija Kranj", starost: "", slika, nastavitve: { novice: true },
+    predmeti: ["poklicna_matematika", "poklicna_slovenscina", "poklicna_matematika"],
   }, piskotek);
   assert.equal(res.status, 200);
   const u = await res.json();
@@ -246,6 +249,7 @@ test("urejanje profila, nastavitve, sprememba gesla in izbris računa", async ()
   assert.equal(u.slika, slika);
   assert.equal(u.nastavitve.novice, true);
   assert.equal(u.nastavitve.opomniki, true);
+  assert.deepEqual(u.predmeti, ["poklicna_matematika", "poklicna_slovenscina"]);
 
   assert.equal((await post("/jaz/geslo", { staro: "napacno", novo: "Novo12345" }, piskotek)).status, 400);
   assert.equal((await post("/jaz/geslo", { staro: geslo, novo: "slabo" }, piskotek)).status, 400);
