@@ -5197,3 +5197,8 @@ html[data-theme="dark"] .logo-znak {
 .tp-naprava .tp-temna {
     clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
 }
+
+/* naslovnica: ročno napisan stavek pod velikim naslovom (Splošna/Poklicna matura) */
+.hero h1 + .hero-eyebrow {
+    margin-bottom: var(--space-3);
+}
