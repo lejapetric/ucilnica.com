@@ -5197,3 +5197,258 @@ html[data-theme="dark"] .logo-znak {
 .tp-naprava .tp-temna {
     clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
 }
+
+/* naslovnica: ročno napisan stavek pod velikim naslovom (Splošna/Poklicna matura) */
+.hero h1 + .hero-eyebrow {
+    margin-bottom: var(--space-3);
+}
+
+/* ============================================================
+   NASLOVNICA POD POLICO (index.html, components/domov.js):
+   tvoja priprava (prijavljeni) ali trije koraki (gostje) in tri kartice ponudbe
+   ============================================================ */
+.domov [hidden] {
+    display: none !important;
+}
+
+.domov-gumbi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--space-5);
+}
+
+.domov-kartice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.domov-kartica {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.domov-kartica:hover {
+    border-color: var(--gumb-poudarek);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.domov-oznaka {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.domov-naslov {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.domov-stevilo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.domov-stevilo strong {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--gumb-poudarek);
+}
+
+.domov-opis {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.domov-povezava {
+    margin-top: auto;
+    padding-top: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gumb-poudarek);
+}
+
+/* odštevanje je širše in nosi seznam snovi tega tedna */
+.domov-odstevanje {
+    grid-column: span 2;
+}
+
+@media (max-width: 640px) {
+    .domov-odstevanje {
+        grid-column: auto;
+    }
+}
+
+.domov-teden {
+    display: block;
+    margin-top: 8px;
+}
+
+.domov-teden-naslov {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.domov-teden ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.domov-teden li {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+
+.domov-teden li.opravljena {
+    background: color-mix(in srgb, var(--gumb-poudarek) 22%, transparent);
+}
+
+.domov-teden li.opravljena::before {
+    content: "✓ ";
+    font-weight: 700;
+}
+
+/* tri kartice ponudbe */
+.domov-ponudba {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 760px) {
+    .domov-ponudba {
+        grid-template-columns: 1fr;
+    }
+}
+
+.domov-ponudba-kartica {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 26px 24px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.domov-ponudba-kartica:hover {
+    border-color: var(--gumb-poudarek);
+    transform: translateY(-2px);
+}
+
+.domov-ponudba-ikona {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--gumb-poudarek);
+    color: var(--gumb-poudarek-besedilo);
+    margin-bottom: 6px;
+}
+
+.domov-ponudba-kartica h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+}
+
+.domov-ponudba-kartica p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+.domov-stevilke {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px 24px;
+    margin-top: var(--space-5);
+    color: var(--text-secondary);
+}
+.domov-stevilke[hidden] {
+    display: none;
+}
+.domov-stevilke strong {
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+    margin-right: 4px;
+}
+
+/* Noga: logotip in kratek opis levo, pravne strani desno, avtorske pravice v spodnji vrstici */
+.footer .footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+}
+.footer .footer-brand {
+    max-width: 520px;
+}
+.footer .footer-logo {
+    margin-bottom: var(--space-2);
+}
+.footer .footer-opis {
+    font-size: 14px;
+    margin: 0;
+}
+.footer .footer-pravno {
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    font-size: 14px;
+}
+.footer .footer-pravno a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+.footer .footer-pravno a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+.footer-spodaj {
+    max-width: 1200px;
+    margin: var(--space-5) auto 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-color);
+}
+.footer-spodaj .footer-meta {
+    margin: 0 !important;
+}
+@media (max-width: 640px) {
+    .footer .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .footer .footer-pravno {
+        gap: var(--space-2) var(--space-4);
+    }
+}
