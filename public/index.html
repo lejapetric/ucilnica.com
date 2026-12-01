@@ -405,82 +405,98 @@
             </div>
         </section>
 
+        <!-- ============ TVOJA PRIPRAVA (prijavljeni) / ZAČNI (gostje) — components/domov.js ============ -->
+        <section class="section domov" id="tvojaPriprava" aria-labelledby="domovNaslov">
+            <div class="section-inner">
+                <div class="section-head">
+                    <h2 id="domovNaslov">Začni v treh korakih</h2>
+                    <p id="domovPodnaslov">Brezplačen račun shrani tvoj napredek in ti vsak teden pripravi snov za ponavljanje.</p>
+                </div>
+
+                <div data-domov="gost">
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <h3>Izberi predmet</h3>
+                            <p>Na polici zgoraj ali v meniju izberi predmet, ki ga opravljaš na maturi.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <h3>Preberi razlago</h3>
+                            <p>Snov je razdeljena po maturitetnem katalogu, s primeri in rešitvami po korakih.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <h3>Reši pole</h3>
+                            <p>Znanje preveri z nalogami za vajo in na pravih maturitetnih polah.</p>
+                        </div>
+                    </div>
+                    <div class="domov-gumbi">
+                        <a href="/prijava.html#registracija" class="btn btn-primary">Ustvari brezplačen račun</a>
+                        <a href="#predmeti" class="btn btn-secondary">Najprej poglej predmete</a>
+                    </div>
+                </div>
+
+                <div class="domov-kartice" data-domov="prijavljen" hidden>
+                    <a class="domov-kartica domov-odstevanje" id="domovOdstevanje" href="/priprava.html" hidden>
+                        <span class="domov-oznaka">Sprotno učenje</span>
+                        <span class="domov-stevilo"><strong id="domovDni">0</strong> <span id="domovDniBeseda">dni</span></span>
+                        <span class="domov-opis" id="domovDatum">do mature</span>
+                        <span class="domov-teden" id="domovTeden"></span>
+                        <span class="domov-povezava">Odpri tedenski načrt →</span>
+                    </a>
+                    <a class="domov-kartica" id="domovNastavi" href="/priprava.html" hidden>
+                        <span class="domov-oznaka">Sprotno učenje</span>
+                        <strong class="domov-naslov">Koliko časa imaš do mature?</strong>
+                        <span class="domov-opis">Nastavi predmete in datum mature, pa ti vsak teden pripravimo snov in pokažemo, koliko dni je še ostalo.</span>
+                        <span class="domov-povezava">Nastavi v 1 minuti →</span>
+                    </a>
+                    <a class="domov-kartica" id="domovNadaljuj" href="#" hidden>
+                        <span class="domov-oznaka">Nadaljuj, kjer si ostal(a)</span>
+                        <strong class="domov-naslov" id="domovZadnjaSnov"></strong>
+                        <span class="domov-opis" id="domovZadnjiPredmet"></span>
+                        <span class="domov-povezava">Odpri razlago →</span>
+                    </a>
+                    <a class="domov-kartica" id="domovNaloge" href="/napredek.html" hidden>
+                        <span class="domov-oznaka">Moje naloge</span>
+                        <span class="domov-stevilo"><strong id="domovNeuspesne">0</strong> <span id="domovNalogBeseda">nalog</span></span>
+                        <span class="domov-opis">ti še ne gre. Poskusi jih znova.</span>
+                        <span class="domov-povezava">Poglej naloge →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ KAJ NAJDEŠ ============ -->
         <section class="section">
             <div class="section-inner">
                 <div class="section-head">
                     <h2>Kaj najdeš na Učilnici</h2>
-                    <p>Vse, kar potrebuješ za pripravo, od prve razlage do zadnje maturitetne pole.</p>
                 </div>
-                <div class="features">
-                    <div class="feature">
-                        <h3>Razlage po katalogu</h3>
-                        <p>Snov vsakega predmeta je razdeljena tako kot maturitetni katalog, s formulami, slikami in označeno višjo ravnjo.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Tipi nalog s postopki</h3>
-                        <p>Za vsak tip naloge izveš, kako ga prepoznaš, in dobiš univerzalni postopek z rešitvijo po korakih.</p>
-                    </div>
-                    <div class="feature">
+                <div class="domov-ponudba">
+                    <a href="#predmeti" class="domov-ponudba-kartica">
+                        <span class="domov-ponudba-ikona" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </span>
+                        <h3>Razlage snovi</h3>
+                        <p>Vsa snov po maturitetnem katalogu, s primeri in rešitvami po korakih.</p>
+                    </a>
+                    <a href="#predmeti" class="domov-ponudba-kartica">
+                        <span class="domov-ponudba-ikona" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                        </span>
+                        <h3>Naloge za vajo</h3>
+                        <p>Naloge po snoveh, ki jih stran sproti preveri. Postopek se pokaže, ko ga potrebuješ.</p>
+                    </a>
+                    <a href="#predmeti" class="domov-ponudba-kartica">
+                        <span class="domov-ponudba-ikona" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 15l2 2 4-4"></path></svg>
+                        </span>
                         <h3>Maturitetne pole</h3>
-                        <p>Pole iz matematike po letih in po snovi, z gumboma Rešitev in Postopek pri vsaki nalogi ter PDF z rešitvami ali brez.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Interaktivne naloge</h3>
-                        <p>Pri izbranih poglavjih vpišeš odgovor in stran ga takoj preveri. Prijavljenim beleži napredek, postopek pa pokaže, ko ga potrebuješ.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Iskalnik po vsej snovi</h3>
-                        <p>Iskalnik v glavi išče po vseh predmetih, ne loči velikih črk in strešic ter odpre stran točno na zadetku.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Kazalo na vsaki strani</h3>
-                        <p>Ob vsaki razlagi je lepljivo kazalo poglavij, podpoglavij in tipov nalog, da hitro skočiš, kamor želiš.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Temni način</h3>
-                        <p>Z gumbom z luno ali soncem v glavi preklopiš med svetlo in temno temo. Izbira se zapomni.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Brezplačna snov</h3>
-                        <p>Razlage in naloge so brezplačne za vse. Paket na strani <a href="/narocnina.html">Naročnina</a> odklene še vse rešene pole.</p>
-                    </div>
+                        <p>Pole preteklih let po rokih in po snovi, z rešitvami in postopki.</p>
+                    </a>
                 </div>
             </div>
-        </section>
-
-        <!-- ============ KAKO DELUJE ============ -->
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Kako deluje</h2>
-                    <p>Trije koraki do uspešne mature.</p>
-                </div>
-                <div class="steps">
-                    <div class="step">
-                        <span class="step-num">1</span>
-                        <h3>Izberi predmet in poglavje</h3>
-                        <p>Poglavje izbereš v meniju, spodaj na tej strani ali pa ga poiščeš z iskalnikom.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">2</span>
-                        <h3>Beri razlago in tipe nalog</h3>
-                        <p>Vsako poglavje ima razlago snovi in tipe nalog z rešitvami po korakih.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">3</span>
-                        <h3>Vadi na maturitetnih polah</h3>
-                        <p>Znanje preveri z interaktivnimi nalogami in na pravih maturitetnih polah.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ CTA ============ -->
-        <section class="cta-band">
-            <h2>Pripravljen na maturo?</h2>
-            <p>Začni z učenjem še danes. Izberi predmet in predelaj snov po korakih.</p>
-            <a href="#predmeti" class="btn btn-primary">Izberi predmet</a>
         </section>
 
     </div>
@@ -490,5 +506,6 @@
 
     <!-- JavaScript -->
     <script src="/components/components.js"></script>
+    <script src="/components/domov.js" defer></script>
 </body>
 </html>
