@@ -104,5 +104,4 @@ html[data-predmet="informatika"] .tip-naloge ol.postopek > li::before { font-fam
 html[data-predmet="informatika"] .kazalo .kazalo-st { font-family: var(--font-oznake); color: var(--jantar); }
 html[data-predmet="informatika"] .tip-naloge .kljucne li { font-family: var(--font-oznake); font-size: 12.5px; border-radius: 4px; color: var(--niz); }
 html[data-predmet="informatika"] code, html[data-predmet="informatika"] pre { font-family: var(--font-oznake); }
-html[data-predmet="informatika"][data-theme="dark"] .menu-btn { color: #14161E; }
 @media (prefers-reduced-motion: reduce) { html[data-predmet="informatika"] .page-header h1::after { animation: none; } }

@@ -15,6 +15,10 @@
 }
 
 :root {
+    /* gumb za meni in izbrana matura v stikalih (svetla: zamolklo modra) */
+    --gumb-poudarek: #5B74B8;
+    --gumb-poudarek-hover: #4C64A6;
+    --gumb-poudarek-besedilo: #FFFFFF;
     /* Barve */
     --primary: #4F46E5;
     --primary-dark: #3730A3;
@@ -141,13 +145,13 @@ input:focus-visible {
 
 /* Hamburger gumb — modro ozadje z belimi črtami */
 .menu-btn {
-    background: var(--primary);          /* modra (#4F46E5) */
+    background: var(--gumb-poudarek);
     border: none;
     cursor: pointer;
     padding: var(--space-2);
-    border-radius: var(--radius-sm);
+    border-radius: 6px;
     transition: background var(--transition), color var(--transition), box-shadow var(--transition);
-    color: #FFFFFF;                      /* bele črte */
+    color: var(--gumb-poudarek-besedilo);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -158,14 +162,13 @@ input:focus-visible {
 }
 
 .menu-btn:hover {
-    background: var(--primary-dark);     /* temnejša modra ob hoveru */
-    color: #FFFFFF;
-    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+    background: var(--gumb-poudarek-hover);
+    color: var(--gumb-poudarek-besedilo);
 }
 
 .menu-btn svg {
     display: block;
-    stroke: currentColor;                /* črte = bela */
+    stroke: currentColor;
     width: 20px;
     height: 20px;
 }
@@ -2462,6 +2465,10 @@ mjx-container[jax="CHTML"][display="true"] {
    33. TEMNI NAČIN
    ============================================================ */
 [data-theme="dark"] {
+    /* gumb za meni in izbrana matura (temna: žajbljevo zelena) */
+    --gumb-poudarek: #8DAA98;
+    --gumb-poudarek-hover: #9DB8A7;
+    --gumb-poudarek-besedilo: #111A15;
     color-scheme: dark;
 
     --primary: #7B80F7;
@@ -3945,9 +3952,9 @@ html:not([data-matura="poklicna"]) [data-matura-del="poklicna"] {
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
     padding: 3px;
-    border-radius: 999px;
-    background: var(--surface-2, #EEF0F4);
-    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
     font-family: var(--font-body, inherit);
     flex-shrink: 0;
     isolation: isolate;
@@ -3960,8 +3967,8 @@ html:not([data-matura="poklicna"]) [data-matura-del="poklicna"] {
     bottom: 3px;
     left: 3px;
     width: calc(50% - 3px);
-    border-radius: 999px;
-    background: var(--text-primary);
+    border-radius: 4px;
+    background: var(--gumb-poudarek);
     transition: transform 0.25s cubic-bezier(.2, .8, .2, 1);
 }
 html[data-matura="poklicna"] .matura-stikalo::before {
@@ -3973,7 +3980,7 @@ html[data-matura="poklicna"] .matura-stikalo::before {
     background: none;
     cursor: pointer;
     padding: 6px 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     font: inherit;
     font-size: var(--text-sm, 14px);
     font-weight: 600;
@@ -3983,7 +3990,7 @@ html[data-matura="poklicna"] .matura-stikalo::before {
     transition: color 0.2s;
 }
 .matura-stikalo button[aria-checked="true"] {
-    color: var(--bg-primary, #fff);
+    color: var(--gumb-poudarek-besedilo);
 }
 .matura-stikalo button:focus-visible {
     outline: 2px solid var(--primary);

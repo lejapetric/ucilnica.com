@@ -97,4 +97,3 @@ html[data-predmet="slovenscina"] .kazalo .kazalo-st { font-family: var(--font-di
 html[data-predmet="slovenscina"] .stran-kazalo-naslov { font-style: italic; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--primary); }
 html[data-predmet="slovenscina"] .tip-naloge .kljucne li { font-style: italic; border-radius: 4px; }
 html[data-predmet="slovenscina"] .navedek { border-left-color: var(--primary); }
-html[data-predmet="slovenscina"][data-theme="dark"] .menu-btn { color: #181214; }

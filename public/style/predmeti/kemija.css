@@ -97,4 +97,3 @@ html[data-predmet="kemija"] .tip-naloge ol.postopek > li::before {
 html[data-predmet="kemija"][data-theme="dark"] .tip-naloge ol.postopek > li::before { color: #0A1619; }
 html[data-predmet="kemija"] .kazalo .kazalo-st { font-family: var(--font-oznake); }
 html[data-predmet="kemija"] .tip-naloge .kljucne li { font-family: var(--font-oznake); font-size: 12.5px; border-radius: 6px; }
-html[data-predmet="kemija"][data-theme="dark"] .menu-btn { color: #0A1619; }

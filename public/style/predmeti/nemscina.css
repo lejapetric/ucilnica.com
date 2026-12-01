@@ -102,4 +102,3 @@ html[data-predmet="nemscina"] .tip-naloge ol.postopek > li:nth-child(3n+2)::befo
 html[data-predmet="nemscina"] .tip-naloge ol.postopek > li:nth-child(3n)::before { background: var(--rumena); color: #151515; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 html[data-predmet="nemscina"] .kazalo .kazalo-st { color: var(--primary); font-weight: 800; }
 html[data-predmet="nemscina"] .pazi { border-left-width: 8px; }
-html[data-predmet="nemscina"][data-theme="dark"] .menu-btn { color: #1A1A1A; }
