@@ -77,10 +77,30 @@
     $("domovNaloge").hidden = false;
   }
 
+  // 47 → "47", 492 → "490+", 27396 → "27.000+"
+  const zaokrozi = (n) => {
+    if (n < 100) return String(n);
+    const korak = 10 ** (String(n).length - 2);
+    const z = Math.floor(n / korak) * korak;
+    return String(z).replace(/\B(?=(\d{3})+$)/g, ".") + (z < n ? "+" : "");
+  };
+
+  async function stevilke() {
+    const s = await json("/api/stevilke");
+    const vrsta = $("domovStevilke");
+    if (!s || !vrsta) return;
+    for (const el of vrsta.querySelectorAll("[data-stevilka]")) {
+      const n = Number(s[el.dataset.stevilka]);
+      if (!n) return; // brez vseh številk vrstice raje ne pokažemo
+      el.textContent = zaokrozi(n);
+    }
+    vrsta.hidden = false;
+  }
+
   async function zacni() {
     if (!$("tvojaPriprava")) return;
     const u = await json("/api/jaz");
-    if (!u) return; // gost: ostanejo trije koraki
+    if (!u) return stevilke(); // gost: trije koraki in številke
     document.querySelector('[data-domov="gost"]').hidden = true;
     document.querySelector('[data-domov="prijavljen"]').hidden = false;
     $("domovNaslov").textContent = u.ime ? `Tvoja priprava, ${u.ime}` : "Tvoja priprava";
