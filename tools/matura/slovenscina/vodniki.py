@@ -135,6 +135,32 @@ ODPRTA = {
             "Utemeljitve so stvarne: koristi za naslovnika, za dijake, za kraj.",
         ]),
     ]),
+    "prijava": ("Uradna prijava (na razpis za delo)", [
+        ("Zgradba", [
+            "**Glava**: naslov sporočevalca, kraj in datum, naslov naslovnika.",
+            "**Zadeva** z izraženo temo (//Prijava na razpis za počitniško delo//) in spoštljiv nagovor (//Spoštovani!//).",
+            "**Izrek prijave** v 1. osebi ednine in **delovno mesto** (//Prijavljam se na …//), kje ste razpis našli.",
+            "**Predstavitev**: status (dijak 4. letnika), lastnosti iz razpisa, znanja (tuji jeziki), izkušnje, zanimanje za delo.",
+            "**Sklep**: vljudnostni zaključek, pozdrav, podpis in **priloge** (npr. potrdilo o šolanju).",
+        ]),
+        ("Slog in jezik", [
+            "Uradovalno, objektivno in jedrnato; resnični in smiselni podatki, brez ponavljanja in zastranitev.",
+            "Prijava ni prošnja: ne prosiš, ampak se prijaviš in utemeljiš, zakaj si primeren kandidat.",
+        ]),
+    ]),
+    "obvestilo": ("Javno obvestilo", [
+        ("Zgradba javnega obvestila", [
+            "**Naslov** besedilne vrste ali izrek obvestila (//Obvestilo// · //Obveščamo vas, da …//).",
+            "**Naslovnik** (npr. občani, obiskovalci) in **sporočevalec** (ustanova, društvo), navadno v glavi ali podpisu.",
+            "**Podatki o dogodku**: kateri dogodek, kdaj bi bil, kaj se spremeni (npr. odpade) in **smiseln razlog**.",
+            "**Nadomestna rešitev** z vsemi podatki: nov datum, ura, kraj ali kje dobiti informacije.",
+            "**Sklep**: prošnja za razumevanje; pregledna členitev, pomembni podatki poudarjeni.",
+        ]),
+        ("Slog in jezik", [
+            "Obveščevalno, enogovorno, jedrnato in natančno; brez ponavljanja.",
+            "Ne začni s predstavljanjem sporočevalca (//Smo zavod …//) in ne vabi: obvestilo ni vabilo.",
+        ]),
+    ]),
     "javno_vabilo": ("Javno vabilo", [
         ("Zgradba javnega vabila", [
             "**Naslov** (privlačen, a stvaren) in **kdo vabi** (društvo, krožek, šola).",
@@ -301,6 +327,18 @@ ODPRTA = {
             "Jasno navezovanje med povedmi (on, Erjavec, pisatelj) in pravilen zapis letnic in naslovov del.",
         ]),
     ]),
+    "oseba": ("Predstavitev osebe (opis in označitev)", [
+        ("Zgradba", [
+            "**Naslov**, ki izraža temo (ime osebe, ne le »Predstavitev«), in smiselni odstavki.",
+            "**Opis**: zunanji videz in izvor (družina, okolje).",
+            "**Označitev**: značajske lastnosti, podprte z dejanji osebe.",
+            "**Življenje in dosežki**: pomembni dogodki v časovnem zaporedju in to, po čemer je oseba znana.",
+        ]),
+        ("Slog in jezik", [
+            "Enogovorno publicistično besedilo, tretja oseba, preteklik; brez prvin uradnega pisma.",
+            "Natančni podatki (letnice, kraji), brez ponavljanja besed; upoštevaj obseg.",
+        ]),
+    ]),
     "turisticna": ("Vabljiva (subjektivna) turistična predstavitev", [
         ("Zgradba", [
             "**Naslov** ali nagovor, ki pritegne pozornost.",
@@ -357,7 +395,7 @@ def vrsta_odprte(besedilo):
     for kljuc, vzorec in (("lastni_zivljenjepis", "priložili prošnji"), ("odziv", "odziv"), ("zahvala", "zahval"), ("javno_vabilo", "javno vabilo"), ("javno_vabilo", "javnim vabilom"),
                           ("uradno_vabilo", "uradno vabilo"), ("prosnja", "prošnj"), ("komentar", "komentar"),
                           ("novica", "novico"), ("ocena", "oceno knjige"), ("porocilo", "poročilo"),
-                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj")):
+                          ("poziv", "poziv"), ("dopis", "dopis"), ("enciklopedija", "enciklopedij"), ("nasvet", "nasvet"), ("pritozba", "pritožb"), ("zivljenjepis", "življenjepis"), ("turisticna", "turistično središče"), ("odziv", "javno pismo"), ("kraj", "slovenski kraj"), ("oseba", "predstavitev osebe"), ("obvestilo", "obvestil"), ("prijava", "prijav")):
         if vzorec in b:
             return kljuc
     raise KeyError(f"neznana besedilna vrsta odprte naloge: {besedilo[:80]!r}")
