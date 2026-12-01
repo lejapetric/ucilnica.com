@@ -12,13 +12,13 @@ RODOVNIK = rodovnik_ric(
     [("I/1", 4.5, "m", 0, ""), ("I/2", 5.5, "z", 0, ""),
      ("II/1", 0.8, "m", 0, ""), ("II/2", 2.0, "z", 0, ""), ("II/3", 3.4, "m", 1, ""), ("II/4", 4.6, "m", 0, ""),
      ("II/5", 6.4, "z", 0, ""), ("II/6", 7.6, "m", 0, ""),
-     ("III/1", 0.0, "m", 0, ""), ("III/2", 1.0, "z", 0, ""), ("III/3", 2.0, "m", 0, ""), ("III/4", 3.0, "z", 0, ""), ("III/5", 4.0, "m", 0, ""),
-     ("III/6", 5.6, "z", 0, ""), ("III/7", 6.6, "m", 0, ""), ("III/8", 7.6, "m", 0, ""), ("III/9", 8.6, "z", 0, ""),
-     ("IV/1", 3.0, "m", 1, ""), ("IV/2", 4.0, "m", 0, ""), ("IV/3", 5.0, "z", 0, ""), ("IV/4", 6.0, "z", 1, ""), ("IV/5", 7.0, "m", 0, ""), ("IV/6", 8.0, "z", 0, "")],
+     ("III/1", 0.0, "m", 0, ""), ("III/2", 1.0, "z", 0, ""), ("III/3", 2.0, "m", 0, ""), ("III/4", 4.0, "z", 0, ""), ("III/5", 3.0, "m", 0, ""),
+     ("III/6", 6.2, "z", 0, ""), ("III/7", 7.2, "m", 0, ""), ("III/8", 5.2, "m", 0, ""), ("III/9", 8.2, "z", 0, ""),
+     ("IV/1", 2.1, "m", 1, ""), ("IV/2", 3.1, "m", 0, ""), ("IV/3", 4.1, "z", 0, ""), ("IV/4", 5.1, "z", 1, ""), ("IV/5", 6.1, "m", 0, ""), ("IV/6", 7.1, "z", 0, "")],
     [("I/1", "I/2"), ("II/1", "II/2"), ("II/5", "II/6"), ("III/4", "III/8")],
     [(("I/1", "I/2"), ["II/2", "II/3", "II/4", "II/5"]), (("II/1", "II/2"), ["III/1", "III/2", "III/3", "III/4", "III/5"]),
      (("II/5", "II/6"), ["III/6", "III/7", "III/8", "III/9"]), (("III/4", "III/8"), ["IV/1", "IV/2", "IV/3", "IV/4", "IV/5", "IV/6"])],
-    "Rodovnik Tay-Sachsove bolezni (naša risba po uradni poli). Polno: bolna oseba. III/4 in III/8 sta poročena.", razmik=40)
+    "Rodovnik Tay-Sachsove bolezni (naša risba po uradni poli). Polno: bolna oseba. Zaradi preglednosti sta III/4 in III/8 narisana drug ob drugem.", razmik=40)
 
 SPLET = diagram({
     "zel": (60, 300, "zelenjava"), "tra": (260, 300, "travniške rastline"), "sem": (460, 300, "semena"),
