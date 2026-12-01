@@ -2185,6 +2185,368 @@
   ]
  },
  {
+  "id": "ric-informatika-2023-spomladanski-1",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2023,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "ponedeljek, 12. junij 2023",
+  "ocenjevanje": "https://www.ric.si/mma/M231-451-1-3.pdf/20231009132014/?m=1696850414",
+  "stevilka": 1,
+  "pdf": "https://www.ric.si/mma/M231-451-1-1.pdf/20231009131954/?m=1696850394",
+  "naslov": "Informatika, spomladanski rok 2023, izpitna pola 1",
+  "navodilo": "90 minut, 15 nalog, 36 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, spomladanski rok 2023, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 1,
+    "besedilo": "<p>Kakšno vrednost ima spremenljivka <code class=\"k\">p</code> po izvedbi navedenega zaporedja ukazov?</p><pre class=\"koda\"><code>p = 31 / 4\nt = int(p + 0.45)\nk = p + t + p*t\nt = t % 3\np = int(k) // t+1</code></pre>",
+    "rezultat": "p = 77 // 2 + 1 = 38 + 1 = 39",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">p = 7,75; t = int(8,2) = 8</div><div class=\"rk-kom rk-sam\">k = 7,75 + 8 + 62 = 77,75; t = 8 % 3 = 2</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">p = 77 // 2 + 1 = 38 + 1 = 39</span></div><div class=\"rk-kom\">Celoštevilsko deljenje <code class=\"k\">//</code> ima prednost pred seštevanjem, zato se 1 prišteje šele na koncu.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "omrezja"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 1,
+    "besedilo": "<p>Spodnji naslov IPv6 napišite v najbolj okrajšani možni različici: <code class=\"k\">0009:0000:0000:0000:1000:0000:0B30:0000</code></p>",
+    "rezultat": "9::1000:0:B30:0",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">V vsaki skupini izpustimo vodilne ničle: 9:0:0:0:1000:0:B30:0.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">9::1000:0:B30:0</span></div><div class=\"rk-kom\">Najdaljše zaporedje ničelnih skupin (tri) nadomestimo z <code class=\"k\">::</code>; to smemo narediti le enkrat.</div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "slika",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 1,
+    "besedilo": "<p>Fotografije v računalniku običajno predstavimo z rastrskim zapisom. Imamo sliko velikosti 600 × 800 točk; vsaka točka ima tri barvne komponente, vsako zapišemo z 8 biti. Koliko prostora zasede slika v nestisnjeni obliki?</p>",
+    "rezultat": "480 000 · 3 B = 1 440 000 B ≈ 1,44 MB (11 520 000 bitov)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">600 · 800 = 480 000 točk, vsaka zasede 3 · 8 bitov = 3 B</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">480 000 · 3 B = 1 440 000 B ≈ 1,44 MB (11 520 000 bitov)</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "slika"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 1,
+    "besedilo": "<p>Metka Hitra je Petru Zmedi prinesla sliko cvetočega sadnega vrta, ki jo je naslikala z akvareli na risalni papir. Prosila ga je, da sliko digitalizira, ker jo želi objaviti natisnjeno v šolski publikaciji. Zapišite, kateri barvni model je pravi, da bo slika primerna za tisk v čim višji kakovosti, ter odgovor utemeljite.</p>",
+    "rezultat": "CMYK",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">CMYK</span></div><div class=\"rk-kom\">Slika bo natisnjena na papir, kjer se barve mešajo snovno (subtraktivno), tako kot pri tiskarskih barvilih C, M, Y in K.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "zvok"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-4",
+    "snovNaslov": "Zvočna predstavitev",
+    "tocke": 1,
+    "besedilo": "<p>Impro skupina Veseli Butalci je naredila zvočni posnetek igre in ga želi ponuditi na spletni strani kot poddajo (podcast). Svetujte jim, katero obliko zapisa naj izberejo, da bo datoteka čim manjša. Utemeljite.</p>",
+    "rezultat": "MP3 (ali drug izgubni zapis, npr. AAC, Opus)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">MP3 (ali drug izgubni zapis, npr. AAC, Opus)</span></div><div class=\"rk-kom\">Izgubno stiskanje ustvari majhno datoteko, kakovost pa za govor ostane dovolj dobra.</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "osnove_informatike"
+    ],
+    "tema": [
+     "komuniciranje"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-3",
+    "snovNaslov": "Komuniciranje",
+    "tocke": 2,
+    "besedilo": "<p>Peter Zmeda želi poklicati Manco Krasno in ji predlagati, da gresta skupaj v kino. Ker zna njegov brat Pavel zelo dobro oponašati njegov govor, ga skrbi, da Manca ne bo verjela, da govori z njim.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Kaj lahko Peter naredi, da bo Manca prepričana, da v resnici govori z njim? Opišite primer komunikacije, s katerim utemeljujete odgovor. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>6.1.</strong> Primer: Manca ga vpraša, kje sta se prvič srečala; pravilen odgovor pozna samo Peter.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Uporabita skupno skrivnost, ki jo poznata samo onadva.</span></div><div class=\"rk-kom\">S tem se Peter avtenticira (dokaže identiteto).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Primer: Manca ga vpraša, kje sta se prvič srečala; pravilen odgovor pozna samo Peter.</span></div><div class=\"rk-kom\">Možna je tudi uporaba para javnega in zasebnega ključa (digitalni podpis).</div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "osnove_informatike"
+    ],
+    "tema": [
+     "temeljni_pojmi"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-1",
+    "snovNaslov": "Temeljni pojmi",
+    "tocke": 2,
+    "besedilo": "<p>Človek z interpretacijo podatkov oblikuje informacijo.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Ali si lahko iz vsakega podatka ustvarimo informacijo? Odgovor utemeljite s primerom. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>7.1.</strong> Prejemnik zgradi informacijo na podlagi predznanja; brez njega (ali če iz podatka ne izve nič novega) informacije ne dobi.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Prejemnik zgradi informacijo na podlagi predznanja; brez njega (ali če iz podatka ne izve nič novega) informacije ne dobi.</span></div><div class=\"rk-kom\">Primer: podatek »37,8« brez vedenja, da gre za telesno temperaturo, nam ne pove ničesar.</div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "osnove_informatike"
+    ],
+    "tema": [
+     "temeljni_pojmi"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-1",
+    "snovNaslov": "Temeljni pojmi",
+    "tocke": 2,
+    "besedilo": "<p>Pavle Zaropotaj, sodnik in župan Višnje Gore, se je odločil, da bo beležil imena polžev, ki bodo zmagali na dirkah. Jurček Griža mu bo po vsaki tekmi sporočal podatke.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Na tekmi je sodelovalo 64 polžev, pred tekmo so vsi imeli enako možnost za zmago. Koliko informacije je prejel Pavle, ko mu je Jurček sporočil, kateri polž je prvi prilezel na cilj? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Pred tekmo je Jurček Pavlu sporočil, da ima eden od polžev poškodovano hišico in ni več aerodinamičen. Ali se je količina informacije, ki jo je po tekmi sporočil, spremenila? Utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>8.1.</strong> 6 bitov<br><strong>8.2.</strong> Zmanjšala se je.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">I = log<sub>2</sub> 64</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">6 bitov</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Zmanjšala se je.</span></div><div class=\"rk-kom\">Polži nimajo več enakih možnosti za zmago, zato je izid manj negotov in sporočilo prinese manj informacije.</div></div><div class=\"rk-kom rk-sam\">Sprejeto je tudi utemeljeno mnenje, da hišica na izid ne vpliva in količina ostane enaka.</div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "preglednice"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-6",
+    "snovNaslov": "Preglednica",
+    "tocke": 2,
+    "besedilo": "<p>V programih za preglednice lahko nad bloki celic izvedemo operacije. Na primer <code class=\"k\">MAX(B3:F7)</code> vrne 150, kjer B3:F7 predstavlja blok (pravokotnik), nad katerim smo izvedli operacijo MAX.</p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela mn-preglednica\"><tr><th class=\"pr-kot\"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><th>1</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>3</th><td></td><td>150</td><td>100</td><td>60</td><td>30</td><td>10</td><td></td></tr><tr><th>4</th><td></td><td>100</td><td>80</td><td>60</td><td>40</td><td>30</td><td></td></tr><tr><th>5</th><td></td><td>60</td><td>60</td><td>60</td><td>60</td><td>60</td><td></td></tr><tr><th>6</th><td></td><td>30</td><td>70</td><td>60</td><td>50</td><td>80</td><td></td></tr><tr><th>7</th><td></td><td>10</td><td>30</td><td>60</td><td>80</td><td>90</td><td></td></tr><tr><th>8</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>9</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div><p class=\"pola-vprasanje\"><strong>9.1.</strong> Koliko je vrednost izraza <code class=\"k\">MAX(D4:F6)</code>? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.2.</strong> Koliko je vrednost izraza <code class=\"k\">MAX(C6:F6; C3:E7)</code>? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>9.1.</strong> 80<br><strong>9.2.</strong> 100",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-kom rk-sam\">Blok D4:F6 vsebuje vrednosti 60, 40, 30, 60, 60, 60, 60, 50, 80.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">80</span></div><div class=\"rk-kom\">To je vrednost v celici F6.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.2.</div></div><div class=\"rk-kom rk-sam\">Funkcija išče največjo vrednost v obeh blokih skupaj. Blok C3:E7 vsebuje celico C3 = 100.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">100</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": [
+     "osnove_informatike",
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "temeljni_pojmi",
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-1",
+    "snovNaslov": "Temeljni pojmi",
+    "tocke": 3,
+    "besedilo": "<p>Peter Zmeda je v živalskem vrtu našel zapise o starših in potomcih neke čudne živali (vsak primerek je ženskega ali moškega spola). V vsaki vrstici so oče, mati in potomec: »A, B: C« pomeni, da sta imela oče A in mati B potomca C. Zapisi:</p><pre class=\"koda\"><code>A, B: C\nC, B: D\nA, D: B</code></pre><p class=\"pola-vprasanje\"><strong>10.1.</strong> Kdo je ded osebe D po očetovi strani? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>10.2.</strong> Kaj je narobe v zgornjih podatkih, da bi bili resnični? Utemeljite. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>10.1.</strong> A<br><strong>10.2.</strong> D je sama sebi babica po materini strani.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.1.</div></div><div class=\"rk-kom rk-sam\">Oče osebe D je C (druga vrstica), oče osebe C pa A (prva vrstica).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.2.</div></div><div class=\"rk-kom rk-sam\">Mati osebe D je B (druga vrstica), mati osebe B pa D (tretja vrstica).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D je sama sebi babica po materini strani.</span></div><div class=\"rk-kom\">Če podatke narišemo kot usmerjen graf (starš → potomec), osebe B, C in D tvorijo cikel, kar v rodovniku ni mogoče.</div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "programska_oprema"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-4",
+    "snovNaslov": "Programska oprema",
+    "tocke": 3,
+    "besedilo": "<p>Naprave (računalniki, tablice, telefoni, parkirni avtomati …) potrebujejo operacijski sistem, katerega osnovna naloga je upravljanje z viri.</p><p class=\"pola-vprasanje\"><strong>11.1.</strong> Opišite konkreten primer, kako operacijski sistem upravlja vhodno-izhodne naprave. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.2.</strong> Opišite konkreten primer, kako operacijski sistem upravlja s CPE. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.3.</strong> Kaj se zgodi, če operacijskega sistema ne posodabljamo? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>11.1.</strong> Če dva procesa hkrati želita tiskati, OS poskrbi, da se najprej natisne en in nato drug dokument.<br><strong>11.2.</strong> Dvema procesoma, ki se navidezno izvajata hkrati, OS izmenoma dodeljuje procesor.<br><strong>11.3.</strong> Ostanejo neodpravljene varnostne luknje, ki jih lahko napadalci izrabijo (kraja podatkov ipd.).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Če dva procesa hkrati želita tiskati, OS poskrbi, da se najprej natisne en in nato drug dokument.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Dvema procesoma, ki se navidezno izvajata hkrati, OS izmenoma dodeljuje procesor.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ostanejo neodpravljene varnostne luknje, ki jih lahko napadalci izrabijo (kraja podatkov ipd.).</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": [
+     "predstavitev_informacije",
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "zapis_podatkov",
+     "baze"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 3,
+    "besedilo": "<p>V Butalah je 1. oktobra 2019 živelo 537 prebivalcev.</p><p class=\"pola-vprasanje\"><strong>12.1.</strong> Peter bi vse prebivalce oštevilčil od 0 do 536. Najmanj koliko bitov potrebuje za zapis katerekoli številke? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.2.</strong> V Sloveniji je tedaj živelo 2 094 060 prebivalcev. Najmanj koliko bitov bi potrebovali za številke od 0 do 2 094 059? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>12.3.</strong> Tabela Oseba ima atribute: ime, priimek, starost, naslov, številka čevlja in ŠB (številka Butalca). Katerega lahko uporabimo za primarni ključ? Utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>12.1.</strong> 10 bitov<br><strong>12.2.</strong> 21 bitov<br><strong>12.3.</strong> ŠB",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-kom rk-sam\">2<sup>9</sup> = 512 je premalo (števila do 511), 2<sup>10</sup> = 1024 zadošča.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10 bitov</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.2.</div></div><div class=\"rk-kom rk-sam\">2<sup>20</sup> = 1 048 576 &lt; 2 094 059 &lt; 2<sup>21</sup> = 2 097 152</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">21 bitov</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ŠB</span></div><div class=\"rk-kom\">Vsak Butalec ima enolično številko; ostali atributi se lahko pri različnih osebah ponovijo.</div></div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje",
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 4,
+    "besedilo": "<p>Tabela celih števil je lahko permutacija ali pa ne.</p><p class=\"pola-vprasanje\"><strong>13.1.</strong> Dopolnite funkcijo <code class=\"k\">jePermutacija(tabela)</code>, ki ugotovi, ali tabela predstavlja permutacijo števil od 1 do n, kjer je n dolžina tabele. Na primer [1,2,3,4,5,6] in [4,2,3,6,1,5] sta permutaciji, [4,2,3,6,1,7] in [4,2,3,6,1,6] pa nista. <em>(4 točke)</em></p>",
+    "rezultat": "<strong>13.1.</strong> <pre class=\"koda\"><code>def jePermutacija(tabela):\n    n = len(tabela)\n    stevec = [0] * (n+1)\n    for i in range(n):\n        if tabela[i] &gt; n or tabela[i] &lt;= 0:\n            return False\n        stevec[tabela[i]] += 1\n    for i in range(1, n+1):\n        if stevec[i] != 1:\n            return False\n    return True</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def jePermutacija(tabela):\n    n = len(tabela)\n    stevec = [0] * (n+1)\n    for i in range(n):\n        if tabela[i] &gt; n or tabela[i] &lt;= 0:\n            return False\n        stevec[tabela[i]] += 1\n    for i in range(1, n+1):\n        if stevec[i] != 1:\n            return False\n    return True</code></pre></div><div class=\"rk-kom\">V pomožni tabeli <code class=\"k\">stevec</code> štejemo, kolikokrat se pojavi vsaka vrednost (indeksi tabele tečejo od 0, vrednosti pa od 1, zato ima <code class=\"k\">stevec</code> n+1 mest).</div></div><div class=\"rk-kom rk-sam\">Vrednosti izven intervala 1 … n takoj zavrnemo. Na koncu se mora vsaka vrednost pojaviti natanko enkrat. Postopek ima linearno časovno zahtevnost.</div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": [
+     "informacijska_tehnologija",
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "strojna_oprema",
+     "slika"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-3",
+    "snovNaslov": "Strojna oprema",
+    "tocke": 5,
+    "besedilo": "<p>V računalniku imamo več vrst pomnilnih enot.</p><p class=\"pola-vprasanje\"><strong>14.1.</strong> Peter je med šolskim letom posnel približno 1500 fotografij dijakov. V kateri vrsti pomnilniške enote ima shranjene slike? Utemeljite. <em>(2 točki)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>V RAM-u.</span></li><li><span class=\"izbira-crka\">B</span><span>V delovnem pomnilniku.</span></li><li><span class=\"izbira-crka\">C</span><span>V zunanjem pomnilniku.</span></li><li><span class=\"izbira-crka\">D</span><span>V predpomnilniku.</span></li></ol><p class=\"pola-vprasanje\"><strong>14.2.</strong> Kaj se nahaja v predpomnilniku pred vklopom računalnika? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>14.3.</strong> Fotografije so velike 2400 × 3600 točk z 24-bitno barvno globino. Najmanj kako velik medij potrebuje Peter za vse fotografije? (A 0,4 GB, B 4 GB, C 40 GB, D 400 GB) Utemeljite. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>14.1.</strong> C<br><strong>14.2.</strong> Nič.<br><strong>14.3.</strong> C (40 GB)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Zunanji pomnilnik je obstojen; v ostalih bi slike izginile, ko bi zmanjkalo napajanja.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Nič.</span></div><div class=\"rk-kom\">Predpomnilnik je hlapljiv: za hranjenje podatkov potrebuje električno energijo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.3.</div></div><div class=\"rk-kom rk-sam\">Ena fotografija: 2400 · 3600 · 3 B = 25 920 000 B</div><div class=\"rk-kom rk-sam\">1500 · 25 920 000 B = 38 880 000 000 B ≈ 38,88 GB</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (40 GB)</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje",
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 5,
+    "besedilo": "<p>Peter Zmeda je na cesti našel listek z delom programa:</p><pre class=\"koda\"><code>stevila = [80, 77, 57, 58, 56, 78, 48, 82, 100, 59]\n\ndef KajDela(tabela, i):\n    for j in range(i+1, len(tabela)):\n        if tabela[j-1] &gt; tabela[j]:\n            neki = tabela[j-1]\n            tabela[j-1] = tabela[j]\n            tabela[j] = neki</code></pre><p class=\"pola-vprasanje\"><strong>15.1.</strong> Kako je videti tabela <code class=\"k\">stevila</code> po klicu <code class=\"k\">KajDela(stevila, 3)</code>? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.2.</strong> Opišite, kaj funkcija naredi (rezultat, ne posameznih korakov). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>15.3.</strong> Kako lahko Peter s funkcijo <code class=\"k\">KajDela</code> uredi števila v tabeli, ne da bi uporabil drugo tabelo? Napišite program, ki funkcijo smiselno večkrat pokliče. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>15.1.</strong> [80, 77, 57, 56, 58, 48, 78, 82, 59, 100]<br><strong>15.2.</strong> Največje število med indeksoma i (vključno) in koncem tabele postavi na zadnje mesto tabele.<br><strong>15.3.</strong> <pre class=\"koda\"><code>for i in range(len(stevila)-1, -1, -1):\n    KajDela(stevila, i)</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-kom rk-sam\">Zanka primerja sosede od indeksa 3 naprej in večjega prestavi desno: 58↔56, 78↔48, 100↔59.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">[80, 77, 57, 56, 58, 48, 78, 82, 59, 100]</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Največje število med indeksoma i (vključno) in koncem tabele postavi na zadnje mesto tabele.</span></div><div class=\"rk-kom\">Gre za en prehod urejanja z mehurčki.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.3.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>for i in range(len(stevila)-1, -1, -1):\n    KajDela(stevila, i)</code></pre></div><div class=\"rk-kom\">Ko kličemo z vse manjšim i, je del tabele od i+1 do konca že urejen; nov element na mestu i se premakne desno do svojega mesta (kot pri vstavljanju).</div></div><div class=\"rk-kom rk-sam\">Pravilno je tudi <code class=\"k\">len(stevila)</code>-krat poklicati <code class=\"k\">KajDela(stevila, 0)</code>: vsak prehod postavi naslednje največje število na pravo mesto.</div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-informatika-2023-spomladanski-2",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2023,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "ponedeljek, 12. junij 2023",
+  "ocenjevanje": "https://www.ric.si/mma/M231-451-1-3.pdf/20231009132014/?m=1696850414",
+  "stevilka": 2,
+  "pdf": "https://www.ric.si/mma/M231-451-1-2.pdf/20231009132005/?m=1696850405",
+  "naslov": "Informatika, spomladanski rok 2023, izpitna pola 2",
+  "navodilo": "90 minut, 6 strukturiranih nalog, 44 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, spomladanski rok 2023, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "odlocanje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-7",
+    "snovNaslov": "Tehnologije znanja in odločanje",
+    "tocke": 5,
+    "besedilo": "<p>Na občini Butale želijo spodbuditi obrtnike in podjetnike, da bi razširili dejavnost in zaposlili nove, čim bolj izobražene Butalce. Podpirajo samo okolju prijazno delovanje, mlajši obrtniki pa potrebujejo več spodbude. Pripravili so razpis z rokom oddaje 3 mesece od objave in prosili Petra Zmedo, naj pripravi odločitveni model, ki bo kandidate pravilno razvrstil.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Določite vsaj pet merljivih kriterijev za odločitveni model. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Kateri kriterij/-i je/so izločitveni? Utemeljite. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Kateri kriterij bi bil primeren za analizo »kaj – če«? Utemeljite. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>1.1.</strong> Letni promet, načrt širitve, načrtovano število novozaposlenih, vrsta dejavnosti (okolju prijazna), starost podjetnika, stopnja izobrazbe zaposlenih, datum prijave<br><strong>1.2.</strong> Vrsta dejavnosti in datum prijave<br><strong>1.3.</strong> Načrt širitve dejavnosti (ali število novozaposlenih)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Letni promet, načrt širitve, načrtovano število novozaposlenih, vrsta dejavnosti (okolju prijazna), starost podjetnika, stopnja izobrazbe zaposlenih, datum prijave</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vrsta dejavnosti in datum prijave</span></div><div class=\"rk-kom\">Kdor ni okolju prijazen ali prijavo odda po roku, izpade ne glede na ostale kriterije.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Načrt širitve dejavnosti (ali število novozaposlenih)</span></div><div class=\"rk-kom\">Kandidat lahko preveri, kako bi se njegova uvrstitev spremenila, če bi načrtoval večjo širitev oz. več zaposlitev.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "predstavitev_informacije",
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "zapis_podatkov",
+     "strojna_oprema"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 5,
+    "besedilo": "<p>Podatki v pomnilnih enotah so zapisani v dvojiški obliki; da jih lahko uporabljamo, morajo biti urejeni, označeni in poimenovani.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Peter je v mobilnem telefonu iskal trdi disk, na katerem so datoteke s fotografijami, a ga ni našel. Na katerem mediju so shranjene? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Naštejte tri vrste podatkov v datotekah (prva je že podana: besedilo). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Ime datoteke sestoji iz imena in podaljška. Kaj nam običajno pove podaljšek? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.4.</strong> Ali nam podaljšek vedno pove, ali so podatki zgoščeni? Utemeljite s primerom. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> Na pomnilniku flash (SSD oz. vgrajeni pomnilnik ali pomnilniška kartica).<br><strong>2.2.</strong> Slike, zvok, video<br><strong>2.3.</strong> Vrsto podatkov v datoteki in s tem, s katerim programom jo odpremo.<br><strong>2.4.</strong> Vendar ne vedno: podaljšek lahko poljubno spremenimo, datoteka pa še vedno hrani isto vrsto podatkov.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Na pomnilniku flash (SSD oz. vgrajeni pomnilnik ali pomnilniška kartica).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Slike, zvok, video</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vrsto podatkov v datoteki in s tem, s katerim programom jo odpremo.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Običajno da: nezgoščena slika ima podaljšek bmp, zgoščena jpg.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vendar ne vedno: podaljšek lahko poljubno spremenimo, datoteka pa še vedno hrani isto vrsto podatkov.</span></div><div class=\"rk-kom\">Sodobni sistemi zato vrsto prepoznajo tudi po vsebini (začetnih bajtih) datoteke.</div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 5,
+    "besedilo": "<p>ISSN je mednarodna številka serijske publikacije s sedmimi desetiškimi števkami in kontrolno števko; je del kode EAN, ki jo zapišemo s črtno kodo. Koda EAN s številko ISSN sestoji iz štirih desetiških delov: vrste publikacije (trimestno število, npr. 977), številke ISSN brez kontrolne števke (sedem mest), številke izdaje (dve mesti) in kontrolne števke.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Koliko mest zavzema zapis kode EAN, če vsak del posebej zapišemo v dvojiškem sistemu? <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Ali bi potrebovali manj mest, če bi kodo EAN kot celotno število zapisali v dvojiškem sistemu? Utemeljite. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 10 + 24 + 7 + 4 = 45 mest<br><strong>3.2.</strong> Da: zadošča 44 mest (manj kot 45).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-kom rk-sam\">Za n-mestno desetiško število potrebujemo toliko bitov b, da je 2^b &gt; 10^n − 1.</div><div class=\"rk-kom rk-sam\">977 &lt; 2<sup>10</sup> = 1024 → 10 mest; 9 999 999 &lt; 2<sup>24</sup> ≈ 16,8 milijona → 24 mest</div><div class=\"rk-kom rk-sam\">99 &lt; 2<sup>7</sup> = 128 → 7 mest; 9 &lt; 2<sup>4</sup> = 16 → 4 mesta</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10 + 24 + 7 + 4 = 45 mest</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-kom rk-sam\">Koda EAN je 13-mestno desetiško število, torej največ 10<sup>13</sup> − 1.</div><div class=\"rk-kom rk-sam\">10<sup>13</sup> − 1 = 10 · (10<sup>3</sup>)<sup>4</sup> − 1 &lt; 2<sup>4</sup> · (2<sup>10</sup>)<sup>4</sup> − 1 = 2<sup>44</sup> − 1</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Da: zadošča 44 mest (manj kot 45).</span></div><div class=\"rk-kom\">Pri zapisu po delih vsak del zapravi nekaj neizkoriščenih kombinacij.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje",
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 10,
+    "besedilo": "<p>Ko pride Butalec na občino, vzame listek z zaporedno številko občana (ZŠO), desetmestno številko UUMMSSNNNK: ura, minuta in sekunda prihoda, trimestna zaporedna številka stranke v dnevu (NNN) in kontrolna številka K, ostanek pri deljenju UUMMSSNNN z 9. Policaj, ki je prišel ob 11:13:57 kot 24. stranka, ima ZŠO 1113570246 (1+1+1+3+5+7+0+2+4 = 24, ostanek pri deljenju z 9 je 6).</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Določite ZŠO: župan (12:06:58, 27), županova žena (12:07:04, 28), Cefizelj (13:37:42, 42), pek (14:09:36, 55). <em>(4 točke)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Napišite funkcijo <code class=\"k\">kolikoPredZSO(stevilka, vrsta)</code>, ki vrne −1, če ZŠO ni v vrsti, 0, če je Butalec prvi, sicer pa število Butalcev pred njim. V tabeli <code class=\"k\">vrsta</code> je na indeksu 0 ZŠO prvega Butalca itd. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Napišite funkcijo <code class=\"k\">izlociPrvega(vrsta)</code>, ki vrne prvo ZŠO in ostale elemente premakne naprej. Za skrajšanje tabele uporabite <code class=\"k\">skrajsaj(vrsta)</code>, ki odstrani zadnji element. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>4.1.</strong> pek: 140936055 → vsota 33 → K = 6 → 1409360556<br><strong>4.2.</strong> <pre class=\"koda\"><code>def kolikoPredZSO(stevilka, vrsta):\n    i = 0\n    for zso in vrsta:\n        if zso == stevilka:\n            return i\n        i = i + 1\n    return -1</code></pre><br><strong>4.3.</strong> <pre class=\"koda\"><code>def izlociPrvega(vrsta):\n    naslednji = vrsta[0]\n    for i in range(1, len(vrsta)):\n        vrsta[i-1] = vrsta[i]\n    skrajsaj(vrsta)\n    return naslednji</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-kom rk-sam\">Ostanek pri deljenju z 9 je enak ostanku vsote števk.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">župan: 120658027 → vsota 31 → K = 4 → 1206580274</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">žena: 120704028 → vsota 24 → K = 6 → 1207040286</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Cefizelj: 133742042 → vsota 26 → K = 8 → 1337420428</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pek: 140936055 → vsota 33 → K = 6 → 1409360556</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def kolikoPredZSO(stevilka, vrsta):\n    i = 0\n    for zso in vrsta:\n        if zso == stevilka:\n            return i\n        i = i + 1\n    return -1</code></pre></div><div class=\"rk-kom\">Indeks elementa v vrsti je ravno število Butalcev pred njim.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def izlociPrvega(vrsta):\n    naslednji = vrsta[0]\n    for i in range(1, len(vrsta)):\n        vrsta[i-1] = vrsta[i]\n    skrajsaj(vrsta)\n    return naslednji</code></pre></div><div class=\"rk-kom\">Prvo številko shranimo, preden jo prepišemo; po premiku je zadnji element podvojen, zato tabelo skrajšamo.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "baze"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-5",
+    "snovNaslov": "Podatkovna baza",
+    "tocke": 9,
+    "besedilo": "<p>Podjetje Butpro bo upravljalo izposojevalnico plovil na butalskem jezeru. Plovila so različno stara, različnih vrst (čoln, pletna, pedalin, sup …), velikosti in oblik; stranki morajo znati povedati, ali je plovilo na voljo. Imajo seznam serviserjev s kontaktnimi podatki in za vsako plovilo evidenco servisiranja (kdo in kdaj). Plovila izposojajo domačinom in turistom; domačinom ob koncu sezone pošljejo zahvalo na naslov. Iz evidence izposoje morajo ugotoviti, ali je plovilo izposojeno, kdo in kdaj si ga je izposodil in kdaj ga je vrnil. Če je stranka kriva za poškodbo, ji pošljejo račun za popravilo.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Narišite diagram ER: določite entitete, razmerja med njimi in števnosti razmerij. <em>(6 točk)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Za vsako entiteto smiselno določite atribute in primarni ključ. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>5.1.</strong> PLOVILO 1 : N SERVIS, SERVISER 1 : N SERVIS, PLOVILO 1 : N IZPOSOJA, STRANKA 1 : N IZPOSOJA<br><strong>5.2.</strong> Primarni ključi: id_plovila, id_stranke, id_serviserja, id_servisa, id_izposoje",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Osnovne entitete: PLOVILO, STRANKA, SERVISER</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vmesni entiteti: SERVIS in IZPOSOJA</span></div><div class=\"rk-kom\">Nastaneta z normalizacijo razmerij M : N (plovilo–serviser, plovilo–stranka).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">PLOVILO 1 : N SERVIS, SERVISER 1 : N SERVIS, PLOVILO 1 : N IZPOSOJA, STRANKA 1 : N IZPOSOJA</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-slika\"><div class=\"in-er\"><div class=\"in-entiteta\"><strong>PLOVILO</strong><ul><li><u>id_plovila</u> <small>(PK)</small></li><li>vrsta</li><li>velikost</li><li>oblika</li><li>letnik</li></ul></div><div class=\"in-entiteta\"><strong>STRANKA</strong><ul><li><u>id_stranke</u> <small>(PK)</small></li><li>ime</li><li>priimek</li><li>naslov</li><li>telefon</li><li>domačin</li></ul></div><div class=\"in-entiteta\"><strong>SERVISER</strong><ul><li><u>id_serviserja</u> <small>(PK)</small></li><li>ime</li><li>priimek</li><li>telefon</li><li>e-pošta</li></ul></div><div class=\"in-entiteta\"><strong>SERVIS</strong><ul><li><u>id_servisa</u> <small>(PK)</small></li><li><em>id_plovila</em> <small>(FK)</small></li><li><em>id_serviserja</em> <small>(FK)</small></li><li>datum</li><li>opis</li></ul></div><div class=\"in-entiteta\"><strong>IZPOSOJA</strong><ul><li><u>id_izposoje</u> <small>(PK)</small></li><li><em>id_plovila</em> <small>(FK)</small></li><li><em>id_stranke</em> <small>(FK)</small></li><li>čas_izposoje</li><li>čas_vračila</li><li>poškodba</li><li>znesek_računa</li></ul></div></div><ul class=\"in-razmerja\"><li>PLOVILO 1 : N SERVIS</li><li>SERVISER 1 : N SERVIS</li><li>PLOVILO 1 : N IZPOSOJA</li><li>STRANKA 1 : N IZPOSOJA</li></ul></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Primarni ključi: id_plovila, id_stranke, id_serviserja, id_servisa, id_izposoje</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Plovilo je na voljo, če nima izposoje brez vpisanega časa vračila. Atribut domačin pove, komu pošljemo zahvalo.</div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "algoritem",
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-2",
+    "snovNaslov": "Algoritem",
+    "tocke": 10,
+    "besedilo": "<p>Z virusom se je okužilo 777 Butalcev, vsak okuženi pa je vedel, od koga se je nalezel. Vsak je dobil enolično številko med 1 in 777; na hišo Štiridesetko so nabili trak s 777 razdelki. Vsak okuženi je v razdelek s svojo številko vpisal številko tistega, od katerega se je okužil (npr. 105 je v razdelek 105 vpisal 241). Lavdon Štimani, ki je prinesel bolezen v Butale (številka 5), je vpisal 0.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Predpostavimo, da je okuženih samo 10 in je trak shranjen v tabeli <code class=\"k\">trak = [6, 1, 10, 1, 0, 5, 3, 4, 1, 5]</code>. Kateri okuženi še ni okužil nikogar? Utemeljite. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Napišite funkcijo <code class=\"k\">NiOkuzil(trak)</code>, ki izpiše vse Butalce, ki niso okužili nikogar, v približno toliko korakih, kot je dolga tabela. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Koliko Butalcev se je povprečno nalezlo od enega Butalca (upoštevamo le tiste, od katerih se je kdo nalezel)? Uporabite isti trak. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.4.</strong> Napišite funkcijo <code class=\"k\">Kuznost(trak)</code>, ki vrne, koliko Butalcev se je povprečno nalezlo od enega okuženega (le tisti, od katerih se je kdo nalezel). <em>(3 točke)</em></p>",
+    "rezultat": "<strong>6.1.</strong> 2, 7, 8 in 9<br><strong>6.2.</strong> <pre class=\"koda\"><code>def NiOkuzil(trak):\n    dolzina = len(trak)\n    jeOkuzil = [0] * (dolzina + 1)\n    for i in range(dolzina):\n        jeOkuzil[trak[i]] = 1\n    print(\"Ni okužil:\")\n    for i in range(1, dolzina + 1):\n        if jeOkuzil[i] == 0:\n            print(i)</code></pre><br><strong>6.3.</strong> 9 / 6 = 1,5<br><strong>6.4.</strong> <pre class=\"koda\"><code>def Kuznost(trak):\n    dolzina = len(trak)\n    jeOkuzil = [0] * (dolzina + 1)\n    for i in range(dolzina):\n        jeOkuzil[trak[i]] = 1\n    kuzni = 0\n    for i in range(1, dolzina + 1):\n        if jeOkuzil[i] == 1:\n            kuzni = kuzni + 1\n    return (dolzina - 1) / kuzni</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-kom rk-sam\">Na traku se pojavijo številke 6, 1, 10, 0, 5, 3, 4.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 7, 8 in 9</span></div><div class=\"rk-kom\">Teh številk ni na traku, zato se od njih ni nalezel nihče.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def NiOkuzil(trak):\n    dolzina = len(trak)\n    jeOkuzil = [0] * (dolzina + 1)\n    for i in range(dolzina):\n        jeOkuzil[trak[i]] = 1\n    print(\"Ni okužil:\")\n    for i in range(1, dolzina + 1):\n        if jeOkuzil[i] == 0:\n            print(i)</code></pre></div><div class=\"rk-kom\">Vrednosti na traku uporabimo kot indekse v tabeli zastavic (posredno naslavljanje), zato potrebujemo le dva prehoda čez tabelo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-kom rk-sam\">Okuževalci so 1, 3, 4, 5, 6, 10 – šest različnih.</div><div class=\"rk-kom rk-sam\">V Butalah se je nalezlo 9 Butalcev (Lavdon ne, ker je bolezen prinesel).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">9 / 6 = 1,5</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def Kuznost(trak):\n    dolzina = len(trak)\n    jeOkuzil = [0] * (dolzina + 1)\n    for i in range(dolzina):\n        jeOkuzil[trak[i]] = 1\n    kuzni = 0\n    for i in range(1, dolzina + 1):\n        if jeOkuzil[i] == 1:\n            kuzni = kuzni + 1\n    return (dolzina - 1) / kuzni</code></pre></div><div class=\"rk-kom\">Okužene od nekoga je dolzina − 1 (vsi razen prvega), delimo jih s številom različnih okuževalcev.</div></div><div class=\"rk-kom rk-sam\">Po sklepu komisije so pri tej postavki vsi kandidati prejeli 3 točke. V poli je bila uporabljena funkcija <code class=\"k\">length</code>, ki je Python nima; pravilno je <code class=\"k\">len</code>.</div></div>"
+   }
+  ]
+ },
+ {
   "id": "ric-informatika-2023-jesenski-1",
   "predmet": "informatika",
   "raven": "enotna",
