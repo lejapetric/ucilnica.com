@@ -189,6 +189,18 @@ test("fizika, prave pole RIC: 35 izbirnih nalog in 6 strukturiranih po 15 točk,
   assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
 });
 
+test("informatika, prave pole RIC: 15 nalog (36 točk) in 6 nalog (44 točk), povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "informatika", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-informatika-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-informatika-2026-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola1.naloge.length, 15);
+  assert.equal(pola1.naloge.reduce((s, n) => s + n.tocke, 0), 36);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-informatika-2026-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola2.naloge.reduce((s, n) => s + n.tocke, 0), 44);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
+});
+
 test("z izklopljenim zaklepom (ZAKLEP ni 1) gost vidi rešitve vseh rešenih pol", () => {
   process.env.ZAKLEP = "0";
   try {
@@ -203,7 +215,7 @@ test("z izklopljenim zaklepom (ZAKLEP ni 1) gost vidi rešitve vseh rešenih pol
 });
 
 test("informatika: 12 pol, zadnji rok je javen, starejši zaklenjen (informatika ni v osnovnem paketu)", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "informatika" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "informatika", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 12);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
