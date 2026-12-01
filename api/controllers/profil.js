@@ -7,6 +7,16 @@ import Priprava from "../models/priprava.js";
 import Branje from "../models/branje.js";
 import { napakaGesla } from "./avtentikacija.js";
 import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
+import { readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+// Veljavni predmeti = mape v public/views (splošna: "matematika", poklicna: "poklicna_matematika")
+const PREDMETI = new Set(
+  readdirSync(fileURLToPath(new URL("../../public/views/", import.meta.url)), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && /^[a-z_]+$/.test(d.name))
+    .map((d) => d.name)
+);
+const MAX_PREDMETOV = 40;
 
 const SLIKA = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const MAX_SLIKA = 120_000;
@@ -38,7 +48,8 @@ const izbira = (v, ime, mozne) => {
 };
 
 // PATCH /api/jaz  { ime?, priimek?, starost?, sola?, tipSole?, letnik?, letoMature?,
-//                   ravenMatematike?, slika?, nastavitve?: { novice?, opomniki? } }
+//                   ravenMatematike?, predmeti?: ["matematika", …], slika?,
+//                   nastavitve?: { novice?, opomniki? } }
 const posodobi = async (req, res) => {
   const p = req.body ?? {};
   const u = req.uporabnik;
@@ -51,6 +62,11 @@ const posodobi = async (req, res) => {
     if ("letoMature" in p) u.letoMature = celo(p.letoMature, "Leto mature", 2000, 2100);
     if ("tipSole" in p) u.tipSole = izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "gimnazija";
     if ("ravenMatematike" in p) u.ravenMatematike = izbira(p.ravenMatematike, "Raven matematike", RAVNI);
+    if ("predmeti" in p) {
+      if (!Array.isArray(p.predmeti) || p.predmeti.length > MAX_PREDMETOV || !p.predmeti.every((x) => PREDMETI.has(x)))
+        throw new Napaka("Izbira predmetov ni veljavna.");
+      u.predmeti = [...new Set(p.predmeti)];
+    }
     if ("slika" in p) {
       if (p.slika === null || p.slika === "") u.slika = undefined;
       else if (typeof p.slika !== "string" || !SLIKA.test(p.slika) || p.slika.length > MAX_SLIKA)

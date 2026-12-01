@@ -485,10 +485,11 @@
   }
 
   // ---------- Naslovnica: predmeti in poglavja ----------
-  function naslovnica() {
-    document.querySelectorAll(".chapters").forEach(function (seznam) {
+  function naslovnica(koren) {
+    (koren || document).querySelectorAll(".chapters").forEach(function (seznam) {
       var karte = Array.prototype.slice.call(seznam.querySelectorAll(":scope > a.chapter-card"));
-      if (karte.length < 3) return;
+      // Moji predmeti (components.js) so na polici tudi, če sta izbrana le en ali dva
+      if (karte.length < (seznam.closest(".moji-predmeti") ? 1 : 3)) return;
       function jePredmet(a) {
         var slug = predmetIz(a.getAttribute("href"));
         return slug && new RegExp("^/views/" + slug + "/" + slug + "\\.html$").test(a.getAttribute("href"));
@@ -655,6 +656,9 @@
       dodajMaturo(matura);
     }
   }
+
+  // components.js doda razdelek Moji predmeti tudi po tem, ko je polica že postavljena
+  window.piflarPolica = { naslovnica: naslovnica };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", postavi);
