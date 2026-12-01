@@ -16,6 +16,7 @@ const { default: Ustni } = await import("../api/models/ustni.js");
 const { default: Priprava } = await import("../api/models/priprava.js");
 const { default: Branje } = await import("../api/models/branje.js");
 const { default: AdminDnevnik } = await import("../api/models/admin-dnevnik.js");
+const { default: Ogled } = await import("../api/models/ogled.js");
 const { jeAdmin } = await import("../api/utils/admin.js");
 const obiski = await import("../api/utils/obiski.js");
 const { ponastaviOmejitve } = await import("../api/middleware/varnost.js");
@@ -191,7 +192,7 @@ test("izbris zahteva e-naslov za potrditev in pobriše vse podatke", async () =>
 
 test("statistika: obiski po dnevih in števila uporabnikov", async () => {
   const danes = obiski.dan();
-  Obisk.aggregate = async () => [{ _id: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40 }];
+  Obisk.aggregate = async () => [{ _id: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40, roboti: 30, zahteve: 90 }];
   Obisk.bulkWrite = async () => {};
   const stari = { aggregate: Uporabnik.aggregate, countDocuments: Uporabnik.countDocuments };
   let klic = 0;
@@ -204,7 +205,7 @@ test("statistika: obiski po dnevih in števila uporabnikov", async () => {
     const s = await res.json();
     assert.equal(s.poDnevih.length, 30);
     assert.equal(s.poDnevih.at(-1).dan, danes);
-    assert.deepEqual(s.danes, { dan: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40, registracije: 2 });
+    assert.deepEqual(s.danes, { dan: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40, roboti: 30, zahteve: 90, registracije: 2 });
     assert.equal(s.zadnjih7.obiskovalci, 12);
     assert.deepEqual(s.uporabniki, {
       skupaj: 100,
@@ -250,28 +251,58 @@ test("seznam uporabnikov: iskanje je varno pred regex in vrne strani", async () 
   }
 });
 
-test("štetje obiskov: samo strani, brez robotov; gost in prijavljen", async () => {
+test("štetje obiskov: zahteve strani (tudi roboti) in pravi ogledi iz brskalnika", async () => {
   obiski.pocistiObiske();
-  const brskalnik = "Mozilla/5.0 (Windows NT 10.0) Chrome/130";
-  await fetch(url + "/", { headers: { "User-Agent": brskalnik } });
-  await fetch(url + "/prijava.html", { headers: { "User-Agent": brskalnik } });
-  await fetch(url + "/style/style.css", { headers: { "User-Agent": brskalnik } }); // ni stran
-  await fetch(url + "/ne-obstaja.html", { headers: { "User-Agent": brskalnik } }); // 404
-  await fetch(url + "/", { headers: { "User-Agent": "Googlebot/2.1" } }); // robot
-  await fetch(url + "/", { headers: { "User-Agent": brskalnik, "Sec-Fetch-Dest": "iframe" } }); // v okvirju
-  await fetch(url + "/", { headers: { "User-Agent": brskalnik, Cookie: piskotek(ana) } });
+  const brskalnik = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+  const glave = { "User-Agent": brskalnik, "Accept-Language": "sl-SI,sl;q=0.9" };
+  // strežnik: zahteve strani
+  await fetch(url + "/", { headers: glave });
+  await fetch(url + "/prijava.html", { headers: glave });
+  await fetch(url + "/style/style.css", { headers: glave }); // ni stran
+  await fetch(url + "/ne-obstaja.html", { headers: glave }); // 404
+  await fetch(url + "/", { headers: { "User-Agent": "Googlebot/2.1 (+http://www.google.com/bot.html)" } }); // robot
+  await fetch(url + "/", { headers: { "User-Agent": "Claude-User (claude-code/1.0; +https://support.anthropic.com/)" } }); // AI
+  await fetch(url + "/", { headers: { ...glave, "Sec-Fetch-Dest": "iframe" } }); // v okvirju
+  // robot, ki se izdaja za brskalnik, a ne izvede JavaScripta
+  await fetch(url + "/", { headers: { "User-Agent": brskalnik.replace("130", "129") } });
+  // brskalnik: stran je prikazana (JavaScript)
+  const obisk = (telo, dodatno = {}) =>
+    fetch(url + "/api/obisk", { method: "POST", headers: { ...glave, "Content-Type": "application/json", ...dodatno }, body: JSON.stringify(telo) });
+  assert.equal((await obisk({ pot: "/", vir: "https://www.google.com/search?q=matura" })).status, 204);
+  await obisk({ pot: "/prijava.html", vir: url + "/" }); // lastna stran ni vir
+  await obisk({ pot: "/" }, { Cookie: piskotek(ana) });
+  await obisk({ pot: "/" }, { "User-Agent": "Mozilla/5.0 HeadlessChrome/130.0.0.0 Safari/537.36" }); // avtomatiziran brskalnik
   await new Promise((r) => setTimeout(r, 20));
 
   const z = obiski.cakajociObiski();
-  assert.equal(z.length, 2, "en gost in en prijavljen");
-  const gost = z.find((o) => o.obiskovalec.startsWith("g:"));
+  const gost = z.find((o) => o.obiskovalec.startsWith("g:") && o.clovek);
+  assert.equal(gost.zahteve, 2);
   assert.equal(gost.ogledi, 2);
-  assert.ok(!gost.obiskovalec.includes("127.0.0.1"), "IP se ne shrani");
+  assert.ok(!gost.obiskovalec.includes("127.0.0.1"), "v štetju IP ni shranjen");
+  const lazni = z.filter((o) => o.obiskovalec.startsWith("g:") && !o.clovek);
+  assert.equal(lazni.length, 1, "robot brez JavaScripta: zahteva, a ne človek");
+  assert.equal(lazni[0].ogledi, 0);
   const prijavljen = z.find((o) => o.obiskovalec.startsWith("u:"));
   assert.equal(prijavljen.uporabnik, String(ana._id));
+  assert.equal(prijavljen.clovek, true);
+  assert.equal(z.length, 3, "Googlebot, Claude in HeadlessChrome se ne štejejo");
+
+  const dn = obiski.cakajociOgledi();
+  assert.equal(dn.length, 3);
+  assert.deepEqual(
+    dn.map((o) => [o.pot, o.vir ?? null, o.brskalnik, o.sistem, o.naprava, o.jezik]),
+    [
+      ["/", "google.com/search", "Chrome", "Windows", "racunalnik", "sl-SI"],
+      ["/prijava.html", null, "Chrome", "Windows", "racunalnik", "sl-SI"],
+      ["/", null, "Chrome", "Windows", "racunalnik", "sl-SI"],
+    ]
+  );
+  assert.equal(dn[2].uporabnik, String(ana._id));
 
   const zapisano = [];
   Obisk.bulkWrite = async (ops) => void zapisano.push(...ops);
+  const vDnevnik = [];
+  Ogled.insertMany = async (sez) => void vDnevnik.push(...sez);
   const zadnji = [];
   const stari = Uporabnik.bulkWrite;
   Uporabnik.bulkWrite = async (ops) => void zadnji.push(...ops);
@@ -280,10 +311,73 @@ test("štetje obiskov: samo strani, brez robotov; gost in prijavljen", async () 
   } finally {
     Uporabnik.bulkWrite = stari;
   }
-  assert.equal(zapisano.length, 2);
+  assert.equal(zapisano.length, 3);
+  const robot = zapisano.find((o) => o.updateOne.update.$setOnInsert.clovek === false);
+  assert.ok(robot && !robot.updateOne.update.$set, "robot ne dobi clovek: true");
+  assert.equal(vDnevnik.length, 3);
   assert.equal(zadnji.length, 1);
   assert.equal(String(zadnji[0].updateOne.filter._id), String(ana._id));
   assert.equal(obiski.cakajociObiski().length, 0);
+  assert.equal(obiski.cakajociOgledi().length, 0);
+});
+
+test("prijava se zapiše v dnevnik obiskov z napravo", async () => {
+  obiski.pocistiObiske();
+  const res = await fetch(url + "/api/prijava", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" },
+    body: JSON.stringify({ email: "ana@primer.si", geslo: "Geslo1234" }),
+  });
+  assert.equal(res.status, 200);
+  const [o] = obiski.cakajociOgledi();
+  assert.equal(o.dogodek, "prijava");
+  assert.equal(o.uporabnik, String(ana._id));
+  assert.deepEqual([o.brskalnik, o.sistem, o.naprava], ["Safari", "iOS", "telefon"]);
+  obiski.pocistiObiske();
+});
+
+test("lokacija: zasebni naslovi je nimajo, javni jo dobijo iz lokalne baze", async () => {
+  assert.deepEqual(await obiski.lokacija("127.0.0.1"), {});
+  assert.deepEqual(await obiski.lokacija("::ffff:192.168.1.5"), {});
+  assert.deepEqual(await obiski.lokacija("10.2.3.4"), {});
+  assert.deepEqual(await obiski.lokacija(undefined), {});
+  assert.equal((await obiski.lokacija("193.2.1.66")).drzava, "SI");
+});
+
+test("vir obiska: samo tuja stran, brez poizvedbe", () => {
+  assert.equal(obiski.virObiska("https://www.instagram.com/", "ucilnica.com"), "instagram.com");
+  assert.equal(obiski.virObiska("https://l.facebook.com/l.php?u=xyz", "ucilnica.com"), "l.facebook.com/l.php");
+  assert.equal(obiski.virObiska("https://ucilnica.com/matematika", "ucilnica.com"), undefined);
+  assert.equal(obiski.virObiska("javascript:alert(1)", "x"), undefined);
+  assert.equal(obiski.virObiska("", "x"), undefined);
+});
+
+test("dnevnik obiskov za admina: filtri in imena prijavljenih", async () => {
+  let pogoj;
+  Ogled.find = (q) => {
+    pogoj = q;
+    const v = [
+      { _id: "a".repeat(24), cas: new Date(), dogodek: "prijava", uporabnik: ana._id, ip: "193.2.1.66", mesto: "Ljubljana", drzava: "SI" },
+      { _id: "b".repeat(24), cas: new Date(), dogodek: "ogled", ip: "8.8.8.8", pot: "/" },
+    ];
+    const veriga = { sort: () => veriga, skip: () => veriga, limit: () => veriga, lean: async () => v };
+    return veriga;
+  };
+  Ogled.countDocuments = async () => 2;
+  const stari = Uporabnik.find;
+  Uporabnik.find = () => ({ select: () => ({ lean: async () => [{ _id: ana._id, ime: "Ana", priimek: "Novak", email: "ana@primer.si" }] }) });
+  try {
+    assert.equal((await zahteva("GET", "/admin/ogledi", ana)).status, 404, "samo admin");
+    const res = await zahteva("GET", "/admin/ogledi?dogodek=prijava&kdo=gostje&ip=8.8.8.8", leja);
+    assert.equal(res.status, 200);
+    const d = await res.json();
+    assert.deepEqual(pogoj, { dogodek: "prijava", uporabnik: null, ip: "8.8.8.8" });
+    assert.equal(d.zapisi[0].oseba.ime, "Ana Novak");
+    assert.equal(d.zapisi[1].oseba, null);
+    assert.equal(d.hrambaDni, 30);
+  } finally {
+    Uporabnik.find = stari;
+  }
 });
 
 test("dan se šteje po slovenskem času", () => {

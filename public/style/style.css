@@ -5452,3 +5452,146 @@ html[data-theme="dark"] .logo-znak {
         gap: var(--space-2) var(--space-4);
     }
 }
+
+/* Admin: od kod so obiskovalci in dnevnik obiskov */
+.admin-glava-razdelka {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.admin-izvor {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: var(--space-4) var(--space-5);
+}
+
+.admin-izvor-stolpec h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.admin-izvor-stolpec ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--text-sm);
+}
+
+.admin-izvor-stolpec li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-izvor-stolpec li:last-child {
+    border-bottom: none;
+}
+
+.admin-izvor-ime {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-izvor-st {
+    flex: none;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-povezava {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    text-align: left;
+}
+
+.admin-povezava--tiho {
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.admin-povezava:hover {
+    text-decoration: underline;
+}
+
+.admin-pot {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    word-break: break-all;
+}
+
+.admin-cas {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-prijave {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.admin-prijave ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-secondary);
+}
+
+.admin-prijave strong {
+    color: var(--text-primary);
+}
+
+.admin-prijave[hidden] {
+    display: none;
+}
+
+.admin-orodja .btn[hidden] {
+    display: none;
+}
+
+.admin-obiski td {
+    padding: var(--space-2) var(--space-3);
+}
+
+.admin-obiski .admin-pot {
+    display: inline-block;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: normal;
+    vertical-align: bottom;
+}
+
+.admin-obiski .admin-email {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: normal;
+}
+
+.admin-prijave .racun-povezava {
+    align-self: flex-start;
+}

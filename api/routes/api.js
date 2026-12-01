@@ -14,6 +14,7 @@ import ctrlAdmin from "../controllers/admin.js";
 import ctrlStevilke from "../controllers/stevilke.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
+import { zabeleziOgled } from "../utils/obiski.js";
 
 // Omejitve poskusov: ugibanje gesel, množično ustvarjanje računov in pošiljanje e-pošte.
 // Na IP so meje višje, ker si cel razred na šoli lahko deli en IP naslov.
@@ -27,11 +28,18 @@ const potrdiIp = omejitev({ ime: "potrdi-ip", najvec: 30, oknoMs: 15 * MIN });
 const ponovnoIp = omejitev({ ime: "ponovno-ip", najvec: 10, oknoMs: URA });
 const ponovnoEmail = omejitev({ ime: "ponovno-email", najvec: 3, oknoMs: URA, kljuc: poEmailu });
 const gesloUporabnik = omejitev({ ime: "geslo-uporabnik", najvec: 10, oknoMs: 15 * MIN, kljuc: poUporabniku });
+const obiskIp = omejitev({ ime: "obisk-ip", najvec: 300, oknoMs: 15 * MIN });
 const placilaUporabnik = omejitev({ ime: "placila-uporabnik", najvec: 20, oknoMs: URA, kljuc: poUporabniku });
 
 const router = Router();
 
 router.use(naloziUporabnika);
+
+// OBISK: brskalnik sporoči, da je stran prikazana (šteje samo prave obiskovalce, ne robotov)
+router.post("/obisk", obiskIp, (req, res) => {
+  zabeleziOgled(req, req.body ?? {});
+  res.status(204).end();
+});
 
 // UPORABNIKI
 router.post("/registracija", registracijaIp, registracijaEmail, zahtevajBazo, ctrlAvt.registracija);
@@ -98,6 +106,8 @@ admin.post("/uporabniki/:id/odblokiraj", ctrlAdmin.odblokiraj);
 admin.post("/uporabniki/:id/odjavi", ctrlAdmin.odjavi);
 admin.delete("/uporabniki/:id", ctrlAdmin.izbrisi);
 admin.get("/dnevnik", ctrlAdmin.dnevnik);
+admin.get("/ogledi", ctrlAdmin.ogledi);
+admin.get("/ogledi/povzetek", ctrlAdmin.povzetek);
 router.use("/admin", admin);
 
 // Neznana API pot

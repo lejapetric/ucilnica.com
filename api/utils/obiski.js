@@ -1,15 +1,23 @@
 // api/utils/obiski.js
-// Štetje obiskov za admin stran: koliko različnih obiskovalcev je odprlo stran na dan, koliko
-// strani so odprli in kdaj je bil uporabnik nazadnje na strani (aktivni uporabniki).
+// Štetje obiskov in dnevnik obiskov za admin stran.
 //
-// Šteje se samo odpiranje strani (HTML), ne slike, skripte ali klici API. Roboti (Google …) se ne štejejo.
-// Gost se prepozna po zgoščeni vrednosti IP naslova in brskalnika s ključem, ki se menja vsak dan,
-// zato ga ni mogoče slediti čez dneve, IP pa se ne shrani. Brez piškotkov, zato ni potrebna privolitev.
+// Dva vira:
+//   1. strežnik (middleware belezObiske): vsaka zahteva strani HTML. To so lahko tudi roboti, ki se
+//      izdajajo za brskalnik, zato se te zahteve štejejo samo kot "zahteve".
+//   2. brskalnik (POST /api/obisk iz components.js): stran je res prikazana in JavaScript se je izvedel.
+//      Samo ti obiskovalci se štejejo kot ljudje, samo ti ogledi gredo v dnevnik obiskov.
 //
-// Obiski se zbirajo v pomnilniku in se v bazo zapišejo enkrat na minuto (ena zahteva za vse),
-// da odpiranje strani ne čaka na bazo.
+// Obiskovalec je prijavljen uporabnik (njegov id) ali gost, ki ga določa zgoščena vrednost IP naslova
+// in brskalnika s ključem, ki se menja vsak dan (brez piškotkov). Dnevnik obiskov (zbirka ogledi) pa
+// hrani tudi IP, približno lokacijo (lokalna baza, brez zunanjih storitev) in napravo; zapisi po
+// 30 dneh izginejo sami.
+//
+// Vse se zbira v pomnilniku in se v bazo zapiše enkrat na minuto, da odpiranje strani ne čaka na bazo.
 import crypto from "node:crypto";
+import net from "node:net";
+import geoip from "fast-geoip";
 import Obisk from "../models/obisk.js";
+import Ogled from "../models/ogled.js";
 import Uporabnik from "../models/uporabnik.js";
 import { bazaPovezana } from "../db.js";
 import { preberiZeton } from "./zeton.js";
@@ -17,13 +25,16 @@ import { preberiZeton } from "./zeton.js";
 const CASOVNI_PAS = "Europe/Ljubljana";
 const IZPRAZNI_MS = 60 * 1000;
 const NAJVEC_V_POMNILNIKU = 50_000;
+const NAJVEC_OGLEDOV = 20_000;
 
 // "2026-12-01" po slovenskem času (dan se začne ob polnoči v Sloveniji, ne v UTC)
 const oblikaDneva = new Intl.DateTimeFormat("sv-SE", { timeZone: CASOVNI_PAS, year: "numeric", month: "2-digit", day: "2-digit" });
 export const dan = (datum = new Date()) => oblikaDneva.format(datum);
 
-const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|monitor|headless|lighthouse|curl|wget|python|node-fetch|axios|go-http|java\//i;
-export const jeBot = (ua) => !ua || BOT.test(ua);
+// Roboti, iskalniki, AI (Claude, ChatGPT …), predogledi povezav, orodja za preverjanje strani
+const BOT =
+  /bot\b|bot\/|bot;|crawl|spider|slurp|scrap|facebookexternalhit|meta-external|preview|monitor|uptime|pingdom|headless|lighthouse|pagespeed|gtmetrix|chrome-lighthouse|phantom|selenium|puppeteer|playwright|claude|anthropic|openai|chatgpt|gptbot|perplexity|bytespider|petalbot|yandex|baidu|semrush|ahrefs|mj12|dotbot|ccbot|whatsapp|telegram|discord|slack|skype|linkedin|twitter|pinterest|embedly|quora|vercel|curl|wget|python|httpx|aiohttp|node-fetch|undici|axios|okhttp|go-http|java\/|libwww|scan|check|validator/i;
+export const jeBot = (ua) => !ua || ua.length < 20 || BOT.test(ua);
 
 // Odpiranje strani: "/", "/…/stran.html" (ne deli strani v /components/)
 export function jeStran(req) {
@@ -46,44 +57,172 @@ function obiskovalec(req, danes) {
   return { kljuc: `g:${kljuc}`, uporabnik: null };
 }
 
-// dan|obiskovalec → { dan, obiskovalec, uporabnik, ogledi }
-let cakajoci = new Map();
+// ------------------------------------------------------------
+// Naprava iz glave User-Agent (dovolj natančno za pregled, ne za statistiko brskalnikov)
+// ------------------------------------------------------------
+export function opisNaprave(ua = "") {
+  const brskalnik =
+    (/Edg(e|A|iOS)?\//.test(ua) && "Edge") ||
+    (/OPR\/|Opera/.test(ua) && "Opera") ||
+    (/SamsungBrowser/.test(ua) && "Samsung") ||
+    (/Firefox|FxiOS/.test(ua) && "Firefox") ||
+    (/Chrome|CriOS/.test(ua) && "Chrome") ||
+    (/Safari/.test(ua) && "Safari") ||
+    "drugo";
+  const sistem =
+    (/iPhone|iPad|iPod/.test(ua) && "iOS") ||
+    (/Android/.test(ua) && "Android") ||
+    (/CrOS/.test(ua) && "ChromeOS") ||
+    (/Windows/.test(ua) && "Windows") ||
+    (/Mac OS X|Macintosh/.test(ua) && "macOS") ||
+    (/Linux/.test(ua) && "Linux") ||
+    "drugo";
+  const naprava = /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua)) ? "tablica" : /Mobi|iPhone|iPod/.test(ua) ? "telefon" : "racunalnik";
+  return { brskalnik, sistem, naprava };
+}
 
-export function zabeleziObisk(req, zdaj = new Date()) {
-  if (jeBot(req.get("user-agent"))) return;
+// Zasebni in posebni naslovi nimajo lokacije
+function javniIp(ip) {
+  if (!ip) return null;
+  const a = ip.startsWith("::ffff:") ? ip.slice(7) : ip;
+  if (net.isIPv4(a)) {
+    const [x, y] = a.split(".").map(Number);
+    if (x === 10 || x === 127 || x === 0 || (x === 172 && y >= 16 && y <= 31) || (x === 192 && y === 168) || (x === 169 && y === 254) || (x === 100 && y >= 64 && y <= 127))
+      return null;
+    return a;
+  }
+  if (net.isIPv6(a)) return /^(::1?$|f[cd]|fe[89ab])/i.test(a) ? null : a;
+  return null;
+}
+
+export async function lokacija(ip) {
+  const javni = javniIp(ip);
+  if (!javni) return {};
+  try {
+    const l = await geoip.lookup(javni);
+    return l ? { drzava: l.country || undefined, regija: l.region || undefined, mesto: l.city || undefined } : {};
+  } catch {
+    return {};
+  }
+}
+
+// Od kod je obiskovalec prišel: samo tuje strani, brez poizvedbe (?…), da ne shranimo osebnih podatkov iz naslova
+export function virObiska(vir, gostitelj) {
+  if (typeof vir !== "string" || !vir) return undefined;
+  try {
+    const u = new URL(vir);
+    if (!/^https?:$/.test(u.protocol)) return undefined;
+    const host = u.hostname.replace(/^www\./, "").toLowerCase();
+    if (gostitelj && host === String(gostitelj).replace(/^www\./, "").split(":")[0].toLowerCase()) return undefined;
+    const pot = u.pathname === "/" ? "" : u.pathname.slice(0, 80);
+    return (host + pot).slice(0, 120);
+  } catch {
+    return undefined;
+  }
+}
+
+// ------------------------------------------------------------
+// Zbiranje v pomnilniku
+// ------------------------------------------------------------
+// dan|obiskovalec → { dan, obiskovalec, uporabnik, ogledi, zahteve, clovek, zadnji }
+let cakajoci = new Map();
+// posamezni ogledi in prijave za dnevnik
+let dnevnik = [];
+
+function zapis(req, zdaj) {
   const danes = dan(zdaj);
   const { kljuc, uporabnik } = obiskovalec(req, danes);
   const id = `${danes}|${kljuc}`;
-  const z = cakajoci.get(id);
-  if (z) z.ogledi++;
-  else if (cakajoci.size < NAJVEC_V_POMNILNIKU) cakajoci.set(id, { dan: danes, obiskovalec: kljuc, uporabnik, ogledi: 1, zadnji: zdaj });
-  if (z) z.zadnji = zdaj;
+  let z = cakajoci.get(id);
+  if (!z) {
+    if (cakajoci.size >= NAJVEC_V_POMNILNIKU) return null;
+    z = { dan: danes, obiskovalec: kljuc, uporabnik, ogledi: 0, zahteve: 0, clovek: false, zadnji: zdaj };
+    cakajoci.set(id, z);
+  }
+  z.zadnji = zdaj;
+  return z;
 }
 
-// Middleware pred statičnimi datotekami: zabeleži odprto stran, ko je odgovor uspešen
+// Strežnik: zahteva strani (lahko tudi robot)
+export function zabeleziZahtevo(req, zdaj = new Date()) {
+  if (jeBot(req.get("user-agent"))) return;
+  const z = zapis(req, zdaj);
+  if (z) z.zahteve++;
+}
+
+// Brskalnik: stran je prikazana (POST /api/obisk)
+export function zabeleziOgled(req, { pot, vir } = {}, zdaj = new Date()) {
+  if (jeBot(req.get("user-agent"))) return false;
+  const z = zapis(req, zdaj);
+  if (!z) return false;
+  z.ogledi++;
+  z.clovek = true;
+  dodajVDnevnik(req, "ogled", z, zdaj, {
+    pot: typeof pot === "string" && pot.startsWith("/") ? pot.slice(0, 200) : undefined,
+    vir: virObiska(vir, req.get("host")),
+  });
+  return true;
+}
+
+// Prijava ali registracija (iz kontrolerja)
+export function zabeleziDogodek(req, dogodek, uporabnik, zdaj = new Date()) {
+  dodajVDnevnik(req, dogodek, { obiskovalec: `u:${uporabnik._id}`, uporabnik: String(uporabnik._id) }, zdaj, {});
+}
+
+function dodajVDnevnik(req, dogodek, z, zdaj, dodatno) {
+  if (dnevnik.length >= NAJVEC_OGLEDOV) return;
+  const jezik = String(req.get("accept-language") ?? "").split(",")[0].trim().slice(0, 20) || undefined;
+  dnevnik.push({
+    cas: zdaj,
+    dogodek,
+    obiskovalec: z.obiskovalec,
+    uporabnik: z.uporabnik ?? undefined,
+    ip: req.ip,
+    jezik,
+    ...opisNaprave(req.get("user-agent") ?? ""),
+    ...dodatno,
+  });
+}
+
+// Middleware pred statičnimi datotekami: zabeleži zahtevo strani, ko je odgovor uspešen
 export function belezObiske(req, res, next) {
-  if (jeStran(req)) res.on("finish", () => res.statusCode < 400 && zabeleziObisk(req));
+  if (jeStran(req)) res.on("finish", () => res.statusCode < 400 && zabeleziZahtevo(req));
   next();
 }
 
 // Zapiše zbrane obiske v bazo. Pokliče ga časovnik in admin stran (da so številke sveže).
 export async function izprazniObiske() {
-  if (!cakajoci.size || !bazaPovezana()) return;
+  if ((!cakajoci.size && !dnevnik.length) || !bazaPovezana()) return;
   const zapisi = [...cakajoci.values()];
+  const ogledi = dnevnik;
   cakajoci = new Map();
+  dnevnik = [];
   try {
-    await Obisk.bulkWrite(
-      zapisi.map((z) => ({
-        updateOne: {
-          filter: { dan: z.dan, obiskovalec: z.obiskovalec },
-          update: { $inc: { ogledi: z.ogledi }, $setOnInsert: { uporabnik: z.uporabnik ?? undefined, zacetek: z.zadnji } },
-          upsert: true,
-        },
-      })),
-      { ordered: false }
-    );
+    if (zapisi.length)
+      await Obisk.bulkWrite(
+        zapisi.map((z) => ({
+          updateOne: {
+            filter: { dan: z.dan, obiskovalec: z.obiskovalec },
+            update: {
+              $inc: { ogledi: z.ogledi, zahteve: z.zahteve },
+              ...(z.clovek ? { $set: { clovek: true } } : {}),
+              $setOnInsert: { uporabnik: z.uporabnik ?? undefined, zacetek: z.zadnji, ...(z.clovek ? {} : { clovek: false }) },
+            },
+            upsert: true,
+          },
+        })),
+        { ordered: false }
+      );
+    if (ogledi.length) {
+      const lokacije = new Map();
+      for (const o of ogledi) if (!lokacije.has(o.ip)) lokacije.set(o.ip, await lokacija(o.ip));
+      await Ogled.insertMany(
+        ogledi.map((o) => ({ ...o, ...lokacije.get(o.ip) })),
+        { ordered: false }
+      );
+    }
     const zadnji = new Map();
-    for (const z of zapisi) if (z.uporabnik) zadnji.set(z.uporabnik, z.zadnji);
+    for (const z of zapisi) if (z.uporabnik && z.clovek) zadnji.set(z.uporabnik, z.zadnji);
     if (zadnji.size)
       await Uporabnik.bulkWrite(
         [...zadnji].map(([id, cas]) => ({ updateOne: { filter: { _id: id }, update: { $max: { zadnjiObisk: cas } } } })),
@@ -101,4 +240,8 @@ export function zacniBelezenjeObiskov() {
 
 // Za teste
 export const cakajociObiski = () => [...cakajoci.values()];
-export const pocistiObiske = () => void (cakajoci = new Map());
+export const cakajociOgledi = () => [...dnevnik];
+export const pocistiObiske = () => {
+  cakajoci = new Map();
+  dnevnik = [];
+};
