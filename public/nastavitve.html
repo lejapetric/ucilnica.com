@@ -29,10 +29,22 @@
             <h2>Videz</h2>
             <div class="prijava-polje">
               <span>Tema</span>
-              <div class="racun-izbira" role="radiogroup" aria-label="Tema">
-                <label><input type="radio" name="tema" value="light"><span>Svetla</span></label>
-                <label><input type="radio" name="tema" value="dark"><span>Temna</span></label>
-                <label><input type="radio" name="tema" value="sistem"><span>Kot sistem</span></label>
+              <div class="tema-kartice" role="radiogroup" aria-label="Tema">
+                <label class="tema-kartica">
+                  <input type="radio" name="tema" value="light">
+                  <span class="tema-predogled tp-svetla"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span>
+                  <span class="tema-ime">Svetla<small>Vedno svetla stran</small></span>
+                </label>
+                <label class="tema-kartica">
+                  <input type="radio" name="tema" value="dark">
+                  <span class="tema-predogled tp-temna"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span>
+                  <span class="tema-ime">Temna<small>Vedno temna stran</small></span>
+                </label>
+                <label class="tema-kartica">
+                  <input type="radio" name="tema" value="sistem">
+                  <span class="tema-predogled tp-naprava"><span class="tp-pol tp-svetla"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span><span class="tp-pol tp-temna"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span></span>
+                  <span class="tema-ime">Kot naprava<small>Sledi nastavitvi računalnika ali telefona</small></span>
+                </label>
               </div>
             </div>
             <label class="prijava-polje"><span>Jezik</span>
