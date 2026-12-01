@@ -4869,3 +4869,30 @@ html[data-videz="tabla"] .racun-nov .page-header.racun-tabla {
         margin-bottom: var(--space-2);
     }
 }
+
+/* ---------- Logo: maturantska kapa nad črko U (favicon.svg ima isto risbo) ---------- */
+.logo-znak {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    margin-right: 8px;
+    --lz-u: #16181B;
+    --lz-kapa: #1F3FBF;
+    --lz-podlaga: #6279D2;
+    --lz-copic: #D2382B;
+}
+html[data-theme="dark"] .logo-znak {
+    --lz-u: #ECEEEA;
+    --lz-kapa: #A9C2FF;
+    --lz-podlaga: #7A8CB6;
+    --lz-copic: #F3B3A2;
+}
+.logo-znak .lz-u { fill: var(--lz-u); }
+.logo-znak .lz-kapa { fill: var(--lz-kapa); }
+.logo-znak .lz-podlaga { fill: var(--lz-podlaga); }
+.logo-znak .lz-vrvica { stroke: var(--lz-copic); }
+.logo-znak .lz-copic { fill: var(--lz-copic); }
+.footer-logo .logo-znak { width: 28px; height: 28px; margin-right: 0; }
+@media (max-width: 480px) {
+    .header .logo-znak { width: 28px; height: 28px; margin-right: 6px; }
+}
