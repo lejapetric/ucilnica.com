@@ -92,4 +92,3 @@ html[data-predmet="filozofija"] .tip-naloga-oznaka, html[data-predmet="filozofij
 html[data-predmet="filozofija"] .tip-naloge ol.postopek > li::before { content: counter(korak, upper-roman); background: none; color: var(--primary); border: 1px solid var(--primary); border-radius: 0; font-family: var(--font-display); font-weight: 400; width: 30px; }
 html[data-predmet="filozofija"] .tip-naloge ol.postopek > li { padding-left: 42px; }
 html[data-predmet="filozofija"] .kazalo .kazalo-st { color: var(--bron); font-family: var(--font-display); font-weight: 400; }
-html[data-predmet="filozofija"][data-theme="dark"] .menu-btn { color: #15171D; }

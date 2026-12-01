@@ -95,4 +95,3 @@ html[data-predmet="umetnostna_zgodovina"] .tip-naloga-oznaka, html[data-predmet=
 html[data-predmet="umetnostna_zgodovina"] .tip-naloge ol.postopek > li::before { background: none; color: var(--primary); font-family: var(--font-display); font-weight: 400; font-size: 18px; border-bottom: 1px solid var(--primary); border-radius: 0; }
 html[data-predmet="umetnostna_zgodovina"] .kazalo .kazalo-st { color: var(--primary); font-family: var(--font-display); }
 html[data-predmet="umetnostna_zgodovina"] .link-item { border-left: 4px solid var(--okvir); }
-html[data-predmet="umetnostna_zgodovina"][data-theme="dark"] .menu-btn { color: #141210; }
