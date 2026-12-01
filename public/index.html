@@ -37,23 +37,19 @@
                         <button type="button" role="radio" data-izberi="splosna" aria-checked="true">Splošna matura</button>
                         <button type="button" role="radio" data-izberi="poklicna" aria-checked="false" tabindex="-1">Poklicna matura</button>
                     </div>
-                    <span class="hero-eyebrow">Priprava na maturo</span>
                     <div data-matura-del="splosna">
-                    <h1>Vse za maturo iz <span class="accent">gimnazijskih predmetov</span> na enem mestu.</h1>
-                    <p class="hero-lead">
-                        Matematika, fizika, kemija, biologija, informatika, geografija, zgodovina, slovenščina, tuji jeziki,
-                        družboslovni predmeti, glasba in umetnostna zgodovina: razlage snovi po maturitetnem katalogu, tipi nalog z rešitvami po korakih in maturitetne pole.
-                    </p>
+                    <h1><span class="accent">Splošna</span> matura</h1>
+                    <span class="hero-eyebrow">Razumi snov. Reši pole. Opravi maturo.</span>
+                    <p class="hero-lead">Vse, kar potrebuješ za maturo, na enem mestu.</p>
                     <div class="hero-cta">
                         <a href="#predmeti" class="btn btn-primary">Izberi predmet</a>
                         <a href="/views/matematika/matura/matura.html" class="btn btn-secondary">Poglej mature</a>
                     </div>
                     </div>
                     <div data-matura-del="poklicna">
-                    <h1>Vse za <span class="accent">poklicno maturo</span> na enem mestu.</h1>
-                    <p class="hero-lead">
-                        Slovenščina, matematika, angleščina in kemija za poklicno maturo: razlage snovi po predmetnih izpitnih katalogih, tipi nalog z rešitvami po korakih, naloge za vajo in pole z rešitvami.
-                    </p>
+                    <h1><span class="accent">Poklicna</span> matura</h1>
+                    <span class="hero-eyebrow">Razumi snov. Vadi naloge. Opravi poklicno maturo.</span>
+                    <p class="hero-lead">Vsi predmeti poklicne mature na enem mestu.</p>
                     <div class="hero-cta">
                         <a href="#predmeti" class="btn btn-primary">Izberi predmet</a>
                         <a href="/views/poklicna_matematika/matura/matura.html" class="btn btn-secondary">Poglej mature</a>
@@ -409,874 +405,107 @@
             </div>
         </section>
 
+        <!-- ============ TVOJA PRIPRAVA (prijavljeni) / ZAČNI (gostje) — components/domov.js ============ -->
+        <section class="section domov" id="tvojaPriprava" aria-labelledby="domovNaslov">
+            <div class="section-inner">
+                <div class="section-head">
+                    <h2 id="domovNaslov">Začni v treh korakih</h2>
+                    <p id="domovPodnaslov">Brezplačen račun shrani tvoj napredek in ti vsak teden pripravi snov za ponavljanje.</p>
+                </div>
+
+                <div data-domov="gost">
+                    <div class="steps">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <h3>Izberi predmet</h3>
+                            <svg class="domov-risba" viewBox="0 0 120 90" aria-hidden="true"><path d="M15 70 L15 25 L50 15 L50 60 Z M50 15 L85 25 L85 70 L50 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M22 35 L42 30 M22 45 L42 40 M58 30 L78 35 M58 40 L78 45" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <p>Na polici zgoraj ali v meniju izberi predmet, ki ga opravljaš na maturi.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <h3>Preberi razlago</h3>
+                            <svg class="domov-risba" viewBox="0 0 120 90" aria-hidden="true"><path d="M20 75 Q40 10 60 45 T100 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M15 80 H105 M20 85 V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <p>Snov je razdeljena po maturitetnem katalogu, s primeri in rešitvami po korakih.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <h3>Reši pole</h3>
+                            <svg class="domov-risba" viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="8" width="60" height="76" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 25 H80 M40 37 H80 M40 49 H66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M58 64 l8 8 l18 -20" fill="none" stroke="var(--rdeca)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <p>Znanje preveri z nalogami za vajo in na pravih maturitetnih polah.</p>
+                        </div>
+                    </div>
+                    <div class="domov-stevilke" id="domovStevilke" hidden>
+                        <span><strong data-stevilka="predmeti"></strong> predmetov</span>
+                        <span><strong data-stevilka="razlage"></strong> razlag snovi</span>
+                        <span><strong data-stevilka="naloge"></strong> nalog za vajo</span>
+                        <span><strong data-stevilka="pole"></strong> maturitetnih pol</span>
+                    </div>
+                    <div class="domov-gumbi">
+                        <a href="/prijava.html#registracija" class="btn btn-primary">Ustvari brezplačen račun</a>
+                        <a href="#predmeti" class="btn btn-secondary">Najprej poglej predmete</a>
+                    </div>
+                </div>
+
+                <div class="domov-kartice" data-domov="prijavljen" hidden>
+                    <a class="domov-kartica domov-odstevanje" id="domovOdstevanje" href="/priprava.html" hidden>
+                        <span class="domov-oznaka">Sprotno učenje</span>
+                        <span class="domov-stevilo"><strong id="domovDni">0</strong> <span id="domovDniBeseda">dni</span></span>
+                        <span class="domov-opis" id="domovDatum">do mature</span>
+                        <span class="domov-teden" id="domovTeden"></span>
+                        <span class="domov-povezava">Odpri tedenski načrt →</span>
+                    </a>
+                    <a class="domov-kartica" id="domovNastavi" href="/priprava.html" hidden>
+                        <span class="domov-oznaka">Sprotno učenje</span>
+                        <strong class="domov-naslov">Koliko časa imaš do mature?</strong>
+                        <span class="domov-opis">Nastavi predmete in datum mature, pa ti vsak teden pripravimo snov in pokažemo, koliko dni je še ostalo.</span>
+                        <span class="domov-povezava">Nastavi v 1 minuti →</span>
+                    </a>
+                    <a class="domov-kartica" id="domovNadaljuj" href="#" hidden>
+                        <span class="domov-oznaka">Nadaljuj, kjer si ostal(a)</span>
+                        <strong class="domov-naslov" id="domovZadnjaSnov"></strong>
+                        <span class="domov-opis" id="domovZadnjiPredmet"></span>
+                        <span class="domov-povezava">Odpri razlago →</span>
+                    </a>
+                    <a class="domov-kartica" id="domovNaloge" href="/napredek.html" hidden>
+                        <span class="domov-oznaka">Moje naloge</span>
+                        <span class="domov-stevilo"><strong id="domovNeuspesne">0</strong> <span id="domovNalogBeseda">nalog</span></span>
+                        <span class="domov-opis">ti še ne gre. Poskusi jih znova.</span>
+                        <span class="domov-povezava">Poglej naloge →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ KAJ NAJDEŠ ============ -->
-        <section class="section">
+        <section class="section domov-ponudba-odsek">
             <div class="section-inner">
                 <div class="section-head">
                     <h2>Kaj najdeš na Učilnici</h2>
-                    <p>Vse, kar potrebuješ za pripravo, od prve razlage do zadnje maturitetne pole.</p>
                 </div>
-                <div class="features">
-                    <div class="feature">
-                        <h3>Razlage po katalogu</h3>
-                        <p>Snov vsakega predmeta je razdeljena tako kot maturitetni katalog, s formulami, slikami in označeno višjo ravnjo.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Tipi nalog s postopki</h3>
-                        <p>Za vsak tip naloge izveš, kako ga prepoznaš, in dobiš univerzalni postopek z rešitvijo po korakih.</p>
-                    </div>
-                    <div class="feature">
+                <div class="domov-ponudba">
+                    <a href="#predmeti" class="domov-ponudba-kartica">
+                        <span class="domov-ponudba-ikona" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </span>
+                        <h3>Razlage snovi</h3>
+                        <p>Vsa snov po maturitetnem katalogu, s primeri in rešitvami po korakih.</p>
+                    </a>
+                    <a href="#predmeti" class="domov-ponudba-kartica">
+                        <span class="domov-ponudba-ikona" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                        </span>
+                        <h3>Naloge za vajo</h3>
+                        <p>Naloge po snoveh, ki jih stran sproti preveri. Postopek se pokaže, ko ga potrebuješ.</p>
+                    </a>
+                    <a href="#predmeti" class="domov-ponudba-kartica">
+                        <span class="domov-ponudba-ikona" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 15l2 2 4-4"></path></svg>
+                        </span>
                         <h3>Maturitetne pole</h3>
-                        <p>Pole iz matematike po letih in po snovi, z gumboma Rešitev in Postopek pri vsaki nalogi ter PDF z rešitvami ali brez.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Interaktivne naloge</h3>
-                        <p>Pri izbranih poglavjih vpišeš odgovor in stran ga takoj preveri. Prijavljenim beleži napredek, postopek pa pokaže, ko ga potrebuješ.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Iskalnik po vsej snovi</h3>
-                        <p>Iskalnik v glavi išče po vseh predmetih, ne loči velikih črk in strešic ter odpre stran točno na zadetku.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Kazalo na vsaki strani</h3>
-                        <p>Ob vsaki razlagi je lepljivo kazalo poglavij, podpoglavij in tipov nalog, da hitro skočiš, kamor želiš.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Temni način</h3>
-                        <p>Z gumbom z luno ali soncem v glavi preklopiš med svetlo in temno temo. Izbira se zapomni.</p>
-                    </div>
-                    <div class="feature">
-                        <h3>Brezplačna snov</h3>
-                        <p>Razlage in naloge so brezplačne za vse. Paket na strani <a href="/narocnina.html">Naročnina</a> odklene še vse rešene pole.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ KAKO DELUJE ============ -->
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Kako deluje</h2>
-                    <p>Trije koraki do uspešne mature.</p>
-                </div>
-                <div class="steps">
-                    <div class="step">
-                        <span class="step-num">1</span>
-                        <h3>Izberi predmet in poglavje</h3>
-                        <p>Poglavje izbereš v meniju, spodaj na tej strani ali pa ga poiščeš z iskalnikom.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">2</span>
-                        <h3>Beri razlago in tipe nalog</h3>
-                        <p>Vsako poglavje ima razlago snovi in tipe nalog z rešitvami po korakih.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">3</span>
-                        <h3>Vadi na maturitetnih polah</h3>
-                        <p>Znanje preveri z interaktivnimi nalogami in na pravih maturitetnih polah.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ POGLAVJA MATEMATIKE ============ -->
-        <section class="section" id="poglavja">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Matematika — poglavja</h2>
-                    <p>17 poglavij pokriva celotno snov za maturo iz matematike.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/matematika/snov/osnove_logike/osnove_logike_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">01</span>
-                        <h3>Osnove logike</h3>
-                        <p>Izjave, povezave, kvantifikatorji in sklepanje.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/mnozice/mnozice_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">02</span>
-                        <h3>Množice</h3>
-                        <p>Operacije z množicami, Vennovi diagrami, podmnožice.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/stevilske_mnozice/stevilske_mnozice_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">03</span>
-                        <h3>Številske množice</h3>
-                        <p>Naravna, cela, racionalna, realna in kompleksna števila.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/algebrski_izrazi_enacbe_neenacbe/algebrski_izrazi_enacbe_neenacbe_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">04</span>
-                        <h3>Algebrski izrazi, enačbe in neenačbe</h3>
-                        <p>Enačbe, neenačbe, sistemi in algebrski izrazi.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/potence_koreni/potence_koreni_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">05</span>
-                        <h3>Potence in koreni</h3>
-                        <p>Pravila za potence, koreni, racionalni eksponenti.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/geometrija_ravnina_prostor/geometrija_ravnina_prostor_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">06</span>
-                        <h3>Geometrija v ravnini in prostoru</h3>
-                        <p>Trikotniki, štirikotniki, sinusni in kosinusni izrek.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/geometrijski_liki_telesa/geometrijski_liki_telesa_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">07</span>
-                        <h3>Geometrijski liki in telesa</h3>
-                        <p>Obsegi, ploščine, površine in prostornine.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/vektorji_ravnina_prostor/vektorji_ravnina_prostor_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">08</span>
-                        <h3>Vektorji v ravnini in prostoru</h3>
-                        <p>Seštevanje, skalarni produkt, linearna odvisnost.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/pravokotni_koordinatni_sistem_ravnina/pravokotni_koordinatni_sistem_ravnina_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">09</span>
-                        <h3>Pravokotni koordinatni sistem v ravnini</h3>
-                        <p>Razdalja, premica v ravnini, krožnica.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/funkcije/funkcije_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">10</span>
-                        <h3>Funkcije</h3>
-                        <p>Linearna, kvadratna, eksponentna, logaritemska.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/stoznice/stoznice_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">11</span>
-                        <h3>Stožnice</h3>
-                        <p>Krožnica, elipsa, hiperbola in parabola.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/zaporedja_vrste/zaporedja_vrste_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">12</span>
-                        <h3>Zaporedja in vrste</h3>
-                        <p>Aritmetično, geometrijsko, limite zaporedij.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/diferencialni_racun/diferencialni_racun_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">13</span>
-                        <h3>Diferencialni račun</h3>
-                        <p>Odvod, ekstremi, tangenta, analiza funkcij.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/integralski_racun/integralski_racun_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">14</span>
-                        <h3>Integralski račun</h3>
-                        <p>Nedoločeni, določeni integral, ploščina.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/kombinatorika/kombinatorika_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">15</span>
-                        <h3>Kombinatorika</h3>
-                        <p>Permutacije, kombinacije, variacije.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/verjetnostni_racun/verjetnostni_racun_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">16</span>
-                        <h3>Verjetnostni račun</h3>
-                        <p>Dogodki, verjetnost, pogojna verjetnost.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/matematika/snov/statistika/statistika_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">17</span>
-                        <h3>Statistika</h3>
-                        <p>Vzorci, srednje vrednosti, razpršenost.</p>
-                        <div class="chapter-meta"><span>Razlaga + primeri</span><span class="arrow">→</span></div>
+                        <p>Pole preteklih let po rokih in po snovi, z rešitvami in postopki.</p>
                     </a>
                 </div>
             </div>
-        </section>
-
-        <!-- ============ POGLAVJA FIZIKE ============ -->
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Fizika — poglavja</h2>
-                    <p>19 poglavij po maturitetnem katalogu pokriva celotno snov iz fizike.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/fizika/snov/fizikalne_kolicine_enote/fizikalne_kolicine_enote_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.1</span>
-                        <h3>Fizikalne količine in enote</h3>
-                        <p>Enote SI, pretvarjanje, napake meritev, grafi.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/premo_krivo_gibanje/premo_krivo_gibanje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2</span>
-                        <h3>Premo in krivo gibanje</h3>
-                        <p>Hitrost, pospešek, grafi gibanja, met, kroženje.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/sila_navor/sila_navor_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.3</span>
-                        <h3>Sila in navor</h3>
-                        <p>Sestavljanje sil, ravnovesje, vzmet, trenje, tlak, navor.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/newtonovi_zakoni_gravitacija/newtonovi_zakoni_gravitacija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.4</span>
-                        <h3>Newtonovi zakoni in gravitacija</h3>
-                        <p>Newtonovi zakoni, gostota, gravitacija, sateliti.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/gibalna_kolicina/gibalna_kolicina_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5</span>
-                        <h3>Izrek o gibalni količini</h3>
-                        <p>Sunek sile, gibalna količina, trki, odrivi.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/delo_energija/delo_energija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.6</span>
-                        <h3>Delo in energija</h3>
-                        <p>Delo, moč, kinetična in potencialna energija, ohranitev.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/tekocine/tekocine_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.7</span>
-                        <h3>Tekočine</h3>
-                        <p>Hidrostatični tlak, vzgon, plavanje.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/temperatura/temperatura_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.8</span>
-                        <h3>Temperatura</h3>
-                        <p>Kelvinova lestvica, raztezanje, plinska enačba.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/notranja_energija_toplota/notranja_energija_toplota_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.9</span>
-                        <h3>Notranja energija in toplota</h3>
-                        <p>Energijski zakon, specifična toplota, prevajanje, toplotni stroji.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/elektricni_naboj_polje/elektricni_naboj_polje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.10</span>
-                        <h3>Električni naboj in električno polje</h3>
-                        <p>Naboj, Coulombov zakon, električno polje, kondenzator.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/elektricni_tok/elektricni_tok_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.11</span>
-                        <h3>Električni tok</h3>
-                        <p>Vezja, Ohmov zakon, Kirchhoffova izreka, moč, izmenični tok.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/magnetno_polje/magnetno_polje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.12</span>
-                        <h3>Magnetno polje</h3>
-                        <p>Magneti, polje toka, sila na vodnik in naboj, pretok.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/indukcija/indukcija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.13</span>
-                        <h3>Indukcija</h3>
-                        <p>Indukcijski zakon, Lenzevo pravilo, transformator, nihajni krog.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/nihanje/nihanje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.14</span>
-                        <h3>Nihanje</h3>
-                        <p>Nihala, nihajni čas, energija, dušeno in vsiljeno nihanje.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/valovanje/valovanje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.15</span>
-                        <h3>Valovanje</h3>
-                        <p>Vrste valovanj, interferenca, stoječe valovanje, Doppler, zvok.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/svetloba_optika/svetloba_optika_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.16</span>
-                        <h3>Svetloba in optika</h3>
-                        <p>Spekter, uklonska mrežica, lom, zrcala in leče.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/atom/atom_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.17</span>
-                        <h3>Atom</h3>
-                        <p>Zgradba atoma, foton, fotoefekt, energijska stanja, spektri.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/atomsko_jedro/atomsko_jedro_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.18</span>
-                        <h3>Atomsko jedro</h3>
-                        <p>Nukleoni, vezavna energija, razpadi, jedrske reakcije.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/fizika/snov/astronomija/astronomija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.19</span>
-                        <h3>Astronomija</h3>
-                        <p>Osončje, objekti v vesolju, razdalje, Stefanov zakon, fuzija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Informatika — poglavja</h2>
-                    <p>4 poglavja po maturitetnem katalogu pokrivajo celotno snov iz informatike.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.1</span>
-                        <h3>Osnove informatike</h3>
-                        <p>Podatek, informacija, znanje, količina informacije, varovanje podatkov, komuniciranje.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2</span>
-                        <h3>Informacijska tehnologija</h3>
-                        <p>Ergonomija, von Neumannov model, strojna in programska oprema, omrežja.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.3</span>
-                        <h3>Predstavitev informacije</h3>
-                        <p>Dvojiški zapis, kodne tabele, slika, zvok, video, prosojnice, HTML.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.4</span>
-                        <h3>Delo s podatki</h3>
-                        <p>Algoritmi, programiranje, podatkovne baze, preglednice, odločanje.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Geografija — poglavja</h2>
-                    <p>5 poglavij po maturitetnem katalogu pokriva celotno snov iz geografije.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/geografija/snov/obca_geografija/obca_geografija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.1</span>
-                        <h3>Obča geografija</h3>
-                        <p>Zemljevid, zgradba Zemlje, relief, podnebje, vode, prst, prebivalstvo, naselja, gospodarstvo.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/geografija/snov/regionalna_geografija_sveta/regionalna_geografija_sveta_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2</span>
-                        <h3>Regionalna geografija sveta</h3>
-                        <p>Razvitost sveta, Azija, Afrika, Latinska in Severna Amerika, Avstralija, polarna območja.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/geografija/snov/regionalna_geografija_evrope/regionalna_geografija_evrope_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.3</span>
-                        <h3>Regionalna geografija Evrope</h3>
-                        <p>Naravne enote, podnebje, prebivalstvo, EU, gospodarstvo in regije Evrope.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/geografija/snov/geografija_slovenije/geografija_slovenije_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.4</span>
-                        <h3>Geografija Slovenije</h3>
-                        <p>Lega, relief, podnebje, vode, prebivalstvo, naselja, gospodarstvo in promet Slovenije.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/geografija/snov/slovenske_pokrajine/slovenske_pokrajine_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5</span>
-                        <h3>Slovenske pokrajine</h3>
-                        <p>Alpske, predalpske, obsredozemske, dinarskokraške in obpanonske pokrajine ter zamejstvo.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Zgodovina — poglavja</h2>
-                    <p>4 poglavja po maturitetnem katalogu pokrivajo celotno snov iz zgodovine.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/zgodovina/snov/stari_vek/stari_vek_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.1</span>
-                        <h3>Stari vek</h3>
-                        <p>Prazgodovina, Mezopotamija, Egipt, grška in rimska civilizacija, slovenski prostor v antiki.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/zgodovina/snov/srednji_in_novi_vek/srednji_in_novi_vek_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2</span>
-                        <h3>Srednji in novi vek</h3>
-                        <p>Fevdalizem, cerkev, mesta, odkritja, reformacija, absolutizem, Karantanija in slovenski prostor.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/zgodovina/snov/devetnajsto_stoletje/devetnajsto_stoletje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.3</span>
-                        <h3>19. stoletje</h3>
-                        <p>Revolucije, industrializacija, nacionalna gibanja, imperializem, Ilirske province, Zedinjena Slovenija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/zgodovina/snov/dvajseto_stoletje/dvajseto_stoletje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.4</span>
-                        <h3>20. stoletje</h3>
-                        <p>Svetovni vojni, totalitarizmi, hladna vojna, Jugoslavija, osamosvojitev Slovenije.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Kemija — poglavja</h2>
-                    <p>20 poglavij po maturitetnem katalogu pokriva celotno snov iz kemije.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/kemija/snov/varno_eksperimentalno_delo/varno_eksperimentalno_delo_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.1</span>
-                        <h3>Varno eksperimentalno delo</h3>
-                        <p>Laboratorijski pribor, ločevanje zmesi, spremenljivke, piktogrami, LD50.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/delci_snovi/delci_snovi_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2</span>
-                        <h3>Delci snovi</h3>
-                        <p>Zgradba atoma, izotopi, elektronska konfiguracija, periodičnost.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/kemijske_vezi/kemijske_vezi_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.3</span>
-                        <h3>Povezovanje delcev</h3>
-                        <p>Ionska in kovalentna vez, oblika molekul, medmolekulske sile, kristali.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/mnozina_snovi/mnozina_snovi_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.4</span>
-                        <h3>Množina snovi</h3>
-                        <p>Molska masa, Avogadrova konstanta, empirična formula, plini.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/kemijska_reakcija/kemijska_reakcija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5</span>
-                        <h3>Kemijska reakcija</h3>
-                        <p>Urejanje enačb, stehiometrija, prebitni reaktant, entalpija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/raztopine/raztopine_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.6</span>
-                        <h3>Raztopine</h3>
-                        <p>Topnost, masni delež, koncentracija, redčenje, hidratacija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/hitrost_reakcij/hitrost_reakcij_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.7</span>
-                        <h3>Hitrost kemijskih reakcij</h3>
-                        <p>Hitrost, trki, aktivacijska energija, dejavniki, katalizatorji.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/kemijsko_ravnotezje/kemijsko_ravnotezje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.8</span>
-                        <h3>Kemijsko ravnotežje</h3>
-                        <p>Konstanta ravnotežja, Le Chatelierjevo načelo, Haber-Boschev postopek.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/ravnotezja_v_vodnih_raztopinah/ravnotezja_v_vodnih_raztopinah_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.9</span>
-                        <h3>Ravnotežja v vodnih raztopinah</h3>
-                        <p>Kisline, baze in soli, pH, Ka in Kb, nevtralizacija, titracija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/oksidacija_redukcija/oksidacija_redukcija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.10</span>
-                        <h3>Oksidacija in redukcija</h3>
-                        <p>Oksidacijska števila, urejanje, galvanski členi, korozija, elektroliza.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/periodni_sistem_elementov/periodni_sistem_elementov_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.11</span>
-                        <h3>Elementi v periodnem sistemu</h3>
-                        <p>Kovine in nekovine, oksidi, prehodni elementi, kompleksne spojine.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/alkalijske_kovine_halogeni/alkalijske_kovine_halogeni_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.12</span>
-                        <h3>Alkalijske kovine in halogeni</h3>
-                        <p>Reakcije z vodo in kisikom, plamenske reakcije, izpodrivanje, halogenidi.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/elementi_spojine_tehnologije/elementi_spojine_tehnologije_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.13</span>
-                        <h3>Elementi in spojine v bioloških sistemih in sodobnih tehnologijah</h3>
-                        <p>Aluminij, žveplova in dušikova kislina, gnojila, silicij, steklo, cement.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/organske_spojine_zgradba/organske_spojine_zgradba_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.14</span>
-                        <h3>Zgradba in razvrstitev organskih spojin</h3>
-                        <p>Hibridizacija ogljika, vrste formul, funkcionalne skupine, poimenovanje in izomerija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/organske_reakcije/organske_reakcije_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.15</span>
-                        <h3>Organske reakcije</h3>
-                        <p>Homolitska in heterolitska cepitev, adicija, eliminacija, substitucija, oksidacija in redukcija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/ogljikovodiki/ogljikovodiki_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.16</span>
-                        <h3>Ogljikovodiki</h3>
-                        <p>Alkani, alkeni, alkini in areni: lastnosti, reakcije, nafta in goriva.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/halogenirani_ogljikovodiki/halogenirani_ogljikovodiki_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.17</span>
-                        <h3>Halogenirani ogljikovodiki</h3>
-                        <p>Zgradba, lastnosti, substitucija in eliminacija, freoni in ozonska plast.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/kisikove_spojine/kisikove_spojine_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.18</span>
-                        <h3>Kisikove organske spojine</h3>
-                        <p>Alkoholi, fenoli, etri, aldehidi, ketoni, karboksilne kisline, estri, maščobe in ogljikovi hidrati.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/dusikove_spojine/dusikove_spojine_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.19</span>
-                        <h3>Dušikove organske spojine</h3>
-                        <p>Amini, amidi, aminokisline, peptidi in beljakovine.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/kemija/snov/polimeri/polimeri_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.20</span>
-                        <h3>Polimeri</h3>
-                        <p>Adicijska in kondenzacijska polimerizacija, zgradba verig in lastnosti plastike.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Biologija — poglavja</h2>
-                    <p>18 poglavij po maturitetnem katalogu pokriva celotno snov iz biologije.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/biologija/snov/zivljenje_na_zemlji/zivljenje_na_zemlji_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.1</span>
-                        <h3>Življenje na Zemlji</h3>
-                        <p>Biologija kot veda, Lamarck in Darwin, lastnosti živega, organizacijske ravni, razmerje površina/prostornina.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/celica/celica_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2.1</span>
-                        <h3>Celica, membrane in organeli</h3>
-                        <p>Prokariontska in evkariontska celica, organske molekule, membrane, osmoza, transport in organeli.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/encimi_presnova/encimi_presnova_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2.2</span>
-                        <h3>Encimi, beljakovine in presnova</h3>
-                        <p>Delovanje encimov in dejavniki, zgradba beljakovin, ATP in celična signalizacija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/dihanje_fotosinteza/dihanje_fotosinteza_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2.3</span>
-                        <h3>Celično dihanje, vrenje in fotosinteza</h3>
-                        <p>Glikoliza, vrenje, Krebsov cikel, dihalna veriga, fotosinteza, omejujoči dejavniki, avtotrofi in heterotrofi.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/nukleinske_kisline/nukleinske_kisline_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.2.4</span>
-                        <h3>Nukleinske kisline in sinteza beljakovin</h3>
-                        <p>DNA in RNA, podvajanje, genski kod, transkripcija, translacija in posledice mutacij.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/celicni_cikel/celicni_cikel_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.3.1</span>
-                        <h3>Celični cikel, mitoza, mejoza in uravnavanje genov</h3>
-                        <p>Interfaza, mitoza, mejoza, rak, uravnavanje izražanja genov in operon.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/dedovanje/dedovanje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.3.2</span>
-                        <h3>Mutacije in načini dedovanja</h3>
-                        <p>Mutacije, biotehnologija, Mendlova pravila, križanja, spolno vezano dedovanje in rodovniki.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/evolucija/evolucija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.4.1</span>
-                        <h3>Nastanek življenja in mehanizmi evolucije</h3>
-                        <p>Nastanek življenja, endosimbioza, naravni izbor, Hardy-Weinberg, speciacija in dokazi evolucije.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/sistematika/sistematika_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.4.2</span>
-                        <h3>Razvrščanje organizmov in evolucija človeka</h3>
-                        <p>Taksonomske kategorije, določevalni ključ, kladogram, domene in kraljestva, skupine rastlin in živali, evolucija človeka.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/bakterije_glive/bakterije_glive_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5.1</span>
-                        <h3>Virusi, bakterije, protisti in glive</h3>
-                        <p>Zgradba in razmnoževanje virusov, bakterij in gliv, rast bakterij, antibiotiki, lišaji in mikoriza.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/rastline/rastline_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5.2</span>
-                        <h3>Zgradba in delovanje rastlin</h3>
-                        <p>Tkiva in organi, transport vode in sladkorjev, reže, cvet in oploditev, seme, hormoni in prilagoditve.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/kri_imunost/kri_imunost_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5.3</span>
-                        <h3>Transport pri živalih, kri in imunost</h3>
-                        <p>Krvni obtok, srce in žile, kri in hemoglobin, imunski odziv, cepljenje in krvne skupine.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/dihala_prebava_izlocala/dihala_prebava_izlocala_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5.4</span>
-                        <h3>Dihala, prebavila in izločala</h3>
-                        <p>Izmenjava plinov, dihanje, prebava in encimi, absorpcija, ledvice, nefron in ADH.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/regulacija/regulacija_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5.5</span>
-                        <h3>Hormoni, živčevje in čutila</h3>
-                        <p>Homeostaza, hormoni in glukoza, akcijski potencial, sinapsa, refleksi, oko in uho.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/gibanje_razmnozevanje/gibanje_razmnozevanje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.5.6</span>
-                        <h3>Koža, gibanje in razmnoževanje</h3>
-                        <p>Koža in ogrodje, krčenje mišic, nastanek gamet, menstruacijski cikel, oploditev in razvoj.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/populacije/populacije_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.6.1</span>
-                        <h3>Populacije in odnosi med organizmi</h3>
-                        <p>Ekološki dejavniki in strpnost, rast populacij, plenilec in plen, tekmovanje, simbioza in starostne piramide.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/ekosistemi/ekosistemi_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.6.2</span>
-                        <h3>Ekosistemi in varstvo narave</h3>
-                        <p>Prehranjevalni spleti, ekološke piramide, kroženje ogljika in dušika, sukcesija, evtrofikacija in varstvo narave.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/biologija/snov/raziskovanje/raziskovanje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">4.7</span>
-                        <h3>Raziskovanje v biologiji</h3>
-                        <p>Hipoteza in spremenljivke, načrtovanje poskusa, grafi in izračuni, mikroskop, dokazne reakcije in kromatografija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-inner">
-                <div class="section-head">
-                    <h2>Slovenščina — poglavja</h2>
-                    <p>Jezik in književnost za maturo: od glasov in stavkov do razčlemb vseh obveznih literarnih besedil.</p>
-                </div>
-                <div class="chapters">
-                    <a href="/views/slovenscina/snov/jezik_sporazumevanje/jezik_sporazumevanje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.1</span>
-                        <h3>Jezik in sporazumevanje</h3>
-                        <p>Jezik kot sistem znamenj, vloge jezika, sporazumevalni dejavniki, faze in načela uspešnega sporočanja, nebesedno sporazumevanje.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/jezikovne_zvrsti/jezikovne_zvrsti_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.2</span>
-                        <h3>Jezikovne zvrsti in zgodovina jezika</h3>
-                        <p>Knjižni in neknjižni jezik, narečja, interesne govorice, funkcijske zvrsti, nastanek in razvoj slovenskega knjižnega jezika.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/glasoslovje_pravorecje/glasoslovje_pravorecje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.3</span>
-                        <h3>Glasoslovje in pravorečje</h3>
-                        <p>Samoglasniki in soglasniki, zvenečnost, glasovne premene, naglas, knjižna izreka in prozodija.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/pravopis/pravopis_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.4</span>
-                        <h3>Pravopis</h3>
-                        <p>Velika in mala začetnica, skupaj in narazen, prevzete besede, krajšave, ločila in deljenje besed.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/besedje/besedje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.5</span>
-                        <h3>Besedje in besedotvorje</h3>
-                        <p>Pomen besede, pomenska razmerja, frazemi, slovarji, prevzete besede, tvorjenke in besedotvorni postopki.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/oblikoslovje/oblikoslovje_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.6</span>
-                        <h3>Besedne vrste in oblikoslovje</h3>
-                        <p>Samostalnik, pridevnik, zaimek, števnik, glagol in nepregibne besedne vrste z oblikami in rabo.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/skladnja/skladnja_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.7</span>
-                        <h3>Skladnja</h3>
-                        <p>Stavčni členi, vrste povedi, priredje in podredje, odvisniki, premi in odvisni govor, trpnik, besedni red in vejica.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/besedilo/besedilo_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">1.8</span>
-                        <h3>Besedilo in besedilne vrste</h3>
-                        <p>Besedilna merila, neumetnostna besedila, uradna, publicistična in strokovna besedila ter pisanje krajšega besedila na maturi.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/uvod_knjizevnost/uvod_knjizevnost_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.0</span>
-                        <h3>Uvod v književnost</h3>
-                        <p>Zvrsti in vrste, notranja in zunanja zgradba, pripovedovalec, verz, rima, kitica, slogovna sredstva in dramska zgradba.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/antika/antika_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.1</span>
-                        <h3>Antična književnost</h3>
-                        <p>Homer, Sofoklej, Aristofan, Plavt, Sapfo, Katul, Horac, Vergil.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/orient/orient_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.2</span>
-                        <h3>Biblija in književnosti starega Orienta</h3>
-                        <p>Ep o Gilgamešu, Ehnaton, Sveto pismo, Tisoč in ena noč.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/srednji_vek/srednji_vek_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.3</span>
-                        <h3>Književnost srednjega veka v Evropi in na Slovenskem</h3>
-                        <p>Dante, Villon, trubadurji, Tristan, Brižinski spomeniki.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/renesansa/renesansa_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.4</span>
-                        <h3>Renesansa</h3>
-                        <p>Petrarca, Boccaccio, Cervantes, Shakespeare.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/reformacija_barok/reformacija_barok_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.5</span>
-                        <h3>Slovenska reformacija, protireformacija in barok</h3>
-                        <p>Trubar, Krelj, Dalmatin, Bohorič, Svetokriški.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/klasicizem_razsvetljenstvo/klasicizem_razsvetljenstvo_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.6</span>
-                        <h3>Evropski klasicizem in razsvetljenstvo</h3>
-                        <p>La Fayette, Racine, Molière, Swift, Voltaire.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/ljudsko_slovstvo/ljudsko_slovstvo_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.7</span>
-                        <h3>Slovensko ljudsko slovstvo</h3>
-                        <p>Lepa Vida, Rošlin in Verjanko, Trgaj mi rožice, Kurent.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/razsvetljenstvo/razsvetljenstvo_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.8</span>
-                        <h3>Razsvetljenstvo v slovenski književnosti</h3>
-                        <p>Vodnik, Linhart.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/evropska_romantika/evropska_romantika_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.9</span>
-                        <h3>Književnost evropske predromantike in romantike</h3>
-                        <p>Goethe, Puškin, Byron, Lermontov, Leopardi, Heine, Poe.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/preseren/preseren_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.10</span>
-                        <h3>Romantika na Slovenskem</h3>
-                        <p>Prešeren, Cigler, Turnograjska, Slomšek.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/realizem/realizem_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.11</span>
-                        <h3>Književnost evropskega realizma in naturalizma</h3>
-                        <p>Stendhal, Flaubert, Gogolj, Dostojevski, Zola, Ibsen.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/med_romantiko_realizmom/med_romantiko_realizmom_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.12</span>
-                        <h3>Med romantiko in realizmom na Slovenskem</h3>
-                        <p>Jenko, Gregorčič, Aškerc, Jurčič, Levstik, Kersnik, Tavčar.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/evropska_moderna/evropska_moderna_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.13</span>
-                        <h3>Književnost evropske moderne</h3>
-                        <p>Baudelaire, Verlaine, Rimbaud, Mallarmé, Čehov, Wilde.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/slovenska_moderna/slovenska_moderna_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.14</span>
-                        <h3>Književnost slovenske moderne</h3>
-                        <p>Kette, Murn, Župančič, Cankar, Gradnik.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/svet_prva_polovica_20/svet_prva_polovica_20_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.15</span>
-                        <h3>Svetovna književnost v prvi polovici 20. stoletja</h3>
-                        <p>Rilke, Apollinaire, Kafka, Joyce, Woolf, Pirandello, Brecht.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/slovenska_prva_polovica_20/slovenska_prva_polovica_20_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.16</span>
-                        <h3>Slovenska književnost v prvi polovici 20. stoletja</h3>
-                        <p>Kosovel, Pregelj, Grum, Prežihov Voranc, Bartol, Kosmač.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/svet_druga_polovica_20/svet_druga_polovica_20_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.17</span>
-                        <h3>Svetovna književnost v drugi polovici 20. stoletja</h3>
-                        <p>Camus, Beckett, García Márquez, Prévert, Szymborska.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/slovensko_pesnistvo_20/slovensko_pesnistvo_20_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.18</span>
-                        <h3>Slovensko pesništvo v drugi polovici 20. stoletja</h3>
-                        <p>Kocbek, Pesmi štirih, Zajc, Šalamun, Makarovič, Jesih.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/slovensko_pripovednistvo_20/slovensko_pripovednistvo_20_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.19</span>
-                        <h3>Slovensko pripovedništvo v drugi polovici 20. stoletja</h3>
-                        <p>Kocbek, Zupan, Kovačič, Šeligo, Jančar, Lainšček.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/slovenska_dramatika_20/slovenska_dramatika_20_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">2.20</span>
-                        <h3>Slovenska dramatika v drugi polovici 20. stoletja</h3>
-                        <p>Smole, Kozak, Strniša, Jančar, Jovanović.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/slovenscina/snov/esej/esej_razlaga.html" class="chapter-card">
-                        <span class="chapter-num">3.1</span>
-                        <h3>Esej</h3>
-                        <p>Razpravljalni in interpretativni šolski esej za 1. izpitno polo. Vsebina je v pripravi.</p>
-                        <div class="chapter-meta"><span>Razlaga + tipi nalog</span><span class="arrow">→</span></div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ CTA ============ -->
-        <section class="cta-band">
-            <h2>Pripravljen na maturo?</h2>
-            <p>Začni z učenjem še danes. Izberi predmet in predelaj snov po korakih.</p>
-            <a href="#predmeti" class="btn btn-primary">Izberi predmet</a>
         </section>
 
     </div>
@@ -1286,5 +515,6 @@
 
     <!-- JavaScript -->
     <script src="/components/components.js"></script>
+    <script src="/components/domov.js" defer></script>
 </body>
 </html>

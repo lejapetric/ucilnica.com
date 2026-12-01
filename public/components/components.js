@@ -1055,6 +1055,14 @@ function initCasovniTrak() {
 // ============================================================
 function initBranje() {
   if (!/^\/views\/[^/]+\/snov\/([^/]+)\/\1_razlaga\.html$/.test(location.pathname)) return;
+  // za »Nadaljuj, kjer si ostal(a)« na naslovnici (components/domov.js)
+  try {
+    const naslov = document.querySelector(".view h1")?.textContent.replace(/\s+/g, " ").trim();
+    const predmet = document.querySelector(".view .page-eyebrow")?.textContent.split("·")[0].trim();
+    if (naslov) localStorage.setItem("ucilnica-zadnja-snov", JSON.stringify({ url: location.pathname, naslov, predmet }));
+  } catch {
+    /* zasebno okno */
+  }
   const s = document.createElement("script");
   s.src = "/components/branje.js";
   s.defer = true;
