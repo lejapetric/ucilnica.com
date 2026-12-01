@@ -10,7 +10,8 @@ import ctrlNapredek from "../controllers/napredek.js";
 import ctrlIskanje from "../controllers/iskanje.js";
 import ctrlUstni from "../controllers/ustni.js";
 import ctrlPriprava from "../controllers/priprava.js";
-import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo } from "../middleware/uporabnik.js";
+import ctrlAdmin from "../controllers/admin.js";
+import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
 
 // Omejitve poskusov: ugibanje gesel, množično ustvarjanje računov in pošiljanje e-pošte.
@@ -82,6 +83,20 @@ router.get("/matura/naloge", ctrlMatura.maturaNaloge);
 router.get("/matura/stevilo", ctrlMatura.maturaStevilo);
 router.post("/matura/odgovor", ctrlMatura.maturaOdgovor);
 router.get("/matura/:maturaId", ctrlMatura.maturaReadOne);
+
+// ADMIN (samo e-naslovi v ADMIN_EMAIL)
+const admin = Router();
+admin.use(zahtevajBazo, zahtevajAdmina);
+admin.get("/statistika", ctrlAdmin.statistika);
+admin.get("/uporabniki", ctrlAdmin.seznam);
+admin.get("/uporabniki/:id", ctrlAdmin.podrobnosti);
+admin.patch("/uporabniki/:id", ctrlAdmin.uredi);
+admin.post("/uporabniki/:id/blokiraj", ctrlAdmin.blokiraj);
+admin.post("/uporabniki/:id/odblokiraj", ctrlAdmin.odblokiraj);
+admin.post("/uporabniki/:id/odjavi", ctrlAdmin.odjavi);
+admin.delete("/uporabniki/:id", ctrlAdmin.izbrisi);
+admin.get("/dnevnik", ctrlAdmin.dnevnik);
+router.use("/admin", admin);
 
 // Neznana API pot
 router.use((req, res) => {

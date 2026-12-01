@@ -9,6 +9,7 @@ import apiRouter from "./api/routes/api.js";
 import ctrlPlacila from "./api/controllers/placila.js";
 import errorHandler from "./api/middleware/error-handler.js";
 import { varnostneGlave, preveriIzvor } from "./api/middleware/varnost.js";
+import { belezObiske } from "./api/utils/obiski.js";
 import { javniNaslov, kanonicnaPot, naslovnicaHtml, robotsTxt, sitemapXml, straniZaZemljevid } from "./api/utils/seo.js";
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -26,6 +27,9 @@ app.use(varnostneGlave);
 // Stiskanje odgovorov (gzip/brotli): HTML, CSS, JS in JSON so 4- do 10-krat manjši (meni sidebar.html
 // 174 kB → okoli 15 kB). Slike in videi so že stisnjeni, zato jih filter izpusti.
 app.use(compression());
+
+// Štetje obiskov strani za admin stran (samo odprte strani HTML, brez robotov)
+app.use(belezObiske);
 
 // Stripe webhook potrebuje surovo telo za preverjanje podpisa, zato je pred express.json()
 app.post("/api/placila/webhook", express.raw({ type: "application/json" }), ctrlPlacila.webhook);
