@@ -5377,3 +5377,19 @@ html[data-theme="dark"] .logo-znak {
     color: var(--text-secondary);
     line-height: 1.5;
 }
+.domov-stevilke {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px 24px;
+    margin-top: var(--space-5);
+    color: var(--text-secondary);
+}
+.domov-stevilke[hidden] {
+    display: none;
+}
+.domov-stevilke strong {
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+    margin-right: 4px;
+}

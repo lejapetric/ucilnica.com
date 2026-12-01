@@ -1032,11 +1032,87 @@ html[data-videz="tabla"] #tvojaPriprava .step {
     border: 2px dashed var(--domov-crta);
     box-shadow: none;
 }
+html[data-videz="tabla"] #tvojaPriprava .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+}
+html[data-videz="tabla"] #tvojaPriprava .step .step-num {
+    margin-bottom: 0;
+}
 html[data-videz="tabla"] #tvojaPriprava .step h3 {
     font-family: var(--font-roka);
-    font-size: 26px;
+    font-size: 30px;
     font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--text-primary);
+    -webkit-text-stroke: 0.7px currentColor;
+}
+html[data-videz="tabla"] #tvojaPriprava .step p {
+    grid-column: 1 / -1;
+    margin-top: 12px;
 }
 html[data-videz="tabla"] #tvojaPriprava .step p {
     color: var(--domov-tiho);
+}
+html[data-videz="tabla"] #tvojaPriprava .step {
+    position: relative;
+    padding-right: 96px;
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-risba {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 76px;
+    height: 57px;
+    color: var(--domov-stevilo);
+}
+html[data-videz="tabla"] #tvojaPriprava .step p {
+    margin-right: -72px;
+}
+html[data-videz="tabla"] .domov-stevilke {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--domov-crta);
+    font-family: var(--font-roka);
+    font-size: 24px;
+    color: var(--domov-tiho);
+}
+html[data-videz="tabla"] .domov-stevilke[hidden] {
+    display: none;
+}
+html[data-videz="tabla"] .domov-stevilke strong {
+    font-size: 40px;
+    color: var(--domov-stevilo);
+    margin-right: 6px;
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] .domov-stevilke {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        font-size: 20px;
+    }
+    html[data-videz="tabla"] .domov-stevilke strong {
+        display: block;
+        font-size: 34px;
+    }
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] #tvojaPriprava .step {
+        padding-right: 78px;
+    }
+    html[data-videz="tabla"] #tvojaPriprava .domov-risba {
+        width: 60px;
+        height: 45px;
+    }
+    html[data-videz="tabla"] #tvojaPriprava .step p {
+        margin-right: -56px;
+        margin-top: 16px;
+    }
 }

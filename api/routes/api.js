@@ -11,6 +11,7 @@ import ctrlIskanje from "../controllers/iskanje.js";
 import ctrlUstni from "../controllers/ustni.js";
 import ctrlPriprava from "../controllers/priprava.js";
 import ctrlAdmin from "../controllers/admin.js";
+import ctrlStevilke from "../controllers/stevilke.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
 
@@ -49,6 +50,7 @@ router.post("/placila/checkout", zahtevajBazo, zahtevajPrijavo, placilaUporabnik
 router.post("/placila/portal", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.portal);
 
 // SNOV
+router.get("/stevilke", ctrlStevilke.steviloVsebine);
 router.get("/snovi", ctrlSnovi.snoviList);
 router.get("/snovi/:slug", ctrlSnovi.snovReadOne);
 
