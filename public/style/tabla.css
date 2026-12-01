@@ -940,18 +940,15 @@ html[data-videz="tabla"] details.matura-pola.mn-izbrana {
 }
 
 /* ---------- Naslovnica pod polico (components/domov.js): tvoja priprava in ponudba na tabli ----------
-   Svetla tema: bela tabla s flomastri, temna: zelena tabla s kredo (kot na vrhu strani).
-   Vzorec table: .domov-vzorec-karo ali .domov-vzorec-crte na <body> (privzeto brez vzorca). */
+   Svetla tema: bela tabla s flomastri, temna: zelena tabla s kredo (kot na vrhu strani). */
 html[data-videz="tabla"] {
     --domov-crta: rgba(22, 24, 27, 0.22);
-    --domov-mreza: rgba(31, 63, 191, 0.07);
     --domov-stevilo: var(--primary);
     --domov-povezava: var(--rdeca);
     --domov-tiho: var(--text-secondary);
 }
 html[data-videz="tabla"][data-theme="dark"] {
     --domov-crta: rgba(244, 241, 230, 0.32);
-    --domov-mreza: rgba(244, 241, 230, 0.06);
     --domov-stevilo: #FFE98A;
     --domov-povezava: #FFE98A;
     --domov-tiho: rgba(244, 241, 230, 0.7);
@@ -966,17 +963,6 @@ html[data-videz="tabla"] .domov-ponudba-odsek .section-inner {
     border-radius: 6px;
     box-shadow: inset 0 0 140px var(--mazilo), 0 30px 40px -30px rgba(0, 0, 0, 0.45);
     padding: 34px 38px 38px;
-}
-html[data-videz="tabla"] .domov-vzorec-karo #tvojaPriprava .section-inner,
-html[data-videz="tabla"] .domov-vzorec-karo .domov-ponudba-odsek .section-inner {
-    background-image:
-        linear-gradient(var(--domov-mreza) 1px, transparent 1px),
-        linear-gradient(90deg, var(--domov-mreza) 1px, transparent 1px);
-    background-size: 28px 28px;
-}
-html[data-videz="tabla"] .domov-vzorec-crte #tvojaPriprava .section-inner,
-html[data-videz="tabla"] .domov-vzorec-crte .domov-ponudba-odsek .section-inner {
-    background-image: repeating-linear-gradient(transparent 0 35px, var(--domov-mreza) 35px 36px);
 }
 html[data-videz="tabla"] #tvojaPriprava h2,
 html[data-videz="tabla"] .domov-ponudba-odsek h2 {
