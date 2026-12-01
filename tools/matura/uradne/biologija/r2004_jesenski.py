@@ -80,7 +80,7 @@ POLA1 = [
       ["križamo jo z rumeno nagubano,", "križamo jo z rumeno gladko,", "križamo jo z zeleno nagubano,", "križamo jo z zeleno gladko."], "B", "Povratno križanje z dvojnim recesivnim homozigotom."),
     M("nukleinske_kisline", "Katere sestavine nukleotidov so enake v kodogeni verigi DNA in v mRNA?",
       ["organske baze,", "sladkorji,", "fosfati,", "fosfati in sladkorji."], "C", ""),
-    M("nukleinske_kisline", "Kakšna je vloga prikazane tRNA (antikodon CAU) pri sintezi beljakovin?",
+    M("nukleinske_kisline", "Kakšna je vloga prikazane tRNA pri sintezi beljakovin?",
       ["Na ribosom prenaša aminokislino s kodonom GUA.", "Prenaša aminokislino s kodonom UGG.", "Iz jedra prenaša recept za kodogene UGG in GUA.", "Veže se na DNA s kodogenom CAT."], "A", "Ključ RIC navaja A."),
     M("nukleinske_kisline", "Zaradi mutacije se je spremenilo 9 aminokislin hemoglobina. Koliko nukleotidov je spremenjenih?",
       ["najmanj 9,", "najmanj 18,", "najmanj 27,", "najmanj 54."], "A", "Za spremembo aminokisline zadostuje sprememba enega nukleotida v kodonu."),

@@ -30086,7 +30086,7 @@
     "poglavje": "nukleinske_kisline",
     "tocke": 1,
     "tip": "izbirna",
-    "besedilo": "Kakšna je vloga prikazane tRNA (antikodon CAU) pri sintezi beljakovin?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Na ribosom prenaša aminokislino s kodonom GUA.</span></li><li><span class=\"izbira-crka\">B</span><span>Prenaša aminokislino s kodonom UGG.</span></li><li><span class=\"izbira-crka\">C</span><span>Iz jedra prenaša recept za kodogene UGG in GUA.</span></li><li><span class=\"izbira-crka\">D</span><span>Veže se na DNA s kodogenom CAT.</span></li></ol>",
+    "besedilo": "Kakšna je vloga prikazane tRNA pri sintezi beljakovin?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Na ribosom prenaša aminokislino s kodonom GUA.</span></li><li><span class=\"izbira-crka\">B</span><span>Prenaša aminokislino s kodonom UGG.</span></li><li><span class=\"izbira-crka\">C</span><span>Iz jedra prenaša recept za kodogene UGG in GUA.</span></li><li><span class=\"izbira-crka\">D</span><span>Veže se na DNA s kodogenom CAT.</span></li></ol>",
     "rezultat": "<strong>A</strong> &nbsp; Na ribosom prenaša aminokislino s kodonom GUA.",
     "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja A.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
    },
@@ -30239,6 +30239,496 @@
     "besedilo": "<p class=\"pola-naslov-naloge\"><strong>IX. Onesnaževanje</strong></p><p class=\"pola-vprasanje\"><strong>9.1.</strong> Zakaj so grmičasti lišaji najbolj občutljivi za onesnažen zrak? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.2.</strong> Zakaj lahko CO povzroči smrt? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.3.</strong> Naštejte še dva škodljiva plina. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.4.</strong> Zakaj je hrup škodljiv? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.5.</strong> Kateri plin nastaja iz kisika v zgornjih plasteh ozračja? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.6.</strong> Kakšen pomen ima? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.7.</strong> Katere molekule najverjetneje poškoduje sevanje? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.8.</strong> Zakaj so se posledice sevanja pokazale tudi pri potomcih? <em>(1 točka)</em></p>",
     "rezultat": "<strong>9.1.</strong> imajo največjo površino, skozi katero vstopajo onesnažila<br><strong>9.2.</strong> Na hemoglobin se veže močneje od kisika, zato celice ne dobijo kisika.<br><strong>9.3.</strong> SO₂, NOₓ, CO₂, ogljikovodiki<br><strong>9.4.</strong> poškoduje slušne čutnice (naglušnost) in povzroča stres<br><strong>9.5.</strong> ozon<br><strong>9.6.</strong> absorbira UV-žarke<br><strong>9.7.</strong> DNA (beljakovine, encime)<br><strong>9.8.</strong> Sevanje je poškodovalo dedni material spolnih celic.",
     "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">imajo največjo površino, skozi katero vstopajo onesnažila</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Na hemoglobin se veže močneje od kisika, zato celice ne dobijo kisika.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">SO₂, NOₓ, CO₂, ogljikovodiki</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">poškoduje slušne čutnice (naglušnost) in povzroča stres</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ozon</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">absorbira UV-žarke</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">DNA (beljakovine, encime)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Sevanje je poškodovalo dedni material spolnih celic.</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-biologija-2004-jesenski-2-1",
+  "predmet": "biologija",
+  "raven": "enotna",
+  "leto": 2004,
+  "rok": "jesenski",
+  "izvedba": 2,
+  "datum": "sreda, 1. september 2004",
+  "ocenjevanje": "https://www.ric.si/mma/m042-421-2-3/2011021813412961/?m=1298032889",
+  "stevilka": 1,
+  "pdf": "https://www.ric.si/mma/m042-421-2-1/2011021813405345/?m=1298032853",
+  "naslov": "Biologija, jesenski rok 2004, 2. izpitni dan, izpitna pola 1",
+  "navodilo": "90 minut, 40 nalog izbirnega tipa, vsaka je vredna 1 točko (40 točk). Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (biologija, jesenski rok 2004, 2. izpitni dan, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": "rastline",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Fiziologija rastlin preučuje:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>količino zdravilnih učinkovin v rastlinah,</span></li><li><span class=\"izbira-crka\">B</span><span>mehanizem odpiranja listnih rež pri travah,</span></li><li><span class=\"izbira-crka\">C</span><span>izražanje genov pri koruzi,</span></li><li><span class=\"izbira-crka\">D</span><span>zgradbo opornih tkiv močvirskih semenk.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; mehanizem odpiranja listnih rež pri travah,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Fiziologija preučuje delovanje organizmov.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": "celica",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Atome fosforja vsebujejo:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>ATP, škrob, celuloza,</span></li><li><span class=\"izbira-crka\">B</span><span>ATP, RNA, lipidi celične membrane,</span></li><li><span class=\"izbira-crka\">C</span><span>ATP, adeninski nukleotid, deoksiriboza,</span></li><li><span class=\"izbira-crka\">D</span><span>ATP, DNA, beljakovine celične membrane.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; ATP, RNA, lipidi celične membrane,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Fosfolipidi vsebujejo fosfatno skupino.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": "celica",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera od štirih celic na skici bo sintetizirala največ beljakovin?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>A</span></li><li><span class=\"izbira-crka\">B</span><span>B</span></li><li><span class=\"izbira-crka\">C</span><span>C</span></li><li><span class=\"izbira-crka\">D</span><span>D</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; A",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja A.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": "celica",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri nalogi opravljata strukturi O in P v rastlinski celici?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span><em>Struktura O</em>: sinteza beljakovin; <em>Struktura P</em>: podvajanje DNA</span></li><li><span class=\"izbira-crka\">B</span><span><em>Struktura O</em>: podvajanje DNA; <em>Struktura P</em>: celično dihanje</span></li><li><span class=\"izbira-crka\">C</span><span><em>Struktura O</em>: sinteza RNA; <em>Struktura P</em>: sinteza beljakovin</span></li><li><span class=\"izbira-crka\">D</span><span><em>Struktura O</em>: sinteza beljakovin; <em>Struktura P</em>: podvajanje RNA</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; <em>Struktura O</em>: sinteza RNA; <em>Struktura P</em>: sinteza beljakovin",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja C.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": "celicni_cikel",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kromatido sestavljajo beljakovine in:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>ena molekula DNA,</span></li><li><span class=\"izbira-crka\">B</span><span>dve molekuli DNA,</span></li><li><span class=\"izbira-crka\">C</span><span>kodogena veriga DNA,</span></li><li><span class=\"izbira-crka\">D</span><span>46 molekul DNA.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; ena molekula DNA,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": "celica",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je med celično steno in membrano plazmolizirane celice v koncentrirani raztopini sladkorja?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>čista voda,</span></li><li><span class=\"izbira-crka\">B</span><span>celični sok,</span></li><li><span class=\"izbira-crka\">C</span><span>citoplazma,</span></li><li><span class=\"izbira-crka\">D</span><span>raztopina sladkorja.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; raztopina sladkorja.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Celična stena je prepustna, zato prostor zapolni zunanja raztopina.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": "celicni_cikel",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Shema prikazuje celico v:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>anafazi mitoze,</span></li><li><span class=\"izbira-crka\">B</span><span>anafazi druge mejotske delitve,</span></li><li><span class=\"izbira-crka\">C</span><span>metafazi mitoze,</span></li><li><span class=\"izbira-crka\">D</span><span>metafazi prve mejotske delitve.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; metafazi mitoze,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja C.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": "encimi_presnova",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je presnova?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>vse kemijske reakcije v celicah,</span></li><li><span class=\"izbira-crka\">B</span><span>sprejemanje hrane in izločanje,</span></li><li><span class=\"izbira-crka\">C</span><span>prebava hrane,</span></li><li><span class=\"izbira-crka\">D</span><span>prenos snovi med materjo in zarodkom.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; vse kemijske reakcije v celicah,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": "dihanje_fotosinteza",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Fotosinteza z jakostjo svetlobe narašča le do neke stopnje. Kaj to najbolje pojasni?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Rastlina mora produkte najprej porabiti.</span></li><li><span class=\"izbira-crka\">B</span><span>Fotosintezo omejuje količina klorofila in s tem hitrost primarnih reakcij.</span></li><li><span class=\"izbira-crka\">C</span><span>Rastlinam zmanjka vode za fotolizo.</span></li><li><span class=\"izbira-crka\">D</span><span>Encimi Calvinovega cikla na močni svetlobi delujejo počasneje.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Fotosintezo omejuje količina klorofila in s tem hitrost primarnih reakcij.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja B.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": "celica",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera trditev je pravilna?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>V jedru nastaja ATP.</span></li><li><span class=\"izbira-crka\">B</span><span>Citokromi v mitohondrijih opravljajo prenos elektronov.</span></li><li><span class=\"izbira-crka\">C</span><span>V Golgijevem aparatu poteka vrenje.</span></li><li><span class=\"izbira-crka\">D</span><span>Na ribosomih poteka sinteza rRNA.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Citokromi v mitohondrijih opravljajo prenos elektronov.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": "dihanje_fotosinteza",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "V katerem delu presnove ogljikovih hidratov nastane največ ATP?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>razgradnja saharoze,</span></li><li><span class=\"izbira-crka\">B</span><span>razgradnja glukoze do piruvata,</span></li><li><span class=\"izbira-crka\">C</span><span>razgradnja piruvata v CO₂ in vodo,</span></li><li><span class=\"izbira-crka\">D</span><span>pretvorba piruvata v mlečno kislino.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; razgradnja piruvata v CO₂ in vodo,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": "dihanje_fotosinteza",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Encimi Krebsovega cikla so:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>zunaj mitohondrija,</span></li><li><span class=\"izbira-crka\">B</span><span>med zunanjo in notranjo membrano,</span></li><li><span class=\"izbira-crka\">C</span><span>v matriksu,</span></li><li><span class=\"izbira-crka\">D</span><span>vgrajeni v notranjo membrano.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; v matriksu,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": "dihanje_fotosinteza",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kdaj kvasovke opravljajo alkoholno vrenje?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>veliko glukoze in kisika,</span></li><li><span class=\"izbira-crka\">B</span><span>malo glukoze in veliko alkohola,</span></li><li><span class=\"izbira-crka\">C</span><span>veliko glukoze in nič kisika,</span></li><li><span class=\"izbira-crka\">D</span><span>veliko alkohola in nič kisika.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; veliko glukoze in nič kisika,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": "sistematika",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri odgovor navaja redu neposredno nadrejeno in neposredno podrejeno kategorijo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>družina, vrsta</span></li><li><span class=\"izbira-crka\">B</span><span>razred, rod</span></li><li><span class=\"izbira-crka\">C</span><span>deblo, razred</span></li><li><span class=\"izbira-crka\">D</span><span>razred, družina</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; razred, družina",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": "bakterije_glive",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Skupna lastnost virusov in bakterij je, da:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>ne vsebujejo maščob,</span></li><li><span class=\"izbira-crka\">B</span><span>vsebujejo nukleinske kisline,</span></li><li><span class=\"izbira-crka\">C</span><span>imajo presnovo,</span></li><li><span class=\"izbira-crka\">D</span><span>nimajo celičnega dihanja.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; vsebujejo nukleinske kisline,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "16",
+    "poglavje": "bakterije_glive",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Bakterija postane odporna proti antibiotiku, če:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>se DNA podvoji,</span></li><li><span class=\"izbira-crka\">B</span><span>vanjo vstopi ustrezen plazmid,</span></li><li><span class=\"izbira-crka\">C</span><span>je antibiotik v okolju,</span></li><li><span class=\"izbira-crka\">D</span><span>se nanjo veže bakteriofag.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; vanjo vstopi ustrezen plazmid,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "17",
+    "poglavje": "sistematika",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kam uvrščamo štiri organizme na slikah?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span><em>I.</em>: vrečarji; <em>II.</em>: ptiči; <em>III.</em>: ptiči; <em>IV.</em>: dvoživke</span></li><li><span class=\"izbira-crka\">B</span><span><em>I.</em>: vrečarji; <em>II.</em>: sesalci; <em>III.</em>: sesalci; <em>IV.</em>: plazilci</span></li><li><span class=\"izbira-crka\">C</span><span><em>I.</em>: sesalci; <em>II.</em>: ptiči; <em>III.</em>: ptiči; <em>IV.</em>: plazilci</span></li><li><span class=\"izbira-crka\">D</span><span><em>I.</em>: sesalci; <em>II.</em>: ptiči; <em>III.</em>: sesalci; <em>IV.</em>: dvoživke</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; <em>I.</em>: sesalci; <em>II.</em>: ptiči; <em>III.</em>: sesalci; <em>IV.</em>: dvoživke",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja D.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "18",
+    "poglavje": "rastline",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Rast vršička proti svetlobi je posledica:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>manj abscizinske kisline na osvetljeni strani,</span></li><li><span class=\"izbira-crka\">B</span><span>več abscizinske kisline na osvetljeni strani,</span></li><li><span class=\"izbira-crka\">C</span><span>več avksinov na osvetljeni strani,</span></li><li><span class=\"izbira-crka\">D</span><span>manj avksinov na osvetljeni strani.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; manj avksinov na osvetljeni strani.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Avksini se premaknejo na senčno stran, ki raste hitreje.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "19",
+    "poglavje": "dihala_prebava_izlocala",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kisik, sprejet prek površine, zadostuje parameciju, žabi pa ne. Zakaj?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Paramecij ima manjšo površino na enoto prostornine.</span></li><li><span class=\"izbira-crka\">B</span><span>Paramecij ima večjo površino na enoto prostornine.</span></li><li><span class=\"izbira-crka\">C</span><span>Paramecij je zelo neaktiven.</span></li><li><span class=\"izbira-crka\">D</span><span>Paramecij sprejema kisik tudi z utripajočo vakuolo.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Paramecij ima večjo površino na enoto prostornine.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "20",
+    "poglavje": "dihala_prebava_izlocala",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako dihajo vrtni polž, pijavka, školjka in meduza?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span><em>Vrtni polž</em>: s škrgami; <em>Pijavka</em>: prek telesne površine; <em>Školjka</em>: skozi brazdne nožice; <em>Meduza</em>: s škrgami</span></li><li><span class=\"izbira-crka\">B</span><span><em>Vrtni polž</em>: prek telesne površine; <em>Pijavka</em>: s škrgami; <em>Školjka</em>: prek telesne površine; <em>Meduza</em>: s škrgami</span></li><li><span class=\"izbira-crka\">C</span><span><em>Vrtni polž</em>: prek plaščeve votline; <em>Pijavka</em>: s cevastimi zračnicami; <em>Školjka</em>: prek telesne površine; <em>Meduza</em>: z lovkami</span></li><li><span class=\"izbira-crka\">D</span><span><em>Vrtni polž</em>: prek plaščeve votline; <em>Pijavka</em>: prek telesne površine; <em>Školjka</em>: s škrgami; <em>Meduza</em>: prek telesne površine</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; <em>Vrtni polž</em>: prek plaščeve votline; <em>Pijavka</em>: prek telesne površine; <em>Školjka</em>: s škrgami; <em>Meduza</em>: prek telesne površine",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "21",
+    "poglavje": "dihala_prebava_izlocala",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri organ je paren?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>aorta,</span></li><li><span class=\"izbira-crka\">B</span><span>sapnica (bronhus),</span></li><li><span class=\"izbira-crka\">C</span><span>žolčevod,</span></li><li><span class=\"izbira-crka\">D</span><span>sečnica.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; sapnica (bronhus),",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "22",
+    "poglavje": "regulacija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri hormon vzdržuje steno maternice pripravljeno za ugnezditev?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>progesteron,</span></li><li><span class=\"izbira-crka\">B</span><span>estrogen,</span></li><li><span class=\"izbira-crka\">C</span><span>oksitocin,</span></li><li><span class=\"izbira-crka\">D</span><span>prolaktin.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; progesteron,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "23",
+    "poglavje": "kri_imunost",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Shema krvnega obtoka ima označene dele a, b, c in d. Po katerih teče deoksigenirana kri?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>a, b</span></li><li><span class=\"izbira-crka\">B</span><span>a, c</span></li><li><span class=\"izbira-crka\">C</span><span>a, d</span></li><li><span class=\"izbira-crka\">D</span><span>b, c</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; a, b",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja A.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "24",
+    "poglavje": "regulacija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Podgani vbrizgamo veliko tiroksina. Kakšen je odziv?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Razvije se golša.</span></li><li><span class=\"izbira-crka\">B</span><span>Poveča se izločanje tiroksina.</span></li><li><span class=\"izbira-crka\">C</span><span>Zmanjša se hitrost presnove.</span></li><li><span class=\"izbira-crka\">D</span><span>Zmanjša se izločanje TSH iz hipofize.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Zmanjša se izločanje TSH iz hipofize.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Negativna povratna zanka.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "25",
+    "poglavje": "regulacija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Nevron ob puščici v refleksnem loku prenaša impulze:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>s čutilnega na gibalni nevron,</span></li><li><span class=\"izbira-crka\">B</span><span>z gibalnega na čutilni nevron,</span></li><li><span class=\"izbira-crka\">C</span><span>s povezovalnega na gibalni nevron,</span></li><li><span class=\"izbira-crka\">D</span><span>s povezovalnega na čutilni nevron.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; s čutilnega na gibalni nevron,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja A (povezovalni nevron).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "26",
+    "poglavje": "regulacija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kakšno vlogo ima struktura O na sliki ušesa?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Z nihanjem prenaša zvočni dražljaj v srednje uho.</span></li><li><span class=\"izbira-crka\">B</span><span>Zaznava zvočne dražljaje.</span></li><li><span class=\"izbira-crka\">C</span><span>Preprečuje vdor plinov.</span></li><li><span class=\"izbira-crka\">D</span><span>Vzdržuje vakuum v srednjem ušesu.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Z nihanjem prenaša zvočni dražljaj v srednje uho.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC navaja A (bobnič).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "27",
+    "poglavje": "gibanje_razmnozevanje",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Krčenje progastega mišičnega vlakna je posledica:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>spiralizacije mikrotubulov,</span></li><li><span class=\"izbira-crka\">B</span><span>krčenja aktinskih in miozinskih filamentov,</span></li><li><span class=\"izbira-crka\">C</span><span>drsenja celic veziva,</span></li><li><span class=\"izbira-crka\">D</span><span>drsenja aktinskih filamentov med miozinskimi.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; drsenja aktinskih filamentov med miozinskimi.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "28",
+    "poglavje": "ekosistemi",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako najprimerneje označimo odnos med psom in človekom?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>simbioza,</span></li><li><span class=\"izbira-crka\">B</span><span>zajedalstvo,</span></li><li><span class=\"izbira-crka\">C</span><span>priskledništvo,</span></li><li><span class=\"izbira-crka\">D</span><span>tekmovanje.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; simbioza,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "29",
+    "poglavje": "ekosistemi",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri prenos energije je najmanj učinkovit?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>trava → zajec,</span></li><li><span class=\"izbira-crka\">B</span><span>zajec → ris,</span></li><li><span class=\"izbira-crka\">C</span><span>zajec → bolha,</span></li><li><span class=\"izbira-crka\">D</span><span>ris → trakulja.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; trava → zajec,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Rastlinojedi slabo izkoristijo hrano s celulozo.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "30",
+    "poglavje": "ekosistemi",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "V verigi alge → zooplankton → žuželke → belice → somi se število žuželk močno zmanjša. Kaj se zgodi?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Belic bo več.</span></li><li><span class=\"izbira-crka\">B</span><span>Poseg bo vplival na vse vrste v verigi.</span></li><li><span class=\"izbira-crka\">C</span><span>Alge in zooplankton ostanejo enaki.</span></li><li><span class=\"izbira-crka\">D</span><span>Zooplanktona bo več, drugih ne bo prizadelo.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Poseg bo vplival na vse vrste v verigi.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "31",
+    "poglavje": "populacije",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Gostota populacij jamskih organizmov je majhna zaradi:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>pomanjkanja prostora,</span></li><li><span class=\"izbira-crka\">B</span><span>pomanjkanja vode,</span></li><li><span class=\"izbira-crka\">C</span><span>prenizke temperature,</span></li><li><span class=\"izbira-crka\">D</span><span>pomanjkanja hrane.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; pomanjkanja hrane.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "32",
+    "poglavje": "dedovanje",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Oseba AaBb (gena nista vezana). Kolikšna je verjetnost gamet AB?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>1/2</span></li><li><span class=\"izbira-crka\">B</span><span>1/4</span></li><li><span class=\"izbira-crka\">C</span><span>1/8</span></li><li><span class=\"izbira-crka\">D</span><span>1/16</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; 1/4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">1/2 · 1/2.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "33",
+    "poglavje": "dedovanje",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera trditev o alelih ne drži?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Gen ima lahko več kakor dva alela.</span></li><li><span class=\"izbira-crka\">B</span><span>En alel je lahko dominanten, drugi recesiven.</span></li><li><span class=\"izbira-crka\">C</span><span>Aleli so v jedrih celic, nikoli v gametah.</span></li><li><span class=\"izbira-crka\">D</span><span>Aleli istega gena so na homolognih kromosomih.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Aleli so v jedrih celic, nikoli v gametah.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "34",
+    "poglavje": "dedovanje",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Rumena barva in gladkost semen sta dominantni. Kako preverimo, ali je rumena gladka rastlina homozigot ali heterozigot?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>križamo z rumeno nagubano,</span></li><li><span class=\"izbira-crka\">B</span><span>križamo z rumeno gladko,</span></li><li><span class=\"izbira-crka\">C</span><span>križamo z zeleno nagubano,</span></li><li><span class=\"izbira-crka\">D</span><span>križamo z zeleno gladko.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; križamo z zeleno nagubano,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Povratno križanje z recesivnim homozigotom.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "35",
+    "poglavje": "dedovanje",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kolikšna je verjetnost, da bo sin barvno slepega očeta in matere prenašalke barvno slep?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>0 %</span></li><li><span class=\"izbira-crka\">B</span><span>25 %</span></li><li><span class=\"izbira-crka\">C</span><span>50 %</span></li><li><span class=\"izbira-crka\">D</span><span>100 %</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; 50 %",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Sin dobi X od matere.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "36",
+    "poglavje": "populacije",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "V čredi 100 koz je 19 črnih (dominantno) in 81 belih. Koliko je heterozigotov?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>1</span></li><li><span class=\"izbira-crka\">B</span><span>10</span></li><li><span class=\"izbira-crka\">C</span><span>18</span></li><li><span class=\"izbira-crka\">D</span><span>90</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; 18",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">q² = 0,81, q = 0,9, p = 0,1, 2pq = 0,18.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "37",
+    "poglavje": "nukleinske_kisline",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Degeneriran genski kod pomeni:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>več kodogenov za isto aminokislino,</span></li><li><span class=\"izbira-crka\">B</span><span>en kodogen za več aminokislin,</span></li><li><span class=\"izbira-crka\">C</span><span>mutacije pri podvojevanju,</span></li><li><span class=\"izbira-crka\">D</span><span>v kodu so tudi stop kodoni.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; več kodogenov za isto aminokislino,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "38",
+    "poglavje": "nukleinske_kisline",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Pri transkripciji sodelujejo:<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>DNA, nukleotidi RNA, polimeraza RNA,</span></li><li><span class=\"izbira-crka\">B</span><span>RNA, nukleotidi DNA, polimeraza DNA,</span></li><li><span class=\"izbira-crka\">C</span><span>mRNA, tRNA, aminokisline,</span></li><li><span class=\"izbira-crka\">D</span><span>DNA, mRNA, ribosomi.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; DNA, nukleotidi RNA, polimeraza RNA,",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "39",
+    "poglavje": "evolucija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere značilnosti podpirajo domnevo, da so modrozelene cepljivke predniki rastlin?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Oboji so evkarionti.</span></li><li><span class=\"izbira-crka\">B</span><span>Oboji vsebujejo škrob in celulozo.</span></li><li><span class=\"izbira-crka\">C</span><span>Oboji vsebujejo klorofil a in pri fotosintezi sproščajo kisik.</span></li><li><span class=\"izbira-crka\">D</span><span>Oboji imajo membrane iz fosfolipidov in beljakovin.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Oboji vsebujejo klorofil a in pri fotosintezi sproščajo kisik.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "40",
+    "poglavje": "evolucija",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Po ledenih dobah so populacije na jadranskih otokih postopoma razvile različne vrste. Zakaj?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Manjše populacije so bolj variabilne.</span></li><li><span class=\"izbira-crka\">B</span><span>V manjših populacijah je več mutacij.</span></li><li><span class=\"izbira-crka\">C</span><span>Zaradi izolacije aleli niso prehajali med populacijami.</span></li><li><span class=\"izbira-crka\">D</span><span>V majhnih populacijah se osebki raje spolno razmnožujejo.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Zaradi izolacije aleli niso prehajali med populacijami.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Geografska izolacija.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-biologija-2004-jesenski-2-2",
+  "predmet": "biologija",
+  "raven": "enotna",
+  "leto": 2004,
+  "rok": "jesenski",
+  "izvedba": 2,
+  "datum": "sreda, 1. september 2004",
+  "ocenjevanje": "https://www.ric.si/mma/m042-421-2-3/2011021813412961/?m=1298032889",
+  "stevilka": 2,
+  "pdf": "https://www.ric.si/mma/m042-421-2-2/2011021813411396/?m=1298032873",
+  "naslov": "Biologija, jesenski rok 2004, 2. izpitni dan, izpitna pola 2",
+  "navodilo": "120 minut, 9 strukturiranih nalog. Izberi in reši 5. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (biologija, jesenski rok 2004, 2. izpitni dan, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "celica",
+     "nukleinske_kisline"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>I. Organske snovi</strong></p><p><table class=\"mn-tabela\"><tr><th>100 g živila</th><th>Beljakovine (g)</th><th>Maščobe (g)</th><th>Ogljikovi hidrati (g)</th><th>Nukleinske kisline (g)</th></tr><tr><td>goveja jetra</td><td>26</td><td>12</td><td>11</td><td>9</td></tr><tr><td>piščančje meso</td><td>19</td><td>9</td><td>1</td><td>2</td></tr><tr><td>ovseni kosmiči</td><td>14</td><td>7</td><td>67</td><td>2</td></tr></table></p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Naštejte dve strukturi jetrnih celic z nukleinskimi kislinami. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Kakšna je povezava med presnovo in nukleinskimi kislinami? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Katere polisaharide pričakujemo v jetrih in katere v ovsenih kosmičih? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.4.</strong> Kakšen pomen imajo ogljikovi hidrati v semenu ovsa? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.5.</strong> Kakšen pomen imajo polisaharidi v jetrih? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.6.</strong> Zakaj otrok v prvem letu potrebuje veliko vitamina D? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.7.</strong> Katero topilo bi uporabili za izvleček vitamina D? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.8.</strong> Zakaj otrok potrebuje beljakovine? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>1.1.</strong> jedro (kromosomi), mitohondriji, ribosomi<br><strong>1.2.</strong> Nukleinske kisline vodijo sintezo encimov, ki uravnavajo presnovo.<br><strong>1.3.</strong> v jetrih glikogen, v kosmičih škrob (celulozo)<br><strong>1.4.</strong> so rezervna hrana za kalček<br><strong>1.5.</strong> glikogen je zaloga glukoze (energije)<br><strong>1.6.</strong> za razvoj okostja, ki takrat najhitreje raste<br><strong>1.7.</strong> maščobo ali nepolarno organsko topilo<br><strong>1.8.</strong> za rast in razvoj celic",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">jedro (kromosomi), mitohondriji, ribosomi</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Nukleinske kisline vodijo sintezo encimov, ki uravnavajo presnovo.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">v jetrih glikogen, v kosmičih škrob (celulozo)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">so rezervna hrana za kalček</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">glikogen je zaloga glukoze (energije)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">za razvoj okostja, ki takrat najhitreje raste</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">maščobo ali nepolarno organsko topilo</span></div><div class=\"rk-kom\">Vitamin D je topen v maščobah.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">za rast in razvoj celic</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "celica"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>II. Celica</strong></p><p>Skica prikazuje živalsko celico pod elektronskim mikroskopom.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Označite in poimenujte dva organela z dednim zapisom za beljakovine. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Označite in poimenujte organel, značilen za živalsko celico. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Pri katerem procesu sodeluje? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.4.</strong> Kateri organel je na elektronski fotografiji? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.5.</strong> Kateri so trije končni produkti procesa v tem organelu? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.6.</strong> Narišite celico ustne sluznice po nekaj časa v hipertonični raztopini. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.7.</strong> Razložite spremembo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.8.</strong> S katerim delom mikroskopa izboljšamo kontrast? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>2.1.</strong> jedro in mitohondrij<br><strong>2.2.</strong> centriol<br><strong>2.3.</strong> pri delitvi celice (jedra)<br><strong>2.4.</strong> mitohondrij<br><strong>2.5.</strong> CO₂, H₂O in ATP<br><strong>2.6.</strong> skrčena (nagubana) celica<br><strong>2.7.</strong> Voda je z osmozo izhajala iz celice.<br><strong>2.8.</strong> z zaslonko",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">jedro in mitohondrij</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">centriol</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pri delitvi celice (jedra)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">mitohondrij</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">CO₂, H₂O in ATP</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">skrčena (nagubana) celica</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Voda je z osmozo izhajala iz celice.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">z zaslonko</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "dihanje_fotosinteza",
+     "bakterije_glive"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>III. Presnovni procesi – vrenje</strong></p><p>Reklama za nerjaveč sod: »Sod tesno zapremo z navojnim čepom, na katerem je manometer. (1) Zaradi preprečitve stika soka z zrakom ne pride do vrenja in s tem do pretvorbe glukoze v metilni alkohol. Na ta način ostane sok sladek in brezalkoholen. (2) Če želimo pijačo z večjo vsebnostjo alkohola, pustimo napolnjen sod odprt tri do šest dni in ga šele nato tesno zapremo.« Opozorilo: Kadar je v posodi povišan tlak, ne smemo odviti čepa.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Kaj mora biti v soku poleg sladkorja in vode, da poteče alkoholno vrenje? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Popravite napaki v prvi trditvi. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Zakaj prisotnost zraka ne poveča vsebnosti alkohola? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.4.</strong> Kaj povzroči povečan tlak v sodu? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.5.</strong> Kako bi preprečili vrenje sladkega soka? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.6.</strong> Kakšen je pomen vrenja za kvasovke? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.7.</strong> Zapišite enačbo alkoholnega vrenja. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> kvasovke (njihovi encimi)<br><strong>3.2.</strong> Zaradi preprečitve stika soka z zrakom pride do vrenja in s tem do pretvorbe glukoze v etilni alkohol.<br><strong>3.3.</strong> Ob kisiku kvasovke opravljajo celično dihanje, pri katerem nastaneta CO₂ in voda, ne alkohol.<br><strong>3.4.</strong> CO₂, ki nastaja pri vrenju<br><strong>3.5.</strong> s segrevanjem, ki uniči kvasovke (pasterizacija)<br><strong>3.6.</strong> pridobivanje energije (ATP)<br><strong>3.7.</strong> C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ + energija",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">kvasovke (njihovi encimi)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Zaradi preprečitve stika soka z zrakom pride do vrenja in s tem do pretvorbe glukoze v etilni alkohol.</span></div><div class=\"rk-kom\">Po 1 točka za vsako napako.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ob kisiku kvasovke opravljajo celično dihanje, pri katerem nastaneta CO₂ in voda, ne alkohol.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">CO₂, ki nastaja pri vrenju</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">s segrevanjem, ki uniči kvasovke (pasterizacija)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pridobivanje energije (ATP)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ + energija</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "sistematika",
+     "dihala_prebava_izlocala"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>IV. Živali</strong></p><p>Na sliki je pet živali A–E; A je žuželka, B deževnik, C rak, E trakulja.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Katere živali spadajo med mnogočlenarje? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Kateri organizem nima prebavnega sistema? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Kako se prehranjuje? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Kateri organizmi imajo živčevje na trebušni strani? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.5.</strong> Kako pride kisik do celic pri živali A? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.6.</strong> Navedite razliko med Malpighijevimi cevkami in metanefridiji. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.7.</strong> Iz katere stopnje se spomladi izležejo odrasle živali A? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.8.</strong> Napišite dve vlogi deževnika v ekosistemih. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> A, B in C<br><strong>4.2.</strong> E (trakulja)<br><strong>4.3.</strong> hranila iz gostiteljevega črevesa vsrka skozi telesno površino<br><strong>4.4.</strong> A, B in C<br><strong>4.5.</strong> po vzdušnicah (trahejah)<br><strong>4.6.</strong> Metanefridiji so lijakasti, odpirajo se v celom in navzven; Malpighijeve cevke so slepo zaprte in se odpirajo v črevo.<br><strong>4.7.</strong> iz bube<br><strong>4.8.</strong> člen prehranjevalnih verig, nastajanje rodovitne prsti, prezračevanje tal",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A, B in C</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (trakulja)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">hranila iz gostiteljevega črevesa vsrka skozi telesno površino</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A, B in C</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">po vzdušnicah (trahejah)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Metanefridiji so lijakasti, odpirajo se v celom in navzven; Malpighijeve cevke so slepo zaprte in se odpirajo v črevo.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">iz bube</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">člen prehranjevalnih verig, nastajanje rodovitne prsti, prezračevanje tal</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "rastline",
+     "ekosistemi"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>V. Ajda</strong></p><p>Besedilo: tatarska ajda (Fagopyrum tataricum) ima 80-krat več antioksidanta rutina kakor navadna ajda (F. esculentum); v Evropi so jo imeli za plevel. Cveti zeleno, navadna belorožnato. Uspeva na pustih tleh, ki so ugodna tudi za vrsto Agropyron junceum.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Koliko vrst ajde je omenjenih? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Katera informacija govori o biokemičnih lastnostih ajde? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Kakšen je splošen učinek UV-žarkov na rastline? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.4.</strong> Načrtujte poskus, s katerim preverite, da vsebnost rutina ni genetsko določena. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.5.</strong> Kakšni rezultati bi potrdili domnevo? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.6.</strong> Na sliki poiščite dve značilnosti dvokaličnice. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.7.</strong> Navedite dve glavni nalogi beljakovin. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>5.1.</strong> dve<br><strong>5.2.</strong> vsebuje antioksidant rutin<br><strong>5.3.</strong> poškodbe DNA (mutacije) in beljakovin<br><strong>5.4.</strong> Gensko enake rastline posadimo na različnih nadmorskih višinah in po nekem času izmerimo rutin.<br><strong>5.5.</strong> Rastline z večje višine bi imele več rutina.<br><strong>5.6.</strong> glavna korenina s stranskimi, pecljati listi, mrežasto žilnati listi, peterni cvet<br><strong>5.7.</strong> gradijo telo in kot encimi katalizirajo reakcije",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dve</span></div><div class=\"rk-kom\">Agropyron ni ajda.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">vsebuje antioksidant rutin</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">poškodbe DNA (mutacije) in beljakovin</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Gensko enake rastline posadimo na različnih nadmorskih višinah in po nekem času izmerimo rutin.</span></div><div class=\"rk-kom\">Po 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Rastline z večje višine bi imele več rutina.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">glavna korenina s stranskimi, pecljati listi, mrežasto žilnati listi, peterni cvet</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">gradijo telo in kot encimi katalizirajo reakcije</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "ekosistemi"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>VI. Jezero</strong></p><p>Raziskave Jezera v Ledvicah (1830 m) v Triglavskem narodnem parku.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Graf kaže temperaturni profil pozimi (1. 12. 1999) in poleti (21. 6. 2000). Kakšna je bistvena razlika? <em>(1 točka)</em></p><p>Nitrati (mg/l): junij 2000 površina 0,4, dno 0,4; september 2000 površina 0,2, dno 0,3.</p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Vpišite dve vrsti biopolimerov z dušikom in njuni nalogi. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Kateri dušikov monomer vstopa v živalske celice? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.4.</strong> Kako se porabljeni nitrati nadomestijo? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.5.</strong> Ob koncu zime je bilo na dnu le 1 mg/l kisika. Zakaj? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.6.</strong> Navedite en vzrok za evtrofikacijo Blejskega jezera. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> Pozimi je na površini hladneje kakor na dnu, poleti obratno.<br><strong>6.2.</strong> beljakovine (gradnja, kataliza); nukleinske kisline (zapis in prenos dednih lastnosti)<br><strong>6.3.</strong> aminokislina<br><strong>6.4.</strong> Bakterije razgradijo organske snovi, pri tem se sprostijo nitrati.<br><strong>6.5.</strong> Kisik se je porabil pri razkroju organskih snovi.<br><strong>6.6.</strong> odplake (kanalizacija) ali izpiranje gnojil s kmetijskih površin",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Pozimi je na površini hladneje kakor na dnu, poleti obratno.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">beljakovine (gradnja, kataliza); nukleinske kisline (zapis in prenos dednih lastnosti)</span></div><div class=\"rk-kom\">Po 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">aminokislina</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Bakterije razgradijo organske snovi, pri tem se sprostijo nitrati.</span></div><div class=\"rk-kom\">Po 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Kisik se je porabil pri razkroju organskih snovi.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">odplake (kanalizacija) ali izpiranje gnojil s kmetijskih površin</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "dedovanje",
+     "kri_imunost"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>VII. Krvne skupine</strong></p><p>Irena (krvna skupina 0) potrebuje transfuzijo; oče ima skupino B, mati A.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Kakšna sta genotipa staršev? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Kakšne krvne skupine imata lahko brat in sestra? Uporabite Punnettov kvadrat. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>7.3.</strong> Ali lahko Ireni dajo kri staršev? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.4.</strong> Irena je Rh pozitivna. Kakšno kri lahko dobi? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.5.</strong> Brat in sestra sta dvojčka. Zakaj sta različnih spolov? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>7.6.</strong> Ali se Irena lahko okuži s hemofilijo od prijatelja? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> oče Iᴮi, mati Iᴬi<br><strong>7.2.</strong> 0, A, B ali AB<br><strong>7.3.</strong> Ne, ker ima Irena protitelesa proti antigenoma A in B.<br><strong>7.4.</strong> Rh pozitivno ali Rh negativno<br><strong>7.5.</strong> Razvila sta se iz dveh jajčnih celic, oplojenih z različnima semenčicama, ena z X, druga z Y.<br><strong>7.6.</strong> Ne, hemofilija je dedna, ni nalezljiva.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">oče Iᴮi, mati Iᴬi</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0, A, B ali AB</span></div><div class=\"rk-kom\">Kvadrat 1 točka, odgovor 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne, ker ima Irena protitelesa proti antigenoma A in B.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Rh pozitivno ali Rh negativno</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Razvila sta se iz dveh jajčnih celic, oplojenih z različnima semenčicama, ena z X, druga z Y.</span></div><div class=\"rk-kom\">Po 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne, hemofilija je dedna, ni nalezljiva.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "regulacija"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>VIII. Živčevje</strong></p><p>Skica prikazuje gibalni (A) in povezovalni (B) nevron.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Pripišite naloge (A, B ali N): prenos med živčevjem in mišico; sprejem informacij iz okolja; prenos od čutilne do gibalne celice. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Kaj se zgodi na membrani ob sprejemu dražljaja? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.3.</strong> Na skici čutila za okus označite celico, ki zazna dražljaj (A), in celico, ki ga prenese v možgane (B). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.4.</strong> Opišite prenos informacije čez sinapso. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>8.5.</strong> Zakaj droge vplivajo na sinapse? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.6.</strong> Kakšen bo odgovor na dražljaj, ki desetkrat presega prag? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>8.1.</strong> A; N; B<br><strong>8.2.</strong> Odprejo se ionski kanalčki, spremeni se napetost.<br><strong>8.3.</strong> A okušalna čutnica, B živčna celica<br><strong>8.4.</strong> Mehurčki sprostijo prenašalec v špranjo, ta difundira do postsinaptične membrane, veže se na receptorje in spremeni njeno prepustnost.<br><strong>8.5.</strong> Podobne so prenašalcem in se vežejo na receptorje.<br><strong>8.6.</strong> Akcijski potencial enake višine (vse ali nič), a z večjo frekvenco.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A; N; B</span></div><div class=\"rk-kom\">Dva pravilna 1 točka, vsi 2 točki.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Odprejo se ionski kanalčki, spremeni se napetost.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A okušalna čutnica, B živčna celica</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Mehurčki sprostijo prenašalec v špranjo, ta difundira do postsinaptične membrane, veže se na receptorje in spremeni njeno prepustnost.</span></div><div class=\"rk-kom\">Dve navedbi 1 točka, tri 2 točki.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Podobne so prenašalcem in se vežejo na receptorje.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Akcijski potencial enake višine (vse ali nič), a z večjo frekvenco.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "bakterije_glive",
+     "kri_imunost"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>IX. Virusi</strong></p><p class=\"pola-vprasanje\"><strong>9.1.</strong> Kako bakteriofag okuži bakterijo? <em>(1 točka)</em></p><p>Okužene bakterije so se dolgo razmnoževale brez prostih virusov; nato so se na gojišču pojavile lise brez bakterij in prosti virusi.</p><p class=\"pola-vprasanje\"><strong>9.2.</strong> Kaj se je zgodilo z bakterijami na lisah? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.3.</strong> Od kod so se pojavili virusi? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>9.4.</strong> Zakaj so ljudje po vodenih kozah odporni? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.5.</strong> Kaj vsebuje cepivo proti gripi? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.6.</strong> Kako se odzove imunski sistem? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.7.</strong> Zakaj antibiotiki ne zdravijo virusnih bolezni? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>9.1.</strong> vbrizga svojo DNA<br><strong>9.2.</strong> razpadle so<br><strong>9.3.</strong> Virusna DNA se je izrezala iz bakterijske DNA in sprožila nastajanje virusov (litični cikel); virusi so se sprostili iz bakterij.<br><strong>9.4.</strong> V telesu že imajo protitelesa (spominske celice).<br><strong>9.5.</strong> oslabljene ali mrtve viruse (njihove antigene)<br><strong>9.6.</strong> Izdela protitelesa proti antigenom virusa.<br><strong>9.7.</strong> Virusi nimajo lastne presnove, na katero bi antibiotiki delovali.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">vbrizga svojo DNA</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">razpadle so</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Virusna DNA se je izrezala iz bakterijske DNA in sprožila nastajanje virusov (litični cikel); virusi so se sprostili iz bakterij.</span></div><div class=\"rk-kom\">Sprostitev 1 točka, razlaga 2 točki.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">V telesu že imajo protitelesa (spominske celice).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">oslabljene ali mrtve viruse (njihove antigene)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Izdela protitelesa proti antigenom virusa.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Virusi nimajo lastne presnove, na katero bi antibiotiki delovali.</span></div><div class=\"rk-kom\"></div></div></div>"
    }
   ]
  }
