@@ -5393,3 +5393,54 @@ html[data-theme="dark"] .logo-znak {
     color: var(--text-primary);
     margin-right: 4px;
 }
+
+/* Noga: logotip in kratek opis levo, pravne strani desno, avtorske pravice v spodnji vrstici */
+.footer .footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+}
+.footer .footer-brand {
+    max-width: 520px;
+}
+.footer .footer-logo {
+    margin-bottom: var(--space-2);
+}
+.footer .footer-opis {
+    font-size: 14px;
+    margin: 0;
+}
+.footer .footer-pravno {
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    font-size: 14px;
+}
+.footer .footer-pravno a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+.footer .footer-pravno a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+.footer-spodaj {
+    max-width: 1200px;
+    margin: var(--space-5) auto 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-color);
+}
+.footer-spodaj .footer-meta {
+    margin: 0 !important;
+}
+@media (max-width: 640px) {
+    .footer .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .footer .footer-pravno {
+        gap: var(--space-2) var(--space-4);
+    }
+}
