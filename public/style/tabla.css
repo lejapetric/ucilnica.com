@@ -16,7 +16,7 @@ html[data-videz="tabla"][data-predmet] {
     --font-display: 'Figtree', 'Inter', sans-serif;
     --font-body: 'Figtree', 'Inter', sans-serif;
     --font-oznake: 'Figtree', 'Inter', sans-serif;
-    --font-roka: 'Gaegu', 'Comic Sans MS', cursive;
+    --font-roka: 'Itim', 'Comic Sans MS', cursive;
     --font-hrbet: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 
     --primary: #1F3FBF;
@@ -1052,7 +1052,6 @@ html[data-videz="tabla"] #tvojaPriprava .step h3 {
     line-height: 1.1;
     margin: 0;
     color: var(--text-primary);
-    -webkit-text-stroke: 0.7px currentColor;
 }
 html[data-videz="tabla"] #tvojaPriprava .step p {
     grid-column: 1 / -1;
