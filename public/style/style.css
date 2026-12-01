@@ -4876,7 +4876,9 @@ html[data-videz="tabla"] .racun-nov .page-header.racun-tabla {
     .admin-dejavnost dd {
         margin-bottom: var(--space-2);
     }
+}
 
+/* ============================================================
    PRIKAZ GESLA (components.js, initPrikazGesla): gumb z očesom v polju
    ============================================================ */
 .geslo-ovoj {
