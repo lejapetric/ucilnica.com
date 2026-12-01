@@ -4470,6 +4470,415 @@ html[data-videz="tabla"] .racun-nov .page-header.racun-tabla {
 }
 
 /* ============================================================
+   ADMIN STRAN (admin.html)
+   ============================================================ */
+.admin {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.admin .racun-kartica {
+    overflow: hidden;
+}
+
+.admin h2 small,
+.admin-naslov small {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.admin-naslov {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-3);
+}
+
+.admin-ploscice {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.admin-ploscica {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+}
+
+.admin-ploscica-naslov {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.admin-ploscica-vrednost {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.admin-ploscica-opis {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+/* Graf */
+.admin-graf {
+    position: relative;
+    height: 220px;
+    margin: var(--space-2) 0 var(--space-5) 36px;
+}
+
+.admin-graf-mreza {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.admin-graf-crta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.admin-graf-crta span {
+    position: absolute;
+    right: calc(100% + 8px);
+    top: -0.6em;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-graf-stolpci {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.admin-graf-stolpec {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 4px 4px 0 0;
+    outline: none;
+}
+
+.admin-graf-stolpec:hover,
+.admin-graf-stolpec:focus-visible {
+    background: var(--primary-soft);
+}
+
+.admin-graf-vrednost {
+    width: 70%;
+    max-width: 18px;
+    min-height: 1px;
+    background: var(--primary);
+    border-radius: 4px 4px 0 0;
+}
+
+.admin-graf-dan {
+    position: absolute;
+    top: calc(100% + 4px);
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.admin-tabela-graf summary {
+    cursor: pointer;
+    font-size: var(--text-sm);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Tabele */
+.admin-tabela-ovoj {
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--space-5));
+    padding: 0 var(--space-5);
+}
+
+.admin-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.admin-tabela th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.admin-tabela td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.admin-tabela tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-uporabniki tbody tr {
+    cursor: pointer;
+}
+
+.admin-uporabniki tbody tr:hover,
+.admin-uporabniki tbody tr:focus-visible {
+    background: var(--bg-primary);
+    outline: none;
+}
+
+.admin-email {
+    word-break: break-all;
+    color: var(--text-secondary);
+}
+
+.admin-prazno {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.admin-orodja {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.admin-orodja input,
+.admin-orodja select {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: var(--text-sm);
+}
+
+.admin-orodja input {
+    flex: 1 1 240px;
+}
+
+.admin-strani {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+.admin-strani .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Oznake stanja (vedno z besedilom, ne samo barva) */
+.admin-oznake,
+.admin-oznake-vrstica {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-oznaka {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.admin-oznaka--admin,
+.admin-oznaka--paket {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: transparent;
+}
+
+.admin-oznaka--blokiran {
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    color: var(--danger);
+    border-color: transparent;
+}
+
+.admin-oznaka--nepotrjen {
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    color: var(--warning);
+    border-color: transparent;
+}
+
+/* Okno z uporabnikom */
+.admin-okno {
+    margin: auto;
+    width: min(640px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-lg);
+}
+
+.admin-okno::backdrop {
+    background: rgba(10, 12, 24, 0.5);
+}
+
+.admin-okno h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+}
+
+.admin-okno h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    margin-top: var(--space-2);
+}
+
+.admin-okno-glava {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.admin-okno-glava p {
+    color: var(--text-secondary);
+    word-break: break-all;
+}
+
+.admin-zapri {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.admin-dejavnost {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px var(--space-4);
+    margin: var(--space-4) 0;
+    font-size: var(--text-sm);
+}
+
+.admin-dejavnost dt {
+    color: var(--text-secondary);
+}
+
+.admin-dejavnost dd {
+    margin: 0;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.admin-urejanje,
+.admin-akcije,
+.admin-izbris {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.admin-akcije {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-color);
+}
+
+.admin-akcije #blokiranje {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.admin-akcije [hidden] {
+    display: none !important;
+}
+
+.admin-izbris {
+    margin-top: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--border-color));
+    border-radius: var(--radius);
+}
+
+.admin-izbris p {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+    .admin-graf {
+        height: 170px;
+    }
+    .admin-ploscice {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-2);
+    }
+    .admin-ploscica {
+        padding: var(--space-3);
+    }
+    .admin-ploscica-vrednost {
+        font-size: 24px;
+    }
+    /* Tabele se na telefonu pomikajo vodoravno, namesto da bi lomile e-naslove */
+    .admin-tabela {
+        min-width: 680px;
+    }
+    .admin-email {
+        word-break: normal;
+        white-space: nowrap;
+    }
+    .admin-dejavnost {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .admin-dejavnost dd {
+        margin-bottom: var(--space-2);
+    }
+}
+
+/* ============================================================
    PRIKAZ GESLA (components.js, initPrikazGesla): gumb z očesom v polju
    ============================================================ */
 .geslo-ovoj {

@@ -13,6 +13,7 @@ const { default: Napredek } = await import("../api/models/napredek.js");
 const { default: Ustni } = await import("../api/models/ustni.js");
 const { default: Priprava } = await import("../api/models/priprava.js");
 const { default: Branje } = await import("../api/models/branje.js");
+const { default: Obisk } = await import("../api/models/obisk.js");
 const eposta = await import("../api/utils/eposta.js");
 
 const baza = [];
@@ -66,6 +67,7 @@ Ustni.deleteMany = async (q) => {
 const izbrisani = [];
 Priprava.deleteMany = async (q) => void izbrisani.push(["priprava", String(q.uporabnik)]);
 Branje.deleteMany = async (q) => void izbrisani.push(["branje", String(q.uporabnik)]);
+Obisk.deleteMany = async (q) => void izbrisani.push(["obisk", String(q.uporabnik)]);
 Object.defineProperty(mongoose.connection, "readyState", { get: () => 1, configurable: true });
 
 let server, url;
@@ -263,7 +265,7 @@ test("urejanje profila, nastavitve, sprememba gesla in izbris računa", async ()
   assert.equal((await zahteva("DELETE", "/jaz", { geslo }, novPiskotek)).status, 400);
   assert.equal((await zahteva("DELETE", "/jaz", { geslo: "Novo12345" }, novPiskotek)).status, 204);
   assert.equal(baza.some((x) => x.email === "bor@primer.si"), false);
-  assert.deepEqual(izbrisani.map(([zbirka]) => zbirka), ["priprava", "branje"], "izbriše tudi tedensko pripravo");
+  assert.deepEqual(izbrisani.map(([zbirka]) => zbirka), ["priprava", "branje", "obisk"], "izbriše tudi tedensko pripravo");
   assert.equal((await post("/prijava", { email: "bor@primer.si", geslo: "Novo12345" })).status, 401);
 });
 

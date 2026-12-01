@@ -22,6 +22,12 @@ const uporabnikSchema = new mongoose.Schema(
     potrditevVelja: { type: Date, select: false },
     // Poveča se ob spremembi gesla: vse prej izdane prijave (piškotki) prenehajo veljati
     sejaVerzija: { type: Number, default: 0 },
+    // Blokiran račun se ne more prijaviti (nastavi admin); ob blokiranju se odjavi z vseh naprav
+    blokiran: { type: Boolean, default: false },
+    blokiranRazlog: { type: String, trim: true, maxlength: 300 },
+    blokiranOb: Date,
+    // Zadnji obisk strani (na ~10 minut natančno), za število aktivnih uporabnikov na admin strani
+    zadnjiObisk: { type: Date, index: true },
 
     // Profil
     slika: { type: String, maxlength: 120_000 }, // data:image/jpeg;base64,… (pomanjšana v brskalniku)
@@ -57,6 +63,9 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.obdelanaPlacila;
         delete ret.stripeKupec;
         delete ret.sejaVerzija;
+        delete ret.blokiranRazlog;
+        delete ret.blokiranOb;
+        delete ret.zadnjiObisk;
         delete ret.__v;
         return ret;
       },
