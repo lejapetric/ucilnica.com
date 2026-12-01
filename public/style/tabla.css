@@ -1116,3 +1116,43 @@ html[data-videz="tabla"] .domov-stevilke strong {
         margin-top: 16px;
     }
 }
+/* Gumba za goste: na sredini pod številkami, kvadratna z zaobljenimi robovi v barvi gumba za meni */
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi {
+    justify-content: center;
+    margin-top: 30px;
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn {
+    display: inline-flex;
+    justify-content: center;
+    min-width: 240px;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    box-shadow: none;
+    border: 2px solid var(--gumb-poudarek);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-primary {
+    background: var(--gumb-poudarek);
+    color: var(--gumb-poudarek-besedilo);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-primary:hover {
+    background: var(--gumb-poudarek-hover);
+    border-color: var(--gumb-poudarek-hover);
+    color: var(--gumb-poudarek-besedilo);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-secondary:hover {
+    background: color-mix(in srgb, var(--gumb-poudarek) 15%, transparent);
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] #tvojaPriprava .domov-gumbi {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn {
+        min-width: 0;
+    }
+}
