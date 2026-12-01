@@ -368,5 +368,372 @@
     "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">4. do 7. minuta: 7 + 4 + 5 + 3</div><div class=\"rk-kom\">Upoštevamo meritve 4., 5., 6. in 7. minute (indeksi 3 do 6).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">19 L/m<sup>2</sup></span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def kolicina_dezja(i, j):\n    kolicina = 0\n    for k in range(i, j):\n        kolicina += meritve[k]\n    return kolicina</code></pre></div><div class=\"rk-kom\">Za i = 3, j = 7 sešteje meritve[3] do meritve[6], kar je 19.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">26 + 4 = 30, 30 + 5 = 35, 35 + 3 = 38, 38 + 1 = 39</div><div class=\"rk-kom\">Vsak element je prejšnji plus nova meritev.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">skupno = [6, 15, 19, 26, 30, 35, 38, 39]</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def izracunaj_skupno(meritve):\n    skupno = [meritve[0]]\n    for i in range(1, len(meritve)):\n        skupno.append(skupno[-1] + meritve[i])\n    return skupno</code></pre></div><div class=\"rk-kom\">En prehod tabele: vsoto ne računamo vsakič znova, ampak k prejšnji prištejemo novo meritev.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">skupno[j−1] = vsota do konca j-te minute, skupno[i−1] = vsota do konca i-te minute</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def kolicina_dezja_2(i, j):\n    return skupno[j - 1] - skupno[i - 1]</code></pre></div><div class=\"rk-kom\">Primer: skupno[6] − skupno[2] = 38 − 19 = 19, kot pri 6.1.</div></div></div>"
    }
   ]
+ },
+ {
+  "id": "ric-informatika-2025-jesenski-1",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2025,
+  "rok": "jesenski",
+  "izvedba": 1,
+  "datum": "četrtek, 28. avgust 2025",
+  "ocenjevanje": "https://www.ric.si/mma/M252-451-1-3.pdf/2026041009063081/?m=1775804790",
+  "stevilka": 1,
+  "pdf": "https://www.ric.si/mma/M252-451-1-1.pdf/2026041009063091/?m=1775804790",
+  "naslov": "Informatika, jesenski rok 2025, izpitna pola 1",
+  "navodilo": "90 minut, 15 nalog, 36 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, jesenski rok 2025, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "osnove_informatike"
+    ],
+    "tema": [
+     "temeljni_pojmi"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-1",
+    "snovNaslov": "Temeljni pojmi",
+    "tocke": 1,
+    "besedilo": "<p>Kaj je na sliki podatek in kaj informacija?</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> Okrogel prometni znak z rdečim robom, na sredini je število 40.</p>",
+    "rezultat": "Informacija: omejitev hitrosti na 40 km/h.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Podatek: 40</span></div><div class=\"rk-kom\">Samo število, brez pomena.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Informacija: omejitev hitrosti na 40 km/h.</span></div><div class=\"rk-kom\">Podatek dobi pomen šele v okoliščinah (prometni znak). Sprejemljivi so tudi drugi smiselni pomeni.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje",
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 1,
+    "besedilo": "<p>Dana je funkcija:</p><pre class=\"koda\"><code>def nekaj(a, b):\n    vsota = 0\n    while a &lt;= 5 and b &lt;= 7:\n        vsota += a\n    return vsota</code></pre><p class=\"pola-vprasanje\"><strong>2.1.</strong> Napišite, kaj vrne funkcija <code class=\"k\">nekaj(5, 7)</code>. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>2.1.</strong> Funkcija ne vrne ničesar, ker se zanka nikoli ne konča.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">5 &lt;= 5 and 7 &lt;= 7 → True</div><div class=\"rk-kom\">Pogoj zanke je na začetku izpolnjen.</div></div><div class=\"rk-kom rk-sam\">V zanki se a in b ne spreminjata, zato pogoj ostane resničen.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Funkcija ne vrne ničesar, ker se zanka nikoli ne konča.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "osnove_informatike",
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "druzbeni_vidiki",
+     "programska_oprema"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-2",
+    "snovNaslov": "Družbeni vidiki informatike",
+    "tocke": 1,
+    "besedilo": "<p>Katerega od spodaj naštetih vsiljivcev ne najdemo v računalnikih?</p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Računalniški virus.</span></li><li><span class=\"izbira-crka\">B</span><span>Računalniški konj.</span></li><li><span class=\"izbira-crka\">C</span><span>Računalniški hrošč.</span></li><li><span class=\"izbira-crka\">D</span><span>Računalniški črv.</span></li></ol>",
+    "rezultat": "B",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\">Virus, črv in hrošč (angl. bug, napaka v programu) so pojmi iz računalništva; zlonamerni program je trojanski konj, »računalniškega konja« pa ni.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "zgradba_racunalnika",
+     "strojna_oprema"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-2",
+    "snovNaslov": "Zgradba in delovanje računalnika",
+    "tocke": 1,
+    "besedilo": "<p>Zmogljivost računalnika in zmogljivost procesorja nista povsem neposredno odvisni. Kateri od naštetih dejavnikov vpliva na zmogljivost enega in ne na zmogljivost drugega? Utemeljite odgovor.</p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Frekvenca sistemske ure.</span></li><li><span class=\"izbira-crka\">B</span><span>Število bitov, ki jih lahko procesor obdela v enem ciklu.</span></li><li><span class=\"izbira-crka\">C</span><span>Velikost delovnega pomnilnika.</span></li><li><span class=\"izbira-crka\">D</span><span>Število jeder.</span></li><li><span class=\"izbira-crka\">E</span><span>Velikost predpomnilnika.</span></li></ol>",
+    "rezultat": "C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Procesor deluje enako hitro ne glede na velikost delovnega pomnilnika, računalnik pa deluje hitreje, če ima več pomnilnika (manj prenašanja z diska). Ostali dejavniki so lastnosti procesorja.</div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "informacijska_tehnologija",
+     "osnove_informatike"
+    ],
+    "tema": [
+     "omrezja",
+     "druzbeni_vidiki"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 1,
+    "besedilo": "<p>Peter si je hotel ustvariti elektronski bančni račun na spletni banki, ki je novim komitentom ponujala ugodne bančne storitve. Za vsak slučaj je o tem želel slišati še mnenje sošolke Metke. Poslal ji je spletni naslov banke: <code class=\"k\">http://www.dobrabanka.si</code>. Metka mu je uporabo te banke odsvetovala, ker ni varna. Smiselno pojasnite, zakaj.</p>",
+    "rezultat": "Stran uporablja protokol http (ne https), zato komunikacija ni šifrirana in ni varna.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Stran uporablja protokol http (ne https), zato komunikacija ni šifrirana in ni varna.</span></div><div class=\"rk-kom\">Gesla in bančne podatke bi lahko prestregel kdorkoli na poti; brez certifikata tudi ne vemo, ali je strežnik res banka.</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "osnove_informatike",
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "temeljni_pojmi",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-1",
+    "snovNaslov": "Temeljni pojmi",
+    "tocke": 2,
+    "besedilo": "<p>V središču Butal so vrli Butalci organizirali sejem. Postavili so 177 stojnic. Stojnice so želeli označiti s kodami iste dolžine, ki bi bile sestavljene iz treh različnih znakov (strela, zvezdica in nota).</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Najmanj koliko dolge morajo biti kode, da bo vsaka stojnica enolično označena? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Kolikšno količino informacije o nahajanju Metke je dobil Peter, ko je izvedel, na kateri stojnici Metka prodaja lectova srca? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> 5 znakov<br><strong>6.2.</strong> I ≈ 7,5 bita",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">3<sup>4</sup> = 81 &lt; 177 ≤ 243 = 3<sup>5</sup></div><div class=\"rk-kom\">S k znaki iz treh možnih dobimo 3^k različnih kod.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">5 znakov</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">I = log<sub>2</sub> 177</div><div class=\"rk-kom\">Vse stojnice so enako verjetne.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">I ≈ 7,5 bita</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "informacijska_tehnologija",
+     "osnove_informatike"
+    ],
+    "tema": [
+     "omrezja",
+     "komuniciranje"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-5",
+    "snovNaslov": "Računalniška omrežja",
+    "tocke": 2,
+    "besedilo": "<p>Računalniško omrežje ponuja ti storitvi: <code class=\"k\">pošlji(komu, kaj)</code> in <code class=\"k\">dobil(od_koga, kaj)</code>. Storitvi sta implementirani tako, da se sporočilo razdeli na manjše dele ali pakete, ki so sestavljeni iz dveh delov: *podatki za delovanje omrežja* in *kaj*.</p><p>Andrej (A) in Berta (B) imata vsak svoj mobilni telefon, kar jima omogoča, da med seboj komunicirata oziroma si izmenjujeta sporočila. Vsako sporočilo po omrežju potuje prek vozlišč.</p><p>V nalogi se bomo osredotočili na tisti del paketov, ki vsebuje podatke za delovanje omrežja. Recimo, da Andrej pošlje Berti sporočilo: »Greva po pouku na sok?«, na katerega Berta odgovori: »Velja.«</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> Oblak z omrežjem med seboj povezanih vozlišč; telefon A je povezan z enim vozliščem na levi, telefon B z enim vozliščem na desni.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Katere podatke za delovanje omrežja morajo vsebovati paketi, da lahko računalniško omrežje prenese in dostavi prvo sporočilo? Utemeljite svoj odgovor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Katere podatke za delovanje omrežja morajo vsebovati paketi prvega sporočila, da lahko Berta potrdi povabilo? Odgovor utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> Vsaj naslov prejemnika (Berte).<br><strong>7.2.</strong> Še naslov pošiljatelja (Andreja).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vsaj naslov prejemnika (Berte).</span></div><div class=\"rk-kom\">Vozlišča po tem naslovu usmerjajo paket, da pride do prejemnika.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Še naslov pošiljatelja (Andreja).</span></div><div class=\"rk-kom\">Berta mora vedeti, komu poslati odgovor »Velja.«</div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "baze"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-5",
+    "snovNaslov": "Podatkovna baza",
+    "tocke": 2,
+    "besedilo": "<p>Pri relacijskih podatkovnih bazah pogosto srečujemo izraza primarni in sestavljeni ključ. Sestavljeni ključ sestoji iz dveh ali več atributov in ima običajno vlogo primarnega ključa.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Zakaj bi želeli imeti sestavljen primarni ključ? Svoj odgovor utemeljite in podajte primer. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>8.1.</strong> Primer: (ime, priimek, datum rojstva) osebe.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ker posamezen atribut entitete ne določa enolično, kombinacija več atributov pa jo.</span></div><div class=\"rk-kom\">Primarni ključ mora vsak zapis določati enolično.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Primer: (ime, priimek, datum rojstva) osebe.</span></div><div class=\"rk-kom\">Vsak atribut zase se pri ljudeh ponavlja, kombinacija vseh treh pa z veliko večjo verjetnostjo določa eno osebo.</div></div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-1",
+    "snovNaslov": "Zapis in predstavitev podatkov",
+    "tocke": 2,
+    "besedilo": "<p>Števila v računalniku so v enem od dveh osnovnih načinov: s plavajočo ali s stalno vejico. Pri slednjih velja, da za njihovo predstavitev potrebujemo k bitov in da je dvojiška vejica vedno na istem mestu. Na primer, za k = 5 in vejico po drugem bitu je vrednost 2 predstavljena kot 01000 (dejansko 010,00), vrednost 4,25 pa kot 10001. V tej nalogi bomo predpostavili, da je vejica povsem na desni, kar pomeni, da lahko predstavimo samo celoštevilske vrednosti.</p><p>Poleg tega moramo razlikovati med pozitivnimi in negativnimi števili. Pri predznačeni predstavitvi najbolj levi bit predstavlja predznak (0 = +, 1 = –), ostali biti pa vrednost števila. Na primer za k = 7 je vrednost 22 predstavljena kot 0010110 in vrednost –22 kot 1010110.</p><p class=\"pola-vprasanje\"><strong>9.1.</strong> Katere vrednosti predstavljajo predznačeni k-bitni dvojiški zapisi s stalno vejico, kjer je vejica povsem na desni in je k = 7? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.2.</strong> Peter ima doma akvarij, na katerem je z 0 označil idealno višino vode, z +1, +2 in +3 možno odstopanje navzgor in z −1, −2 in −3 odstopanje navzdol. Kakšen je najmanjši k, pri katerem lahko Peter predstavi vrednosti v predznačenem dvojiškem zapisu s stalno vejico, ki je povsem na desni? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>9.1.</strong> Cela števila od −63 do +63.<br><strong>9.2.</strong> k = 3 (1 bit predznaka + 2 bita vrednosti)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">6 bitov za vrednost: 0 do 2<sup>6</sup> − 1 = 63</div><div class=\"rk-kom\">Prvi bit je predznak.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">0111111 = +63, 1111111 = −63, 0000000 = 1000000 = 0</div><div class=\"rk-kom\">Ničla ima dva zapisa (+0 in −0).</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Cela števila od −63 do +63.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">|vrednost| ≤ 3 → 2 bita (11<sub>2</sub> = 3)</div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">k = 3 (1 bit predznaka + 2 bita vrednosti)</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 3,
+    "besedilo": "<p>Naprave za komunikacijo v krajevnih omrežjih uporabljajo naslov MAC (angl. Media Access Control). Vsaka naprava ima svoj in edinstveni naslov MAC, ki ga zapišemo s šestimi dvomestnimi šestnajstiškimi števili, ločenimi s pomišljajem ali dvopičjem: <code class=\"k\">A1-34-1C-D8-B4-F0</code> ali <code class=\"k\">A1:34:1C:D8:B4:F0</code>.</p><p class=\"pola-vprasanje\"><strong>10.1.</strong> Napišite funkcijo <code class=\"k\">dve_H_stevki(niz)</code>, ki sprejme znakovni niz in preveri, ali je njegova dolžina dve in ali je vsak znak števka v šestnajstiškem sistemu. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>10.2.</strong> Napišite funkcijo <code class=\"k\">preveriMAC(niz)</code>, ki kot argument dobi besedilni niz in vrne <code class=\"k\">True</code>, če je niz naslov MAC, drugače vrne <code class=\"k\">False</code>. Pri tem lahko uporabite funkcijo <code class=\"k\">dve_H_stevki</code>. Namig: <code class=\"k\">niz[začetek:konec]</code> vrne podniz od indeksa začetek (vključno) do indeksa konec (izključno); za <code class=\"k\">niz = \"A1-34-1C-D8-B4-F0\"</code> je <code class=\"k\">niz[4:8]</code> enako <code class=\"k\">\"4-1C\"</code>. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>10.1.</strong> <pre class=\"koda\"><code>hex = \"0123456789ABCDEFabcdef\"\n\ndef dve_H_stevki(niz):\n    return len(niz) == 2 and niz[0] in hex and niz[1] in hex</code></pre><br><strong>10.2.</strong> <pre class=\"koda\"><code>def preveriMAC(niz):\n    if len(niz) != 17 or niz[2] not in \"-:\":\n        return False\n    znak = niz[2]\n    for i in range(0, 17, 3):\n        if not dve_H_stevki(niz[i:i + 2]):\n            return False\n        if i + 2 &lt; 17 and niz[i + 2] != znak:\n            return False\n    return True</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.1.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>hex = \"0123456789ABCDEFabcdef\"\n\ndef dve_H_stevki(niz):\n    return len(niz) == 2 and niz[0] in hex and niz[1] in hex</code></pre></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.2.</div></div><div class=\"rk-kom rk-sam\">Naslov ima 6 · 2 števki + 5 ločil = 17 znakov. Števke so na indeksih 0, 3, 6 …, ločila na 2, 5, 8 … in morajo biti vsa enaka.</div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def preveriMAC(niz):\n    if len(niz) != 17 or niz[2] not in \"-:\":\n        return False\n    znak = niz[2]\n    for i in range(0, 17, 3):\n        if not dve_H_stevki(niz[i:i + 2]):\n            return False\n        if i + 2 &lt; 17 and niz[i + 2] != znak:\n            return False\n    return True</code></pre></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": [
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "zgradba_racunalnika"
+    ],
+    "snov": "/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html#sklop-2",
+    "snovNaslov": "Zgradba in delovanje računalnika",
+    "tocke": 3,
+    "besedilo": "<p>V Von Neumannovi arhitekturi ima osrednjo vlogo CPE, ki izvaja ukaze programa tako, da jih enega za drugim prevzema (bere) iz pomnilnika in jih izvršuje.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> Shema: centralna procesna enota (programski števec, registri, aritmetično-logična enota, kontrolna enota) je povezana s pomnilnikom in z vhodno-izhodnimi napravami.</p><p class=\"pola-vprasanje\"><strong>11.1.</strong> Naj bodo v registrih naslednje vrednosti: v programskem števcu vrednost 1234, v R0 vrednost 5678 in v R1 vrednost 9876. Kje se nahaja naslednji ukaz, ki bo izveden? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>11.2.</strong> Kateri del CPE najprej prevzame ukaz? <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Registri.</span></li><li><span class=\"izbira-crka\">B</span><span>Aritmetično-logična enota.</span></li><li><span class=\"izbira-crka\">C</span><span>Kontrolna enota.</span></li><li><span class=\"izbira-crka\">D</span><span>Nič od naštetega.</span></li></ol><p class=\"pola-vprasanje\"><strong>11.3.</strong> Ukaz, ki se izvaja, je <code class=\"k\">ADD R0, @R1, R2</code> in pomeni, da se bo vsota vrednosti, ki se nahajata v registru R0 in v pomnilniku na naslovu, katerega vrednost je v registru R1, zapisala v register R2. Recimo, da je v R0 vrednost 5678 in v R1 vrednost 9876. Česa ne poznamo, da bi lahko izračunali vrednost, ki se bo shranila v register R2? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>11.1.</strong> V pomnilniku na naslovu 1234.<br><strong>11.2.</strong> C<br><strong>11.3.</strong> Vrednosti v pomnilniku na naslovu 9876.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">V pomnilniku na naslovu 1234.</span></div><div class=\"rk-kom\">Programski števec hrani naslov naslednjega ukaza.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Kontrolna enota ukaz prevzame, ga dekodira in nato vodi ostale dele CPE.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vrednosti v pomnilniku na naslovu 9876.</span></div><div class=\"rk-kom\">@R1 pomeni »vsebina pomnilnika na naslovu iz R1«, ne število 9876 samo.</div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": [
+     "predstavitev_informacije",
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "slika",
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-3",
+    "snovNaslov": "Slikovna predstavitev",
+    "tocke": 3,
+    "besedilo": "<p>Peter Zmeda želi oblikovati vabilo za dobrodelni koncert v obliki slike, ki jo bo objavil na družabnih omrežjih. Od oblikovalca je dobil barvno paleto, vendar so barve zapisane v barvnem modelu CMYK, Peter pa bi za oblikovanje slike potreboval zapis barv v modelu RGB. Barve iz modela CMYK pretvori v RGB s formulami:</p><p>R = 255 × (1 – C) × (1 – K), G = 255 × (1 – M) × (1 – K), B = 255 × (1 – Y) × (1 – K)</p><p>Opomba: Barve so v modelu CMYK zapisane v območju od 0 do 100 %, pri pretvorbi pa morajo biti vrednosti v območju od 0 do 1.</p><p class=\"pola-vprasanje\"><strong>12.1.</strong> Pomagajte Petru napisati funkcijo <code class=\"k\">barvaRGB(barva)</code>, ki kot argument dobi seznam štirih barvnih vrednosti modela CMYK, vrne pa seznam treh barvnih vrednosti modela RGB. Na primer, za rdečo barvo velja <code class=\"k\">barva = [0, 100, 100, 0]</code>, torej mora funkcija vrniti seznam <code class=\"k\">[255, 0, 0]</code>. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>12.1.</strong> <pre class=\"koda\"><code>def barvaRGB(barva):\n    C = barva[0] / 100\n    M = barva[1] / 100\n    Y = barva[2] / 100\n    K = barva[3] / 100\n    R = 255 * (1 - C) * (1 - K)\n    G = 255 * (1 - M) * (1 - K)\n    B = 255 * (1 - Y) * (1 - K)\n    return [round(R), round(G), round(B)]</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def barvaRGB(barva):\n    C = barva[0] / 100\n    M = barva[1] / 100\n    Y = barva[2] / 100\n    K = barva[3] / 100\n    R = 255 * (1 - C) * (1 - K)\n    G = 255 * (1 - M) * (1 - K)\n    B = 255 * (1 - Y) * (1 - K)\n    return [round(R), round(G), round(B)]</code></pre></div><div class=\"rk-kom\">Odstotke najprej delimo s 100, na koncu vrednosti zaokrožimo na cela števila.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">[0, 100, 100, 0] → R = 255, G = 0, B = 0</div><div class=\"rk-kom\">Preverimo na primeru.</div></div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "preglednice"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-6",
+    "snovNaslov": "Preglednica",
+    "tocke": 4,
+    "besedilo": "<p>Preglednice so namenjene shranjevanju podatkov v obliki tabel. Omogočajo učinkovito analizo teh podatkov s pomočjo formul, funkcij, filtrov, razvrščanj, grafov in drugih orodij. V trgovskem podjetju so stanje zalog blaga v skladišču vodili s preglednico, katere del podatkov je prikazan spodaj.</p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela mn-preglednica\"><tr><th class=\"pr-kot\"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr><tr><th>2</th><td></td><td></td><td></td><td><strong>Stopnja DDV v %</strong></td><td>22,0 %</td><td></td><td></td><td></td></tr><tr><th>3</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>4</th><td><strong>Izdelan</strong></td><td><strong>Naziv blaga</strong></td><td><strong>Količina</strong></td><td><strong>Prodajna cena</strong></td><td><strong>Davek</strong></td><td><strong>Maloprodajna cena</strong></td><td><strong>Vrednost</strong></td><td><strong>Kritična zaloga</strong></td></tr><tr><th>5</th><td>14.01.2020</td><td>Postelja AK203</td><td>2</td><td>852,00 €</td><td>187,44 €</td><td>1.039,44 €</td><td>2.078,88 €</td><td>DA</td></tr><tr><th>6</th><td>15.01.2020</td><td>Sedežna TSR-B</td><td>1</td><td>665,00 €</td><td>146,30 €</td><td>811,30 €</td><td>811,30 €</td><td>DA</td></tr><tr><th>7</th><td>15.01.2020</td><td>Postelja AT120</td><td>5</td><td>870,00 €</td><td>191,40 €</td><td>1.061,40 €</td><td>5.307,00 €</td><td>NE</td></tr><tr><th>8</th><td>16.01.2020</td><td>Garnitura TAJA2</td><td>4</td><td>590,00 €</td><td>129,80 €</td><td>719,80 €</td><td>2.879,20 €</td><td>NE</td></tr><tr><th>9</th><td>17.01.2020</td><td>Fotelj ADA301</td><td>2</td><td>960,00 €</td><td>211,20 €</td><td>1.171,20 €</td><td>2.342,40 €</td><td>DA</td></tr><tr><th>10</th><td>17.01.2020</td><td>Sedežna KATA-3</td><td>5</td><td>505,00 €</td><td>111,10 €</td><td>616,10 €</td><td>3.080,50 €</td><td>NE</td></tr><tr><th>11</th><td></td><td></td><td></td><td></td><td></td><td><strong>SKUPAJ</strong></td><td>16.499,28 €</td><td></td></tr></table></div><p class=\"pola-vprasanje\"><strong>13.1.</strong> Zapišite tipe podatkov, zapisane v prvih treh stolpcih preglednice (Izdelan, Naziv blaga, Količina). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.2.</strong> Davek je produkt prodajne cene in stopnje DDV v % (E2). Zapišite formulo, ki je v celici E5, tako da se lahko kopira do celice E10. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.3.</strong> Maloprodajna cena je seštevek prodajne cene in davka; zapišite formulo v F5. Vrednost je produkt količine in maloprodajne cene; zapišite formulo v G5. Obe se morata dati kopirati do vrstice 10. Kakšna je formula v celici G11, da sešteje stolpec Vrednost? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>13.4.</strong> Kritična zaloga nastopi takrat (DA), ko je količina blaga manjša od 3. Napišite formulo, ki je v celici H5, tako da se lahko kopira do celice H10. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>13.1.</strong> Izdelan: datum; Naziv blaga: besedilo; Količina: število<br><strong>13.2.</strong> E5: =D5*E$2<br><strong>13.3.</strong> G11: =SUM(G5:G10)<br><strong>13.4.</strong> H5: =IF(C5&lt;3;\"DA\";\"NE\")",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Izdelan: datum; Naziv blaga: besedilo; Količina: število</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E5: =D5*E$2</span></div><div class=\"rk-kom\">Vrstico 2 zaklenemo z $, da se pri kopiranju navzdol sklic na stopnjo DDV ne premakne.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">F5: =D5+E5</span></div><div class=\"rk-kom\">ali =SUM(D5:E5)</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">G5: =C5*F5</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">G11: =SUM(G5:G10)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">H5: =IF(C5&lt;3;\"DA\";\"NE\")</span></div><div class=\"rk-kom\">Preverimo: Postelja AK203 ima količino 2 → DA.</div></div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "splet"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-7",
+    "snovNaslov": "Predstavitev na svetovnem spletu",
+    "tocke": 5,
+    "besedilo": "<p>Butalska šola na svoji spletni strani konec vsakega šolskega leta objavi najboljše tri tekmovalce iz različnih šolskih tekmovanj. Letos je stran z rezultati izdelal Peter Zmeda:</p><pre class=\"koda\"><code>&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;Tekmovanja&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Rezultati šolskih tekmovanj&lt;/h1&gt;\n  &lt;br&gt;&lt;br&gt;\n  &lt;ul&gt;\n    &lt;li&gt;&lt;h2&gt;Tekmovanje v znanju fizike\n      za Stefanova priznanja:&lt;/h2&gt;&lt;/li&gt;\n    &lt;ol&gt;\n      &lt;li&gt;Luka Podvrbosmuka&lt;/li&gt;\n      &lt;li&gt;Maja Korenčkova&lt;/li&gt;\n      &lt;li&gt;Gregor Brezhlačnice&lt;/li&gt;\n    &lt;/ol&gt;\n    &lt;li&gt;&lt;h2&gt;Tekmovanje v računalniškem mišljenju Bober:&lt;/h2&gt;&lt;/li&gt;\n    &lt;ol&gt;\n      &lt;li&gt;Miha Pismouk&lt;/li&gt;\n      &lt;li&gt;Katja Kimpež&lt;/li&gt;\n      &lt;li&gt;Alenka Meketač&lt;/li&gt;\n    &lt;/ol&gt;\n    &lt;li&gt;&lt;h2&gt;Tekmovanje s področja slovenščine\n      za Cankarjevo priznanje:&lt;/h2&gt;&lt;/li&gt;\n    &lt;ol&gt;\n      &lt;li&gt;Sara Copatek&lt;/li&gt;\n      &lt;ul&gt;&lt;li&gt;Tončka Štibalar&lt;/li&gt;&lt;/ul&gt;\n      &lt;li&gt;David Travenrož&lt;/li&gt;\n    &lt;/ol&gt;\n  &lt;/ul&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre><p class=\"pola-vprasanje\"><strong>14.1.</strong> Spletni brskalnik zgornjo kodo HTML izriše (angl. render) na zaslon. Kaj se prikaže? Namig: Bodite pozorni na izrisovanje različnih vrst seznamov. <em>(4 točke)</em></p><p class=\"pola-vprasanje\"><strong>14.2.</strong> Ko si je Peter ogledal spletno stran v brskalniku, je opazil, da se izrišejo rezultati treh tekmovanj. Pri enem od njih je izris drugačen. Popravite kodo HTML tako, da bo izris enak kot pri ostalima dvema. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>14.1.</strong> <pre class=\"koda\"><code>Rezultati šolskih tekmovanj        (velik naslov)\n\n • Tekmovanje v znanju fizike za Stefanova priznanja:\n     1. Luka Podvrbosmuka\n     2. Maja Korenčkova\n     3. Gregor Brezhlačnice\n • Tekmovanje v računalniškem mišljenju Bober:\n     1. Miha Pismouk\n     2. Katja Kimpež\n     3. Alenka Meketač\n • Tekmovanje s področja slovenščine za Cankarjevo priznanje:\n     1. Sara Copatek\n        • Tončka Štibalar\n     2. David Travenrož</code></pre><br><strong>14.2.</strong> <code class=\"k\">&lt;ul&gt;&lt;li&gt;Tončka Štibalar&lt;/li&gt;&lt;/ul&gt;</code> zamenjamo z <code class=\"k\">&lt;li&gt;Tončka Štibalar&lt;/li&gt;</code>.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-kom rk-sam\"><code class=\"k\">&lt;h1&gt;</code> je glavni naslov, <code class=\"k\">&lt;ul&gt;</code> neoštevilčen seznam (alineje), <code class=\"k\">&lt;ol&gt;</code> oštevilčen seznam (1., 2., 3.).</div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>Rezultati šolskih tekmovanj        (velik naslov)\n\n • Tekmovanje v znanju fizike za Stefanova priznanja:\n     1. Luka Podvrbosmuka\n     2. Maja Korenčkova\n     3. Gregor Brezhlačnice\n • Tekmovanje v računalniškem mišljenju Bober:\n     1. Miha Pismouk\n     2. Katja Kimpež\n     3. Alenka Meketač\n • Tekmovanje s področja slovenščine za Cankarjevo priznanje:\n     1. Sara Copatek\n        • Tončka Štibalar\n     2. David Travenrož</code></pre></div><div class=\"rk-kom\">Tončka je v ugnezdenem neoštevilčenem seznamu, zato dobi alinejo in ne številke; David je zato drugi.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\"><code class=\"k\">&lt;ul&gt;&lt;li&gt;Tončka Štibalar&lt;/li&gt;&lt;/ul&gt;</code> zamenjamo z <code class=\"k\">&lt;li&gt;Tončka Štibalar&lt;/li&gt;</code>.</span></div><div class=\"rk-kom\">Odstranimo <code class=\"k\">&lt;ul&gt;</code> in <code class=\"k\">&lt;/ul&gt;</code>, da so vsi trije v istem oštevilčenem seznamu.</div></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": [
+     "delo_s_podatki",
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "algoritem",
+     "programiranje",
+     "zapis_podatkov"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-2",
+    "snovNaslov": "Algoritem",
+    "tocke": 5,
+    "besedilo": "<p>Na listku papirja je Peter Zmeda našel po delčkih napisan program, ki ga je vnesel v sistem Pišek (bločno programiranje) in ga pognal. Program, zapisan z bloki, se glasi:</p><pre class=\"koda\"><code>nastavi a na 0\nnastavi b na 10\nponavljaj dokler b &gt; 0\n    nastavi a na a + 1\n    izpiši a\n    izpiši ostanek pri b ÷ 2\n    nastavi b na celoštevilski rezultat pri b ÷ 2</code></pre><p class=\"pola-vprasanje\"><strong>15.1.</strong> Zapišite, kar izpiše ta program. Vrstice izpisa ločite z vejico. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.2.</strong> Petra je zanimalo, kaj v resnici dela program. Zato je pričel spreminjati začetno vrednost spremenljivke b. Nastavil jo je na 2024. Zapišite zadnje štiri vrstice izpisa. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>15.3.</strong> Kaj naredi algoritem za poljubno število? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>15.1.</strong> 1, 0, 2, 1, 3, 0, 4, 1<br><strong>15.2.</strong> 10, 1, 11, 1<br><strong>15.3.</strong> Pretvori število v dvojiški zapis in izpiše njegove števke od najmanj pomembne do najbolj pomembne.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-kom rk-sam\">Sledimo programu:</div><div class=\"rk-slika\"><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>a</th><th>b</th><th>izpis</th><th>nov b</th></tr><tr><td>1</td><td>10</td><td>1, 0</td><td>5</td></tr><tr><td>2</td><td>5</td><td>2, 1</td><td>2</td></tr><tr><td>3</td><td>2</td><td>3, 0</td><td>1</td></tr><tr><td>4</td><td>1</td><td>4, 1</td><td>0</td></tr></table></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 0, 2, 1, 3, 0, 4, 1</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">2024 = 11111101000<sub>2</sub></div><div class=\"rk-kom\">Program izpisuje ostanke pri deljenju z 2, to so dvojiške števke od zadnje proti prvi.</div></div><div class=\"rk-kom rk-sam\">Število ima 11 dvojiških števk, zato se zanka izvede 11-krat; zadnji dve izpisani števki sta prvi dve števki zapisa (obe 1).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10, 1, 11, 1</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Pretvori število v dvojiški zapis in izpiše njegove števke od najmanj pomembne do najbolj pomembne.</span></div><div class=\"rk-kom\">Pred vsako števko izpiše še njeno zaporedno številko a (1, a<sub>0</sub>, 2, a<sub>1</sub>, …).</div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-informatika-2025-jesenski-2",
+  "predmet": "informatika",
+  "raven": "enotna",
+  "leto": 2025,
+  "rok": "jesenski",
+  "izvedba": 1,
+  "datum": "četrtek, 28. avgust 2025",
+  "ocenjevanje": "https://www.ric.si/mma/M252-451-1-3.pdf/2026041009063081/?m=1775804790",
+  "stevilka": 2,
+  "pdf": "https://www.ric.si/mma/M252-451-1-2.pdf/2026041009063012/?m=1775804790",
+  "naslov": "Informatika, jesenski rok 2025, izpitna pola 2",
+  "navodilo": "90 minut, 6 strukturiranih nalog, 44 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (informatika, jesenski rok 2025, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z našimi risbami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "osnove_informatike",
+     "informacijska_tehnologija"
+    ],
+    "tema": [
+     "druzbeni_vidiki",
+     "vloga_it"
+    ],
+    "snov": "/views/informatika/snov/osnove_informatike/osnove_informatike_razlaga.html#sklop-2",
+    "snovNaslov": "Družbeni vidiki informatike",
+    "tocke": 5,
+    "besedilo": "<p>Uporaba digitalne tehnologije ima številne prednosti, kot na primer: povečanje produktivnosti v gospodarstvu, hitrejša in učinkovitejša komunikacija, nove oblike dela, manj ponavljajočega dela ter lažji dostop do informacij in znanja.</p><p>Digitalna tehnologija poleg prednosti prinaša tudi določene nevarnosti, kot so na primer: odvisnost od tehnologije, vplivi na zdravje, varnost podatkov in zasebnost, digitalni razkorak in neenakost ter vpliv na okolje.</p><p>V različnih situacijah se lahko prednosti oziroma nevarnosti pojavljajo posamično ali po več hkrati.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Izberite tri od petih nevarnosti in opišite situacijo, pri kateri se hkrati pojavijo vse tri izbrane nevarnosti. Utemeljite svoj odgovor. Opozorilo: nevarnosti naj bodo povezane ena z drugo, ne dodajajte vsake ločeno v svojem stavku. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Tokrat izberite dve prednosti in dve nevarnosti ter opišite situacijo, pri kateri se pojavijo vse štiri. Utemeljite svoj odgovor. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>1.1.</strong> Primer: Grafični oblikovalec si ne more privoščiti novega računalnika [digitalni razkorak], zato dela na starem, energijsko potratnem [vpliv na okolje] in počasnem, zaradi katerega preživi več ur v neergonomski drži pred zaslonom [vplivi na zdravje].<br><strong>1.2.</strong> Primer: Turistična agencija začne prodajati prek spleta in tako doseže več strank [učinkovitejša komunikacija] in z istim številom zaposlenih proda več [produktivnost]. Starejši zaradi slabše digitalne pismenosti ne morejo kupovati [digitalni razkorak], agencija pa zdaj hrani podatke strank na spletu, kjer jih lahko ukradejo [varnost podatkov].",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Primer: Grafični oblikovalec si ne more privoščiti novega računalnika [digitalni razkorak], zato dela na starem, energijsko potratnem [vpliv na okolje] in počasnem, zaradi katerega preživi več ur v neergonomski drži pred zaslonom [vplivi na zdravje].</span></div><div class=\"rk-kom\">Ena okoliščina (slabši računalnik) poveže vse tri nevarnosti. Sprejemljive so tudi druge smiselne situacije.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Primer: Turistična agencija začne prodajati prek spleta in tako doseže več strank [učinkovitejša komunikacija] in z istim številom zaposlenih proda več [produktivnost]. Starejši zaradi slabše digitalne pismenosti ne morejo kupovati [digitalni razkorak], agencija pa zdaj hrani podatke strank na spletu, kjer jih lahko ukradejo [varnost podatkov].</span></div><div class=\"rk-kom\">Vse štiri posledice izhajajo iz iste odločitve (spletna prodaja).</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "splet"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-7",
+    "snovNaslov": "Predstavitev na svetovnem spletu",
+    "tocke": 5,
+    "besedilo": "<p>Dana je drevesna struktura map, ki jo uporabljamo pri izdelavi spletne strani:</p><pre class=\"koda\"><code>/\n├── etc\n├── home\n├── usr\n└── var\n    └── www\n        ├── delavnica1\n        │   ├── podatki\n        │   ├── grafi\n        │   └── slike\n        ├── delavnica2\n        │   ├── modeli\n        │   └── fotke\n        └── slike3</code></pre><p>Spletna stran, ki je shranjena v datoteki *stran.html*, ta pa v mapi *podatki*, vsebuje sliko *slika1.jpg*.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Zapišite odvisni (relativni) naslov datoteke slika1.jpg, če je shranjena v mapi <strong>modeli</strong> oziroma v mapi <strong>slike3</strong>. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Zapišite neodvisni (absolutni) naslov datoteke slika1.jpg, če je shranjena v mapi <strong>podatki</strong> oziroma v mapi <strong>fotke</strong>. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Tokrat naj bo slika1.jpg v mapi slike3. Peter Zmeda je pripravil novo spletno stran stran1.html, ki vsebuje kodo <code class=\"k\">&lt;img src=\"../../delavnica2/modeli/../../slike3/slika1.jpg\"&gt;</code>. V katere mape lahko namesti datoteko stran1.html, da se bo slika prikazala pravilno? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>2.1.</strong> slike3: ../../slike3/slika1.jpg<br><strong>2.2.</strong> fotke: /var/www/delavnica2/fotke/slika1.jpg<br><strong>2.3.</strong> podatki, grafi, slike, modeli ali fotke",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">podatki → .. (delavnica1) → .. (www)</div><div class=\"rk-kom\">Iz mape podatki gremo dve ravni navzgor do www.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">modeli: ../../delavnica2/modeli/slika1.jpg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">slike3: ../../slike3/slika1.jpg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-kom rk-sam\">Absolutni naslov se začne v korenu / in našteje vse mape do datoteke.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">podatki: /var/www/delavnica1/podatki/slika1.jpg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">fotke: /var/www/delavnica2/fotke/slika1.jpg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">www/delavnica2/modeli/../.. = www</div><div class=\"rk-kom\">Pot se vrne v www, zato mora ../.. od mape strani priti točno v www.</div></div><div class=\"rk-kom rk-sam\">Mapa strani mora biti dve ravni pod www (in mapa delavnica2/modeli mora obstajati, kar velja).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">podatki, grafi, slike, modeli ali fotke</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 5,
+    "besedilo": "<p>Butalska banka Butbank gre v korak s časom, zato je svojim komitentom ponudila možnost uporabe debetnih kartic. Za večjo uporabnost je banka dodala programski vmesnik, ki omogoča strankam, da z bančnega strežnika prenesejo podatke o njihovih transakcijah. Pri Copatkovih, ki imajo račun pri Butbanki, so za vsakega člana družine naročili svojo kartico, povezano s skupnim računom.</p><p>Ata Gregor se je odločil, da je treba družinske izdatke spraviti pod nadzor. V ta namen želi izračunati vrednost povprečne transakcije zadnjih nekaj transakcij, saj banka omogoča prenos podatkov o zadnjih transakcijah s funkcijo <code class=\"k\">zadnje_transakcije(n)</code>, ki vrne vrednosti zadnjih n transakcij.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Kateri podatkovni tip bi bil najprimernejši za vrnjeni rezultat? Utemeljite svoj odgovor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Napišite primer vrnjenega rezultata za n = 4. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Gregor bo funkcijo uporabil v programu <code class=\"k\">transakcije = zadnje_transakcije(42)</code>, <code class=\"k\">povprecje = vrednost_povprecne_transakcije(transakcije)</code>. Napišite funkcijo <code class=\"k\">vrednost_povprecne_transakcije(transakcije)</code>, ki kot parameter dobi vrednosti transakcij, katerih povprečje želimo izračunati. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>3.1.</strong> Tabela (seznam) števil.<br><strong>3.2.</strong> [250.75, 20.50, 78.00, 310.25]<br><strong>3.3.</strong> <pre class=\"koda\"><code>def vrednost_povprecne_transakcije(transakcije):\n    vsota = 0\n    for transakcija in transakcije:\n        vsota += transakcija\n    return vsota / max(1, len(transakcije))</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Tabela (seznam) števil.</span></div><div class=\"rk-kom\">Vrniti moramo več vrednosti istega tipa (zneske).</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">[250.75, 20.50, 78.00, 310.25]</span></div><div class=\"rk-kom\">Štirje zneski, decimalna števila.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def vrednost_povprecne_transakcije(transakcije):\n    vsota = 0\n    for transakcija in transakcije:\n        vsota += transakcija\n    return vsota / max(1, len(transakcije))</code></pre></div><div class=\"rk-kom\">max(1, …) prepreči deljenje z 0, če transakcij ni.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "baze"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-5",
+    "snovNaslov": "Podatkovna baza",
+    "tocke": 9,
+    "besedilo": "<p>V mlinarskem podjetju imajo bogat izbor izdelkov. Svojim kupcem prodajajo izdelke, ki jih razvažajo dostavljavci. Vsak kupec ima izbranega enega dostavljavca. Peter je najprej na list papirja načrtal model E-R in ga nato uporabil za izdelavo podatkovne baze. Ustvaril je tabele in vanje vnesel podatke, kot je prikazano. Nato je list z modelom E-R pomotoma zavrgel, zato ga mora ponovno narisati.</p><p><strong>Prodaja</strong></p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>št_prodaje</th><th>datum</th><th>stranka</th><th>pošta_stranke</th><th>naslov</th><th>blago</th><th>količina</th></tr><tr><td>1</td><td>03.01.2020</td><td>3</td><td>Drnovo</td><td>Trgovo 13</td><td>2512</td><td>3</td></tr><tr><td>2</td><td>05.01.2020</td><td>1</td><td>Drnovo</td><td>Trgovo 12</td><td>2522</td><td>4</td></tr><tr><td>3</td><td>07.01.2020</td><td>6</td><td>Prekop</td><td>Nova u. 20</td><td>4515</td><td>2</td></tr><tr><td>4</td><td>12.01.2020</td><td>3</td><td>Drnovo</td><td>Trgovo 13</td><td>4515</td><td>1</td></tr><tr><td>5</td><td>12.01.2020</td><td>7</td><td>Prekop</td><td>Betiga 24a</td><td>2522</td><td>2</td></tr></table></div><p><strong>Kupci</strong></p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>id_kupec</th><th>priimek</th><th>naslov</th><th>pošta_stranke</th><th>dostava</th></tr><tr><td>1</td><td>Stanovnik</td><td>Trgovo 12</td><td>Drnovo</td><td>MA33</td></tr><tr><td>3</td><td>Mikač</td><td>Trgovo 13</td><td>Drnovo</td><td>MA23</td></tr><tr><td>5</td><td>Barog</td><td>Stantetov 25</td><td>Trnovo</td><td>MA33</td></tr><tr><td>6</td><td>Slapnik</td><td>Nova u. 20</td><td>Prekop</td><td>HT12</td></tr><tr><td>7</td><td>Markovec</td><td>Betiga 24a</td><td>Prekop</td><td>KAT2</td></tr><tr><td>8</td><td>Markovec</td><td>Nova u. 13</td><td>Trnovo</td><td>MA23</td></tr></table></div><p><strong>Izdelki</strong></p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>naziv</th><th>koda</th><th>zaloga</th><th>rok_veljavnost</th></tr><tr><td>Gladka moka</td><td>1545</td><td>350</td><td>15. 07. 2020</td></tr><tr><td>Koruzni zdrob</td><td>2512</td><td>315</td><td>1. 07. 2020</td></tr><tr><td>Pšenični otrobi</td><td>2522</td><td>120</td><td>9. 08. 2020</td></tr><tr><td>Koruzni zdrob</td><td>4515</td><td>116</td><td>9. 05. 2020</td></tr><tr><td>Ostra moka</td><td>4750</td><td>120</td><td>22. 04. 2020</td></tr></table></div><p><strong>Dostavljalci</strong></p><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>cena_na_km</th><th>kamion</th><th>oznaka</th><th>firma_dostave</th></tr><tr><td>1,52 €</td><td>da</td><td>HT12</td><td>Htri s.p.</td></tr><tr><td>0,86 €</td><td>ne</td><td>KAT2</td><td>Kurir d.o.o.</td></tr><tr><td>0,75 €</td><td>ne</td><td>MA23</td><td>MAM TAM</td></tr><tr><td>0,75 €</td><td>da</td><td>MA33</td><td>MAM TAM</td></tr><tr><td>1,50 €</td><td>da</td><td>TT2</td><td>Transpor TT</td></tr></table></div><p class=\"pola-vprasanje\"><strong>4.1.</strong> Najprej narišite diagram E-R, ki bo vseboval entitete z atributi, relacije med entitetami, vključno z njihovo števnostjo, in primarne ključe pri vsaki entiteti. <em>(4 točke)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Glede na tabele podatkovne baze navedite entitete s tujimi ključi in entitete z njim pripadajočimi primarnimi ključi. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Atributa pošta_stranke in naslov v tabeli Prodaja sta podvojena glede na tabelo Kupci. Peter se je učil, da je treba v takem primeru bazo normalizirati in podvojena atributa v tabeli Prodaja izbrisati. Njegov nadrejeni mu je brisanje prepovedal, saj atributa v eni tabeli nimata enake vloge (semantike) kot v drugi. S primerom razložite to razliko. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>4.1.</strong> Entitete Prodaja, Kupci, Izdelki, Dostavljalci; razmerja Kupci 1:N Prodaja, Izdelki 1:N Prodaja, Dostavljalci 1:N Kupci.<br><strong>4.2.</strong> Prodaja.blago → Izdelki.koda; Prodaja.stranka → Kupci.id_kupec; Kupci.dostava → Dostavljalci.oznaka<br><strong>4.3.</strong> Primer: Slapnik je naročil zdrob na Nova u. 20, nato se je preselil na Stara u. 12.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-kom rk-sam\">Vsaka tabela je entiteta. Primarni ključ je atribut z enoličnimi vrednostmi, relacije razberemo iz stolpcev, ki se sklicujejo na druge tabele.</div><div class=\"rk-slika\"><div class=\"in-er\"><div class=\"in-entiteta\"><strong>Prodaja</strong><ul><li><u>št_prodaje</u> <small>(PK)</small></li><li>datum</li><li><em>stranka</em> <small>(FK)</small></li><li>pošta_stranke</li><li>naslov</li><li><em>blago</em> <small>(FK)</small></li><li>količina</li></ul></div><div class=\"in-entiteta\"><strong>Kupci</strong><ul><li><u>id_kupec</u> <small>(PK)</small></li><li>priimek</li><li>naslov</li><li>pošta_stranke</li><li><em>dostava</em> <small>(FK)</small></li></ul></div><div class=\"in-entiteta\"><strong>Izdelki</strong><ul><li><u>koda</u> <small>(PK)</small></li><li>naziv</li><li>zaloga</li><li>rok_veljavnost</li></ul></div><div class=\"in-entiteta\"><strong>Dostavljalci</strong><ul><li><u>oznaka</u> <small>(PK)</small></li><li>cena_na_km</li><li>kamion</li><li>firma_dostave</li></ul></div></div><ul class=\"in-razmerja\"><li>Kupci 1 : N Prodaja (kupec opravi več nakupov)</li><li>Izdelki 1 : N Prodaja (izdelek je prodan večkrat)</li><li>Dostavljalci 1 : N Kupci (vsak kupec ima enega dostavljavca)</li></ul></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Entitete Prodaja, Kupci, Izdelki, Dostavljalci; razmerja Kupci 1:N Prodaja, Izdelki 1:N Prodaja, Dostavljalci 1:N Kupci.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-slika\"><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>Tuji ključ: entiteta</th><th>atribut</th><th>Primarni ključ: entiteta</th><th>atribut</th></tr><tr><td>Prodaja</td><td>blago</td><td>Izdelki</td><td>koda</td></tr><tr><td>Prodaja</td><td>stranka</td><td>Kupci</td><td>id_kupec</td></tr><tr><td>Kupci</td><td>dostava</td><td>Dostavljalci</td><td>oznaka</td></tr></table></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Prodaja.blago → Izdelki.koda; Prodaja.stranka → Kupci.id_kupec; Kupci.dostava → Dostavljalci.oznaka</span></div><div class=\"rk-kom\">Vrednosti tujega ključa (npr. 2512) najdemo v stolpcu primarnega ključa druge tabele.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">V tabeli Kupci je naslov za prihodnje dostave, v tabeli Prodaja pa naslov, na katerega je bil dostavljen konkreten nakup.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Primer: Slapnik je naročil zdrob na Nova u. 20, nato se je preselil na Stara u. 12.</span></div><div class=\"rk-kom\">V tabeli Kupci popravimo naslov, zapis prodaje pa mora še vedno kazati naslov, kamor je bila dostava res opravljena. Naslednji nakup bo imel nov naslov.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "delo_s_podatki"
+    ],
+    "tema": [
+     "programiranje",
+     "algoritem"
+    ],
+    "snov": "/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html#sklop-4",
+    "snovNaslov": "Programiranje",
+    "tocke": 10,
+    "besedilo": "<p>Pri pouku informatike so se dijaki naučili, kako lahko uporabijo funkcije, ki jih napišejo njihovi prijatelji. Luka Kratkohlačnica je dobil od Mojce datoteko <code class=\"k\">najmanjsi.py</code>. Funkcije omogočajo ustvarjanje spremenljivke (<code class=\"k\">Ustvari</code>), v katero lahko dodajamo (<code class=\"k\">Vstavi</code>) celoštevilske vrednosti, ki so manjše ali enake 1000. Poleg tega lahko poizvemo, koliko (<code class=\"k\">Koliko</code>) vrednosti je v spremenljivki in katera je najmanjša (<code class=\"k\">Najmanjsa</code>). V vsakem trenutku lahko najmanjšo vrednost izločimo (<code class=\"k\">Izloci</code>). Mojca mu je pripisala programček:</p><pre class=\"koda\"><code>from najmanjsi import *\nvrednosti = Ustvari()\nVstavi(vrednosti, 99)\nVstavi(vrednosti, 1)\nprint(\"A&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))\nVstavi(vrednosti, 42)\nprint(\"B&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))\nIzloci(vrednosti)\nprint(\"C&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))</code></pre><p>Izpis programa je <code class=\"k\">A&gt; 2 1</code>, <code class=\"k\">B&gt; 3 1</code>, <code class=\"k\">C&gt; 2 42</code>: pri A sta v spremenljivki vrednosti 99 in 1, pri B še 42, pri C pa smo najmanjšo (1) izločili in ostaneta 99 in 42.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Dodajte zgornjemu programčku poljubne klice Mojčinih funkcij, da bo na koncu ukaz <code class=\"k\">print(\"D&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))</code> izpisal <code class=\"k\">D&gt; 2 17</code>. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Kaj izpiše naslednji programček? <em>(2 točki)</em></p><pre class=\"koda\"><code>from najmanjsi import *\nvrednosti = Ustvari()\nobseg = 23\nv = 17\nfor i in range(4):\n    Vstavi(vrednosti, v)\n    v = (v + 17) % obseg\nprint(\"E&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))\nIzloci(vrednosti)\nprint(\"F&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))</code></pre><p class=\"pola-vprasanje\"><strong>5.3.</strong> Luki so bile Mojčine funkcije zelo všeč in domislil se je, da bi jih uporabil za urejanje (sortiranje) vrednosti <code class=\"k\">[442, 689, 162, 414, 664, 974, 674, 277, 161, 929, 849]</code>. Mu znate pomagati? <em>(4 točke)</em></p><p class=\"pola-vprasanje\"><strong>5.4.</strong> Dopolnite manjkajoče dele Mojčine kode (označeno z DOPIŠITE KODO). Uporabite lahko <code class=\"k\">len(tabela)</code>, <code class=\"k\">tabela.insert(i, x)</code> (vstavi x na indeks i) in <code class=\"k\">tabela.pop(i)</code> (odstrani element na indeksu i). <em>(3 točke)</em></p><pre class=\"koda\"><code>def Ustvari():\n    return []\ndef Vstavi(vrsta, p):\n    i = 0\n    # DOPIŠITE KODO\n    vrsta.insert(i, p)\ndef Koliko(vrsta):\n    return len(vrsta)\ndef Najmanjsa(vrsta):\n    # DOPIŠITE KODO\ndef Izloci(vrsta):\n    # DOPIŠITE KODO</code></pre>",
+    "rezultat": "<strong>5.1.</strong> <pre class=\"koda\"><code>Izloci(vrednosti)        # {99}\nVstavi(vrednosti, 17)    # {99, 17}\nprint(\"D&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))</code></pre><br><strong>5.2.</strong> F&gt; 3 11<br><strong>5.3.</strong> <pre class=\"koda\"><code>from najmanjsi import *\n\nneurejena = [442, 689, 162, 414, 664, 974, 674, 277, 161, 929, 849]\nvrsta = Ustvari()\nfor x in neurejena:\n    Vstavi(vrsta, x)\n\nurejena = []\nwhile Koliko(vrsta) &gt; 0:\n    urejena.append(Najmanjsa(vrsta))\n    Izloci(vrsta)\nprint(urejena)</code></pre><br><strong>5.4.</strong> <pre class=\"koda\"><code>def Ustvari():\n    return []\n\ndef Vstavi(vrsta, p):\n    i = 0\n    while i &lt; len(vrsta) and vrsta[i] &lt; p:   # dopisano\n        i = i + 1                            # dopisano\n    vrsta.insert(i, p)\n\ndef Koliko(vrsta):\n    return len(vrsta)\n\ndef Najmanjsa(vrsta):\n    return vrsta[0]                          # dopisano\n\ndef Izloci(vrsta):\n    if len(vrsta) &gt; 0:                       # dopisano\n        vrsta.pop(0)</code></pre>",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">{99, 42}</div><div class=\"rk-kom\">Stanje po C.</div></div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>Izloci(vrednosti)        # {99}\nVstavi(vrednosti, 17)    # {99, 17}\nprint(\"D&gt;\", Koliko(vrednosti), Najmanjsa(vrednosti))</code></pre></div><div class=\"rk-kom\">Dve vrednosti, najmanjša je 17. Mojčine funkcije delujejo kot vrsta s prednostjo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\">v: 17 → (17 + 17) % 23 = 11 → 28 % 23 = 5 → 22 % 23 = 22</div><div class=\"rk-kom\">Vstavimo 17, 11, 5 in 22.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E&gt; 4 5</span></div><div class=\"rk-kom\">Štiri vrednosti, najmanjša 5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">F&gt; 3 11</span></div><div class=\"rk-kom\">Izločimo 5, najmanjša je zdaj 11.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-kom rk-sam\">Vse vrednosti vstavimo, nato ponavljamo: vzamemo najmanjšo in jo izločimo. Tako dobimo vrednosti v naraščajočem vrstnem redu.</div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>from najmanjsi import *\n\nneurejena = [442, 689, 162, 414, 664, 974, 674, 277, 161, 929, 849]\nvrsta = Ustvari()\nfor x in neurejena:\n    Vstavi(vrsta, x)\n\nurejena = []\nwhile Koliko(vrsta) &gt; 0:\n    urejena.append(Najmanjsa(vrsta))\n    Izloci(vrsta)\nprint(urejena)</code></pre></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.4.</div></div><div class=\"rk-kom rk-sam\">Elemente hranimo urejene naraščajoče: pri vstavljanju poiščemo prvo mesto, kjer je element večji ali enak p. Najmanjši je potem vedno na indeksu 0.</div><div class=\"rk-korak rk-koda\"><div class=\"rk-v\"><pre class=\"koda\"><code>def Ustvari():\n    return []\n\ndef Vstavi(vrsta, p):\n    i = 0\n    while i &lt; len(vrsta) and vrsta[i] &lt; p:   # dopisano\n        i = i + 1                            # dopisano\n    vrsta.insert(i, p)\n\ndef Koliko(vrsta):\n    return len(vrsta)\n\ndef Najmanjsa(vrsta):\n    return vrsta[0]                          # dopisano\n\ndef Izloci(vrsta):\n    if len(vrsta) &gt; 0:                       # dopisano\n        vrsta.pop(0)</code></pre></div><div class=\"rk-kom\">Rešitev deluje, ni pa najbolj učinkovita (vstavljanje je linearno).</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "predstavitev_informacije"
+    ],
+    "tema": [
+     "splet"
+    ],
+    "snov": "/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html#sklop-7",
+    "snovNaslov": "Predstavitev na svetovnem spletu",
+    "tocke": 10,
+    "besedilo": "<p>Luka Kratkohlačnica ustvarja spletno stran, na kateri objavlja opise knjig za Butalski knjižni klub. Na spletu je našel vzorec, vendar v njem manjka 10 značk. Poleg vzorca je našel namig: »Za vzorec vam v pomoč navajamo nekaj manjkajočih značk. Ker smo seznam sestavljali zelo na hitro, verjetno niso vse značke potrebne, pa tudi kakšna manjka: <code class=\"k\">class, html, /html, main, /main, sl, strong, /strong</code>.«</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Pomagajte Luki dopolniti manjkajoče dele (označeni s ____) vzorca za izdelavo spletne strani Butalskega knjižnega kluba. <em>(10 točk)</em></p>",
+    "rezultat": "<strong>6.1.</strong> html, sl, #jesen1, id, article, /a, section, /strong, /p, /main",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-kom rk-sam\">Za vsako praznino pogledamo, kaj zahteva okolica: odprte značke je treba zapreti, sklici med povezavami in razdelki se morajo ujemati.</div><div class=\"rk-slika\"><div class=\"mn-preglednica-ovoj\"><table class=\"mn-tabela\"><tr><th>Praznina</th><th>Rešitev</th><th>Zakaj</th></tr><tr><td><code class=\"k\">&lt;!DOCTYPE ___&gt;</code></td><td><code class=\"k\">html</code></td><td>deklaracija HTML5</td></tr><tr><td><code class=\"k\">lang=\"___\"</code></td><td><code class=\"k\">sl</code></td><td>jezik strani je slovenščina</td></tr><tr><td><code class=\"k\">&lt;a href=\"___\"&gt;Jesen&lt;/a&gt;</code></td><td><code class=\"k\">#jesen1</code></td><td>kaže na razdelek z id=\"jesen1\"</td></tr><tr><td><code class=\"k\">&lt;section ___=\"pomlad\"&gt;</code></td><td><code class=\"k\">id</code></td><td>na #pomlad se sklicuje meni</td></tr><tr><td><code class=\"k\">&lt;___&gt;</code> pred Jonatanom</td><td><code class=\"k\">article</code></td><td>zaključi se z &lt;/article&gt;</td></tr><tr><td><code class=\"k\">Mož, ki je računal&lt;/___&gt;</code></td><td><code class=\"k\">a</code></td><td>zapre povezavo &lt;a&gt;</td></tr><tr><td><code class=\"k\">&lt;___ id=\"jesen1\"&gt;</code></td><td><code class=\"k\">section</code></td><td>zaključi se z &lt;/section&gt;</td></tr><tr><td><code class=\"k\">Luis Sepúlveda&lt;___&gt;&lt;___&gt;</code></td><td><code class=\"k\">&lt;/strong&gt;</code>, <code class=\"k\">&lt;/p&gt;</code></td><td>zapremo krepko in odstavek</td></tr><tr><td><code class=\"k\">&lt;___&gt;</code> pred <code class=\"k\">&lt;footer&gt;</code></td><td><code class=\"k\">&lt;/main&gt;</code></td><td>zapre &lt;main&gt;</td></tr></table></div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">html, sl, #jesen1, id, article, /a, section, /strong, /p, /main</span></div><div class=\"rk-kom\">Iz namiga class, /html, main in strong niso potrebni, manjkata pa article, section, a, /p, id in #jesen1.</div></div></div>"
+   }
+  ]
  }
 ]
