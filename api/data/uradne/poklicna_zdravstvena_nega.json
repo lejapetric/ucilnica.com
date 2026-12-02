@@ -6233,5 +6233,1181 @@
     "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: okužba (virusi, bakterije, paraziti), alergija na hrano, zastrupitev s hrano, neprimerna prehrana, psihogeni dejavniki, bolezni črevesa, malabsorpcija</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: nesladkan šipkov ali otroški čaj in prekuhana voda v majhnih požirkih; nadaljujemo dojenje; lahka energijsko bogata hrana v majhnih količinah; ni presladke in premastne hrane; oralna rehidracijska raztopina; nadzor infuzije; bilanca; večkrat na dan tehtamo; znaki dehidracije; higiena rok; dokumentiranje</span></div><div class=\"rk-kom\"></div></div></div>"
    }
   ]
+ },
+ {
+  "id": "ric-poklicna_zdravstvena_nega-2020-spomladanski",
+  "predmet": "poklicna_zdravstvena_nega",
+  "raven": "enotna",
+  "leto": 2020,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "četrtek, 11. junij 2020",
+  "ocenjevanje": "https://www.ric.si/mma/p201-s301-1-3/2020101314493152/?m=1602593371",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/p201-s301-1-1/2020101314502714/?m=1602593427",
+  "naslov": "Zdravstvena nega, poklicna matura, spomladanski rok 2020",
+  "navodilo": "100 minut, 60 točk. 1. del: 30 nalog (30 točk). 2. del: 8 strukturiranih nalog (30 točk).",
+  "vir": "Prava pola poklicne mature (zdravstvena nega, spomladanski rok 2020). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z opisi. Rešitve in razlage so delo Učilnica.com.",
+  "deli": {
+   "A": "1. DEL (30 nalog, 30 točk)",
+   "B": "2. DEL (8 strukturiranih nalog, 30 točk)"
+  },
+  "naloge": [
+   {
+    "id": "A1",
+    "poglavje": "zdn_zivljenjske",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je značilno za komo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Ne odziva se na nobene dražljaje in ne odgovarja.</span></li><li><span class=\"izbira-crka\">B</span><span>Nemir, zmedenost, dezorientiranost.</span></li><li><span class=\"izbira-crka\">C</span><span>Globok spanec, odziv le na močne dražljaje.</span></li><li><span class=\"izbira-crka\">D</span><span>Prebudijo ga fiziološki dražljaji.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Ne odziva se na nobene dražljaje in ne odgovarja.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A2",
+    "poglavje": "zdn_kirurska",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako oskrbimo ileostomo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Menjamo vrečko, ko je polna.</span></li><li><span class=\"izbira-crka\">B</span><span>Praznimo vrečko pri dveh tretjinah.</span></li><li><span class=\"izbira-crka\">C</span><span>Menjamo vrečko pri treh četrtinah.</span></li><li><span class=\"izbira-crka\">D</span><span>Vrečko na izpust praznimo, ko je polna do ene tretjine.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Vrečko na izpust praznimo, ko je polna do ene tretjine.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Blato iz ileostome je tekoče, zato uporabljamo vrečke z izpustom, ki jih praznimo pogosto.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A3",
+    "poglavje": "zdn_varnost",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katero izolacijo izvajamo pri pacientu z obsežnimi opeklinami?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Aerogeno.</span></li><li><span class=\"izbira-crka\">B</span><span>Kapljično.</span></li><li><span class=\"izbira-crka\">C</span><span>Zaščitno.</span></li><li><span class=\"izbira-crka\">D</span><span>Kontaktno.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Zaščitno.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Brez kože kot pregrade je pacient zelo dovzeten za okužbe; varujemo njega.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A4",
+    "poglavje": "zdn_postopki",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "S katero preiskavo dokazujemo okužbo s Clostridium difficile?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Urikult.</span></li><li><span class=\"izbira-crka\">B</span><span>Hematest.</span></li><li><span class=\"izbira-crka\">C</span><span>Hemokultura.</span></li><li><span class=\"izbira-crka\">D</span><span>Koprokultura.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Koprokultura.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A5",
+    "poglavje": "zdn_internisticna",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera hrana je primerna pri kroničnem gastritisu?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Mehko kuhano jajce, prepečenec, nesladkan čaj.</span></li><li><span class=\"izbira-crka\">B</span><span>Črni kruh, suha salama, plesnivi sir.</span></li><li><span class=\"izbira-crka\">C</span><span>Črni kruh s semeni, maslo in med, kakav.</span></li><li><span class=\"izbira-crka\">D</span><span>Ovseni kosmiči s polnomastnim jogurtom in svežim sadjem.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Mehko kuhano jajce, prepečenec, nesladkan čaj.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A6",
+    "poglavje": "zdn_zivljenjske",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako izvajamo osebno higieno pri pacientu po možganski kapi?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Pristopimo z zdrave strani, umivamo od zdrave k hromi.</span></li><li><span class=\"izbira-crka\">B</span><span>Z zdrave strani, od hrome k zdravi.</span></li><li><span class=\"izbira-crka\">C</span><span>Z ohromele strani, od hrome k zdravi.</span></li><li><span class=\"izbira-crka\">D</span><span>Z ohromele strani, od zdrave k hromi.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Pristopimo z zdrave strani, umivamo od zdrave k hromi.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ključ RIC v tem roku navaja pristop z zdrave strani (v drugih rokih pri gibanju pristopamo z ohromele).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A7",
+    "poglavje": "zdn_internisticna",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri črevesni okužbi?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Omejimo mleko, aerogena izolacija.</span></li><li><span class=\"izbira-crka\">B</span><span>Dovolj tekočine, manj maščob in sladkorja, kontaktna izolacija.</span></li><li><span class=\"izbira-crka\">C</span><span>Presna hrana z vlakninami.</span></li><li><span class=\"izbira-crka\">D</span><span>Obilni obroki, gibanje.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Dovolj tekočine, manj maščob in sladkorja, kontaktna izolacija.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A8",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri dojenčku s stomatitisom?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Nega kožnih gub.</span></li><li><span class=\"izbira-crka\">B</span><span>Olje na lasišče.</span></li><li><span class=\"izbira-crka\">C</span><span>Ustno votlino namažemo s predpisano raztopino, hladen nesladkan čaj, lahka tekoča ali kašasta hrana.</span></li><li><span class=\"izbira-crka\">D</span><span>Antimikotik in topel sladek čaj.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Ustno votlino namažemo s predpisano raztopino, hladen nesladkan čaj, lahka tekoča ali kašasta hrana.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">D opisuje soor (glivično vnetje), A sednost, B temenice.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A9",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je značilno za regurgitacijo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Bruhanje s slabostjo.</span></li><li><span class=\"izbira-crka\">B</span><span>Hitro nenadno bruhanje.</span></li><li><span class=\"izbira-crka\">C</span><span>Bruhanje, ki ga sproži otrok sam.</span></li><li><span class=\"izbira-crka\">D</span><span>Vračanje majhne količine hrane takoj ali nekaj časa po obroku.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Vračanje majhne količine hrane takoj ali nekaj časa po obroku.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A10",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri poporodni krvavitvi?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Nizek glikemični indeks.</span></li><li><span class=\"izbira-crka\">B</span><span>Nadzor tlaka in edemov.</span></li><li><span class=\"izbira-crka\">C</span><span>Merimo VF, hladni obkladki na trebuh, uterotoniki po naročilu.</span></li><li><span class=\"izbira-crka\">D</span><span>Topli obkladki.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Merimo VF, hladni obkladki na trebuh, uterotoniki po naročilu.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Uterotoniki in hlad spodbudijo krčenje maternice, ki stisne žile.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A11",
+    "poglavje": "zdn_prva_pomoc",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri so znaki IV. stopnje anafilaksije?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Stiskanje v prsih, urtikarija, bradikardija.</span></li><li><span class=\"izbira-crka\">B</span><span>Dušenje, stridor, tahikardija, hipotenzija, kolaps, nezavest, cianoza, inkontinenca.</span></li><li><span class=\"izbira-crka\">C</span><span>Dušenje, hipertenzija, vročina, driska.</span></li><li><span class=\"izbira-crka\">D</span><span>Urtikarija, bradikardija, hipertenzija.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Dušenje, stridor, tahikardija, hipotenzija, kolaps, nezavest, cianoza, inkontinenca.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">IV. stopnja je zastoj dihanja in krvnega obtoka.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A12",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>12.1.</strong> Povežite (1 22 vdihov/min, 2 50 utripov/min, 3 12 vdihov/min, 4 115 utripov/min): bradipneja; tahipneja; bradikardija; tahikardija. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>12.1.</strong> 3, 1, 2, 4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 1, 2, 4</span></div><div class=\"rk-kom\">RIC tu 12 vdihov šteje kot spodnjo mejo, torej bradipnejo.</div></div></div>"
+   },
+   {
+    "id": "A13",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>13.1.</strong> Povežite (1 stridor, 2 Kussmaulovo dihanje, 3 aritmija, 4 asistolija): enakomerno globoko dihanje; neenakomerno bitje srca; piskajoče dihanje; prenehanje krčenja srca. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>13.1.</strong> 2, 3, 1, 4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 3, 1, 4</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A14",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>14.1.</strong> Povežite (1 meteorizem, 2 miserere, 3 hematemesis, 4 hemohezija): odvaja svežo kri; bruha blato; napihnjen trebuh; bruha kri. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>14.1.</strong> 4, 2, 1, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4, 2, 1, 3</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A15",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>15.1.</strong> Povežite položaj (1 Fowlerjev, 2 Trendelenburgov, 3 bočni, 4 hrbtni z dvignjenimi nogami): oteženo dihanje, bolezni srca; preprečevanje tromboze in otekanja nog; preprečevanje razjede, spanje; po ginekoloških in trebušnih operacijah. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>15.1.</strong> 1, 4, 3, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 4, 3, 2</span></div><div class=\"rk-kom\">V Trendelenburgovem položaju je glava nižje od medenice.</div></div></div>"
+   },
+   {
+    "id": "A16",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>16.1.</strong> Povežite (1 artroskopija, 2 bronhoskopija, 3 cistoskopija, 4 laparoskopija): dihalne poti; trebušna votlina; sklepi; sečni mehur. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>16.1.</strong> 2, 4, 1, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 4, 1, 3</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A17",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>17.1.</strong> Povežite (1 sideropenična anemija, 2 akutna levkemija, 3 venska tromboza, 4 arterijska hipertenzija): stenokardija, težka sapa, šumenje v ušesih, rdečica; bolečina in oteklina noge, topla koža; bolečine v kosteh, vročina, petehije, bezgavke; ragade v ustnih kotih, krhki nohti, izpadanje las, bledica. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>17.1.</strong> 4, 3, 2, 1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">17.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4, 3, 2, 1</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A18",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>18.1.</strong> Povežite (1 Guthriejev test, 2 TSH test, 3 APGAR, 4 DENVER II): vitalnost novorojenčka; razvojno presejanje; delovanje ščitnice; fenilalanin. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>18.1.</strong> 3, 4, 2, 1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">18.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 4, 2, 1</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A19",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>19.1.</strong> Povežite (1 hiperglikemija, 2 epilepsija, 3 celiakija, 4 bronhialna astma): suha koža, poliurija, žeja; obilno smrdeče blato, napet trebuh, ne pridobiva teže; tonično-klonični krči, pena na ustih; piskajoče dihanje, suh kašelj. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>19.1.</strong> 1, 3, 2, 4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">19.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 3, 2, 4</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A20",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>20.1.</strong> Povežite (1 kondom, 2 maternični vložek, 3 postkoitalna tabletka, 4 sterilizacija): prepreči ugnezditev; prepreči izliv v nožnico; najpozneje v 72 urah po spolnem odnosu; prekinitev jajcevodov ali semenovodov. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>20.1.</strong> 2, 1, 3, 4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">20.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 1, 3, 4</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A21",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>21.1.</strong> Povežite vzrok (1 kardiogeni, 2 hipovolemični, 3 obstruktivni, 4 distributivni šok): alergija, sepsa; krvavitve, opekline, dehidracija; pljučna embolija, tenzijski pnevmotoraks, tamponada srca; bolezni in motnje ritma srca. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>21.1.</strong> 4, 2, 3, 1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">21.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4, 2, 3, 1</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A22",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>22.1.</strong> Razvrstite poškodovance (1 najprej): odrgnina kolena; zlom zaporednih reber na več mestih; zaprti zlom golenice. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>22.1.</strong> 3, 1, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">22.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 1, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A23",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>23.1.</strong> Za koliko utripov se pospeši pulz, če se temperatura dvigne za 1 °C? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>23.1.</strong> za 8 do 12 utripov na minuto",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">23.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">za 8 do 12 utripov na minuto</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A24",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>24.1.</strong> Kako imenujemo bilanco, ko sta vnos in izločanje enaka? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>24.1.</strong> ničelna bilanca tekočine",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">24.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ničelna bilanca tekočine</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A25",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>25.1.</strong> Na sliki je svetleje obarvana ena polovica telesa. Poimenujte njeno popolno ohromitev. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>25.1.</strong> hemiplegija",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">25.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">hemiplegija</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A26",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>26.1.</strong> Kaj je stomatitis? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>26.1.</strong> vnetje ustne sluznice",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">26.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">vnetje ustne sluznice</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A27",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>27.1.</strong> Katera listina zagotavlja otroku pravice v bolnišnici? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>27.1.</strong> Listina o pravicah otrok v bolnišnici (Carta magna) ali Konvencija OZN o otrokovih pravicah",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">27.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Listina o pravicah otrok v bolnišnici (Carta magna) ali Konvencija OZN o otrokovih pravicah</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A28",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>28.1.</strong> Naštejte znake menopavze (tri). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>28.1.</strong> tri od: izostanek menstruacije, navali vročine, nočno znojenje, bolečine v mišicah in sklepih, vrtoglavica, glavobol, utrujenost, nespečnost, razdražljivost, depresivnost, pozabljivost, suha in srbeča nožnica",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">28.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: izostanek menstruacije, navali vročine, nočno znojenje, bolečine v mišicah in sklepih, vrtoglavica, glavobol, utrujenost, nespečnost, razdražljivost, depresivnost, pozabljivost, suha in srbeča nožnica</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A29",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>29.1.</strong> Kdaj uporabimo desko za imobilizacijo otroka (tri)? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>29.1.</strong> tri od: (sum na) poškodbo hrbtenice, huda poškodba glave, motnje zavesti, ohromelost udov, prometne nesreče z velikim mehanizmom, padec z višine ali skok v vodo, strelna ali vbodna rana trupa, politravma, poškodba stegnenice, kolka ali medenice",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">29.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: (sum na) poškodbo hrbtenice, huda poškodba glave, motnje zavesti, ohromelost udov, prometne nesreče z velikim mehanizmom, padec z višine ali skok v vodo, strelna ali vbodna rana trupa, politravma, poškodba stegnenice, kolka ali medenice</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A30",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>30.1.</strong> V 10 ml raztopine je 2,5 g učinkovine. Koliko mg je v 1 ml? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>30.1.</strong> 250 mg",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">30.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">250 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">2,5 g = 2500 mg</div><div class=\"rk-kom rk-sam\">2500 : 10 = 250 mg/ml</div></div>"
+   },
+   {
+    "id": "B1",
+    "poglavje": [
+     "zdn_zivljenjske",
+     "zdn_postopki"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Hipoksija in kisik</strong></p><p>Zdravnik je zaradi hipoksije predpisal 31-odstotni kisik.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Kateri pripomoček izberemo? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Kolikšna je normalna nasičenost arterijske krvi s kisikom? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Naštejte znake hipoksije (pet). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>1.1.</strong> maska venturi (oranžni nastavek 31 %, 6 l/min) ali dvorogi nosni kateter<br><strong>1.2.</strong> od 95 do 100 %<br><strong>1.3.</strong> pet od: SpO2 pod 95 %, motnje zavesti (vznemirjenost, zmedenost, zaspanost, koma), glavobol, tesnoba, cianoza, dispneja, tahipneja, aritmija, spremenjen tlak, slabost, bruhanje, vrtoglavica",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">maska venturi (oranžni nastavek 31 %, 6 l/min) ali dvorogi nosni kateter</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">od 95 do 100 %</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: SpO2 pod 95 %, motnje zavesti (vznemirjenost, zmedenost, zaspanost, koma), glavobol, tesnoba, cianoza, dispneja, tahipneja, aritmija, spremenjen tlak, slabost, bruhanje, vrtoglavica</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B2",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Motnje požiranja</strong></p><p>Pacient potrebuje pomoč pri hranjenju in ima motnje požiranja.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Naštejte zaplete (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Kakšna naj bo konsistenca hrane? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Opišite intervencije (pet). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> tri od: aspiracija, dehidracija, podhranjenost, pljučnica<br><strong>2.2.</strong> gosta, pasirana, pretlačena, mleta ali kašasta<br><strong>2.3.</strong> pet od: ocena samooskrbe in navad; sedeči položaj; majhni grižljaji in počakamo, da pogoltne; opazujemo znake oteženega požiranja; hranjenje per os ali po sondi oziroma stomi; dovolj tekočine, ki jo zgostimo; prilagojen pribor; tekočina med obroki; po obroku še pol ure sedi; ustna nega; bilanca; tehtanje; dokumentiranje",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: aspiracija, dehidracija, podhranjenost, pljučnica</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">gosta, pasirana, pretlačena, mleta ali kašasta</span></div><div class=\"rk-kom\">Redka tekočina se najlažje zaleti, zato jo zgostimo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: ocena samooskrbe in navad; sedeči položaj; majhni grižljaji in počakamo, da pogoltne; opazujemo znake oteženega požiranja; hranjenje per os ali po sondi oziroma stomi; dovolj tekočine, ki jo zgostimo; prilagojen pribor; tekočina med obroki; po obroku še pol ure sedi; ustna nega; bilanca; tehtanje; dokumentiranje</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B3",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Odprti pnevmotoraks</strong></p><p>Pacient ima perforantno poškodbo prsnega koša s poškodbo obeh listov poprsnice.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Naštejte znake odprtega pnevmotoraksa (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Katere ukrepe izvedemo (pet)? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>3.1.</strong> pet od: odprta rana, skozi katero se sliši pihanje zraka, hipersonoren poklep, cianoza, hladna lepljiva koža, hitro plitvo dihanje, dispneja, hiter slabo tipljiv pulz, bolečina<br><strong>3.2.</strong> pet od: varnost in mehanizem; začetna ocena in hitri pregled; prosta dihalna pot; 112; rano pokrijemo s sterilnim obližem z enosmerno valvulo ALI s sterilno gazo in neprepustno folijo, zalepljeno s treh strani; kisik in zdravila; polsedeči položaj; monitoring; hiter prevoz",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: odprta rana, skozi katero se sliši pihanje zraka, hipersonoren poklep, cianoza, hladna lepljiva koža, hitro plitvo dihanje, dispneja, hiter slabo tipljiv pulz, bolečina</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: varnost in mehanizem; začetna ocena in hitri pregled; prosta dihalna pot; 112; rano pokrijemo s sterilnim obližem z enosmerno valvulo ALI s sterilno gazo in neprepustno folijo, zalepljeno s treh strani; kisik in zdravila; polsedeči položaj; monitoring; hiter prevoz</span></div><div class=\"rk-kom\">Za 2 točki mora biti navedena oskrba rane z valvulo ali folijo, zalepljeno s treh strani: zrak lahko izhaja, ne more pa vstopati.</div></div></div>"
+   },
+   {
+    "id": "B4",
+    "poglavje": [
+     "zdn_internisticna",
+     "zdn_postopki"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Inzulin iz viale</strong></p><p>Pacient z diabetesom se zdravi z inzulinom.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Naštejte mesta za aplikacijo inzulina. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Kakšno mora biti mesto aplikacije (dva)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Koliko dodatnih enot izsesamo iz viale? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Kako preprečimo hipoglikemijo po aplikaciji? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> srednja tretjina nadlahti, trebuh (ne 10 cm okoli popka), srednja tretjina stegna<br><strong>4.2.</strong> dva od: čisto, nepoškodovano (brez vnetja, modric, zatrdlin, brazgotin, znamenj), mesta sistematično menjavamo<br><strong>4.3.</strong> 6 i. e.<br><strong>4.4.</strong> pacient mora zaužiti obrok",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">srednja tretjina nadlahti, trebuh (ne 10 cm okoli popka), srednja tretjina stegna</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: čisto, nepoškodovano (brez vnetja, modric, zatrdlin, brazgotin, znamenj), mesta sistematično menjavamo</span></div><div class=\"rk-kom\">Z menjavanjem preprečimo lipodistrofijo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">6 i. e.</span></div><div class=\"rk-kom\">Ključ RIC navaja 6 i. e. presežka za odstranitev zračnih mehurčkov.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pacient mora zaužiti obrok</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B5",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Akutni miokardni infarkt</strong></p><p>Pacient je sprejet zaradi akutnega miokardnega infarkta.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Naštejte znake (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Opišite intervencije pri osebni higieni (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Opišite intervencije pri izločanju (tri). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>5.1.</strong> pet od: stiskajoča bolečina za prsnico, ki izžareva v levo roko, vrat, čeljust ali hrbet, traja več kot 20 minut in ne popusti; dispneja; utrujenost; znojenje, hladna bleda koža; tahikardija, pozneje bradikardija; aritmija; spremenjen tlak; strah; slabost; bruhanje; sinkopa<br><strong>5.2.</strong> tri od: prve dni posteljna kopel, pozneje prhanje od nog navzgor; opazujemo počutje; ustna nega; opazujemo kožo in sluznice; čista udobna pižama<br><strong>5.3.</strong> tri od: opazujemo izločke, preprečujemo obstipacijo in napenjanje, črevesna cevka, odvajala ali klistir po naročilu, anogenitalna nega pri inkontinenci, bilanca",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: stiskajoča bolečina za prsnico, ki izžareva v levo roko, vrat, čeljust ali hrbet, traja več kot 20 minut in ne popusti; dispneja; utrujenost; znojenje, hladna bleda koža; tahikardija, pozneje bradikardija; aritmija; spremenjen tlak; strah; slabost; bruhanje; sinkopa</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: prve dni posteljna kopel, pozneje prhanje od nog navzgor; opazujemo počutje; ustna nega; opazujemo kožo in sluznice; čista udobna pižama</span></div><div class=\"rk-kom\">Pacient se prve dni ne sme naprezati.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: opazujemo izločke, preprečujemo obstipacijo in napenjanje, črevesna cevka, odvajala ali klistir po naročilu, anogenitalna nega pri inkontinenci, bilanca</span></div><div class=\"rk-kom\">Napenjanje pri odvajanju obremeni srce.</div></div></div>"
+   },
+   {
+    "id": "B6",
+    "poglavje": [
+     "zdn_internisticna",
+     "zdn_varnost"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Klopni meningoencefalitis</strong></p><p>Pacient s klopnim meningoencefalitisom ima meningealne znake, bruha, ima hud glavobol in vročino.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Opišite intervencije pri bruhanju (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Opišite preprečevanje okužbe (štiri). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>6.1.</strong> pet od: bočni, polsedeči ali sedeči položaj; ledvička; opazujemo izbruhano; bilanca; VF; znaki dehidracije; ustna in osebna higiena; hidracija po naročilu; preoblečemo in zamenjamo perilo; prezračimo; dokumentiramo<br><strong>6.2.</strong> štiri od: cepljenje, svetla oblačila z dolgimi rokavi in hlačnicami, pokrivalo, repelenti, pregled kože in prhanje po vrnitvi, menjava oblačil, klopa odstranimo čim prej in v celoti, opazovanje mesta vboda en mesec",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: bočni, polsedeči ali sedeči položaj; ledvička; opazujemo izbruhano; bilanca; VF; znaki dehidracije; ustna in osebna higiena; hidracija po naročilu; preoblečemo in zamenjamo perilo; prezračimo; dokumentiramo</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">štiri od: cepljenje, svetla oblačila z dolgimi rokavi in hlačnicami, pokrivalo, repelenti, pregled kože in prhanje po vrnitvi, menjava oblačil, klopa odstranimo čim prej in v celoti, opazovanje mesta vboda en mesec</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B7",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 3,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Mlečni zobje</strong></p><p>Enajstmesečni dojenček ima pet mlečnih zob.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Zakaj je zdravje mlečnih zob pomembno (dva)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Opišite preprečevanje zobne gnilobe (štiri). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>7.1.</strong> dva od: grizenje hrane, pravilen razvoj govora, splošno zdravje, videz<br><strong>7.2.</strong> štiri od: hrani ne dodajamo sladkorja, omejimo sladke pijače in sladkarije, opustimo stekleničko (pije iz skodelice), ščetkanje dvakrat na dan od prvega zoba, mehka ščetka z majhno glavo, redni obiski pri zobozdravniku",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: grizenje hrane, pravilen razvoj govora, splošno zdravje, videz</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">štiri od: hrani ne dodajamo sladkorja, omejimo sladke pijače in sladkarije, opustimo stekleničko (pije iz skodelice), ščetkanje dvakrat na dan od prvega zoba, mehka ščetka z majhno glavo, redni obiski pri zobozdravniku</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B8",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 3,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Bronhialna astma pri triletniku</strong></p><p>Triletnik ima bronhialno astmo.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Naštejte znake (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Opišite intervencije pri dihanju in krvnem obtoku (štiri). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>8.1.</strong> tri od: suh dražeč kašelj, piskanje, dispneja, tahipneja, tahikardija, bledica ali cianoza, nizka SpO2, strah, utrujenost<br><strong>8.2.</strong> štiri od: ob napadu ga posedemo in podpiramo; merimo dihanje, SpO2, pulz, tlak; merilnik pretoka zraka; inhalacije in kisik po naročilu; zračenje, vlaga 40 do 60 %, 20 do 22 °C; čiščenje z mokro krpo; odstranimo alergene; dokumentiranje",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: suh dražeč kašelj, piskanje, dispneja, tahipneja, tahikardija, bledica ali cianoza, nizka SpO2, strah, utrujenost</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">štiri od: ob napadu ga posedemo in podpiramo; merimo dihanje, SpO2, pulz, tlak; merilnik pretoka zraka; inhalacije in kisik po naročilu; zračenje, vlaga 40 do 60 %, 20 do 22 °C; čiščenje z mokro krpo; odstranimo alergene; dokumentiranje</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-poklicna_zdravstvena_nega-2020-jesenski",
+  "predmet": "poklicna_zdravstvena_nega",
+  "raven": "enotna",
+  "leto": 2020,
+  "rok": "jesenski",
+  "izvedba": 1,
+  "datum": "ponedeljek, 31. avgust 2020",
+  "ocenjevanje": "https://www.ric.si/mma/p202-s301-1-3-pdf/2021041113525868/?m=1618141978",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/p202-s301-1-1-pdf/2021041113525799/?m=1618141977",
+  "naslov": "Zdravstvena nega, poklicna matura, jesenski rok 2020",
+  "navodilo": "100 minut, 60 točk. 1. del: 30 nalog (30 točk). 2. del: 8 strukturiranih nalog (30 točk).",
+  "vir": "Prava pola poklicne mature (zdravstvena nega, jesenski rok 2020). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z opisi. Rešitve in razlage so delo Učilnica.com.",
+  "deli": {
+   "A": "1. DEL (30 nalog, 30 točk)",
+   "B": "2. DEL (8 strukturiranih nalog, 30 točk)"
+  },
+  "naloge": [
+   {
+    "id": "A1",
+    "poglavje": "zdn_zivljenjske",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je značilno za somnolenco?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Napačno doživlja okolje, tesnoba.</span></li><li><span class=\"izbira-crka\">B</span><span>Ne odziva se na dražljaje.</span></li><li><span class=\"izbira-crka\">C</span><span>Globoko spi, odziva se le na močne dražljaje.</span></li><li><span class=\"izbira-crka\">D</span><span>Prebudijo ga fiziološki dražljaji, odgovarja na preprosta vprašanja.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Prebudijo ga fiziološki dražljaji, odgovarja na preprosta vprašanja.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A2",
+    "poglavje": "zdn_kirurska",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako oskrbimo nefrostomo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Praznimo stomalno vrečko in opazujemo blato.</span></li><li><span class=\"izbira-crka\">B</span><span>Redno praznimo urinsko vrečko in stomo prevezujemo aseptično.</span></li><li><span class=\"izbira-crka\">C</span><span>Praznimo urinsko vrečko, stomo čistimo s tekočo vodo.</span></li><li><span class=\"izbira-crka\">D</span><span>Menjamo vrečko in podlogo, umivamo z vodo in milom.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Redno praznimo urinsko vrečko in stomo prevezujemo aseptično.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Nefrostoma je kateter iz ledvice skozi kožo; ker vodi neposredno v ledvico, je nega aseptična.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A3",
+    "poglavje": "zdn_varnost",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katero izolacijo izvajamo pri okužbi z VRE?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Kapljično.</span></li><li><span class=\"izbira-crka\">B</span><span>Aerogeno.</span></li><li><span class=\"izbira-crka\">C</span><span>Kontaktno.</span></li><li><span class=\"izbira-crka\">D</span><span>Zaščitno.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Kontaktno.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A4",
+    "poglavje": "zdn_postopki",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "S katero preiskavo ugotavljamo kri v blatu?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Hemogram.</span></li><li><span class=\"izbira-crka\">B</span><span>Hemokultura.</span></li><li><span class=\"izbira-crka\">C</span><span>Hematest.</span></li><li><span class=\"izbira-crka\">D</span><span>Koprokultura.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Hematest.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A5",
+    "poglavje": "zdn_internisticna",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera hrana je primerna pri arterijski hipertenziji?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Ocvrt zrezek, riž, zeljna solata.</span></li><li><span class=\"izbira-crka\">B</span><span>Dušena govedina, kuhan krompir, zelena solata.</span></li><li><span class=\"izbira-crka\">C</span><span>Svinjska pečenka, ocvrt krompir.</span></li><li><span class=\"izbira-crka\">D</span><span>Testenine s pršutom in sirovo omako.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Dušena govedina, kuhan krompir, zelena solata.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A6",
+    "poglavje": "zdn_kirurska",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri ileusu?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Veliko vlaknin, analgetik in odvajalo.</span></li><li><span class=\"izbira-crka\">B</span><span>Počitek na levem boku, gretje trebuha.</span></li><li><span class=\"izbira-crka\">C</span><span>Prhanje proti srbenju, diuretik.</span></li><li><span class=\"izbira-crka\">D</span><span>Merimo VF in diurezo, nadzorujemo infuzijo in sukcijo, čistilna klizma po naročilu.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Merimo VF in diurezo, nadzorujemo infuzijo in sukcijo, čistilna klizma po naročilu.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A7",
+    "poglavje": "zdn_internisticna",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri bakterijskem meningitisu?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Tekočina po požirkih, počitek v mirnem zatemnjenem prostoru, opazujemo zavest.</span></li><li><span class=\"izbira-crka\">B</span><span>Veliko tekočine, spodbujamo gibanje.</span></li><li><span class=\"izbira-crka\">C</span><span>Televizija in obiski.</span></li><li><span class=\"izbira-crka\">D</span><span>Obilni obroki in kopeli.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Tekočina po požirkih, počitek v mirnem zatemnjenem prostoru, opazujemo zavest.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Pacient je občutljiv na svetlobo in hrup, zavest se lahko hitro poslabša.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A8",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri dojenčku s temenicami?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Umivanje kožnih gub in mazilo.</span></li><li><span class=\"izbira-crka\">B</span><span>Lasišče namažemo z otroškim oljem, pustimo vsaj 30 minut, izčešemo in operemo s šamponom.</span></li><li><span class=\"izbira-crka\">C</span><span>Raztopina v usta.</span></li><li><span class=\"izbira-crka\">D</span><span>Antimikotik v usta.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Lasišče namažemo z otroškim oljem, pustimo vsaj 30 minut, izčešemo in operemo s šamponom.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Temenice so luske loja na lasišču; olje jih zmehča.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A9",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je značilno za ruminacijo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Bruhanje s predhodno slabostjo.</span></li><li><span class=\"izbira-crka\">B</span><span>Vračanje majhnih količin po hranjenju.</span></li><li><span class=\"izbira-crka\">C</span><span>Hitro, nenadno bruhanje.</span></li><li><span class=\"izbira-crka\">D</span><span>Bruhanje, ki ga otrok sproži sam in izbruhano prežvekuje.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Bruhanje, ki ga otrok sproži sam in izbruhano prežvekuje.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A10",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri nosečnici z gestacijskim diabetesom?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Živila z visokim glikemičnim indeksom.</span></li><li><span class=\"izbira-crka\">B</span><span>Hladni obkladki, uterotoniki.</span></li><li><span class=\"izbira-crka\">C</span><span>Živila z nizkim glikemičnim indeksom, telesna dejavnost, nadzor glukoze.</span></li><li><span class=\"izbira-crka\">D</span><span>Antibiotik.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Živila z nizkim glikemičnim indeksom, telesna dejavnost, nadzor glukoze.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A11",
+    "poglavje": "zdn_prva_pomoc",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri so znaki I. stopnje anafilaksije?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Urtikarija, angioedem, bruhanje.</span></li><li><span class=\"izbira-crka\">B</span><span>Generalizirana urtikarija, srbenje, oslabelost, nemir, tahikardija.</span></li><li><span class=\"izbira-crka\">C</span><span>Urtikarija, hipotenzija, kolaps.</span></li><li><span class=\"izbira-crka\">D</span><span>Urtikarija, dušenje, stridor.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Generalizirana urtikarija, srbenje, oslabelost, nemir, tahikardija.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Pri I. stopnji so prizadeti le koža in splošno počutje.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A12",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>12.1.</strong> Povežite (1 120 utripov/min, 2 12 vdihov/min, 3 23 vdihov/min, 4 50 utripov/min): znižano dihanje desetletnika; normalno dihanje štiriletnika; znižan pulz odraslega; normalen pulz dojenčka. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>12.1.</strong> 2, 3, 4, 1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 3, 4, 1</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A13",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>13.1.</strong> Povežite (1 hipertenzija, 2 ortopneja, 3 hipotermija, 4 stridor): rdečica, šumenje v ušesih, vrtoglavica; piskajoče dihanje; oteženo dihanje leže; hladna koža, okorni gibi, zaspanost. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>13.1.</strong> 1, 4, 2, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 4, 2, 3</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A14",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>14.1.</strong> Povežite (1 popolna, 2 urgentna, 3 prelivna, 4 med naporom): kapljanje pri zastoju urina; uhajanje zaradi poškodbe živcev sfinktra; pri kihanju in kašljanju; nenadna močna potreba. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>14.1.</strong> 3, 1, 4, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 1, 4, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A15",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>15.1.</strong> Povežite položaj (1 polbočni, 2 sedeči, 3 kolensko-komolčni, 4 ginekološki): pregled ženskih spolnih organov; hranjenje in ustna nega; preprečevanje razjede zaradi pritiska; rektalni pregled. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>15.1.</strong> 4, 2, 1, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4, 2, 1, 3</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A16",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>16.1.</strong> Povežite (1 laringoskopija, 2 mediastinoskopija, 3 torakoskopija, 4 rinoskopija): žrelo in grlo; pljučna površina in poprsnica; nos in obnosne votline; prostor med pljučnima kriloma. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>16.1.</strong> 1, 3, 4, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 3, 4, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A17",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>17.1.</strong> Povežite (1 angina pektoris, 2 akutni miokardni infarkt, 3 bronhialna astma, 4 pljučnica): bolečina, ki ne mine; bolečina, ki popusti; bolečina v prsih, vročina z mrzlico, kašelj; nenadna dihalna stiska s piskajočim izdihom. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>17.1.</strong> 2, 1, 4, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">17.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 1, 4, 3</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A18",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>18.1.</strong> Povežite (1 lanugo, 2 milije, 3 kazeozni verniks, 4 mekonij): bela sirasta snov; prvo črnozeleno blato; dlačice, ki odpadejo; drobne bele bunkice loja. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>18.1.</strong> 3, 4, 1, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">18.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 4, 1, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A19",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>19.1.</strong> Povežite znake (1 dehidracija, 2 diabetes, 3 prirojena srčna napaka, 4 levkemija): krvavitve iz nosu, bolečine v okončinah, slabokrvnost; podočnjaki, slab turgor, oligurija; betičasti prsti, cianoza, edemi; poliurija, polifagija, polidipsija. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>19.1.</strong> 4, 1, 3, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">19.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4, 1, 3, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A20",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>20.1.</strong> Povežite (1 diafragma, 2 kondom, 3 maternični vložek, 4 kontracepcijske tablete): prepreči izliv in varuje pred spolnimi okužbami; zmanjša izločanje gonadotropinov; vstavi se v nožnico s spermicidom; prepreči ugnezditev, deluje do pet let. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>20.1.</strong> 2, 4, 1, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">20.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 4, 1, 3</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A21",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>21.1.</strong> Povežite ukrep (1 stisnemo nosnici, glava naprej, 2 pritisk na a. carotis, 3 pritisk na a. femoralis, 4 pritisk na a. brachialis): krvavitev iz stegna; iz vratu; iz podlakti; epistaksa. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>21.1.</strong> 3, 2, 4, 1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">21.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 2, 4, 1</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A22",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>22.1.</strong> Razvrstite poškodovance (1 najprej): opeklina obraza; odrgnina komolca; zaprti zlom podlaktnice. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>22.1.</strong> 1, 3, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">22.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 3, 2</span></div><div class=\"rk-kom\">Opeklina obraza lahko pomeni tudi opeklino dihalnih poti.</div></div></div>"
+   },
+   {
+    "id": "A23",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>23.1.</strong> Kdaj ne merimo temperature timpanično? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>23.1.</strong> pri vnetju ali poškodbi ušesa (predrt bobnič, krvavitev)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">23.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pri vnetju ali poškodbi ušesa (predrt bobnič, krvavitev)</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A24",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>24.1.</strong> Kako imenujemo bilanco, ko pacient zaužije več, kot izloči? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>24.1.</strong> pozitivna bilanca tekočine",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">24.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pozitivna bilanca tekočine</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A25",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>25.1.</strong> Kaj je halitoza? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>25.1.</strong> slab zadah iz ust",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">25.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">slab zadah iz ust</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A26",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>26.1.</strong> Na sliki so svetleje obarvani vsi štirje udi. Poimenujte njihovo popolno ohromitev. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>26.1.</strong> tetraplegija",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">26.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tetraplegija</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A27",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>27.1.</strong> Dveletnik v bolnišnici odklanja nego, joka, išče starše, je nezaupljiv in boječ. Kako imenujemo ta odziv? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>27.1.</strong> psihični hospitalizem",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">27.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">psihični hospitalizem</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A28",
+    "poglavje": [
+     "zdn_starostnik"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>28.1.</strong> Naštejte starostne spremembe kože (tri). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>28.1.</strong> tri od: zgubana ohlapna koža, pigmentna znamenja, manj podkožnega maščevja, tanjša in suha koža, manj dlak na običajnih mestih",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">28.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: zgubana ohlapna koža, pigmentna znamenja, manj podkožnega maščevja, tanjša in suha koža, manj dlak na običajnih mestih</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A29",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>29.1.</strong> Naštejte kontraindikacije za ročno varovanje vratne hrbtenice (tri). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>29.1.</strong> tri od: velik odklon glave od fiziološke drže, odpor proti premikanju, krč vratnih mišic, več bolečine ob premiku, nevrološki izpadi ob premiku, ogrožena dihalna pot",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">29.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: velik odklon glave od fiziološke drže, odpor proti premikanju, krč vratnih mišic, več bolečine ob premiku, nevrološki izpadi ob premiku, ogrožena dihalna pot</span></div><div class=\"rk-kom\">V teh primerih glavo stabiliziramo v položaju, v katerem jo najdemo.</div></div></div>"
+   },
+   {
+    "id": "A30",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>30.1.</strong> Predpisanih je 10 mg, v 5-ml viali je 25 mg. Koliko ml pripravite? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>30.1.</strong> 2 ml",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">30.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2 ml</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">25 mg v 5 ml je 5 mg/ml</div><div class=\"rk-kom rk-sam\">10 : 5 = 2 ml</div></div>"
+   },
+   {
+    "id": "B1",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Oteženo dihanje</strong></p><p>Pacient je sprejet v bolnišnico in oteženo diha.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Kaj opazujemo pri dihanju (tri)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Naštejte znake oteženega dihanja (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Opišite intervencije (pet). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>1.1.</strong> tri od: frekvenca, ritem, globina, motnje dihanja<br><strong>1.2.</strong> tri od: dispneja, tesnoba in tiščanje v prsih, dušenje, tahipneja, plitvo dihanje, dihanje s pomožnimi mišicami, cianoza, hipoksija, stridor<br><strong>1.3.</strong> pet od: opazujemo dihanje in SpO2; mikroklima; sedeči ali polsedeči položaj; veliko mlačne tekočine; manjši obroki; čiščenje nosu in ust, aspiracija; dihalne vaje in gibanje; pomoč pri izkašljevanju; inhalacije; kisik; VF; dokumentiranje",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: frekvenca, ritem, globina, motnje dihanja</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: dispneja, tesnoba in tiščanje v prsih, dušenje, tahipneja, plitvo dihanje, dihanje s pomožnimi mišicami, cianoza, hipoksija, stridor</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: opazujemo dihanje in SpO2; mikroklima; sedeči ali polsedeči položaj; veliko mlačne tekočine; manjši obroki; čiščenje nosu in ust, aspiracija; dihalne vaje in gibanje; pomoč pri izkašljevanju; inhalacije; kisik; VF; dokumentiranje</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B2",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Hranjenje</strong></p><p>Pacient potrebuje pomoč pri hranjenju in pitju.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Katere so posledice nepravilnega prehranjevanja (tri)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Naštejte načine enteralnega hranjenja (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Kaj ugotovimo pred hranjenjem (pet)? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> tri od: podhranjenost, kaheksija, debelost, prebavne motnje, bolezni in slabša odpornost, bolečine v trebuhu, nemir, utrujenost<br><strong>2.2.</strong> tri od: per os, po nazogastrični ali nazoduodenalni sondi, po gastrostomi, po jejunostomi<br><strong>2.3.</strong> pet od: prehranjenost in samooskrba; prehranske navade in razvade; način hranjenja; zobje in proteza; dieta in konsistenca; alergije; vid in tresenje rok; krvni sladkor pri diabetiku; ali mora biti tešč ali ima karenco; omejitev tekočine; zdravila ob obroku; motnje požiranja",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: podhranjenost, kaheksija, debelost, prebavne motnje, bolezni in slabša odpornost, bolečine v trebuhu, nemir, utrujenost</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: per os, po nazogastrični ali nazoduodenalni sondi, po gastrostomi, po jejunostomi</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: prehranjenost in samooskrba; prehranske navade in razvade; način hranjenja; zobje in proteza; dieta in konsistenca; alergije; vid in tresenje rok; krvni sladkor pri diabetiku; ali mora biti tešč ali ima karenco; omejitev tekočine; zdravila ob obroku; motnje požiranja</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B3",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Zlom reber brez premika</strong></p><p>Pacient ima zlom reber brez premika.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Katera sta značilna znaka (dva)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Katere ukrepe izvedemo (pet)? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Naštejte zaplete (tri). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> dva od: močna bolečina, ki se poveča pri dotiku, dihanju in kašlju, plitvo dihanje, dispneja, hematom<br><strong>3.2.</strong> pet od: varnost in mehanizem; začetna ocena in hitri travmatološki pregled; 112; polsedeči položaj; roko na poškodovani strani imobiliziramo s trikotno ruto; VF in opazovanje; prevoz v bolnišnico<br><strong>3.3.</strong> tri od: pnevmotoraks, hematotoraks, udarnina pljuč, poškodba jeter, ledvic ali vranice, šok",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: močna bolečina, ki se poveča pri dotiku, dihanju in kašlju, plitvo dihanje, dispneja, hematom</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: varnost in mehanizem; začetna ocena in hitri travmatološki pregled; 112; polsedeči položaj; roko na poškodovani strani imobiliziramo s trikotno ruto; VF in opazovanje; prevoz v bolnišnico</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: pnevmotoraks, hematotoraks, udarnina pljuč, poškodba jeter, ledvic ali vranice, šok</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B4",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Infuzija in flebitis</strong></p><p>Pri pacientu z infuzijo se je razvil flebitis.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Opišite intervencije pri pacientu z infuzijo (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Naštejte znake flebitisa (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Kako ukrepamo ob zapletih (dva)? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> pet od: pravila varne aplikacije; uravnavamo pretok; opazujemo vbodno mesto; menjavamo tekočino in sistem; VF in počutje; prepoznavamo zaplete; bilanca; nadzor črpalk; odstranimo kanilo, ko ni več potrebna; dokumentiramo<br><strong>4.2.</strong> tri od: bolečina nad kanilo, toplejša koža, trda zadebeljena vena, upočasnjen pretok, oteklina in rdečina<br><strong>4.3.</strong> dva od: takoj ustavimo pretok, obvestimo diplomirano medicinsko sestro ali zdravnika, dokumentiramo",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: pravila varne aplikacije; uravnavamo pretok; opazujemo vbodno mesto; menjavamo tekočino in sistem; VF in počutje; prepoznavamo zaplete; bilanca; nadzor črpalk; odstranimo kanilo, ko ni več potrebna; dokumentiramo</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: bolečina nad kanilo, toplejša koža, trda zadebeljena vena, upočasnjen pretok, oteklina in rdečina</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: takoj ustavimo pretok, obvestimo diplomirano medicinsko sestro ali zdravnika, dokumentiramo</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B5",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Možganska kap</strong></p><p>Pacient se zdravi zaradi možganske kapi.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Opišite razliko med ishemično in hemoragično kapjo. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Naštejte znake (pet). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>5.1.</strong> ishemična: zapora arterije, ki prehranjuje del možganov; hemoragična: krvavitev v možgane<br><strong>5.2.</strong> pet od: hemipareza ali hemiplegija, povešena polovica obraza, afazija, motnje pisanja in računanja, disfagija, inkontinenca, motnje zavesti, motnje vida, motnje ravnotežja, glavobol, vrtoglavica, bruhanje",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ishemična: zapora arterije, ki prehranjuje del možganov; hemoragična: krvavitev v možgane</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: hemipareza ali hemiplegija, povešena polovica obraza, afazija, motnje pisanja in računanja, disfagija, inkontinenca, motnje zavesti, motnje vida, motnje ravnotežja, glavobol, vrtoglavica, bruhanje</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B6",
+    "poglavje": [
+     "zdn_varnost",
+     "zdn_internisticna"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Lymska borelioza</strong></p><p>Gospod je po prihodu iz gozda na nadlahti opazil klopa.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Kako se prenaša lymska borelioza? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Opišite značilno spremembo na koži. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Opišite preventivne ukrepe (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.4.</strong> Opišite odstranitev klopa (dva). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> z vbodom okuženega klopa (transmisivno)<br><strong>6.2.</strong> rdečina, ki se postopno veča, na sredini bledi in dobi obliko obroča, ki se širi navzven (erythema migrans)<br><strong>6.3.</strong> tri od: izogibamo se območjem s klopi, svetla oblačila z dolgimi rokavi in hlačnicami, pokrivalo, repelenti, po vrnitvi pregledamo kožo in lasišče, se oprhamo, zamenjamo oblačila<br><strong>6.4.</strong> dva od: s pinceto ga primemo ob koži in izvlečemo, čim prej in v celoti, mesto razkužimo, opazujemo ga vsaj mesec dni",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">z vbodom okuženega klopa (transmisivno)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">rdečina, ki se postopno veča, na sredini bledi in dobi obliko obroča, ki se širi navzven (erythema migrans)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: izogibamo se območjem s klopi, svetla oblačila z dolgimi rokavi in hlačnicami, pokrivalo, repelenti, po vrnitvi pregledamo kožo in lasišče, se oprhamo, zamenjamo oblačila</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: s pinceto ga primemo ob koži in izvlečemo, čim prej in v celoti, mesto razkužimo, opazujemo ga vsaj mesec dni</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B7",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 3,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Padec porodne teže</strong></p><p>Novorojenček je star 3 dni.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Za koliko odstotkov upade porodna teža? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Naštejte vzroke (dva). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.3.</strong> Kako pri tehtanju preprečimo padec (dva)? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> za 7 do 10 %<br><strong>7.2.</strong> dva od: izločanje mekonija, izločanje urina, premajhen vnos tekočine<br><strong>7.3.</strong> dva od: otroka ves čas nadzorujemo in se ne obrnemo stran, roke držimo tik nad otrokom, počakamo, da se umiri",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">za 7 do 10 %</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: izločanje mekonija, izločanje urina, premajhen vnos tekočine</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: otroka ves čas nadzorujemo in se ne obrnemo stran, roke držimo tik nad otrokom, počakamo, da se umiri</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B8",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 3,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Vnetje srednjega ušesa</strong></p><p>Dveletni otrok ima vnetje srednjega ušesa.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Naštejte znake (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Opišite intervencije za obvladovanje bolečine. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>8.1.</strong> pet od: huda kljuvajoča bolečina, občutljivost uha na dotik, vročina, nemir, prijemanje za uho, odklanjanje hrane, nespečnost, kihanje, kašelj, vnete oči, slabši sluh, izcedek iz ušesa po predrtju bobniča<br><strong>8.2.</strong> analgetik po naročilu zdravnika in lokalno gretje ušesa",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: huda kljuvajoča bolečina, občutljivost uha na dotik, vročina, nemir, prijemanje za uho, odklanjanje hrane, nespečnost, kihanje, kašelj, vnete oči, slabši sluh, izcedek iz ušesa po predrtju bobniča</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">analgetik po naročilu zdravnika in lokalno gretje ušesa</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-poklicna_zdravstvena_nega-2020-zimski",
+  "predmet": "poklicna_zdravstvena_nega",
+  "raven": "enotna",
+  "leto": 2020,
+  "rok": "zimski",
+  "izvedba": 1,
+  "datum": "sreda, 3. februar 2021",
+  "ocenjevanje": "https://www.ric.si/mma/p203-s301-1-3-pdf/2021041113544774/?m=1618142087",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/p203-s301-1-1-pdf/2021041113544707/?m=1618142087",
+  "naslov": "Zdravstvena nega, poklicna matura, zimski rok 2020",
+  "navodilo": "100 minut, 60 točk. 1. del: 30 nalog (30 točk). 2. del: 8 strukturiranih nalog (30 točk).",
+  "vir": "Prava pola poklicne mature (zdravstvena nega, zimski rok 2020). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z opisi. Rešitve in razlage so delo Učilnica.com.",
+  "deli": {
+   "A": "1. DEL (30 nalog, 30 točk)",
+   "B": "2. DEL (8 strukturiranih nalog, 30 točk)"
+  },
+  "naloge": [
+   {
+    "id": "A1",
+    "poglavje": "zdn_zivljenjske",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je značilno za sopor?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Prebudijo ga fiziološki dražljaji, odgovarja na preprosta vprašanja.</span></li><li><span class=\"izbira-crka\">B</span><span>Globoko spi, odziva se le na močne dražljaje, ne odgovarja.</span></li><li><span class=\"izbira-crka\">C</span><span>Ne odziva se na nobene dražljaje.</span></li><li><span class=\"izbira-crka\">D</span><span>Napačno doživlja okolje, tesnoba.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Globoko spi, odziva se le na močne dražljaje, ne odgovarja.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">A je somnolenca, C koma, D delirij.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A2",
+    "poglavje": "zdn_kirurska",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako oskrbimo kolostomo, kadar je blato formirano?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Vrečko na izpust praznimo pri treh četrtinah.</span></li><li><span class=\"izbira-crka\">B</span><span>Vrečko praznimo pri dveh tretjinah.</span></li><li><span class=\"izbira-crka\">C</span><span>Zaprto vrečko menjamo, ko je polna do ene tretjine.</span></li><li><span class=\"izbira-crka\">D</span><span>Vrečko menjamo, ko je polna.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Zaprto vrečko menjamo, ko je polna do ene tretjine.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Pri formiranem blatu uporabljamo zaprte vrečke, ki jih zamenjamo, preden postanejo pretežke in odstopijo.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A3",
+    "poglavje": "zdn_varnost",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katero izolacijo izvajamo pri MRSA na koži?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Zaščitno.</span></li><li><span class=\"izbira-crka\">B</span><span>Kontaktno.</span></li><li><span class=\"izbira-crka\">C</span><span>Kapljično.</span></li><li><span class=\"izbira-crka\">D</span><span>Aerogeno.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Kontaktno.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A4",
+    "poglavje": "zdn_postopki",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "S katero preiskavo ugotavljamo krvno sliko in število trombocitov?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Koprokultura.</span></li><li><span class=\"izbira-crka\">B</span><span>Hemokultura.</span></li><li><span class=\"izbira-crka\">C</span><span>Hematest.</span></li><li><span class=\"izbira-crka\">D</span><span>Hemogram.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Hemogram.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Hematest je test na prikrito kri v blatu.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A5",
+    "poglavje": "zdn_internisticna",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera hrana je primerna pri akutni levkemiji?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Puranji zrezek v naravni omaki, kuhan ohrovt, puding.</span></li><li><span class=\"izbira-crka\">B</span><span>Svinjska pečenka, pražen krompir, paradižnikova solata.</span></li><li><span class=\"izbira-crka\">C</span><span>Kislo zelje s klobaso, presna tortica.</span></li><li><span class=\"izbira-crka\">D</span><span>Rižota z morskimi sadeži, zelena solata, sveže sadje.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Puranji zrezek v naravni omaki, kuhan ohrovt, puding.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ker je pacient dovzeten za okužbe, se izogiba surovi hrani; hrana naj bo lahka in toplotno obdelana.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A6",
+    "poglavje": "zdn_internisticna",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri cistitisu?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Veliko beljakovin, bilanca, gibanje.</span></li><li><span class=\"izbira-crka\">B</span><span>VF in diureza, drenaža, hlajenje trebuha.</span></li><li><span class=\"izbira-crka\">C</span><span>Omejimo tekočino, počitek, gretje trebuha.</span></li><li><span class=\"izbira-crka\">D</span><span>Merimo VF, opazujemo urin, ponudimo veliko tekočine.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Merimo VF, opazujemo urin, ponudimo veliko tekočine.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Veliko tekočine izplakne bakterije iz sečil.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A7",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri pacientu z noricami?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Mrzli napitki, zaščitna izolacija.</span></li><li><span class=\"izbira-crka\">B</span><span>Tekoča hrana, kopanje v kadi.</span></li><li><span class=\"izbira-crka\">C</span><span>Kašasta hrana sobne temperature, večkrat na dan prhanje z mlačno vodo, lahka mehka oblačila.</span></li><li><span class=\"izbira-crka\">D</span><span>Ledeni napitki, groba brisača, kapljična izolacija.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Kašasta hrana sobne temperature, večkrat na dan prhanje z mlačno vodo, lahka mehka oblačila.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Kopel v kadi lahko razširi okužbo mehurčkov; drgnjenje poškoduje kožo.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A8",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri dojenčku s sednostjo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Antimikotik v usta, sladek čaj.</span></li><li><span class=\"izbira-crka\">B</span><span>Umivamo kožne gube, jih dobro osušimo, namažemo z mazilom, menjavamo položaje.</span></li><li><span class=\"izbira-crka\">C</span><span>Olje na lasišče in izčešemo.</span></li><li><span class=\"izbira-crka\">D</span><span>Raztopina v usta, hladen čaj, kašasta hrana.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Umivamo kožne gube, jih dobro osušimo, namažemo z mazilom, menjavamo položaje.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">A opisuje soor, C temenico, D stomatitis.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A9",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kaj je značilno za eksplozivno bruhanje?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Hitro, nenadno vračanje večje količine vsebine.</span></li><li><span class=\"izbira-crka\">B</span><span>Bruhanje, ki ga sproži otrok sam.</span></li><li><span class=\"izbira-crka\">C</span><span>Vračanje majhnih količin po hranjenju.</span></li><li><span class=\"izbira-crka\">D</span><span>Bruhanje s predhodno slabostjo.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Hitro, nenadno vračanje večje količine vsebine.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">B je ruminacija, C regurgitacija.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A10",
+    "poglavje": "zdn_zena_otrok",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katere intervencije izvajamo pri nosečnici s preeklampsijo?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Hladni obkladki, uterotoniki.</span></li><li><span class=\"izbira-crka\">B</span><span>Živila z nizkim glikemičnim indeksom, nadzor glukoze.</span></li><li><span class=\"izbira-crka\">C</span><span>Antibiotik.</span></li><li><span class=\"izbira-crka\">D</span><span>Redno nadzira tlak, opravlja preiskave urina in krvi, pozorna je na edeme.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Redno nadzira tlak, opravlja preiskave urina in krvi, pozorna je na edeme.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Preeklampsija se kaže s hipertenzijo, proteinurijo in edemi; B velja za gestacijski diabetes.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A11",
+    "poglavje": "zdn_prva_pomoc",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kateri so znaki II. stopnje anafilaksije?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Generalizirana urtikarija, tahikardija, angioedem, stiskanje v prsih, slabost, bruhanje, bolečine v trebuhu, omotica.</span></li><li><span class=\"izbira-crka\">B</span><span>Urtikarija, bradikardija, nemir.</span></li><li><span class=\"izbira-crka\">C</span><span>Urtikarija, hipotenzija, kolaps, nezavest, cianoza.</span></li><li><span class=\"izbira-crka\">D</span><span>Hripavost, stridor, hipertenzija, bradikardija.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Generalizirana urtikarija, tahikardija, angioedem, stiskanje v prsih, slabost, bruhanje, bolečine v trebuhu, omotica.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">C opisuje III. stopnjo z anafilaktičnim šokom.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A12",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>12.1.</strong> Povežite (1 125/80 mm Hg, 2 150/90 mm Hg, 3 50 utripov/min, 4 110 utripov/min): tahikardija; normotenzija; bradikardija; hipertenzija. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>12.1.</strong> 4, 1, 3, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4, 1, 3, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A13",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>13.1.</strong> Povežite ukrep s stanjem (1 hipertermija, 2 ekspektoracija, 3 hipertenzija, 4 hipoksija): sedeči položaj, inhalacije, sputum; dvignemo vzglavje, saturacija, kisik; antipiretik, tekočina; manj soli in maščob, primerna teža. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>13.1.</strong> 2, 4, 1, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 4, 1, 3</span></div><div class=\"rk-kom\">Ekspektoracija je izkašljevanje.</div></div></div>"
+   },
+   {
+    "id": "A14",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>14.1.</strong> Povežite (1 funkcionalna, 2 med naporom, 3 prelivna, 4 popolna inkontinenca): ne pride do stranišča; pri kihanju, kašljanju; nepopolno zapiranje sfinktra zaradi poškodbe živcev; kapljanje pri zastoju v mehurju. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>14.1.</strong> 1, 2, 4, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 2, 4, 3</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A15",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>15.1.</strong> Povežite položaj (1 Fowlerjev, 2 Simsov, 3 ginekološki, 4 abdominalni preiskovalni): pregled ženskih spolnih organov; oteženo dihanje, bolezni srca; preiskave debelega črevesa; pregled trebuha. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>15.1.</strong> 3, 1, 2, 4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 1, 2, 4</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A16",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>16.1.</strong> Povežite (1 kolposkopija, 2 histeroskopija, 3 kolonoskopija, 4 gastroskopija): požiralnik, želodec, dvanajstnik; maternica; nožnica in maternični vrat; danka in debelo črevo. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>16.1.</strong> 4, 2, 1, 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4, 2, 1, 3</span></div><div class=\"rk-kom\">Hystera je maternica, kolpos nožnica.</div></div></div>"
+   },
+   {
+    "id": "A17",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>17.1.</strong> Povežite (1 arterijska hipertenzija, 2 akutni miokardni infarkt, 3 pljučnica, 4 angina pektoris): težka sapa, šumenje v ušesih, rdečica; bolečina, ki ob mirovanju in nitroglicerinu popusti; bolečina v prsih, vročina, kašelj; bolečina, ki ne mine. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>17.1.</strong> 1, 4, 3, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">17.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 4, 3, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A18",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>18.1.</strong> Povežite (1 fiziološki padec teže, 2 fiziološka anurija, 3 kazeozni verniks, 4 ikterus novorojenčka): bela sirasta snov na koži; po prvem uriniranju 24 ur ne urinira; rumena koža zaradi bilirubina; izločanje mekonija in urina ob majhnem vnosu. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>18.1.</strong> 3, 2, 4, 1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">18.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 2, 4, 1</span></div><div class=\"rk-kom\">Novorojenček v prvih dneh izgubi do 10 % porodne teže.</div></div></div>"
+   },
+   {
+    "id": "A19",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>19.1.</strong> Povežite (1 hipoglikemija, 2 vročinski krči, 3 dehidracija, 4 glomerulonefritis): vročina, obračanje oči, nehoteno izločanje, motnje zavesti; slab turgor, udrta mečava, oligurija; lakota, znojenje, tahikardija; vročina, oligurija, edemi, bledica. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>19.1.</strong> 2, 3, 1, 4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">19.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 3, 1, 4</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A20",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>20.1.</strong> Povežite (1 koitus interuptus, 2 Billingsova metoda, 3 simptotermalna metoda, 4 laktacijska amenoreja): prekinitev pred izlivom; bazalna temperatura in sluz; prolaktin med dojenjem zavira ovulacijo; opazovanje sluzi. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>20.1.</strong> 1, 3, 4, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">20.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1, 3, 4, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A21",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>21.1.</strong> Povežite (1 arterijska, 2 venska, 3 kapilarna, 4 notranja krvavitev): kri mezi, hematom; kri v telesne votline, bledica, hiter pulz; svetlo rdeča, sunkovita; temno rdeča, enakomerna. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>21.1.</strong> 3, 4, 1, 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">21.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3, 4, 1, 2</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A22",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>22.1.</strong> Razvrstite poškodovance (1 najprej): zaprti zlom nadlaktnice; zvin gležnja; poškodba glave. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>22.1.</strong> 2, 3, 1",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">22.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2, 3, 1</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A23",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>23.1.</strong> Za koliko °C je rektalna temperatura višja od aksilarne? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>23.1.</strong> od 0,5 do 0,8 °C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">23.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">od 0,5 do 0,8 °C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A24",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>24.1.</strong> Kako imenujemo bilanco, ko pacient izloči več, kot zaužije? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>24.1.</strong> negativna bilanca tekočine",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">24.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">negativna bilanca tekočine</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A25",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>25.1.</strong> Na sliki sta svetleje obarvani obe nogi. Poimenujte njuno delno ohromitev. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>25.1.</strong> parapareza",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">25.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">parapareza</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A26",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>26.1.</strong> Kaj je kserostomija? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>26.1.</strong> suha usta (zaradi motenega delovanja žlez slinavk)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">26.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">suha usta (zaradi motenega delovanja žlez slinavk)</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A27",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>27.1.</strong> Kako imenujemo sobivanje novorojenčka in matere v isti sobi? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>27.1.</strong> rooming-in",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">27.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">rooming-in</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A28",
+    "poglavje": [
+     "zdn_starostnik"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>28.1.</strong> Naštejte starostne spremembe kosti, sklepov in mišic (tri). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>28.1.</strong> tri od: krhke lomljive kosti, manj prožne, obraba hrustanca, slabše gibljivi boleči sklepi, manj mišične mase, ohlapne mišice, manjša mišična moč",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">28.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: krhke lomljive kosti, manj prožne, obraba hrustanca, slabše gibljivi boleči sklepi, manj mišične mase, ohlapne mišice, manjša mišična moč</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A29",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>29.1.</strong> Zakaj na kraju nesreče odstranimo motoristično čelado (tri)? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>29.1.</strong> tri od: ovira sprostitev dihalne poti, pregled in oskrbo, prikriva poškodbe glave, upogne vrat naprej (ni nevtralnega položaja), ovira komunikacijo, povzroča utesnjenost",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">29.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: ovira sprostitev dihalne poti, pregled in oskrbo, prikriva poškodbe glave, upogne vrat naprej (ni nevtralnega položaja), ovira komunikacijo, povzroča utesnjenost</span></div><div class=\"rk-kom\">Odstranjujeta jo dva reševalca ob stalnem varovanju vratne hrbtenice.</div></div></div>"
+   },
+   {
+    "id": "A30",
+    "poglavje": [
+     "zdn_postopki"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>30.1.</strong> Predpisanih je 200 mg, v 10-ml ampuli je 1 g. Koliko ml pripravite? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>30.1.</strong> 2 ml",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">30.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2 ml</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">1000 mg v 10 ml je 100 mg/ml</div><div class=\"rk-kom rk-sam\">200 : 100 = 2 ml</div></div>"
+   },
+   {
+    "id": "B1",
+    "poglavje": [
+     "zdn_zivljenjske",
+     "zdn_postopki"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Zdravljenje s kisikom</strong></p><p>Pacient ima zaradi težav z dihanjem predpisan kisik.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Opišite intervencije pri aplikaciji kisika (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Kako skrbimo za mikroklimo (štiri)? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>1.1.</strong> pet od: pravilen pripomoček glede na koncentracijo in pretok; pravilna aplikacija; nadzor sistema in vira; vlaženje kisika in menjava vlažilca; dnevno čiščenje maske, menjava nosnega katetra; preprečevanje razjed na nosu in za uhlji; opazovanje, SpO2 in VF; čiščenje dihalnih poti; dvignjeno vzglavje; vlaženje ustne sluznice; hidracija; mikroklima; dokumentiranje<br><strong>1.2.</strong> štiri od: redno zračenje brez prepiha, 20 do 22 °C, vlaga 50 do 60 %, vlažilec zraka, pri astmi odstranimo alergene (cvetje, preproge, perje), ne dvigujemo prahu, čiščenje z vlažno krpo",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: pravilen pripomoček glede na koncentracijo in pretok; pravilna aplikacija; nadzor sistema in vira; vlaženje kisika in menjava vlažilca; dnevno čiščenje maske, menjava nosnega katetra; preprečevanje razjed na nosu in za uhlji; opazovanje, SpO2 in VF; čiščenje dihalnih poti; dvignjeno vzglavje; vlaženje ustne sluznice; hidracija; mikroklima; dokumentiranje</span></div><div class=\"rk-kom\">Kisik izsušuje sluznice, zato ga vlažimo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">štiri od: redno zračenje brez prepiha, 20 do 22 °C, vlaga 50 do 60 %, vlažilec zraka, pri astmi odstranimo alergene (cvetje, preproge, perje), ne dvigujemo prahu, čiščenje z vlažno krpo</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B2",
+    "poglavje": [
+     "zdn_zivljenjske"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Pomoč pri hranjenju</strong></p><p>Pacient potrebuje pomoč pri hranjenju in pitju.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Kaj opazujemo med hranjenjem (pet)? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Po čem prepoznamo motnje požiranja (štiri)? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> pet od: koliko in kaj poje, ali dovolj pije, apetit, težave z grizenjem in žvečenjem, okus, odklanjanje ali bruhanje, razpoloženje, motnje požiranja, prebavne težave, počutje, sitost in žeja, položaj<br><strong>2.2.</strong> štiri od: zaletavanje, slinjenje, zastajanje in iztekanje hrane iz ust, boleče požiranje, kašelj, dušenje, zavračanje hrane in pijače",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: koliko in kaj poje, ali dovolj pije, apetit, težave z grizenjem in žvečenjem, okus, odklanjanje ali bruhanje, razpoloženje, motnje požiranja, prebavne težave, počutje, sitost in žeja, položaj</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">štiri od: zaletavanje, slinjenje, zastajanje in iztekanje hrane iz ust, boleče požiranje, kašelj, dušenje, zavračanje hrane in pijače</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B3",
+    "poglavje": [
+     "zdn_prva_pomoc"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Nestabilni prsni koš</strong></p><p>Pacient ima zlom treh zaporednih reber na več mestih.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Naštejte znake nestabilnega prsnega koša (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Katere ukrepe izvedemo (pet)? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>3.1.</strong> pet od: močna bolečina, ki se poveča pri dihanju in kašljanju, plitvo dihanje, dispneja, cianoza, paradoksno gibanje prsnega koša, krepitacije, nizka SpO2, hematom<br><strong>3.2.</strong> pet od: varnost in mehanizem; začetna ocena in hitri travmatološki pregled; prosta dihalna pot; 112; kisik; polsedeči položaj; stabilizacija prsnega koša s povojem, ki ni pretesen; zdravila po naročilu; monitoring in VF; hiter prevoz",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: močna bolečina, ki se poveča pri dihanju in kašljanju, plitvo dihanje, dispneja, cianoza, paradoksno gibanje prsnega koša, krepitacije, nizka SpO2, hematom</span></div><div class=\"rk-kom\">Pri paradoksnem dihanju se zlomljeni del ob vdihu ugrezne namesto dvigne.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: varnost in mehanizem; začetna ocena in hitri travmatološki pregled; prosta dihalna pot; 112; kisik; polsedeči položaj; stabilizacija prsnega koša s povojem, ki ni pretesen; zdravila po naročilu; monitoring in VF; hiter prevoz</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B4",
+    "poglavje": [
+     "zdn_internisticna",
+     "zdn_postopki"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Inzulin s peresnikom</strong></p><p>Pacient z diabetesom se zdravi z inzulinom.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Kako shranjujemo inzulinski peresnik (tri)? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Opišite pripravo pacienta (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Pri kateri vrednosti sladkorja inzulina ne damo in se posvetujemo z zdravnikom? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Koliko enot iztisnemo iz peresnika pred aplikacijo? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> tri od: peresnik v uporabi pri sobni temperaturi; ne na soncu ali ob grelcu; iz hladilnika ga vzamemo dovolj zgodaj, da se segreje; nikoli ne shranjujemo z nameščeno iglo; neodprte peresnike v hladilniku; en peresnik za enega pacienta<br><strong>4.2.</strong> tri od: identiteta, seznanimo ga s postopkom, izmerimo sladkor, določimo mesto vboda, zasebnost, razgalimo mesto, razkužimo in počakamo, da se posuši<br><strong>4.3.</strong> pod 4 mmol/l<br><strong>4.4.</strong> 2 i. e.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: peresnik v uporabi pri sobni temperaturi; ne na soncu ali ob grelcu; iz hladilnika ga vzamemo dovolj zgodaj, da se segreje; nikoli ne shranjujemo z nameščeno iglo; neodprte peresnike v hladilniku; en peresnik za enega pacienta</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: identiteta, seznanimo ga s postopkom, izmerimo sladkor, določimo mesto vboda, zasebnost, razgalimo mesto, razkužimo in počakamo, da se posuši</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pod 4 mmol/l</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2 i. e.</span></div><div class=\"rk-kom\">Tako preverimo pretok in odstranimo zrak iz igle.</div></div></div>"
+   },
+   {
+    "id": "B5",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Možganska kap</strong></p><p>Pacient se zdravi zaradi možganske kapi.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> S katere strani pristopimo pri gibanju in legi? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> S katere strani ga hranimo? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Opišite intervencije pri komunikaciji (štiri). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>5.1.</strong> z ohromele strani<br><strong>5.2.</strong> z zdrave strani<br><strong>5.3.</strong> štiri od: ocenimo sluh, vid, razumevanje in pisanje; vzamemo si čas; govorimo počasi, razločno, potrpežljivo, z normalno glasnostjo; kratki stavki; po potrebi ponovimo; očesni stik; usklajena besedna in nebesedna komunikacija; naenkrat govori ena oseba; vprašanja z več možnimi odgovori; govorne vaje z logopedom; opazujemo neverbalno komunikacijo; spodbujamo in pohvalimo napredek",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">z ohromele strani</span></div><div class=\"rk-kom\">Tako spodbujamo ohromelo stran k dejavnosti.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">z zdrave strani</span></div><div class=\"rk-kom\">Hrana bi se na ohromeli strani zadrževala v ustih in pacient bi se lahko zaletel.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">štiri od: ocenimo sluh, vid, razumevanje in pisanje; vzamemo si čas; govorimo počasi, razločno, potrpežljivo, z normalno glasnostjo; kratki stavki; po potrebi ponovimo; očesni stik; usklajena besedna in nebesedna komunikacija; naenkrat govori ena oseba; vprašanja z več možnimi odgovori; govorne vaje z logopedom; opazujemo neverbalno komunikacijo; spodbujamo in pohvalimo napredek</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B6",
+    "poglavje": [
+     "zdn_internisticna"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Klopni meningoencefalitis</strong></p><p>Gospa je po sprehodu v naravi na telesu opazila klopa.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Naštejte znake (pet). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Opišite intervencije pri spanju in počitku (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Opišite intervencije pri dihanju in krvnem obtoku (tri). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> pet od: slabo počutje, glavobol, fotofobija, vročina nad 39 °C, bolečine v mišicah, slabost, bruhanje, tremor, slaba zbranost, zaspanost, vrtoglavica, motnje govora in vedenja, krči, motnje zavesti, pareze, otrdel vrat<br><strong>6.2.</strong> tri od: počitek, mirno okolje, zatemnimo prostor pri fotofobiji, posteljna ograjica, menjava perila, mikroklima, zdravila, opazovanje<br><strong>6.3.</strong> tri od: merimo dihanje, SpO2, pulz in tlak, zračenje in mikroklima, proste dihalne poti, zdravila, dokumentiranje",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: slabo počutje, glavobol, fotofobija, vročina nad 39 °C, bolečine v mišicah, slabost, bruhanje, tremor, slaba zbranost, zaspanost, vrtoglavica, motnje govora in vedenja, krči, motnje zavesti, pareze, otrdel vrat</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: počitek, mirno okolje, zatemnimo prostor pri fotofobiji, posteljna ograjica, menjava perila, mikroklima, zdravila, opazovanje</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: merimo dihanje, SpO2, pulz in tlak, zračenje in mikroklima, proste dihalne poti, zdravila, dokumentiranje</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B7",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 3,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Nevarnosti za predšolskega otroka</strong></p><p>Predšolski otrok je star 4 leta.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Naštejte nevarnosti iz okolja (štiri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Opišite ukrepe za preprečevanje (pet). <em>(2 točki)</em></p>",
+    "rezultat": "<strong>7.1.</strong> štiri od: padci, zadušitev s tujkom, zastrupitev, opekline, elektrika, ostri predmeti, utopitev, prometne nesreče, piki in ugrizi, podhladitev, nasilje, okužbe<br><strong>7.2.</strong> pet od: stalni nadzor; poučimo ga o nevarnostih; odstranimo ostre predmete, kemikalije in drobne dele; zaščitimo vtičnice; zavarujemo stopnišča; nadzor ob vodi; posteljna ograjica; zaščita pred soncem; avtosedež in pas; čelada pri kolesu in skiroju; luči; preprečevanje okužb",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">štiri od: padci, zadušitev s tujkom, zastrupitev, opekline, elektrika, ostri predmeti, utopitev, prometne nesreče, piki in ugrizi, podhladitev, nasilje, okužbe</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pet od: stalni nadzor; poučimo ga o nevarnostih; odstranimo ostre predmete, kemikalije in drobne dele; zaščitimo vtičnice; zavarujemo stopnišča; nadzor ob vodi; posteljna ograjica; zaščita pred soncem; avtosedež in pas; čelada pri kolesu in skiroju; luči; preprečevanje okužb</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B8",
+    "poglavje": [
+     "zdn_zena_otrok"
+    ],
+    "tocke": 3,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Bronhialna astma pri otroku</strong></p><p>Šestletni otrok ima bronhialno astmo.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Naštejte vzroke astme (tri). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Opišite intervencije pri prehranjevanju in pitju (dve). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.3.</strong> Opišite intervencije pri učenju in skrbi za zdravje (dve). <em>(1 točka)</em></p>",
+    "rezultat": "<strong>8.1.</strong> tri od: okužbe dihal, alergeni, tobačni dim in smog, kronično vnetje nosu in obnosnih votlin, napor, hladen zrak in vreme, močni vonji, dednost<br><strong>8.2.</strong> dve od: dovolj tekočine, več manjših lahkih obrokov, brez alergenih živil, nadzor teže, dokumentiranje<br><strong>8.3.</strong> dve od: izogibanje sprožilcem, prepoznavanje zgodnjih znakov poslabšanja, uporaba merilnika pretoka izdihanega zraka, pravilno jemanje zdravil, šola za astmatike",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: okužbe dihal, alergeni, tobačni dim in smog, kronično vnetje nosu in obnosnih votlin, napor, hladen zrak in vreme, močni vonji, dednost</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dve od: dovolj tekočine, več manjših lahkih obrokov, brez alergenih živil, nadzor teže, dokumentiranje</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dve od: izogibanje sprožilcem, prepoznavanje zgodnjih znakov poslabšanja, uporaba merilnika pretoka izdihanega zraka, pravilno jemanje zdravil, šola za astmatike</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
  }
 ]
