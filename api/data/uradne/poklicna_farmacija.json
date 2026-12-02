@@ -1,5 +1,279 @@
 [
  {
+  "id": "ric-poklicna_farmacija-2026-spomladanski",
+  "predmet": "poklicna_farmacija",
+  "raven": "enotna",
+  "leto": 2026,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "torek, 9. junij 2026",
+  "ocenjevanje": "https://www.ric.si/mma/P261-F401-1-2.pdf/2026100609045843/?m=1791270298",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/P261-F401-1-1.pdf/2026100609045836/?m=1791270298",
+  "naslov": "Farmacija, poklicna matura, spomladanski rok 2026",
+  "navodilo": "120 minut, 70 točk. 1. del: 19 nalog (30 točk). 2. del: 7 strukturiranih nalog (40 točk).",
+  "vir": "Prava pola poklicne mature (farmacija, spomladanski rok 2026). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z opisi. Rešitve in razlage so delo Učilnica.com.",
+  "deli": {
+   "A": "1. DEL (19 nalog, 30 točk)",
+   "B": "2. DEL (7 strukturiranih nalog, 40 točk)"
+  },
+  "naloge": [
+   {
+    "id": "A1",
+    "poglavje": "far_otc_koza_drugo",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera učinkovina nima antiseptičnega učinka?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Lidokain.</span></li><li><span class=\"izbira-crka\">B</span><span>Vodikov peroksid.</span></li><li><span class=\"izbira-crka\">C</span><span>Povidon jod.</span></li><li><span class=\"izbira-crka\">D</span><span>Klorheksidin.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Lidokain.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Lidokain je lokalni anestetik: omrtviči, ne uničuje mikrobov. Vodikov peroksid, povidon jod in klorheksidin so antiseptiki.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A2",
+    "poglavje": "far_rastlinske_droge",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Pri kateri zdravstveni težavi uporabljamo korenino ginsenga?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Pri blagi depresiji.</span></li><li><span class=\"izbira-crka\">B</span><span>Ob nemiru in napetosti.</span></li><li><span class=\"izbira-crka\">C</span><span>Pri potovalni bolezni.</span></li><li><span class=\"izbira-crka\">D</span><span>Pri utrujenosti in izčrpanosti.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Pri utrujenosti in izčrpanosti.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Ginseng je adaptogen: krepi odpornost in zmogljivost ob utrujenosti in izčrpanosti.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A3",
+    "poglavje": "far_otc_prebavila_dihala",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Pri kateri zdravstveni težavi uporabljamo butamirat?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Pri vnetju želodčne sluznice.</span></li><li><span class=\"izbira-crka\">B</span><span>Pri hemoroidih.</span></li><li><span class=\"izbira-crka\">C</span><span>Pri suhem kašlju.</span></li><li><span class=\"izbira-crka\">D</span><span>Pri vnetju nosne sluznice.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Pri suhem kašlju.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Butamirat je antitusik, zavira refleks kašlja, zato ga uporabljamo pri suhem, dražečem kašlju.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A4",
+    "poglavje": "far_rastlinske_droge",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Skorja hrasta vsebuje<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>eterična olja.</span></li><li><span class=\"izbira-crka\">B</span><span>flavonoide.</span></li><li><span class=\"izbira-crka\">C</span><span>čreslovine.</span></li><li><span class=\"izbira-crka\">D</span><span>grenčine.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; čreslovine.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Hrastova skorja je bogata s čreslovinami (tanini), ki delujejo adstringentno.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A5",
+    "poglavje": "far_racunstvo",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Koncentracija NaCl v fiziološki raztopini je<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>0,9 mol/L.</span></li><li><span class=\"izbira-crka\">B</span><span>9,0 mol/L.</span></li><li><span class=\"izbira-crka\">C</span><span>0,9 %.</span></li><li><span class=\"izbira-crka\">D</span><span>9,0 %.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; 0,9 %.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Fiziološka raztopina vsebuje 0,9 g NaCl v 100 mL (približno 0,15 mol/L), kar je izotonično s krvno plazmo.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A6",
+    "poglavje": "far_otc_prebavila_dihala",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera učinkovina se uporablja pri istih težavah kot eterično olje navadne kumine?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Natrijev hidrogenkarbonat.</span></li><li><span class=\"izbira-crka\">B</span><span>Aktivno oglje.</span></li><li><span class=\"izbira-crka\">C</span><span>Cinkov oksid.</span></li><li><span class=\"izbira-crka\">D</span><span>Povidon jod.</span></li></ol>",
+    "rezultat": "<strong>B</strong> &nbsp; Aktivno oglje.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Kuminovo olje je karminativ (napenjanje, vetrovi); aktivno oglje prav tako veže pline in snovi v črevesju.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A7",
+    "poglavje": "far_otc_koza_drugo",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako deluje antihipertenziv?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Zniža zvišan krvni tlak.</span></li><li><span class=\"izbira-crka\">B</span><span>Preprečuje slabost in bruhanje.</span></li><li><span class=\"izbira-crka\">C</span><span>Zdravi motnje srčnega ritma.</span></li><li><span class=\"izbira-crka\">D</span><span>Zmanjša občutek bolečine.</span></li></ol>",
+    "rezultat": "<strong>A</strong> &nbsp; Zniža zvišan krvni tlak.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Hipertenzija je zvišan krvni tlak, antihipertenzivi ga znižajo. Proti slabosti delujejo antiemetiki, proti motnjam ritma antiaritmiki.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A8",
+    "poglavje": "far_rastlinske_droge",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Kako s strokovnim izrazom imenujemo delovanje učinkovine, ki povečuje znojenje?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Holagog.</span></li><li><span class=\"izbira-crka\">B</span><span>Dekongestiv.</span></li><li><span class=\"izbira-crka\">C</span><span>Emoliens.</span></li><li><span class=\"izbira-crka\">D</span><span>Diaforetik.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Diaforetik.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Diaforetik (npr. lipov cvet) poveča znojenje. Holagog pospeši izločanje žolča, dekongestiv zmanjša oteklino sluznice, emoliens mehča kožo.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A9",
+    "poglavje": "far_otc_koza_drugo",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katero bolezen zdravimo z diuretiki?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Revmatična obolenja.</span></li><li><span class=\"izbira-crka\">B</span><span>Vnetje kože.</span></li><li><span class=\"izbira-crka\">C</span><span>Krče v prebavilih.</span></li><li><span class=\"izbira-crka\">D</span><span>Vnetje sečil.</span></li></ol>",
+    "rezultat": "<strong>D</strong> &nbsp; Vnetje sečil.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Diuretiki povečajo izločanje seča in s tem spiranje sečil pri vnetjih.</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A10",
+    "poglavje": "far_rastlinske_droge",
+    "tocke": 1,
+    "tip": "izbirna",
+    "besedilo": "Katera rastlinska droga deluje odvajalno?<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Korenina rumenega svišča.</span></li><li><span class=\"izbira-crka\">B</span><span>Skorja hrasta.</span></li><li><span class=\"izbira-crka\">C</span><span>Skorja navadne krhlike.</span></li><li><span class=\"izbira-crka\">D</span><span>Korenina navadnega gladeža.</span></li></ol>",
+    "rezultat": "<strong>C</strong> &nbsp; Skorja navadne krhlike.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-kom rk-sam\">Krhlikova skorja vsebuje antrakinone, ki spodbujajo peristaltiko debelega črevesa. Svišč je grenčina, hrast adstringent (zapira).</div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "A11",
+    "poglavje": [
+     "far_otc_koza_drugo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>11.1.</strong> Povežite učinkovino ali rastlinsko drogo z učinkom (1 antidepresiv, 2 ekspektorans, 3 adstringent, 4 antimikotik): bizmutov subgalat, zel šentjanževke, ciklopiroks, list navadnega bršljana. <em>(4 točke)</em></p>",
+    "rezultat": "<strong>11.1.</strong> bizmutov subgalat 3, zel šentjanževke 1, ciklopiroks 4, list bršljana 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">bizmutov subgalat 3, zel šentjanževke 1, ciklopiroks 4, list bršljana 2</span></div><div class=\"rk-kom\">Bizmutove soli strjujejo beljakovine površine (adstringent), šentjanževka deluje pri blagi depresiji, ciklopiroks proti glivam, bršljan razredči sluz (ekspektorans). Za vsak par 1 točka.</div></div></div>"
+   },
+   {
+    "id": "A12",
+    "poglavje": [
+     "far_otc_prebavila_dihala"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>12.1.</strong> Povežite zdravstveno težavo z učinkovino za samozdravljenje (1 diosmin, 2 simetikon, 3 pantoprazol, 4 klotrimazol): vetrovi, vensko popuščanje, glivična okužba kože, gastroezofagealna refluksna bolezen. <em>(4 točke)</em></p>",
+    "rezultat": "<strong>12.1.</strong> vetrovi 2, vensko popuščanje 1, glivična okužba kože 4, refluksna bolezen 3",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">vetrovi 2, vensko popuščanje 1, glivična okužba kože 4, refluksna bolezen 3</span></div><div class=\"rk-kom\">Simetikon razbija mehurčke plina, diosmin krepi vensko steno, klotrimazol je antimikotik, pantoprazol zavira protonsko črpalko in zmanjša nastajanje kisline.</div></div></div>"
+   },
+   {
+    "id": "A13",
+    "poglavje": [
+     "far_rastlinske_droge"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>13.1.</strong> Povežite rastlinsko drogo z indikacijo: zel njivske preslice, korenika grozdnate svetilke, eterično olje melalevke, seme divjega kostanja. Indikacije: 1 navali vročine, hitro bitje srca, nespečnost, motnje razpoloženja; 2 razširjene vene, težke noge, otekanje; 3 pekoče odvajanje majhnih količin motnega seča, bolečine v spodnjem delu trebuha; 4 luščenje kože med prsti in na podplatih, razpoke, mehurčki. <em>(4 točke)</em></p>",
+    "rezultat": "<strong>13.1.</strong> preslica 3, grozdnata svetilka 1, melalevka 4, divji kostanj 2",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">preslica 3, grozdnata svetilka 1, melalevka 4, divji kostanj 2</span></div><div class=\"rk-kom\">Preslica je diuretik (vnetje sečil), grozdnata svetilka pomaga pri težavah v menopavzi, olje melalevke (čajevca) deluje protiglivično (atletsko stopalo), divji kostanj (escin) pri venskem popuščanju.</div></div></div>"
+   },
+   {
+    "id": "A14",
+    "poglavje": [
+     "far_otc_prebavila_dihala"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>14.1.</strong> V katero skupino zdravil glede na mehanizem delovanja sodi zdravilo s cetirizinom? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>14.1.</strong> antihistaminiki (H₁-antihistaminiki, antagonisti histamina)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">antihistaminiki (H₁-antihistaminiki, antagonisti histamina)</span></div><div class=\"rk-kom\">Cetirizin zasede receptorje H₁, zato histamin ne povzroči alergijskih simptomov.</div></div></div>"
+   },
+   {
+    "id": "A15",
+    "poglavje": [
+     "far_rastlinske_droge"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>15.1.</strong> Katero rastlinsko drogo svetujemo bolniku z blago demenco? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>15.1.</strong> list ginka",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">list ginka</span></div><div class=\"rk-kom\">Napisana mora biti droga (list), ne samo rastlina. Ginko izboljša prekrvavitev možganov.</div></div></div>"
+   },
+   {
+    "id": "A16",
+    "poglavje": [
+     "far_otc_prebavila_dihala"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>16.1.</strong> Katero učinkovino z analgetičnim učinkom svetujemo bolniku z gastritisom? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>16.1.</strong> paracetamol",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">paracetamol</span></div><div class=\"rk-kom\">Nesteroidni antirevmatiki (ibuprofen, acetilsalicilna kislina) dražijo želodčno sluznico, paracetamol je ne.</div></div></div>"
+   },
+   {
+    "id": "A17",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>17.1.</strong> Zdravilo za akutno hemoroidalno bolezen se uporablja sedem dni: prve štiri dni po dve tableti trikrat na dan, naslednje tri dni po dve tableti dvakrat na dan. Na voljo so škatle s po 30, 36, 60, 120 in 180 tabletami. Katero pakiranje bi izdali? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>17.1.</strong> škatlo s 36 tabletami",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">17.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">škatlo s 36 tabletami</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">4 · 3 · 2 = 24 tablet in 3 · 2 · 2 = 12 tablet, skupaj 36 tablet</div><div class=\"rk-kom rk-sam\">Pot do rezultata mora biti predstavljena.</div></div>"
+   },
+   {
+    "id": "A18",
+    "poglavje": [
+     "far_otc_koza_drugo"
+    ],
+    "tocke": 2,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>18.1.</strong> Napišite dva primera, ko se mora bolnik z benigno hiperplazijo prostate posvetovati z zdravnikom. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>18.1.</strong> dva od: kri v urinu, nezmožnost uriniranja, težave se pojavijo prvič, težave se stopnjujejo, močna bolečina",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">18.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: kri v urinu, nezmožnost uriniranja, težave se pojavijo prvič, težave se stopnjujejo, močna bolečina</span></div><div class=\"rk-kom\">Splošni simptomi hiperplazije (pogosto nočno uriniranje, šibek curek) se ne priznajo. Za vsak primer 1 točka.</div></div></div>"
+   },
+   {
+    "id": "A19",
+    "poglavje": [
+     "far_otc_koza_drugo"
+    ],
+    "tocke": 2,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>19.1.</strong> Razložite pojem keratolitik. Napišite eno zdravstveno težavo, pri kateri uporabljamo keratolitike. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>19.1.</strong> Keratolitik je snov, ki lušči poroženele plasti kože; uporabljamo ga npr. pri zadebeljeni koži, aknah, kurjih očesih ali luskavici.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">19.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Keratolitik je snov, ki lušči poroženele plasti kože; uporabljamo ga npr. pri zadebeljeni koži, aknah, kurjih očesih ali luskavici.</span></div><div class=\"rk-kom\">Primer: salicilna kislina, sečnina v višji koncentraciji. 1 točka za razlago, 1 za indikacijo.</div></div></div>"
+   },
+   {
+    "id": "B1",
+    "poglavje": [
+     "far_rastlinske_droge",
+     "far_otc_prebavila_dihala"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Prehlad</strong></p><p>Bolnik ima znake prehlada: nekoliko povišano telesno temperaturo, voden izcedek iz nosu, bolečine v žrelu in suh kašelj.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Katero rastlinsko drogo svetujemo pri izcedku iz nosu? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Kako deluje? Učinek poimenujte s strokovnim izrazom in ga razložite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Naštejte tri rastlinske droge, ki lajšajo suh kašelj. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>1.4.</strong> Kako delujejo? Učinek poimenujte s strokovnim izrazom in ga razložite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.5.</strong> Na kratko opišite, kako bi iz teh drog pripravili zdravilni čaj. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.6.</strong> Na kaj morate opozoriti bolnika, ki uživa ta čaj? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>1.1.</strong> eterično olje poprove mete<br><strong>1.2.</strong> dekongestiv: oži žile v nosni sluznici, zmanjša izcedek in oteklino ter olajša dihanje skozi nos<br><strong>1.3.</strong> tri od: steljka islandskega lišaja, cvet lipe, korenina navadnega sleza, cvet gozdnega slezenovca, list slezenovca, list ozkolistnega trpotca<br><strong>1.4.</strong> antitusik (blaži suh kašelj) oziroma emoliens: sluz prekrije sluznico in jo varuje pred draženjem<br><strong>1.5.</strong> macerat (prelivek): drogo prelijemo s hladno vodo in pustimo stati nekaj časa<br><strong>1.6.</strong> Sluzi lahko zakasnijo absorpcijo zdravil, zato naj čaj pije vsaj pol ure do ure pred ali po zdravilih (ali: ne pije in je takoj po čaju; čaja ne pripravlja z vročo vodo).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">eterično olje poprove mete</span></div><div class=\"rk-kom\">Napisana mora biti droga, ne rastlina.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dekongestiv: oži žile v nosni sluznici, zmanjša izcedek in oteklino ter olajša dihanje skozi nos</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: steljka islandskega lišaja, cvet lipe, korenina navadnega sleza, cvet gozdnega slezenovca, list slezenovca, list ozkolistnega trpotca</span></div><div class=\"rk-kom\">Vse vsebujejo sluzi. Pri trpotcu mora biti navedeno »ozkolistni«; če kandidat napiše rastline namesto drog, dobi 1 točko.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">antitusik (blaži suh kašelj) oziroma emoliens: sluz prekrije sluznico in jo varuje pred draženjem</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">macerat (prelivek): drogo prelijemo s hladno vodo in pustimo stati nekaj časa</span></div><div class=\"rk-kom\">Sluzi bi vroča voda razgradila, zato jih ne kuhamo. Samo izraz »macerat« ne zadošča.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Sluzi lahko zakasnijo absorpcijo zdravil, zato naj čaj pije vsaj pol ure do ure pred ali po zdravilih (ali: ne pije in je takoj po čaju; čaja ne pripravlja z vročo vodo).</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B2",
+    "poglavje": [
+     "far_otc_prebavila_dihala"
+    ],
+    "tocke": 8,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Antacidi pri refluksni bolezni</strong></p><p>Zdravilo pri gastroezofagealni refluksni bolezni vsebuje aluminijev hidroksid, magnezijev karbonat in magnezijev hidroksid.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Naštejte tri simptome ali znake te bolezni. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Napišite formule vseh zdravilnih učinkovin. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Opišite mehanizem delovanja teh učinkovin. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.4.</strong> Pojasnite, zakaj je smiselno kombinirati te učinkovine. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> tri od: zgaga (pekoč občutek za prsnico), vračanje kisline v požiralnik, spahovanje kisline, neprijeten okus v ustih, slab zadah, bolečina v zgornjem delu trebuha, kašelj, boleče žrelo<br><strong>2.2.</strong> Al(OH)₃, MgCO₃, Mg(OH)₂<br><strong>2.3.</strong> Nevtralizirajo odvečno želodčno kislino.<br><strong>2.4.</strong> Magnezijeve soli delujejo odvajalno, aluminijeve zapirajo, zato se neželeni učinki na prebavo izničijo; magnezijeve soli delujejo hitro, aluminijeve počasneje in dalj časa, zato je učinek hiter in dolg.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">tri od: zgaga (pekoč občutek za prsnico), vračanje kisline v požiralnik, spahovanje kisline, neprijeten okus v ustih, slab zadah, bolečina v zgornjem delu trebuha, kašelj, boleče žrelo</span></div><div class=\"rk-kom\">Za tri pravilne 2 točki, za dva 1 točka.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Al(OH)₃, MgCO₃, Mg(OH)₂</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Nevtralizirajo odvečno želodčno kislino.</span></div><div class=\"rk-kom\">Npr. Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Magnezijeve soli delujejo odvajalno, aluminijeve zapirajo, zato se neželeni učinki na prebavo izničijo; magnezijeve soli delujejo hitro, aluminijeve počasneje in dalj časa, zato je učinek hiter in dolg.</span></div><div class=\"rk-kom\">Za navedbo razloga brez pojasnila 1 točka.</div></div></div>"
+   },
+   {
+    "id": "B3",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 6,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Mazilo s kafro</strong></p><p>S pomočjo mazila triturata želimo izdelati mazilo s kafro.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Koliko gramov kafre in koliko belega vazelina potrebujemo za 250,0 g 10-% mazila triturata? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Izračunajte količine sestavin za recepturo, kafro nadomestite z 10-% triturom v belem vazelinu: Rp./ Kafra 5,0; Eterično olje evkalipta 5,0; Lanolin 40,0; Beli vazelin 50,0; M. f. ung.; D. Sc. No. II (Duo). <em>(4 točke)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 25,0 g kafre in 225,0 g belega vazelina<br><strong>3.2.</strong> 100,0 g triturata, 10,0 g eteričnega olja evkalipta, 80,0 g lanolina in 10,0 g belega vazelina",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">25,0 g kafre in 225,0 g belega vazelina</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">kafra: 250,0 · 0,10 = 25,0 g; vazelin: 250,0 − 25,0 = 225,0 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">100,0 g triturata, 10,0 g eteričnega olja evkalipta, 80,0 g lanolina in 10,0 g belega vazelina</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">No. II: izdelamo dva lončka, torej 10,0 g kafre, 10,0 g olja, 80,0 g lanolina, 100,0 g vazelina.</div><div class=\"rk-kom rk-sam\">10,0 g kafre je v 10,0 : 0,10 = 100,0 g triturata, ki prinese 90,0 g vazelina; vazelina dodamo še 100,0 − 90,0 = 10,0 g.</div><div class=\"rk-kom rk-sam\">Pravilen izračun za en lonček (50 g; 5,0 g; 40,0 g; 5,0 g) prinese 2 točki.</div></div>"
+   },
+   {
+    "id": "B4",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Etanol za tinkturo</strong></p><p>Potrebujemo 300 mL 60,0-% (V/V) etanola, ki ga pripravimo iz 96,0-% (V/V) etanola in prečiščene vode.</p><p><table class=\"mn-tabela\"><tr><th>% (V/V) etanol</th><th>% (m/m) etanol</th><th>gostota (kg/m³)</th></tr><tr><td>96,0</td><td>93,84</td><td>807,42</td></tr><tr><td>60,0</td><td>52,09</td><td>909,11</td></tr></table></p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Koliko gramov 60-% (V/V) etanola moramo pripraviti? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Koliko gramov koncentriranega etanola in koliko gramov vode potrebujemo? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Koliko mililitrov je 151,39 g 96-% (V/V) etanola? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> 272,73 g<br><strong>4.2.</strong> 151,39 g 96-% etanola in 121,34 g vode<br><strong>4.3.</strong> 187,50 mL",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">272,73 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">300 mL · 0,90911 g/mL = 272,73 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">151,39 g 96-% etanola in 121,34 g vode</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">čisti etanol: 272,73 · 0,5209 = 142,07 g; 96-% etanol: 142,07 : 0,9384 = 151,39 g</div><div class=\"rk-kom rk-sam\">voda: 272,73 − 151,39 = 121,34 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">187,50 mL</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">V = 151,39 g : 0,80742 g/mL = 187,50 mL</div></div>"
+   },
+   {
+    "id": "B5",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Svečke s paracetamolom</strong></p><p>Svečke izdelujemo z vlivanjem. Eksperimentalno smo določili, da 100 g paracetamola izpodrine 74 g trde masti.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Izračunajte faktor izpodrivanja za paracetamol. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Rp./ Paracetamolum 0,120; Adeps solidus q.s.; M.f.supp.; D. tal. dos. No XX. Pri vlivanju izgubimo 5 % mase, masa prazne svečke je 2,2 g. Izračunajte količino učinkovine in podlage. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>5.1.</strong> 0,74<br><strong>5.2.</strong> 2,52 g paracetamola in 44,34 g trde masti",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0,74</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">f = 74 g : 100 g = 0,74 (1 g učinkovine izpodrine 0,74 g podlage)</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2,52 g paracetamola in 44,34 g trde masti</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">brez izgub: paracetamol 20 · 0,120 = 2,40 g; trda mast 20 · 2,2 − 2,40 · 0,74 = 44,00 − 1,78 = 42,22 g</div><div class=\"rk-kom rk-sam\">z 5 % izgub vse pomnožimo z 1,05: 2,52 g paracetamola in 44,34 g trde masti</div><div class=\"rk-kom rk-sam\">Za izračun brez izgub dobi kandidat 1 točko.</div></div>"
+   },
+   {
+    "id": "B6",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Razredčena klorovodikova kislina</strong></p><p>Razredčena HCl mora po farmakopeji vsebovati od 9,5 do 10,5 % HCl. 6,04 g raztopine razredčimo s 30 mL vode in titriramo z 1 M NaOH (f = 1,0045) ob metil rdečem; porabimo 15,34 mL.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Zapišite reakcijo, ki poteče med titracijo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Izračunajte masni odstotek HCl v vzorcu. <em>(3 točke)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Ali vzorec ustreza farmakopeji? Utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> HCl + NaOH → NaCl + H₂O<br><strong>6.2.</strong> 9,30 %<br><strong>6.3.</strong> Ne, vsebuje 9,30 % HCl, spodnja meja pa je 9,50 %.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">HCl + NaOH → NaCl + H₂O</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">9,30 %</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">n(HCl) = 15,34 mL · 1 M · 1,0045 = 15,41 mmol = 0,01541 mol</div><div class=\"rk-kom rk-sam\">m(HCl) = 0,01541 mol · 36,46 g/mol = 0,56178 g</div><div class=\"rk-kom rk-sam\">w = 0,56178 : 6,04 = 9,30 %</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne, vsebuje 9,30 % HCl, spodnja meja pa je 9,50 %.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "B7",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Atropinijev sulfat, gravimetrija</strong></p><p>Določamo atropinijev sulfat ((C₁₇H₂₃NO₃)₂ · H₂SO₄, zapisano C₃₄H₄₈N₂O₆ · SO₄). Viala vsebuje 10,0 mL raztopine. Vsebino 5 vial razredčimo do 100 mL, sulfat oborimo z BaCl₂ (SO₄²⁻ + BaCl₂ → BaSO₄ + 2Cl⁻), oborino žarimo; masa BaSO₄ je 177,9 mg.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Izračunajte gravimetrični faktor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Izračunajte maso atropinijevega sulfata v vzorcu (v mg). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.3.</strong> Koliko miligramov atropinijevega sulfata je v eni viali? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.4.</strong> Predpisano je 100,0 mg/10 mL, dovoljeno odstopanje ±5 %. Izračunajte interval in utemeljite, ali je vsebnost ustrezna. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>7.1.</strong> F<sub>g</sub> = 2,9003<br><strong>7.2.</strong> 515,96 mg<br><strong>7.3.</strong> 103,19 mg<br><strong>7.4.</strong> Interval je 95,0 do 105,0 mg/10 mL; 103,19 mg je v intervalu, zato je vsebnost ustrezna.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">F<sub>g</sub> = 2,9003</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">F<sub>g</sub> = M(atropinijev sulfat) : M(BaSO₄) = 676,9 : 233,39 = 2,9003 (en sulfat na molekulo)</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">515,96 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">177,9 mg · 2,9003 = 515,96 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">103,19 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">515,96 mg : 5 = 103,19 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Interval je 95,0 do 105,0 mg/10 mL; 103,19 mg je v intervalu, zato je vsebnost ustrezna.</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ },
+ {
   "id": "ric-poklicna_farmacija-2025-spomladanski",
   "predmet": "poklicna_farmacija",
   "raven": "enotna",
@@ -23,7 +297,7 @@
     "tocke": 4,
     "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Raztopina klindamicina</strong></p><p>Recept: Rp./ Clindamycini sol. 1-% 30,0 g; M. f. sol.; D. t. lag. No. II (duo); D. s.: 2-krat na dan nanesti na akne. Klindamicin raztapljamo v zmesi s sestavo: propilenglikol 20,0 g, etanol 96-% (V/V) 35,0 g, prečiščena voda ad 100,0 g.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Koliko gramov klindamicina, propilenglikola, 96-% (V/V) etanola in prečiščene vode potrebujete za izdelavo zdravila po receptu? <em>(4 točke)</em></p>",
     "rezultat": "<strong>1.1.</strong> 0,6 g klindamicina, 11,88 g propilenglikola, 20,79 g 96-% etanola in 26,73 g prečiščene vode",
-    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0,6 g klindamicina, 11,88 g propilenglikola, 20,79 g 96-% etanola in 26,73 g prečiščene vode</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">D. t. lag. No. II pomeni dve stekleničky po 30,0 g, torej izdelamo 60,0 g raztopine.</div><div class=\"rk-kom rk-sam\">klindamicin: 60,0 g · 0,01 = 0,6 g; topila je 60,0 − 0,6 = 59,4 g</div><div class=\"rk-kom rk-sam\">Topilo ima sestavo 20 : 35 : 45 (voda je do 100 g): propilenglikol 59,4 · 0,20 = 11,88 g, etanol 59,4 · 0,35 = 20,79 g, voda 59,4 · 0,45 = 26,73 g.</div><div class=\"rk-kom rk-sam\">Za pravilne količine za eno stekleničko (0,3 g; 5,94 g; 10,40 g; 13,37 g) priznajo 2 točki.</div></div>"
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0,6 g klindamicina, 11,88 g propilenglikola, 20,79 g 96-% etanola in 26,73 g prečiščene vode</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">D. t. lag. No. II pomeni dve steklenički po 30,0 g, torej izdelamo 60,0 g raztopine.</div><div class=\"rk-kom rk-sam\">klindamicin: 60,0 g · 0,01 = 0,6 g; topila je 60,0 − 0,6 = 59,4 g</div><div class=\"rk-kom rk-sam\">Topilo ima sestavo 20 : 35 : 45 (voda je do 100 g): propilenglikol 59,4 · 0,20 = 11,88 g, etanol 59,4 · 0,35 = 20,79 g, voda 59,4 · 0,45 = 26,73 g.</div><div class=\"rk-kom rk-sam\">Za pravilne količine za eno stekleničko (0,3 g; 5,94 g; 10,40 g; 13,37 g) priznajo 2 točki.</div></div>"
    },
    {
     "id": "2",
@@ -95,6 +369,205 @@
     "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Kalcij v multivitaminu</strong></p><p>Dve tableti raztopimo v 250 mL vode, odpipetiramo 50 mL in dodamo oksalno kislino. Kalcijev oksalat filtriramo, speremo in žarimo do CaO. Prazen lonček tehta 26,6002 g, lonček z oborino 27,0134 g.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Izračunajte gravimetrični faktor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Koliko miligramov kalcija vsebuje ena tableta? <em>(3 točke)</em></p>",
     "rezultat": "<strong>8.1.</strong> f = 0,7147<br><strong>8.2.</strong> 738,28 mg",
     "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">f = 0,7147</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">f = M(Ca) : M(CaO) = 40,08 : 56,08 = 0,7147</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">738,28 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">m(CaO) = 27,0134 − 26,6002 = 0,4132 g; m(Ca v 50 mL) = 0,4132 · 0,7147 = 0,29531 g</div><div class=\"rk-kom rk-sam\">v 250 mL: 0,29531 · 5 = 1,47656 g (dve tableti)</div><div class=\"rk-kom rk-sam\">ena tableta: 1476,56 mg : 2 = 738,28 mg</div><div class=\"rk-kom rk-sam\">Rezultat mora biti v miligramih.</div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-poklicna_farmacija-2025-jesenski",
+  "predmet": "poklicna_farmacija",
+  "raven": "enotna",
+  "leto": 2025,
+  "rok": "jesenski",
+  "izvedba": 1,
+  "datum": "torek, 26. avgust 2025",
+  "ocenjevanje": "https://www.ric.si/mma/P252-F401-1-3.pdf/2026040909045377/?m=1775718293",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/P252-F401-1-1.pdf/2026040909045334/?m=1775718293",
+  "naslov": "Farmacija, poklicna matura, jesenski rok 2025",
+  "navodilo": "90 minut, 8 nalog, 34 točk. Dovoljeni sta numerično žepno računalo in priloga s periodnim sistemom. Pri vsaki nalogi mora biti jasno predstavljena pot do rezultata, rezultat mora imeti enoto.",
+  "vir": "Prava pola poklicne mature (farmacija, jesenski rok 2025). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>1.1.</strong> Recept je za izdelavo desetih praškov proti gripi: Rp./ Paracetamolum 1,0; Propyphenazonum 0,5; Chinini hydrochloridum 0,3; Coffeinum 0,2; M. f. plv.; Div. in dos. aequal. No X (decem); D. s.: 1 prašek ob bolečinah. Izračunajte količine sestavin za petintrideset praškov. <em>(4 točke)</em></p>",
+    "rezultat": "<strong>1.1.</strong> 3,5 g paracetamola, 1,75 g propifenazona, 1,05 g kininijevega klorida in 0,7 g kofeina",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3,5 g paracetamola, 1,75 g propifenazona, 1,05 g kininijevega klorida in 0,7 g kofeina</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">»Div. in dos. aequal. No X« pomeni, da je napisana količina za vseh 10 praškov skupaj (razdeli na enake dele).</div><div class=\"rk-kom rk-sam\">Za 35 praškov pomnožimo z 35 : 10 = 3,5: 1,0 · 3,5 = 3,5 g; 0,5 · 3,5 = 1,75 g; 0,3 · 3,5 = 1,05 g; 0,2 · 3,5 = 0,7 g</div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>2.1.</strong> Izdelati moramo 30,0 g hidrofilne kreme s koncentracijo metoksalena 0,0006 %. Uporabimo 0,006-% triturirano mazilo z metoksalenom, ki ga vgradimo v mazilno podlago s sestavo: osnovna krema 40,0 g; propilenglikol 10,0 g; prečiščena voda do 100,0 g. Koliko gramov trituriranega mazila, osnovne kreme, propilenglikola in vode potrebujete? <em>(5 točk)</em></p>",
+    "rezultat": "<strong>2.1.</strong> 3,0 g trituriranega mazila, 10,8 g osnovne kreme, 2,7 g propilenglikola in 13,5 g prečiščene vode",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3,0 g trituriranega mazila, 10,8 g osnovne kreme, 2,7 g propilenglikola in 13,5 g prečiščene vode</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">metoksalen: 30,0 g · 0,000006 = 0,00018 g; triturirano mazilo: 0,00018 g : 0,00006 = 3,0 g</div><div class=\"rk-kom rk-sam\">podlage je 30,0 − 3,0 = 27,0 g: osnovna krema 27,0 · 0,40 = 10,8 g, propilenglikol 27,0 · 0,10 = 2,7 g, voda 27,0 · 0,50 = 13,5 g</div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Etanol za kamilično tinkturo</strong></p><p>Za pripravo kamilične tinkture moramo pripraviti 250,0 mL 70-% V/V etanola.</p><p><table class=\"mn-tabela\"><tr><th>% V/V etanol</th><th>% m/m etanol</th><th>gostota (kg/m³)</th></tr><tr><td>96,0</td><td>93,84</td><td>807,42</td></tr><tr><td>70,0</td><td>62,39</td><td>885,56</td></tr></table></p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Koliko tehta 250,0 mL 70-% V/V etanola? Rezultat izrazite v gramih. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Koliko gramov 96-% V/V etanola in koliko gramov vode potrebujemo? Napišite odgovor. <em>(3 točke)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 221,39 g<br><strong>3.2.</strong> 147,19 g 96-% etanola in 74,20 g vode",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">221,39 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">m = 250,0 mL · 0,88556 g/mL = 221,39 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">147,19 g 96-% etanola in 74,20 g vode</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">čisti etanol: 221,39 g · 0,6239 = 138,13 g</div><div class=\"rk-kom rk-sam\">96-% etanol: 138,13 g : 0,9384 = 147,19 g</div><div class=\"rk-kom rk-sam\">voda: 221,39 − 147,19 = 74,20 g</div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "far_racunstvo",
+     "far_otc_prebavila_dihala"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Dimenhidrinat</strong></p><p>Tablete vsebujejo 50 mg dimenhidrinata. Odrasli in otroci nad 12 let: začetni odmerek 1 tableta, potem 1 do 2 tableti trikrat na dan, ne več kot 8 tablet na dan. Otroci od 6 do 12 let: ½ do 1 tableta trikrat na dan, ne več kot 3 tablete na dan.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Največ koliko miligramov učinkovine lahko zaužije odrasla oseba naenkrat? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Koliko miligramov učinkovine na dan zaužije oseba po receptu: Rp./ dimenhidrinat tbl. 50 mg; D. scat. No. I; D. s.: 3-x/dan 2 tableti? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Ali lahko 6 let staremu otroku izdamo zdravilo po tem receptu? Utemeljite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Največ koliko miligramov učinkovine na dan lahko zaužije 11 let star otrok? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> 100 mg<br><strong>4.2.</strong> 300 mg<br><strong>4.3.</strong> Ne, ker lahko zaužije največ 50 mg naenkrat oziroma 150 mg na dan.<br><strong>4.4.</strong> 150 mg",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">100 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">2 tableti · 50 mg = 100 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">300 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">3 · 2 · 50 mg = 300 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne, ker lahko zaužije največ 50 mg naenkrat oziroma 150 mg na dan.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Recept predpisuje 100 mg naenkrat in 300 mg na dan.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">150 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">3 tablete · 50 mg = 150 mg</div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Deksametazon iz ampul</strong></p><p>Rp./ Dexamethasoni solutio 1 mg/mL 40,0 mL; M. f. susp.; D. lag. No. III (tres); D. s.: 1-x/dan 1 žlička. Učinkovine nimamo, zato uporabimo ampule: ena ampula vsebuje 1 mL raztopine z 4 mg/mL deksametazona. Podlaga je enostavni sirup.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Koliko ampul potrebujemo za izdelavo zdravila? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Koliko gramov enostavnega sirupa potrebujemo? 1 mL raztopine iz ampul tehta 1,0 g, 1 mL pripravljene suspenzije tehta 1,225 g. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>5.1.</strong> 30 ampul<br><strong>5.2.</strong> 117,0 g",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">30 ampul</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">deksametazon: 3 · 40,0 mL · 1 mg/mL = 120 mg; ampule: 120 mg : 4 mg = 30</div><div class=\"rk-kom rk-sam\">Pravilen izračun za eno stekleničko (10 ampul) prinese 1 točko.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">117,0 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">masa zdravila: 120 mL · 1,225 g/mL = 147,0 g</div><div class=\"rk-kom rk-sam\">sirup: 147,0 g − 30 · 1,0 g = 117,0 g (za eno stekleničko 39,0 g)</div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Omeprazol</strong></p><p>Substanca je ustrezna, če vsebuje od 99,0 do 101,0 % omeprazola (C₁₇H₁₉N₃O₃S, ena kislinska skupina). 0,2506 g vzorca raztopimo v vodi in etanolu ter titriramo z 0,1 M NaOH (f = 0,9927); porabimo 7,25 mL.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Zapišite množinsko razmerje med reaktantoma. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Izračunajte masni odstotek omeprazola v vzorcu. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Ali vzorec ustreza farmakopeji? Utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> n(omeprazol) : n(NaOH) = 1 : 1<br><strong>6.2.</strong> 99,20 %<br><strong>6.3.</strong> Da, 99,20 % je med 99,0 in 101,0 %.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">n(omeprazol) : n(NaOH) = 1 : 1</span></div><div class=\"rk-kom\">Ena kislinska skupina odda en proton enemu OH⁻.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">99,20 %</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">n(NaOH) = 7,25 mL · 0,1 M · 0,9927 = 0,7197 mmol</div><div class=\"rk-kom rk-sam\">m = 0,7197 mmol · 345,42 mg/mmol = 248,59 mg = 0,24859 g</div><div class=\"rk-kom rk-sam\">w = 0,24859 : 0,2506 = 99,20 %</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Da, 99,20 % je med 99,0 in 101,0 %.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Aluminijev klorid v tekočini proti potenju</strong></p><p>0,500 g vzorca redčimo do 25 mL. 20 mL raztopine dodamo 25 mL 0,1 M EDTA in uravnamo pH. Presežek EDTA titriramo z 0,1 M ZnSO₄ (f = 1,0098) in porabimo 21,74 mL; za slepi preizkus porabimo 24,90 mL ZnSO₄.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Napišite razmerje med reaktanti pri obeh reakcijah. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Koliko miligramov AlCl₃ · 6H₂O je v vzorcu? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>7.3.</strong> Izračunajte masni delež AlCl₃ · 6H₂O v tekočini. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>7.1.</strong> n(AlCl₃ · 6H₂O) : n(EDTA) = 1 : 1 in n(ZnSO₄) : n(EDTA) = 1 : 1<br><strong>7.2.</strong> 96,30 mg<br><strong>7.3.</strong> 19,26 %",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">n(AlCl₃ · 6H₂O) : n(EDTA) = 1 : 1 in n(ZnSO₄) : n(EDTA) = 1 : 1</span></div><div class=\"rk-kom\">EDTA tvori z vsakim kovinskim ionom kompleks 1 : 1, ne glede na naboj iona.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">96,30 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">razlika s slepim preizkusom: 24,90 − 21,74 = 3,16 mL; n = 3,16 · 0,1 · 1,0098 = 0,3191 mmol (v 20 mL)</div><div class=\"rk-kom rk-sam\">v 25 mL: 0,3191 · 25 : 20 = 0,3989 mmol; m = 0,3989 mmol · 241,43 mg/mmol = 96,30 mg</div><div class=\"rk-kom rk-sam\">Brez upoštevanja slepega preizkusa (91,95 mg) priznajo 1 točko.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">19,26 %</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">w = 96,30 mg : 500 mg = 19,26 %</div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Diklofenak, gravimetrija</strong></p><p>Diklofenak (C₁₄H₁₁Cl₂NO₂) določamo z obarjanjem z bakrovim acetatom. Na sliki (opis) je struktura oborine: bakrov ion, na katerega sta vezana dva diklofenakatna aniona.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Določite množinsko razmerje med diklofenakom in produktom. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Izračunajte gravimetrični faktor. M(produkta) = 687,826 g/mol. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.3.</strong> Povprečna masa tablet je 0,1058 g. 0,8592 g tabletne mase raztopimo, učinkovino oborimo in produkt stehtamo: 0,4527 g. Koliko miligramov diklofenaka je v eni tableti? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>8.1.</strong> n(diklofenak) : n(produkt) = 2 : 1<br><strong>8.2.</strong> F<sub>g</sub> = 0,8611<br><strong>8.3.</strong> 48,00 mg",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">n(diklofenak) : n(produkt) = 2 : 1</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">F<sub>g</sub> = 0,8611</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">F<sub>g</sub> = 2 · 296,15 : 687,826 = 0,8611</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">48,00 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">v vzorcu: 0,4527 g · 0,8611 = 0,38982 g</div><div class=\"rk-kom rk-sam\">v tableti: 0,38982 g · 0,1058 : 0,8592 = 0,04800 g = 48,00 mg</div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-poklicna_farmacija-2025-zimski",
+  "predmet": "poklicna_farmacija",
+  "raven": "enotna",
+  "leto": 2025,
+  "rok": "zimski",
+  "izvedba": 1,
+  "datum": "torek, 3. februar 2026",
+  "ocenjevanje": "https://www.ric.si/mma/P253-F401-1-3.pdf/2026041007521274/?m=1775800332",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/P253-F401-1-1.pdf/2026041007492772/?m=1775800167",
+  "naslov": "Farmacija, poklicna matura, zimski rok 2025",
+  "navodilo": "90 minut, 8 nalog, 34 točk. Dovoljeni sta numerično žepno računalo in priloga s periodnim sistemom. Pri vsaki nalogi mora biti jasno predstavljena pot do rezultata, rezultat mora imeti enoto.",
+  "vir": "Prava pola poklicne mature (farmacija, zimski rok 2025). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Kapljice za uho</strong></p><p>Recept za analgetične kapljice za uho: Ethacridini lactas monohydricus 0,04 g; Lidocaini hydrochloridum 2,0 g; Propylenglycolum 5,0 g; Glycerolum (85-per centum) 92,96 g.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Koliko gramov posameznih sestavin potrebujete za izdelavo 15,0 g kapljic? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Koliko gramov 100-odstotnega glicerola in koliko vode potrebujete za pripravo ustrezne količine 85-odstotnega glicerola? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>1.1.</strong> 0,006 g etakridinijevega laktata monohidrata, 0,3 g lidokainijevega klorida, 0,75 g propilenglikola in 13,944 g 85-% glicerola<br><strong>1.2.</strong> 11,85 g 100-% glicerola in 2,09 g vode",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0,006 g etakridinijevega laktata monohidrata, 0,3 g lidokainijevega klorida, 0,75 g propilenglikola in 13,944 g 85-% glicerola</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Recept je za 100,0 g (0,04 + 2,0 + 5,0 + 92,96 = 100,0 g), za 15,0 g vse količine pomnožimo s 0,15.</div><div class=\"rk-kom rk-sam\">0,04 · 0,15 = 0,006 g; 2,0 · 0,15 = 0,3 g; 5,0 · 0,15 = 0,75 g; 92,96 · 0,15 = 13,944 g</div><div class=\"rk-kom rk-sam\">Za štiri pravilne količine 2 točki, za dve ali tri 1 točka.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">11,85 g 100-% glicerola in 2,09 g vode</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">glicerol: 13,944 g · 0,85 = 11,85 g</div><div class=\"rk-kom rk-sam\">voda: 13,944 − 11,85 = 2,09 g</div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Mazilna podlaga s korigensom okusa</strong></p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Koliko gramov korigensa okusa in koliko gramov zmesi makrogola potrebujete za izdelavo 25,0 g 5-odstotne recepturne olajšave? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Mazilna podlaga za oralne farmacevtske oblike ima sestavo: korigens okusa 0,4 g; makrogol 400 in makrogol 4000 aa ad 100,00 g. Korigens vgradite v obliki 5-odstotne recepturne olajšave. Koliko gramov recepturne olajšave, makrogola 400 in makrogola 4000 potrebujete za 50,0 g podlage? <em>(3 točke)</em></p>",
+    "rezultat": "<strong>2.1.</strong> 1,25 g korigensa okusa in 23,75 g zmesi makrogola<br><strong>2.2.</strong> 4,0 g recepturne olajšave korigensa, 23,0 g makrogola 400 in 23,0 g makrogola 4000",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1,25 g korigensa okusa in 23,75 g zmesi makrogola</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">korigens: 25,0 g · 0,05 = 1,25 g; makrogol: 25,0 − 1,25 = 23,75 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">4,0 g recepturne olajšave korigensa, 23,0 g makrogola 400 in 23,0 g makrogola 4000</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">korigens v 50,0 g podlage: 0,4 g · 0,5 = 0,2 g</div><div class=\"rk-kom rk-sam\">recepturna olajšava: 0,2 g : 0,05 = 4,0 g (v njej je že 3,8 g makrogola)</div><div class=\"rk-kom rk-sam\">preostanek 50,0 − 4,0 = 46,0 g razdelimo na enaka dela (aa): 23,0 g makrogola 400 in 23,0 g makrogola 4000</div><div class=\"rk-kom rk-sam\">Za pravilne količine za 100 g podlage (8,0 g; 46,0 g; 46,0 g) priznajo 1 točko.</div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Priprava 70-% etanola</strong></p><p>Pripraviti moramo 50 stekleničk po 250 mL 70-% V/V etanola. Na voljo imamo 96-% V/V etanol in prečiščeno vodo z gostoto 1 g/mL.</p><p><table class=\"mn-tabela\"><tr><th>% V/V etanol</th><th>% m/m etanol</th><th>gostota (kg/m³)</th></tr><tr><td>96,0</td><td>93,84</td><td>807,42</td></tr><tr><td>70,0</td><td>62,39</td><td>885,56</td></tr></table></p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Koliko gramov 70-% V/V etanola moramo pripraviti? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Koliko gramov 96-% V/V etanola potrebujemo? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Koliko mililitrov 96-% V/V etanola potrebujemo? Rezultat zaokrožite na celo število. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.4.</strong> Koliko mililitrov vode moramo dodati? Rezultat zaokrožite na celo število. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 11 069,50 g<br><strong>3.2.</strong> 7359,61 g<br><strong>3.3.</strong> 9115 mL<br><strong>3.4.</strong> 3710 mL",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">11 069,50 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">V = 50 · 250 mL = 12 500 mL; m = 12 500 mL · 0,88556 g/mL = 11 069,50 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">7359,61 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">čisti etanol: 11 069,50 g · 0,6239 = 6906,26 g</div><div class=\"rk-kom rk-sam\">96-% etanol (93,84 % m/m): 6906,26 g : 0,9384 = 7359,61 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">9115 mL</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">V = m/ρ = 7359,61 g : 0,80742 g/mL = 9115 mL</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3710 mL</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">m(vode) = 11 069,50 − 7359,61 = 3709,89 g, kar je pri gostoti 1 g/mL 3710 mL</div><div class=\"rk-kom rk-sam\">Volumnov ne smemo seštevati (kontrakcija), zato računamo z masami. Za pravilne količine za eno stekleničko priznajo za celo nalogo 2 točki.</div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Furosemid za otroka</strong></p><p>Otroku, ki je star 3 leta in tehta 18 kg, je zdravnik predpisal: Rp./ Furosemid sirup 2,0 mg/mL 50,0 mL; M. f. sol. No. III (tres); D. S.: 5 mL sirupa na 6 ur. Odmerjanje furosemida: od 1 meseca do 11 let najvišji enkratni odmerek 2,0 mg/kg telesne teže, najvišji dnevni 80 mg; od 12 do 17 let 2,0 mg/kg in 120 mg.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Izračunajte dejanski enkratni in dejanski dnevni odmerek. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Napišite maksimalni enkratni in maksimalni dnevni odmerek za tega otroka. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Ali zdravilo lahko izdamo? Utemeljite s primerjavo odmerkov. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>4.1.</strong> enkratni 10 mg, dnevni 40 mg<br><strong>4.2.</strong> enkratni 36 mg, dnevni 80 mg<br><strong>4.3.</strong> Da: 10 mg < 36 mg in 40 mg < 80 mg, dejanska odmerka sta nižja od največjih dovoljenih.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">enkratni 10 mg, dnevni 40 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">5 mL · 2,0 mg/mL = 10 mg; na 6 ur pomeni 4-krat na dan: 4 · 10 mg = 40 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">enkratni 36 mg, dnevni 80 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">2,0 mg/kg · 18 kg = 36 mg; dnevni največ 80 mg (starost 1 mesec do 11 let)</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Da: 10 mg < 36 mg in 40 mg < 80 mg, dejanska odmerka sta nižja od največjih dovoljenih.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Svečke proti hemoroidom</strong></p><p>Svečke izdelujemo z vlivanjem v trdo mast. Faktorji izpodrivanja: cinkov oksid 0,85, bizmutov subgalat 0,75, lidokain 0,80, efedrin 0,65, tanin 0,70. Zaradi izgube pri vlivanju vzamemo vseh sestavin za 2 svečki več. Rp./ cinkov oksid 0,175; bizmutov subgalat 0,275; lidokain 0,060; efedrin 0,015; tanin 0,010; trda mast q. s.; M. f. supp.; D. tal. dos. No. XX (viginti)</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Koliko gramov posameznih zdravilnih učinkovin potrebujemo? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Koliko gramov podlage za svečke potrebujemo? Masa svečke samo iz podlage je 2,15 g. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>5.1.</strong> 3,85 g cinkovega oksida, 6,05 g bizmutovega subgalata, 1,32 g lidokaina, 0,33 g efedrina in 0,22 g tanina<br><strong>5.2.</strong> 38,07 g podlage",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3,85 g cinkovega oksida, 6,05 g bizmutovega subgalata, 1,32 g lidokaina, 0,33 g efedrina in 0,22 g tanina</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">20 + 2 = 22 svečk; vsako količino na svečko pomnožimo z 22 (npr. 0,175 g · 22 = 3,85 g).</div><div class=\"rk-kom rk-sam\">Za vseh pet količin 2 točki, za tri ali štiri 1 točka.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">38,07 g podlage</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">samo podlaga za 22 svečk: 22 · 2,15 g = 47,30 g</div><div class=\"rk-kom rk-sam\">učinkovine izpodrinejo podlago: 3,85 · 0,85 + 6,05 · 0,75 + 1,32 · 0,80 + 0,33 · 0,65 + 0,22 · 0,70 = 3,27 + 4,54 + 1,06 + 0,21 + 0,15 = 9,23 g</div><div class=\"rk-kom rk-sam\">podlaga: 47,30 − 9,23 = 38,07 g (prizna se tudi 38,1 g)</div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Acetilcistein v šumečih tabletah</strong></p><p>Šumeče tablete vsebujejo acetilcistein (C₅H₉NO₃S). Povprečna masa tablete je 2,4296 g. Tablete uprašimo in pripravimo dve paralelki, ki ju titriramo z 0,05 M raztopino I₂ (f = 0,9901). Prvi vzorec: 0,9292 g, porabimo 14,3 mL; drugi vzorec: 1,0191 g, porabimo 15,6 mL. Acetilcistein pri reakciji z jodom odda 1 elektron.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Zapišite množinsko razmerje med reaktantoma. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Izračunajte maso zdravilne učinkovine v posameznem vzorcu. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Koliko miligramov acetilcisteina je v povprečju v eni šumeči tableti? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>6.1.</strong> n(acetilcistein) : n(I₂) = 2 : 1<br><strong>6.2.</strong> 231,05 mg v prvem in 252,06 mg v drugem vzorcu<br><strong>6.3.</strong> 602,53 mg",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">n(acetilcistein) : n(I₂) = 2 : 1</span></div><div class=\"rk-kom\">I₂ sprejme 2 elektrona, vsaka molekula acetilcisteina odda enega, zato z eno molekulo joda reagirata dve molekuli acetilcisteina.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">231,05 mg v prvem in 252,06 mg v drugem vzorcu</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">M(C₅H₉NO₃S) = 163,19 g/mol</div><div class=\"rk-kom rk-sam\">1. vzorec: n(I₂) = 14,3 mL · 0,05 M · 0,9901 = 0,7079 mmol; n(ZU) = 1,4158 mmol; m = 231,05 mg</div><div class=\"rk-kom rk-sam\">2. vzorec: n(I₂) = 15,6 · 0,05 · 0,9901 = 0,7723 mmol; n(ZU) = 1,5446 mmol; m = 252,06 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">602,53 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">1. vzorec: 231,05 mg · 2,4296 : 0,9292 = 604,14 mg</div><div class=\"rk-kom rk-sam\">2. vzorec: 252,06 mg · 2,4296 : 1,0191 = 600,93 mg</div><div class=\"rk-kom rk-sam\">povprečje: (604,14 + 600,93) : 2 = 602,53 mg (prizna se samo odgovor v miligramih)</div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Pefloksacin v tabletah</strong></p><p>Tableta vsebuje 400,0 mg pefloksacina (C₁₇H₂₀FN₃O₃) v obliki pefloksacin mesilata dihidrata (C₁₈H₂₄FN₃O₆S · 2H₂O). Povprečna masa tablete je 590,0 mg. 720,0 mg tabletne mase raztopimo v 100-mL bučki, prefiltriramo in za analizo odvzamemo 50 mL. Dodamo 20,0 mL 0,05 M NaOH, presežek titriramo z 0,05 M HCl (f = 1,0061) in porabimo 5,26 mL. Pefloksacin reagira z NaOH v razmerju 1 : 1.</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Zapišite reakcijo, ki poteče med titracijo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Izračunajte maso pefloksacin mesilata dihidrata v 50,0 mL vzorca (v mg). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.3.</strong> Izračunajte maso pefloksacin mesilata dihidrata v tableti (v mg). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.4.</strong> Izračunajte maso pefloksacina v eni tableti (v mg). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.5.</strong> Dovoljeno odstopanje od deklarirane vsebnosti je 1 %. Ali je količina učinkovine ustrezna? Izračunajte interval in utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> NaOH + HCl → NaCl + H₂O<br><strong>7.2.</strong> 342,32 mg<br><strong>7.3.</strong> 561,03 mg<br><strong>7.4.</strong> 401,78 mg<br><strong>7.5.</strong> Interval je od 396,0 mg do 404,0 mg; 401,78 mg je v intervalu, zato tablete ustrezajo.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NaOH + HCl → NaCl + H₂O</span></div><div class=\"rk-kom\">Titriramo presežek NaOH (retitracija).</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">342,32 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">n(NaOH) = 20,0 mL · 0,05 M = 1,000 mmol; n(HCl) = 5,26 · 0,05 · 1,0061 = 0,2646 mmol</div><div class=\"rk-kom rk-sam\">z učinkovino je zreagiralo 1,000 − 0,2646 = 0,7354 mmol NaOH</div><div class=\"rk-kom rk-sam\">M(C₁₈H₂₄FN₃O₆S · 2H₂O) = 465,49 g/mol; m = 0,7354 mmol · 465,49 mg/mmol = 342,32 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">561,03 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">v 100 mL (720,0 mg tabletne mase) je 2 · 342,32 = 684,64 mg</div><div class=\"rk-kom rk-sam\">v tableti (590,0 mg): 684,64 · 590,0 : 720,0 = 561,03 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">401,78 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">M(C₁₇H₂₀FN₃O₃) = 333,36 g/mol; m = 561,03 mg · 333,36 : 465,49 = 401,78 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Interval je od 396,0 mg do 404,0 mg; 401,78 mg je v intervalu, zato tablete ustrezajo.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">400,0 mg ± 1 % = 400,0 ± 4,0 mg</div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Magnezij v šumečih tabletah</strong></p><p>Povprečna šumeča tableta tehta 2,4101 g. 1,8007 g zdrobljene zmesi raztopimo v HCl v 50-mL bučki. 20 mL vzorca obarjamo in žarimo do Mg₂P₂O₇; masa produkta je 0,4183 g.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Izračunajte gravimetrični faktor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Koliko miligramov magnezija vsebuje ena šumeča tableta? <em>(3 točke)</em></p>",
+    "rezultat": "<strong>8.1.</strong> F<sub>g</sub> = 0,2185<br><strong>8.2.</strong> 305,83 mg",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">F<sub>g</sub> = 0,2185</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">F<sub>g</sub> = 2 · M(Mg) : M(Mg₂P₂O₇) = 2 · 24,31 : 222,56 = 0,2185</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">305,83 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">v 20 mL: 0,4183 g · 0,2185 = 0,09140 g = 91,40 mg</div><div class=\"rk-kom rk-sam\">v 50 mL (vzorec 1,8007 g): 91,40 · 50 : 20 = 228,50 mg</div><div class=\"rk-kom rk-sam\">v tableti: 228,50 mg · 2,4101 : 1,8007 = 305,83 mg (odgovor v gramih se ne prizna)</div></div>"
    }
   ]
  }
