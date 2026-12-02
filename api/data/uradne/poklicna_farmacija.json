@@ -1,0 +1,101 @@
+[
+ {
+  "id": "ric-poklicna_farmacija-2025-spomladanski",
+  "predmet": "poklicna_farmacija",
+  "raven": "enotna",
+  "leto": 2025,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "datum": "petek, 6. junij 2025",
+  "ocenjevanje": "https://www.ric.si/mma/P251-F401-1-3.pdf/2025101007152234/?m=1760073322",
+  "stevilka": null,
+  "pdf": "https://www.ric.si/mma/P251-F401-1-1.pdf/2025101007152206/?m=1760073322",
+  "naslov": "Farmacija, poklicna matura, spomladanski rok 2025",
+  "navodilo": "90 minut, 8 nalog, 34 točk. Dovoljeni sta numerično žepno računalo in priloga s periodnim sistemom. Pri vsaki nalogi mora biti jasno predstavljena pot do rezultata, rezultat mora imeti enoto.",
+  "vir": "Prava pola poklicne mature (farmacija, spomladanski rok 2025). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike tujih avtorjev iz uradne pole so nadomeščene z opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Raztopina klindamicina</strong></p><p>Recept: Rp./ Clindamycini sol. 1-% 30,0 g; M. f. sol.; D. t. lag. No. II (duo); D. s.: 2-krat na dan nanesti na akne. Klindamicin raztapljamo v zmesi s sestavo: propilenglikol 20,0 g, etanol 96-% (V/V) 35,0 g, prečiščena voda ad 100,0 g.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Koliko gramov klindamicina, propilenglikola, 96-% (V/V) etanola in prečiščene vode potrebujete za izdelavo zdravila po receptu? <em>(4 točke)</em></p>",
+    "rezultat": "<strong>1.1.</strong> 0,6 g klindamicina, 11,88 g propilenglikola, 20,79 g 96-% etanola in 26,73 g prečiščene vode",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0,6 g klindamicina, 11,88 g propilenglikola, 20,79 g 96-% etanola in 26,73 g prečiščene vode</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">D. t. lag. No. II pomeni dve stekleničky po 30,0 g, torej izdelamo 60,0 g raztopine.</div><div class=\"rk-kom rk-sam\">klindamicin: 60,0 g · 0,01 = 0,6 g; topila je 60,0 − 0,6 = 59,4 g</div><div class=\"rk-kom rk-sam\">Topilo ima sestavo 20 : 35 : 45 (voda je do 100 g): propilenglikol 59,4 · 0,20 = 11,88 g, etanol 59,4 · 0,35 = 20,79 g, voda 59,4 · 0,45 = 26,73 g.</div><div class=\"rk-kom rk-sam\">Za pravilne količine za eno stekleničko (0,3 g; 5,94 g; 10,40 g; 13,37 g) priznajo 2 točki.</div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Ustna voda s timolom</strong></p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Koliko gramov timola in koliko gramov 20-odstotnega etanola potrebujete za 20,0 g 2,5-odstotne etanolne raztopine timola? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Koliko gramov 2,5-odstotne raztopine timola potrebujete za 60 g 0,05-odstotne ustne vode (glede na timol)? Preostalo topilo je 20-odstotni etanol. Koliko etanola potrebujete? <em>(3 točke)</em></p>",
+    "rezultat": "<strong>2.1.</strong> 0,5 g timola in 19,5 g 20-% etanola<br><strong>2.2.</strong> 1,2 g 2,5-% raztopine timola in 58,8 g 20-% etanola",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0,5 g timola in 19,5 g 20-% etanola</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">timol: 20,0 g · 0,025 = 0,5 g; etanol: 20,0 − 0,5 = 19,5 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1,2 g 2,5-% raztopine timola in 58,8 g 20-% etanola</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">timol v ustni vodi: 60 g · 0,0005 = 0,03 g</div><div class=\"rk-kom rk-sam\">raztopina: 0,03 g : 0,025 = 1,2 g</div><div class=\"rk-kom rk-sam\">etanol: 60 − 1,2 = 58,8 g</div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Redčenje etanola</strong></p><p>Raztopina za redčenje: Natrii benzoas 1,0 g; Ethanolum 70 % (V/V) 5,0 mL; Aqua ad iniectabile 1000,0 mL; Acidum hydrochloridum concentratum q. s. Namesto 70-% V/V etanola uporabimo 96-% V/V etanol.</p><p><table class=\"mn-tabela\"><tr><th>% V/V etanol</th><th>% m/m etanol</th><th>gostota (kg/m³)</th></tr><tr><td>96,0</td><td>93,84</td><td>807,42</td></tr><tr><td>70,0</td><td>62,39</td><td>885,56</td></tr><tr><td>0,0</td><td>0,00</td><td>998,20</td></tr></table></p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Kolikšna je masa 96-% V/V etanola, ki ga potrebujemo? Rezultat zapišite v gramih. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Kolikšen volumen 96-% V/V etanola moramo uporabiti? Rezultat zapišite v mililitrih. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Za koliko gramov moramo povečati maso vode, ker smo uporabili bolj koncentriran etanol? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.4.</strong> Kolikšna je skupna masa vode za injekcije? Rezultat zapišite v gramih. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 2,94 g<br><strong>3.2.</strong> 3,65 mL<br><strong>3.3.</strong> za 1,49 g<br><strong>3.4.</strong> 999,69 g",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">2,94 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">masa 5,0 mL 70-% etanola: 5,0 mL · 0,88556 g/mL = 4,428 g</div><div class=\"rk-kom rk-sam\">čistega etanola: 4,428 g · 0,6239 = 2,763 g</div><div class=\"rk-kom rk-sam\">96-% etanola (93,84 % m/m): 2,763 g : 0,9384 = 2,94 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3,65 mL</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">V = m/ρ = 2,944 g : 0,80742 g/mL = 3,65 mL</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">za 1,49 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Masa 70-% etanola (4,43 g) minus masa 96-% etanola (2,94 g) je voda, ki jo moramo dodati posebej: 1,49 g.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">999,69 g</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">1000,0 mL vode: 1000 mL · 0,99820 g/mL = 998,20 g</div><div class=\"rk-kom rk-sam\">skupaj: 998,20 g + 1,49 g = 999,69 g</div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "far_racunstvo"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Odmerjanje cetirizina</strong></p><p>Peroralna raztopina vsebuje 1 mg cetirizinijevega klorida v 1 mL. Steklenica ima 120 mL, priložena je 5-mL merilna žlička z oznako pri 2,5 mL. Odmerjanje: otroci od 2 do 6 let 2,5 mg dvakrat na dan; od 6 do 12 let 5 mg dvakrat na dan; starejši od 12 let 10 mg enkrat na dan.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Koliko mililitrov raztopine na dan lahko zaužije 10 let star otrok? <em>(1 točka)</em></p><p>Recept: Rp./ Cetirizinijev klorid raztopina 1 mg/1 mL; D. lag. No. II (duo); D. s.: 2-krat na dan 1 žlička.</p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Koliko miligramov učinkovine na dan zaužije otrok po tem receptu? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Ali lahko zdravilo po tem receptu jemlje 5 let star otrok? Utemeljite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Za koliko dni zadošča zdravilo po receptu? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> 10 mL<br><strong>4.2.</strong> 10 mg<br><strong>4.3.</strong> Ne, ker lahko zaužije največ 5 mg (5 mL) na dan.<br><strong>4.4.</strong> za 24 dni",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10 mL</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">5 mg dvakrat na dan = 10 mg = 10 mL</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">1 žlička = 5 mL = 5 mg; dvakrat na dan 10 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne, ker lahko zaužije največ 5 mg (5 mL) na dan.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">2,5 mg dvakrat na dan = 5 mg; recept predpisuje 10 mg.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">za 24 dni</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">dve steklenici: 240 mL : 10 mL na dan = 24 dni</div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "far_racunstvo",
+     "far_farmacevtske_oblike"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Suspenzija levotiroksina</strong></p><p>Recept: Rp./ Levotiroksin susp. 0,020 mg/mL 30 mL; M. f. sol. No. III (tres); D. S.: 1,5 mL na 12 ur. Suspenzijo izdelamo iz zdrobljenih tablet in vehikla Ora Sweet® in Ora Plus® (1 : 1). 1 mL suspenzije tehta 1,1635 g. Tableta vsebuje 0,1 mg levotiroksina in tehta 50,0 mg.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Koliko miligramov učinkovine potrebujemo za predpisano suspenzijo? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Koliko tablet potrebujemo? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Koliko vehikla moramo dodati zdrobljenim tabletam? Rezultat zapišite v gramih. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.4.</strong> Za koliko dni terapije zadostuje zdravilo? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>5.1.</strong> 1,8 mg<br><strong>5.2.</strong> 18 tablet<br><strong>5.3.</strong> 103,82 g (po 51,91 g Ora Sweet in Ora Plus)<br><strong>5.4.</strong> za 30 dni",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1,8 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">3 · 30 mL = 90 mL; 90 mL · 0,020 mg/mL = 1,8 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">18 tablet</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">1,8 mg : 0,1 mg = 18</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">103,82 g (po 51,91 g Ora Sweet in Ora Plus)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">masa suspenzije: 90 mL · 1,1635 g/mL = 104,715 g</div><div class=\"rk-kom rk-sam\">masa tablet: 18 · 0,050 g = 0,9 g</div><div class=\"rk-kom rk-sam\">vehikel: 104,715 − 0,9 = 103,82 g</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">za 30 dni</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">1,5 mL na 12 ur = 3 mL na dan; 90 mL : 3 mL = 30 dni</div><div class=\"rk-kom rk-sam\">Za vse štiri količine za eno stekleničko (0,6 mg, 6 tablet, 34,61 g, 10 dni) priznajo skupaj 2 točki.</div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Standardizacija srebrovega nitrata</strong></p><p>0,1 M raztopino AgNO₃ standardiziramo z 0,1242 g NaCl, raztopljenega v 20 mL vode, ob indikatorju fluorescein-Na. Do nastanka rdeče oborine porabimo 19,40 mL titranta.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Zapišite in uredite kemijsko reakcijo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Izračunajte volumetrični faktor raztopine AgNO₃. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Ali faktor ustreza farmakopejskim zahtevam? Navedite meje. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> NaCl + AgNO₃ → AgCl + NaNO₃<br><strong>6.2.</strong> f = 1,0955<br><strong>6.3.</strong> Da, faktor 1,0955 je znotraj meja od 0,9000 do 1,1000.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NaCl + AgNO₃ → AgCl + NaNO₃</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">f = 1,0955</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">n(NaCl) = 0,1242 g : 58,44 g/mol = 2,125 mmol</div><div class=\"rk-kom rk-sam\">teoretični volumen 0,1 M AgNO₃: 2,125 mmol : 0,1 mol/L = 21,25 mL</div><div class=\"rk-kom rk-sam\">f = V(teor.) : V(porabljen) = 21,25 : 19,40 = 1,0955</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Da, faktor 1,0955 je znotraj meja od 0,9000 do 1,1000.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 5,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Cink v prehranskem dopolnilu</strong></p><p>Vsebina petih kapsul s cinkovim kloridom tehta 2,8003 g. Natehtamo 1,9275 g vzorca, raztopimo v 100 mL vode in dodamo 20 mL 0,1 M EDTA (f = 1,0765). Presežek retitriramo z 0,1 M MgSO₄ (f = 0,9873) in porabimo 12,3 mL. Največja dovoljena dnevna količina cinka je 15 mg (v eni kapsuli).</p><p class=\"pola-vprasanje\"><strong>7.1.</strong> Zapišite in uredite reakcijo med cinkovim ionom in EDTA. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.2.</strong> Zapišite in uredite reakcijo, ki poteče med titracijo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>7.3.</strong> Izračunajte maso cinka v eni kapsuli. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>7.4.</strong> Ali kapsula ustreza predpisom o vsebnosti cinka? Utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>7.1.</strong> H₂Y²⁻ + Zn²⁺ → ZnY²⁻ + 2H⁺<br><strong>7.2.</strong> H₂Y²⁻ + Mg²⁺ → MgY²⁻ + 2H⁺<br><strong>7.3.</strong> 17,83 mg<br><strong>7.4.</strong> Ne, vsebuje 17,83 mg cinka, kar je več od dovoljenih 15 mg.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">H₂Y²⁻ + Zn²⁺ → ZnY²⁻ + 2H⁺</span></div><div class=\"rk-kom\">Reakcija mora biti v ionski obliki in urejena.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">H₂Y²⁻ + Mg²⁺ → MgY²⁻ + 2H⁺</span></div><div class=\"rk-kom\">Pravilni morajo biti naboji.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">17,83 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">dodana EDTA: 20 mL · 1,0765 = 21,53 mL 0,1 M; porabljen MgSO₄: 12,3 mL · 0,9873 = 12,14 mL</div><div class=\"rk-kom rk-sam\">z Zn je zreagiralo 21,53 − 12,14 = 9,39 mL 0,1 M EDTA = 0,9386 mmol</div><div class=\"rk-kom rk-sam\">m(Zn v vzorcu) = 0,9386 mmol · 65,38 mg/mmol = 61,37 mg</div><div class=\"rk-kom rk-sam\">ena kapsula: 2,8003 g : 5 = 0,5601 g; m(Zn) = 61,37 mg · 0,5601 : 1,9275 = 17,83 mg</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ne, vsebuje 17,83 mg cinka, kar je več od dovoljenih 15 mg.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "far_analiza"
+    ],
+    "tocke": 4,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Kalcij v multivitaminu</strong></p><p>Dve tableti raztopimo v 250 mL vode, odpipetiramo 50 mL in dodamo oksalno kislino. Kalcijev oksalat filtriramo, speremo in žarimo do CaO. Prazen lonček tehta 26,6002 g, lonček z oborino 27,0134 g.</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Izračunajte gravimetrični faktor. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Koliko miligramov kalcija vsebuje ena tableta? <em>(3 točke)</em></p>",
+    "rezultat": "<strong>8.1.</strong> f = 0,7147<br><strong>8.2.</strong> 738,28 mg",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">f = 0,7147</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">f = M(Ca) : M(CaO) = 40,08 : 56,08 = 0,7147</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">738,28 mg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">m(CaO) = 27,0134 − 26,6002 = 0,4132 g; m(Ca v 50 mL) = 0,4132 · 0,7147 = 0,29531 g</div><div class=\"rk-kom rk-sam\">v 250 mL: 0,29531 · 5 = 1,47656 g (dve tableti)</div><div class=\"rk-kom rk-sam\">ena tableta: 1476,56 mg : 2 = 738,28 mg</div><div class=\"rk-kom rk-sam\">Rezultat mora biti v miligramih.</div></div>"
+   }
+  ]
+ }
+]

@@ -75,6 +75,22 @@ const SKLOPI_PREDMETA = {
     3: "Fizikalna kemija",
     4: "Organska kemija",
   },
+  poklicna_farmacija: {
+    1: "Oblikovanje zdravil",
+    2: "Analiza zdravil",
+    3: "Zdravila brez recepta",
+    4: "Rastlinske droge in naravne spojine",
+  },
+  poklicna_zdravstvena_nega: {
+    1: "Temelji zdravstvene nege",
+    2: "Zdravstvena nega odraslega",
+    3: "Posebne skupine pacientov",
+  },
+  poklicna_predsolska_vzgoja: {
+    1: "Pedagogika in razvoj",
+    2: "Delo v oddelku",
+    3: "Varno in zdravo okolje",
+  },
   poklicna_anglescina: {
     1: "Izpit ter bralno in slušno razumevanje",
     2: "Pisno sporočanje (izpitna pola 3)",
