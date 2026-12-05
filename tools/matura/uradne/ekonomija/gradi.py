@@ -17,6 +17,7 @@ import glob
 import importlib.util
 import json
 import os
+import re
 import runpy
 
 TU = os.path.dirname(os.path.abspath(__file__))
@@ -53,6 +54,13 @@ def izb(izbire, crke="ABCDEFGH"):
     return f'<ol class="pola-izbire">{li}</ol>'
 
 
+def I(st, poglavja, besedilo, izbire, pravilna, slika=""):
+    """Naloga izbirnega tipa (1 točka); razlaga je v slovarju RAZ1 (ali RAZ2) pod številko naloge st."""
+    i = "ABCDEFGH".index(pravilna)
+    d = P(1, g.oblikuj(besedilo) + slika + izb(izbire), f"{pravilna} ({izbire[i].rstrip('.')})", "")
+    return {"poglavja": poglavja, "uvod": "", "deli": [d], "naslov": "", "slika": None, "raz": st}
+
+
 def opis(besedilo):
     return f'<p class="mn-opis-slike"><em>Slika v uradni poli:</em> {besedilo}</p>'
 
@@ -79,7 +87,10 @@ def _naloga(st, n, poglavja):
         k += 1
         skupaj += d["t"]
         oznaka = f"{st}." if eno else f"{st}.{k}."
-        besedilo.append(f'<p class="pola-vprasanje"><strong>{oznaka}</strong> {g.oblikuj(d["b"])} <em>({g.tocke(d["t"])})</em></p>')
+        tekst = g.oblikuj(d["b"])
+        m = re.search(r'<(ol|table|p) ', tekst)
+        tekst, ostalo = (tekst[:m.start()], tekst[m.start():]) if m else (tekst, "")
+        besedilo.append(f'<p class="pola-vprasanje"><strong>{oznaka}</strong> {tekst} <em>({g.tocke(d["t"])})</em></p>{ostalo}')
         if d["s"]:
             besedilo.append(d["s"])
         rezultati.append(f"<strong>{oznaka}</strong> {g.oblikuj(d['r'])}")
@@ -113,12 +124,18 @@ def da_ne(trditve):
 
 
 def zgradi(pot, poglavja):
-    ns = runpy.run_path(pot, init_globals={"N": N, "P": P, "izb": izb, "tabela": g.tabela, "opis": opis,
+    ns = runpy.run_path(pot, init_globals={"N": N, "P": P, "I": I, "izb": izb, "tabela": g.tabela, "opis": opis,
                                            "povezi": poveži, "da_ne": da_ne, **KRATICE})
     leto, rok, datum, ric, tocke = ns["LETO"], ns["ROK"], ns["DATUM"], ns["RIC"], ns["TOCKE"]
     opis_roka = f"{rok} rok {leto}"
     pole = []
     for st, kljuc in ((1, "POLA1"), (2, "POLA2")):
+        raz = ns.get(f"RAZ{st}", {})
+        for i, n in enumerate(ns[kljuc]):
+            if "raz" in n:
+                assert n["raz"] == i + 1 and n["raz"] in raz, f"{pot}: pola {st}, naloga {i + 1} nima razlage"
+                d = n["deli"][0]
+                d["k"][0] = (d["k"][0][0], raz[n["raz"]])
         naloge = [_naloga(i + 1, n, poglavja) for i, n in enumerate(ns[kljuc])]
         t = sum(n["tocke"] for n in naloge)
         assert t == tocke[st - 1], f"{pot}: pola {st} ima {t} točk, pričakovano {tocke[st - 1]}"
