@@ -91,7 +91,7 @@ RAZ1 = {
     35: 'Alokacija: financiranje javnih dobrin.',
     36: 'Subvencije so transferji, ne investicijski odhodki. Po tedanji klasifikaciji so vojaška oprema in objekti izvzeti iz investicijskih odhodkov.',
     37: 'Nižja obrestna mera spodbuja posojila in potrošnjo v recesiji.',
-    38: 'Patenti in licence so storitve (pravice intelektualne lastnine).',
+    38: 'Po tedanji metodologiji so prodaja patentov, licenc in blagovnih znamk (neproizvedena nefinančna sredstva) v kapitalskem računu.',
     39: 'Delež servisiranja = plačila glavnice in obresti / izvoz.',
     40: 'ESS je namenjen boju proti brezposelnosti.',
 }
