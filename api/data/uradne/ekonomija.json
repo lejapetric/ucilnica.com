@@ -12949,6 +12949,503 @@
   ]
  },
  {
+  "id": "ric-ekonomija-2012-spomladanski-1",
+  "predmet": "ekonomija",
+  "raven": "enotna",
+  "leto": 2012,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "stevilka": 1,
+  "datum": "14. junij 2012",
+  "pdf": "https://www.ric.si/mma/m121-701-1-1/2012101507453847/?m=1350279938",
+  "ocenjevanje": "https://www.ric.si/mma/m121-701-1-3/2012101507454062/?m=1350279940",
+  "naslov": "Ekonomija, spomladanski rok 2012, izpitna pola 1",
+  "navodilo": "90 minut, 40 nalog, 40 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (ekonomija, spomladanski rok 2012, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike iz uradne pole so nadomeščene z našimi preglednicami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>1.</strong> V tržnem gospodarstvu vsi tokovi potekajo kot dvojni tok. Protitok stvarnemu toku je <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>potrošni tok.</span></li><li><span class=\"izbira-crka\">B</span><span>produkcijski tok.</span></li><li><span class=\"izbira-crka\">C</span><span>posojilni tok.</span></li><li><span class=\"izbira-crka\">D</span><span>kapitalski tok.</span></li><li><span class=\"izbira-crka\">E</span><span>denarni tok.</span></li></ol>",
+    "rezultat": "<strong>1.</strong> E (denarni tok)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (denarni tok)</span></div><div class=\"rk-kom\">Protitok stvarnemu toku je denarni tok.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>2.</strong> Predpogoj za nastanek blagovnega (menjalnega) gospodarstva je bila/o <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>uporaba denarja kot menjalnega sredstva.</span></li><li><span class=\"izbira-crka\">B</span><span>proizvodnja gospodarskih celic, ki je presegala njihove lastne potrebe.</span></li><li><span class=\"izbira-crka\">C</span><span>delovanje pravosodnega sistema.</span></li><li><span class=\"izbira-crka\">D</span><span>odprava sužnjelastništva.</span></li><li><span class=\"izbira-crka\">E</span><span>odprava fevdalizma.</span></li></ol>",
+    "rezultat": "<strong>2.</strong> B (proizvodnja gospodarskih celic, ki je presegala njihove lastne potrebe)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (proizvodnja gospodarskih celic, ki je presegala njihove lastne potrebe)</span></div><div class=\"rk-kom\">Pogoj: proizvodnja nad lastnimi potrebami.</div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>3.</strong> Anja celotno žepnino nameni za ogled filmskih predstav in telefoniranje s prijateljicami. Cena predstave znaša 4 EUR, cena minute telefoniranja pa 0,1 EUR. Njena žepnina znaša 40 EUR. Izračunajte, koliko minut lahko Anja do konca meseca še telefonira, če si je ta mesec ogledala že 6 filmskih predstav in telefonirala 100 minut, da ne bi presegla svoje proračunske omejitve. <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>400 minut.</span></li><li><span class=\"izbira-crka\">B</span><span>260 minut.</span></li><li><span class=\"izbira-crka\">C</span><span>160 minut.</span></li><li><span class=\"izbira-crka\">D</span><span>100 minut.</span></li><li><span class=\"izbira-crka\">E</span><span>60 minut.</span></li></ol>",
+    "rezultat": "<strong>3.</strong> E (60 minut)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (60 minut)</span></div><div class=\"rk-kom\">40 − 6 · 4 − 100 · 0,1 = 6 EUR, kar je 60 minut.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>4.</strong> Maja bi rada kupila optimalno košarico dobrin z denarjem, ki ga ima na razpolago. Nujno potrebuje 5 enot dobrine A, katere cena je 12 evrov, zato se bo odločila, da pri ceni 6 evrov za dobrino B kupi <em>(1 točka)</em></p><table class=\"mn-tabela\"><tr><th>Količina</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>Mejna koristnost dobrine A</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td></tr><tr><td>Mejna koristnost dobrine B</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr></table><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>1 enoto dobrine B.</span></li><li><span class=\"izbira-crka\">B</span><span>2 enoti dobrine B.</span></li><li><span class=\"izbira-crka\">C</span><span>3 enote dobrine B.</span></li><li><span class=\"izbira-crka\">D</span><span>4 enote dobrine B.</span></li><li><span class=\"izbira-crka\">E</span><span>5 enot dobrine B.</span></li></ol>",
+    "rezultat": "<strong>4.</strong> C (3 enote dobrine B)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (3 enote dobrine B)</span></div><div class=\"rk-kom\">MU<sub>A</sub> / P<sub>A</sub> = 4 / 12 = 1/3; MU<sub>B</sub> / 6 = 1/3 da MU<sub>B</sub> = 2, torej 3 enote B.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>5.</strong> Smuči in smučarski čevlji so <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>substitutni dobrini.</span></li><li><span class=\"izbira-crka\">B</span><span>komplementarni dobrini.</span></li><li><span class=\"izbira-crka\">C</span><span>subjektivni dobrini.</span></li><li><span class=\"izbira-crka\">D</span><span>eksistenčni dobrini.</span></li><li><span class=\"izbira-crka\">E</span><span>intermediarni dobrini.</span></li></ol>",
+    "rezultat": "<strong>5.</strong> B (komplementarni dobrini)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (komplementarni dobrini)</span></div><div class=\"rk-kom\">Smuči in čevlji se uporabljajo skupaj.</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>6.</strong> Podjetnik povečuje svoj kapital tako, da <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>del dobička ne porabi, ampak ga vloži v povečano proizvodnjo.</span></li><li><span class=\"izbira-crka\">B</span><span>ves dobiček porabi za lastne potrebe in tako povečuje gospodarsko rast.</span></li><li><span class=\"izbira-crka\">C</span><span>del dobička nameni v dobrodelne namene.</span></li><li><span class=\"izbira-crka\">D</span><span>zmanjša plače delavcem.</span></li><li><span class=\"izbira-crka\">E</span><span>ne plačuje računov dobaviteljem.</span></li></ol>",
+    "rezultat": "<strong>6.</strong> A (del dobička ne porabi, ampak ga vloži v povečano proizvodnjo)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A (del dobička ne porabi, ampak ga vloži v povečano proizvodnjo)</span></div><div class=\"rk-kom\">Kapital raste z vlaganjem dela dobička.</div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>7.</strong> Delovna sredstva kot proizvodni dejavnik so <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>surovine, ki jih potrebujemo za proizvodnjo.</span></li><li><span class=\"izbira-crka\">B</span><span>polizdelki, ki jih potrebujemo za proizvodnjo.</span></li><li><span class=\"izbira-crka\">C</span><span>zemlja in druga rudna bogastva, ki jih potrebujemo za proizvodnjo.</span></li><li><span class=\"izbira-crka\">D</span><span>orodje in stroji, ki jih potrebujemo za proizvodnjo.</span></li><li><span class=\"izbira-crka\">E</span><span>delovna sila, ki jo potrebujemo za proizvodnjo.</span></li></ol>",
+    "rezultat": "<strong>7.</strong> D (orodje in stroji, ki jih potrebujemo za proizvodnjo)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D (orodje in stroji, ki jih potrebujemo za proizvodnjo)</span></div><div class=\"rk-kom\">Delovna sredstva: orodja in stroji.</div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>8.</strong> Krivulja alternativnih možnosti proizvodnje je konkavna, ker <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>je količina žrtvovane količine dobrine B za povečanje količine proizvodnje dobrine A vedno enaka.</span></li><li><span class=\"izbira-crka\">B</span><span>je količina žrtvovane količine dobrine B za povečanje količine proizvodnje dobrine A vedno manjša.</span></li><li><span class=\"izbira-crka\">C</span><span>je količina žrtvovane količine dobrine B za povečanje količine proizvodnje dobrine A vedno večja.</span></li><li><span class=\"izbira-crka\">D</span><span>tehnološki napredek ponavadi spremeni obliko krivulje alternativnih možnosti.</span></li><li><span class=\"izbira-crka\">E</span><span>podjetniki niso naklonjeni tveganju.</span></li></ol>",
+    "rezultat": "<strong>8.</strong> C (je količina žrtvovane količine dobrine B za povečanje količine proizvodnje dobrine A vedno večja)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (je količina žrtvovane količine dobrine B za povečanje količine proizvodnje dobrine A vedno večja)</span></div><div class=\"rk-kom\">Žrtvovana količina B je vse večja (ključ C).</div></div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>9.</strong> Temeljno načelo gospodarnosti podjetja pravi, da je cilj podjetja <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>maksimirati proizvodnjo.</span></li><li><span class=\"izbira-crka\">B</span><span>minimirati stroške dela.</span></li><li><span class=\"izbira-crka\">C</span><span>maksimirati število zaposlenih.</span></li><li><span class=\"izbira-crka\">D</span><span>čim manj onesnaževati okolje.</span></li><li><span class=\"izbira-crka\">E</span><span>doseči določen učinek s čim manjšo porabo proizvodnih dejavnikov.</span></li></ol>",
+    "rezultat": "<strong>9.</strong> E (doseči določen učinek s čim manjšo porabo proizvodnih dejavnikov)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (doseči določen učinek s čim manjšo porabo proizvodnih dejavnikov)</span></div><div class=\"rk-kom\">Gospodarnost: dani učinek s čim manjšo porabo.</div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>10.</strong> Ekonomija obsega je pojav, ko <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>stroški na enoto proizvoda s povečevanjem obsega proizvodnje naraščajo.</span></li><li><span class=\"izbira-crka\">B</span><span>se stroški na enoto proizvoda s povečevanjem obsega proizvodnje ne spreminjajo.</span></li><li><span class=\"izbira-crka\">C</span><span>stroški na enoto proizvoda s povečevanjem obsega proizvodnje padajo.</span></li><li><span class=\"izbira-crka\">D</span><span>se uvajajo v proizvodni proces novi, izpopolnjeni stroji.</span></li><li><span class=\"izbira-crka\">E</span><span>podjetje dosega maksimalen dobiček.</span></li></ol>",
+    "rezultat": "<strong>10.</strong> C (stroški na enoto proizvoda s povečevanjem obsega proizvodnje padajo)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (stroški na enoto proizvoda s povečevanjem obsega proizvodnje padajo)</span></div><div class=\"rk-kom\">Ekonomija obsega: nižji stroški na enoto.</div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": [
+     "povprasevanje_ponudba"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>11.</strong> Povpraševanje se spreminja s spremembo okoliščin. Med subjektivne dejavnike povpraševanja uvrščamo <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>denarni dohodek potrošnika.</span></li><li><span class=\"izbira-crka\">B</span><span>zvišanje stopnje davka na dodano vrednost.</span></li><li><span class=\"izbira-crka\">C</span><span>spremembe v okusu potrošnikov.</span></li><li><span class=\"izbira-crka\">D</span><span>cene komplementarnih dobrin.</span></li><li><span class=\"izbira-crka\">E</span><span>cene substitutnih dobrin.</span></li></ol>",
+    "rezultat": "<strong>11.</strong> C (spremembe v okusu potrošnikov)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (spremembe v okusu potrošnikov)</span></div><div class=\"rk-kom\">Okus je subjektiven dejavnik.</div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>12.</strong> Slika prikazuje ponudbo in povpraševanje na trgu blaga A: krivulja ponudbe je navpična premica, povpraševanje je padajoče. Glede na značilno obliko krivulje lahko sklepamo, da je blago A <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>nujno zdravilo.</span></li><li><span class=\"izbira-crka\">B</span><span>kruh.</span></li><li><span class=\"izbira-crka\">C</span><span>vstopnica za ogled nogometne tekme.</span></li><li><span class=\"izbira-crka\">D</span><span>igrača.</span></li><li><span class=\"izbira-crka\">E</span><span>motorno kolo.</span></li></ol>",
+    "rezultat": "<strong>12.</strong> C (vstopnica za ogled nogometne tekme)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (vstopnica za ogled nogometne tekme)</span></div><div class=\"rk-kom\">Navpična ponudba: omejeno število vstopnic.</div></div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>13.</strong> Slika prikazuje trg otroških igrač: ponudba je nespremenjena, povpraševanje se premakne iz D v desno v D1. Premik krivulje iz D v D1 je lahko posledica <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>znižanja plač delavcev v industriji otroških igrač.</span></li><li><span class=\"izbira-crka\">B</span><span>znižanja carinskih stopenj na uvoz otroških igrač v Evropsko unijo.</span></li><li><span class=\"izbira-crka\">C</span><span>znižanja realnih plač v gospodarstvu.</span></li><li><span class=\"izbira-crka\">D</span><span>zvišanja cen otroških igrač.</span></li><li><span class=\"izbira-crka\">E</span><span>bližajočih se novoletnih praznikov.</span></li></ol>",
+    "rezultat": "<strong>13.</strong> E (bližajočih se novoletnih praznikov)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (bližajočih se novoletnih praznikov)</span></div><div class=\"rk-kom\">D v desno: prazniki.</div></div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>14.</strong> Slika prikazuje trg mleka. Ravnotežna cena je PR, ravnotežna količina QR. Država določi maksimalno ceno PMAX pod PR; pri njej je ponujena količina Q1, povpraševana pa Q2 (Q1 < QR < Q2). Država bo dosegla, da se bo ravnovesje vzpostavilo pri količini mleka Q2, če bo <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>znižala davke, ki jih plačujejo prebivalci pri nakupu mleka.</span></li><li><span class=\"izbira-crka\">B</span><span>subvencionirala proizvodnjo mleka.</span></li><li><span class=\"izbira-crka\">C</span><span>z uvedbo nižjih cen tudi za druga osnovna živila zvišala kupno moč prebivalcev.</span></li><li><span class=\"izbira-crka\">D</span><span>povečala transferna plačila prebivalcem.</span></li><li><span class=\"izbira-crka\">E</span><span>zvišala carine za mleko iz uvoza.</span></li></ol>",
+    "rezultat": "<strong>14.</strong> B (subvencionirala proizvodnjo mleka)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (subvencionirala proizvodnjo mleka)</span></div><div class=\"rk-kom\">Subvencije povečajo ponudbo do Q2 pri PMAX.</div></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": [
+     "elasticnost"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>15.</strong> Prodajalec sladoleda ve, da pri ceni 1,00 EUR za kepico sladoleda proda v povprečju 240 kepic na dan. Izračunajte cenovno elastičnost povpraševanja po kepicah sladoleda pri tem prodajalcu, če zviša ceno kepice na 1,10 EUR in proda 210 kepic na dan. <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>–0,7</span></li><li><span class=\"izbira-crka\">B</span><span>–1</span></li><li><span class=\"izbira-crka\">C</span><span>–1,4</span></li><li><span class=\"izbira-crka\">D</span><span>0,89</span></li><li><span class=\"izbira-crka\">E</span><span>1,4</span></li></ol>",
+    "rezultat": "<strong>15.</strong> C (–1,4)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (–1,4)</span></div><div class=\"rk-kom\">Sredinska metoda: (−30 / 225) : (0,1 / 1,05) ≈ −1,4.</div></div></div>"
+   },
+   {
+    "id": "16",
+    "poglavje": [
+     "elasticnost"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>16.</strong> Smučarsko središče Snežne poljane je s tržno raziskavo ugotovilo, da znaša vrednost koeficienta dohodkovne elastičnosti povpraševanja po turističnih namestitvah v smučarskem središču 4,1. Če se dohodek povpraševalcev poveča za 10 %, se povpraševanje po turističnih namestitvah v smučarskem središču Snežne poljane <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>poveča za 0, 41 %.</span></li><li><span class=\"izbira-crka\">B</span><span>poveča za 4,1 %.</span></li><li><span class=\"izbira-crka\">C</span><span>poveča za 41 %.</span></li><li><span class=\"izbira-crka\">D</span><span>zmanjša za 41%.</span></li><li><span class=\"izbira-crka\">E</span><span>zmanjša za 4,1 %.</span></li></ol>",
+    "rezultat": "<strong>16.</strong> C (poveča za 41 %)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (poveča za 41 %)</span></div><div class=\"rk-kom\">Ey = 4,1: dohodek +10 %, povpraševanje +41 %.</div></div></div>"
+   },
+   {
+    "id": "17",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>17.</strong> Razmere na trgih različnih dobrin se razlikujejo, trgi pa se razlikujejo po tem, kakšna je konkurenca na posameznih trgih. Stopnjo konkurence določa več dejavnikov, med drugimi tudi število kupcev in prodajalcev. Za monopolistično konkurenco je značilno, da je na trgu <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>veliko prodajalcev in malo kupcev.</span></li><li><span class=\"izbira-crka\">B</span><span>5 do 8 precej močnih prodajalcev in veliko kupcev.</span></li><li><span class=\"izbira-crka\">C</span><span>samo en prodajalec in veliko kupcev.</span></li><li><span class=\"izbira-crka\">D</span><span>večje število prodajalcev, od katerih ima eno podjetje premoč na trgu in veliko kupcev.</span></li><li><span class=\"izbira-crka\">E</span><span>večje število sorazmerno majhnih kupcev in prodajalcev, vendar nima nihče več kakor 5 % trga.</span></li></ol>",
+    "rezultat": "<strong>17.</strong> E (večje število sorazmerno majhnih kupcev in prodajalcev, vendar nima nihče več kakor 5 % trga)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">17.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (večje število sorazmerno majhnih kupcev in prodajalcev, vendar nima nihče več kakor 5 % trga)</span></div><div class=\"rk-kom\">Monopolistična konkurenca: veliko majhnih, nihče nad 5 %.</div></div></div>"
+   },
+   {
+    "id": "18",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>18.</strong> Slika prikazuje trg z monopolno konkurenco: padajoče povpraševanje d, krivulja mejnega prihodka MR ter krivulji MC in AC. Točka B je presečišče povpraševanja s cenovno osjo, C leži na povpraševanju, A je presečišče MC in AC (najnižja točka AC), D pa presečišče MR in MC. Monopolno ravnovesje se oblikuje v točki <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>A</span></li><li><span class=\"izbira-crka\">B</span><span>B</span></li><li><span class=\"izbira-crka\">C</span><span>C</span></li><li><span class=\"izbira-crka\">D</span><span>D</span></li><li><span class=\"izbira-crka\">E</span><span>Točka, v kateri se oblikuje monopolno ravnovesje, ni označena.</span></li></ol>",
+    "rezultat": "<strong>18.</strong> D (D)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">18.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D (D)</span></div><div class=\"rk-kom\">Monopolno ravnovesje je pri MR = MC (točka D).</div></div></div>"
+   },
+   {
+    "id": "19",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>19.</strong> Na trgu električne energije se je konkurenca spremenila iz monopolne v popolno konkurenco. Posledica te spremembe sta naslednji spremembi cene in prodane količine: <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Cena se je znižala, prodana količina se je povečala.</span></li><li><span class=\"izbira-crka\">B</span><span>Cena se je znižala, prodana količina se je zmanjšala.</span></li><li><span class=\"izbira-crka\">C</span><span>Cena se je zvišala, prodana količina se je zmanjšala.</span></li><li><span class=\"izbira-crka\">D</span><span>Cena se je zvišala, prodana količina se je povečala.</span></li><li><span class=\"izbira-crka\">E</span><span>Cena se ni spremenila, prodana količina se je povečala.</span></li></ol>",
+    "rezultat": "<strong>19.</strong> A (Cena se je znižala, prodana količina se je povečala)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">19.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A (Cena se je znižala, prodana količina se je povečala)</span></div><div class=\"rk-kom\">Popolna konkurenca: nižja cena, večja količina.</div></div></div>"
+   },
+   {
+    "id": "20",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>20.</strong> Slika prikazuje delovanje sindikatov na trgu delovne sile (urna mezda na navpični, zaposlitev na vodoravni osi): povpraševanje D je nespremenjeno, ponudba se premakne iz S v levo v S'. Sprememba je posledica <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>skrajšanja učne dobe.</span></li><li><span class=\"izbira-crka\">B</span><span>podaljšanje učne dobe.</span></li><li><span class=\"izbira-crka\">C</span><span>vzpodbujanja zaposlovanja tujih delavcev.</span></li><li><span class=\"izbira-crka\">D</span><span>zahteve sindikatov po zvišanju minimalnih mezd.</span></li><li><span class=\"izbira-crka\">E</span><span>stavke sindikalno organiziranih delavcev.</span></li></ol>",
+    "rezultat": "<strong>20.</strong> B (podaljšanje učne dobe)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">20.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (podaljšanje učne dobe)</span></div><div class=\"rk-kom\">Daljša učna doba zmanjša ponudbo dela.</div></div></div>"
+   },
+   {
+    "id": "21",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>21.</strong> Slika prikazuje trg posojilnega kapitala: ponudba je nespremenjena, povpraševanje po kapitalu se premakne iz D1 v desno v D2. Krivulja povpraševanja po kapitalu se bo iz D1 premaknila v D2, če <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>se poveča obrestna mera za izposojeni kapital.</span></li><li><span class=\"izbira-crka\">B</span><span>se zvišajo nominalne plače potrošnikov.</span></li><li><span class=\"izbira-crka\">C</span><span>centralna banka zviša stopnjo obveznih rezerv in tako poveča povpraševanje po denarju.</span></li><li><span class=\"izbira-crka\">D</span><span>se poveča interes za posojila.</span></li><li><span class=\"izbira-crka\">E</span><span>se zniža povprečna profitna mera podjetij.</span></li></ol>",
+    "rezultat": "<strong>21.</strong> D (se poveča interes za posojila)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">21.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D (se poveča interes za posojila)</span></div><div class=\"rk-kom\">Večji interes za posojila poveča povpraševanje.</div></div></div>"
+   },
+   {
+    "id": "22",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>22.</strong> Višja cena za kvadratni meter stanovanja v središču mesta izvira iz <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>tega, da so ta stanovanja običajno v lepših zgradbah v primerjavi s stanovanji v primestnih naseljih.</span></li><li><span class=\"izbira-crka\">B</span><span>višje cene zemljišč, ki jo je lastnik zemljišča moral plačati, preden je lahko zgradil stanovanja.</span></li><li><span class=\"izbira-crka\">C</span><span>višjih plač stanovalcev, saj se za stanovanja v mestnih središčih odločajo predvsem prebivalci z višjimi dohodki.</span></li><li><span class=\"izbira-crka\">D</span><span>višjih stroškov gradnje zaradi težjega dostopa do gradbišča.</span></li><li><span class=\"izbira-crka\">E</span><span>tega, da so stanovanja v mestnem središču zaradi dragih lokacij manjša kakor v primestnih naseljih.</span></li></ol>",
+    "rezultat": "<strong>22.</strong> B (višje cene zemljišč, ki jo je lastnik zemljišča moral plačati, preden je lahko zgradil stanovanja)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">22.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (višje cene zemljišč, ki jo je lastnik zemljišča moral plačati, preden je lahko zgradil stanovanja)</span></div><div class=\"rk-kom\">Višja cena zemljišča (renta) v središču.</div></div></div>"
+   },
+   {
+    "id": "23",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>23.</strong> Vir konjunkturnega ekstradobička v podjetju je <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>v inovacijah, ki jih uvaja podjetnik.</span></li><li><span class=\"izbira-crka\">B</span><span>v znižanju proizvodnih stroškov podjetja.</span></li><li><span class=\"izbira-crka\">C</span><span>v monopolni tržni strukturi, ki omogoča podjetju prodajo po ceni, precej višji od stroškov.</span></li><li><span class=\"izbira-crka\">D</span><span>v velikem povpraševanju, zaradi katerega se cena zviša.</span></li><li><span class=\"izbira-crka\">E</span><span>v kartelnem dogovarjanju med podjetji, ki omogoča višje cene.</span></li></ol>",
+    "rezultat": "<strong>23.</strong> D (v velikem povpraševanju, zaradi katerega se cena zviša)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">23.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D (v velikem povpraševanju, zaradi katerega se cena zviša)</span></div><div class=\"rk-kom\">Konjunkturni ekstradobiček izhaja iz povpraševanja.</div></div></div>"
+   },
+   {
+    "id": "24",
+    "poglavje": [
+     "denar_banke"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>24.</strong> Žiga je zamujal na predavanja in ni upošteval prepovedi parkiranja pred fakulteto. Prometna policija mu je izročila položnico za plačilo kazni za nepravilno parkiranje v višini 40 EUR. Ko je Žiga plačal kazen za storjeni prekršek, je denar opravil funkcijo <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>merila vrednosti.</span></li><li><span class=\"izbira-crka\">B</span><span>menjalnega posrednika.</span></li><li><span class=\"izbira-crka\">C</span><span>plačilnega sredstva.</span></li><li><span class=\"izbira-crka\">D</span><span>hranilca vrednosti.</span></li><li><span class=\"izbira-crka\">E</span><span>svetovnega denarja.</span></li></ol>",
+    "rezultat": "<strong>24.</strong> C (plačilnega sredstva)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">24.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (plačilnega sredstva)</span></div><div class=\"rk-kom\">Plačilo kazni: plačilno sredstvo.</div></div></div>"
+   },
+   {
+    "id": "25",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>25.</strong> Slika prikazuje stroške pridelave kilograma krompirja ter višino absolutne in diferencialne rente na zemljiščih A, B, C, D in E (A najbolj, E najmanj rodovitno). Cena je enaka za vse; pod njo so stolpci stroškov pridelave, ki naraščajo od A proti E, nad vsemi stolpci pa je enako visok črtkan pravokotnik. Črtkano označeni pravokotniki prikazujejo <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>absolutno rento.</span></li><li><span class=\"izbira-crka\">B</span><span>diferencialno rento.</span></li><li><span class=\"izbira-crka\">C</span><span>proizvodne stroške.</span></li><li><span class=\"izbira-crka\">D</span><span>absolutno in diferencialno rento.</span></li><li><span class=\"izbira-crka\">E</span><span>ceno krompirja.</span></li></ol>",
+    "rezultat": "<strong>25.</strong> A (absolutno rento)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">25.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A (absolutno rento)</span></div><div class=\"rk-kom\">Enak pas nad vsemi zemljišči je absolutna renta.</div></div></div>"
+   },
+   {
+    "id": "26",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>26.</strong> Med notranje vire financiranja podjetij uvrščamo <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>akumulacijo.</span></li><li><span class=\"izbira-crka\">B</span><span>blagovna posojila.</span></li><li><span class=\"izbira-crka\">C</span><span>bančna posojila.</span></li><li><span class=\"izbira-crka\">D</span><span>finančne vložke države.</span></li><li><span class=\"izbira-crka\">E</span><span>pridobivanje kapitala na trgu kapitala.</span></li></ol>",
+    "rezultat": "<strong>26.</strong> A (akumulacijo)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">26.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A (akumulacijo)</span></div><div class=\"rk-kom\">Notranji vir je akumulacija.</div></div></div>"
+   },
+   {
+    "id": "27",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>27.</strong> Na sliki je prikazana ena od oblik večanja kapitala: več manjših kapitalov (K) se s puščicami združi v en velik kapital (K). Slika prikazuje proces <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>koncentracije kapitala.</span></li><li><span class=\"izbira-crka\">B</span><span>centralizacije kapitala.</span></li><li><span class=\"izbira-crka\">C</span><span>nastanek regionalne ekonomske integracije.</span></li><li><span class=\"izbira-crka\">D</span><span>oblikovanje finančnega kapitala.</span></li><li><span class=\"izbira-crka\">E</span><span>izvoz kapitala v drugo državo.</span></li></ol>",
+    "rezultat": "<strong>27.</strong> B (centralizacije kapitala)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">27.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (centralizacije kapitala)</span></div><div class=\"rk-kom\">Združitev več kapitalov je centralizacija.</div></div></div>"
+   },
+   {
+    "id": "28",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>28.</strong> Kriza države blaginje je posledica <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>krčenja države blaginje na raven, ki si jo država lahko privošči.</span></li><li><span class=\"izbira-crka\">B</span><span>privatizacije javnega sektorja.</span></li><li><span class=\"izbira-crka\">C</span><span>sposobnosti posameznikov, da sami poskrbijo za svojo blaginjo.</span></li><li><span class=\"izbira-crka\">D</span><span>prevelikega obsega zasebne lastnine.</span></li><li><span class=\"izbira-crka\">E</span><span>pretiranega povečanja davčne obremenitve podjetij in prebivalstva.</span></li></ol>",
+    "rezultat": "<strong>28.</strong> E (pretiranega povečanja davčne obremenitve podjetij in prebivalstva)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">28.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (pretiranega povečanja davčne obremenitve podjetij in prebivalstva)</span></div><div class=\"rk-kom\">Ključ: kriza izhaja iz prevelike davčne obremenitve.</div></div></div>"
+   },
+   {
+    "id": "29",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>29.</strong> Podjetje, ki ima več kakor 40 % trga in nima resnega tekmeca, je <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>monopolistično podjetje.</span></li><li><span class=\"izbira-crka\">B</span><span>dominantno podjetje.</span></li><li><span class=\"izbira-crka\">C</span><span>čvrst oligopol.</span></li><li><span class=\"izbira-crka\">D</span><span>korporacija.</span></li><li><span class=\"izbira-crka\">E</span><span>transnacionalna korporacija.</span></li></ol>",
+    "rezultat": "<strong>29.</strong> B (dominantno podjetje)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">29.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (dominantno podjetje)</span></div><div class=\"rk-kom\">Več kot 40 % brez tekmeca: dominantno podjetje.</div></div></div>"
+   },
+   {
+    "id": "30",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>30.</strong> V nekaterih gospodarstvih poskuša država okrepiti nacionalni kapital za nastop na svetovnem trgu. To dosega <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>z državnim uravnavanjem gospodarskega razvoja in ciklov.</span></li><li><span class=\"izbira-crka\">B</span><span>z oblikovanjem državne lastnine.</span></li><li><span class=\"izbira-crka\">C</span><span>s protekcionistično politiko varovanja domače industrije.</span></li><li><span class=\"izbira-crka\">D</span><span>z državnim planiranjem.</span></li><li><span class=\"izbira-crka\">E</span><span>z ustreznim sistemom prerazdelitve dohodka.</span></li></ol>",
+    "rezultat": "<strong>30.</strong> C (s protekcionistično politiko varovanja domače industrije)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">30.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (s protekcionistično politiko varovanja domače industrije)</span></div><div class=\"rk-kom\">Protekcionizem varuje domačo industrijo.</div></div></div>"
+   },
+   {
+    "id": "31",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>31.</strong> Delniška lastnina omogoča razpršitev tveganja vlagateljev zato, ker <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>ima posamezna delnica nizko nominalno vrednost in tako malo tvegajo.</span></li><li><span class=\"izbira-crka\">B</span><span>upravljajo delniško družbo menedžerji, ki so strokovnjaki.</span></li><li><span class=\"izbira-crka\">C</span><span>tvegajo tudi drugi solastniki.</span></li><li><span class=\"izbira-crka\">D</span><span>lahko kupijo prednostne delnice.</span></li><li><span class=\"izbira-crka\">E</span><span>lahko razporedijo svoj kapital v več podjetij.</span></li></ol>",
+    "rezultat": "<strong>31.</strong> E (lahko razporedijo svoj kapital v več podjetij)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">31.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (lahko razporedijo svoj kapital v več podjetij)</span></div><div class=\"rk-kom\">Kapital lahko razporedijo v več podjetij.</div></div></div>"
+   },
+   {
+    "id": "32",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>32.</strong> Hilferding je v svojem delu Finančni kapital navedel kot eno od ovir za selitev kapitala v donosnejše panoge <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>zvišanje davka na dobiček v konjunkturnih panogah.</span></li><li><span class=\"izbira-crka\">B</span><span>povečano tveganje, saj nova velika podjetja s svojo ponudbo vplivajo na padec cen.</span></li><li><span class=\"izbira-crka\">C</span><span>nacionalizacijo uspešnih podjetij v času krize in prepoved preseljevanja kapitala.</span></li><li><span class=\"izbira-crka\">D</span><span>skrajšanje obrata kapitala, ker oprema hitreje zastara.</span></li><li><span class=\"izbira-crka\">E</span><span>zmanjšano tveganje, ker prevladuje nepopolna konkurenca.</span></li></ol>",
+    "rezultat": "<strong>32.</strong> B (povečano tveganje, saj nova velika podjetja s svojo ponudbo vplivajo na padec cen)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">32.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (povečano tveganje, saj nova velika podjetja s svojo ponudbo vplivajo na padec cen)</span></div><div class=\"rk-kom\">Hilferding: nova velika podjetja zbijejo cene, kar poveča tveganje.</div></div></div>"
+   },
+   {
+    "id": "33",
+    "poglavje": [
+     "bdp_rast"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>33.</strong> V sektorski sestavi slovenskega bruto domačega proizvoda ima(jo) največji delež <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>storitvene dejavnosti.</span></li><li><span class=\"izbira-crka\">B</span><span>kmetijske dejavnosti.</span></li><li><span class=\"izbira-crka\">C</span><span>inovativne dejavnosti.</span></li><li><span class=\"izbira-crka\">D</span><span>trgovina.</span></li><li><span class=\"izbira-crka\">E</span><span>industrija.</span></li></ol>",
+    "rezultat": "<strong>33.</strong> A (storitvene dejavnosti)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">33.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A (storitvene dejavnosti)</span></div><div class=\"rk-kom\">Največji delež imajo storitve.</div></div></div>"
+   },
+   {
+    "id": "34",
+    "poglavje": [
+     "bdp_rast"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>34.</strong> Obkrožite pravilno trditev v zvezi s prebivalstvom: <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>Zaposleni in aktivno prebivalstvo sta izraza za isto skupino prebivalcev v neki državi.</span></li><li><span class=\"izbira-crka\">B</span><span>Redni študentje, ki ne iščejo zaposlitve, so brezposelni.</span></li><li><span class=\"izbira-crka\">C</span><span>Petra je po osemmesečnem iskanju nove zaposlitve začela delati na črno. Po metodi ILO se uvršča med brezposelne osebe.</span></li><li><span class=\"izbira-crka\">D</span><span>Stopnja brezposelnosti po metodi ILO je večja od stopnje registrirane brezposelnosti.</span></li><li><span class=\"izbira-crka\">E</span><span>Matej je kot štipendist podjetja Telekom, d.d., oseba z lastnimi dohodki.</span></li></ol>",
+    "rezultat": "<strong>34.</strong> E (Matej je kot štipendist podjetja Telekom, d.d., oseba z lastnimi dohodki)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">34.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">E (Matej je kot štipendist podjetja Telekom, d.d., oseba z lastnimi dohodki)</span></div><div class=\"rk-kom\">Pravilna je trditev E (po ključu).</div></div></div>"
+   },
+   {
+    "id": "35",
+    "poglavje": [
+     "bdp_rast"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>35.</strong> Podatek, da je v državi Saliji stopnja naravne rasti prebivalstva 5 ‰, nam pove, da <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>se v državi Saliji na vsakih 1000 prebivalcev število prebivalcev zmanjša za 5.</span></li><li><span class=\"izbira-crka\">B</span><span>je bilo v državi Saliji na 1000 prebivalcev 5 rojstev več kakor smrti.</span></li><li><span class=\"izbira-crka\">C</span><span>je bilo v državi Saliji na 100 prebivalcev 5 rojstev več kakor smrti.</span></li><li><span class=\"izbira-crka\">D</span><span>je v državi Saliji na 1000 prebivalcev umrlo 5 ljudi več, kolikor se jih je rodilo.</span></li><li><span class=\"izbira-crka\">E</span><span>se je v državi Saliji na 1000 prebivalcev rodilo 5 otrok.</span></li></ol>",
+    "rezultat": "<strong>35.</strong> B (je bilo v državi Saliji na 1000 prebivalcev 5 rojstev več kakor smrti)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">35.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (je bilo v državi Saliji na 1000 prebivalcev 5 rojstev več kakor smrti)</span></div><div class=\"rk-kom\">5 ‰: na 1.000 prebivalcev 5 rojstev več kot smrti.</div></div></div>"
+   },
+   {
+    "id": "36",
+    "poglavje": [
+     "denar_banke"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>36.</strong> V preglednici so podatki o nominalnem BDP v neki državi v letih 2009 in 2010 ter nominalna in realna rast BDP. V letu 2010 so se cene življenjskih potrebščin povečale za <em>(1 točka)</em></p><table class=\"mn-tabela\"><tr><th>Leto</th><th>Nominalni BDP (EUR)</th><th>Rast nominalnega BDP (%)</th><th>Rast realnega BDP (%)</th></tr><tr><td>2009</td><td>21.450</td><td>11,9</td><td>3,2</td></tr><tr><td>2010</td><td>23.540</td><td>9,7</td><td>2,0</td></tr></table><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>4,75 %</span></li><li><span class=\"izbira-crka\">B</span><span>6,5 %</span></li><li><span class=\"izbira-crka\">C</span><span>7,5 %</span></li><li><span class=\"izbira-crka\">D</span><span>7,7 %</span></li><li><span class=\"izbira-crka\">E</span><span>8,4 %</span></li></ol>",
+    "rezultat": "<strong>36.</strong> C (7,5 %)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">36.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C (7,5 %)</span></div><div class=\"rk-kom\">1,097 / 1,020 = 1,075, torej 7,5 %.</div></div></div>"
+   },
+   {
+    "id": "37",
+    "poglavje": [
+     "denar_banke"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>37.</strong> Če želi centralna banka pospešiti gospodarsko dejavnost, bo <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>zmanjšala emisijo primarnega denarja.</span></li><li><span class=\"izbira-crka\">B</span><span>prodala državne obveznice poslovnim bankam.</span></li><li><span class=\"izbira-crka\">C</span><span>zvišala eskontno stopnjo.</span></li><li><span class=\"izbira-crka\">D</span><span>zmanjšala stopnjo obvezne rezerve poslovnih bank.</span></li><li><span class=\"izbira-crka\">E</span><span>uvedla fiksen devizni tečaj.</span></li></ol>",
+    "rezultat": "<strong>37.</strong> D (zmanjšala stopnjo obvezne rezerve poslovnih bank)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">37.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D (zmanjšala stopnjo obvezne rezerve poslovnih bank)</span></div><div class=\"rk-kom\">Nižja obvezna rezerva pospeši dejavnost.</div></div></div>"
+   },
+   {
+    "id": "38",
+    "poglavje": [
+     "evropska_unija_ekonomija"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>38.</strong> Za vstop v Evropsko monetarno unijo (EMU) mora država izpolnjevati štiri kriterije. Fiskalna kriterija sta <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>javni dolg ne sme biti večji od 60 % BDP, primanjkljaj pa ne večji od 7 % BDP.</span></li><li><span class=\"izbira-crka\">B</span><span>javni dolg ne sme biti manjši od 60 % BDP, primanjkljaj pa ne večji od 3 % BDP.</span></li><li><span class=\"izbira-crka\">C</span><span>javni dolg ne sme biti večji od 60 % BDP, primanjkljaj pa ne manjši od 3 % BDP.</span></li><li><span class=\"izbira-crka\">D</span><span>javni dolg ne sme biti večji od 60 % BDP, primanjkljaj pa ne večji od 3 % BDP.</span></li><li><span class=\"izbira-crka\">E</span><span>javni dolg ne sme biti večji od 30 % BDP, primanjkljaj pa ne večji od 6 % BDP.</span></li></ol>",
+    "rezultat": "<strong>38.</strong> D (javni dolg ne sme biti večji od 60 % BDP, primanjkljaj pa ne večji od 3 % BDP)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">38.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D (javni dolg ne sme biti večji od 60 % BDP, primanjkljaj pa ne večji od 3 % BDP)</span></div><div class=\"rk-kom\">Dolg do 60 % BDP, primanjkljaj do 3 % BDP.</div></div></div>"
+   },
+   {
+    "id": "39",
+    "poglavje": [
+     "mednarodna_menjava"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>39.</strong> Plačilna bilanca je <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>letno poročilo vlade o izdatkih državnega proračuna.</span></li><li><span class=\"izbira-crka\">B</span><span>shema vseh plačil, ki gredo legalno prek državne meje v enem letu.</span></li><li><span class=\"izbira-crka\">C</span><span>prikaz uspeha poslovanja v podjetjih v enem letu.</span></li><li><span class=\"izbira-crka\">D</span><span>prikaz izvoza in uvoza blaga države v enem letu.</span></li><li><span class=\"izbira-crka\">E</span><span>vsota letnih bilanc vseh finančnih institucij v narodnem gospodarstvu.</span></li></ol>",
+    "rezultat": "<strong>39.</strong> B (shema vseh plačil, ki gredo legalno prek državne meje v enem letu)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">39.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B (shema vseh plačil, ki gredo legalno prek državne meje v enem letu)</span></div><div class=\"rk-kom\">Plačilna bilanca: vsa legalna plačila čez mejo.</div></div></div>"
+   },
+   {
+    "id": "40",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 1,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>40.</strong> S pokojninsko reformo je Slovenija vpeljala dva stebra pokojninskega zavarovanja. Drugi steber vključuje <em>(1 točka)</em></p><ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>obvezno pokojninsko zavarovanje.</span></li><li><span class=\"izbira-crka\">B</span><span>obvezno in prostovoljno pokojninsko zavarovanje.</span></li><li><span class=\"izbira-crka\">C</span><span>obvezno in prostovoljno dodatno pokojninsko zavarovanje.</span></li><li><span class=\"izbira-crka\">D</span><span>prostovoljno dodatno pokojninsko zavarovanje.</span></li><li><span class=\"izbira-crka\">E</span><span>državno pokojninsko zavarovanje.</span></li></ol>",
+    "rezultat": "<strong>40.</strong> D (prostovoljno dodatno pokojninsko zavarovanje)",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">40.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D (prostovoljno dodatno pokojninsko zavarovanje)</span></div><div class=\"rk-kom\">Drugi steber: prostovoljno dodatno pokojninsko zavarovanje.</div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-ekonomija-2012-spomladanski-2",
+  "predmet": "ekonomija",
+  "raven": "enotna",
+  "leto": 2012,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "stevilka": 2,
+  "datum": "14. junij 2012",
+  "pdf": "https://www.ric.si/mma/m121-701-1-2/2012101507453987/?m=1350279939",
+  "ocenjevanje": "https://www.ric.si/mma/m121-701-1-4/2012101507454104/?m=1350279941",
+  "naslov": "Ekonomija, spomladanski rok 2012, izpitna pola 2",
+  "navodilo": "90 minut, 6 nalog, 60 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (ekonomija, spomladanski rok 2012, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike iz uradne pole so nadomeščene z našimi preglednicami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Transformacijska krivulja</strong></p><p>Država Karnija se srečuje z ekonomskim problemom in relativno redkostjo.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Opredelite transformacijsko krivuljo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Točke na krivulji so dejanski / optimalni / potencialni proizvod. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Navedite vprašanji proizvodne izbire. <em>(1 točka)</em></p><table class=\"mn-tabela\"><tr><th>Izbira</th><th>Potrošne dobrine</th><th>Kapitalne dobrine</th></tr><tr><td>A</td><td>0</td><td>90</td></tr><tr><td>B</td><td>20</td><td>80</td></tr><tr><td>C</td><td>40</td><td>65</td></tr><tr><td>D</td><td>60</td><td>47</td></tr><tr><td>E</td><td>80</td><td>26</td></tr><tr><td>F</td><td>100</td><td>0</td></tr></table><p class=\"pola-vprasanje\"><strong>1.4.</strong> Pri 40 enotah potrošnih dobrin lahko proizvedejo največ ___ kapitalnih. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.5.</strong> S 40 na 60 potrošnih dobrin: kapitalne povečati / zmanjšati za ___; to imenujemo ___. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.6.</strong> Zapišite izbiro, pri kateri Karnija izgublja del potencialnega proizvoda. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.7.</strong> Iz E v D pridobijo 21 kapitalnih, iz B v A le 10. Zakaj je učinek slabši? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.8.</strong> Slika A: krivulja se premakne navzven le na osi potrošnih dobrin. Vzrok? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.9.</strong> Slika B: krivulja se premakne navznoter. Vzrok? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>1.1.</strong> Največje možne količine proizvodnje dveh dobrin ob polni in najboljši izrabi dejavnikov.<br><strong>1.2.</strong> potencialni proizvod<br><strong>1.3.</strong> kaj (in koliko) proizvajati; kako proizvajati<br><strong>1.4.</strong> 65<br><strong>1.5.</strong> zmanjšati za 18; alternativni strošek<br><strong>1.6.</strong> Npr. 70 kapitalnih in 20 potrošnih dobrin (točka pod krivuljo).<br><strong>1.7.</strong> Dejavniki so specializirani, zato so dodatni vse manj učinkoviti; alternativni strošek narašča.<br><strong>1.8.</strong> večja produktivnost v proizvodnji potrošnih dobrin<br><strong>1.9.</strong> naravne nesreče (poplave, potres) ali vojna",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Največje možne količine proizvodnje dveh dobrin ob polni in najboljši izrabi dejavnikov.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">potencialni proizvod</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">kaj (in koliko) proizvajati; kako proizvajati</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">65</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">zmanjšati za 18; alternativni strošek</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Npr. 70 kapitalnih in 20 potrošnih dobrin (točka pod krivuljo).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Dejavniki so specializirani, zato so dodatni vse manj učinkoviti; alternativni strošek narašča.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">večja produktivnost v proizvodnji potrošnih dobrin</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.9.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">naravne nesreče (poplave, potres) ali vojna</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Proizvodni dejavniki in merila uspešnosti poslovanja</strong></p><p>Podjetje Sladoled proizvaja sladoled Sladke sanje v 1000-ml embalaži.</p><p class=\"pola-vprasanje\"><strong>2.1.</strong> Opredelite delo kot proizvodni dejavnik. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Navedite tri načine za večjo produktivnost dela. <em>(2 točki)</em></p><p>Najemnina 24.000 EUR na leto, plače 36.000 EUR, material 2 EUR na sladoled; prodali so 30.000 enot po 5 EUR.</p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Izračunajte dobiček. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.4.</strong> Izračunajte ekonomičnost in jo pojasnite. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>2.5.</strong> Izračunajte kapital, če je rentabilnost 50 %. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.6.</strong> Navedite dva načina za boljšo rentabilnost. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.7.</strong> Katero merilo uspešnosti je najpomembnejše in zakaj? <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> Smotrna človekova dejavnost pri proizvodnji dobrin in storitev.<br><strong>2.2.</strong> novi stroji, višje plače (motivacija), boljša organizacija, izpopolnjevanje delavcev<br><strong>2.3.</strong> 30.000 EUR<br><strong>2.4.</strong> 1,25; prihodki presegajo stroške, poslovanje je ekonomično<br><strong>2.5.</strong> 60.000 EUR<br><strong>2.6.</strong> višja cena, večja prodaja, nižji stroški<br><strong>2.7.</strong> Rentabilnost: kaže dobiček glede na vloženi kapital, oplajanje kapitala pa je temeljni motiv.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Smotrna človekova dejavnost pri proizvodnji dobrin in storitev.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">novi stroji, višje plače (motivacija), boljša organizacija, izpopolnjevanje delavcev</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">30.000 EUR</span></div><div class=\"rk-kom\">150.000 − (60.000 + 24.000 + 36.000).</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1,25; prihodki presegajo stroške, poslovanje je ekonomično</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">60.000 EUR</span></div><div class=\"rk-kom\">30.000 / 0,5.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">višja cena, večja prodaja, nižji stroški</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Rentabilnost: kaže dobiček glede na vloženi kapital, oplajanje kapitala pa je temeljni motiv.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "trzne_strukture",
+     "povprasevanje_ponudba",
+     "elasticnost"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Dejavniki konkurence in ponudba</strong></p><p>Način in učinkovitost delovanja trga določa struktura konkurence.</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Naštejte dejavnike konkurence na trgu. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Opredelite dejavnike oligopolne konkurence. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Pojasnite razliko med spremembo obsega ponudbe in spremembo ponudbe. <em>(2 točki)</em></p><table class=\"mn-tabela\"><tr><th>Cena (EUR)</th><th>40</th><th>50</th><th>60</th><th>70</th><th>80</th></tr><tr><td>Količina</td><td>130</td><td>190</td><td>240</td><td>270</td><td>290</td></tr></table><p class=\"pola-vprasanje\"><strong>3.4.</strong> Narišite krivuljo tržne ponudbe. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>3.5.</strong> Izračunajte cenovno elastičnost ponudbe med 50 in 60 EUR. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.6.</strong> Kako bi dražji aluminij vplival na ponudbo? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> število ponudnikov in povpraševalcev, homogenost blaga, mobilnost dejavnikov, racionalnost udeležencev<br><strong>3.2.</strong> malo močnih ponudnikov, standardni ali diferencirani proizvodi, težaven vstop, dobra obveščenost kupcev<br><strong>3.3.</strong> Obseg ponudbe se spremeni zaradi cene (premik po krivulji); ponudba se spremeni zaradi drugih dejavnikov (premik krivulje).<br><strong>3.4.</strong> Naraščajoča krivulja z označenima osema.<br><strong>3.5.</strong> 1,3<br><strong>3.6.</strong> Ponudba bi se zmanjšala (premik v levo).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">število ponudnikov in povpraševalcev, homogenost blaga, mobilnost dejavnikov, racionalnost udeležencev</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">malo močnih ponudnikov, standardni ali diferencirani proizvodi, težaven vstop, dobra obveščenost kupcev</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Obseg ponudbe se spremeni zaradi cene (premik po krivulji); ponudba se spremeni zaradi drugih dejavnikov (premik krivulje).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Naraščajoča krivulja z označenima osema.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1,3</span></div><div class=\"rk-kom\">Sredinska metoda: (50 / 215) : (10 / 55) = 1,28.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ponudba bi se zmanjšala (premik v levo).</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "denar_banke",
+     "ekonomska_politika"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Obresti in obrestna mera</strong></p><p>Obrestna mera se določi na trgu posojilnega kapitala.</p><p class=\"pola-vprasanje\"><strong>4.1.</strong> Opredelite funkciji tržne obrestne mere. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Skicirajte trg posojilnega kapitala in označite ravnotežno obrestno mero. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Podjetnik si izposodi kapital, ko je obrestna mera nižja / enaka / višja od pričakovane profitne mere. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Navedite tri povpraševalce po posojilih in razloge. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.5.</strong> Za 600.000 EUR je plačal 18.000 EUR obresti. Izračunajte obrestno mero. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.6.</strong> Ob 4-odstotni inflaciji je realna obrestna mera negativna / pozitivna / enaka nominalni. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.7.</strong> Za posojilojemalce je takšna mera spodbudna / nespodbudna. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.8.</strong> Pojasnite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>4.1.</strong> usmerja omejen kapital v najproduktivnejše projekte; spodbuja varčevanje<br><strong>4.2.</strong> Naraščajoča ponudba prihrankov in padajoče povpraševanje po posojilih; presečišče je ravnotežje.<br><strong>4.3.</strong> nižja<br><strong>4.4.</strong> gospodinjstva (dohodki ne zadoščajo), podjetja (investicije), država (davki ne zadoščajo)<br><strong>4.5.</strong> 3 %<br><strong>4.6.</strong> negativna<br><strong>4.7.</strong> spodbudna<br><strong>4.8.</strong> Realno vrnejo manj, saj ima vrnjeni denar manjšo kupno moč.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">usmerja omejen kapital v najproduktivnejše projekte; spodbuja varčevanje</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Naraščajoča ponudba prihrankov in padajoče povpraševanje po posojilih; presečišče je ravnotežje.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">nižja</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">gospodinjstva (dohodki ne zadoščajo), podjetja (investicije), država (davki ne zadoščajo)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">3 %</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">negativna</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">spodbudna</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Realno vrnejo manj, saj ima vrnjeni denar manjšo kupno moč.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "mednarodna_menjava"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Mednarodni ekonomski odnosi</strong></p><p>Sodobna gospodarstva so odprta in vse bolj povezana.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Navedite in pojasnite dva tokova mednarodne menjave. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Pojasnite razlog za regionalne integracije in navedite dve. <em>(2 točki)</em></p><p>Nokia je imela leta 2009 petnajst proizvodnih enot v devetih državah in več kot 123.000 zaposlenih.</p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Kako imenujemo takšno korporacijo in zakaj? <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.4.</strong> Navedite dva razloga za enoto v Romuniji. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.5.</strong> Navedite tri ugodne učinke za Romunijo. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.6.</strong> Zakaj lahko enota v Indiji povzroči dualno strukturo? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>5.1.</strong> gibanje blaga in storitev, kapitala, tehnologije, delovne sile<br><strong>5.2.</strong> Države s skupnimi interesi s povezovanjem pridobijo moč; EU, EFTA, NAFTA, ASEAN, CEFTA.<br><strong>5.3.</strong> Transnacionalna korporacija: proizvodnja je razporejena po svetu, vodenje v centrali, maksimira skupni dobiček.<br><strong>5.4.</strong> cenejši dejavniki, davčne olajšave, milejši ekološki predpisi, nov trg<br><strong>5.5.</strong> nova delovna mesta, zaslužki, davki, sodobna tehnologija, vključevanje kooperantov<br><strong>5.6.</strong> Podružnica je sodoben sektor ob majhnih lokalnih podjetjih in naturalni proizvodnji.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">gibanje blaga in storitev, kapitala, tehnologije, delovne sile</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Države s skupnimi interesi s povezovanjem pridobijo moč; EU, EFTA, NAFTA, ASEAN, CEFTA.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Transnacionalna korporacija: proizvodnja je razporejena po svetu, vodenje v centrali, maksimira skupni dobiček.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">cenejši dejavniki, davčne olajšave, milejši ekološki predpisi, nov trg</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">nova delovna mesta, zaslužki, davki, sodobna tehnologija, vključevanje kooperantov</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Podružnica je sodoben sektor ob majhnih lokalnih podjetjih in naturalni proizvodnji.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "bdp_rast"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Prebivalstvo</strong></p><p>Prebivalstvo je najpomembnejši dejavnik BDP.</p><p class=\"pola-vprasanje\"><strong>6.1.</strong> Opredelite prebivalstvo kot dejavnik potencialnega BDP. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Navedite dejavnike rasti prebivalstva. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Kako izračunamo stopnjo naravne rasti? <em>(1 točka)</em></p><p>Prebivalcev je 2 milijona, aktivnih 900.000, oseb z lastnimi dohodki 520.000, zaposlenih 820.000.</p><p class=\"pola-vprasanje\"><strong>6.4.</strong> Izračunajte vzdrževano prebivalstvo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.5.</strong> Izračunajte brezposelne. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.6.</strong> Pojasnite pojem človeški kapital. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.7.</strong> Kdo so brezposelni in kako se metodologiji razlikujeta? <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>6.8.</strong> Brezposelnih je 75.000, stopnja je 10 %. Koliko je aktivnih? <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> Vir delovne sile, ki ustvarja BDP, in domači trg.<br><strong>6.2.</strong> nataliteta, mortaliteta, migracije<br><strong>6.3.</strong> stopnja natalitete − stopnja mortalitete<br><strong>6.4.</strong> 580.000<br><strong>6.5.</strong> 80.000<br><strong>6.6.</strong> Kvalitativne značilnosti aktivnega prebivalstva: izobrazba, izkušnje, zdravje.<br><strong>6.7.</strong> Brez zaposlitve, a jo aktivno iščejo; slovenska statistika šteje registrirane, ILO pa anketno brezposelnost (ta je nižja).<br><strong>6.8.</strong> 750.000",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Vir delovne sile, ki ustvarja BDP, in domači trg.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">nataliteta, mortaliteta, migracije</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">stopnja natalitete − stopnja mortalitete</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">580.000</span></div><div class=\"rk-kom\">2.000.000 − 900.000 − 520.000.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">80.000</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Kvalitativne značilnosti aktivnega prebivalstva: izobrazba, izkušnje, zdravje.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Brez zaposlitve, a jo aktivno iščejo; slovenska statistika šteje registrirane, ILO pa anketno brezposelnost (ta je nižja).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">750.000</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ },
+ {
   "id": "ric-ekonomija-2012-jesenski-1",
   "predmet": "ekonomija",
   "raven": "enotna",
