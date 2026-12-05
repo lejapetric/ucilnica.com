@@ -1,6 +1,6 @@
 LETO = 2018
 ROK = "jesenski"
-DATUM = ""
+DATUM = "28. avgust 2018"
 RIC = {
     "pola1": "https://www.ric.si/mma/m182-701-1-1/2019041007481963/?m=1554875299",
     "pola2": "https://www.ric.si/mma/m182-701-1-2/2019041007482024/?m=1554875300",

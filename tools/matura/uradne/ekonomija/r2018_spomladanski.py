@@ -1,6 +1,6 @@
 LETO = 2018
 ROK = "spomladanski"
-DATUM = ""
+DATUM = "4. junij 2018"
 RIC = {
     "pola1": "https://www.ric.si/mma/m181-701-1-1/2018101013594518/?m=1539172785",
     "pola2": "https://www.ric.si/mma/m181-701-1-2/2018101013594669/?m=1539172786",
