@@ -111,7 +111,7 @@ POLA2 = [
         P(2, "Navedite tri dejavnike, ki oblikujejo konkurenco.", "število kupcev in prodajalcev, homogenost (diferenciranost) blaga, mobilnost dejavnikov, racionalnost in informiranost", ""),
         P(None, tabela(["Cena (EUR/kWh)", "Povpraševanje (mio kWh)", "Ponudba (mio kWh)"], [["2,00", "8.000", "5.500"], ["2,50", "7.500", "6.000"], ["3,00", "7.000", "6.300"], ["3,50", "6.500", "6.800"], ["4,00", "6.000", "7.100"], ["4,50", "5.500", "7.200"]])),
         P(2, "Vrišite krivulji povpraševanja in ponudbe električne energije.", "Padajoča D in naraščajoča S skozi točke iz preglednice.", ""),
-        P(1, "Grafično določite ravnotežje R, ceno PR in količino QR.", "Presečišče pri ceni med 3,00 in 3,50 EUR (okoli 3,30 EUR) in količini okoli 6.650 mio kWh.", "Odčitek s slike."),
+        P(1, "Grafično določite ravnotežje R, ceno PR in količino QR.", "Presečišče pri ceni med 3,00 in 3,50 EUR (okoli 3,35 EUR) in količini okoli 6.650 mio kWh.", "Med 3,00 in 3,50 EUR se D in S linearno sekata pri 3,35 EUR."),
         P(1, "Če je Genko edini ponudnik elektrike, ima položaj ___.", "monopolista", ""),
         P(1, "Vlada je določila Pmax = 2,50 EUR. Vrišite Pmax ter določite QD in QS.", "QD = 7.500 mio kWh, QS = 6.000 mio kWh", ""),
         P(1, "Pri Pmax se oblikuje presežna ponudba / presežno povpraševanje.", "presežno povpraševanje", "7.500 − 6.000 = 1.500 mio kWh."),
