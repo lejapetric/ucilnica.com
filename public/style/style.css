@@ -5595,3 +5595,126 @@ html[data-theme="dark"] .logo-znak {
 .admin-prijave .racun-povezava {
     align-self: flex-start;
 }
+
+/* ============================================================
+   OGLASI (components/oglasi.js) — samo za goste in brez plačanega paketa
+   Računalnik: navpičen oglas v svojem pasu ob vsaki strani (vsebina se umakne, nič ne prekriva).
+   Telefon: pas spodaj z gumbom za zapiranje (nižji od 30 % zaslona, po pravilih Google).
+   ============================================================ */
+:root {
+    --oglas-pas: 192px;
+    --oglas-spodaj-visina: 62px;
+}
+
+body.oglasi-ob-straneh #mainContent {
+    padding-left: var(--oglas-pas);
+    padding-right: var(--oglas-pas);
+}
+
+.oglas-stran {
+    position: fixed;
+    top: calc(var(--header-height) + var(--space-4));
+    z-index: 900; /* pod menijem in glavo */
+    width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.oglas-stran--levo {
+    left: 16px;
+}
+
+.oglas-stran--desno {
+    right: 16px;
+}
+
+.oglas-oznaka {
+    align-self: flex-start;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.oglas-brez {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.oglas-predogled {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    background: repeating-linear-gradient(45deg, var(--bg-card), var(--bg-card) 10px, var(--border-color) 10px, var(--border-color) 11px);
+    border: 1px dashed var(--border-color);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.oglas-spodaj {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    padding: 6px 36px 6px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    height: calc(var(--oglas-spodaj-visina) + env(safe-area-inset-bottom));
+}
+
+.oglas-zapri {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body.oglas-spodaj-odprt {
+    padding-bottom: calc(var(--oglas-spodaj-visina) + env(safe-area-inset-bottom));
+}
+
+body.oglas-spodaj-odprt .stran-kazalo-odpri {
+    bottom: calc(var(--oglas-spodaj-visina) + env(safe-area-inset-bottom) + var(--space-4));
+}
+
+.oglas-soglasje {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.oglas-soglasje:hover {
+    text-decoration: underline;
+}
+
+@media print {
+    .oglas-stran,
+    .oglas-spodaj {
+        display: none !important;
+    }
+
+    body.oglasi-ob-straneh #mainContent {
+        padding: 0;
+    }
+}

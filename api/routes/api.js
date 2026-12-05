@@ -15,6 +15,7 @@ import ctrlStevilke from "../controllers/stevilke.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
 import { zabeleziOgled } from "../utils/obiski.js";
+import { odgovorOglasi } from "../utils/oglasi.js";
 
 // Omejitve poskusov: ugibanje gesel, množično ustvarjanje računov in pošiljanje e-pošte.
 // Na IP so meje višje, ker si cel razred na šoli lahko deli en IP naslov.
@@ -39,6 +40,12 @@ router.use(naloziUporabnika);
 router.post("/obisk", obiskIp, (req, res) => {
   zabeleziOgled(req, req.body ?? {});
   res.status(204).end();
+});
+
+// OGLASI: ali naj stran pokaže oglase (plačniki paketa jih ne vidijo)
+router.get("/oglasi", (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  res.json(odgovorOglasi(req.uporabnik));
 });
 
 // UPORABNIKI
