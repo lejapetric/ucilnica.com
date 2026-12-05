@@ -229,6 +229,11 @@ def zgradi(slug, cfg):
                         + povezava(f"/views/{slug}/snov/snov.html", "Snov", f"{n} poglavij z razlagami, tipi nalog in primeri")
                         + povezava(cfg["katalog"][1], "Izpitni katalog", "Uradni katalog in pretekle pole na strani RIC")
                         + "          </div>\n")
+    elif cfg.get("pole_ric"):
+        telo += sekcija("Kje začeti", "Snov z razlagami in prave pole poklicne mature z rešitvami.", '          <div class="two-col">\n'
+                        + povezava(f"/views/{slug}/snov/snov.html", "Snov", f"{n} poglavij z razlagami, tipi nalog in primeri")
+                        + povezava(f"/views/{slug}/matura/matura.html", "Matura", "Prave pole RIC z rešitvami in maturitetne naloge po snovi")
+                        + "          </div>\n")
     else:
         telo += sekcija("Kje začeti", "Snov, naloge za vajo in matura.", '          <div class="two-col">\n'
                         + povezava(f"/views/{slug}/snov/snov.html", "Snov", f"{n} poglavij z razlagami, tipi nalog in primeri")
@@ -255,7 +260,14 @@ def zgradi(slug, cfg):
     if cfg.get("samo_snov"):
         return
 
-    # naloge za vajo
+    # naloge za vajo (predmeti s pravimi polami, a brez lastnih nalog, jih nimajo)
+    if not cfg.get("pole_ric"):
+        naloge_za_vajo(slug, cfg, eyebrow, rod)
+    matura(slug, cfg, eyebrow, ime, rod, izpit)
+
+
+def naloge_za_vajo(slug, cfg, eyebrow, rod):
+    ime = cfg["ime"]
     telo = glava(f"{eyebrow} · Naloge", "Naloge za vajo",
                  "Lastne naloge iz vse snovi za poklicno maturo, od čisto osnovnih do zelo zahtevnih. Izberi snov in težavnost (privzeto so izbrane vse), nato izberi odgovor ali vpiši rezultat in ga preveri. Če se zatakne, si oglej rezultat ali celoten postopek.")
     telo += f"""
@@ -272,7 +284,14 @@ def zgradi(slug, cfg):
 """
     stran(f"views/{slug}/naloge/naloge.html", f"{ime}: naloge za vajo (poklicna matura)", f"Naloge za vajo iz {rod} za poklicno maturo z rešitvami in postopki.", telo, css=True, js="naloge.js")
 
-    # matura
+
+def matura(slug, cfg, eyebrow, ime, rod, izpit):
+    ric = cfg.get("pole_ric")
+    opis_pol = "Prave pole poklicne mature, ki jih je izdal RIC, prepisane z rešitvami in razlagami po navodilih za ocenjevanje." if ric else cfg["pole_opis"]
+    vrsta = "Prave pole" if ric else "Vadbene pole"
+    pravice = ("Besedila nalog so iz uradnih pol, rešitve sledijo uradnim navodilom za ocenjevanje, razlage so naše." if ric else
+               "Pole na Učilnica.com so vadbene: zgradba, vrsta nalog in točkovanje sledijo uradnim polam, besedila in rešitve so naši.")
+    cas = f"{cfg['minut']} minut" if cfg.get("minut") else "120 minut"
     telo = glava(f"Poklicna matura · {ime} · Matura", f"Poklicna matura iz {rod}",
                  "Vse za pripravo na izpit: kako je sestavljen, pole po letih in rokih ter maturitetne naloge, razvrščene po snovi.", cfg["meta"])
     telo += f"""
@@ -283,7 +302,7 @@ def zgradi(slug, cfg):
     telo += sekcija("Podpoglavja", "Vadi na celih polah ali po posameznih poglavjih snovi.", f"""          <div class="two-col">
             <div class="info-card">
               <h3>Maturitetne pole</h3>
-              <p>{cfg["pole_opis"]} Vsako leto ima spomladanski, jesenski in zimski rok, pri vsaki nalogi odpreš rešitev ali postopek.</p>
+              <p>{opis_pol} Vsako leto ima spomladanski, jesenski in zimski rok, pri vsaki nalogi odpreš rešitev ali postopek.</p>
               <ul>
                 <li><a href="/views/{slug}/matura/pole/pole.html">Vse pole po letih</a></li>
               </ul>
@@ -302,7 +321,7 @@ def zgradi(slug, cfg):
           <p>
             <strong>Uradne pole:</strong> Pole poklicne mature izdaja Državni izpitni center (RIC), ki ima nanje vse avtorske pravice.
             Uradne pole in navodila za ocenjevanje so na <a href="{cfg["katalog"][1]}" target="_blank" rel="noopener">ric.si</a>.
-            Pole na Učilnica.com so vadbene: zgradba, vrsta nalog in točkovanje sledijo uradnim polam, besedila in rešitve so naši.
+            {pravice}
           </p>
         </div>
 """
@@ -310,7 +329,7 @@ def zgradi(slug, cfg):
 
     # pole po letih
     telo = glava(f"{eyebrow} · Matura", "Maturitetne pole",
-                 "Vadbene pole po letih. V vsakem letu so spomladanski, jesenski in zimski rok. Pri vsaki nalogi lahko odpreš rešitev ali celoten postopek.")
+                 f"{vrsta} po letih. V vsakem letu so spomladanski, jesenski in zimski rok. Pri vsaki nalogi lahko odpreš rešitev ali celoten postopek.")
     telo += f"""
         <section class="subsection">
           <div class="subsection-head">
@@ -336,11 +355,11 @@ def zgradi(slug, cfg):
         <div class="note-band">
           <p>
             <strong>Avtorstvo:</strong> Uradne pole poklicne mature izdaja Državni izpitni center (RIC), ki ima nanje vse avtorske pravice
-            (<a href="{cfg["katalog"][1]}" target="_blank" rel="noopener">ric.si</a>). Vadbene pole, rešitve in postopki na tej strani so delo Učilnica.com.
+            (<a href="{cfg["katalog"][1]}" target="_blank" rel="noopener">ric.si</a>). {"Prepisi pol so namenjeni vaji, razlage" if ric else "Vadbene pole, rešitve in postopki"} na tej strani so delo Učilnica.com.
           </p>
         </div>
 """
-    stran(f"views/{slug}/matura/pole/pole.html", f"{ime}: maturitetne pole (poklicna matura)", f"Vadbene pole za poklicno maturo iz {rod} z rešitvami in postopki.", telo, css=True, js="matura.js")
+    stran(f"views/{slug}/matura/pole/pole.html", f"{ime}: maturitetne pole (poklicna matura)", f"{vrsta} za poklicno maturo iz {rod} z rešitvami in postopki.", telo, css=True, js="matura.js")
 
     telo = glava(f"{eyebrow} · Matura · Maturitetne pole", "Vse maturitetne pole",
                  "Spomladanski, jesenski in zimski rok. Klikni na polo, da se odpre, ali jo prenesi kot PDF brez rešitev ali z rešitvami. Pri vsaki nalogi lahko prikažeš samo rešitev ali celoten postopek.")
@@ -351,13 +370,13 @@ def zgradi(slug, cfg):
 
         <div class="note-band">
           <p>
-            <strong>Nasvet:</strong> Polo najprej reši sam in s štoparico (120 minut), nato preveri rešitve.
+            <strong>Nasvet:</strong> Polo najprej reši sam in s štoparico ({cas}), nato preveri rešitve.
             Kjer se zatakne, si oglej postopek in poglavje v
             <a href="/views/{slug}/matura/po_snovi/po_snovi.html">maturitetnih nalogah po snovi</a>.
           </p>
         </div>
 """
-    stran(f"views/{slug}/matura/pole/leto.html", f"{ime}: maturitetne pole (poklicna matura)", f"Vadbena pola za poklicno maturo iz {rod}: naloge z rešitvami in postopki.", telo, css=True, js="matura.js")
+    stran(f"views/{slug}/matura/pole/leto.html", f"{ime}: maturitetne pole (poklicna matura)", f"{"Prava" if ric else "Vadbena"} pola za poklicno maturo iz {rod}: naloge z rešitvami in postopki.", telo, css=True, js="matura.js")
 
     # po snovi
     telo = glava(f"{eyebrow} · Matura", "Maturitetne naloge po snovi",
@@ -406,18 +425,20 @@ PUSCICA = {14: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stro
 
 
 def leta_pol(slug):
-    pot = os.path.join(KOREN, "api", "data", f"matura-{slug}.json")
-    if not os.path.exists(pot):
-        return []
-    return sorted({p["leto"] for p in json.load(open(pot, encoding="utf-8"))}, reverse=True)
+    leta = set()
+    for pot in (os.path.join(KOREN, "api", "data", f"matura-{slug}.json"), os.path.join(KOREN, "api", "data", "uradne", f"{slug}.json")):
+        if os.path.exists(pot):
+            d = json.load(open(pot, encoding="utf-8"))
+            leta |= {p["leto"] for p in (d["pole"] if isinstance(d, dict) else d)}
+    return sorted(leta, reverse=True)
 
 
-def meni_ostalo(slug):
+def meni_ostalo(slug, z_nalogami=True):
     """Naloge in matura v meniju (predmeti s samo snovjo jih nimajo)."""
     naloge = "".join(f'\n          <a href="/views/{slug}/naloge/naloge.html?snov={p["slug"]}">{p["naslov"]}</a>' for p in poglavja(slug))
     leta = "".join(f'\n              <a href="/views/{slug}/matura/pole/leto.html?leto={l}">Matura {l}</a>' for l in leta_pol(slug))
     po_snovi = "".join(f'\n              <a href="/views/{slug}/matura/po_snovi/naloge.html?poglavje={p["slug"]}">{p["naslov"]}</a>' for p in poglavja(slug))
-    return f"""      <div class="nav-sub-group">
+    blok_nalog = f"""      <div class="nav-sub-group">
         <div class="nav-sub-header">
           <a href="/views/{slug}/naloge/naloge.html" class="label">Naloge</a>
           <button class="dropdown-toggle" data-target="{slug}-naloge" aria-label="Razširi naloge">{PUSCICA[14]}</button>
@@ -426,7 +447,8 @@ def meni_ostalo(slug):
         </div>
       </div>
 
-      <div class="nav-sub-group">
+""" if z_nalogami else ""
+    return blok_nalog + f"""      <div class="nav-sub-group">
         <div class="nav-sub-header">
           <a href="/views/{slug}/matura/matura.html" class="label">Matura</a>
           <button class="dropdown-toggle" data-target="{slug}-matura" aria-label="Razširi maturo">{PUSCICA[14]}</button>
@@ -455,7 +477,7 @@ def meni_ostalo(slug):
 
 def meni(slug, cfg):
     ime = cfg["ime"]
-    ostalo = "" if cfg.get("samo_snov") else meni_ostalo(slug)
+    ostalo = "" if cfg.get("samo_snov") else meni_ostalo(slug, not cfg.get("pole_ric"))
     snov = "".join(f'\n          <a href="{url_snovi(slug, p["slug"])}">{p["naslov"]}</a>' for p in poglavja(slug))
     return f"""
   <div class="nav-group">
@@ -493,8 +515,15 @@ def zamenjaj_med(pot, zacetek, konec, vsebina):
 from predmeti_pm import vsi  # noqa: E402
 
 # predmeti, ki imajo zaenkrat samo snov (brez nalog in pol)
+# predmeti s pravimi polami RIC (api/data/uradne/<slug>.json) dobijo še razdelek Matura
+PM_STROKA = set()
+MINUT_RIC = {"poklicna_farmacija": 90, "poklicna_zdravstvena_nega": 110, "poklicna_predsolska_vzgoja": 100}
 for _slug, _cfg, _ in vsi():
-    PREDMETI[_slug] = dict(_cfg, samo_snov=True)
+    PM_STROKA.add(_slug)
+    if os.path.exists(os.path.join(KOREN, "api", "data", "uradne", f"{_slug}.json")):
+        PREDMETI[_slug] = dict(_cfg, pole_ric=True, minut=MINUT_RIC.get(_slug))
+    else:
+        PREDMETI[_slug] = dict(_cfg, samo_snov=True)
 
 # vrstni red: prvi predmet, tretji predmet (matematika ali angleščina), drugi (strokovni) predmeti po abecedi
 PRVI = ["poklicna_slovenscina", "poklicna_italijanscina", "poklicna_madzarscina"]
@@ -519,7 +548,7 @@ def naslovnica():
                         <span class="chapter-num">{n} poglavij</span>
                         <h3>{PREDMETI[slug]["ime"]}</h3>
                         <p>{KARTICE[slug]}</p>
-                        <div class="chapter-meta"><span>{"Snov" if PREDMETI[slug].get("samo_snov") else "Snov, naloge, matura"}</span><span class="arrow">→</span></div>
+                        <div class="chapter-meta"><span>{"Snov" if PREDMETI[slug].get("samo_snov") else "Snov, matura" if PREDMETI[slug].get("pole_ric") else "Snov, naloge, matura"}</span><span class="arrow">→</span></div>
                     </a>
 """
     zamenjaj_med(os.path.join(PUBLIC, "index.html"), "<!-- POKLICNA MATURA: PREDMETI -->\n", "                    <!-- /POKLICNA MATURA: PREDMETI -->", kartice)
@@ -531,7 +560,7 @@ if __name__ == "__main__":
     zamenjaj_med(os.path.join(PUBLIC, "components", "sidebar.html"), "<!-- POKLICNA MATURA -->\n", "  <!-- /POKLICNA MATURA -->",
                  "".join(meni(s, PREDMETI[s]) for s in VRSTNI_RED) + "\n")
     naslovnica()
-    samo_snov = [(s, c) for s, c in PREDMETI.items() if c.get("samo_snov")]
+    samo_snov = [(s, c) for s, c in PREDMETI.items() if s in PM_STROKA]
     zamenjaj_med(os.path.join(PUBLIC, "components", "tema.js"), "/* PM_OSNOVA */\n", "    /* /PM_OSNOVA */",
                  "".join(f'    {s.removeprefix("poklicna_")}: "{c["osnova"]}",\n' for s, c in samo_snov if c["osnova"] != s.removeprefix("poklicna_")))
     zamenjaj_med(os.path.join(PUBLIC, "components", "priprava.js"), "// PM_IMENA (zapiše tools/poklicna/strani.py)\n", "  // /PM_IMENA",
