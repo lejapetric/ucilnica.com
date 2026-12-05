@@ -349,6 +349,21 @@
       );
     }
 
+    const r = u.podatkiZaRacun;
+    $("oknoPlacila").hidden = !r && !u.placila?.length;
+    $("oknoPlacnik").textContent = r
+      ? [r.ime, r.podjetje, r.davcna && `davčna ${r.davcna}`, r.email, `${r.ulica}, ${r.posta} ${r.kraj}, ${r.drzava}`,
+         r.soglasjeOb && `soglasje ${datum(r.soglasjeOb)}`].filter(Boolean).join(" · ")
+      : "Podatkov za račun še ni vpisal(a).";
+    $("oknoPlacilaSeznam").replaceChildren(
+      ...(u.placila ?? []).map((p) =>
+        el("li", {},
+          el("strong", {}, datum(p.datum)),
+          ` ${NAZIVI_PAKETOV[p.paket] ?? p.paket} (${p.obdobje}) · `,
+          new Intl.NumberFormat("sl-SI", { style: "currency", currency: (p.valuta || "eur").toUpperCase() }).format(p.znesek ?? 0),
+          ...(p.racun?.startsWith("https://") ? [" · ", el("a", { href: p.racun, target: "_blank", rel: "noopener" }, "račun")] : [])))
+    );
+
     for (const k of ["ime", "priimek", "starost", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket"])
       form[k].value = u[k] ?? (k === "tipSole" ? "gimnazija" : k === "paket" ? "brezplacno" : "");
     form.paketVelja.value = u.paketVelja ? new Date(u.paketVelja).toISOString().slice(0, 10) : "";
