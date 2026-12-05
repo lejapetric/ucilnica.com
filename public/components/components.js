@@ -1051,6 +1051,17 @@ function initCasovniTrak() {
 }
 
 // ============================================================
+// PESMI Z RAZČLEMBO (components/pesem.js), samo na straneh s .pesem--os
+// ============================================================
+function initPesmi() {
+  if (!document.querySelector(".pesem--os") || document.querySelector('script[src="/components/pesem.js"]')) return;
+  const s = document.createElement("script");
+  s.src = "/components/pesem.js";
+  s.defer = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
 // TEDENSKA PRIPRAVA: merjenje predelane razlage (components/branje.js)
 // ============================================================
 function initBranje() {
@@ -1327,6 +1338,7 @@ async function init() {
   initPlonkPovezava();
   initBranje();
   initCasovniTrak();
+  initPesmi();
   oznaciIskanje();
 }
 
