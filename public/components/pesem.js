@@ -1,52 +1,77 @@
-/* Pesem z razčlembo ob strani (.pesem--os): poudari kitico, katere razlago
-   bereš, klik na kitico odpre njeno razlago. */
+/* Pesem z razčlembo (.pesem--os): pesem na sredini, razlaga 1. kitice desno,
+   2. levo … poravnana s kitico; če se razlagi na isti strani prekrivata, se
+   spodnja pomakne niže. Na ozkem zaslonu se razlaga odpre ob kliku na kitico. */
 (function () {
+  var RAZMIK = 28;      // med pesmijo in razlago (px)
+  var NAJMANJ = 260;    // najmanjša širina razlage ob strani (px)
+
   function poveži(pesem) {
-    var kitice = pesem.querySelectorAll(".pesem-besedilo .kitica-besedilo");
-    var razlage = pesem.querySelectorAll(".pesem-razlage .kitica-razclemba");
-    if (!kitice.length || !razlage.length) return;
-    function aktiviraj(k) {
-      kitice.forEach(function (el) { el.classList.toggle("je-aktivna", el.dataset.k === k); });
-      razlage.forEach(function (el) { el.classList.toggle("je-aktivna", el.dataset.k === k); });
-      pesem.querySelectorAll(".pesem-izbira button").forEach(function (g) { g.setAttribute("aria-pressed", g.dataset.k === k ? "true" : "false"); });
-      // če pesem ne gre cela na zaslon, jo premakni do poudarjene kitice
-      var okvir = pesem.querySelector(".pesem-besedilo");
-      var kit = pesem.querySelector('.pesem-besedilo .kitica-besedilo[data-k="' + k + '"]');
-      if (okvir && kit && okvir.scrollHeight > okvir.clientHeight + 4) {
-        okvir.scrollTo({ top: kit.offsetTop - 16, behavior: "smooth" });
+    var telo = pesem.querySelector(".pesem-telo");
+    var kitice = Array.prototype.slice.call(pesem.querySelectorAll(".pesem-telo > .kitica"));
+    if (!telo || !kitice.length) return;
+
+    kitice.forEach(function (k, i) {
+      k.classList.add(i % 2 ? "kitica--L" : "kitica--D");
+      var r = k.querySelector(".kitica-razclemba");
+      if (!r) return;
+      var g = document.createElement("button");
+      g.type = "button"; g.className = "kitica-gumb"; g.textContent = "Razlaga";
+      g.setAttribute("aria-expanded", "false");
+      k.insertBefore(g, r);
+      function preklopi() {
+        if (!pesem.classList.contains("pesem--spust")) return;
+        var odprta = k.classList.toggle("je-odprta");
+        g.setAttribute("aria-expanded", odprta ? "true" : "false");
       }
-    }
-    var panel = pesem.classList.contains("pesem--panel");
-    if (panel) {
-      var izbira = document.createElement("div");
-      izbira.className = "pesem-izbira";
-      kitice.forEach(function (el) {
-        var g = document.createElement("button");
-        g.type = "button"; g.textContent = el.dataset.k + ". kitica"; g.dataset.k = el.dataset.k;
-        g.addEventListener("click", function () { aktiviraj(el.dataset.k); });
-        izbira.appendChild(g);
-      });
-      pesem.querySelector(".pesem-razlage").prepend(izbira);
-      aktiviraj(kitice[0].dataset.k);
-    }
-    kitice.forEach(function (el) {
-      el.addEventListener("click", function () {
-        if (panel) { aktiviraj(el.dataset.k); return; }
-        var r = pesem.querySelector('.kitica-razclemba[data-k="' + el.dataset.k + '"]');
-        if (r) r.scrollIntoView({ behavior: "smooth", block: "start" });
-        aktiviraj(el.dataset.k);
-      });
+      g.addEventListener("click", preklopi);
+      k.querySelector(".kitica-besedilo").addEventListener("click", preklopi);
+      k.addEventListener("mouseenter", function () { aktiviraj(k); });
     });
-    if (panel || pesem.classList.contains("pesem--spodaj") || !("IntersectionObserver" in window)) return;
-    var vidne = {};
-    var io = new IntersectionObserver(function (vnosi) {
-      vnosi.forEach(function (v) { vidne[v.target.dataset.k] = v.isIntersecting; });
-      for (var i = 0; i < razlage.length; i++) {
-        if (vidne[razlage[i].dataset.k]) { aktiviraj(razlage[i].dataset.k); return; }
+
+    function aktiviraj(akt) {
+      kitice.forEach(function (k) { k.classList.toggle("je-aktivna", k === akt); });
+    }
+
+    function razporedi() {
+      pesem.classList.remove("pesem--strani", "pesem--spust");
+      telo.style.minHeight = "";
+      kitice.forEach(function (k) {
+        var r = k.querySelector(".kitica-razclemba");
+        if (r) { r.style.top = r.style.left = r.style.right = r.style.width = ""; }
+      });
+      // razlage najprej umakni iz toka, da ne vplivajo na širino pesmi
+      pesem.classList.add("pesem--strani");
+      var sirinaTelo = telo.clientWidth;
+      var pesemSirina = kitice[0].offsetWidth;
+      var stran = Math.floor((sirinaTelo - pesemSirina) / 2) - RAZMIK;
+      if (stran < NAJMANJ) {
+        pesem.classList.remove("pesem--strani");
+        pesem.classList.add("pesem--spust");
+        return;
       }
-    }, { rootMargin: "-35% 0px -45% 0px" });
-    razlage.forEach(function (r) { io.observe(r); });
+      telo.style.setProperty("--os-razmik", RAZMIK + "px");
+      var dno = { L: 0, D: 0 }, najnizje = 0;
+      kitice.forEach(function (k, i) {
+        var r = k.querySelector(".kitica-razclemba");
+        if (!r) return;
+        var s = i % 2 ? "L" : "D";
+        r.style.width = stran + "px";
+        if (s === "D") r.style.left = (sirinaTelo + pesemSirina) / 2 + RAZMIK + "px";
+        else r.style.right = (sirinaTelo + pesemSirina) / 2 + RAZMIK + "px";
+        var vrh = Math.max(k.offsetTop, dno[s] + 12);
+        r.style.top = vrh + "px";
+        dno[s] = vrh + r.offsetHeight;
+        najnizje = Math.max(najnizje, dno[s]);
+      });
+      if (najnizje > telo.offsetHeight) telo.style.minHeight = najnizje + "px";
+    }
+
+    razporedi();
+    var cakaj;
+    window.addEventListener("resize", function () { clearTimeout(cakaj); cakaj = setTimeout(razporedi, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(razporedi);
   }
+
   function zaženi() { document.querySelectorAll(".pesem--os").forEach(poveži); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", zaženi);
   else zaženi();

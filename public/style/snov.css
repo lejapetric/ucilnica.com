@@ -2119,19 +2119,17 @@ input.mn-vnos {
 [data-theme="dark"] .delo-podatki { background: rgba(129, 140, 248, 0.1); }
 
 /* ------------------------------------------------------------
-   PESEM Z RAZČLEMBO OB STRANI: celotna pesem v enem bloku (kitice ena
-   pod drugo), ob njej razlage po kiticah. Na širokem zaslonu pesem
-   ostane na mestu (sticky), kitica, katere razlago bereš, je poudarjena
-   (components/pesem.js). Na ozkem zaslonu je najprej pesem, nato razlage.
+   PESEM Z RAZČLEMBO OB STRANI: celotna pesem na sredini (kitice ena pod
+   drugo), razlaga 1. kitice desno, 2. levo, 3. desno … poravnana s svojo
+   kitico (components/pesem.js). Na ozkem zaslonu se razlaga odpre pod
+   kitico ob kliku. Brez JS so razlage pod kiticami.
    <div class="pesem pesem--os">
      <h4 class="pesem-naslov">…</h4> <p class="pesem-avtor">…</p>
      <div class="pesem-obseg"><strong>Kaj se obravnava</strong><p>…</p></div>
      <div class="pesem-telo">
-       <div class="pesem-besedilo">
-         <p class="kitica-besedilo" data-k="1">… <mark class="kljuc" data-n="1">…</mark> …</p>
-       </div>
-       <div class="pesem-razlage">
-         <div class="kitica-razclemba" data-k="1">
+       <div class="kitica" data-k="1">
+         <p class="kitica-besedilo">… <mark class="kljuc" data-n="1">…</mark> …</p>
+         <div class="kitica-razclemba">
            <p class="kitica-st">1. kitica <span>v. 1–8</span></p> <p>…</p>
            <ol class="kljuci"><li data-n="1"><b>…</b> razlaga</li></ol>
          </div>
@@ -2182,71 +2180,132 @@ input.mn-vnos {
 
 .pesem-obseg p { margin: 0; }
 
+/* pesem: stolpec na sredini, vse kitice enako široke */
 .pesem-telo {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-5);
-    align-items: start;
-}
-
-.pesem-besedilo {
-    position: sticky;
-    top: 84px;
-    max-height: calc(100vh - 100px);
-    overflow-y: auto;
-    padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4);
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-}
-
-.pesem-besedilo .kitica-besedilo {
+    counter-reset: kitica;
     position: relative;
-    margin: 0 0 1.1em;
-    padding: 2px 6px 2px 1.9rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+    align-content: start;
+}
+
+.pesem--os .kitica {
+    counter-increment: kitica;
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-bottom: none;
+    background: var(--bg-card);
+}
+
+.pesem--os .kitica:first-child {
+    border-top: 1px solid var(--border-color);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    padding-top: var(--space-4);
+}
+
+.pesem--os .kitica:last-child {
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    padding-bottom: var(--space-4);
+}
+
+.pesem--os .kitica-besedilo {
+    position: relative;
+    margin: 0;
+    padding: 4px 8px 4px 1.9rem;
     border-radius: 6px;
-    font-size: 1.02rem;
-    line-height: 1.65;
-    cursor: pointer;
+    font-size: 1.04rem;
+    line-height: 1.7;
     transition: background-color 0.2s;
 }
 
-.pesem-besedilo .kitica-besedilo:last-child { margin-bottom: 0; }
-
 /* številka kitice na robu */
-.pesem-besedilo .kitica-besedilo::before {
-    content: attr(data-k) ".";
+.pesem--os .kitica-besedilo::before {
+    content: counter(kitica) ".";
     position: absolute;
-    left: 4px;
-    top: 4px;
+    left: 6px;
+    top: 6px;
     font: 700 0.75rem/1.6 var(--font-display, sans-serif);
     color: var(--text-muted);
 }
 
-.pesem-besedilo .kitica-besedilo.je-aktivna {
+.pesem--os .kitica.je-aktivna .kitica-besedilo {
     background: color-mix(in srgb, var(--os-barva) 8%, transparent);
 }
 
-.pesem-besedilo .kitica-besedilo.je-aktivna::before { color: var(--os-barva); }
-
-.pesem-razlage {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
+.pesem--os .kitica.je-aktivna .kitica-besedilo::before { color: var(--os-barva); }
 
 .pesem--os .kitica-razclemba {
+    margin: var(--space-2) 0 var(--space-3);
     padding: var(--space-3) var(--space-4);
     background: color-mix(in srgb, var(--os-barva) 6%, var(--bg-card));
     border: none;
-    border-left: 3px solid color-mix(in srgb, var(--os-barva) 35%, transparent);
+    border-left: 3px solid var(--os-barva);
     border-radius: var(--radius-sm);
     font-size: 0.93rem;
-    scroll-margin-top: 100px;
-    transition: border-color 0.2s;
+    line-height: 1.6;
+    white-space: normal;
+    transition: box-shadow 0.2s;
 }
 
-.pesem--os .kitica-razclemba.je-aktivna { border-left-color: var(--os-barva); }
+/* široki zaslon: razlage ob strani, izmenično desno in levo */
+.pesem--strani .kitica-razclemba {
+    position: absolute;
+    margin: 0;
+    z-index: 1;
+}
+
+.pesem--strani .kitica-razclemba::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    width: var(--os-razmik, 28px);
+    border-top: 2px dashed color-mix(in srgb, var(--os-barva) 45%, transparent);
+}
+
+.pesem--strani .kitica--D .kitica-razclemba::before { right: 100%; }
+
+.pesem--strani .kitica--L .kitica-razclemba {
+    border-left: none;
+    border-right: 3px solid var(--os-barva);
+}
+
+.pesem--strani .kitica--L .kitica-razclemba::before { left: 100%; }
+
+.pesem--strani .kitica.je-aktivna .kitica-razclemba {
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--os-barva) 20%, transparent);
+}
+
+.pesem--strani .kitica-besedilo { cursor: default; }
+
+/* ozki zaslon: razlaga se odpre ob kliku na kitico */
+.pesem--spust .pesem-telo { grid-template-columns: minmax(0, 1fr); }
+.pesem--spust .kitica { grid-column: 1; padding-left: var(--space-3); padding-right: var(--space-3); }
+.pesem--spust .kitica-besedilo { cursor: pointer; }
+.pesem--spust .kitica-razclemba { display: none; }
+.pesem--spust .kitica.je-odprta .kitica-razclemba { display: block; }
+
+.kitica-gumb {
+    display: none;
+    align-self: flex-start;
+    margin: 2px 0 var(--space-2) 1.9rem;
+    padding: 3px 12px;
+    border: 1px solid color-mix(in srgb, var(--os-barva) 40%, transparent);
+    border-radius: 999px;
+    background: none;
+    color: var(--os-barva);
+    font: 600 0.8rem/1.4 var(--font-body, sans-serif);
+    cursor: pointer;
+}
+
+.kitica-gumb::after { content: " ▾"; }
+.je-odprta > .kitica-gumb::after { content: " ▴"; }
+.pesem--spust .kitica-gumb { display: inline-block; }
 
 .kitica-st {
     font-family: var(--font-display);
@@ -2322,42 +2381,6 @@ mark.kljuc::after {
     background: none;
     border: none;
     margin-top: var(--space-3);
-}
-
-@media (max-width: 1000px) {
-    .pesem-telo { grid-template-columns: minmax(0, 1fr); }
-
-    .pesem-besedilo {
-        position: static;
-        max-height: none;
-        justify-self: center;
-    }
-}
-
-/* Različica »panel«: pesem na sredini levo, ob njej ena razlaga naenkrat
-   (izbereš s klikom na kitico ali gumb s številko). */
-.pesem--panel .pesem-telo { grid-template-columns: auto minmax(0, 1fr); }
-.pesem--panel .pesem-besedilo { position: static; max-height: none; overflow: visible; }
-.pesem--panel .pesem-razlage { position: sticky; top: 84px; }
-.pesem--panel .kitica-razclemba { display: none; }
-.pesem--panel .kitica-razclemba.je-aktivna { display: block; border-left-color: var(--os-barva); }
-.pesem-izbira { display: none; }
-.pesem--panel .pesem-izbira { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--space-2); }
-.pesem-izbira button {
-    min-width: 2.2rem; padding: 4px 10px; border-radius: 999px; cursor: pointer;
-    border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary);
-    font: 600 0.85rem/1.4 var(--font-body, sans-serif);
-}
-.pesem-izbira button[aria-pressed="true"] { background: var(--os-barva); border-color: var(--os-barva); color: #fff; }
-
-/* Različica »spodaj«: pesem kot v knjigi na sredini, razlage pod njo
-   v dveh stolpcih. */
-.pesem--spodaj .pesem-telo { grid-template-columns: minmax(0, 1fr); }
-.pesem--spodaj .pesem-besedilo { position: static; max-height: none; overflow: visible; justify-self: center; }
-.pesem--spodaj .pesem-razlage { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-
-@media (max-width: 1000px) {
-    .pesem--panel .pesem-razlage { position: static; }
 }
 
 [data-theme="dark"] .pesem-obseg { background: rgba(129, 140, 248, 0.1); }
