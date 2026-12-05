@@ -5607,27 +5607,84 @@ html[data-theme="dark"] .logo-znak {
 }
 
 body.oglasi-ob-straneh #mainContent {
+    position: relative;
     padding-left: var(--oglas-pas);
     padding-right: var(--oglas-pas);
 }
 
+/* Na straneh s kazalom je desni oglas pod kazalom, zato desnega pasu ni */
+body.oglasi-s-kazalom #mainContent {
+    padding-right: 0;
+}
+
 .oglas-stran {
-    position: fixed;
-    top: calc(var(--header-height) + var(--space-4));
     z-index: 900; /* pod menijem in glavo */
     width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+/* Levo: pas čez celo višino vsebine; prvi oglas se pomika s stranjo, drugi je prilepljen */
+.oglas-stran--levo {
+    position: absolute;
+    top: var(--space-4);
+    bottom: var(--space-4);
+    left: 16px;
+}
+
+.oglas-stran--desno {
+    position: fixed;
+    top: calc(var(--header-height) + var(--space-4));
+    right: 16px;
+}
+
+.oglas-blok {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
 }
 
-.oglas-stran--levo {
-    left: 16px;
+.oglas-blok--lepljiv {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
 }
 
-.oglas-stran--desno {
-    right: 16px;
+/* Desni stolpec s kazalom: kazalo in pod njim oglas, oba skupaj prilepljena */
+.kazalo-stolpec {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.kazalo-stolpec > .stran-kazalo {
+    position: static;
+    max-height: calc(100vh - var(--header-height) - var(--space-6) - var(--oglas-kazalo-visina, 0px));
+}
+
+.oglas-pod-kazalom .oglas-oznaka {
+    align-self: flex-start;
+}
+
+/* Ožji zaslon: kazalo je predal, oglasa pod njim ni */
+@media (max-width: 1180px) {
+    .kazalo-stolpec {
+        display: contents;
+    }
+
+    .kazalo-stolpec > .stran-kazalo {
+        position: fixed;
+        max-height: none;
+    }
+
+    .oglas-pod-kazalom {
+        display: none;
+    }
 }
 
 .oglas-oznaka {
@@ -5710,6 +5767,7 @@ body.oglas-spodaj-odprt .stran-kazalo-odpri {
 
 @media print {
     .oglas-stran,
+    .oglas-pod-kazalom,
     .oglas-spodaj {
         display: none !important;
     }

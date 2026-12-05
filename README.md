@@ -22,7 +22,9 @@ Admin stran (`/admin.html`: obiski, uporabniki, blokiranje) vidijo računi z e-n
 ### Oglasi (Google AdSense)
 
 Gostje in uporabniki brez plačanega paketa vidijo oglase; plačniki paketa, ki še velja, ne.
-Na računalniku (širina ≥ 1440 px) je navpičen oglas 160 × 600 ob vsaki strani vsebine, na telefonu
+Na računalniku (širina ≥ 1440 px) sta levo dva navpična oglasa 160 × 600 (drugi ostane prilepljen),
+desno en lepljiv oglas, na straneh s kazalom pa oglas pod kazalom (160 × 600, 240 × 400, 250 × 250
+ali 200 × 200, odvisno od dolžine kazala). Na telefonu je
 pas 320 × 50 spodaj, ki ga dijak lahko zapre. Na prijavi, naročnini, nastavitvah, profilu in pravnih
 straneh oglasov ni. Koda: `api/utils/oglasi.js`, `GET /api/oglasi`, `public/components/oglasi.js`, `/ads.txt`.
 

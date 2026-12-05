@@ -1,6 +1,7 @@
 // public/components/oglasi.js
 // Oglasi (Google AdSense) za goste in uporabnike brez plačanega paketa. Naloži ga components.js.
-//   računalnik (≥ 1440 px): navpičen oglas ob vsaki strani vsebine (lepljiv, v svojem pasu, ne prekriva besedila)
+//   računalnik (≥ 1440 px): levo dva navpična oglasa (drugi lepljiv), desno lepljiv oglas, na straneh s
+//                           kazalom pa oglas pod kazalom (velikost glede na dolžino kazala); nič ne prekriva besedila
 //   telefon (< 768 px):     pas z oglasom spodaj, ki ga dijak lahko zapre
 //   pojavna okna:           Googlove vinjete med stranmi (vklop v AdSense → Samodejni oglasi)
 // Strežnik (GET /api/oglasi) pove, ali naj se oglasi pokažejo; brez nastavitev v .env jih ni.
@@ -57,22 +58,86 @@
     return o;
   }
 
+  function brezOglasovPovezava() {
+    var a = document.createElement("a");
+    a.className = "oglas-brez";
+    a.href = "/narocnina.html";
+    a.textContent = "Brez oglasov s paketom";
+    return a;
+  }
+
+  // Ena enota z oznako »Oglas«
+  function blok(n, sirina, visina, razred) {
+    var b = document.createElement("div");
+    b.className = "oglas-blok" + (razred ? " " + razred : "");
+    var ins = enota(n, n.reze.stran, sirina, visina);
+    b.append(oznaka(), ins);
+    return { el: b, ins: ins };
+  }
+
+  // Levo: dva oglasa drug pod drugim; prvi se pomika s stranjo, drugi ostane prilepljen pod glavo
+  function levo(n, glavni) {
+    var pas = document.createElement("aside");
+    pas.className = "oglas-stran oglas-stran--levo";
+    pas.setAttribute("aria-label", "Oglas");
+    var prvi = blok(n, 160, 600);
+    var drugi = blok(n, 160, 600, "oglas-blok--lepljiv");
+    drugi.el.appendChild(brezOglasovPovezava());
+    pas.append(prvi.el, drugi.el);
+    glavni.appendChild(pas);
+    prikazi(prvi.ins);
+    prikazi(drugi.ins);
+  }
+
+  // Desno brez kazala: en lepljiv oglas v svojem pasu
+  function desno(n) {
+    var pas = document.createElement("aside");
+    pas.className = "oglas-stran oglas-stran--desno";
+    pas.setAttribute("aria-label", "Oglas");
+    var b = blok(n, 160, 600);
+    b.el.appendChild(brezOglasovPovezava());
+    pas.appendChild(b.el);
+    document.body.appendChild(pas);
+    prikazi(b.ins);
+  }
+
+  // Desno s kazalom: oglas pod kazalom; velikost je odvisna od prostora, ki ga kazalo pusti
+  var VELIKOSTI_POD_KAZALOM = [[160, 600], [240, 400], [250, 250], [200, 200]];
+  function podKazalom(n, kazalo) {
+    var glava = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 60;
+    // 16 zgoraj, 24 spodaj, 16 razmik, 22 oznaka
+    var prostor = window.innerHeight - glava - 16 - 24 - 16 - 22 - kazalo.scrollHeight;
+    var izbira = VELIKOSTI_POD_KAZALOM[2];
+    for (var i = 0; i < VELIKOSTI_POD_KAZALOM.length; i++) {
+      if (VELIKOSTI_POD_KAZALOM[i][1] <= prostor) {
+        izbira = VELIKOSTI_POD_KAZALOM[i];
+        break;
+      }
+    }
+    var stolpec = document.createElement("div");
+    stolpec.className = "kazalo-stolpec";
+    kazalo.before(stolpec);
+    var b = blok(n, izbira[0], izbira[1], "oglas-pod-kazalom");
+    b.el.appendChild(brezOglasovPovezava());
+    stolpec.append(kazalo, b.el);
+    // kazalo se skrajša (in pomika), če ga dijak razpre čez prostor nad oglasom
+    document.documentElement.style.setProperty("--oglas-kazalo-visina", izbira[1] + 22 + 16 + 20 + "px");
+    prikazi(b.ins);
+  }
+
   function obStraneh(n) {
     if (!n.predogled && !n.reze.stran) return;
+    var glavni = document.getElementById("mainContent");
+    if (!glavni) return;
+    var kazalo = document.getElementById("stranKazalo");
     document.body.classList.add("oglasi-ob-straneh");
-    ["levo", "desno"].forEach(function (stran) {
-      var pas = document.createElement("aside");
-      pas.className = "oglas-stran oglas-stran--" + stran;
-      pas.setAttribute("aria-label", "Oglas");
-      var ins = enota(n, n.reze.stran, 160, 600);
-      var brez = document.createElement("a");
-      brez.className = "oglas-brez";
-      brez.href = "/narocnina.html";
-      brez.textContent = "Brez oglasov s paketom";
-      pas.append(oznaka(), ins, brez);
-      document.body.appendChild(pas);
-      prikazi(ins);
-    });
+    levo(n, glavni);
+    if (kazalo) {
+      document.body.classList.add("oglasi-s-kazalom");
+      podKazalom(n, kazalo);
+    } else desno(n);
+    // vsebina je zdaj ožja: polica na naslovnici in drugi deli, ki merijo širino, se razporedijo znova
+    window.dispatchEvent(new Event("resize"));
   }
 
   function spodaj(n) {
