@@ -2118,6 +2118,237 @@ input.mn-vnos {
 
 [data-theme="dark"] .delo-podatki { background: rgba(129, 140, 248, 0.1); }
 
+/* ------------------------------------------------------------
+   PESEM NA OSI: besedilo na sredini, razčlemba kitice levo ali
+   desno ob njej (kot dogodki na časovnem traku pri zgodovini).
+   <div class="pesem pesem--os">
+     <h4 class="pesem-naslov">…</h4>
+     <div class="pesem-obseg">…katere vrstice se obravnavajo…</div>
+     <div class="kitica kitica--L|kitica--D">
+       <div class="kitica-besedilo">… <mark class="kljuc" data-n="1">…</mark> …</div>
+       <div class="kitica-razclemba">
+         <p class="kitica-st">1. kitica <span>v. 1–8</span></p>
+         <p>Kaj opisuje …</p>
+         <ol class="kljuci"><li data-n="1"><b>…</b> razlaga</li></ol>
+       </div>
+     </div>
+   </div>
+   ------------------------------------------------------------ */
+.pesem--os {
+    --os-barva: var(--g1, var(--primary));
+    --os-poudarek: var(--g4, #D97706);
+    border: none;
+    background: none;
+    overflow: visible;
+}
+
+.pesem--os .pesem-naslov {
+    text-align: center;
+    background: none;
+    border: none;
+    font-size: 1.35rem;
+    padding: 0 0 var(--space-1);
+}
+
+.pesem-avtor {
+    margin: 0 0 var(--space-4);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.pesem-obseg {
+    max-width: 40rem;
+    margin: 0 auto var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.pesem-obseg > strong:first-child {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.pesem-obseg p { margin: 0; }
+
+.pesem--os .kitica {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 var(--space-5);
+    padding: var(--space-3) 0;
+    border: none;
+}
+
+/* os: navpična črta skozi sredino besedila */
+.pesem--os .kitica::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--border-color);
+    z-index: 0;
+}
+
+.pesem--os .kitica-besedilo {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    width: max-content;
+    max-width: 30rem;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.pesem--os .kitica-razclemba {
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    padding: var(--space-3) var(--space-4);
+    background: color-mix(in srgb, var(--os-barva) 7%, var(--bg-card));
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.93rem;
+}
+
+.pesem--os .kitica--D .kitica-razclemba { grid-column: 3; border-left: 3px solid var(--os-barva); }
+.pesem--os .kitica--L .kitica-razclemba { grid-column: 1; border-right: 3px solid var(--os-barva); }
+
+/* vodilo od razčlembe do besedila */
+.pesem--os .kitica-razclemba::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: var(--space-5);
+    height: 2px;
+    background: var(--os-barva);
+}
+
+.pesem--os .kitica--D .kitica-razclemba::before { right: 100%; }
+.pesem--os .kitica--L .kitica-razclemba::before { left: 100%; }
+
+.kitica-st {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--os-barva) !important;
+}
+
+.kitica-st span {
+    margin-left: var(--space-2);
+    font-family: var(--font-body, inherit);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* označeni pomembni deli in njihove razlage */
+mark.kljuc {
+    background: color-mix(in srgb, var(--os-poudarek) 22%, transparent);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+mark.kljuc::after,
+.kljuci li::before {
+    content: attr(data-n);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--os-poudarek);
+    color: #fff;
+    font: 700 0.68rem/1 var(--font-body, sans-serif);
+}
+
+mark.kljuc::after {
+    margin-left: 2px;
+    vertical-align: super;
+}
+
+.pesem--os .kljuci {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: var(--space-2) 0 0;
+    border-top: 1px dashed var(--border-color);
+}
+
+.pesem--os .kljuci li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: var(--space-2);
+}
+
+.kljuci li:last-child { margin-bottom: 0; }
+
+.kljuci li::before {
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+}
+
+.kljuci b {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.pesem--os .pesem-vir {
+    text-align: center;
+    background: none;
+    border: none;
+    margin-top: var(--space-3);
+}
+
+@media (max-width: 1100px) {
+    .pesem--os .kitica {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+        padding: var(--space-4) 0;
+    }
+
+    .pesem--os .kitica::before { display: none; }
+
+    .pesem--os .kitica-besedilo {
+        grid-column: 1;
+        width: auto;
+        max-width: none;
+    }
+
+    .pesem--os .kitica--L .kitica-razclemba,
+    .pesem--os .kitica--D .kitica-razclemba {
+        grid-column: 1;
+        grid-row: 2;
+        border-right: none;
+        border-left: 3px solid var(--os-barva);
+        border-top: none;
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .pesem--os .kitica-razclemba::before { display: none; }
+}
+
+[data-theme="dark"] .pesem-obseg { background: rgba(129, 140, 248, 0.1); }
+[data-theme="dark"] mark.kljuc::after,
+[data-theme="dark"] .kljuci li::before { color: #1E2430; }
+
 /* ============================================================
    TEMNI NAČIN (spremenljivke so v style.css)
    ============================================================ */
