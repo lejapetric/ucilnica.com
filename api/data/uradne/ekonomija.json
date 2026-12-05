@@ -1,0 +1,401 @@
+[
+ {
+  "id": "ric-ekonomija-2026-spomladanski-1",
+  "predmet": "ekonomija",
+  "raven": "enotna",
+  "leto": 2026,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "stevilka": 1,
+  "datum": "5. junij 2026",
+  "pdf": "https://www.ric.si/mma/M261-701-1-1.pdf/2026100708353703/?m=1791354937",
+  "ocenjevanje": "https://www.ric.si/mma/M261-701-1-3.pdf/2026100708353792/?m=1791354937",
+  "naslov": "Ekonomija, spomladanski rok 2026, izpitna pola 1",
+  "navodilo": "90 minut, 30 nalog, 60 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (ekonomija, spomladanski rok 2026, izpitna pola 1). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike iz uradne pole so nadomeščene z našimi preglednicami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Ekonomija je veda, s katero se vsakdo, ne da bi se tega vedno zavedal, srečuje pri vsakdanjih odločitvah.</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Dopolnite trditev. Temeljni ekonomski problem nastane zaradi nesorazmerja med neomejenimi ___ in razpoložljivimi viri. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Obkrožite pravilno navedbo. Z omejenimi dobrinami moramo ravnati<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>neracionalno.</span></li><li><span class=\"izbira-crka\">B</span><span>enakomerno.</span></li><li><span class=\"izbira-crka\">C</span><span>preudarno.</span></li></ol> <em>(1 točka)</em></p>",
+    "rezultat": "<strong>1.1.</strong> potrebami<br><strong>1.2.</strong> C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">potrebami</span></div><div class=\"rk-kom\">Temeljni ekonomski problem je redkost: potrebe so neomejene, viri (proizvodni dejavniki) pa omejeni.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Ker dobrin ni dovolj za vse potrebe, z njimi ravnamo preudarno (racionalno): izbiramo, katere potrebe zadovoljimo.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Preglednica prikazuje celotno koristnost, ki jo ima Žan z urami igranja računalniške igre.</p><table class=\"mn-tabela\"><tr><th>Količina ur (Q)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>Celotna koristnost (TU)</td><td>0</td><td>40</td><td>72</td><td>92</td><td>99</td><td>97</td></tr><tr><td>Mejna koristnost (MU)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><p class=\"pola-vprasanje\"><strong>2.1.</strong> Dopolnite preglednico tako, da izračunate manjkajoče podatke. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Analizirajte izračune in dopolnite trditev. Pri Žanu so se nezaželeni učinki igranja igric (glavobol, manjša koncentracija, slabša ocena v šoli in podobno) pokazali pri ___ uri igranja računalniških iger. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>2.1.</strong> MU: –, 40, 32, 20, 7, –2<br><strong>2.2.</strong> peti",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">MU: –, 40, 32, 20, 7, –2</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Mejna koristnost je sprememba celotne koristnosti zaradi ene dodatne ure: MU = ΔTU / ΔQ.</div><div class=\"rk-kom rk-sam\">40 − 0 = 40; 72 − 40 = 32; 92 − 72 = 20; 99 − 92 = 7; 97 − 99 = −2.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">peti</span></div><div class=\"rk-kom\">Pri peti uri je mejna koristnost negativna (−2), celotna koristnost pade: dodatna ura Žanu škodi.</div></div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Janja prejema na svoj transakcijski račun mesečno štipendijo, ki jo porabi za nakup oblek, ki stanejo 75,00 EUR, in kosil. Slika prikazuje Janjino premico alternativnih možnosti potrošnje.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> premica potrošnje: na navpični osi obleke (presečišče pri 3 oblekah), na vodoravni osi kosila (presečišče pri 25 kosilih).</p><p class=\"pola-vprasanje\"><strong>3.1.</strong> Izračunajte potrebne podatke in dopolnite trditev. Janja na mesec prejme ___ EUR štipendije. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Podčrtajte pravilno navedbo. S štipendijo si lahko kupi kosila po ceni 9,00 EUR / 12,00 EUR / 16,00 EUR. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> 225,00 EUR<br><strong>3.2.</strong> 9,00 EUR",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">225,00 EUR</span></div><div class=\"rk-kom\">Če vso štipendijo porabi za obleke, kupi 3 obleke: 3 · 75,00 EUR = 225,00 EUR.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">9,00 EUR</span></div><div class=\"rk-kom\">Če vso štipendijo porabi za kosila, jih kupi 25: 225,00 EUR / 25 = 9,00 EUR.</div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>V levem stolpcu sta navedena ekonomska sistema, v desnem pa so primeri, ki ju opisujejo. Povežite pojma s primeri, tako da na črto v desnem stolpcu vpišete črko iz levega stolpca.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A naturalno gospodarstvo</td><td>___ Trgovci na Kitajskem so v 9. stoletju srebro zamenjali za menice in z njimi bolj varno potovali med mesti.</td></tr><tr><td>B tržno gospodarstvo</td><td>___ V srednjem veku so bili fevdi samozadostni, menjava je bila redka.</td></tr><tr><td></td><td>___ Z industrijsko revolucijo v 19. stoletju nastanejo številna podjetja, ki proizvajajo proizvode z namenom prodaje neznanim kupcem.</td></tr></table><p class=\"pola-vprasanje\"><strong>4.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>4.</strong> B, A, B",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B, A, B</span></div><div class=\"rk-kom\">Naturalno gospodarstvo proizvaja za lastne potrebe (samozadostni fevdi). Tržno gospodarstvo temelji na menjavi in denarju (menice, proizvodnja za trg).</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Slika prikazuje krivuljo alternativnih možnosti proizvodnje države Topazije. V državi Topaziji se je proizvodna izbira spremenila iz točke A v točko B.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> krivulja proizvodnih možnosti s potrošnimi in kapitalnimi dobrinami; točki A in B ležita na krivulji, z zavitim oklepajem je označeno zmanjšanje potrošnih dobrin ob premiku iz A v B, točka C leži zunaj krivulje, točka D znotraj nje.</p><p class=\"pola-vprasanje\"><strong>5.1.</strong> Obkrožite pravilni odgovor. Z zavitim oklepajem ({) je na sliki označen/-o<ol class=\"pola-izbire\"><li><span class=\"izbira-crka\">A</span><span>povečanje proizvodnje kapitalnih dobrin.</span></li><li><span class=\"izbira-crka\">B</span><span>povečanje proizvodnje potrošnih dobrin.</span></li><li><span class=\"izbira-crka\">C</span><span>alternativni strošek proizvodnje dodatne enote kapitalnih dobrin.</span></li><li><span class=\"izbira-crka\">D</span><span>alternativni strošek proizvodnje dodatnih enot potrošnih dobrin.</span></li></ol> <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Podčrtajte pravilno navedbo. Država Topazija bi s trenutno proizvodno izbiro v točki B v prihodnosti lahko maksimirala proizvodnjo dobrin, ki jo prikazuje točka A / B / C / D. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>5.1.</strong> C<br><strong>5.2.</strong> C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Pri premiku na krivulji se za več kapitalnih dobrin odpovemo delu potrošnih dobrin. Ta odpoved je alternativni (oportunitetni) strošek dodatnih kapitalnih dobrin.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C</span></div><div class=\"rk-kom\">Več kapitalnih dobrin danes pomeni več proizvodnih zmogljivosti jutri, zato se krivulja premakne navzven in postane dosegljiva točka C.</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Podjetje Sefko, d. o. o., izdeluje varnostne omarice in sefe. Povežite ekonomske pojme in primere tako, da na črto v desnem stolpcu vpišete ustrezno črko iz levega stolpca.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A tehnična delitev dela</td><td>___ V podjetju so modernizirali proizvodnjo in kupili nov avtomatski rezalnik kovin, s katerim se proizvodnja poveča za 5 %. Za novi rezalnik bodo 10 let obračunavali dejansko obrabo.</td></tr><tr><td>B mednarodna delitev dela</td><td>___ V proizvodnji sefov in varnostnih omaric sodelujejo kovinarski tehniki, varilci, programerji in kontrolorji. Za poslovanje podjetja skrbijo v komercialnem oddelku.</td></tr><tr><td>C reprodukcija</td><td>___ Podjetje je industrijsko podjetje, ki 70 % svojih izdelkov proda v tujini. Za proizvodnjo potrebuje kovino, ki jo delno uvozi iz Nemčije.</td></tr><tr><td>D amortizacija</td><td>___ V podjetju vsak dan proizvedejo 20 kosov različnih modelov varnostnih proizvodov.</td></tr></table><p class=\"pola-vprasanje\"><strong>6.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>6.</strong> D, A, B, C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D, A, B, C</span></div><div class=\"rk-kom\">Obračun obrabe opreme je amortizacija. Razdelitev dela med poklice v podjetju je tehnična delitev dela. Izvoz in uvoz pomenita mednarodno delitev dela. Stalno ponavljanje proizvodnje je reprodukcija.</div></div></div>"
+   },
+   {
+    "id": "7",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Kadar se na trgu poveča povpraševanje po proizvodih, se ponudniki lahko prilagodijo s povečanjem obsega proizvodnje. Podčrtajte pravilno navedbo in dopolnite trditvi.</p><p class=\"pola-vprasanje\"><strong>7.</strong> V kratkem / dolgem obdobju je količina vsaj enega od proizvodnih dejavnikov nespremenljiva ali fiksna. Obseg proizvodnje se lahko poveča, če se poveča količina ___. V proizvodnji se tako pojavi delovanje zakona ___. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>7.</strong> kratkem; delavcev (materiala, variabilnega dejavnika); padajočega mejnega donosa",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">kratkem; delavcev (materiala, variabilnega dejavnika); padajočega mejnega donosa</span></div><div class=\"rk-kom\">V kratkem obdobju je vsaj en dejavnik (npr. stroji) fiksen, povečujemo le variabilne. Ko dodajamo delavce k istim strojem, vsak naslednji prinese manj dodatne proizvodnje: zakon padajočega mejnega donosa.</div></div></div>"
+   },
+   {
+    "id": "8",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Slika prikazuje celotne stroške (TC) podjetja Knjiga, d. o. o., ki izdaja srednješolske učbenike.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> krivulja TC se začne na navpični osi nad izhodiščem in narašča s količino Q (v kosih).</p><p class=\"pola-vprasanje\"><strong>8.1.</strong> Analizirajte sliko, vrišite fiksne stroške (FC) in jih označite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>8.2.</strong> Dopolnite trditev. Variabilni stroški (VC) pri količini 5 učbenikov znašajo ___ EUR. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>8.1.</strong> vodoravna premica FC na višini, kjer TC seka navpično os<br><strong>8.2.</strong> 30,00",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">vodoravna premica FC na višini, kjer TC seka navpično os</span></div><div class=\"rk-kom\">Fiksni stroški so enaki pri vsaki količini, tudi pri Q = 0, zato so vodoravna premica na višini začetne točke krivulje TC.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">8.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">30,00</span></div><div class=\"rk-kom\">VC = TC − FC; s slike pri Q = 5 odštejemo fiksne stroške od celotnih.</div></div></div>"
+   },
+   {
+    "id": "9",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>V podjetju Njam, d. o. o., proizvajajo čokolado. V podjetju proizvedejo 5.000 tablic čokolade na mesec in čokolado prodajajo po ceni 6,00 EUR za tablico. Ugotovili so, da poslujejo ekonomično, saj so mesečni celotni stroški proizvodnje 32.000,00 EUR.</p><p class=\"pola-vprasanje\"><strong>9.1.</strong> Vpišite DA, če je trditev pravilna, in NE, če je napačna. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>9.2.</strong> Pojasnite odločitev. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>9.1.</strong> NE<br><strong>9.2.</strong> Celotni stroški so višji od prihodkov, koeficient ekonomičnosti 30.000 / 32.000 = 0,94 je manjši od 1.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NE</span></div><div class=\"rk-kom\">Prihodki: 5.000 · 6,00 = 30.000,00 EUR, stroški 32.000,00 EUR.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">9.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Celotni stroški so višji od prihodkov, koeficient ekonomičnosti 30.000 / 32.000 = 0,94 je manjši od 1.</span></div><div class=\"rk-kom\">Ekonomičnost = prihodki / stroški. Podjetje posluje ekonomično, ko je koeficient večji od 1, torej bi morali biti stroški nižji od 30.000,00 EUR.</div></div></div>"
+   },
+   {
+    "id": "10",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Slika prikazuje povprečne celotne stroške (AC) pri proizvodnji čistilnih sredstev v podjetju Krtača, d. o. o.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> krivulja AC v obliki črke U; obseg Q1 leži desno od najnižje točke krivulje.</p><p class=\"pola-vprasanje\"><strong>10.1.</strong> Podčrtajte pravilno navedbo. Podjetje, ki proizvaja obseg Q1, si prizadeva doseči optimalni obseg proizvodnje. Strokovnjak jim svetuje, da naj obseg proizvodnje zmanjšajo / ostane enak / povečajo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>10.2.</strong> Na sliki vrišite optimalni obseg (Q<sub>opt</sub>) proizvodnje. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>10.1.</strong> zmanjšajo<br><strong>10.2.</strong> Q<sub>opt</sub> pri najnižji točki krivulje AC",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">zmanjšajo</span></div><div class=\"rk-kom\">Q1 je desno od minimuma AC, kjer povprečni stroški že naraščajo. Optimalni obseg je pri najnižjih povprečnih stroških, torej pri manjši količini.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">10.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Q<sub>opt</sub> pri najnižji točki krivulje AC</span></div><div class=\"rk-kom\">Optimalni obseg proizvodnje je količina, pri kateri so povprečni celotni stroški najmanjši.</div></div></div>"
+   },
+   {
+    "id": "11",
+    "poglavje": [
+     "povprasevanje_ponudba"
+    ],
+    "tocke": 2,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>11.</strong> Opredelite pojem trg. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>11.</strong> Trg je prostor, na katerem se srečajo ponudniki in povpraševalci, da bi po tržni ceni zamenjali dobrine za denar.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">11.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Trg je prostor, na katerem se srečajo ponudniki in povpraševalci, da bi po tržni ceni zamenjali dobrine za denar.</span></div><div class=\"rk-kom\">Pomembna sta oba dela: srečanje ponudbe in povpraševanja ter menjava po tržni ceni.</div></div></div>"
+   },
+   {
+    "id": "12",
+    "poglavje": [
+     "povprasevanje_ponudba"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Levi stolpec prikazuje spremembe na trgu pšenice, desni stolpec pa navaja konkretne primere dejavnikov, ki vplivajo na trg pšenice. Povežite spremembe s primeri.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A zmanjšanje ponudbe</td><td>___ Povečanje povpraševanja po piri, ovsu, rži in drugih vrstah žita.</td></tr><tr><td>B povečanje ponudbe</td><td>___ Zvišanje cene pšenice.</td></tr><tr><td>C povečanje obsega ponudbe</td><td>___ Zvišanje vladnih subvencij kmetom, ki pridelujejo pšenico.</td></tr><tr><td>D zmanjšanje povpraševanja</td><td>___ Zaradi vojne manjši uvoz pšenice iz Ukrajine.</td></tr></table><p class=\"pola-vprasanje\"><strong>12.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>12.</strong> D, C, B, A",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">12.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">D, C, B, A</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Druga žita so substituti: več povpraševanja po njih pomeni manj po pšenici (D).</div><div class=\"rk-kom rk-sam\">Višja cena pšenice pomeni premik po krivulji ponudbe, torej večji obseg ponudbe (C).</div><div class=\"rk-kom rk-sam\">Subvencije znižajo stroške in premaknejo ponudbo v desno (B), manjši uvoz pa jo premakne v levo (A).</div></div>"
+   },
+   {
+    "id": "13",
+    "poglavje": [
+     "elasticnost"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Spremembo vedenja kupcev meri koeficient cenovne elastičnosti povpraševanja. Razvrstite dobrine glede na verjetno velikost koeficienta cenovne elastičnosti povpraševanja: z 1 označite dobrino z najmanj elastičnim, s 4 pa dobrino z najbolj elastičnim povpraševanjem. Voda je že označena s številko 1.</p><p class=\"pola-vprasanje\"><strong>13.</strong> ___ hamburger, ___ gorivo, 1 voda, ___ majica znamke Lacoste <em>(2 točki)</em></p>",
+    "rezultat": "<strong>13.</strong> hamburger 3, gorivo 2, voda 1, majica Lacoste 4",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">13.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">hamburger 3, gorivo 2, voda 1, majica Lacoste 4</span></div><div class=\"rk-kom\">Nujne dobrine brez dobrih substitutov (voda, gorivo) imajo neelastično povpraševanje. Hamburger ima veliko nadomestkov, luksuzna majica pa je najbolj elastična.</div></div></div>"
+   },
+   {
+    "id": "14",
+    "poglavje": [
+     "povprasevanje_ponudba"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Slika prikazuje trg kurilnega olja v Sloveniji v letu 2022 (krivulji S in D, ravnotežje R). Zaradi razmer na svetovnem trgu je vlada januarja 2022 znižala trošarine (davek) za kurilno olje.</p><p class=\"pola-vprasanje\"><strong>14.1.</strong> Na sliki vrišite spremembo, ki jo povzroči znižanje trošarin. Krivuljo označite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>14.2.</strong> Podčrtajte pravilni navedbi. Ravnotežna cena se je znižala / zvišala in ravnotežna količina zmanjšala / povečala. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>14.1.</strong> nova krivulja ponudbe S1 desno od S<br><strong>14.2.</strong> znižala, povečala",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">nova krivulja ponudbe S1 desno od S</span></div><div class=\"rk-kom\">Nižji davek zniža stroške ponudnikov, zato so pri vsaki ceni pripravljeni ponuditi več: ponudba se premakne v desno.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">14.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">znižala, povečala</span></div><div class=\"rk-kom\">Premik ponudbe v desno ob nespremenjenem povpraševanju zniža ceno in poveča količino.</div></div></div>"
+   },
+   {
+    "id": "15",
+    "poglavje": [
+     "elasticnost"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Koeficient dohodkovne elastičnosti za dobrino A je 0,8.</p><p class=\"pola-vprasanje\"><strong>15.1.</strong> Podčrtajte pravilno navedbo. Dobrina A je inferiorna dobrina / luksuzna dobrina / življenjska potrebščina. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>15.2.</strong> Odgovor utemeljite. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>15.1.</strong> življenjska potrebščina<br><strong>15.2.</strong> Z višanjem dohodka se poraba poveča, vendar manj, kot narašča dohodek (koeficient je med 0 in 1).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">življenjska potrebščina</span></div><div class=\"rk-kom\">Pri 0 < E<sub>Y</sub> < 1 gre za normalno dobrino, ki je življenjska potrebščina.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">15.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Z višanjem dohodka se poraba poveča, vendar manj, kot narašča dohodek (koeficient je med 0 in 1).</span></div><div class=\"rk-kom\">Če se dohodek poveča za 1 %, se povpraševanje poveča le za 0,8 %. Inferiorna dobrina ima negativen koeficient, luksuzna večjega od 1.</div></div></div>"
+   },
+   {
+    "id": "16",
+    "poglavje": [
+     "trzne_strukture"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Slika prikazuje trg mobilnih operaterjev v Sloveniji v letu 2021.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> tržni deleži nekaj mobilnih operaterjev, med katerimi imajo trije večino trga.</p><p class=\"pola-vprasanje\"><strong>16.1.</strong> Poimenujte tržno strukturo, ki je značilna za trg mobilne telefonije v Sloveniji. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>16.2.</strong> Navedite dve značilnosti take tržne strukture. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>16.1.</strong> oligopol<br><strong>16.2.</strong> dve od: malo ponudnikov, visoke ovire za vstop v panogo, istovrstni ali raznovrstni proizvodi, dobra informiranost kupcev",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">oligopol</span></div><div class=\"rk-kom\">Trg si deli nekaj velikih ponudnikov.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">16.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dve od: malo ponudnikov, visoke ovire za vstop v panogo, istovrstni ali raznovrstni proizvodi, dobra informiranost kupcev</span></div><div class=\"rk-kom\">Pri mobilni telefoniji so ovire za vstop na primer drago omrežje in frekvenčne licence.</div></div></div>"
+   },
+   {
+    "id": "17",
+    "poglavje": [
+     "denar_banke"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>V levem stolpcu so naštete funkcije denarja, v desnem pa primeri. Povežite pojme s primeri.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A merilec vrednosti</td><td>___ Pred potovanjem v London je Žiga zamenjal evre za funte. V menjalnici je za 100,00 EUR prejel 86,47 GBP.</td></tr><tr><td>B menjalni posrednik</td><td>___ Cene prenočišča v središču Ljubljane se v poletni sezoni gibljejo med 55,00 in 250,00 EUR za noč.</td></tr><tr><td>C plačilno sredstvo</td><td>___ Tara je lani z namenskim varčevanjem za električni skiro privarčevala 230,00 EUR.</td></tr><tr><td>D hranilec vrednosti</td><td>___ Družina Krajnc je avgusta 2022 za porabo električne energije plačala 78,45 EUR.</td></tr></table><p class=\"pola-vprasanje\"><strong>17.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>17.</strong> B, A, D, C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">17.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B, A, D, C</span></div><div class=\"rk-kom\">Menjava valut je menjalni posrednik, izražanje cen merilec vrednosti, varčevanje hranilec vrednosti, poravnava računa pa plačilno sredstvo.</div></div></div>"
+   },
+   {
+    "id": "18",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Trditve se nanašajo na trge proizvodnih dejavnikov in dohodke. Vpišite DA, če je trditev pravilna, in NE, če je napačna.</p><p>___ Plača je plačilo za storitve, ki jih opravi posameznik v procesu proizvodnje, a le, če je hkrati tudi lastnik vseh uporabljenih proizvodnih dejavnikov.</p><p>___ Zemljiško rento prejmejo lastniki obdelovalne zemlje, ki je v naravi omejena, če obdelajo zemljo in prodajo pridelke ali če dajo zemljo v najem kmetijskim predelovalcem.</p><p>___ Obrestna mera je cena prihrankov (kapitala), ki se določi na trgu posojilnega kapitala.</p><p>___ Na trgu prihrankov (kapitala) kot povpraševalci po posojilih nastopajo podjetja in potrošniki, nikoli pa država, saj si ta denar sposoja pri centralni banki.</p><p class=\"pola-vprasanje\"><strong>18.</strong> Vpišite DA ali NE. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>18.</strong> NE, DA, DA, NE",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">18.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NE, DA, DA, NE</span></div><div class=\"rk-kom\">Plača je plačilo za delo ne glede na lastništvo drugih dejavnikov. Država si izposoja na trgu kapitala (npr. z obveznicami), ne pri centralni banki.</div></div></div>"
+   },
+   {
+    "id": "19",
+    "poglavje": [
+     "inflacija_brezposelnost"
+    ],
+    "tocke": 2,
+    "besedilo": "<p class=\"pola-vprasanje\"><strong>19.</strong> Opišite pojem minimalna plača. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>19.</strong> Najnižja plača, ki jo predpiše država (ali kolektivna pogodba) in jo mora delodajalec plačati zaposlenim; postavljena je nad ravnotežno tržno plačo.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">19.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Najnižja plača, ki jo predpiše država (ali kolektivna pogodba) in jo mora delodajalec plačati zaposlenim; postavljena je nad ravnotežno tržno plačo.</span></div><div class=\"rk-kom\">Minimalna plača je predpisana minimalna cena na trgu dela, ki ščiti življenjsko raven zaposlenih.</div></div></div>"
+   },
+   {
+    "id": "20",
+    "poglavje": [
+     "inflacija_brezposelnost"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Slika prikazuje stopnjo registrirane brezposelnosti v Sloveniji v obdobju 2019–2022. Analizirajte sliko in vpišite DA, če je trditev pravilna, in NE, če je napačna.</p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> stolpčni prikaz stopnje registrirane brezposelnosti (v %) za leta 2019–2022; najvišja je leta 2020 (malo nad 9 %), najnižja leta 2022.</p><p>___ Stopnja registrirane brezposelnosti je v opazovanem obdobju najvišja v letu 2020 in najnižja v letu 2022.</p><p>___ Trdimo lahko, da je bilo v letu 2021 registriranih brezposelnih v Sloveniji manj kot v letu 2019.</p><p>___ Leta 2020 je bilo več kot 9 % prebivalcev Slovenije registrirano brezposelnih.</p><p>___ Leta 2022 se je zmanjšalo število zaposlenih, saj se je delež registrirano brezposelnih zmanjšal.</p><p class=\"pola-vprasanje\"><strong>20.</strong> Vpišite DA ali NE. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>20.</strong> DA, NE, NE, NE",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">20.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">DA, NE, NE, NE</span></div><div class=\"rk-kom\">Stopnja brezposelnosti je delež v aktivnem prebivalstvu, ne v vseh prebivalcih, in iz stopnje ne moremo sklepati o absolutnem številu. Manjši delež brezposelnih ne pomeni manj zaposlenih.</div></div></div>"
+   },
+   {
+    "id": "21",
+    "poglavje": [
+     "bdp_rast"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Podčrtajte pravilni navedbi.</p><p class=\"pola-vprasanje\"><strong>21.</strong> Če država izkoristi vse proizvodne dejavnike na najbolj učinkovit način, doseže statistični / dejanski / potencialni BDP. Dejanski BDP je manjši / enak / večji od uradno objavljenega BDP v statističnih publikacijah. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>21.</strong> potencialni; večji",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">21.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">potencialni; večji</span></div><div class=\"rk-kom\">Potencialni BDP je največji možni. Dejanski BDP vsebuje tudi sivo ekonomijo, ki je statistika ne zajame, zato je večji od statističnega.</div></div></div>"
+   },
+   {
+    "id": "22",
+    "poglavje": [
+     "bdp_rast"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Preglednica prikazuje gibanje prebivalstva Slovenije v letu 2021.</p><table class=\"mn-tabela\"><tr><th>Srednje število prebivalcev</th><th>Nataliteta (živorojeni)</th><th>Mortaliteta (umrli)</th><th>Naravna rast</th><th>Imigracije (priselitve)</th><th>Stopnja emigracij (‰)</th><th>Migracijski saldo</th></tr><tr><td>2.108.078,5</td><td>18.984</td><td></td><td>−4.277</td><td>23.624</td><td></td><td>2.480</td></tr></table><p class=\"pola-vprasanje\"><strong>22.1.</strong> Izračunajte mortaliteto. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>22.2.</strong> Izračunajte stopnjo emigracij. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>22.1.</strong> 23.261<br><strong>22.2.</strong> 10,03 ‰",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">22.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">23.261</span></div><div class=\"rk-kom\">Naravna rast = rojeni − umrli, zato umrli = 18.984 − (−4.277) = 23.261.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">22.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">10,03 ‰</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Emigracije = imigracije − migracijski saldo = 23.624 − 2.480 = 21.144.</div><div class=\"rk-kom rk-sam\">Stopnja = 21.144 / 2.108.078,5 · 1000 = 10,03 ‰.</div></div>"
+   },
+   {
+    "id": "23",
+    "poglavje": [
+     "bdp_rast"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Trditev se nanaša na prebivalstvo.</p><p class=\"pola-vprasanje\"><strong>23.1.</strong> Vpišite DA ali NE. Z izobraževanjem, vsakodnevnim usposabljanjem in uporabo sodobne opreme IKT zaposleni v vseh poklicih ustvarijo več in bolj kakovostne proizvode in storitve, to pa vpliva na velikost in strukturo BDP ter na gospodarsko rast. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>23.2.</strong> Dopolnite trditev. Vse kvalitativne značilnosti aktivnega prebivalstva, ki so pomembne za ustvarjanje BDP, imenujemo ___. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>23.1.</strong> DA<br><strong>23.2.</strong> človeški kapital",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">23.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">DA</span></div><div class=\"rk-kom\">Boljše znanje poveča produktivnost dela in s tem BDP.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">23.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">človeški kapital</span></div><div class=\"rk-kom\">Človeški kapital so znanje, veščine, izkušnje in zdravje zaposlenih.</div></div></div>"
+   },
+   {
+    "id": "24",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Z instrumenti fiskalne politike vlada dosega zastavljene cilje. Povežite vrste proračunskih prihodkov in odhodkov z opisi.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A davčni prihodek</td><td>___ Vlada je potrdila sporazum s sindikatom Fides o povečanju plač zdravnikov in zobozdravnikov za šest oz. sedem plačnih razredov.</td></tr><tr><td>B nedavčni prihodek</td><td>___ V letu 2022 so se zvišali prispevki ZZZS in PIZ za popoldanski s. p.</td></tr><tr><td>C tekoči odhodek</td><td>___ Državna štipendija je dopolnilni prejemek, namenjen pokritju stroškov, ki nastanejo v času šolanja.</td></tr><tr><td>D tekoči transfer</td><td>___ Za prekoračitev hitrosti v naselju v razponu od 30 do 40 km/h je določena kazen v višini 500,00 EUR.</td></tr></table><p class=\"pola-vprasanje\"><strong>24.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>24.</strong> C, A, D, B",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">24.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C, A, D, B</span></div><div class=\"rk-kom\">Plače javnih uslužbencev so tekoči odhodek, prispevki za socialno varnost spadajo med davčne prihodke, štipendija je tekoči transfer, globa pa nedavčni prihodek.</div></div></div>"
+   },
+   {
+    "id": "25",
+    "poglavje": [
+     "mednarodna_menjava",
+     "evropska_unija_ekonomija"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Povežite stopnje mednarodnih ekonomskih integracij s trditvami.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A skupni trg</td><td>___ MERCOSUR je sporazum med šestimi državami, ki popolnoma odpravlja carine in vključuje brezplačen tranzit dobrin med državami članicami ter vzpostavlja skupno zunanjetrgovinsko politiko.</td></tr><tr><td>B prosta trgovina</td><td>___ NAFTA je sporazum med tremi državami, ki vključuje medsebojno odpravo carin in zmanjšanje številnih necarinskih ovir v trgovanju z dobrinami.</td></tr><tr><td>C carinska unija</td><td>___ CARICOM je sporazum petnajstih držav, po katerem vsaka članica ekonomsko politiko vodi neodvisno, ni omejitev za gibanje dela in kapitala ter ni ovir za trgovanje z dobrinami.</td></tr><tr><td></td><td>___ EAC je sporazum med petimi državami, v katerih se za dobrino, ki potuje znotraj držav članic, ne zaračunava carina, poenotene pa so carine v trgovanju s tretjimi državami.</td></tr></table><p class=\"pola-vprasanje\"><strong>25.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>25.</strong> C, B, A, C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">25.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">C, B, A, C</span></div><div class=\"rk-kom\">Prosta trgovina odpravi carine med članicami. Carinska unija doda skupno zunanjo carino (zunanjetrgovinsko politiko). Skupni trg doda še prosto gibanje dela in kapitala.</div></div></div>"
+   },
+   {
+    "id": "26",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Povežite vrste ekonomske politike s primeri ukrepov.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A ekspanzivna denarna politika</td><td>___ centralna banka odkupi državne obveznice</td></tr><tr><td>B ekspanzivna proračunska politika</td><td>___ znižanje državnih investicijskih izdatkov</td></tr><tr><td>C restriktivna denarna politika</td><td>___ znižanje davka na dodano vrednost</td></tr><tr><td>D restriktivna proračunska politika</td><td>___ zvišanje stopnje obvezne rezerve poslovnih bank</td></tr></table><p class=\"pola-vprasanje\"><strong>26.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>26.</strong> A, D, B, C",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">26.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A, D, B, C</span></div><div class=\"rk-kom\">Odkup obveznic poveča količino denarja (ekspanzivna denarna). Manj državnih izdatkov je restriktivna, nižji davki ekspanzivna proračunska politika. Višja obvezna rezerva zmanjša kreditiranje (restriktivna denarna).</div></div></div>"
+   },
+   {
+    "id": "27",
+    "poglavje": [
+     "mednarodna_menjava"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Trditve se nanašajo na tečajno politiko. Vpišite DA, če je trditev pravilna, in NE, če je napačna.</p><p>___ Revalvacija je povečanje cene domače valute v razmerah drsečega tečaja.</p><p>___ Depreciacija je zmanjšanje cene domače valute v razmerah fleksibilnega deviznega tečaja.</p><p>___ Fleksibilni devizni tečaj je cena domače valute, izražena v enotah tuje valute, v razmerah prosto drsečega deviznega tečaja.</p><p>___ Fiksni devizni tečaj je vrednost tuje valute, izražena v enotah domače valute, v razmerah uravnavano drsečega deviznega tečaja.</p><p class=\"pola-vprasanje\"><strong>27.</strong> Vpišite DA ali NE. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>27.</strong> NE, DA, DA, NE",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">27.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">NE, DA, DA, NE</span></div><div class=\"rk-kom\">Revalvacija in devalvacija sta odločitvi pri fiksnem tečaju, apreciacija in depreciacija pa tržni spremembi pri drsečem tečaju. Fiksni tečaj ni uravnavano drseči tečaj.</div></div></div>"
+   },
+   {
+    "id": "28",
+    "poglavje": [
+     "mednarodna_menjava"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Preglednica prikazuje razmerje med evrom (EUR) in britanskim funtom (GBP), objavljeno na spletni strani Banke Slovenije.</p><table class=\"mn-tabela\"><tr><th>Datum</th><th>1 EUR v GBP</th></tr><tr><td>1. 7. 2022</td><td>0,83700</td></tr><tr><td>1. 8. 2022</td><td>0,86648</td></tr></table><p class=\"pola-vprasanje\"><strong>28.1.</strong> Izračunajte, koliko evrov je treba odšteti za en britanski funt na dan 1. 8. 2022. Rezultat zaokrožite na pet decimalnih mest. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>28.2.</strong> Podčrtajte pravilno navedbo. Evro je od 1. 7. 2022 do 1. 8. 2022 apreciiral / devalviral / depreciiral / revalviral. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>28.1.</strong> 1 GBP = 1,15409 EUR<br><strong>28.2.</strong> apreciiral",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">28.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1 GBP = 1,15409 EUR</span></div><div class=\"rk-kom\">1 GBP = 1 / 0,86648 EUR = 1,15409 EUR.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">28.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">apreciiral</span></div><div class=\"rk-kom\">Za en evro dobimo več funtov kot prej (0,86648 > 0,83700), zato je evro pridobil vrednost na trgu: apreciacija.</div></div></div>"
+   },
+   {
+    "id": "29",
+    "poglavje": [
+     "mednarodna_menjava"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>Povežite instrumente zunanjetrgovinske politike s trditvami.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A embargo</td><td>___ Predpisani znesek, ki se pri uvozu dobrine v nacionalni valuti plača državi.</td></tr><tr><td>B carina</td><td>___ Vrednost ali količina dobrin, ki se v določenem obdobju uvozi v državo.</td></tr><tr><td>C kontingent</td><td>___ Prepoved ali omejitev trgovine s posamezno državo.</td></tr></table><p class=\"pola-vprasanje\"><strong>29.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>29.</strong> B, C, A",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">29.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B, C, A</span></div><div class=\"rk-kom\">Carina je dajatev pri uvozu, kontingent količinska omejitev uvoza, embargo pa prepoved trgovine.</div></div></div>"
+   },
+   {
+    "id": "30",
+    "poglavje": [
+     "ekonomska_politika"
+    ],
+    "tocke": 2,
+    "besedilo": "<p>V Sloveniji obstajata dva pokojninska sistema, dokladni in naložbeni. Povežite pojma s trditvami.</p><table class=\"mn-tabela\"><tr><th>Pojem</th><th>Primer oziroma opis</th></tr><tr><td>A dokladni sistem</td><td>___ Zavarovanci plačane prispevke zbirajo na svojem osebnem računu pri pokojninskih in investicijskih skladih, zavarovalnicah in drugih finančnih institucijah.</td></tr><tr><td>B naložbeni sistem</td><td>___ Obvezni javni sistem, ki omogoča medgeneracijsko solidarnost.</td></tr><tr><td></td><td>___ Individualni sistem, ki spodbuja varčevanje in je neobčutljiv za negativna demografska gibanja.</td></tr><tr><td></td><td>___ Plačila obveznih prispevkov, plačanih iz bruto plač delojemalcev, ki se stekajo v ZPIZ Slovenije.</td></tr></table><p class=\"pola-vprasanje\"><strong>30.</strong> Vpišite črke. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>30.</strong> B, A, B, A",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">30.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">B, A, B, A</span></div><div class=\"rk-kom\">V dokladnem sistemu današnji zaposleni s prispevki v ZPIZ plačujejo pokojnine današnjim upokojencem. V naložbenem vsak varčuje na svojem računu.</div></div></div>"
+   }
+  ]
+ },
+ {
+  "id": "ric-ekonomija-2026-spomladanski-2",
+  "predmet": "ekonomija",
+  "raven": "enotna",
+  "leto": 2026,
+  "rok": "spomladanski",
+  "izvedba": 1,
+  "stevilka": 2,
+  "datum": "5. junij 2026",
+  "pdf": "https://www.ric.si/mma/M261-701-1-2.pdf/2026100708353706/?m=1791354937",
+  "ocenjevanje": "https://www.ric.si/mma/M261-701-1-3.pdf/2026100708353792/?m=1791354937",
+  "naslov": "Ekonomija, spomladanski rok 2026, izpitna pola 2",
+  "navodilo": "90 minut, 6 nalog, 60 točk. Dovoljeno je računalo.",
+  "vir": "Prava pola splošne mature (ekonomija, spomladanski rok 2026, izpitna pola 2). Avtor nalog je Državni izpitni center (RIC), ki ima nanje vse avtorske pravice; objavljeno z dovoljenjem RIC. Slike iz uradne pole so nadomeščene z našimi preglednicami ali opisi. Rešitve in razlage so delo Učilnica.com.",
+  "naloge": [
+   {
+    "id": "1",
+    "poglavje": [
+     "osnovni_ekonomski_pojmi",
+     "podjetje_stroski"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Ekonomski krožni tok</strong></p><p>Podjetje Jogurt, d. o. o., je podjetje s 50-letno tradicijo, v katerem izdelujejo domače mlečne proizvode: različne vrste sira, mleko v prahu, jogurt, skuto in smetano. Mlečni proizvodi so proizvedeni iz mleka slovenskega goveda, koz in ovc z najmodernejšo tehnologijo (polnilnice, aparati za pasterizacijo in fermentacijo, avtomatizirano skladiščenje).</p><p class=\"pola-vprasanje\"><strong>1.1.</strong> Opredelite pojem nadomestna dobrina (substitut). <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>1.2.</strong> Navedite primer nadomestne dobrine (substituta) za jogurt. <em>(1 točka)</em></p><p>Slika prikazuje ekonomski krožni tok podjetja Jogurt, d. o. o.</p><p class=\"pola-vprasanje\"><strong>1.3.</strong> Dopolnite sliko tako, da v prazna lika vpišete manjkajoča ekonomska pojma. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.4.</strong> Za vsakega od označenih tokov navedite en konkreten primer za podjetje Jogurt, d. o. o. (A stvarni tok, B denarni tok). <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.5.</strong> Podčrtajte pravilni navedbi. Denarni tok C predstavlja prihodek podjetja / dohodek gospodinjstva / izdatek gospodinjstva. Podjetje je na trgu proizvodnih dejavnikov v vlogi ponudnika / povpraševalca. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>1.6.</strong> Odkupna cena mleka se je zvišala. Pojasnite, kako bo višja cena mleka ob nespremenjeni prodajni ceni mlečnih proizvodov vplivala na rentabilnost (donosnost) podjetja. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>1.1.</strong> Nadomestne dobrine so različne dobrine, ki zadovoljijo isto potrebo.<br><strong>1.2.</strong> na primer kislo mleko, kefir, probiotični napitek, sojin jogurt<br><strong>1.3.</strong> gospodinjstva; trg potrošnih dobrin<br><strong>1.4.</strong> A: aparat za pasterizacijo ali fermentacijo, polnilnica; B: kredit (posojilo) ali obresti za bančne depozite<br><strong>1.5.</strong> izdatek gospodinjstva; povpraševalca<br><strong>1.6.</strong> Rentabilnost se bo zmanjšala, ker bo zaradi višjih proizvodnih stroškov dobiček manjši.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Nadomestne dobrine so različne dobrine, ki zadovoljijo isto potrebo.</span></div><div class=\"rk-kom\">Kupec lahko eno zamenja z drugo.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">na primer kislo mleko, kefir, probiotični napitek, sojin jogurt</span></div><div class=\"rk-kom\">Vsaka dobrina, ki zadovolji isto potrebo kot jogurt.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">gospodinjstva; trg potrošnih dobrin</span></div><div class=\"rk-kom\">V krožnem toku nastopajo podjetja in gospodinjstva, ki se srečujejo na trgu proizvodnih dejavnikov in na trgu potrošnih dobrin.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">A: aparat za pasterizacijo ali fermentacijo, polnilnica; B: kredit (posojilo) ali obresti za bančne depozite</span></div><div class=\"rk-kom\">Stvarni tok s trga kapitalnih dobrin so stroji in oprema. Denarni tok s finančnim trgom so posojila in obresti.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">izdatek gospodinjstva; povpraševalca</span></div><div class=\"rk-kom\">Gospodinjstva plačujejo za potrošne dobrine (izdatek). Podjetje kupuje delo, zemljo in kapital, zato povprašuje.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">1.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Rentabilnost se bo zmanjšala, ker bo zaradi višjih proizvodnih stroškov dobiček manjši.</span></div><div class=\"rk-kom\">Rentabilnost je dobiček glede na vloženi kapital. Višji stroški ob enakih prihodkih zmanjšajo dobiček.</div></div></div>"
+   },
+   {
+    "id": "2",
+    "poglavje": [
+     "podjetje_stroski"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Podjetje in poslovni izid</strong></p><p>Pivovarna Laško Union, d. o. o., je največji proizvajalec pijač v Sloveniji in zaposluje 600 ljudi. Podjetje je v 100-odstotni lasti nizozemske družbe HEINEKEN. Proizvajajo pivo, mešane napitke, vodo Zala in pijače Sola ter ohranjajo osredotočenost na zdravje, učinkovito rabo vode, zmanjševanje emisij CO<sub>2</sub> in trajnostno oskrbo.</p><table class=\"mn-tabela\"><tr><th>Poslovni podatki v letu 2020</th><th>EUR</th></tr><tr><td>kapital</td><td>62.571.910,00</td></tr><tr><td>prihodki</td><td>148.101.068,00</td></tr><tr><td>stroški blaga, materiala in storitev</td><td>85.347.128,00</td></tr><tr><td>stroški dela</td><td>23.273.998,00</td></tr><tr><td>amortizacija</td><td>9.676.303,00</td></tr><tr><td>drugi stroški</td><td>9.158.577,00</td></tr></table><p class=\"pola-vprasanje\"><strong>2.1.</strong> Opredelite pojem podjetje. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.2.</strong> Opredelite pojem trajnostni razvoj. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.3.</strong> Država varuje vire pitne vode. Utemeljite, zakaj je lahko maksimiranje dobička podjetja v nasprotju s takimi prizadevanji države. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.4.</strong> Podjetje posluje s pozitivnim / negativnim poslovnim izidom v višini ___ EUR. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.5.</strong> Podjetje mora državi plačati 19-% davek na dobiček. Po plačilu davka ostane podjetju ___ EUR dobička. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.6.</strong> Izračunajte letno vrednostno produktivnost dela. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.7.</strong> Pojasnite rezultat. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>2.8.</strong> V pivovarni polnijo ledeni čaj Sola v sodčke. Pojasnite mejni strošek na primeru proizvodnje ledenega čaja Sola. <em>(1 točka)</em></p><table class=\"mn-tabela\"><tr><th>Q (sodčki)</th><th>TC (EUR)</th><th>FC (EUR)</th><th>VC (EUR)</th><th>MC (EUR)</th></tr><tr><td>13.000</td><td>195.000,00</td><td>135.800,00</td><td></td><td>–</td></tr><tr><td>13.001</td><td></td><td>135.800,00</td><td>59.210,00</td><td></td></tr><tr><td>13.002</td><td></td><td>135.800,00</td><td></td><td>23,00</td></tr><tr><td>13.003</td><td>195.068,00</td><td>135.800,00</td><td></td><td></td></tr></table><p class=\"pola-vprasanje\"><strong>2.9.</strong> Izračunajte manjkajoče stroške in dopolnite preglednico. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>2.1.</strong> Organizacija, ki kombinira proizvodne dejavnike, da proizvede proizvode in storitve za prodajo na trgu in ustvari dobiček.<br><strong>2.2.</strong> Zadovoljevanje trenutnih potreb, ne da bi ogrozili zadovoljevanje potreb prihodnjih generacij.<br><strong>2.3.</strong> Zaščita virov omeji črpanje vode (ali jo podraži z dajatvami), zato podjetje proda manj oziroma ima višje stroške in manjši dobiček.<br><strong>2.4.</strong> pozitivnim; 20.645.062,00 EUR<br><strong>2.5.</strong> 16.722.500,22 EUR<br><strong>2.6.</strong> 246.835,11 EUR na zaposlenega<br><strong>2.7.</strong> Povprečna letna ustvarjena vrednost (prihodek) na zaposlenega je 246.835,11 EUR.<br><strong>2.8.</strong> Mejni strošek je povečanje celotnih (variabilnih) stroškov zaradi enega dodatnega sodčka ledenega čaja.<br><strong>2.9.</strong> VC: 59.200; TC: 195.010, 195.033; VC: 59.233, 59.268; MC: 10,00, 35,00",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Organizacija, ki kombinira proizvodne dejavnike, da proizvede proizvode in storitve za prodajo na trgu in ustvari dobiček.</span></div><div class=\"rk-kom\">Ključni so kombiniranje dejavnikov, proizvodnja za trg in dobiček.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Zadovoljevanje trenutnih potreb, ne da bi ogrozili zadovoljevanje potreb prihodnjih generacij.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Zaščita virov omeji črpanje vode (ali jo podraži z dajatvami), zato podjetje proda manj oziroma ima višje stroške in manjši dobiček.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">pozitivnim; 20.645.062,00 EUR</span></div><div class=\"rk-kom\">Stroški: 85.347.128 + 23.273.998 + 9.676.303 + 9.158.577 = 127.456.006 EUR. Dobiček: 148.101.068 − 127.456.006 = 20.645.062 EUR.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">16.722.500,22 EUR</span></div><div class=\"rk-kom\">20.645.062 · 0,81 = 16.722.500,22 EUR.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">246.835,11 EUR na zaposlenega</span></div><div class=\"rk-kom\">Prihodki / število zaposlenih = 148.101.068 / 600 = 246.835,11 EUR.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Povprečna letna ustvarjena vrednost (prihodek) na zaposlenega je 246.835,11 EUR.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Mejni strošek je povečanje celotnih (variabilnih) stroškov zaradi enega dodatnega sodčka ledenega čaja.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">2.9.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">VC: 59.200; TC: 195.010, 195.033; VC: 59.233, 59.268; MC: 10,00, 35,00</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">TC = FC + VC, VC = TC − FC, MC = ΔTC.</div><div class=\"rk-kom rk-sam\">Q = 13.000: VC = 195.000 − 135.800 = 59.200.</div><div class=\"rk-kom rk-sam\">Q = 13.001: TC = 135.800 + 59.210 = 195.010; MC = 10.</div><div class=\"rk-kom rk-sam\">Q = 13.002: TC = 195.010 + 23 = 195.033; VC = 59.233.</div><div class=\"rk-kom rk-sam\">Q = 13.003: VC = 195.068 − 135.800 = 59.268; MC = 195.068 − 195.033 = 35.</div></div>"
+   },
+   {
+    "id": "3",
+    "poglavje": [
+     "povprasevanje_ponudba",
+     "elasticnost"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Trg in konkurenca</strong></p><p>V obmorskem mestu Ribjegrad vsako jutro prodajajo sveže ribe na ribji tržnici. Kupujejo jih domačini, turisti in kuharji. Dnevno povpraševanje po svežih skušah prikazuje preglednica.</p><table class=\"mn-tabela\"><tr><th>Cena (P v EUR/kg)</th><th>8,00</th><th>8,50</th><th>9,00</th><th>9,50</th><th>10,00</th><th>10,50</th></tr><tr><td>Obseg povpraševanja (Q v tisočih kg)</td><td>3,0</td><td>2,2</td><td>1,6</td><td>1,1</td><td>0,8</td><td>0,6</td></tr></table><p class=\"pola-vprasanje\"><strong>3.1.</strong> Opredelite pojem tržna ponudba. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.2.</strong> Navedite dva dejavnika, ki poleg cene vplivata na to, koliko svežih skuš bodo ribiči ponudili. <em>(1 točka)</em></p><p>Slika prikazuje trg svežih skuš (P od 8,00 do 11,00 EUR/kg, Q od 0 do 4 tisoč kg).</p><p class=\"pola-vprasanje\"><strong>3.3.</strong> Po podatkih iz naloge narišite krivuljo povpraševanja in jo označite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.4.</strong> Pri ceni 10,50 EUR/kg ribiči prodajo ves ulov 2100 kg, pri ceni 8,50 EUR/kg le 1400 kg. Narišite krivuljo ponudbe in jo označite. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.5.</strong> Na sliki označite ravnotežno ceno in ravnotežno količino. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.6.</strong> Opredelite pojem križna elastičnost povpraševanja. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.7.</strong> Če se cena svežih skuš zniža z 9,50 na 9,00 EUR, se povpraševanje po svežih lignjih poveča s 70 kg na 90 kg. Izračunajte koeficient križne elastičnosti povpraševanja. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.8.</strong> Skuše in lignji so komplementarne / nepovezane / substitutne dobrine. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.9.</strong> Podjetje Riba, d. d., je odprlo veliko ribarnico na tržnici in ponudba svežih skuš se je povečala za več kot 50 %. Na sliki vrišite, kako je to vplivalo na trg. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>3.10.</strong> Z navedbo vzroka pojasnite ekonomske posledice odprtja ribarnice za ribiče. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>3.1.</strong> Seštevek vseh individualnih ponudb določene dobrine pri različnih cenah.<br><strong>3.2.</strong> na primer cena goriva za čoln, vreme, letni čas, dovoljenja za ulov, cena zamrznjenih skuš<br><strong>3.3.</strong> padajoča krivulja D skozi točke iz preglednice<br><strong>3.4.</strong> naraščajoča premica S skozi (1,4; 8,50) in (2,1; 10,50)<br><strong>3.5.</strong> presečišče S in D pri približno 9,00 EUR/kg in 1,6 tisoč kg<br><strong>3.6.</strong> Pove, kako se kupci neke dobrine odzovejo na spremembo cene druge dobrine (ceteris paribus).<br><strong>3.7.</strong> −5,43 (−5,26)<br><strong>3.8.</strong> komplementarne dobrine<br><strong>3.9.</strong> ponudba se premakne v desno (S1)<br><strong>3.10.</strong> Ravnotežna cena se zniža, zato se prihodki ribičev zmanjšajo.",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Seštevek vseh individualnih ponudb določene dobrine pri različnih cenah.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">na primer cena goriva za čoln, vreme, letni čas, dovoljenja za ulov, cena zamrznjenih skuš</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">padajoča krivulja D skozi točke iz preglednice</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">naraščajoča premica S skozi (1,4; 8,50) in (2,1; 10,50)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">presečišče S in D pri približno 9,00 EUR/kg in 1,6 tisoč kg</span></div><div class=\"rk-kom\">Pri 9,00 EUR/kg je ponudba 1,4 + 0,5 · 0,35 = 1,575 ≈ 1,6, kolikor je povpraševanje.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Pove, kako se kupci neke dobrine odzovejo na spremembo cene druge dobrine (ceteris paribus).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">−5,43 (−5,26)</span></div><div class=\"rk-kom\">Po sredinski metodi: ΔQ% = 20 / 80 · 100 = 25 %, ΔP% = −0,5 / 9,25 · 100 = −5,41 %; RIC navaja 28,57 % / (−5,26 %) = −5,43.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">komplementarne dobrine</span></div><div class=\"rk-kom\">Koeficient je negativen: cena ene pade, povpraševanje po drugi naraste.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.9.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">ponudba se premakne v desno (S1)</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">3.10.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Ravnotežna cena se zniža, zato se prihodki ribičev zmanjšajo.</span></div><div class=\"rk-kom\"></div></div></div>"
+   },
+   {
+    "id": "4",
+    "poglavje": [
+     "povprasevanje_ponudba",
+     "ekonomska_politika"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Trg in državna intervencija</strong></p><p>Vlada je izdala uredbo o določitvi cen zemeljskega plina za zaščitene odjemalce (gospodinjstva), ki velja od 1. septembra 2022 do 31. avgusta 2023. Najvišje dovoljene tarifne postavke cene za plin znašajo 0,073 EUR/kWh.</p><table class=\"mn-tabela\"><tr><th>Vrsta posega na trg</th><th>Opis cilja, ki ga želi doseči vlada</th></tr><tr><td></td><td>Vlada želi zaščititi povpraševalce pred previsoko ravnotežno ceno.</td></tr><tr><td>minimalna plača</td><td></td></tr></table><p class=\"pola-vprasanje\"><strong>4.1.</strong> Dopolnite preglednico. <em>(2 točki)</em></p><p class=\"mn-opis-slike\"><em>Slika v uradni poli:</em> trg zemeljskega plina: naraščajoča ponudba S in padajoče povpraševanje D, ki se sekata pri P = 0,085 EUR/kWh in Q = 1,6 milijarde kWh; pri 0,075 EUR/kWh je ponudba okoli 1,535, povpraševanje okoli 1,72 milijarde kWh (os Q od 1,5 do 1,8).</p><p class=\"pola-vprasanje\"><strong>4.2.</strong> Ravnotežna cena je pri ___ EUR/kWh in ravnotežna količina pri ___ milijarde kWh. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.3.</strong> Ob ravnotežni ceni bi zaščiteni odjemalci skupaj za plin porabili ___ EUR. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>4.4.</strong> Ob predpisani ceni 0,075 EUR/kWh se oblikuje presežno povpraševanje / presežna ponudba v višini ___ milijarde kWh. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.5.</strong> S podatki argumentirajte, ali je vlada s predpisano ceno 0,073 EUR/kWh cilj dosegla v celoti. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>4.6.</strong> Pojasnite dva ukrepa, s katerima bi država odjemalcem dejansko omogočila nakup po predpisani ceni. <em>(2 točki)</em></p>",
+    "rezultat": "<strong>4.1.</strong> maksimalna cena; minimalna plača: vlada želi zaščititi življenjsko raven zaposlenih<br><strong>4.2.</strong> 0,085 EUR/kWh; 1,6 milijarde kWh<br><strong>4.3.</strong> 136.000.000,00 EUR<br><strong>4.4.</strong> presežno povpraševanje; 0,15 milijarde kWh<br><strong>4.5.</strong> Le delno: po predpisani ceni plin kupi le del odjemalcev, ker je povpraševanje (okoli 1,72 milijarde kWh) večje od ponudbe (okoli 1,535 milijarde kWh).<br><strong>4.6.</strong> dva od: znižanje carine na uvoz plina, znižanje DDV ali trošarin, subvencije proizvajalcem in uvoznikom, skupna pogodba držav EU za nižjo nabavno ceno",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">maksimalna cena; minimalna plača: vlada želi zaščititi življenjsko raven zaposlenih</span></div><div class=\"rk-kom\">Maksimalna cena je pod ravnotežno ceno in ščiti kupce. Minimalna plača je nad ravnotežno plačo in ščiti delavce.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">0,085 EUR/kWh; 1,6 milijarde kWh</span></div><div class=\"rk-kom\">Presečišče S in D.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">136.000.000,00 EUR</span></div><div class=\"rk-kom\">0,085 EUR/kWh · 1,6 · 10<sup>9</sup> kWh = 136 milijonov EUR.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">presežno povpraševanje; 0,15 milijarde kWh</span></div><div class=\"rk-kom\">Cena pod ravnotežno: kupci želijo več, kot ponudniki ponudijo; razlika med povpraševanjem in ponudbo s slike.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Le delno: po predpisani ceni plin kupi le del odjemalcev, ker je povpraševanje (okoli 1,72 milijarde kWh) večje od ponudbe (okoli 1,535 milijarde kWh).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">4.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">dva od: znižanje carine na uvoz plina, znižanje DDV ali trošarin, subvencije proizvajalcem in uvoznikom, skupna pogodba držav EU za nižjo nabavno ceno</span></div><div class=\"rk-kom\">Vsi ukrepi povečajo ponudbo (premik S v desno), da se primanjkljaj zmanjša.</div></div></div>"
+   },
+   {
+    "id": "5",
+    "poglavje": [
+     "bdp_rast",
+     "ekonomska_politika"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Bruto domači proizvod (BDP) in fiskalna politika</strong></p><p>Statistični urad Republike Slovenije (SURS) objavlja podatke o stanju in gibanjih na ekonomskem, demografskem, socialnem in okoljskem področju; ti so vladi podlaga za vodenje fiskalne politike.</p><table class=\"mn-tabela\"><tr><th>Kategorija izdatkov</th><th>mio EUR</th></tr><tr><td>domača potrošnja</td><td>48.898</td></tr><tr><td>končna potrošnja</td><td>37.468</td></tr><tr><td>gospodinjstva</td><td>26.690</td></tr><tr><td>država</td><td>10.778</td></tr><tr><td>bruto investicije</td><td>11.430</td></tr><tr><td>uvoz</td><td>40.352</td></tr><tr><td>izvoz</td><td>43.662</td></tr><tr><td>BDP</td><td></td></tr></table><p class=\"pola-vprasanje\"><strong>5.1.</strong> Izračunajte nominalni BDP po metodi izdatkov. <em>(2 točki)</em></p><p class=\"pola-vprasanje\"><strong>5.2.</strong> Siva ekonomija v Avstriji je dosegla približno 7,1 odstotka BDP. Navedite primer sive ekonomije. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.3.</strong> Pojasnite, kako siva ekonomija vpliva na velikost BDP Slovenije. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.4.</strong> Pojasnite, kako siva ekonomija vpliva na davčne prihodke. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.5.</strong> Opredelite fiskalno politiko. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.6.</strong> Podčrtajte pravilne navedbe. Dohodnina je proporcionalni / progresivni davek, saj se z višanjem davčne osnove niža / viša davčna stopnja. Dohodnina ima regresiven / progresiven učinek, saj se z naraščanjem dohodka znižuje / povečuje odstotek davka. <em>(2 točki)</em></p><table class=\"mn-tabela\"><tr><th>Delavec</th><th>Filip Noč</th><th>Ema Car</th></tr><tr><td>Neto plača (EUR)</td><td>1.400,00</td><td>3.000,00</td></tr><tr><td>Obvezni zdravstveni prispevek (EUR)</td><td>35,00</td><td>35,00</td></tr><tr><td>Obvezni zdravstveni prispevek (%)</td><td>2,50</td><td></td></tr></table><p class=\"pola-vprasanje\"><strong>5.7.</strong> Izračunajte delež obveznega zdravstvenega prispevka v neto plači za Emo. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>5.8.</strong> Učinek plačila prispevka je regresiven / progresiven, saj delež prispevka v neto plači pri višjem dohodku pada / raste. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>5.1.</strong> 52.208 mio EUR<br><strong>5.2.</strong> na primer delo na črno (neprijavljena obrt), neregistrirana dejavnost<br><strong>5.3.</strong> Siva ekonomija ni vključena v statistični BDP, zato je dejanski BDP večji od izmerjenega.<br><strong>5.4.</strong> Država zbere manj davčnih prihodkov.<br><strong>5.5.</strong> Sistem ukrepov, s katerimi država vpliva na javnofinančne prihodke in odhodke.<br><strong>5.6.</strong> progresivni; viša; progresiven; povečuje<br><strong>5.7.</strong> 1,17 %<br><strong>5.8.</strong> regresiven; pada",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">52.208 mio EUR</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-kom rk-sam\">Y = C + BI + G + (X − M)</div><div class=\"rk-kom rk-sam\">26.690 + 11.430 + 10.778 + (43.662 − 40.352) = 52.208 mio EUR.</div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">na primer delo na črno (neprijavljena obrt), neregistrirana dejavnost</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Siva ekonomija ni vključena v statistični BDP, zato je dejanski BDP večji od izmerjenega.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Država zbere manj davčnih prihodkov.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Sistem ukrepov, s katerimi država vpliva na javnofinančne prihodke in odhodke.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">progresivni; viša; progresiven; povečuje</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">1,17 %</span></div><div class=\"rk-kom\">35 / 3.000 · 100 = 1,17 %.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">5.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">regresiven; pada</span></div><div class=\"rk-kom\">Enak znesek pomeni manjši delež višje plače.</div></div></div>"
+   },
+   {
+    "id": "6",
+    "poglavje": [
+     "mednarodna_menjava"
+    ],
+    "tocke": 10,
+    "besedilo": "<p class=\"pola-naslov-naloge\"><strong>Mednarodna vpetost in plačilna bilanca Slovenije</strong></p><p>Mednarodno vpetost Slovenije prikazujejo trgovinske in plačilne bilance. Preglednica prikazuje blagovno menjavo Slovenije s tujino v letu 2021 (v mio EUR).</p><table class=\"mn-tabela\"><tr><th>Država ali skupina</th><th>Izvoz</th><th>Uvoz</th></tr><tr><td>EU (27), od tega:</td><td>26.742,2</td><td>26.759,7</td></tr><tr><td>Avstrija</td><td>2.522,9</td><td>3.671,5</td></tr><tr><td>Češka</td><td>880,1</td><td>893,7</td></tr><tr><td>Francija</td><td>1.747,6</td><td>1.142,7</td></tr><tr><td>Hrvaška</td><td>3.154,8</td><td>2.160,2</td></tr><tr><td>Italija</td><td>4.288,9</td><td>4.685,9</td></tr><tr><td>Madžarska</td><td>1.121,7</td><td>1.297,4</td></tr><tr><td>Nemčija</td><td>6.863,5</td><td>6.301,9</td></tr><tr><td>Poljska</td><td>1.161,3</td><td>1.233,5</td></tr><tr><td>Slovaška</td><td>635,3</td><td>712,6</td></tr><tr><td>EFTA</td><td>616,6</td><td>423,5</td></tr><tr><td>druge evropske države, od tega:</td><td>4.753,9</td><td>2.981,2</td></tr><tr><td>Bosna in Hercegovina</td><td>790,1</td><td>540,0</td></tr><tr><td>Makedonija</td><td>244,2</td><td>136,5</td></tr><tr><td>Srbija</td><td>1.127,2</td><td>720,0</td></tr><tr><td>Črna gora</td><td>94,2</td><td>15,0</td></tr><tr><td>Ruska federacija</td><td>867,0</td><td>342,7</td></tr><tr><td>ZDA</td><td>785,1</td><td>195,2</td></tr><tr><td>SKUPAJ</td><td>35.248,2</td><td>34.810,0</td></tr></table><p class=\"pola-vprasanje\"><strong>6.1.</strong> Štiri najpomembnejše slovenske zunanjetrgovinske partnerice so ___. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.2.</strong> Izvoz Slovenije v države članice EU je v letu 2021 predstavljal ___ % celotnega izvoza. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.3.</strong> Pretirana navezanost na eno državo ali skupino držav ni zaželena, saj ___. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.4.</strong> Opredelite pojem plačilna bilanca. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.5.</strong> Slovensko podjetje je kupilo delnice v višini 6 % vrednosti nemškega podjetja: debetna / kreditna postavka. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.6.</strong> Ameriška družba Textron je kupila slovensko podjetje Pipistrel: debetna / kreditna postavka. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.7.</strong> Turistična agencija Kompas je prejela plačilo nemških turistov za počitnice v Sloveniji: debetna / kreditna postavka. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.8.</strong> Podjetje Petrol je izplačalo dividende delničarju s sedežem v Luksemburgu: debetna / kreditna postavka. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.9.</strong> Pojasnite, kako bi depreciacija valute vplivala na izvoz blaga in storitev. <em>(1 točka)</em></p><p class=\"pola-vprasanje\"><strong>6.10.</strong> Pojasnite vpliv na saldo plačilne bilance, če se vrednost uvoza ne spremeni. <em>(1 točka)</em></p>",
+    "rezultat": "<strong>6.1.</strong> Nemčija, Italija, Hrvaška, Avstrija<br><strong>6.2.</strong> 75,87 %<br><strong>6.3.</strong> recesija v tej državi zmanjša naš izvoz (ali uvoz), kar zmanjša BDP in gospodarsko rast Slovenije<br><strong>6.4.</strong> Pregled vseh plačil, ki gredo legalno prek državne meje v določenem obdobju (navadno v enem letu).<br><strong>6.5.</strong> debetna<br><strong>6.6.</strong> kreditna<br><strong>6.7.</strong> kreditna<br><strong>6.8.</strong> debetna<br><strong>6.9.</strong> Izvoz se poveča, ker postanejo domače blago in storitve za tujce cenejši.<br><strong>6.10.</strong> Presežek na tekočem računu se poveča (ali primanjkljaj zmanjša).",
+    "razlaga": "<div class=\"rokopis\"><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.1.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Nemčija, Italija, Hrvaška, Avstrija</span></div><div class=\"rk-kom\">Države z največjo vsoto izvoza in uvoza.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.2.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">75,87 %</span></div><div class=\"rk-kom\">26.742,2 / 35.248,2 · 100 = 75,87 %.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.3.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">recesija v tej državi zmanjša naš izvoz (ali uvoz), kar zmanjša BDP in gospodarsko rast Slovenije</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.4.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Pregled vseh plačil, ki gredo legalno prek državne meje v določenem obdobju (navadno v enem letu).</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.5.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">debetna</span></div><div class=\"rk-kom\">Odliv denarja v tujino.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.6.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">kreditna</span></div><div class=\"rk-kom\">Priliv denarja iz tujine.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.7.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">kreditna</span></div><div class=\"rk-kom\">Izvoz storitev, priliv.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.8.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">debetna</span></div><div class=\"rk-kom\">Odliv dohodka v tujino.</div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.9.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Izvoz se poveča, ker postanejo domače blago in storitve za tujce cenejši.</span></div><div class=\"rk-kom\"></div></div><div class=\"rk-korak rk-naslov\"><div class=\"rk-v\">6.10.</div></div><div class=\"rk-korak\"><div class=\"rk-v\"><span class=\"rk-odg\">Presežek na tekočem računu se poveča (ali primanjkljaj zmanjša).</span></div><div class=\"rk-kom\"></div></div></div>"
+   }
+  ]
+ }
+]

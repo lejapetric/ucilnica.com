@@ -9,6 +9,8 @@
 #   P(tocke, besedilo, rezultat, razlaga, slika)                 vprašanje; P(None, besedilo) je besedilo med vprašanji
 #   izb(["...", "..."])                                          izbire A, B, C ... (naloge izbirnega tipa, obkroževanje)
 #   tabela(glava, vrstice), opis("...")                          preglednica; opis slike iz uradne pole
+#   povezi(levo, desno), da_ne([trditve])                        povezovanje pojmov; trditve DA/NE
+#   OP, PP, EL, PS, TS, BDP, INF, DEN, POL, MM, EU              kratice poglavij (glej KRATICE)
 # Naloga z enim samim vprašanjem nima podštevilke (npr. »3.«), sicer so vprašanja oštevilčena (»3.1.«, »3.2.«).
 # Besedila nalog so prepisana z uradnih pol, rešitve po navodilih za ocenjevanje RIC, razlage so naše.
 import glob
@@ -38,7 +40,7 @@ def P(tocke_, besedilo, rezultat=None, razlaga=None, slika=None):
         return {"t": None, "b": besedilo, "r": None, "k": [], "s": slika}
     koraki = [("!" + rezultat, razlaga if isinstance(razlaga, str) else "")]
     if isinstance(razlaga, list):
-        koraki += razlaga
+        koraki += [(None, k) if isinstance(k, str) else k for k in razlaga]
     return {"t": tocke_, "b": besedilo, "r": rezultat, "k": koraki, "s": slika}
 
 
@@ -70,7 +72,7 @@ def _naloga(st, n, poglavja):
     for d in n["deli"]:
         if d["t"] is None:
             if d["b"]:
-                besedilo.append(f"<p>{g.oblikuj(d['b'])}</p>")
+                besedilo.append(d["b"] if d["b"].startswith("<") else f"<p>{g.oblikuj(d['b'])}</p>")
             if d["s"]:
                 besedilo.append(d["s"])
             continue
@@ -93,8 +95,26 @@ def _naloga(st, n, poglavja):
     }
 
 
+KRATICE = {"OP": "osnovni_ekonomski_pojmi", "PP": "povprasevanje_ponudba", "EL": "elasticnost", "PS": "podjetje_stroski",
+           "TS": "trzne_strukture", "BDP": "bdp_rast", "INF": "inflacija_brezposelnost", "DEN": "denar_banke",
+           "POL": "ekonomska_politika", "MM": "mednarodna_menjava", "EU": "evropska_unija_ekonomija"}
+
+
+def poveži(levo, desno, crke="ABCDEFGH"):
+    """Naloga povezovanja: levi stolpec s črkami, desni stolpec s črtami za vpis črke."""
+    return g.tabela(["Pojem", "Primer oziroma opis"],
+                    [[f"{c} {l}" if l else "", "___ " + d if d else ""]
+                     for c, l, d in zip(crke, levo + [""] * (len(desno) - len(levo)), desno + [""] * (len(levo) - len(desno)))])
+
+
+def da_ne(trditve):
+    """Trditve, pri katerih dijak vpiše DA ali NE."""
+    return "".join(f"<p>___ {g.oblikuj(t)}</p>" for t in trditve)
+
+
 def zgradi(pot, poglavja):
-    ns = runpy.run_path(pot, init_globals={"N": N, "P": P, "izb": izb, "tabela": g.tabela, "opis": opis})
+    ns = runpy.run_path(pot, init_globals={"N": N, "P": P, "izb": izb, "tabela": g.tabela, "opis": opis,
+                                           "povezi": poveži, "da_ne": da_ne, **KRATICE})
     leto, rok, datum, ric, tocke = ns["LETO"], ns["ROK"], ns["DATUM"], ns["RIC"], ns["TOCKE"]
     opis_roka = f"{rok} rok {leto}"
     pole = []
