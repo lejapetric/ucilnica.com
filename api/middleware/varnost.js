@@ -4,6 +4,7 @@
 //   preveriIzvor     zahteve, ki kaj spremenijo (POST, PUT, PATCH, DELETE), sprejme samo s te strani (CSRF)
 //   omejitev         največ n zahtev v časovnem oknu na IP, e-naslov ali uporabnika (ugibanje gesel, pošiljanje e-pošte)
 import { javniNaslov } from "../utils/seo.js";
+import { CSP_OGLASI, oglasiVklopljeni } from "../utils/oglasi.js";
 
 // ------------------------------------------------------------
 // Glave
@@ -11,20 +12,25 @@ import { javniNaslov } from "../utils/seo.js";
 // Strani uporabljajo vrstične skripte (<script> in onclick=…), zato 'unsafe-inline' ostane.
 // CSP kljub temu omeji, od kod se smejo nalagati skripte, slogi in pisave in kam sme stran
 // pošiljati podatke (connect-src, form-action), in prepove vstavljanje strani v tuje okvirje.
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
-  "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
-  "img-src 'self' data: blob:",
-  "media-src 'self' blob:",
-  "connect-src 'self' https://cdn.jsdelivr.net",
-  "frame-src 'self'",
-  "frame-ancestors 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join("; ");
+function sestaviCsp(oglasi) {
+  const d = (seznam, kljuc) => (oglasi ? [...seznam, ...CSP_OGLASI[kljuc]] : seznam).join(" ");
+  return [
+    "default-src 'self'",
+    d(["script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net"], "script"),
+    d(["style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net"], "style"),
+    "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
+    d(["img-src 'self' data: blob:"], "img"),
+    "media-src 'self' blob:",
+    d(["connect-src 'self' https://cdn.jsdelivr.net"], "connect"),
+    d(["frame-src 'self'"], "frame"),
+    "frame-ancestors 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join("; ");
+}
+// Z vklopljenimi oglasi (ADSENSE_CLIENT ali OGLASI_PREDOGLED) CSP dovoli še Googlove oglasne domene
+const CSP = sestaviCsp(oglasiVklopljeni());
 
 export function varnostneGlave(req, res, next) {
   res.setHeader("Content-Security-Policy", CSP);

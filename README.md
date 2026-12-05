@@ -19,6 +19,23 @@ Admin stran (`/admin.html`: obiski, uporabniki, blokiranje) vidijo računi z e-n
 
 `npm test` zažene teste (preverjanje odgovorov, pravila dostopa, prijava).
 
+### Oglasi (Google AdSense)
+
+Gostje in uporabniki brez plačanega paketa vidijo oglase; plačniki paketa, ki še velja, ne.
+Na računalniku (širina ≥ 1440 px) je navpičen oglas 160 × 600 ob vsaki strani vsebine, na telefonu
+pas 320 × 50 spodaj, ki ga dijak lahko zapre. Na prijavi, naročnini, nastavitvah, profilu in pravnih
+straneh oglasov ni. Koda: `api/utils/oglasi.js`, `GET /api/oglasi`, `public/components/oglasi.js`, `/ads.txt`.
+
+1. V AdSense dodaj stran in v `.env` vpiši `ADSENSE_CLIENT` (ca-pub-…). Stran nato sama postreže `/ads.txt`.
+2. Ustvari dve prikazni enoti fiksne velikosti (160 × 600 in 320 × 50) in vpiši `ADSENSE_REZA_STRAN` ter `ADSENSE_REZA_SPODAJ`.
+3. **Soglasje (GDPR):** Zasebnost in sporočanje → Evropski predpisi → ustvari in objavi sporočilo
+   (Googlov potrjeni CMP). Brez tega Google v EU kaže le omejene oglase.
+4. **Pojavna okna:** Oglasi → Samodejni oglasi → vklopi samo **Vinjete** (celozaslonski oglas med stranmi,
+   ki ga dijak zapre). Sidrne in stranske samodejne oglase pusti izklopljene, ker jih stran ima že sama.
+   Lastnih pojavnih oken z oglasi AdSense ne dovoli.
+
+Za preizkus postavitve brez računa nastavi `OGLASI_PREDOGLED=1` (sive škatle).
+
 ## Struktura
 
 ```

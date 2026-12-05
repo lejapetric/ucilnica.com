@@ -28,3 +28,12 @@ test("besedilo se pošlje stisnjeno (gzip ali brotli)", async () => {
     assert.match(res.headers.get("content-encoding") ?? "", /^(br|gzip)$/, pot);
   }
 });
+
+test("oglasi: brez nastavitev jih ni, ads.txt obstaja", async () => {
+  const res = await fetch(url + "/api/oglasi");
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { prikazi: false });
+  const ads = await fetch(url + "/ads.txt");
+  assert.equal(ads.status, 200);
+  assert.match(ads.headers.get("content-type"), /text\/plain/);
+});

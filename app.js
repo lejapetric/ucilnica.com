@@ -10,6 +10,7 @@ import ctrlPlacila from "./api/controllers/placila.js";
 import errorHandler from "./api/middleware/error-handler.js";
 import { varnostneGlave, preveriIzvor } from "./api/middleware/varnost.js";
 import { belezObiske } from "./api/utils/obiski.js";
+import { adsTxt } from "./api/utils/oglasi.js";
 import { javniNaslov, kanonicnaPot, naslovnicaHtml, robotsTxt, sitemapXml, straniZaZemljevid } from "./api/utils/seo.js";
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -45,6 +46,10 @@ const straniZemljevida = straniZaZemljevid(publicDir);
 const naslovnica = readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
 app.get("/robots.txt", (req, res) => {
   res.type("text/plain").send(robotsTxt(javniNaslov(req)));
+});
+// ads.txt za Google AdSense (prazen, dokler ADSENSE_CLIENT ni nastavljen)
+app.get("/ads.txt", (req, res) => {
+  res.type("text/plain").send(adsTxt());
 });
 app.get("/sitemap.xml", (req, res) => {
   res.type("application/xml").send(sitemapXml(javniNaslov(req), straniZemljevida));

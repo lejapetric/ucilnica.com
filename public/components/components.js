@@ -1300,6 +1300,16 @@ function sporociObisk() {
 }
 
 // ============================================================
+// OGLASI — components/oglasi.js (strežnik pove, ali naj se pokažejo; plačniki jih ne vidijo)
+// ============================================================
+function naloziOglase() {
+  const s = document.createElement("script");
+  s.src = "/components/oglasi.js";
+  s.async = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
 // ZAGON
 // ============================================================
 async function init() {
@@ -1316,6 +1326,7 @@ async function init() {
 
   initHeader();
   initSidebar();
+  naloziOglase();
   initMaturaStikalo();
   initUporabnik();
   initTema();
