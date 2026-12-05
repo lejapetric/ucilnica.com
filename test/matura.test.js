@@ -166,6 +166,18 @@ test("biologija, prave pole RIC: 40 izbirnih nalog in 7 strukturiranih po 10 to�
   assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
 });
 
+test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
+  assert.equal(uradne.length, 58);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-psihologija-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-psihologija-2025-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola1.naloge.map((n) => n.tocke), [12, 12, 12, 12]);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-psihologija-2025-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola2.naloge.map((n) => n.tocke), [...Array(14).fill(1), 15, 15, 15, 15]);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat && n.poglavje.length > 0));
+});
+
 test("kemija, prave pole RIC: 35 izbirnih nalog in 15 strukturiranih za 45 točk, povezave na RIC", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "kemija", vrsta: "uradna" } }).body;
   assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-kemija-") && p.raven === "enotna"));
