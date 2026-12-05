@@ -377,6 +377,17 @@ Stripe po plačilu pokliče `/api/placila/webhook` (dogodka `checkout.session.co
 `invoice.paid`), ki nastavi `paket` in `paketVelja`. Preklic in menjavo kartice dijak opravi v
 Stripe portalu (gumb „Upravljaj naročnino“; portal vklopiš v Stripe → Settings → Billing → Customer portal).
 
+Izbrane cene (v Stripe → Product catalog ustvari dva izdelka in te cene, v EUR z DDV):
+
+| Paket | Mesečno (`MESECNO`, ponavljajoča) | Enkratno (`SOLSKO`, enkratna) |
+| --- | --- | --- |
+| Osnovni | 4,99 € | 29 € |
+| Premium | 7,99 € | 49 € |
+
+Id-je cen vpiši v `STRIPE_CENA_OSNOVNI_MESECNO`, `STRIPE_CENA_OSNOVNI_SOLSKO`,
+`STRIPE_CENA_PREMIUM_MESECNO` in `STRIPE_CENA_PREMIUM_SOLSKO`. Letne cene ne nastaviš, zato se
+letna naročnina na strani ne pokaže.
+
 Lokalno preizkusiš webhook s Stripe CLI: `stripe listen --forward-to localhost:3000/api/placila/webhook`.
 Prijava se hrani v piškotku `httpOnly` (7 dni), zato je JavaScript na strani ne more ukrasti.
 
