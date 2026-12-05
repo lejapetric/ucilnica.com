@@ -52,6 +52,33 @@ const uporabnikSchema = new mongoose.Schema(
     // Stripe: id kupca in že obdelana enkratna plačila (da se ponovljen webhook ne šteje dvakrat)
     stripeKupec: { type: String, index: { unique: true, sparse: true } },
     obdelanaPlacila: { type: [String], select: false },
+    // Podatki za račun, ki jih kupec vpiše pred plačilom (plačnik je lahko tudi starš ali šola)
+    podatkiZaRacun: {
+      type: new mongoose.Schema(
+        {
+          ime: String, email: String, ulica: String, posta: String, kraj: String, drzava: String,
+          podjetje: String, davcna: String,
+          // Kdaj je kupec sprejel pogoje in se odpovedal 14-dnevnemu odstopu (ZVPot-1)
+          soglasjeOb: Date,
+        },
+        { _id: false }
+      ),
+      select: false,
+    },
+    // Zgodovina plačil (iz Stripe webhooka), za račune in admin stran
+    placila: {
+      type: [
+        new mongoose.Schema(
+          {
+            stripeId: String, datum: Date, znesek: Number, valuta: String,
+            paket: String, obdobje: String, racun: String,
+          },
+          { _id: false }
+        ),
+      ],
+      default: undefined,
+      select: false,
+    },
   },
   {
     timestamps: true,
@@ -62,6 +89,8 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.potrditevVelja;
         delete ret.obdelanaPlacila;
         delete ret.stripeKupec;
+        delete ret.podatkiZaRacun;
+        delete ret.placila;
         delete ret.sejaVerzija;
         delete ret.blokiranRazlog;
         delete ret.blokiranOb;

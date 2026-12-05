@@ -232,7 +232,7 @@ const podrobnosti = async (req, res) => {
   const id = String(req.params.id);
   if (!ID.test(id)) return res.status(404).json({ message: "Uporabnik ne obstaja." });
   const u = await Uporabnik.findById(id)
-    .select(POLJA + " stripeKupec")
+    .select(POLJA + " stripeKupec podatkiZaRacun placila")
     .lean();
   if (!u) return res.status(404).json({ message: "Uporabnik ne obstaja." });
   const oid = new mongoose.Types.ObjectId(id);
@@ -251,10 +251,12 @@ const podrobnosti = async (req, res) => {
       .select("cas dogodek ip drzava regija mesto brskalnik sistem naprava")
       .lean(),
   ]);
-  const { stripeKupec, ...ostalo } = u;
+  const { stripeKupec, podatkiZaRacun, placila, ...ostalo } = u;
   res.status(200).json({
     ...zaAdmina(ostalo),
     stripe: Boolean(stripeKupec),
+    podatkiZaRacun: podatkiZaRacun ?? null,
+    placila: (placila ?? []).slice(-20).reverse(),
     dejavnost: {
       naloge,
       resene,

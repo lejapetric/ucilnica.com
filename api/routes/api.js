@@ -54,6 +54,7 @@ router.delete("/jaz", zahtevajPrijavo, gesloUporabnik, ctrlProfil.izbrisi);
 
 // PLAČILA (webhook je v app.js)
 router.get("/placila/cenik", ctrlPlacila.cenikGet);
+router.get("/placila/podatki", zahtevajBazo, zahtevajPrijavo, ctrlPlacila.podatkiGet);
 router.post("/placila/checkout", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.checkout);
 router.post("/placila/portal", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.portal);
 

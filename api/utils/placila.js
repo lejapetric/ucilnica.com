@@ -43,3 +43,49 @@ export function podaljsaj(paketVelja, meseci, zdaj = new Date()) {
 }
 
 export const kasnejsi = (a, b) => (!a ? b : !b ? a : new Date(Math.max(new Date(a), new Date(b))));
+
+// --- Podatki za račun (vpiše jih kupec pred plačilom) ---
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Države EU + nekaj sosednjih; Stripe zahteva dvočrkovno oznako (ISO 3166-1)
+export const DRZAVE = {
+  SI: "Slovenija", HR: "Hrvaška", AT: "Avstrija", IT: "Italija", HU: "Madžarska", DE: "Nemčija",
+  BA: "Bosna in Hercegovina", RS: "Srbija",
+};
+
+export class NapakaPodatkov extends Error {}
+
+const niz = (v, naziv, najvec, obvezno = true) => {
+  const s = typeof v === "string" ? v.trim().replace(/\s+/g, " ") : "";
+  if (obvezno && !s) throw new NapakaPodatkov(`Vpiši ${naziv}.`);
+  if (s.length > najvec) throw new NapakaPodatkov(`Polje »${naziv}« je predolgo.`);
+  return s;
+};
+
+// Preveri podatke z obrazca; vrne očiščen objekt ali vrže NapakaPodatkov
+export function preveriPodatkeZaRacun(p = {}) {
+  const podatki = {
+    ime: niz(p.ime, "ime in priimek plačnika", 100),
+    email: niz(p.email, "e-naslov za račun", 254).toLowerCase(),
+    ulica: niz(p.ulica, "ulico in hišno številko", 120),
+    posta: niz(p.posta, "poštno številko", 10),
+    kraj: niz(p.kraj, "kraj", 60),
+    drzava: niz(p.drzava || "SI", "državo", 2).toUpperCase(),
+    podjetje: niz(p.podjetje, "podjetje ali šolo", 120, false),
+    davcna: niz(p.davcna, "davčno številko", 20, false).toUpperCase().replace(/\s/g, ""),
+  };
+  if (!EMAIL.test(podatki.email)) throw new NapakaPodatkov("E-naslov za račun ni veljaven.");
+  if (!Object.hasOwn(DRZAVE, podatki.drzava)) throw new NapakaPodatkov("Izberi državo s seznama.");
+  if (podatki.drzava === "SI" && !/^\d{4}$/.test(podatki.posta))
+    throw new NapakaPodatkov("Poštna številka ima 4 števke.");
+  if (podatki.davcna && !/^(SI)?\d{8}$|^(?!SI)[A-Z]{2}[0-9A-Z]{2,13}$/.test(podatki.davcna))
+    throw new NapakaPodatkov("Davčna številka ni v pravi obliki (npr. SI12345678).");
+  if (podatki.davcna && !podatki.podjetje)
+    throw new NapakaPodatkov("Ob davčni številki vpiši še ime podjetja ali šole.");
+  if (p.pogoji !== true) throw new NapakaPodatkov("Za nakup moraš sprejeti pogoje uporabe.");
+  if (p.odstop !== true)
+    throw new NapakaPodatkov("Potrdi, da želiš dostop takoj in da s tem izgubiš pravico do odstopa v 14 dneh.");
+  return podatki;
+}
+
+// Naslov za Stripe kupca
+export const stripeNaslov = (p) => ({ line1: p.ulica, postal_code: p.posta, city: p.kraj, country: p.drzava });
