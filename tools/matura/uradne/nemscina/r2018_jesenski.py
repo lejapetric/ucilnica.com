@@ -20,14 +20,14 @@ VIRI = {
     "Eine wahre Geschichte": ("Nach: TOPIC, Heft 229, Mai 2011", "Življenjepis Charlesa Dickensa od težkega otroštva do slave."),
     "Wie geht es eigentlich den Buchhandlungen?": ("Nach: Deutsch Perfekt, 10/2016", "Članek o e-knjigah, samozaložnici Carolin Bendel in o tem, kako se knjigarne prilagajajo."),
     "In 20 Minuten zu mehr Gerechtigkeit": ("Nach: Markt, 63/2016", "Kratko besedilo o raziskavi, kako delavnica spodbudi mlade iz neakademskih družin k študiju. Besedilo z vrzelmi."),
-    "Der andere Blick: Putzplan und Mülltrennung": ("Nach: vitamin de, 60/2014", "Francoska študentka o življenju v hamburškem stanovanjskem skupnosti. Besede v oklepajih so ob vrzelih."),
+    "Der andere Blick: Putzplan und Mülltrennung": ("Nach: vitamin de, 60/2014", "Francoska študentka o življenju v hamburški stanovanjski skupnosti. Besede v oklepajih so ob vrzelih."),
     "Erstbesteigung des Matterhorns: Triumph und Tragödie": ("Nach: vitamin de, 67/2015", "Besedilo o prvem vzponu na Matterhorn leta 1865; podčrtane dele je treba preoblikovati."),
     "Markus Rehm": ("Slušni posnetek RIC", "Prispevek o paraolimpijskem skakalcu v daljino Markusu Rehmu."),
     "Mutter sein und studieren": ("Slušni posnetek RIC", "Prispevek o islandski študentki, ki v Hannovru študira in skrbi za otroka."),
 }
 
 REHM = ERG("Markus Rehm", [
-    ("Markus trägt auf dem ___ Bein eine Prothese.", "rechten", "Pridevnik z šibko končnico po »dem«: »auf dem rechten Bein«."),
+    ("Markus trägt auf dem ___ Bein eine Prothese.", "rechten", "Pridevnik s šibko končnico po »dem«: »auf dem rechten Bein«."),
     ("2012 schaffte er in London den Weltrekord von ___.", "7,35 Meter / 7,35 Metern", "Svetovni rekord v skoku v daljino. »Weitspringen« ni sprejeto, ker vprašanje sprašuje po dolžini."),
     ("Den 14-jährigen Markus hat beim Training ein ___ überfahren.", "Boot", "Pri treningu wakeboarda ga je povozil čoln."),
     ("Markus’ Beinprothese muss fast ___ repariert werden.", "wöchentlich / jede Woche", "Proteza se pogosto pokvari."),
