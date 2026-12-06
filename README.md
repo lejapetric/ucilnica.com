@@ -408,17 +408,38 @@ Prijava se hrani v piškotku `httpOnly` (7 dni), zato je JavaScript na strani ne
 
 ## Video razlage
 
-Vsak sklop na straneh z razlago ima kratek video (pod glavo sklopa), v dveh različicah:
-`sklop-N-svetla.mp4` (bela tabla, svetli način) in `sklop-N-temna.mp4` (zelena tabla, temni način),
-v mapi `public/videi/<predmet>/<poglavje>/`. Videi so brez zvoka; glas se lahko doda kasneje.
+Vsak sklop na straneh z razlago ima kratek video (pod glavo sklopa), naloge mature pa video rešitve.
+Videi so na **YouTubu**, ne v gitu (stran je tako manjša in hitrejša). Na strani je le prostor zanje:
 
-Videe izdela `tools/videi/` iz vsebine strani (razlaga, nato vsak tip naloge po korakih):
+```html
+<div class="sklop-video" data-yt="slovenscina/srednji_vek/sklop-1" hidden></div><!-- /sklop-video -->
+```
+
+Pri nalogah mature je ključ v polju `"video"` v `api/data/matura.json` (npr. `matematika/matura/<pola>/A1`).
+
+**ID-ji so v `public/videi/youtube.json`** (ključ → video). Ko video naložiš, ga vpiši k ključu:
+
+```json
+"slovenscina/srednji_vek/sklop-1": "dQw4w9WgXcQ",
+"slovenscina/srednji_vek/sklop-2": "https://youtu.be/dQw4w9WgXcQ",
+"slovenscina/srednji_vek/sklop-3": { "svetla": "ID bele table", "temna": "ID zelene table" }
+```
+
+En ID velja za svetli in temni način; za ločeni različici (bela tabla / zelena tabla) uporabi obliko s
+`svetla` in `temna`. Dokler je vrednost prazna (`""`), je prostor skrit. `components.js` (`napolniVideo`)
+sprva pokaže le sličico z YouTuba, predvajalnik (youtube-nocookie) se naloži šele ob kliku. Ogled videa
+šteje v sprotnem učenju (`branje.js`, dogodek `piflar-video`); strežnik ve, da ima sklop video, ko ima
+ključ v `youtube.json` ID (`api/utils/priprava.js`). CSP dovoli youtube.com, youtube-nocookie.com in i.ytimg.com.
+
+Izvirne datoteke (`<ključ>-svetla.mp4` in `<ključ>-temna.mp4`) so na veji **`videi-arhiv`** v `public/videi/`.
+
+Nove videe izdela `tools/videi/` iz vsebine strani (razlaga, nato vsak tip naloge po korakih). Datoteke
+nastanejo lokalno v `public/videi/` (git jih ne shrani, glej `.gitignore`):
 
 ```bash
 # enkrat: v delovni mapi npm i katex @fontsource/figtree playwright; pisavi Kalam v fonts/
 bash tools/videi/batch.sh matematika <pot/do/…_razlaga.html> matematika/<poglavje>
-bash tools/videi/posterji.sh                       # naslovne sličice
-python3 tools/videi/vstavi_videe.py <…_razlaga.html> matematika/<poglavje>   # predvajalnik v stran
+python3 tools/videi/vstavi_videe.py <…_razlaga.html> matematika/<poglavje>   # prostor v stran + ključ v youtube.json
 ```
 
-Ko spremeniš besedilo razlage, za tisto poglavje ponovno poženi vse tri korake.
+Nato video naloži na YouTube in ID vpiši v `youtube.json`.

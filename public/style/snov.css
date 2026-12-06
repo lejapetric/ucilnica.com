@@ -4093,7 +4093,8 @@ details.matura-pola[open] .matura-pola-puscica {
     flex-wrap: wrap;
 }
 
-/* Video razlaga pod glavo sklopa: bela tabla v svetlem, zelena v temnem načinu */
+/* Video razlaga z YouTuba pod glavo sklopa (components.js, napolniVideo): ena različica za oba
+   načina (video-obe) ali bela tabla v svetlem in zelena v temnem načinu */
 .sklop-video {
     margin: 0 0 var(--space-5, 20px);
     padding: 0 16px;
@@ -4109,13 +4110,58 @@ details.matura-pola[open] .matura-pola-puscica {
     color: var(--text-muted);
     margin-bottom: 6px;
 }
-.sklop-video video {
+.sklop-video[hidden] { display: none; }
+.sklop-video video,
+.sklop-video .yt-video {
     display: block;
+    position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
     border-radius: 10px;
     background: #E6E2D9;
+    overflow: hidden;
 }
+.sklop-video button.yt-video {
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+.sklop-video .yt-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.sklop-video .yt-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.yt-video-gumb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+    background: rgba(20, 20, 20, 0.78);
+    transition: background 0.15s;
+}
+.yt-video-gumb::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-35%, -50%);
+    border-style: solid;
+    border-width: 10px 0 10px 17px;
+    border-color: transparent transparent transparent #fff;
+}
+.sklop-video button.yt-video:hover .yt-video-gumb,
+.sklop-video button.yt-video:focus-visible .yt-video-gumb { background: #cc0000; }
 .sklop-video .video-temna { display: none; background: #0B0D0C; }
 [data-theme="dark"] .sklop-video .video-svetla { display: none; }
 [data-theme="dark"] .sklop-video .video-temna { display: block; }

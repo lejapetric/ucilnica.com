@@ -1,8 +1,9 @@
-"""Doda predvajalnike videov sklopom razlag poklicne mature, ki nimajo videa splošne mature.
+"""Doda prostore za video (YouTube) sklopom razlag poklicne mature, ki nimajo videa splošne mature.
 
-Sklopi, prevzeti iz razlag splošne mature, že nosijo predvajalnik z videom splošne mature.
-Za lastne sklope poklicne mature (public/videi/poklicna_<predmet>/<slug>/sklop-N-{svetla,temna}.mp4)
-doda predvajalnik pod glavo sklopa; obstoječih ne spreminja.
+Sklopi, prevzeti iz razlag splošne mature, že nosijo prostor z videom splošne mature.
+Za lastne sklope poklicne mature (ključ poklicna_<predmet>/<slug>/sklop-N v public/videi/youtube.json
+ali lokalni video public/videi/poklicna_<predmet>/<slug>/sklop-N-{svetla,temna}.mp4)
+doda prostor pod glavo sklopa; obstoječih ne spreminja.
 
 python3 tools/poklicna/videi_pm.py <pot do razlaga.html> poklicna_kemija/<slug>
 """
@@ -11,31 +12,30 @@ import re
 import sys
 
 KOREN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+sys.path.insert(0, os.path.join(KOREN, "tools", "videi"))
+from youtube import preberi, zapisi, lokalni, prostor  # noqa: E402
 
 
 def vstavi(html_path, pot):
     html = open(html_path, encoding="utf-8").read()
     n = 0
+    idji = preberi()
 
     def zamenjaj(m):
         nonlocal n
         if m.group(2):
             return m.group(0)
-        sid = m.group(1)
-        mapa = os.path.join(KOREN, "public", "videi", pot)
-        if not all(os.path.exists(os.path.join(mapa, f"{sid}-{t}.mp4")) for t in ("svetla", "temna")):
+        kljuc = f"{pot}/{m.group(1)}"
+        if kljuc not in idji and not lokalni(kljuc):
             return m.group(0)
+        idji.setdefault(kljuc, "")
         n += 1
-        url = f"/videi/{pot}/{sid}"
-        return (m.group(0) + f'\n          <div class="sklop-video">'
-                f'<span class="sklop-video-oznaka">Video razlaga</span>'
-                f'<video class="video-svetla" controls preload="none" playsinline data-poster="{url}-svetla.jpg" src="{url}-svetla.mp4"></video>'
-                f'<video class="video-temna" controls preload="none" playsinline data-poster="{url}-temna.jpg" src="{url}-temna.mp4"></video>'
-                f'</div><!-- /sklop-video -->')
+        return m.group(0) + "\n          " + prostor(kljuc)
 
-    html = re.sub(r'<section class="sklop[^"]*" id="(sklop-[\w-]+)">\s*<header class="sklop-header">.*?</header>(?=(\s*<div class="sklop-video">)?)',
+    html = re.sub(r'<section class="sklop[^"]*" id="(sklop-[\w-]+)">\s*<header class="sklop-header">.*?</header>(?=(\s*<div class="sklop-video"[ >])?)',
                   zamenjaj, html, flags=re.S)
     open(html_path, "w", encoding="utf-8").write(html)
+    zapisi(idji)
     return n
 
 

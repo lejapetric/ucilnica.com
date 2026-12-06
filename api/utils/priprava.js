@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
 const VIEWS_DIR = fileURLToPath(new URL("../../public/views", import.meta.url));
+const YOUTUBE_JSON = fileURLToPath(new URL("../../public/videi/youtube.json", import.meta.url));
 
 // Koliko pravilno rešenih nalog iz snovi je cilj tedna (ali vse, če jih ima snov manj)
 export const CILJ_NALOG = 8;
@@ -95,8 +96,23 @@ const besedilo = (html) =>
 // Najkrajši čas branja sklopa: okoli 5 besed na sekundo (hitro, a pozorno branje), vsaj 20 s, največ 3 min
 export const najmanjCasa = (besede) => Math.min(180, Math.max(20, Math.round(besede / 5)));
 
+// Videi so na YouTubu: ključ iz data-yt="…" šteje kot video, ko ima v public/videi/youtube.json
+// vpisan ID ali povezavo (prazen niz pomeni, da video še ni naložen)
+let youtubeIdji;
+export function imaYoutubeVideo(kljuc) {
+  if (!youtubeIdji) {
+    try {
+      youtubeIdji = JSON.parse(readFileSync(YOUTUBE_JSON, "utf-8"));
+    } catch {
+      youtubeIdji = {};
+    }
+  }
+  const v = youtubeIdji[kljuc];
+  return typeof v === "object" && v !== null ? Boolean(v.svetla || v.temna) : Boolean(String(v ?? "").trim());
+}
+
 // HTML strani → [{ id: "sklop-1", naslov, besede, minCas, video, visja }]
-export function zgradbaIzHtml(html) {
+export function zgradbaIzHtml(html, imaVideo = imaYoutubeVideo) {
   const odpiranja = [...html.matchAll(/<section\b[^>]*class="sklop\b[^"]*"[^>]*>/g)];
   return odpiranja.map((m, i) => {
     const id = m[0].match(/\bid="([^"]+)"/)?.[1];
@@ -107,7 +123,7 @@ export function zgradbaIzHtml(html) {
     const besede = besedilo(del).split(/\s+/).filter((b) => /[\p{L}\p{N}]/u.test(b)).length;
     const naslov = besedilo(del.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? "").replace(/\s+/g, " ").trim();
     const visja = /class="sklop\b[^"]*\bsklop--visja\b/.test(m[0]);
-    return { id, naslov, besede, minCas: najmanjCasa(besede), video: /<video\b/.test(del), visja };
+    return { id, naslov, besede, minCas: najmanjCasa(besede), video: /<video\b/.test(del) || [...del.matchAll(/\bdata-yt="([^"]+)"/g)].some((m) => imaVideo(m[1])), visja };
   }).filter((s) => s.id);
 }
 

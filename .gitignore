@@ -6,3 +6,7 @@ node_modules/
 __pycache__/
 tools/videi/work/
 tools/videi/fonts/
+
+# Videi so na YouTubu (public/videi/youtube.json); izvirne datoteke so na veji videi-arhiv
+public/videi/**/*.mp4
+public/videi/**/*.jpg
