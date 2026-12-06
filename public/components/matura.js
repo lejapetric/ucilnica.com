@@ -212,21 +212,14 @@ function nastaviPrikaz(kartica, prikaz) {
   if (gPostopek) gPostopek.textContent = prikaz === "postopek" ? "Skrij postopek" : "Prikaži postopek";
 }
 
-// Video razlaga rešitve: bela tabla v svetlem, zelena v temnem načinu (slog v snov.css)
+// Video razlaga rešitve z YouTuba: prostor se pokaže, ko ima ključ v /videi/youtube.json ID
+// (napolniVideo je v components.js)
 function videoResitve(naloga, razred) {
-  if (!naloga.video) return null;
+  if (!naloga.video || typeof napolniVideo !== "function") return null;
   const ovoj = el("div", `sklop-video video-resitve ${razred}`);
-  ovoj.append(el("span", "sklop-video-oznaka", "Video razlaga rešitve"));
-  for (const t of ["svetla", "temna"]) {
-    const v = document.createElement("video");
-    v.className = `video-${t}`;
-    v.controls = true;
-    v.preload = "none";
-    v.playsInline = true;
-    v.poster = `${naloga.video}-${t}.jpg`;
-    v.src = `${naloga.video}-${t}.mp4`;
-    ovoj.append(v);
-  }
+  ovoj.dataset.yt = naloga.video;
+  ovoj.hidden = true;
+  napolniVideo(ovoj, "Video razlaga rešitve");
   return ovoj;
 }
 

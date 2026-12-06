@@ -171,6 +171,8 @@
     for (const dogodek of ["scroll", "wheel", "mousemove", "keydown", "pointerdown", "touchstart"])
       window.addEventListener(dogodek, () => (zadnjaAktivnost = Date.now()), { passive: true });
     document.querySelectorAll(".view section.sklop video").forEach(spremljajVideo);
+    // videi z YouTuba se ustvarijo šele ob kliku (components.js, napolniVideo)
+    document.addEventListener("piflar-video", (e) => spremljajVideo(e.detail));
     setInterval(vsakoSekundo, 1000);
     setInterval(() => poslji(), POSILJAJ_MS);
     document.addEventListener("visibilitychange", () => {

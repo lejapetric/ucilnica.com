@@ -11,15 +11,16 @@ import { javniNaslov } from "../utils/seo.js";
 // Strani uporabljajo vrstične skripte (<script> in onclick=…), zato 'unsafe-inline' ostane.
 // CSP kljub temu omeji, od kod se smejo nalagati skripte, slogi in pisave in kam sme stran
 // pošiljati podatke (connect-src, form-action), in prepove vstavljanje strani v tuje okvirje.
+// YouTube: predvajalnik (iframe_api, okvir youtube-nocookie) in sličice videov (i.ytimg.com).
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
   "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://i.ytimg.com",
   "media-src 'self' blob:",
   "connect-src 'self' https://cdn.jsdelivr.net",
-  "frame-src 'self'",
+  "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com",
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",
