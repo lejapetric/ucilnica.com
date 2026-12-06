@@ -17,7 +17,8 @@
 # Gradniki nalog (postavka je vedno nabor, zadnji element je razlaga v slovenščini):
 #   RF(naslov, postavke, primer)          richtig/falsch; postavka (trditev, "R" | "F", razlaga), primer (trditev, "R")
 #   ERG(naslov, postavke, primer)         dopolnjevanje povedi; postavka (poved z ___, rešitev, razlaga)
-#   FR(naslov, postavke, primer)          kratki odgovori; postavka (vprašanje, rešitev, razlaga)
+#   FR(naslov, postavke, primer)          kratki odgovori; postavka (vprašanje, rešitev, razlaga); postavka z možnostmi
+#                                         (vprašanje, [možnosti], črka, razlaga) za mešane naloge (kratki odgovori in izbirni tip)
 #   MC(naslov, postavke, primer)          izbirni tip; postavka (vprašanje, [možnosti], črka, razlaga)
 #   ZU(naslov, moznosti, postavke, primer)  povezovanje; moznosti {črka: besedilo}, postavka (besedilo, črka, razlaga)
 #   LU(naslov, postavke, primer)          vrzeli brez danih besed; postavka (rešitev, razlaga), primer rešitev
@@ -293,8 +294,13 @@ def izdelaj(n, st, pola):
     elif v in ("erg", "fr"):
         if pr:
             li.append(_li_primer(f'{oblikuj(pr[0])}<br><em class="ang-primer-odg">{oblikuj(pr[1])}</em>'))
-        for i, (q, o, r) in enumerate(p, 1):
-            li.append(_li(i, oblikuj(q)))
+        for i, post in enumerate(p, 1):
+            if len(post) == 4:  # mešana naloga: postavka z možnostmi (vprašanje, [možnosti], črka, razlaga)
+                q, m, o, r = post
+                li.append(_li(i, f"{oblikuj(q)}<br>{_moz(m)}"))
+            else:
+                q, o, r = post
+                li.append(_li(i, oblikuj(q)))
             odgovori.append(o)
             razlage.append(r)
     elif v == "mc":
