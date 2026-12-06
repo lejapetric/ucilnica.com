@@ -287,7 +287,7 @@ def izdelaj(n, st, pola):
         if pr:
             li.append(_li_primer(f'{oblikuj(pr[0])} <em class="ang-primer-odg">({pr[1]})</em>'))
         for i, (q, o, r) in enumerate(p, 1):
-            assert o in ("R", "F"), f"{n['naslov']}: {o}"
+            assert o in ("R", "F", "R / F"), f"{n['naslov']}: {o}"
             li.append(_li(i, f'{oblikuj(q)} <span class="ang-tf">R / F</span>'))
             odgovori.append(o)
             razlage.append(r)
