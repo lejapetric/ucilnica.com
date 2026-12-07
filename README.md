@@ -365,12 +365,28 @@ Pravila so v `api/utils/dostop.js`.
 ## Plačila (Stripe)
 
 Na `/narocnina.html` dijak izbere paket in obdobje: **mesečno** ali **letno** (naročnina,
-Stripe jo obnavlja sam) ali **šolsko leto** (enkratno plačilo za 10 mesecev). Cene in popuste
+Stripe jo obnavlja sam) ali **enkratno plačilo** (`solsko`, 10 mesecev). Obdobja brez nastavljene
+cene se na strani ne pokažejo (npr. brez `STRIPE_CENA_*_LETNO` ni letne naročnine). Pred plačilom
+vpiše podatke za račun (ime plačnika, e-naslov, naslov, po želji podjetje in davčno) ter potrdi
+pogoje in odpoved 14-dnevnemu odstopu. Podatki se shranijo pri uporabniku (`podatkiZaRacun`) in
+pri Stripe kupcu, zato so na vseh računih; za enkratna plačila Stripe naredi račun sam
+(`invoice_creation`). Plačila se zapišejo v `placila` in so vidna na admin strani. Cene in popuste
 nastaviš v Stripe nadzorni plošči, v `.env` pa vpišeš id-je cen (`STRIPE_CENA_<PAKET>_<OBDOBJE>`).
 
 Stripe po plačilu pokliče `/api/placila/webhook` (dogodka `checkout.session.completed` in
 `invoice.paid`), ki nastavi `paket` in `paketVelja`. Preklic in menjavo kartice dijak opravi v
 Stripe portalu (gumb „Upravljaj naročnino“; portal vklopiš v Stripe → Settings → Billing → Customer portal).
+
+Izbrane cene (v Stripe → Product catalog ustvari dva izdelka in te cene, v EUR z DDV):
+
+| Paket | Mesečno (`MESECNO`, ponavljajoča) | Enkratno (`SOLSKO`, enkratna) |
+| --- | --- | --- |
+| Osnovni | 4,99 € | 29 € |
+| Premium | 7,99 € | 49 € |
+
+Id-je cen vpiši v `STRIPE_CENA_OSNOVNI_MESECNO`, `STRIPE_CENA_OSNOVNI_SOLSKO`,
+`STRIPE_CENA_PREMIUM_MESECNO` in `STRIPE_CENA_PREMIUM_SOLSKO`. Letne cene ne nastaviš, zato se
+letna naročnina na strani ne pokaže.
 
 Lokalno preizkusiš webhook s Stripe CLI: `stripe listen --forward-to localhost:3000/api/placila/webhook`.
 Prijava se hrani v piškotku `httpOnly` (7 dni), zato je JavaScript na strani ne more ukrasti.
@@ -403,7 +419,8 @@ Prijava se hrani v piškotku `httpOnly` (7 dni), zato je JavaScript na strani ne
 | `POST /api/jaz/geslo` | `{ staro, novo }` |
 | `DELETE /api/jaz` | `{ geslo }` → izbriše račun in napredek |
 | `GET /api/placila/cenik` | cene paketov iz Stripe |
-| `POST /api/placila/checkout` | `{ paket, obdobje }` → `{ url }` za plačilo |
+| `GET /api/placila/podatki` | shranjeni podatki za račun in zadnja plačila |
+| `POST /api/placila/checkout` | `{ paket, obdobje, podatki }` → `{ url }` za plačilo |
 | `POST /api/placila/portal` | `{ url }` za upravljanje naročnine |
 
 ## Video razlage

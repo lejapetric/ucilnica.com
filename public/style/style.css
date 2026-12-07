@@ -2172,6 +2172,68 @@ mjx-container[jax="CHTML"][display="true"] {
     cursor: not-allowed;
 }
 
+.narocnina-obdobje[hidden],
+.narocnina-podatki[hidden],
+.narocnina-placila[hidden] {
+    display: none;
+}
+
+.narocnina-podatki,
+.narocnina-placila {
+    margin-top: var(--space-6, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.narocnina-podatki .prijava-sporocilo {
+    color: var(--danger);
+}
+
+.narocnina-izbran {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.prijava-polja-vrsta.narocnina-kraj {
+    grid-template-columns: 1fr 2fr 1.5fr;
+}
+
+.narocnina-podjetje summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.narocnina-soglasje {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.narocnina-soglasje input {
+    margin-top: 0.25em;
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+    accent-color: var(--primary);
+}
+
+.narocnina-gumbi {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.narocnina-placila ul {
+    padding-left: var(--space-5);
+    color: var(--text-secondary);
+}
+
 .narocnina-opomba {
     margin-top: var(--space-5);
     font-size: var(--text-sm);
@@ -3025,7 +3087,8 @@ mjx-container[jax="CHTML"][display="true"] {
 }
 
 @media (max-width: 520px) {
-    .prijava-polja-vrsta {
+    .prijava-polja-vrsta,
+    .prijava-polja-vrsta.narocnina-kraj {
         grid-template-columns: 1fr;
     }
 }
