@@ -358,6 +358,18 @@ node tools/ustni/gradi.mjs    # zapiše api/data/ustni/<predmet>.json
 Id vprašanja je `mat-u-or-<listek>-<i>` oz. `mat-u-vr-<listek>-<i>` (nanj so vezane ocene, zato številčenja ne spreminjaj).
 Za nov predmet dodaj mapo `tools/ustni/<predmet>/`, strani `public/views/<predmet>/ustni/` (`data-predmet`) in sklope v `SKLOPI` v `components/ustni.js`.
 
+## Testiranje strani in pol (admin)
+
+Admin stran `admin-testiranje.html` (povezava je na vrhu admin strani) ima seznam vseh strani in pol s kljukico »preverjeno«,
+da se pri ročnem testiranju ne ponavljaš. Ob kljukici strežnik shrani odtis vsebine (`api/models/test-pregled.js`);
+če je ob naslednji različici strani odtis drugačen, postavka dobi oznako **Preveri znova**. Kljukice so skupne vsem adminom.
+
+- Odtis strani je njena HTML datoteka (pri nalogah za vajo še naloge snovi, pri ustnem delu vprašanja), odtis pole so
+  vse njene naloge, rešitve in postopki (`api/utils/testiranje.js`). Skupne datoteke (`components/`, `style/`) niso v odtisu.
+- **Vklopljeno samo na razvojni različici**: kadar `NODE_ENV` ni `production` ali je v `.env` / na Railwayu `TESTIRANJE=1`
+  (nastavi ga samo na razvojni storitvi). Drugje API vrne 404 in admin stran povezave ne pokaže. `TESTIRANJE=0` ga izklopi povsod.
+- API: `GET /api/admin/testiranje`, `PUT /api/admin/testiranje/:id` `{ "preverjeno": true | false }`, `GET /api/admin/testiranje/omogoceno`.
+
 ## Račun
 
 - **Registracija** (`/prijava.html#registracija`): ime, priimek, starost (neobvezno), e-naslov, geslo in potrditev

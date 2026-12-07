@@ -11,6 +11,7 @@ import ctrlIskanje from "../controllers/iskanje.js";
 import ctrlUstni from "../controllers/ustni.js";
 import ctrlPriprava from "../controllers/priprava.js";
 import ctrlAdmin from "../controllers/admin.js";
+import ctrlTestiranje from "../controllers/testiranje.js";
 import ctrlStevilke from "../controllers/stevilke.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
@@ -116,6 +117,10 @@ admin.delete("/uporabniki/:id", ctrlAdmin.izbrisi);
 admin.get("/dnevnik", ctrlAdmin.dnevnik);
 admin.get("/ogledi", ctrlAdmin.ogledi);
 admin.get("/ogledi/povzetek", ctrlAdmin.povzetek);
+// Ročno testiranje strani in pol (samo razvojna različica, TESTIRANJE=1)
+admin.get("/testiranje/omogoceno", ctrlTestiranje.omogoceno);
+admin.get("/testiranje", ctrlTestiranje.seznam);
+admin.put("/testiranje/:id", ctrlTestiranje.oznaci);
 router.use("/admin", admin);
 
 // Neznana API pot
