@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { zbirka } from "./kazalo.mjs";
 
 const koren = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const virDir = join(koren, "api", "data", "plonk");
@@ -176,3 +177,5 @@ for (const predmet of predmeti) {
   }
 }
 console.log(`Ustvarjenih plonk listkov: ${n}`);
+// zbirka vseh plonk listkov predmeta (listek na tabli strani predmeta)
+for (const predmet of predmeti) zbirka(predmet);
