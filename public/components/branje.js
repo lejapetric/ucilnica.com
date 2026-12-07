@@ -16,6 +16,7 @@
   const prirastki = new Map(); // id sklopa → { cas, video, trajanje }
   let zadnjaAktivnost = Date.now();
   let okvir, oznake = new Map();
+  document.addEventListener("piflar-ploscice", () => izrisi());
 
   const sklopi = () => [...document.querySelectorAll(".view section.sklop[id]")];
   const prirastek = (id) => {
@@ -111,13 +112,11 @@
     o.textContent = s.predelan ? "✓ Predelano" : d >= 1 ? "✓ Predelano (shranjujem …)" : `Predelano ${Math.floor(d * 100)} %`;
   }
 
+  // Napredek se izriše v kvadratek »Sprotno učenje« pod tablo (components.js, initPloscice),
+  // ki ga dobijo samo naročniki; oznake »Predelano« ob sklopih vidi vsak prijavljen dijak.
   function izrisi() {
-    const glava = document.querySelector(".view .page-header");
-    if (!glava || !stanje?.skupaj) return;
-    if (!okvir) {
-      okvir = el("aside", "branje-napredek");
-      okvir.setAttribute("aria-live", "polite");
-      glava.after(okvir);
+    if (!stanje?.skupaj) return;
+    if (!oznake.size) {
       for (const s of sklopi()) {
         if (!stanje.sklopi.some((x) => x.id === s.id)) continue;
         const o = el("span", "branje-oznaka");
@@ -126,34 +125,29 @@
         oznake.set(s.id, o);
       }
     }
-    const { predelani, potrebno, skupaj, predelano } = stanje;
-    const vrh = el("div", "branje-napredek-vrh");
-    const naslov = el("strong", "", predelano ? "Razlaga je predelana" : "Sprotno učenje: predelaj razlago");
-    const st = el("span", "branje-napredek-st", `${predelani} od ${skupaj} sklopov`);
-    vrh.append(naslov, st);
-    const trak = el("div", "branje-trak");
-    trak.setAttribute("role", "progressbar");
-    trak.setAttribute("aria-valuemin", "0");
-    trak.setAttribute("aria-valuemax", String(potrebno));
-    trak.setAttribute("aria-valuenow", String(Math.min(predelani, potrebno)));
-    trak.setAttribute("aria-label", "Predelani sklopi");
-    const polnilo = el("span");
-    polnilo.style.width = `${Math.min(100, (predelani / potrebno) * 100)}%`;
-    trak.append(polnilo);
-    const opis = el("p", "branje-napredek-opis");
-    if (predelano) {
-      opis.append("Zdaj utrdi snov z nalogami. ");
-      const a = el("a", "", "Na tedenski načrt");
-      a.href = "/priprava.html";
-      opis.append(a, ".");
-    } else {
-      opis.textContent =
-        `Za predelano razlago potrebuješ ${potrebno} od ${skupaj} sklopov. Sklop šteje, ko ga v miru prebereš ` +
-        "(stran je odprta in sklop je na zaslonu) ali pogledaš vsaj 80 % njegovega videa.";
-    }
-    okvir.classList.toggle("branje-napredek--predelano", predelano);
-    okvir.replaceChildren(vrh, trak, opis);
     for (const id of oznake.keys()) osveziOznako(id);
+    okvir ??= document.querySelector(".snov-ploscica--napredek");
+    if (!okvir) return; // kvadratka še ni (ali dijak nima naročnine)
+    const { predelani, potrebno, skupaj, predelano } = stanje;
+    okvir.classList.toggle("snov-ploscica--predelano", predelano);
+    okvir.title =
+      `Za predelano razlago potrebuješ ${potrebno} od ${skupaj} sklopov. Sklop šteje, ko ga v miru prebereš ` +
+      "(stran je odprta in sklop je na zaslonu) ali pogledaš vsaj 80 % njegovega videa.";
+    let obroc = okvir.querySelector(".snov-ploscica-obroc");
+    if (!obroc) {
+      obroc = el("span", "snov-ploscica-obroc");
+      obroc.setAttribute("role", "progressbar");
+      obroc.setAttribute("aria-valuemin", "0");
+      obroc.setAttribute("aria-label", "Predelani sklopi");
+      obroc.innerHTML =
+        '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"></circle><circle class="polnilo" cx="18" cy="18" r="15" pathLength="100"></circle></svg><b></b>';
+      okvir.querySelector(".snov-ploscica-ime").before(obroc);
+    }
+    obroc.setAttribute("aria-valuemax", String(potrebno));
+    obroc.setAttribute("aria-valuenow", String(Math.min(predelani, potrebno)));
+    obroc.querySelector(".polnilo").style.strokeDasharray = `${Math.min(100, (predelani / potrebno) * 100)} 100`;
+    obroc.querySelector("b").textContent = `${predelani}/${skupaj}`;
+    okvir.querySelector(".snov-ploscica-opis").textContent = predelano ? "✓ razlaga je predelana" : `predelanih sklopov`;
   }
 
   // ---------------- zagon ----------------

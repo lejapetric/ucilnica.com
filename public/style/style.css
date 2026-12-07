@@ -1672,12 +1672,163 @@ input:focus-visible {
     transform: translateY(-2px);
 }
 
-/* Povezavi z razlage snovi na maturitetne naloge in na naloge za vajo (components.js) */
-.matura-povezava,
-.naloge-povezava,
-.plonk-povezava {
+/* Stran z razlago snovi: kvadratki pod tablo (components.js, initPloscice) —
+   Naloge za vajo, Matura, Testna matura, Sprotno učenje (napredek izriše branje.js) */
+.snov-ploscice {
+    --pl-vaje: #2E9E5E;
+    --pl-matura: #D27A22;
+    --pl-testna: #C4457E;
+    --pl-napredek: var(--primary);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 152px);
+    gap: 14px;
     margin: 0 0 var(--space-6);
-    border-left: 4px solid var(--primary);
+}
+html[data-theme="dark"] .snov-ploscice {
+    --pl-vaje: #5CC28A;
+    --pl-matura: #F0A35E;
+    --pl-testna: #E48AB5;
+}
+.snov-ploscica {
+    --b: var(--pl-napredek);
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.snov-ploscica--vaje { --b: var(--pl-vaje); }
+.snov-ploscica--matura { --b: var(--pl-matura); }
+.snov-ploscica--testna { --b: var(--pl-testna); }
+.snov-ploscica--predelano { --b: var(--success); }
+.snov-ploscica::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--b);
+}
+.snov-ploscica:hover,
+.snov-ploscica:focus-visible {
+    border-color: var(--b);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+.snov-ploscica-ikona {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--b) 18%, transparent);
+    color: var(--b);
+    font-size: 15px;
+    font-weight: 800;
+}
+.snov-ploscica-puscica {
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    color: var(--text-secondary);
+    transition: transform var(--transition);
+}
+.snov-ploscica:hover .snov-ploscica-puscica { transform: translateX(3px); }
+.snov-ploscica-st {
+    margin-top: auto;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--b);
+}
+.snov-ploscica-ime {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.15;
+}
+.snov-ploscica--povabilo .snov-ploscica-ime,
+.snov-ploscica--napredek:not(:has(.snov-ploscica-obroc)) .snov-ploscica-ime { margin-top: auto; }
+.snov-ploscica-kratko { display: none; }
+.snov-ploscica-opis {
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    color: var(--text-secondary);
+}
+.snov-ploscica-obroc {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.snov-ploscica-obroc svg {
+    width: 46px;
+    height: 46px;
+    transform: rotate(-90deg);
+    fill: none;
+    stroke-width: 4;
+}
+.snov-ploscica-obroc circle { stroke: var(--border-color); }
+.snov-ploscica-obroc .polnilo {
+    stroke: var(--b);
+    stroke-linecap: round;
+    stroke-dasharray: 0 100;
+    transition: stroke-dasharray 0.4s ease;
+}
+.snov-ploscica-obroc b {
+    font-size: 20px;
+    color: var(--b);
+}
+.snov-ploscica--povabilo {
+    border-style: dashed;
+    background:
+        repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--b) 6%, transparent) 10px 20px),
+        var(--bg-card);
+}
+.snov-ploscica--povabilo .snov-ploscica-puscica { display: none; }
+.snov-ploscica-gumb {
+    margin-top: 8px;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--b);
+    color: var(--bg-card);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+@media (max-width: 820px) {
+    .snov-ploscice {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .snov-ploscica {
+        padding: 8px 4px;
+        border-radius: 10px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .snov-ploscica-ikona,
+    .snov-ploscica-puscica,
+    .snov-ploscica-opis,
+    .snov-ploscica-gumb,
+    .snov-ploscica-obroc b,
+    .snov-ploscica-dolgo { display: none; }
+    .snov-ploscica-kratko { display: inline; }
+    .snov-ploscica-st { margin-top: 0; font-size: 24px; }
+    .snov-ploscica .snov-ploscica-ime { margin-top: 3px; font-size: 12px; }
+    .snov-ploscica-obroc { margin-top: 0; }
+    .snov-ploscica-obroc svg { width: 40px; height: 40px; }
+    .snov-ploscica--povabilo::after { content: "🔒"; order: -1; font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .snov-ploscica, .snov-ploscica-obroc .polnilo { transition: none; }
 }
 
 .link-item-text {
@@ -3184,44 +3335,6 @@ mjx-container[jax="CHTML"][display="true"] {
     border-radius: inherit;
     background: var(--primary);
     transition: width 0.4s ease;
-}
-
-.branje-napredek {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-5);
-    padding: var(--space-4);
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-left: 4px solid var(--primary);
-    border-radius: var(--radius);
-}
-
-.branje-napredek--predelano {
-    border-left-color: var(--success);
-}
-
-.branje-napredek--predelano .branje-trak span {
-    background: var(--success);
-}
-
-.branje-napredek-vrh {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-2);
-    font-size: var(--text-sm);
-}
-
-.branje-napredek-st {
-    color: var(--text-secondary);
-    font-weight: 600;
-}
-
-.branje-napredek-opis {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
 }
 
 .branje-oznaka {

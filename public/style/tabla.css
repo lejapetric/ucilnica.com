@@ -691,6 +691,20 @@ html[data-videz="tabla"] .page-header > .tabla-listek:hover,
 html[data-videz="tabla"] .page-header > .tabla-listek:focus-visible {
     transform: rotate(-1deg) translateY(-3px) scale(1.04);
 }
+/* stran z razlago snovi: listek »Plonk listek« (components.js, initPloscice) je v desnem
+   pasu table, nad risbo predmeta, da ne prekrije besedila */
+html[data-videz="tabla"] .page-header > .tabla-listek--snov {
+    top: 22px;
+    right: 56px;
+}
+/* risba predmeta se umakne pod listek */
+html[data-videz="tabla"][data-predmet] .page-header.ima-listek:has(> .tabla-listek--snov)::after {
+    top: auto;
+    bottom: 22px;
+    width: 160px;
+    height: 160px;
+    transform: none;
+}
 /* ožji računalnik: ni prostora za listek in risbo, listek zamenja risbo */
 @media (min-width: 821px) and (max-width: 1239px) {
     html[data-videz="tabla"][data-predmet] .page-header.ima-listek::after {
