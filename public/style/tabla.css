@@ -608,12 +608,97 @@ html[data-videz="tabla"] .police-predmeta > .polica-ovoj {
     flex: 1 1 100%;
     min-width: 0;
 }
-/* kratki polici (priprava na maturo, matura in vaja) stojita druga ob drugi */
+/* kratke police (matura, naloge, snov z malo poglavji) stojijo druga ob drugi;
+   vsaka je široka toliko, kolikor je knjig (--osnova nastavi polica.js) */
 html[data-videz="tabla"] .police-predmeta > .polica--ozka {
-    flex: 1 1 320px;
+    flex: 0 1 var(--osnova, 320px);
 }
 html[data-videz="tabla"] .subsection.na-polici {
     display: none;
+}
+
+
+/* stran predmeta: samolepilni listek »Plonk listki« na tabli (polica.js, plonkNaTabli),
+   za njim kuka še en listek, da je videti kot kupček */
+html[data-videz="tabla"] .page-header > .tabla-listek {
+    position: absolute;
+    top: 30px;
+    right: 320px;
+    z-index: 3;
+    width: 150px;
+    min-height: 126px;
+    max-width: none;
+    padding: 21px 13px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: #2B2A26;
+    text-decoration: none;
+    transform: rotate(-4deg);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+/* listek spredaj (::after) in listek zadaj (::before); besedilo je nad obema */
+html[data-videz="tabla"] .page-header > .tabla-listek::before,
+html[data-videz="tabla"] .page-header > .tabla-listek::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2px 2px 16px 2px;
+}
+html[data-videz="tabla"] .page-header > .tabla-listek::before {
+    z-index: -2;
+    background: linear-gradient(180deg, #FFC9D6 0 80%, #F4A9BB);
+    box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.4);
+    transform: translate(9px, 5px) rotate(9deg);
+}
+html[data-videz="tabla"] .page-header > .tabla-listek::after {
+    z-index: -1;
+    background: linear-gradient(180deg, #FFE98A 0 80%, #F2D35B);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15), 0 12px 18px -8px rgba(0, 0, 0, 0.45);
+}
+/* lepilni trak */
+html[data-videz="tabla"] .page-header > .tabla-listek strong::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 52px;
+    height: 16px;
+    transform: translateX(-50%) rotate(3deg);
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+html[data-videz="tabla"] .page-header > .tabla-listek strong {
+    font: 700 22px/1.05 var(--font-roka);
+    color: #2B2A26;
+}
+html[data-videz="tabla"] .page-header > .tabla-listek span {
+    font-size: 12.5px;
+    line-height: 1.25;
+    color: #5E5A4E;
+}
+html[data-videz="tabla"] .page-header > .tabla-listek em {
+    margin-top: auto;
+    align-self: flex-end;
+    font: 700 16px var(--font-roka);
+    font-style: normal;
+    color: #C8202F;
+}
+html[data-videz="tabla"] .page-header > .tabla-listek:hover,
+html[data-videz="tabla"] .page-header > .tabla-listek:focus-visible {
+    transform: rotate(-1deg) translateY(-3px) scale(1.04);
+}
+/* ožji računalnik: ni prostora za listek in risbo, listek zamenja risbo */
+@media (min-width: 821px) and (max-width: 1239px) {
+    html[data-videz="tabla"][data-predmet] .page-header.ima-listek::after {
+        display: none;
+    }
+    html[data-videz="tabla"] .page-header > .tabla-listek {
+        right: 70px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-videz="tabla"] .page-header > .tabla-listek { transition: none; }
 }
 
 /* ---------- Telefon ---------- */
@@ -636,6 +721,16 @@ html[data-videz="tabla"] .subsection.na-polici {
     }
     html[data-videz="tabla"][data-predmet] .page-header::after {
         display: none;
+    }
+    /* listek na telefonu: pod besedilom table, desno */
+    html[data-videz="tabla"] .page-header > .tabla-listek {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: flex;
+        width: 150px;
+        min-height: 0;
+        margin: 18px 10px 4px auto;
     }
     html[data-videz="tabla"] .hero-inner::before,
     html[data-videz="tabla"] .page-header::before,
@@ -846,6 +941,9 @@ html[data-videz="tabla"] .polica-napis-vrsta {
     }
     html[data-videz="tabla"] .polica--ozka .polica-vrste {
         width: auto;
+    }
+    html[data-videz="tabla"] .police-predmeta > .polica--ozka {
+        flex: 1 1 100%;
     }
     html[data-videz="tabla"] .polica--ozka .polica {
         padding-right: 14px;
