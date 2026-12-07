@@ -714,7 +714,7 @@
       a.href = href;
       a.setAttribute("aria-label", "Plonk listki: vseh " + st + " " + beseda + " predmeta");
       a.appendChild(el("strong", "", "Plonk listki"));
-      a.appendChild(el("span", "", st + " " + beseda + " · vsa snov na kratko"));
+      a.appendChild(el("span", "", st + " " + beseda));
       a.appendChild(el("em", "", "Poglej vse →"));
       glava.classList.add("ima-listek");
       glava.appendChild(a);
