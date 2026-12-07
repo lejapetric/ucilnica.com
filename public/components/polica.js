@@ -500,37 +500,22 @@
     });
   }
 
-  // ---------- Stran predmeta: tabla, pod njo polica snovi in polica mature ----------
+  // ---------- Stran predmeta: tabla s plonk listkom, pod njo police SNOV, MATURA, NALOGE ----------
+  // SNOV: poglavja (pri slovenščini dve polici). MATURA: pregled, pole, naloge po
+  // snovi, ustni in strani samo za izpit (PRIPRAVA). NALOGE: naloge za vajo in
+  // vadbene pole/naloge (matura/vaja). Če je poglavij malo, stojijo vse police
+  // druga ob drugi, sicer je SNOV čez celo širino.
+  var MALO_SNOVI = 12;
   function stranPredmeta(predmet) {
     var glava = document.querySelector(".page-header");
     if (!glava) return;
+    plonkNaTabli(predmet, glava);
     var mesto = el("div", "police-predmeta");
     glava.parentNode.insertBefore(mesto, glava.nextSibling);
     var porabljene = {};
 
-    // police si sledijo v tem vrstnem redu ne glede na to, katera se naloži prej
-    function vMesto(ovoj, red) {
-      ovoj.dataset.red = red;
-      var pred = Array.prototype.filter.call(mesto.children, function (o) { return +o.dataset.red > red; })[0];
-      vstavi(ovoj, pred || null, mesto);
-    }
-
-    function dodajSnov(seznami) {
-      var povezave = [];
-      seznami.forEach(function (s) { povezave = povezave.concat(s.povezave); });
-      if (!povezave.length) return;
-      razdeli(predmet, povezave).forEach(function (p, i) {
-        p.povezave.forEach(function (a) { porabljene[pot(a.getAttribute("href"))] = true; });
-        (p.dodatne || []).forEach(function (d) { porabljene[pot(d.href)] = true; });
-        vMesto(polica(knjigePolice(predmet, p, true), {
-          ime: p.ime, namig: p.namig, razred: p.priprava ? "polica--ozka polica--priprava" : ""
-        }), p.priprava ? 50 : i);
-      });
-      skrijPorabljene();
-    }
-
     function maturaPovezave(koren) {
-      var re = new RegExp("^/views/" + predmet + "/(matura|naloge)/");
+      var re = new RegExp("^/views/" + predmet + "/(matura|naloge|ustni)/");
       var out = [];
       koren.querySelectorAll("a.link-item[href], .info-card a[href]").forEach(function (a) {
         var p = pot(a.getAttribute("href"));
@@ -538,32 +523,6 @@
         out.push({ pot: p, a: a });
       });
       return out;
-    }
-
-    function dodajMaturo(povezave) {
-      // pregled mature (matura.html) zamenjaj z njegovimi podstranmi, če jih najdemo
-      var predmeti = [];
-      var vrstni = function (p) { return /pole/.test(p) ? 0 : /po_snovi/.test(p) ? 1 : /matura\.html$/.test(p) ? 2 : 3; };
-      povezave.sort(function (x, y) { return vrstni(x.pot) - vrstni(y.pot); });
-      povezave.forEach(function (x, i) {
-        var a = x.a;
-        var naslov = besedilo(a, "strong") || a.textContent.trim();
-        var naloge = /\/naloge\//.test(x.pot);
-        porabljene[x.pot] = true;
-        predmeti.push(novaKnjiga(a.getAttribute("href"), {
-          oznaka: naloge ? "Vaja" : "Matura",
-          naslov: naslov.replace(/^Maturitetne naloge po snovi$/, "Naloge po snovi"),
-          znak: osnova(predmet),
-          opis: besedilo(a, "small") || besedilo(a.closest(".link-item") || a, "small"),
-          barva: odtenek(BARVA[osnova(predmet)] || "#2F55D4", i + 1),
-          sirina: 92,
-          visina: [324, 306, 316, 296][i % 4]
-        }, i));
-        predmeti[predmeti.length - 1].classList.add("knjiga--mapa");
-      });
-      if (!predmeti.length) return;
-      vMesto(polica(predmeti, { ime: "Matura in vaja", namig: "Pole, naloge po snovi in vaja.", razred: "polica--ozka" }), 60);
-      skrijPorabljene();
     }
 
     // sekcije, katerih povezave so vse na policah, skrijemo (vsebina ostane v HTML)
@@ -577,28 +536,133 @@
       });
     }
 
-    // snov: s te strani ali, če je tu ni, s pregleda snovi
-    var tu = seznamiPoglavij(document);
-    if (tu.length) dodajSnov(tu);
-    else {
-      fetch("/views/" + predmet + "/snov/snov.html").then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
-        if (!html) return;
-        dodajSnov(seznamiPoglavij(new DOMParser().parseFromString(html, "text/html")));
-      }).catch(function () {});
+    function knjigaStrani(x, i, oznaka, naslov) {
+      var a = x.a;
+      porabljene[x.pot] = true;
+      var k = novaKnjiga(a.getAttribute("href"), {
+        oznaka: oznaka,
+        naslov: naslov,
+        znak: osnova(predmet),
+        opis: besedilo(a, "small") || besedilo(a.closest(".link-item") || a, "small"),
+        barva: odtenek(BARVA[osnova(predmet)] || "#2F55D4", i + 1),
+        sirina: 92,
+        visina: [324, 306, 316, 296][i % 4]
+      }, i);
+      k.classList.add("knjiga--mapa");
+      return k;
     }
 
-    var matura = maturaPovezave(document);
-    var pregled = matura.filter(function (x) { return /\/matura\/matura\.html$/.test(x.pot); })[0];
-    if (pregled) {
+    // kratka polica je široka toliko, kolikor je knjig (da se knjige ne prelomijo
+    // v dve vrsti, ko stoji ob drugih policah); vrsto polic prelomi flex-wrap
+    function dodaj(ovoj) {
+      if (ovoj.classList.contains("polica--ozka")) {
+        var sirina = ovoj._predmeti.reduce(function (n, k) { return n + (+k.dataset.sirina || 18) + PRESKOK; }, 0);
+        ovoj.style.setProperty("--osnova", (sirina + 2 * 26 + 24 + 40) + "px");
+      }
+      vstavi(ovoj, null, mesto);
+    }
+
+    function postaviPolice(seznami, strani) {
+      // snov
+      var povezave = [];
+      seznami.forEach(function (s) { povezave = povezave.concat(s.povezave); });
+      var police = povezave.length ? razdeli(predmet, povezave) : [];
+      var snovne = police.filter(function (p) { return !p.priprava; });
+      var priprava = police.filter(function (p) { return p.priprava; })[0];
+      var poglavij = snovne.reduce(function (n, p) { return n + p.povezave.length; }, 0);
+      var ozko = poglavij <= MALO_SNOVI;
+      snovne.forEach(function (p) {
+        p.povezave.forEach(function (a) { porabljene[pot(a.getAttribute("href"))] = true; });
+        var ime = snovne.length > 1 ? "Snov: " + p.ime.toLowerCase() : "Snov";
+        dodaj(polica(knjigePolice(predmet, p, true), {
+          ime: ime, namig: p.namig, razred: ozko ? "polica--ozka" : ""
+        }));
+      });
+
+      // matura in naloge
+      var jeVaja = function (p) { return /\/naloge\//.test(p) || /\/matura\/vaja\//.test(p); };
+      var matura = strani.filter(function (x) { return !jeVaja(x.pot); });
+      var naloge = strani.filter(function (x) { return jeVaja(x.pot); });
+      var vrstni = function (p) {
+        return /matura\.html$/.test(p) ? 0 : /pole/.test(p) ? 1 : /po_snovi/.test(p) ? 2 : /\/ustni\//.test(p) ? 3 : 4;
+      };
+      matura.sort(function (x, y) { return vrstni(x.pot) - vrstni(y.pot); });
+      naloge.sort(function (x, y) {
+        return (/\/naloge\//.test(x.pot) ? 0 : vrstni(x.pot)) - (/\/naloge\//.test(y.pot) ? 0 : vrstni(y.pot));
+      });
+
+      var maturaKnjige = matura.map(function (x, i) {
+        var naslov = besedilo(x.a, "strong") || x.a.textContent.trim();
+        if (/\/matura\/matura\.html$/.test(x.pot)) naslov = "Pregled mature";
+        naslov = naslov.replace(/^Maturitetne naloge po snovi$/, "Naloge po snovi");
+        return knjigaStrani(x, i, /\/ustni\//.test(x.pot) ? "Ustni" : "Matura", naslov);
+      });
+      if (priprava) {
+        // dodatne strani, ki so že med maturitetnimi (npr. zgradba izpita = matura.html), izpustimo
+        priprava.dodatne = (priprava.dodatne || []).filter(function (d) { return !porabljene[pot(d.href)]; });
+        knjigePolice(predmet, priprava, true).forEach(function (k) {
+          porabljene[pot(k.getAttribute("href"))] = true;
+          maturaKnjige.push(k);
+        });
+      }
+      var nalogeKnjige = naloge.map(function (x, i) {
+        var naslov = besedilo(x.a, "strong") || x.a.textContent.trim();
+        if (/\/naloge\/naloge\.html$/.test(x.pot)) naslov = "Naloge za vajo";
+        return knjigaStrani(x, i + 2, "Vaja", naslov);
+      });
+
+      if (maturaKnjige.length) {
+        dodaj(polica(maturaKnjige, {
+          ime: "Matura", namig: "Pole, naloge po snovi in izpit.", razred: "polica--ozka"
+        }));
+      }
+      if (nalogeKnjige.length) {
+        dodaj(polica(nalogeKnjige, {
+          ime: "Naloge", namig: "Vaja in vadbene pole.", razred: "polica--ozka"
+        }));
+      }
+      skrijPorabljene();
+    }
+
+    // snov: s te strani ali, če je tu ni, s pregleda snovi
+    var tu = seznamiPoglavij(document);
+    var snov = tu.length ? Promise.resolve(tu) :
+      fetch("/views/" + predmet + "/snov/snov.html").then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+        return html ? seznamiPoglavij(new DOMParser().parseFromString(html, "text/html")) : [];
+      }).catch(function () { return []; });
+
+    // matura in naloge: s te strani in s pregleda mature (matura.html)
+    var strani = maturaPovezave(document);
+    var pregled = strani.filter(function (x) { return /\/matura\/matura\.html$/.test(x.pot); })[0];
+    var vse = !pregled ? Promise.resolve(strani) :
       fetch(pregled.pot).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
         var pod = html ? maturaPovezave(new DOMParser().parseFromString(html, "text/html")) : [];
-        dodajMaturo(matura.concat(pod.filter(function (x) {
-          return !matura.some(function (y) { return y.pot === x.pot; });
-        })));
-      }).catch(function () { dodajMaturo(matura); });
-    } else {
-      dodajMaturo(matura);
-    }
+        return strani.concat(pod.filter(function (x) {
+          return !strani.some(function (y) { return y.pot === x.pot; });
+        }));
+      }).catch(function () { return strani; });
+
+    Promise.all([snov, vse]).then(function (r) { postaviPolice(r[0], r[1]); });
+  }
+
+  // Samolepilni listek »Plonk listki« na tabli strani predmeta: vodi na zbirko vseh
+  // plonk listkov predmeta (views/<predmet>/plonk/plonk.html, ustvari tools/plonk/kazalo.mjs).
+  function plonkNaTabli(predmet, glava) {
+    var href = "/views/" + predmet + "/plonk/plonk.html";
+    fetch(href).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+      if (!html) return;
+      var st = (html.match(/class="plonk-kartica"/g) || []).length;
+      if (!st) return;
+      var beseda = st % 100 === 1 ? "listek" : st % 100 === 2 ? "listka" : st % 100 === 3 || st % 100 === 4 ? "listki" : "listkov";
+      var a = el("a", "tabla-listek");
+      a.href = href;
+      a.setAttribute("aria-label", "Plonk listki: vseh " + st + " " + beseda + " predmeta");
+      a.appendChild(el("strong", "", "Plonk listki"));
+      a.appendChild(el("span", "", st + " " + beseda));
+      a.appendChild(el("em", "", "Poglej vse →"));
+      glava.classList.add("ima-listek");
+      glava.appendChild(a);
+    }).catch(function () {});
   }
 
   // components.js doda razdelek Moji predmeti tudi po tem, ko je polica že postavljena
