@@ -626,15 +626,15 @@ html[data-videz="tabla"] .subsection.na-polici {
 html[data-videz="tabla"] .page-header > .tabla-listek {
     position: absolute;
     top: 30px;
-    right: 260px;
+    right: 250px;
     z-index: 3;
-    width: 178px;
-    min-height: 150px;
+    width: 128px;
+    min-height: 108px;
     max-width: none;
-    padding: 24px 16px 14px;
+    padding: 18px 11px 9px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 3px;
     color: #2B2A26;
     text-decoration: none;
     transform: rotate(-4deg);
@@ -652,7 +652,7 @@ html[data-videz="tabla"] .page-header > .tabla-listek::before {
     z-index: -2;
     background: linear-gradient(180deg, #FFC9D6 0 80%, #F4A9BB);
     box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.4);
-    transform: translate(14px, 8px) rotate(10deg);
+    transform: translate(9px, 5px) rotate(9deg);
 }
 html[data-videz="tabla"] .page-header > .tabla-listek::after {
     z-index: -1;
@@ -663,27 +663,27 @@ html[data-videz="tabla"] .page-header > .tabla-listek::after {
 html[data-videz="tabla"] .page-header > .tabla-listek strong::before {
     content: "";
     position: absolute;
-    top: -10px;
+    top: -8px;
     left: 50%;
-    width: 74px;
-    height: 22px;
+    width: 52px;
+    height: 16px;
     transform: translateX(-50%) rotate(3deg);
     background: rgba(255, 255, 255, 0.6);
     border: 1px solid rgba(0, 0, 0, 0.06);
 }
 html[data-videz="tabla"] .page-header > .tabla-listek strong {
-    font: 700 26px/1.05 var(--font-roka);
+    font: 700 19px/1.05 var(--font-roka);
     color: #2B2A26;
 }
 html[data-videz="tabla"] .page-header > .tabla-listek span {
-    font-size: 14px;
-    line-height: 1.3;
+    font-size: 11px;
+    line-height: 1.25;
     color: #5E5A4E;
 }
 html[data-videz="tabla"] .page-header > .tabla-listek em {
     margin-top: auto;
     align-self: flex-end;
-    font: 700 18px var(--font-roka);
+    font: 700 14px var(--font-roka);
     font-style: normal;
     color: #C8202F;
 }
@@ -731,13 +731,9 @@ html[data-videz="tabla"] .page-header > .tabla-listek:focus-visible {
         top: auto;
         right: auto;
         display: flex;
-        width: 200px;
+        width: 128px;
         min-height: 0;
-        margin: 22px 10px 4px auto;
-        padding: 20px 14px 12px;
-    }
-    html[data-videz="tabla"] .page-header > .tabla-listek strong {
-        font-size: 22px;
+        margin: 18px 10px 4px auto;
     }
     html[data-videz="tabla"] .hero-inner::before,
     html[data-videz="tabla"] .page-header::before,
