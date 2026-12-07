@@ -12,17 +12,18 @@ import { CSP_OGLASI, oglasiVklopljeni } from "../utils/oglasi.js";
 // Strani uporabljajo vrstične skripte (<script> in onclick=…), zato 'unsafe-inline' ostane.
 // CSP kljub temu omeji, od kod se smejo nalagati skripte, slogi in pisave in kam sme stran
 // pošiljati podatke (connect-src, form-action), in prepove vstavljanje strani v tuje okvirje.
+// YouTube: predvajalnik (iframe_api, okvir youtube-nocookie) in sličice videov (i.ytimg.com).
 function sestaviCsp(oglasi) {
   const d = (seznam, kljuc) => (oglasi ? [...seznam, ...CSP_OGLASI[kljuc]] : seznam).join(" ");
   return [
     "default-src 'self'",
-    d(["script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net"], "script"),
+    d(["script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com"], "script"),
     d(["style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net"], "style"),
     "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
-    d(["img-src 'self' data: blob:"], "img"),
+    d(["img-src 'self' data: blob: https://i.ytimg.com"], "img"),
     "media-src 'self' blob:",
     d(["connect-src 'self' https://cdn.jsdelivr.net"], "connect"),
-    d(["frame-src 'self'"], "frame"),
+    d(["frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com"], "frame"),
     "frame-ancestors 'self'",
     "object-src 'none'",
     "base-uri 'self'",

@@ -63,30 +63,147 @@ function loadMathJax() {
 }
 
 // ============================================================
-// SLIKE VIDEOV (poster) — naložijo se šele, ko je video blizu zaslona
+// VIDEO RAZLAGE Z YOUTUBA
 // ============================================================
-// Vsak sklop ima video za svetli in temni način (data-poster namesto poster), zato bi stran
-// sicer takoj naložila vse slike obeh. Skriti video (druga tema) se ne prikaže na zaslonu,
-// zato se njegova slika naloži šele, ko dijak preklopi temo.
-function initPosterji() {
-  const videi = document.querySelectorAll("video[data-poster]");
-  if (!videi.length) return;
-  const nastavi = (v) => {
-    v.poster = v.dataset.poster;
-    v.removeAttribute("data-poster");
+// Videi so na YouTubu. Na strani je le prostor zanje: <div class="sklop-video" data-yt="<ključ>" hidden>.
+// ID-je vpišeš v /videi/youtube.json: "ključ": "ID" (ali povezava na video) za oba načina,
+// ali { "svetla": "ID", "temna": "ID" }, če imaš različici z belo in zeleno tablo.
+// Dokler ključ nima ID-ja, prostor ostane skrit. Video se naloži šele ob kliku (sprva le sličica),
+// zato stran ostane hitra. Predvajanje sporoči dogodek "piflar-video" (branje.js meri ogled).
+let youtubeIdji;
+function naloziYoutubeIdje() {
+  youtubeIdji ??= fetch("/videi/youtube.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
+  return youtubeIdji;
+}
+
+function youtubeId(vrednost) {
+  const s = String(vrednost ?? "").trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+// { svetla, temna } ali null, če video še ni na YouTubu
+function idjaVidea(vnos) {
+  if (vnos && typeof vnos === "object") {
+    const svetla = youtubeId(vnos.svetla) ?? youtubeId(vnos.temna);
+    const temna = youtubeId(vnos.temna) ?? svetla;
+    return svetla ? { svetla, temna } : null;
+  }
+  const id = youtubeId(vnos);
+  return id ? { svetla: id, temna: id } : null;
+}
+
+let youtubeApi;
+function naloziYoutubeApi() {
+  youtubeApi ??= new Promise((resolve, reject) => {
+    if (window.YT?.Player) return resolve(window.YT);
+    const prej = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prej?.();
+      resolve(window.YT);
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+  return youtubeApi;
+}
+
+// Predvajalnik z lastnostmi, kot jih ima <video> (currentTime, duration, paused) in dogodki play,
+// seeking in timeupdate, da ga branje.js meri enako kot prej video na strani
+function predvajalnik(ovoj, mesto, id) {
+  const vir = new EventTarget();
+  vir.currentTime = 0;
+  vir.duration = NaN;
+  vir.paused = true;
+  vir.closest = (izbirnik) => ovoj.closest(izbirnik);
+  let stevec;
+  const osvezi = (p) => {
+    const t = p.getCurrentTime?.() ?? 0;
+    if (Math.abs(t - vir.currentTime) > 2.5) vir.dispatchEvent(new Event("seeking"));
+    vir.currentTime = t;
+    vir.duration = p.getDuration?.() || NaN;
   };
-  if (!("IntersectionObserver" in window)) return videi.forEach(nastavi);
-  const opazovalec = new IntersectionObserver(
-    (vnosi) => {
-      for (const vnos of vnosi) {
-        if (!vnos.isIntersecting) continue;
-        nastavi(vnos.target);
-        opazovalec.unobserve(vnos.target);
-      }
+  const ustvari = () => new window.YT.Player(mesto, {
+    host: "https://www.youtube-nocookie.com",
+    videoId: id,
+    playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+    events: {
+      onStateChange: (e) => {
+        const p = e.target;
+        osvezi(p);
+        const igra = e.data === window.YT.PlayerState.PLAYING;
+        if (igra && vir.paused) vir.dispatchEvent(new Event("play"));
+        vir.paused = !igra;
+        clearInterval(stevec);
+        if (igra)
+          stevec = setInterval(() => {
+            osvezi(p);
+            vir.dispatchEvent(new Event("timeupdate"));
+          }, 1000);
+      },
     },
-    { rootMargin: "800px 0px" }
-  );
-  videi.forEach((v) => opazovalec.observe(v));
+  });
+  naloziYoutubeApi()
+    .then(() => {
+      ustvari();
+      document.dispatchEvent(new CustomEvent("piflar-video", { detail: vir }));
+    })
+    .catch(() => {
+      // API se ni naložil (npr. blokator): navaden okvir, le brez merjenja ogleda
+      const okvir = document.createElement("iframe");
+      okvir.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+      okvir.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      okvir.allowFullscreen = true;
+      okvir.title = "Video razlaga";
+      mesto.replaceWith(okvir);
+    });
+}
+
+function slicicaVidea(ovoj, id, tema) {
+  const gumb = document.createElement("button");
+  gumb.type = "button";
+  gumb.className = `yt-video video-${tema}`;
+  gumb.setAttribute("aria-label", "Predvajaj video razlago");
+  const slika = document.createElement("img");
+  slika.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  slika.alt = "";
+  slika.loading = "lazy";
+  slika.decoding = "async";
+  const ikona = document.createElement("span");
+  ikona.className = "yt-video-gumb";
+  ikona.setAttribute("aria-hidden", "true");
+  gumb.append(slika, ikona);
+  gumb.addEventListener("click", () => {
+    const mesto = document.createElement("div");
+    const okvir = document.createElement("div");
+    okvir.className = `yt-video yt-video--predvaja video-${tema}`;
+    okvir.append(mesto);
+    gumb.replaceWith(okvir);
+    predvajalnik(ovoj, mesto, id);
+  });
+  return gumb;
+}
+
+// Napolni en prostor za video; oznaka je napis nad videom
+async function napolniVideo(ovoj, oznaka = "Video razlaga") {
+  const idji = idjaVidea((await naloziYoutubeIdje())[ovoj.dataset.yt]);
+  if (!idji) return;
+  const napis = document.createElement("span");
+  napis.className = "sklop-video-oznaka";
+  napis.textContent = oznaka;
+  if (idji.svetla === idji.temna) ovoj.replaceChildren(napis, slicicaVidea(ovoj, idji.svetla, "obe"));
+  else ovoj.replaceChildren(napis, slicicaVidea(ovoj, idji.svetla, "svetla"), slicicaVidea(ovoj, idji.temna, "temna"));
+  ovoj.hidden = false;
+}
+
+function initVidei() {
+  const prostori = document.querySelectorAll(".sklop-video[data-yt]");
+  if (prostori.length) prostori.forEach((p) => napolniVideo(p));
 }
 
 // ============================================================
@@ -1327,7 +1444,7 @@ async function init() {
   sporociObisk();
   const kazalo = pripraviKazaloStrani();
   loadMathJax();
-  initPosterji();
+  initVidei();
 
   await Promise.all([
     loadComponent("header"),

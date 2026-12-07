@@ -41,6 +41,15 @@ test("zgradba strani: sklopi z id, besede, video in višja raven", () => {
   assert.equal(najmanjCasa(5000), 180);
 });
 
+test("zgradba strani: video z YouTuba šteje, ko ima ključ ID", () => {
+  const html = `
+    <section class="sklop" id="sklop-1"><h2>A</h2><div class="sklop-video" data-yt="x/a/sklop-1" hidden></div><p>a</p></section>
+    <section class="sklop" id="sklop-2"><h2>B</h2><div class="sklop-video" data-yt="x/a/sklop-2" hidden></div><p>b</p></section>`;
+  const z = zgradbaIzHtml(html, (k) => k === "x/a/sklop-1");
+  assert.equal(z[0].video, true);
+  assert.equal(z[1].video, false, "brez ID-ja v youtube.json sklop nima videa");
+});
+
 test("vsaka snov z razlago ima vsaj en sklop", () => {
   for (const s of snovi) {
     const z = zgradbaStrani(s.predmet, s.slug);
