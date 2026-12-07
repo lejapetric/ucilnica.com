@@ -4365,3 +4365,171 @@ details.matura-pola[open] .matura-pola-puscica {
     font-size: 16px;
     line-height: 1;
 }
+
+/* ============================================================
+   15. LIST S FORMULAMI NA MATURI — uradni list (slika strani),
+       pripet na steno z lepilnim trakom; formule iz te snovi so
+       nežno podčrtane z markerjem in odkljukane z rdečim pisalom
+   ============================================================ */
+
+.list-formul {
+    --lf-marker: rgba(255, 221, 87, 0.32);
+    --lf-pisalo: #C8202F;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius);
+    padding: var(--space-5);
+    margin-bottom: var(--space-6);
+}
+.lf-glava {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-5);
+}
+.lf-glava h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 var(--space-1) 0;
+    color: var(--text-primary);
+}
+.lf-glava p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+.lf-legenda { white-space: nowrap; color: var(--text-primary); }
+.lf-vzorec {
+    display: inline-block;
+    width: 1.5em;
+    height: 0.8em;
+    margin-right: 0.3em;
+    vertical-align: -0.05em;
+    background: var(--lf-marker);
+    border-radius: 2px 7px 3px 6px;
+    box-shadow: inset 0 0 0 1px rgba(200, 160, 0, 0.18);
+}
+
+/* stikalo osnovna / višja raven (samo matematika) */
+.lf-raven {
+    display: inline-flex;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 3px;
+}
+.lf-raven input { position: absolute; opacity: 0; pointer-events: none; }
+.lf-raven label {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.lf-raven input:checked + label { background: var(--primary); color: #fff; }
+.lf-raven input:focus-visible + label { outline: 2px solid var(--primary); outline-offset: 2px; }
+.list-formul:has(#lf-or:checked) .lf-plosca-vr,
+.list-formul:has(#lf-vr:checked) .lf-plosca-or { display: none; }
+
+.lf-plosca {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+.lf-strani {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+    padding-top: 10px;
+}
+.lf-strani.lf-ena {
+    grid-template-columns: minmax(0, 540px);
+    justify-content: center;
+}
+.lf-stran { margin: 0; position: relative; }
+.lf-stran:nth-child(1) { transform: rotate(-0.5deg); }
+.lf-stran:nth-child(2) { transform: rotate(0.4deg); }
+.lf-ena .lf-stran { transform: rotate(-0.3deg); }
+
+/* list papirja */
+.lf-papir {
+    position: relative;
+    display: block;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(20, 24, 50, 0.10), 0 8px 22px rgba(20, 24, 50, 0.10);
+    cursor: zoom-in;
+}
+.lf-papir img { display: block; width: 100%; height: auto; border-radius: 2px; }
+/* lepilni trak na vrhu */
+.lf-papir::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 92px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(235, 228, 205, 0.78);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    z-index: 2;
+}
+
+/* oznaka: nežen marker, rahlo neraven kot z roko */
+.lf-oznaka {
+    position: absolute;
+    pointer-events: none;
+}
+.lf-oznaka::after {
+    content: "";
+    position: absolute;
+    inset: 2px 0;
+    background: var(--lf-marker);
+    mix-blend-mode: multiply;
+    border-radius: 3px 9px 4px 8px / 6px 4px 8px 5px;
+}
+.lf-stran figcaption {
+    margin-top: var(--space-3);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.lf-vir {
+    margin: var(--space-3) 0 0 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+.lf-vir a { color: var(--primary); font-weight: 600; }
+
+/* temna tema: papir ostane bel, a malo pritemnjen, da ne slepi */
+[data-theme="dark"] .list-formul { --lf-pisalo: #FF8A8A; --lf-marker: rgba(255, 221, 87, 0.42); }
+[data-theme="dark"] .lf-papir { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] .lf-papir img { filter: brightness(0.88); }
+[data-theme="dark"] .lf-papir::before { background: rgba(200, 192, 165, 0.7); }
+
+@media (max-width: 700px) {
+    .list-formul { padding: var(--space-4); }
+    .lf-strani { grid-template-columns: 1fr; gap: var(--space-6); }
+    .lf-raven { width: 100%; }
+    .lf-raven label { flex: 1; text-align: center; }
+}
+.lf-prazno {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.lf-prazno a { color: var(--primary); font-weight: 600; }
