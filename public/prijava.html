@@ -83,6 +83,14 @@
                   <button type="button" id="poslanoPonovno" class="btn btn-secondary">Pošlji znova</button>
                 </div>
               </section>
+
+              <section id="prijavljen" class="racun-tabla-poslano" hidden aria-live="polite">
+                <p id="prijavljenBesedilo"></p>
+                <p class="prijava-pravila">Čez nekaj trenutkov te preusmerimo naprej.</p>
+                <div class="racun-tabla-gumbi">
+                  <a id="prijavljenNaprej" class="btn btn-primary" href="/">Nadaljuj</a>
+                </div>
+              </section>
             </div>
 
             <aside class="racun-tabla-stran" aria-label="Kaj dobiš z računom">
@@ -181,6 +189,43 @@
         ponovno.disabled = false;
       });
 
+      // Vrni se samo na stran na tej domeni
+      // (tudi "/\\tuja.si" brskalnik razume kot "//tuja.si", zato preverimo končni naslov)
+      function ciljNaprej() {
+        const naprej = new URLSearchParams(location.search).get("naprej");
+        try {
+          const url = new URL(naprej ?? "/", location.origin);
+          if (naprej?.startsWith("/") && url.origin === location.origin) return url.pathname + url.search + url.hash;
+        } catch {}
+        return "/";
+      }
+
+      // Uporabnik je že prijavljen (odprl je registracijo/prijavo ali se znova registriral
+      // z obstoječim računom): pokažemo obvestilo in ga čez nekaj trenutkov preusmerimo naprej.
+      function pokaziPrijavljen(u, ravnoPrijavljen) {
+        const ime = [u?.ime, u?.priimek].filter(Boolean).join(" ");
+        const besedilo = document.getElementById("prijavljenBesedilo");
+        besedilo.textContent = "";
+        if (ravnoPrijavljen) {
+          besedilo.append("Ta račun že obstaja, zato smo te kar prijavili");
+          if (ime) besedilo.append(" kot ", Object.assign(document.createElement("strong"), { textContent: ime }));
+          besedilo.append(".");
+        } else {
+          besedilo.append("Že si prijavljen(a)");
+          if (ime) besedilo.append(" kot ", Object.assign(document.createElement("strong"), { textContent: ime }));
+          besedilo.append(". Novega računa ne potrebuješ.");
+        }
+        const cilj = ciljNaprej();
+        document.getElementById("prijavljenNaprej").href = cilj;
+        form.hidden = true;
+        document.getElementById("poslano").hidden = true;
+        document.getElementById("prijavljen").hidden = false;
+        document.getElementById("naslov").textContent = "Že si prijavljen(a)";
+        document.getElementById("nadnaslov").textContent = "Račun";
+        document.getElementById("podnaslov").hidden = true;
+        setTimeout(() => (location.href = cilj), 3000);
+      }
+
       function napakaObrazca(p) {
         if (!p.ime.trim() || !p.priimek.trim()) return "Vpiši ime in priimek.";
         if (!p.email.trim()) return "Vpiši e-naslov.";
@@ -216,6 +261,10 @@
         gumb.disabled = false;
         if (res?.ok && registracija) {
           const telo = await res.json().catch(() => null);
+          if (telo?.zePrijavljen) {
+            pokaziPrijavljen(telo, true);
+            return;
+          }
           pokaziPoslano(podatki.email.trim());
           if (telo?.poslano === false) {
             const el = document.getElementById("poslanoSporocilo");
@@ -225,23 +274,29 @@
           return;
         }
         if (res?.ok) {
-          // Vrni se samo na stran na tej domeni
-          // (tudi "/\\tuja.si" brskalnik razume kot "//tuja.si", zato preverimo končni naslov)
-          const naprej = new URLSearchParams(location.search).get("naprej");
-          let cilj = "/";
-          try {
-            const url = new URL(naprej ?? "/", location.origin);
-            if (naprej?.startsWith("/") && url.origin === location.origin) cilj = url.pathname + url.search + url.hash;
-          } catch {}
-          location.href = cilj;
+          location.href = ciljNaprej();
           return;
         }
         const napaka = await res?.json().catch(() => null);
+        if (napaka?.obstaja && registracija) {
+          // Račun že obstaja, geslo pa se ne ujema: preklopimo na prijavo, e-naslov ostane vpisan
+          registracija = false;
+          history.replaceState(null, "", location.pathname + location.search);
+          nastaviNacin();
+          form.geslo.value = "";
+          form.geslo.focus();
+        }
         sporocilo.textContent = napaka?.message || "Povezava s strežnikom ni uspela.";
         ponovno.hidden = !napaka?.potrditev;
       });
 
       nastaviNacin();
+
+      // Prijavljen uporabnik na tej strani nima kaj početi
+      fetch("/api/jaz")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((u) => u && pokaziPrijavljen(u, false))
+        .catch(() => {});
     })();
   </script>
 </body>

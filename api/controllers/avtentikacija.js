@@ -47,7 +47,8 @@ async function posljiNovoPotrditev(req, uporabnik) {
 // POST /api/registracija  { ime, priimek, starost?, email, geslo }
 // Račun se ustvari nepotrjen; prijava je mogoča šele po kliku na povezavo v e-pošti.
 // Če nepotrjen račun s tem e-naslovom že obstaja, se podatki in geslo prepišejo in
-// pošlje se nova povezava (npr. ko prva e-pošta ni prišla).
+// pošlje se nova povezava (npr. ko prva e-pošta ni prišla). Če potrjen račun že obstaja in se
+// geslo ujema, se uporabnik prijavi (200, zePrijavljen: true), sicer dobi 409 (obstaja: true).
 const registracija = async (req, res) => {
   const { ime, priimek, starost, email, geslo } = req.body ?? {};
   if ([ime, priimek, email].some((v) => typeof v !== "string" || !v.trim()))
@@ -62,9 +63,20 @@ const registracija = async (req, res) => {
       return res.status(400).json({ message: "Starost ni veljavna." });
   }
 
-  const obstojec = await Uporabnik.findOne({ email: email.toLowerCase().trim() });
-  if (obstojec && obstojec.emailPotrjen !== false)
-    return res.status(409).json({ message: "Uporabnik s tem e-naslovom že obstaja." });
+  const obstojec = await Uporabnik.findOne({ email: email.toLowerCase().trim() }).select("+gesloHash");
+  if (obstojec && obstojec.emailPotrjen !== false) {
+    // Potrjen račun že obstaja: če se geslo ujema, uporabnika kar prijavimo (namesto napake),
+    // sicer ga le napotimo na prijavo. Podatkov računa ne spreminjamo.
+    if (!(await obstojec.preveriGeslo(geslo)))
+      return res.status(409).json({
+        message: "Račun s tem e-naslovom že obstaja. Prijavi se z njim.",
+        obstaja: true,
+      });
+    if (obstojec.blokiran) return res.status(403).json({ message: BLOKIRAN, blokiran: true });
+    nastaviPrijavo(res, obstojec);
+    zabeleziDogodek(req, "prijava", obstojec);
+    return res.status(200).json({ ...obstojec.toJSON(), zePrijavljen: true });
+  }
   const uporabnik = obstojec ?? new Uporabnik({ email, emailPotrjen: false });
   Object.assign(uporabnik, { ime, priimek, starost: leta });
   await uporabnik.nastaviGeslo(geslo);

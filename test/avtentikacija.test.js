@@ -141,7 +141,19 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   assert.match(potrditev.headers.get("set-cookie"), /HttpOnly/i);
   assert.equal((await (await get("/jaz", piskotekIz(potrditev))).json()).priimek, "Novak");
 
-  assert.equal((await post("/registracija", { ime: "Ana", priimek: "Novak", email: "ana@primer.si", geslo })).status, 409);
+  // Ponovna registracija potrjenega računa: z drugim geslom 409 (brez prijave in brez sprememb),
+  // z istim geslom pa se uporabnik kar prijavi
+  const drugoGeslo = await post("/registracija", { ime: "Mojca", priimek: "Kos", email: "ana@primer.si", geslo: "Drugo1234" });
+  assert.equal(drugoGeslo.status, 409);
+  assert.equal((await drugoGeslo.json()).obstaja, true);
+  assert.equal(drugoGeslo.headers.get("set-cookie"), null);
+  const znova = await post("/registracija", { ime: "Mojca", priimek: "Kos", email: "Ana@primer.si", geslo });
+  assert.equal(znova.status, 200);
+  const znovaTelo = await znova.json();
+  assert.equal(znovaTelo.zePrijavljen, true);
+  assert.equal(znovaTelo.ime, "Ana", "podatki obstoječega računa ostanejo");
+  assert.equal(znovaTelo.gesloHash, undefined);
+  assert.equal((await (await get("/jaz", piskotekIz(znova))).json()).ime, "Ana");
   const prijava = await post("/prijava", { email: "ana@primer.si", geslo });
   assert.equal(prijava.status, 200);
   const piskotek = piskotekIz(prijava);
