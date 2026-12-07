@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statika in trdnost — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Statika in trdnost za poklicno maturo iz strojništva: Sile, momenti, ravnotežje, napetosti: nateg, tlak, strig, upogib, torzija, varnost.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Strojništvo · Snov · 4.2</span>
+          <h1>Statika in trdnost</h1>
+          <p>Preden del dimenzioniramo, izračunamo sile in napetosti v njem. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>sestavlja sile in računa reakcije v podporah z ravnotežnimi enačbami,</li>
+              <li>izračuna napetosti pri osnovnih obremenitvah in jih primerja z dopustnimi,</li>
+              <li>pozna Hookov zakon in diagram napetost–raztezek.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> izpitna pola 2 (računske naloge). Dovoljena sta žepno računalo in strojniški priročnik.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Ravnotežje sil</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Napetosti</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 1</span>
+            <h2>Ravnotežje sil</h2>
+            <p>Reakcije podpor.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Ravnotežje:</strong> ΣF_x = 0, ΣF_y = 0, ΣM = 0. <strong>Moment:</strong> M = F · r (r = pravokotna ročica).</div>
+            <p>Nosilec na dveh podporah: z momentno enačbo okoli ene podpore izračunaš reakcijo v drugi, nato iz ΣF_y še prvo.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Reakcije nosilca</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nosilec dolžine 4 m na podporah A in B, sila 6 kN na razdalji 1 m od A. Reakciji?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »reakcije«, »nosilec«.</p><ul class="kljucne"><li>„ravnotežje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Momenti okoli A.</p><div class="na-nalogi"><p>F_B · 4 − 6 · 1 = 0 → F_B = 1,5 kN.</p></div></li>
+              <li><p class="korak">Vsota sil.</p><div class="na-nalogi"><p>F_A = 6 − 1,5 = 4,5 kN.</p></div></li>
+              <li><p class="korak">Preveri z momenti okoli B.</p><div class="na-nalogi"><p>4,5 · 4 = 6 · 3 ✓.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2 · 2</span>
+            <h2>Napetosti</h2>
+            <p>σ, τ, dopustna napetost.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Obremenitev</th><th>Napetost</th><th>Opomba</th></tr></thead>
+                <tbody>
+                  <tr><td>nateg / tlak</td><td>σ = F/A</td><td></td></tr>
+                  <tr><td>strig</td><td>τ = F/A</td><td>zatiči, kovice (paziti na število strižnih ploskev)</td></tr>
+                  <tr><td>upogib</td><td>σ = M_u/W, W_krog = πd³/32</td><td></td></tr>
+                  <tr><td>torzija</td><td>τ = M_t/W_p, W_p = πd³/16</td><td>gredi</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Hookov zakon</strong>: σ = E · ε (jeklo E ≈ 210 000 N/mm²). Iz natezne preizkušnje: meja tečenja R_e, natezna trdnost R_m. <strong>Dopustna napetost</strong> σ_dop = R_e/ν (ν = varnost).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Premer natezne palice</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Palica iz S235 (R_e = 235 N/mm²), sila 40 kN, varnost 2. Najmanjši premer?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »dimenzioniraj«, »premer«.</p><ul class="kljucne"><li>„nateg“</li><li>„dimenzioniranje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Dopustna napetost.</p><div class="na-nalogi"><p>σ_dop = 235/2 = 117,5 N/mm².</p></div></li>
+              <li><p class="korak">Potrebna površina.</p><div class="na-nalogi"><p>A = 40 000/117,5 = 340 mm².</p></div></li>
+              <li><p class="korak">Premer.</p><div class="na-nalogi"><p>d = √(4A/π) = 20,8 mm → izberi 22 mm.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Reakcije nosilca</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Premer natezne palice</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Momente računaš brez pravokotne ročice.</li>
+              <li>Mešaš enote (N/mm² = MPa).</li>
+              <li>Upogibni odpornostni moment kroga W = πd³/32 zamenjaš s polarnim (πd³/16).</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

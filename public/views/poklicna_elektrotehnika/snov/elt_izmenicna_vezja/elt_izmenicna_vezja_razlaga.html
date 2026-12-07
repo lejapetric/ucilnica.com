@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izmenična vezja — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Izmenična vezja za poklicno maturo iz elektrotehnike: Sinusna veličina, kazalci, R, L, C v izmeničnem vezju, impedanca, moči, kompenzacija, resonanca.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Elektrotehnika · Snov · 4.3</span>
+          <h1>Izmenična vezja</h1>
+          <p>Izmenični tok je osnova energetike; računamo s kazalci in impedanco. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>opiše sinusno veličino (amplituda, efektivna vrednost, frekvenca, faza),</li>
+              <li>izračuna reaktance, impedanco in tok v RL, RC in RLC vezju,</li>
+              <li>izračuna delovno, jalovo in navidezno moč, faktor moči, kompenzacijo in resonančno frekvenco.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole: strukturirane računske naloge s kazalčnim diagramom. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Sinusne veličine in impedanca</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Moči in kompenzacija</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 1</span>
+            <h2>Sinusne veličine in impedanca</h2>
+            <p>Kazalci, X_L, X_C, Z.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>u = Û sin(ωt + φ), ω = 2πf. <strong>Efektivna vrednost</strong>: U = Û/√2 (omrežje 230 V, Û ≈ 325 V, 50 Hz).</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Element</th><th>Reaktanca</th><th>Fazni zamik toka</th></tr></thead>
+                <tbody>
+                  <tr><td>upor R</td><td>R</td><td>tok v fazi z napetostjo</td></tr>
+                  <tr><td>tuljava L</td><td>X_L = ωL</td><td>tok zaostaja za 90°</td></tr>
+                  <tr><td>kondenzator C</td><td>X_C = 1/(ωC)</td><td>tok prehiteva za 90°</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pazi"><strong>Zaporedno RLC:</strong> Z = √(R² + (X_L − X_C)²), I = U/Z, tg φ = (X_L − X_C)/R.</div>
+            <p><strong>Resonanca</strong>: X_L = X_C, f₀ = 1/(2π√(LC)); zaporedno: Z = R najmanjša, tok največji.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Zaporedno RL vezje</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>R = 30 Ω in L = 127 mH zaporedno na 230 V, 50 Hz. Izračunaj X_L, Z, I in φ.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »impedanca«, »fazni kot«.</p><ul class="kljucne"><li>„impedanca“</li><li>„RL“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Reaktanca.</p><div class="na-nalogi"><p>X_L = 2π · 50 · 0,127 ≈ 40 Ω.</p></div></li>
+              <li><p class="korak">Impedanca.</p><div class="na-nalogi"><p>Z = √(30² + 40²) = 50 Ω.</p></div></li>
+              <li><p class="korak">Tok.</p><div class="na-nalogi"><p>I = 230/50 = 4,6 A.</p></div></li>
+              <li><p class="korak">Fazni kot.</p><div class="na-nalogi"><p>tg φ = 40/30 → φ ≈ 53°, cos φ = 0,6.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3 · 2</span>
+            <h2>Moči in kompenzacija</h2>
+            <p>P, Q, S, cos φ, trifazni sistem.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>P = U I cos φ</strong> [W], <strong>Q = U I sin φ</strong> [var], <strong>S = U I</strong> [VA], S² = P² + Q².</div>
+            <p><strong>Kompenzacija</strong>: induktivnim bremenom (motorji) vzporedno dodamo kondenzatorje, da zmanjšamo jalovo moč in tok iz omrežja: Q_C = P (tg φ₁ − tg φ₂), C = Q_C/(ωU²).</p>
+            <p><strong>Trifazni sistem</strong>: medfazna napetost 400 V = √3 · 230 V. Vezava zvezda (Y) ali trikot (Δ); moč P = √3 U_m I cos φ.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Kompenzacija jalove moči</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Motor P = 2 kW, cos φ₁ = 0,6 na 230 V, 50 Hz. Kolikšen kondenzator dvigne cos φ na 0,95?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »kompenzacija«, »faktor moči«.</p><ul class="kljucne"><li>„kompenzacija“</li><li>„cos φ“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Kota.</p><div class="na-nalogi"><p>tg φ₁ = 1,333; tg φ₂ = 0,329.</p></div></li>
+              <li><p class="korak">Potrebna jalova moč.</p><div class="na-nalogi"><p>Q_C = 2000 · (1,333 − 0,329) ≈ 2008 var.</p></div></li>
+              <li><p class="korak">Kapacitivnost.</p><div class="na-nalogi"><p>C = 2008/(314 · 230²) ≈ 121 µF.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Zaporedno RL vezje</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Kompenzacija jalove moči</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Upore in reaktance seštevaš aritmetično namesto geometrično.</li>
+              <li>Uporabljaš temensko namesto efektivne vrednosti.</li>
+              <li>Pri kompenzaciji pozabiš, da se delovna moč ne spremeni.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 
 export const PREDMETI = ["matematika", "fizika", "anglescina", "slovenscina"];
 export const PAKETI = ["brezplacno", "osnovni", "premium"];
-export const PAKET_OSNOVNI = ["matematika", "anglescina", "slovenscina", "poklicna_matematika", "poklicna_slovenscina"];
+export const PAKET_OSNOVNI = ["matematika", "anglescina", "slovenscina", "poklicna_matematika", "poklicna_slovenscina", "poklicna_italijanscina", "poklicna_madzarscina", "poklicna_anglescina"];
 
 function paketVeljaven(uporabnik, zdaj) {
   return !uporabnik.paketVelja || new Date(uporabnik.paketVelja) >= zdaj;
@@ -29,17 +29,16 @@ const jeResena = (pola) => (pola.naloge ?? []).some((n) => n.razlaga);
 const ROK_RED = { predmaturitetni: -1, spomladanski: 0, jesenski: 1, zimski: 2 };
 const vrstniRed = (pola) => pola.leto * 10 + (ROK_RED[pola.rok] ?? 0);
 
-// Id-ji rešenih pol, ki so javne: najnovejši rešeni rok za vsak predmet + raven
-// (vse izpitne pole tega roka, npr. pola 1 in pola 2)
+// Id-ji rešenih pol, ki so javne: najnovejši rešeni rok za vsak predmet + raven + vrsto
+// (uradne in vadbene posebej; vse izpitne pole tega roka, npr. pola 1 in pola 2)
+const kljucPole = (p) => `${p.predmet}|${p.raven}|${p.vrsta ?? "vadbena"}`;
 export function javneResenePole(pole) {
   const najnovejse = new Map();
   for (const pola of pole.filter(jeResena)) {
-    const kljuc = `${pola.predmet}|${pola.raven}`;
+    const kljuc = kljucPole(pola);
     najnovejse.set(kljuc, Math.max(najnovejse.get(kljuc) ?? -Infinity, vrstniRed(pola)));
   }
-  return new Set(
-    pole.filter((p) => jeResena(p) && vrstniRed(p) === najnovejse.get(`${p.predmet}|${p.raven}`)).map((p) => p.id)
-  );
+  return new Set(pole.filter((p) => jeResena(p) && vrstniRed(p) === najnovejse.get(kljucPole(p))).map((p) => p.id));
 }
 
 // Ali je zaklep plačljivih rešitev vklopljen? Bere se ob vsakem klicu, da ga

@@ -1734,6 +1734,14 @@ mjx-container[display="true"] {
     font-weight: 600;
 }
 
+/* opis slike iz uradne pole RIC, ki je ne objavljamo */
+.mn-opis-slike {
+    border-left: 3px solid var(--border, currentColor);
+    padding: 0.4rem 0.8rem;
+    margin: var(--space-2) 0 var(--space-3);
+    opacity: 0.9;
+}
+
 @media print {
     .mn-snov { display: none; }
 }
@@ -2118,6 +2126,332 @@ input.mn-vnos {
 
 [data-theme="dark"] .delo-podatki { background: rgba(129, 140, 248, 0.1); }
 
+/* ------------------------------------------------------------
+   PESEM Z RAZČLEMBO OB STRANI: celotna pesem na sredini (kitice ena pod
+   drugo), razlaga 1. kitice desno, 2. levo, 3. desno … poravnana s svojo
+   kitico (components/pesem.js). Na ozkem zaslonu se razlaga odpre pod
+   kitico ob kliku. Brez JS so razlage pod kiticami.
+   <div class="pesem pesem--os">
+     <h4 class="pesem-naslov">…</h4> <p class="pesem-avtor">…</p>
+     <div class="pesem-obseg"><strong>Kaj se obravnava</strong><p>…</p></div>
+     <div class="pesem-telo">
+       <div class="kitica" data-k="1">
+         <p class="kitica-besedilo">… <mark class="kljuc" data-n="1">…</mark> …</p>
+         <div class="kitica-razclemba">
+           <p class="kitica-st">1. kitica <span>v. 1–8</span></p> <p>…</p>
+           <ol class="kljuci"><li data-n="1"><b>…</b> razlaga</li></ol>
+         </div>
+       </div>
+     </div>
+   </div>
+   ------------------------------------------------------------ */
+.pesem--os {
+    --os-barva: var(--g1, var(--primary));
+    --os-poudarek: var(--g4, #D97706);
+    border: none;
+    background: none;
+    overflow: visible;
+}
+
+.pesem--os .pesem-naslov {
+    text-align: center;
+    background: none;
+    border: none;
+    font-size: 1.35rem;
+    padding: 0 0 var(--space-1);
+}
+
+.pesem-avtor {
+    margin: 0 0 var(--space-4);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.pesem-obseg {
+    max-width: 40rem;
+    margin: 0 auto var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.pesem-obseg > strong:first-child {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.pesem-obseg p { margin: 0; }
+
+/* ---------- široki zaslon (.pesem--strani, components/pesem.js):
+   pesem levo, ostane na mestu; razlage desno; kitica, katere razlago
+   bereš, je poudarjena ---------- */
+.pesem-telo { counter-reset: kitica; }
+
+.pesem--strani .pesem-telo {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: var(--space-6, 32px);
+    align-items: start;
+}
+
+.pesem--os .pesem-besedilo {
+    padding: var(--space-5) var(--space-5) var(--space-5) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+.pesem--strani .pesem-besedilo {
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.pesem--os .kitica {
+    counter-increment: kitica;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.pesem--os .kitica + .kitica { margin-top: 1.1em; }
+
+.pesem--os .kitica-besedilo {
+    position: relative;
+    margin: 0;
+    padding: 6px 12px 6px 2.1rem;
+    border-radius: 8px;
+    font-size: 1.04rem;
+    line-height: 1.75;
+    transition: background-color 0.25s, box-shadow 0.25s;
+}
+
+/* številka kitice na robu */
+.pesem--os .kitica-besedilo::before {
+    content: counter(kitica);
+    position: absolute;
+    left: 6px;
+    top: 9px;
+    width: 1.25rem;
+    height: 1.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font: 700 0.7rem/1 var(--font-display, sans-serif);
+    color: var(--text-muted);
+    border: 1.5px solid var(--border-color);
+    transition: all 0.25s;
+}
+
+.pesem--strani .kitica-besedilo { cursor: pointer; }
+
+.pesem--os .kitica.je-aktivna .kitica-besedilo,
+.pesem--os .kitica-besedilo.je-aktivna {
+    background: color-mix(in srgb, var(--os-barva) 7%, transparent);
+    box-shadow: inset 3px 0 0 var(--os-barva);
+}
+
+.pesem--os .kitica.je-aktivna .kitica-besedilo::before,
+.pesem--os .kitica-besedilo.je-aktivna::before {
+    color: #fff;
+    background: var(--os-barva);
+    border-color: var(--os-barva);
+}
+
+.pesem-razlage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.pesem--os .kitica-razclemba {
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    white-space: normal;
+    scroll-margin-top: 100px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.pesem--strani .kitica-razclemba.je-aktivna {
+    border-color: color-mix(in srgb, var(--os-barva) 55%, var(--border-color));
+    box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--os-barva) 60%, transparent);
+}
+
+/* ---------- ozki zaslon (.pesem--spust): razlaga se odpre pod kitico ---------- */
+.kitica-gumb { display: none; }
+
+.pesem--spust .kitica-gumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 6px 0 0;
+    padding: 9px 12px 9px 14px;
+    border: 1px solid color-mix(in srgb, var(--os-barva) 25%, var(--border-color));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--os-barva) 5%, var(--bg-card));
+    color: var(--os-barva);
+    font: 600 0.88rem/1.3 var(--font-body, sans-serif);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s, border-radius 0.2s;
+}
+
+.kitica-gumb-st {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.kitica-gumb-puscica {
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.25s;
+}
+
+.pesem--spust .je-odprta > .kitica-gumb {
+    border-radius: 10px 10px 0 0;
+    border-bottom-color: transparent;
+    background: color-mix(in srgb, var(--os-barva) 9%, var(--bg-card));
+}
+
+.je-odprta > .kitica-gumb .kitica-gumb-puscica { transform: translateY(2px) rotate(-135deg); }
+
+/* odpiranje z animacijo višine */
+.pesem--spust .kitica-razclemba-ovoj {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+
+.pesem--spust .je-odprta > .kitica-razclemba-ovoj { grid-template-rows: 1fr; }
+
+.pesem--spust .kitica-razclemba-ovoj > .kitica-razclemba {
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    border-color: color-mix(in srgb, var(--os-barva) 25%, var(--border-color));
+    background: color-mix(in srgb, var(--os-barva) 4%, var(--bg-card));
+    visibility: hidden;
+    transition: padding 0.3s ease, visibility 0.3s;
+}
+
+.pesem--spust .je-odprta > .kitica-razclemba-ovoj > .kitica-razclemba {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-4);
+    visibility: visible;
+}
+
+.pesem--spust .kitica-razclemba .kitica-st { display: none; }
+.pesem--spust .kitica-razclemba .kljuci:first-child,
+.pesem--spust .kitica-razclemba p:nth-child(2) + .kljuci { margin-top: var(--space-2); }
+.pesem--spust .pesem-besedilo { padding: var(--space-4) var(--space-2); }
+.pesem--spust .kitica-besedilo { font-size: 0.97rem; padding-left: 1.85rem; padding-right: 4px; }
+.pesem--spust .kitica + .kitica { margin-top: var(--space-4); }
+
+.kitica-st {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--os-barva) !important;
+}
+
+.kitica-st span {
+    margin-left: var(--space-2);
+    font-family: var(--font-body, inherit);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* označeni pomembni deli in njihove razlage */
+mark.kljuc {
+    background: color-mix(in srgb, var(--os-poudarek) 22%, transparent);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+mark.kljuc::after,
+.pesem--os .kljuci li::before {
+    content: attr(data-n);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--os-poudarek);
+    color: #fff;
+    font: 700 0.64rem/1 var(--font-body, sans-serif);
+}
+
+mark.kljuc::after {
+    margin-left: 2px;
+    vertical-align: super;
+}
+
+.pesem--os .kljuci {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: var(--space-2) 0 0;
+    border-top: 1px dashed var(--border-color);
+}
+
+.pesem--os .kljuci li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: var(--space-2);
+}
+
+.pesem--os .kljuci li:last-child { margin-bottom: 0; }
+
+.pesem--os .kljuci li::before {
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+}
+
+.kljuci b {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.pesem--os .pesem-vir {
+    text-align: center;
+    background: none;
+    border: none;
+    margin-top: var(--space-3);
+}
+
+[data-theme="dark"] .pesem-obseg { background: rgba(129, 140, 248, 0.1); }
+[data-theme="dark"] mark.kljuc::after,
+[data-theme="dark"] .kljuci li::before { color: #1E2430; }
+
 /* ============================================================
    TEMNI NAČIN (spremenljivke so v style.css)
    ============================================================ */
@@ -2189,51 +2523,7 @@ input.mn-vnos {
 [data-theme="dark"] .slika .s-voda { fill: #1E3A5F; stroke: #60A5FA; }
 [data-theme="dark"] .slika .s-stolpec { fill: #1E40AF; stroke: #60A5FA; }
 
-/* Barve, zapisane neposredno v SVG na straneh */
-[data-theme="dark"] .view svg [fill="#171A2E"] { fill: #D5D9E8; }
-[data-theme="dark"] .view svg [style*="fill:#171A2E"] { fill: #D5D9E8 !important; }
-[data-theme="dark"] .view svg [stroke="#171A2E"] { stroke: #D5D9E8; }
-[data-theme="dark"] .view svg [style*="stroke:#171A2E"] { stroke: #D5D9E8 !important; }
-[data-theme="dark"] .view svg [fill="#5B6178"] { fill: #A9AFC6; }
-[data-theme="dark"] .view svg [style*="fill:#5B6178"] { fill: #A9AFC6 !important; }
-[data-theme="dark"] .view svg [stroke="#5B6178"] { stroke: #A9AFC6; }
-[data-theme="dark"] .view svg [style*="stroke:#5B6178"] { stroke: #A9AFC6 !important; }
-[data-theme="dark"] .view svg [fill="#DC2626"] { fill: #F87171; }
-[data-theme="dark"] .view svg [style*="fill:#DC2626"] { fill: #F87171 !important; }
-[data-theme="dark"] .view svg [stroke="#DC2626"] { stroke: #F87171; }
-[data-theme="dark"] .view svg [style*="stroke:#DC2626"] { stroke: #F87171 !important; }
-[data-theme="dark"] .view svg [fill="#4F46E5"] { fill: #818CF8; }
-[data-theme="dark"] .view svg [style*="fill:#4F46E5"] { fill: #818CF8 !important; }
-[data-theme="dark"] .view svg [stroke="#4F46E5"] { stroke: #818CF8; }
-[data-theme="dark"] .view svg [style*="stroke:#4F46E5"] { stroke: #818CF8 !important; }
-[data-theme="dark"] .view svg [fill="#D97706"] { fill: #FBBF24; }
-[data-theme="dark"] .view svg [style*="fill:#D97706"] { fill: #FBBF24 !important; }
-[data-theme="dark"] .view svg [stroke="#D97706"] { stroke: #FBBF24; }
-[data-theme="dark"] .view svg [style*="stroke:#D97706"] { stroke: #FBBF24 !important; }
-[data-theme="dark"] .view svg [fill="#16A34A"] { fill: #4ADE80; }
-[data-theme="dark"] .view svg [style*="fill:#16A34A"] { fill: #4ADE80 !important; }
-[data-theme="dark"] .view svg [stroke="#16A34A"] { stroke: #4ADE80; }
-[data-theme="dark"] .view svg [style*="stroke:#16A34A"] { stroke: #4ADE80 !important; }
-[data-theme="dark"] .view svg [fill="#B45309"] { fill: #FBBF24; }
-[data-theme="dark"] .view svg [style*="fill:#B45309"] { fill: #FBBF24 !important; }
-[data-theme="dark"] .view svg [stroke="#B45309"] { stroke: #FBBF24; }
-[data-theme="dark"] .view svg [style*="stroke:#B45309"] { stroke: #FBBF24 !important; }
-[data-theme="dark"] .view svg [fill="#94A0B8"] { fill: #6B7390; }
-[data-theme="dark"] .view svg [style*="fill:#94A0B8"] { fill: #6B7390 !important; }
-[data-theme="dark"] .view svg [stroke="#94A0B8"] { stroke: #6B7390; }
-[data-theme="dark"] .view svg [style*="stroke:#94A0B8"] { stroke: #6B7390 !important; }
-[data-theme="dark"] .view svg [fill="#C7CBF5"] { fill: #3B4170; }
-[data-theme="dark"] .view svg [style*="fill:#C7CBF5"] { fill: #3B4170 !important; }
-[data-theme="dark"] .view svg [stroke="#C7CBF5"] { stroke: #3B4170; }
-[data-theme="dark"] .view svg [style*="stroke:#C7CBF5"] { stroke: #3B4170 !important; }
-[data-theme="dark"] .view svg [fill="#C9CDE0"] { fill: #3A4058; }
-[data-theme="dark"] .view svg [style*="fill:#C9CDE0"] { fill: #3A4058 !important; }
-[data-theme="dark"] .view svg [stroke="#C9CDE0"] { stroke: #3A4058; }
-[data-theme="dark"] .view svg [style*="stroke:#C9CDE0"] { stroke: #3A4058 !important; }
-[data-theme="dark"] .view svg [fill="#FFFFFF"] { fill: #13172A; }
-[data-theme="dark"] .view svg [style*="fill:#FFFFFF"] { fill: #13172A !important; }
-[data-theme="dark"] .view svg [stroke="#FFFFFF"] { stroke: #13172A; }
-[data-theme="dark"] .view svg [style*="stroke:#FFFFFF"] { stroke: #13172A !important; }
+/* Barve, zapisane neposredno v SVG, preslika predmeti/osnova.css v barve teme (--g-*). */
 
 /* ---------- Programska koda in značke (informatika) ---------- */
 pre.koda {
@@ -2531,6 +2821,22 @@ pre.koda code {
     --crnilo: #1D3C9E;
     --kom: #7A7F87;
     margin-top: var(--space-5);
+}
+
+/* Risbe na listu: vedno barve svetlega načina, ker je list bel papir */
+.pola-list {
+    --primary: #1F3FBF;
+    --g-bg: #FFFFFF;
+    --g-grid: #E9EAEC;
+    --g-axis: #6B7078;
+    --g-line: #16181B;
+    --g-pom: #9AA0A8;
+    --g1: #1F3FBF;
+    --g2: #D2382B;
+    --g3: #12805C;
+    --g4: #C27803;
+    --g5: #0E7FA8;
+    --g6: #7A4FC9;
 }
 
 .pola-vrh {
@@ -3817,6 +4123,11 @@ details.matura-pola[open] .matura-pola-puscica {
     .sklop-video { padding: 0; }
 }
 
+/* rešitve delovnega zvezka: odgovori v obliki besedila (slovenščina) */
+.zv-rezultati--besedilo { display: block; }
+.zv-rezultati--besedilo > li { margin: 0 0 .4rem; line-height: 1.55; }
+.zv-rezultati--besedilo .tabela-wrap { margin-top: .35rem; }
+
 /* video razlaga rešitve maturitetne naloge */
 .video-resitve { padding: 0; margin: 8px 0 14px; }
 @media print {
@@ -3843,3 +4154,151 @@ details.matura-pola[open] .matura-pola-puscica {
 .zv-tabela th { background: var(--bg-soft, rgba(0,0,0,.04)); font-weight: 600; }
 .zv-tabela td:last-child { text-align: left; }
 .zv-tabela mjx-container { max-width: none !important; overflow: visible !important; }
+
+/* ============================================================
+   PISNE NALOGE NA MATURI (slovenščina, angleščina):
+   kontrolni seznam, vodnik, zgledno besedilo, razlaga »Zakaj je tako«
+   ============================================================ */
+.pis-seznam,
+.pis-vodnik,
+.pis-primer,
+.mn-zakaj {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text, inherit);
+}
+.pis-seznam h5,
+.pis-vodnik h5,
+.pis-primer h5,
+.mn-zakaj h5 { margin: 4px 0 6px; font-size: 1rem; }
+.pis-seznam p,
+.mn-zakaj p { margin: 0 0 8px; }
+.pis-seznam ol,
+.pis-vodnik ul,
+.mn-zakaj ul { margin: 0 0 8px; padding-left: 1.4rem; }
+.pis-seznam li,
+.pis-vodnik li { margin: 0 0 4px; }
+.pis-seznam li::marker { font-weight: 700; }
+.pis-vodnik > summary { cursor: pointer; font-weight: 700; }
+.pis-vodnik[open] > summary { margin-bottom: 6px; }
+.pis-podnaslov { margin: 18px 0 4px; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; }
+.mn-zakaj { border-left: 4px solid var(--crnilo, #1D3C9E); }
+
+/* Zgledno besedilo: kot čistopis na listu */
+.pis-primer {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.7;
+    background: color-mix(in srgb, currentColor 3%, transparent);
+}
+.pis-primer h5 { font-family: Arial, Helvetica, sans-serif; }
+.pis-primer p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
+.pis-primer-naslov { margin: 6px 0 10px; font-size: 1.05rem; text-align: center; text-transform: none; }
+.pis-primer-glava { margin: 0 0 14px; }
+.pis-primer-konec { margin: 10px 0 8px; }
+.pis-primer-opomba {
+    margin-top: 10px !important;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--kom, #7A7F87);
+    text-align: left !important;
+}
+@media print {
+    .pis-vodnik:not([open]) { display: none; }
+    .pis-seznam, .pis-vodnik, .pis-primer, .mn-zakaj { break-inside: auto; }
+}
+
+/* ============================================================
+   KAZALO POL (stran Maturitetne pole): oblika kot kazalo snovi
+   (.stran-kazalo), z roki, polami in nalogami
+   ============================================================ */
+.matura-pole-vrh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.matura-pole-vrh .matura-ravni,
+.matura-pole-vrh .matura-orodja {
+    margin: 0;
+}
+
+.matura-pole-vrh .matura-orodja {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.matura-pole-vrh .matura-orodja-skupina:empty {
+    display: none;
+}
+
+.pola-kazalo-kje {
+    margin: 0 0 var(--space-3);
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.pola-kazalo-rok {
+    margin: var(--space-3) 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.stran-kazalo a.pola-kazalo-ime {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.pola-kazalo-pola.trenutna > a.pola-kazalo-ime {
+    color: var(--primary);
+}
+
+.stran-kazalo a small,
+.stran-kazalo a.pola-kazalo-ime small {
+    margin-left: auto;
+    font-weight: 400;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.stran-kazalo .pola-kazalo-pola .stran-kazalo-nivo2 a {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.pola-kazalo-pola.odprta > .stran-kazalo-nivo2 {
+    display: block;
+}
+
+.pola-kazalo-del {
+    padding: 8px 10px 2px var(--space-3);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.pola-kazalo-ikona {
+    font-size: 16px;
+    line-height: 1;
+}

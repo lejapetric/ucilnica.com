@@ -1,0 +1,250 @@
+# Angleščina, jesenski rok 2016, 2. izvedba (M162-241-2-1/2/3 osnovna, M162-242-2-1/2/3 višja raven). Naloge RIC,
+# rešitve po navodilih za ocenjevanje M162-241-2-4; razlage so naše. Izhodiščnih besedil in posnetkov ne objavljamo.
+LETO, ROK, IZVEDBA = 2016, "jesenski", 2
+DATUM = "torek, 30. avgust 2016"
+RIC = {
+    "OR": {1: "https://www.ric.si/mma/m162-241-2-1/2017040714243827/?m=1491567838", 2: "https://www.ric.si/mma/m162-241-2-2/2017040714243964/?m=1491567838", 3: "https://www.ric.si/mma/m162-241-2-3/2017040714244034/?m=1491567839"},
+    "VR": {1: "https://www.ric.si/mma/m162-242-2-1/2017040714244585/?m=1491567844", 2: "https://www.ric.si/mma/m162-242-2-2/2017040714244791/?m=1491567846", 3: "https://www.ric.si/mma/m162-242-2-3/2017040714244766/?m=1491567846"},
+    "ocenjevanje": "https://www.ric.si/mma/m162-241-2-4/2017040714244122/?m=1491567840",
+}
+TOCKE = {("OR", 1): 47, ("OR", 2): 16, ("OR", 3): 40, ("VR", 1): 49, ("VR", 2): 16, ("VR", 3): 45}
+
+VIRI = {
+    "Puma vs Adidas: Return of the battle of the boots": ("Adapted from an article in The Independent, 26 April 2006, by Ruth Elkins",
+        "Članek o mestu Herzogenaurach, kjer sta brata Dassler ustanovila Adidas in Pumo."),
+    "From the steppe to central Spain, Europe echoes to the howl of the wolf": ("Adapted from an article in The Guardian, 4 January 2014, by John Vidal",
+        "Članek o vrnitvi volkov v Evropo v odstavkih A–G."),
+    "Fabrice Muamba: Adopted son who thrived in the face of adversity": ("Adapted from an article in The Independent, 18 March 2012, by Steve Tongue",
+        "Portret nogometaša, ki je kot begunec iz Konga prišel v London."),
+    "I’m a child of Argentina’s ‘disappeared’": ("Adapted from an article in The Guardian, 27 December 2014, by Tone Sutterud",
+        "Zgodba ženske, ki so jo kot otroka odvzeli staršem med argentinsko diktaturo. Glagoli v oklepajih so ob vrzelih."),
+    "Sofie Grabol, aka The Killing’s Sarah Lund: ‘I took off my jumper and my gun, and cried all the way home’": ("Adapted from an article in The Independent, 19 October 2012, by Gerard Gilbert",
+        "Intervju z dansko igralko iz serije The Killing."),
+    "The Philosopher and the Prodigy: How Voltaire Fell in Love with a Remarkable Female Mathematician": ("Adapted from an article www.brainpickings.org/2014/02/14/voltaire-in-love/, by Michelle Legro",
+        "Članek o Voltairu in matematičarki Émilie du Châtelet v odstavkih A–I."),
+    "Newtonian Mechanics": ("RIC, besedilo brez navedenega vira",
+        "Kratko besedilo o Newtonovi mehaniki. Pri vsaki vrzeli so štiri možnosti."),
+    "Switzerland’s Null Stern Hotel: The nuclear option": ("Adapted from an article in The Observer, 13 September 2009, by Doug McKinlay",
+        "Reportaža o hotelu v švicarskem protiatomskem zaklonišču. Glagoli v oklepajih so ob vrzelih."),
+}
+
+BENEDETTI = REC("An interview with Nicola Benedetti", "You will hear an interview with Nicola Benedetti, the violinist.", None)
+WINEHOUSE = REC("An interview with Janis Winehouse", "You will hear an interview with Janis Winehouse, Amy Winehouse's mother.", None)
+WINEHOUSE_POSTAVKE = [
+    ("What was Amy's family background?", "Separated parents.", "Starša sta se ločila, ko je imela devet let."),
+    ("Why does Janis compare Amy to a hurricane?", "She was mischievous.", "Če ji je rekla, naj nečesa ne dela, je to naredila."),
+    ("How does Janis judge her own liberal upbringing methods?", "With no regrets.", "»I can only have been as I was.«"),
+    ("What was Amy's reaction to her parents' separation?", "She kept silent.", "O tem ni govorila, da ne bi prizadela matere."),
+    ("Which period in her life does Janis refuse to discuss?", "Her marriage.", "Življenja z Mitchem pred ločitvijo noče opisovati."),
+    ("Whose authority did Amy respect?", "Her grandmother’s.", "Babico Cynthio je spoštovala in se je bala."),
+    ("What did Janis professionally achieve after her separation?", "Two degrees.", "Diplomirala je iz naravoslovja in farmacije."),
+    ("How did Amy accept her mother's new partner?", "She wasn’t comfortable.", "»She wasn’t comfortable with it.«"),
+]
+WINEHOUSE_PRIMER = ("Why was Amy's marriage a failure?", "Married to an addict.")
+
+OR = {
+    1: [
+        SA("Puma vs Adidas: Return of the battle of the boots", None, [
+            ("Why is the legendary long-lasting conflict between the two brothers so well-known?", "They founded Puma and Adidas.", "Spor je slaven zaradi znamk, ki sta ju ustanovila."),
+            ("What helps Filip Trulsson stay neutral in the town's quarrel?", "Being a foreigner.", "Kot tujec se v krajevno politiko ne vpleta."),
+            ("How is the conflict in Herzogenaurach manifested in its sports life?", "Two football clubs.", "Mesto ima dva nogometna kluba, vsak za eno znamko."),
+            ("What proves that the two brothers never made up during their lifetime?", "Their graves are far apart.", "Pokopana sta na nasprotnih koncih pokopališča. Samo »graves« ni dovolj."),
+            ("Why were the 1936 Olympics important for the Dassler family business?", "Owens used their shoes.", "Jesse Owens je zmagoval v njihovih copatih."),
+            ("Where did Rudi find the employees to start his own business?", "From the family business.", "Delavce je odpeljal iz prvotne tovarne."),
+            ("Who did Adi hire to annoy his brother after the court case?", "A fishmonger.", "Zaposlil je ribjega trgovca."),
+            ("What was the hidden motive behind Puma's decision to sponsor Boris Becker?", "To annoy Horst.", "Hoteli so razjeziti Adijevega sina Horsta."),
+            ("What makes the latest sport gear so available for most locals?", "Discounts.", "Domačini dobijo popuste."),
+            ("How can you become a rebel in Herzogenaurach?", "By not wearing Adidas or Puma.", "Kdor nosi tretjo znamko, je upornik. Samo »wearing Nike« ni sprejeto."),
+        ], ("What attracts most of the tourists to Herzogenaurach?", "A quarrel.")),
+        MATCH("From the steppe to central Spain, Europe echoes to the howl of the wolf", None, {
+            "A": ("Paragraph A", ""), "B": ("Paragraph B", ""), "C": ("Paragraph C", ""), "D": ("Paragraph D", ""),
+            "E": ("Paragraph E", ""), "F": ("Paragraph F", ""), "G": ("Paragraph G", ""),
+        }, [
+            ("For years, the number of wolf attacks on livestock has been on the increase across Spain.", "C", "Od 1500 napadov na leto do več kot 2000."),
+            ("By hunting wolves, hunters were able to earn enough income to support themselves.", "D", "»hunters made a living from the rewards paid by villagers«."),
+            ("Wolves typically prosper when mankind is in crisis.", "F", "»Wolves traditionally flourish in times of political and economic problems.«"),
+            ("In the Pyrenees, there are still no wolf families.", "E", "»So far they are not breeding there.«"),
+            ("The local population will have to learn how to co-exist with wolves.", "G", "»We must help farmers tolerate them.«"),
+            ("There have been many sightings of wolves all across Europe.", "D", "Blizu Berlina, Rima, Aten, na Nizozemskem …"),
+            ("Some see the comeback of the wolf as a business opportunity.", "G", "Volkovi privabljajo turiste."),
+            ("The Guadarrama mountains are home to various wild animals.", "A", "Jastrebi, orli, divji prašiči."),
+            ("Wolves cannot be scared off by man-made barriers.", "B", "Če lovci iztrebijo trop, pride drug; volkovi so prilagodljivi."),
+            ("The government used to control the wolf population.", "F", "V Sovjetski zvezi so jih nadzorovali državni narodni parki."),
+        ], [("The European wolf was on the brink of extinction.", "D")]),
+        GF("Fabrice Muamba: Adopted son who thrived in the face of adversity", None, [
+            ("at", "primer: arrived at Heathrow"),
+            ("little / no / poor", "Negativen izraz zaradi »but«: skoraj brez angleščine."),
+            ("who / that", "Oziralni zaimek za osebo."),
+            ("a", "»a remarkable testament«."),
+            ("which / whom", "»for which he played«: za državo."),
+            ("and / yet", "Dve lastnosti igralca."),
+            ("how", "»revealed how much he feared«."),
+            ("for", "»difficult for me to go back«."),
+            ("as", "»see me as an easy target«."),
+            ("their", "»change their identity«."),
+            ("in", "»involved in«."),
+            ("have", "»could have been«: modalni glagol + dovršni nedoločnik."),
+            ("despite", "Kljub povabilom iz Konga je izbral Anglijo. »After« ni pravilno."),
+            ("than", "»more than decent«."),
+            ("any", "»any difficulty I might face«."),
+            ("the", "»the most talented«: presežnik."),
+        ], "gf"),
+        GF("I’m a child of Argentina’s ‘disappeared’", None, [
+            ("were given", "primer: were given"),
+            ("to reclaim", "»It took 26 years for her to reclaim«."),
+            ("would have to", "Drugi pogojnik: »if the identities were known, there would have to be«."),
+            ("has been searching / has searched", "»Since 1977« do danes."),
+            ("had found / found", "Odvisni govor: »announced that she had found«."),
+            ("were shot / had been shot", "Trpnik: ustreljeni."),
+            ("was drawing", "Trajajoče dejanje, ki ga prekine glas. »Drew« ni pravilno."),
+            ("sought", "Zaključeno dejanje v preteklosti."),
+            ("finding", "»dedicated her life to finding«: »to« je predlog."),
+            ("hoping", "Deležnik: z upanjem, da jo sreča."),
+            ("visit", "»let me visit«: nedoločnik brez »to«."),
+            ("haven’t seen", "»since«: sedanji dovršnik."),
+            ("being destroyed", "»resulted in families being destroyed«."),
+        ], "vb"),
+    ],
+    2: [
+        TF(BENEDETTI, [
+            ("In her recent work, Nicola combines classical and Scottish pop-music.", "F", "Združuje klasično in tradicionalno ljudsko glasbo, ne pop."),
+            ("Nicola's sister started playing the violin at the age of four.", "F", "Sestra je začela pri osmih, Nicola pri štirih."),
+            ("For years, Nicola saw her sister as a role model.", "T", "»for many years later … I just wanted to do whatever my older sister did«."),
+            ("During Nicola's first violin lessons, her left-handedness proved an advantage.", "F", "Violino je prijemala narobe in jokala."),
+            ("The Grade 8 Music Exam is typically taken by teenagers.", "T", "»students would be in their teens«."),
+            ("Nicola's teacher encouraged her to find a new teacher.", "T", "Učiteljica je predlagala avdicijo za šolo Yehudija Menuhina."),
+            ("Nicola's mother forced her to practice for hours from the start.", "F", "Začeli sta s petimi minutami na dan."),
+            ("Even during the holidays, Nicola was expected to practice.", "T", "»we would never have twenty-four hours without playing«."),
+        ], ("Nicola performed at the opening ceremony for the Commonwealth Games.", "T")),
+        LNOTE(WINEHOUSE, WINEHOUSE_POSTAVKE, WINEHOUSE_PRIMER),
+    ],
+    3: [
+        PIS("Letter", """Due to your father's job, you have recently moved to Preston. The Town Council are thinking about opening a youth club in the town. They are interested in the opinions of the local young people.
+
+Write a letter of about 120–150 words to the Town Council representative, in which you:""", [
+            "point out the importance of such a club for the local community,",
+            "suggest two activities to be included in the club and justify your choice.",
+        ], "120–150", [
+            "## Zgradba pisma",
+            ("I am writing in response to the Council’s plan to open a youth club in Preston.", "Namen pisma."),
+            ("As a newcomer, I know how hard it is to meet people; a club would bring young people together and keep them off the streets.", "1. alineja: pomen za skupnost."),
+            ("Firstly, I suggest a music room where teenagers could form bands, because there is nowhere to practise.", "2. alineja: prva dejavnost z utemeljitvijo."),
+            ("Secondly, homework support run by volunteers would help students who struggle at school.", "2. alineja: druga dejavnost."),
+            ("I hope you will consider my suggestions. Yours faithfully, Dominik(a) Novak", "»Dear Sir or Madam« → Yours faithfully."),
+        ], "Formalno pismo z naslovoma in datumom, pomenom kluba ter dvema utemeljenima dejavnostma; 120–150 besed.",
+            glava="Dominik(a) Novak\n16, Fox Street\nPreston\nPR1 2RL\n\n30th August 2016\n\nPreston City Council\nTown Hall\nPreston\nPR1 2RL\n\nDear Sir or Madam,"),
+        ESEJ(["Modern technology makes us smarter", "Healthy diets produce unhealthy people"], "220–250", [
+            "## Načrt",
+            ("Uvod: preoblikuj trditev in povej stališče.", "How far do you agree."),
+            ("1. naslov: dostop do znanja, učne aplikacije proti slabši zbranosti in spominu.", "Argument, protiargument, primer."),
+            ("2. naslov: obsedenost z zdravo prehrano, motnje hranjenja proti koristim uravnotežene prehrane.", "Primeri prepričajo."),
+            ("Sklep: stališče z drugimi besedami.", ""),
+        ], "Argumentativni esej na enega od naslovov z jasnim stališčem, argumenti in primeri; 220–250 besed."),
+    ],
+}
+
+VR = {
+    1: [
+        SA("Sofie Grabol, aka The Killing’s Sarah Lund: ‘I took off my jumper and my gun, and cried all the way home’", None, [
+            ("Why was ending the series not very Sarah Lund-like for the actress?", "Because she showed her emotions.", "Lund čustev ne kaže, igralka pa je jokala vso pot domov."),
+            ("What change will Sofie Grabol's next project bring into her acting career?", "Playing on stage.", "Naslednji projekt je gledališki."),
+            ("What did the crew attribute Sofie Grabol's prolonged stay in the car to?", "Having a quiet moment.", "Mislili so, da razmišlja v miru."),
+            ("Which social phenomenon is essential to the plot of The Killing III?", "The economic crisis.", "Zgodba tretje sezone je povezana z gospodarsko krizo."),
+            ("Why does Sarah Lund's wish to settle down in The Killing III seem logical to Sofie Grabol?", "It’s natural.", "Lik se razvija kot človek: naravno je, da si želi miru."),
+            ("How did the success of The Killing affect Sofie Grabol's English?", "It became more British.", "Zaradi stikov z Britanijo je njena angleščina bolj britanska."),
+            ("What does the interviewer detect while Sofie Grabol talks about her long acting career?", "A hint of weariness.", "V njenem glasu zazna utrujenost."),
+            ("Which example does Sofie Grabol give to highlight her Danishness?", "The spelling of her surname.", "Danski zapis priimka; odgovor mora omeniti priimek."),
+            ("How does Sofie Grabol wittily explain the reason for the American remake of The Killing?", "Americans can’t read subtitles.", "Šaljivo: Američani ne berejo podnapisov."),
+            ("Which emotion did detective Sarah Linden's jumper trigger off in Sofie Grabol?", "Jealousy.", "Ob puloverju ameriške junakinje je občutila ljubosumje."),
+        ], ("What was detective Sarah Lund's signature piece of clothing?", "Faroe Island knitwear.")),
+        MATCH("The Philosopher and the Prodigy: How Voltaire Fell in Love with a Remarkable Female Mathematician", None, {
+            "A": ("Paragraph A", ""), "B": ("Paragraph B", ""), "C": ("Paragraph C", ""), "D": ("Paragraph D", ""), "E": ("Paragraph E", ""),
+            "F": ("Paragraph F", ""), "G": ("Paragraph G", ""), "H": ("Paragraph H", ""), "I": ("Paragraph I", ""),
+        }, [
+            ("The couple's intellectual and professional companionship outlasted their romance.", "B / I", "Sodelovanje se je nadaljevalo tudi, ko je ljubezen minila."),
+            ("The couple's intellectual and professional companionship outlasted their romance.", "I / B", "Glej prejšnjo postavko: odgovora sta zamenljiva."),
+            ("Émilie du Châtelet tried to take advantage of her extraordinary talents in both work and entertainment.", "H", "Nadarjenost je uporabljala pri delu in v zabavi."),
+            ("Émilie du Châtelet was the first of Voltaire's numerous lovers to equal him intellectually.", "E", "Prva ljubimka, ki mu je bila intelektualno enakovredna."),
+            ("Despite their scientific collaboration, there was also rivalry between the couple.", "G", "Tekmovala sta na natečaju o naravi ognja."),
+            ("The aristocracy of her time had mixed feelings about Émilie du Châtelet.", "D", "Plemstvo jo je občudovalo in obsojalo hkrati."),
+            ("Voltaire acknowledged Émilie du Châtelet's significant contribution to his work.", "F", "Voltaire prizna njen delež pri svojem delu."),
+            ("Voltaire found a female intellectual counterpart in Émilie du Châtelet.", "A / E", "»a young woman who thought as I did«; enakovredna sogovornica."),
+            ("Voltaire found a female intellectual counterpart in Émilie du Châtelet.", "E / A", "Glej prejšnjo postavko: odgovora sta zamenljiva."),
+            ("Émilie du Châtelet was made to conquer her deficiencies.", "C", "Že v otroštvu so jo silili, da premaga svoje slabosti."),
+        ], [("Voltaire describes Émilie du Châtelet in his memoirs.", "A"), ("Émilie du Châtelet's work included some translations.", "C / H")]),
+        MCGF("Newtonian Mechanics", None, [
+            (["alluded", "known", "referred", "specified"], "C", "»referred to as«: le ta glagol se veže z »to as«."),
+            (["eventually", "has", "in physics", "used to"], "B", "»has come to be known«: sedanji dovršnik."),
+            (["coming", "epidemics", "outbreak", "widespread"], "C", "»the outbreak of bubonic plague«."),
+            (["in", "on", "under", "with"], "A", "»in terms of«."),
+            (["awkward", "acceptable", "unsuitable", "intelligent"], "B", "Načela so intuitivno sprejemljiva, a jih ni mogoče točno opredeliti."),
+            (["couldn't", "could", "cannot", "can"], "D", "»Nor can they«: obrnjen besedni red po »Nor«, sedanjik."),
+            (["explanations", "belief", "insights", "overview"], "A", "»permit excellent explanations of phenomena«."),
+            (["as", "immensely", "so", "that"], "C", "»so great that«."),
+            (["on the other hand", "however", "despite", "consequently"], "B", "»They do exist, however, …«."),
+            (["no", "a", "the", "some"], "A", "»there can be no question of«: ne pride v poštev."),
+            (["likely", "completely", "mainly", "partly"], "D", "»partly because … and partly because …«."),
+            (["physician", "varied", "substitute", "other"], "C", "»any known substitute theory«: nadomestna teorija."),
+            (["power", "that", "speed", "much"], "B", "»comparable with that of light«: zaimek za »speed«."),
+            (["any", "every", "no", "some"], "A", "»almost any, but not quite all, conditions«."),
+        ], (["based", "established", "founded", "grounded"], "A")),
+        GF("Switzerland’s Null Stern Hotel: The nuclear option", None, [
+            ("says", "primer: says"),
+            ("to get", "»take some time to get used to«."),
+            ("Labelled", "Deležnik na začetku povedi: označen kot."),
+            ("occupies", "Sedanjik: stalno stanje."),
+            ("were originally designed", "Trpnik v pretekliku; prislov za pomožnim glagolom."),
+            ("would have been able", "Tretji pogojnik."),
+            ("sleeps", "»sleeps 14«: ima ležišča za 14 ljudi."),
+            ("has awarded / awarded", "Hotel si je sam podelil sedem zvezdic."),
+            ("was / were", "Drugi pogojnik: »if there was/were a nuclear strike«."),
+            ("are being built", "Trpnik v trajnem sedanjiku: »currently«."),
+            ("confronting", "Glagolnik po »a way of«."),
+            ("might have been attracted", "Domneva o preteklosti v trpniku."),
+            ("was dying", "»I was dying for fresh air«: zelo sem si želel."),
+            ("could hardly be muffled", "Trpnik z modalnim glagolom; »hardly« za »could«."),
+            ("dotted", "Skrajšan trpni stavek: hribi, posejani z gozdom."),
+            ("being hit", "»as subtle as being hit by a lorry«: glagolnik v trpniku."),
+        ], "vb"),
+    ],
+    2: [
+        LSC(BENEDETTI, [
+            ("Her latest achievements include a performance at ___ for the Commonwealth Games.", "the opening ceremony", "Nastopila je na otvoritveni slovesnosti."),
+            ("Although internationally famous, Nicola remains closely connected to ___ through her recent album.", "her Scottish heritage", "Album Homecoming se vrača h koreninam."),
+            ("It was Nicola's sister, however, who, at the age of four, was so mesmerized by ___ the violin that she wanted to take music lessons.", "the beauty of", "Očarala jo je vizualna lepota violine na sliki."),
+            ("At first, the lessons were more difficult for Nicola because she ___.", "was left-handed", "Violino je prijemala narobe."),
+            ("After the initial difficulties, Nicola's progress was so exceptional that she managed to take ___ much sooner than expected.", "the Grade 8 exam", "Opravila ga je pri osmih ali devetih letih."),
+            ("Her music teacher felt it was time for Nicola to ___.", "find a new violin teacher", "Učiteljica je predlagala avdicijo in novega učitelja."),
+            ("Nicola feels very grateful to ___ for being resourceful when trying to incorporate violin practice into the everyday routine.", "her mother", "Mama je bila pragmatična in vztrajna."),
+            ("Looking ___ now, Nicola values moments of free time even more.", "at her childhood", "»I look at my childhood and I think how much sweeter those hours …«."),
+        ], ("Winning the BBC competition at the ___ launched Nicola as a world renowned violinist.", "age of 16")),
+        LNOTE(WINEHOUSE, WINEHOUSE_POSTAVKE, WINEHOUSE_PRIMER),
+    ],
+    3: [
+        PIS("Letter", """As a gap-year traveller, you have been travelling around Nepal for three months now. A fortnight ago, something unexpected happened to you at the foot of the Himalayas, which resulted in losing all your possessions. Fortunately, you were helped by the local people and the Nepal Red Cross Society. You are currently staying in a Nepalese village, and have no access to a phone and other electronic devices.
+
+Write a letter of about 150–180 words to the Nepal Red Cross Society, in which you:""", [
+            "describe what happened to you,",
+            "explain in what way the local people and the Nepal Red Cross Society helped you,",
+            "express your gratitude and offer voluntary help while still in Nepal,",
+            "specify what kind of help you could offer.",
+        ], "150–180", [
+            "## Zgradba pisma",
+            ("I am writing to thank you for the help I received after a landslide two weeks ago.", "Namen pisma."),
+            ("While I was trekking, a landslide swept away my tent with my passport, money and phone.", "1. alineja: kaj se je zgodilo."),
+            ("Villagers gave me shelter and food, and your volunteers brought clothes and helped me contact my embassy.", "2. alineja: pomoč."),
+            ("I am truly grateful and would like to volunteer for you for the next month.", "3. alineja: zahvala in ponudba."),
+            ("I could teach English to children or help distribute supplies; I also have first-aid training.", "4. alineja: konkretna pomoč."),
+            ("I look forward to hearing from you. Yours faithfully, Dominik(a) Novak", "»Dear Sir or Madam« → Yours faithfully."),
+        ], "Formalno pismo z naslovoma in datumom ter vsemi štirimi alinejami; 150–180 besed.",
+            glava="Dominik(a) Novak\nGhale Gaun Village\nLamjung\nNepal\n\n30th August 2016\n\nNepal Red Cross Society\nPost Box No. 217\nKathmandu, Nepal\n\nDear Sir or Madam,"),
+        LIT("Discuss the element of superiority in the text The Diamond as Big as the Ritz by F. Scott Fitzgerald.",
+            "F. Scott Fitzgerald: The Diamond as Big as the Ritz", "250–300", [
+            "## Načrt eseja",
+            ("Teza: občutek večvrednosti zaradi bogastva in rase vodi Washingtonove v nečlovečnost.", "Teza, brez obnove."),
+            ("Braddock Washington: lastnina sužnjev, ujetniki v jami, poskus podkupiti Boga.", "Prizori + razlaga."),
+            ("Percy in sestri: zaničevanje Johnovega Hadesa in gostov, ki morajo umreti.", "Prizori + razlaga."),
+            ("Sklep: zgodba razkrije praznino ameriških sanj o bogastvu.", "Brez splošnega pisanja o Fitzgeraldu."),
+        ], "Esej o večvrednosti v zgodbi (bogastvo, rasa, oblast) s tezo, prizori in razlago; 250–300 besed, brez obnove."),
+    ],
+}

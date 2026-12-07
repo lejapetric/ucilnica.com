@@ -91,4 +91,3 @@ html[data-predmet="anglescina"] .tip-naloge ol.postopek > li::before { backgroun
 html[data-predmet="anglescina"][data-theme="dark"] .tip-naloge ol.postopek > li::before { color: #121826; }
 html[data-predmet="anglescina"] .kazalo .kazalo-st { color: var(--rdeca); font-family: var(--font-display); }
 html[data-predmet="anglescina"] .tabela em, html[data-predmet="anglescina"] .primer em, html[data-predmet="anglescina"] .tip-naloga em { color: var(--primary); font-style: italic; }
-html[data-predmet="anglescina"][data-theme="dark"] .menu-btn { color: #121826; }

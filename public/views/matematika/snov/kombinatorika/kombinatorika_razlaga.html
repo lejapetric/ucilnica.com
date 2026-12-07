@@ -74,7 +74,7 @@
             <h2>Osnovni izrek kombinatorike, kombinatorično drevo</h2>
             <p>Pravilo produkta.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-1-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-1-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-1-temna.jpg" src="/videi/matematika/kombinatorika/sklop-1-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-1-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-1-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-1-temna.jpg" src="/videi/matematika/kombinatorika/sklop-1-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Osnovni izrek kombinatorike</strong> (pravilo produkta): če izbiro opravimo v \(k\) zaporednih korakih in imamo v prvem koraku \(n_1\) možnosti, v drugem \(n_2\) in tako naprej, je vseh izbir</p>
@@ -148,7 +148,7 @@
             <h2>Pravilo vsote</h2>
             <p>Štetje po ločenih primerih.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-2-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-2-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-2-temna.jpg" src="/videi/matematika/kombinatorika/sklop-2-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-2-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-2-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-2-temna.jpg" src="/videi/matematika/kombinatorika/sklop-2-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Če se možnosti razdelijo na primere, ki se ne prekrivajo, je vseh možnosti toliko, kolikor je <strong>vsota</strong> možnosti v posameznih primerih: \(|A \cup B| = |A| + |B|\) za disjunktni množici.</p>
@@ -180,7 +180,7 @@
             <h2>Permutacije</h2>
             <p>Razvrstitve vseh elementov.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-3-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-3-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-3-temna.jpg" src="/videi/matematika/kombinatorika/sklop-3-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-3-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-3-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-3-temna.jpg" src="/videi/matematika/kombinatorika/sklop-3-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Permutacija</strong> \(n\) različnih elementov je njihova razvrstitev v vrsto. Na prvo mesto lahko postavimo \(n\) elementov, na drugo \(n - 1\) in tako naprej:</p>
@@ -189,6 +189,7 @@
               <li>Elementi, ki morajo stati skupaj, tvorijo en blok, ki ga nato razvrstimo še znotraj.</li>
               <li>Razvrstitev okoli okrogle mize: \((n - 1)!\), ker zasuk ne da nove razvrstitve.</li>
             </ul>
+            <p><strong>Omejena mesta.</strong> Če mora na določenem mestu (prvem, zadnjem …) stati element iz določene skupine, najprej zapolni omejena mesta, nato preostale elemente razvrsti na preostala mesta in vse možnosti zmnoži (osnovni izrek kombinatorike).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -205,6 +206,7 @@
               <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> 6 oseb za okroglo mizo</p><p>\((6 - 1)! = 120\).</p></div>
               <div class="primer"><p><strong>Primer 2:</strong> Koliko sodih števil sestavimo iz števk 1, 2, 3, 4 (vsaka enkrat)?</p><p>Zadnja 2 ali 4: \(2 \cdot 3! = 12\).</p></div>
               <div class="primer"><p><strong>Primer 3:</strong> \(\frac{10!}{8!}\)</p><p>\(10 \cdot 9 = 90\).</p></div>
+              <div class="primer"><p><strong>Primer 4:</strong> Nastopilo bo 6 zborov: 4 iz Slovenije in 2 iz Avstrije. Na koliko načinov lahko določimo vrstni red, če morata prvi in zadnji nastopiti slovenska zbora?</p><p>Prvo mesto: 4 slovenski zbori. Zadnje mesto: še 3 slovenski zbori.</p><p>Ostale 4 zbore razvrstimo na 4 srednja mesta: \(4! = 24\).</p><p>Skupaj \(4 \cdot 3 \cdot 24 = 288\) načinov.</p></div>
             </div>
           </div>
         </section>
@@ -216,7 +218,7 @@
             <h2>Permutacije s ponavljanjem</h2>
             <p>Razvrstitve, v katerih se elementi ponavljajo.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-4-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-4-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-4-temna.jpg" src="/videi/matematika/kombinatorika/sklop-4-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-4-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-4-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-4-temna.jpg" src="/videi/matematika/kombinatorika/sklop-4-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Če je med \(n\) elementi \(k_1\) enakih prve vrste, \(k_2\) enakih druge vrste ..., je različnih razvrstitev</p>
@@ -249,7 +251,7 @@
             <h2>Variacije</h2>
             <p>Razvrstitve r izmed n različnih elementov.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-5-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-5-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-5-temna.jpg" src="/videi/matematika/kombinatorika/sklop-5-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-5-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-5-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-5-temna.jpg" src="/videi/matematika/kombinatorika/sklop-5-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Variacija</strong> reda \(r\) iz \(n\) elementov je urejena izbira \(r\) različnih elementov (vrstni red je pomemben, ponavljanje ne):</p>
@@ -290,11 +292,12 @@
             <h2>Variacije s ponavljanjem</h2>
             <p>Vsako mesto neodvisno izmed n možnosti.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-6-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-6-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-6-temna.jpg" src="/videi/matematika/kombinatorika/sklop-6-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-6-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-6-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-6-temna.jpg" src="/videi/matematika/kombinatorika/sklop-6-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Če na vsako od \(r\) mest lahko postavimo katerega koli od \(n\) elementov (tudi večkrat), je možnosti</p>
             <p>\[\overline{V}_n^r = n^r.\]</p>
+            <p><strong>Število preslikav.</strong> Preslikava iz množice \(A\) z \(m\) elementi v množico \(B\) z \(n\) elementi vsakemu elementu \(A\) priredi enega od \(n\) elementov \(B\) (lahko istega). Vseh preslikav je zato \(n^m\) (variacije s ponavljanjem). Če je \(m = n\), je bijektivnih preslikav \(n!\) (permutacije), injektivnih pri \(m \le n\) pa \(V_n^m = \frac{n!}{(n - m)!}\).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -311,6 +314,7 @@
               <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Napoved 13 tekem z izidi 1, X, 2</p><p>\(3^{13} = 1\,594\,323\).</p></div>
               <div class="primer"><p><strong>Primer 2:</strong> Morsejevi znaki (pika, črta) dolžine 1 do 4</p><p>\(2 + 4 + 8 + 16 = 30\).</p></div>
               <div class="primer"><p><strong>Primer 3:</strong> Število podmnožic 5-elementne množice</p><p>\(2^5 = 32\).</p></div>
+              <div class="primer"><p><strong>Primer 4:</strong> Množica \(A = \{1, 3, 5, 7, 9\}\). Koliko je vseh preslikav iz \(A\) v \(A\) in koliko je med njimi bijektivnih?</p><p>Vsak od 5 elementov ima 5 možnih slik: \(5^5 = 3125\) preslikav.</p><p>Bijektivna preslikava je razvrstitev slik brez ponavljanja: \(5! = 120\).</p></div>
             </div>
           </div>
         </section>
@@ -322,7 +326,7 @@
             <h2>Kombinacije</h2>
             <p>Izbira brez upoštevanja vrstnega reda.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-7-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-7-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-7-temna.jpg" src="/videi/matematika/kombinatorika/sklop-7-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-7-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-7-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-7-temna.jpg" src="/videi/matematika/kombinatorika/sklop-7-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Kombinacija</strong> reda \(r\) iz \(n\) elementov je izbira \(r\) različnih elementov, pri kateri vrstni red ni pomemben (podmnožica z \(r\) elementi). Vsaka kombinacija da \(r!\) variacij, zato</p>
@@ -356,7 +360,7 @@
             <h2>Binomski izrek</h2>
             <p>Razvoj potence dvočlenika.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-8-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-8-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-8-temna.jpg" src="/videi/matematika/kombinatorika/sklop-8-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-8-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-8-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-8-temna.jpg" src="/videi/matematika/kombinatorika/sklop-8-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Za vsak naraven \(n\) velja</p>
@@ -389,7 +393,7 @@
             <h2>Pascalov trikotnik</h2>
             <p>Binomski koeficienti v trikotniku.</p>
           </header>
-          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-9-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-9-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline poster="/videi/matematika/kombinatorika/sklop-9-temna.jpg" src="/videi/matematika/kombinatorika/sklop-9-temna.mp4"></video></div><!-- /sklop-video -->
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-9-svetla.jpg" src="/videi/matematika/kombinatorika/sklop-9-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/kombinatorika/sklop-9-temna.jpg" src="/videi/matematika/kombinatorika/sklop-9-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>V <strong>Pascalovem trikotniku</strong> je \(n\)-ta vrstica sestavljena iz števil \(\binom{n}{0}, \binom{n}{1}, \ldots, \binom{n}{n}\). Robovi so enice, vsako notranje število je vsota dveh nad njim:</p>

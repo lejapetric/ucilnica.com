@@ -39,7 +39,7 @@
         <div class="narocnina-obdobja" role="radiogroup" aria-label="Obdobje plačila">
           <button type="button" class="narocnina-obdobje" data-obdobje="mesecno" role="radio">Mesečno</button>
           <button type="button" class="narocnina-obdobje" data-obdobje="letno" role="radio">Letno</button>
-          <button type="button" class="narocnina-obdobje" data-obdobje="solsko" role="radio">Šolsko leto (10 mesecev)</button>
+          <button type="button" class="narocnina-obdobje" data-obdobje="solsko" role="radio">Enkratno plačilo (10 mesecev)</button>
         </div>
 
         <div class="narocnina-paketi">
@@ -50,6 +50,7 @@
               <li>Matematika, angleščina, slovenščina</li>
               <li>Razlage vseh rešenih pol</li>
               <li>Shranjevanje napredka</li>
+              <li>Brez oglasov</li>
             </ul>
             <button type="button" class="btn btn-primary" data-kupi>Izberi osnovni</button>
           </article>
@@ -60,13 +61,63 @@
               <li>Vsi maturitetni predmeti</li>
               <li>Razlage vseh rešenih pol</li>
               <li>Shranjevanje napredka</li>
+              <li>Brez oglasov</li>
             </ul>
             <button type="button" class="btn btn-primary" data-kupi>Izberi premium</button>
           </article>
         </div>
 
+        <form id="podatkiZaRacun" class="racun-kartica narocnina-podatki" novalidate hidden>
+          <h2>Podatki za račun</h2>
+          <p id="izbranPaket" class="narocnina-izbran"></p>
+          <p class="racun-opomba">Plačnik je lahko tudi starš ali šola. Te podatke izpišemo na račun.</p>
+          <div class="prijava-polja-vrsta">
+            <label class="prijava-polje"><span>Ime in priimek plačnika</span>
+              <input name="ime" type="text" autocomplete="name" maxlength="100" required></label>
+            <label class="prijava-polje"><span>E-naslov za račun</span>
+              <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          </div>
+          <label class="prijava-polje"><span>Ulica in hišna številka</span>
+            <input name="ulica" type="text" autocomplete="address-line1" maxlength="120" required></label>
+          <div class="prijava-polja-vrsta narocnina-kraj">
+            <label class="prijava-polje"><span>Poštna številka</span>
+              <input name="posta" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required></label>
+            <label class="prijava-polje"><span>Kraj</span>
+              <input name="kraj" type="text" autocomplete="address-level2" maxlength="60" required></label>
+            <label class="prijava-polje"><span>Država</span>
+              <select name="drzava" autocomplete="country"><option value="SI">Slovenija</option></select></label>
+          </div>
+          <details class="narocnina-podjetje">
+            <summary>Račun za podjetje ali šolo</summary>
+            <div class="prijava-polja-vrsta">
+              <label class="prijava-polje"><span>Podjetje ali šola</span>
+                <input name="podjetje" type="text" autocomplete="organization" maxlength="120"></label>
+              <label class="prijava-polje"><span>Davčna številka <span class="prijava-neobvezno">(npr. SI12345678)</span></span>
+                <input name="davcna" type="text" maxlength="20"></label>
+            </div>
+          </details>
+          <label class="narocnina-soglasje">
+            <input type="checkbox" name="pogoji" required>
+            <span>Sprejemam <a href="/pogoji.html" target="_blank">pogoje uporabe</a> in sem prebral(a) <a href="/zasebnost.html" target="_blank">politiko zasebnosti</a>.</span>
+          </label>
+          <label class="narocnina-soglasje">
+            <input type="checkbox" name="odstop" required>
+            <span>Želim, da se dostop odklene takoj po plačilu, in vem, da s tem izgubim pravico do odstopa od pogodbe v 14 dneh.</span>
+          </label>
+          <p id="podatkiNapaka" class="prijava-sporocilo napaka" role="alert"></p>
+          <div class="narocnina-gumbi">
+            <button type="button" id="podatkiNazaj" class="btn btn-secondary">Nazaj</button>
+            <button type="submit" class="btn btn-primary">Na plačilo</button>
+          </div>
+        </form>
+
+        <div id="mojaPlacila" class="racun-kartica narocnina-placila" hidden>
+          <h2>Moja plačila</h2>
+          <ul id="mojaPlacilaSeznam"></ul>
+        </div>
+
         <p class="narocnina-opomba">
-          Mesečno in letno naročnino lahko kadarkoli prekličeš. Šolsko leto je enkratno plačilo za 10 mesecev.
+          Mesečno in letno naročnino lahko kadarkoli prekličeš. Enkratno plačilo velja 10 mesecev in se ne podaljša samo.
           Plačilo poteka prek Stripe; podatkov o kartici ne shranjujemo.
         </p>
 

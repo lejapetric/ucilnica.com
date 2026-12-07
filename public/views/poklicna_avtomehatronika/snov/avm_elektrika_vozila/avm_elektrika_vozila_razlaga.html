@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Električni sistem vozila — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Električni sistem vozila za poklicno maturo iz avtomehatronike: Akumulator, alternator, zaganjalnik, električne sheme, merjenje z multimetrom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Avtomehatronika · Snov · 4.6</span>
+          <h1>Električni sistem vozila</h1>
+          <p>Napajanje vozila in osnovne električne meritve. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>opiše svinčev in AGM/EFB akumulator ter oznake (Ah, A CCA),</li>
+              <li>razloži delovanje alternatorja z regulatorjem in zaganjalnika,</li>
+              <li>bere električne sheme in meri napetost, tok, upornost ter padec napetosti.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> pola 1, pola 2 (izračuni in sheme) in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Akumulator, alternator, zaganjalnik</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Meritve in sheme</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 1</span>
+            <h2>Akumulator, alternator, zaganjalnik</h2>
+            <p>Napajalni sistem 12 V.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <ul>
+              <li><strong>akumulator</strong> 12 V: 6 celic po 2,1 V; kapaciteta [Ah], zagonski tok [A, EN]; polnjen 12,6–12,8 V, pod 12,2 V izpraznjen; v vozilih s start-stop AGM ali EFB,</li>
+              <li><strong>alternator</strong>: trifazni generator z diodnim mostičem, regulator drži 13,8–14,6 V,</li>
+              <li><strong>zaganjalnik</strong>: enosmerni motor s elektromagnetnim stikalom in zobnikom v vztrajnik (velik tok, 100–300 A),</li>
+              <li>odklop akumulatorja: najprej <strong>minus</strong>, priklop najprej <strong>plus</strong>.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Diagnoza praznjenja akumulatorja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Akumulator je zjutraj prazen. Kako preveriš mirovni tok?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »mirovni tok«, »praznjenje«.</p><ul class="kljucne"><li>„akumulator“</li><li>„meritev“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vozilo v mirovanje.</p><div class="na-nalogi"><p>Zakleni, počakaj, da se krmilniki uspavajo (do 30 min).</p></div></li>
+              <li><p class="korak">Ampermeter zaporedno na minus pol.</p><div class="na-nalogi"><p>Dovoljeno do okoli 50 mA.</p></div></li>
+              <li><p class="korak">Iskanje porabnika.</p><div class="na-nalogi"><p>Izvleci varovalke eno po eno in opazuj tok.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 2</span>
+            <h2>Meritve in sheme</h2>
+            <p>Ohmov zakon v vozilu.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Ohmov zakon:</strong> U = R · I, <strong>moč</strong> P = U · I.</div>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Meritev</th><th>Kako</th></tr></thead>
+                <tbody>
+                  <tr><td>napetost</td><td>vzporedno, vezje pod napetostjo</td></tr>
+                  <tr><td>tok</td><td>zaporedno ali tokovne klešče</td></tr>
+                  <tr><td>upornost</td><td>brez napetosti, element odklopljen</td></tr>
+                  <tr><td>padec napetosti</td><td>na vodu ali kontaktu pod obremenitvijo; nad 0,5 V pomeni slab kontakt</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Oznake sponk (DIN 72552): 30 stalni plus, 15 plus po vžigu, 31 masa, 50 zaganjalnik.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Upornost žarnice</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Žarnica 55 W, 12 V. Tok in upornost?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izračunaj tok«, »upornost«.</p><ul class="kljucne"><li>„Ohmov zakon“</li><li>„moč“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Tok.</p><div class="na-nalogi"><p>I = 55/12 ≈ 4,6 A.</p></div></li>
+              <li><p class="korak">Upornost v obratovanju.</p><div class="na-nalogi"><p>R = 12/4,6 ≈ 2,6 Ω.</p></div></li>
+              <li><p class="korak">Opomba.</p><div class="na-nalogi"><p>Hladna nitka ima manjšo upornost.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Diagnoza praznjenja akumulatorja</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Upornost žarnice</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Tok meriš vzporedno (uničiš varovalko merilnika).</li>
+              <li>Pri odklopu akumulatorja najprej odklopiš plus.</li>
+              <li>Ne meriš padca napetosti pod obremenitvijo.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -20,3 +20,20 @@ test("HTML, JS in CSS brskalnik ob vsakem obisku preveri (no-cache)", async () =
     assert.equal(res.headers.get("cache-control"), "no-cache", pot);
   }
 });
+
+test("besedilo se pošlje stisnjeno (gzip ali brotli)", async () => {
+  for (const pot of ["/components/sidebar.html", "/style/style.css", "/components/components.js"]) {
+    const res = await fetch(url + pot, { headers: { "accept-encoding": "br, gzip" } });
+    assert.equal(res.status, 200, pot);
+    assert.match(res.headers.get("content-encoding") ?? "", /^(br|gzip)$/, pot);
+  }
+});
+
+test("oglasi: brez nastavitev jih ni, ads.txt obstaja", async () => {
+  const res = await fetch(url + "/api/oglasi");
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { prikazi: false });
+  const ads = await fetch(url + "/ads.txt");
+  assert.equal(ads.status, 200);
+  assert.match(ads.headers.get("content-type"), /text\/plain/);
+});

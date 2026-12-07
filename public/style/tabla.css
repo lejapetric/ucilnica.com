@@ -16,7 +16,7 @@ html[data-videz="tabla"][data-predmet] {
     --font-display: 'Figtree', 'Inter', sans-serif;
     --font-body: 'Figtree', 'Inter', sans-serif;
     --font-oznake: 'Figtree', 'Inter', sans-serif;
-    --font-roka: 'Gaegu', 'Comic Sans MS', cursive;
+    --font-roka: 'Itim', 'Comic Sans MS', cursive;
     --font-hrbet: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 
     --primary: #1F3FBF;
@@ -49,10 +49,13 @@ html[data-videz="tabla"][data-predmet] {
     --g-grid: #E9EAEC;
     --g-axis: #6B7078;
     --g-line: #16181B;
+    --g-pom: #9AA0A8;
     --g1: #1F3FBF;
     --g2: #D2382B;
     --g3: #12805C;
     --g4: #C27803;
+    --g5: #0E7FA8;
+    --g6: #7A4FC9;
 
     --radius-sm: 8px;
     --radius: 12px;
@@ -100,10 +103,13 @@ html[data-videz="tabla"][data-predmet][data-theme="dark"] {
     --g-grid: rgba(244, 241, 230, 0.10);
     --g-axis: #AEB6AE;
     --g-line: #F4F1E6;
+    --g-pom: #7F8A82;
     --g1: #A9C2FF;
     --g2: #F3B3A2;
     --g3: #9EE0B8;
     --g4: #F5D58A;
+    --g5: #92D8EE;
+    --g6: #D2BCF5;
 
     --sb-bg: #141A17;
     --sb-border: rgba(236, 238, 234, 0.10);
@@ -509,12 +515,9 @@ html[data-videz="tabla"] .knjiga-naslov {
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
     margin: auto 0;
 }
-html[data-videz="tabla"] .polica > .knjiga--dolga .knjiga-naslov {
-    white-space: normal;
-    font-size: 14px;
-    line-height: 1.12;
-    letter-spacing: 0.05em;
-    max-width: calc(100% - 10px);
+/* dolg naslov: knjiga je točno tako visoka kot naslov (polica.js), brez rezanja */
+html[data-videz="tabla"] .polica > .knjiga--visoka .knjiga-naslov {
+    max-height: none;
 }
 /* znak predmeta, narisan belo naravnost na hrbet */
 html[data-videz="tabla"] .knjiga-nalepka {
@@ -596,6 +599,18 @@ html[data-videz="tabla"] .polica-napis-odpri {
 /* stran predmeta: police takoj pod tablo */
 html[data-videz="tabla"] .police-predmeta {
     margin: 0 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    column-gap: 28px;
+}
+html[data-videz="tabla"] .police-predmeta > .polica-ovoj {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+/* kratki polici (priprava na maturo, matura in vaja) stojita druga ob drugi */
+html[data-videz="tabla"] .police-predmeta > .polica--ozka {
+    flex: 1 1 320px;
 }
 html[data-videz="tabla"] .subsection.na-polici {
     display: none;
@@ -706,6 +721,13 @@ html[data-videz="tabla"] .polica-napis-vrsta {
     html[data-videz="tabla"] .polica--predmeti .knjiga-naslov {
         max-height: calc(var(--visina, 300px) * 0.88 - 110px);
     }
+    /* knjige z dolgim naslovom ostanejo polne višine, da naslov ostane v eni vrstici */
+    html[data-videz="tabla"] .polica--predmeti .polica > .knjiga--visoka {
+        height: var(--visina, 300px);
+    }
+    html[data-videz="tabla"] .polica--predmeti .knjiga--visoka .knjiga-naslov {
+        max-height: none;
+    }
     html[data-videz="tabla"] .hero-inner {
         margin-bottom: 26px;
     }
@@ -788,8 +810,7 @@ html[data-videz="tabla"] .polica-napis-vrsta {
     html[data-videz="tabla"] .knjiga-oznaka:empty {
         display: none;
     }
-    html[data-videz="tabla"] .knjiga-naslov,
-    html[data-videz="tabla"] .polica > .knjiga--dolga .knjiga-naslov {
+    html[data-videz="tabla"] .knjiga-naslov {
         writing-mode: horizontal-tb;
         transform: none;
         flex: 1 1 auto;
@@ -802,8 +823,9 @@ html[data-videz="tabla"] .polica-napis-vrsta {
         line-height: 1.1;
         text-align: left;
     }
-    html[data-videz="tabla"] .polica > .knjiga--dolga .knjiga-naslov {
+    html[data-videz="tabla"] .polica > .knjiga--visoka .knjiga-naslov {
         font-size: 14px;
+        letter-spacing: 0.02em;
     }
     html[data-videz="tabla"] .knjiga-nalepka,
     html[data-videz="tabla"] .polica > .knjiga--mapa .knjiga-nalepka {
@@ -849,5 +871,296 @@ html[data-videz="tabla"] .polica-napis-vrsta {
         overflow: hidden;
         text-overflow: ellipsis;
         font-size: 18px;
+    }
+}
+
+/* ---------- Maturitetne pole: vsaka pola na svoji tabli ---------- */
+/* Listi pole ostanejo kot na pravi maturi (bel papir, Arial); okoli njih je tabla. */
+html[data-videz="tabla"] .matura-rok-naslov {
+    font-family: var(--font-roka);
+    font-weight: 700;
+    font-size: 30px;
+    color: var(--rdeca);
+    margin: 30px 0 6px;
+}
+html[data-videz="tabla"] details.matura-pola {
+    background-color: var(--tabla);
+    background-image: radial-gradient(ellipse at 72% 28%, var(--mazilo), transparent 45%);
+    border: 12px solid var(--okvir);
+    border-radius: 6px;
+    box-shadow: inset 0 0 140px var(--mazilo), 0 14px 0 -2px var(--polica-tabla), 0 36px 44px -30px rgba(0, 0, 0, 0.45);
+    margin: 0 0 44px;
+}
+html[data-videz="tabla"] .matura-pola-povzetek {
+    padding: 18px 22px;
+}
+html[data-videz="tabla"] .matura-pola-naslov h3 {
+    font-size: 24px;
+}
+html[data-videz="tabla"] .matura-pola-vsebina {
+    padding: 0 22px 28px;
+}
+html[data-videz="tabla"] .matura-pola-prenosi .btn,
+html[data-videz="tabla"] .pola-vrh .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+html[data-videz="tabla"] .pola-vrh {
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+}
+html[data-videz="tabla"] .pola-oznaka {
+    color: var(--text-primary);
+}
+@media (max-width: 600px) {
+    html[data-videz="tabla"] details.matura-pola {
+        border-width: 7px;
+    }
+    html[data-videz="tabla"] .matura-pola-povzetek,
+    html[data-videz="tabla"] .matura-pola-vsebina {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+@media print {
+    html[data-videz="tabla"] details.matura-pola {
+        background: none;
+        border: 0;
+        box-shadow: none;
+        margin: 0;
+    }
+    html[data-videz="tabla"] .matura-pola-vsebina {
+        padding: 0;
+    }
+}
+/* povezava na celo polo (#<pola>) je ne obrobi: tabla je že dovolj vidna */
+html[data-videz="tabla"] details.matura-pola.mn-izbrana {
+    outline: none;
+}
+
+/* ---------- Naslovnica pod polico (components/domov.js): tvoja priprava in ponudba na tabli ----------
+   Svetla tema: bela tabla s flomastri, temna: zelena tabla s kredo (kot na vrhu strani). */
+html[data-videz="tabla"] {
+    --domov-crta: rgba(22, 24, 27, 0.22);
+    --domov-stevilo: var(--primary);
+    --domov-povezava: var(--rdeca);
+    --domov-tiho: var(--text-secondary);
+}
+html[data-videz="tabla"][data-theme="dark"] {
+    --domov-crta: rgba(244, 241, 230, 0.32);
+    --domov-stevilo: #FFE98A;
+    --domov-povezava: #FFE98A;
+    --domov-tiho: rgba(244, 241, 230, 0.7);
+}
+html[data-videz="tabla"] #tvojaPriprava .section-inner,
+html[data-videz="tabla"] .domov-ponudba-odsek .section-inner {
+    background-color: var(--tabla);
+    background-image:
+        radial-gradient(ellipse at 72% 28%, var(--mazilo), transparent 45%),
+        radial-gradient(ellipse at 18% 85%, var(--mazilo), transparent 40%);
+    border: 12px solid var(--okvir);
+    border-radius: 6px;
+    box-shadow: inset 0 0 140px var(--mazilo), 0 30px 40px -30px rgba(0, 0, 0, 0.45);
+    padding: 34px 38px 38px;
+}
+html[data-videz="tabla"] #tvojaPriprava h2,
+html[data-videz="tabla"] .domov-ponudba-odsek h2 {
+    font-family: var(--font-roka);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.1;
+}
+html[data-videz="tabla"] #tvojaPriprava .section-head p {
+    font-family: var(--font-roka);
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--domov-tiho);
+}
+html[data-videz="tabla"] .domov-kartica,
+html[data-videz="tabla"] .domov-ponudba-kartica {
+    background: transparent;
+    border: 2px dashed var(--domov-crta);
+    border-radius: 8px;
+    box-shadow: none;
+}
+html[data-videz="tabla"] .domov-kartica:hover,
+html[data-videz="tabla"] .domov-ponudba-kartica:hover {
+    border-color: var(--domov-stevilo);
+    box-shadow: none;
+}
+html[data-videz="tabla"] .domov-oznaka,
+html[data-videz="tabla"] .domov-opis,
+html[data-videz="tabla"] .domov-ponudba-kartica p {
+    color: var(--domov-tiho);
+}
+html[data-videz="tabla"] .domov-naslov,
+html[data-videz="tabla"] .domov-ponudba-kartica h3 {
+    font-family: var(--font-roka);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+html[data-videz="tabla"] .domov-stevilo strong {
+    font-family: var(--font-roka);
+    font-size: 72px;
+    color: var(--domov-stevilo);
+}
+html[data-videz="tabla"] .domov-povezava {
+    color: var(--domov-povezava);
+}
+html[data-videz="tabla"] .domov-teden li {
+    background: transparent;
+    border: 1.5px solid var(--domov-crta);
+}
+html[data-videz="tabla"] .domov-teden li.opravljena {
+    border-color: var(--domov-stevilo);
+    background: transparent;
+}
+html[data-videz="tabla"] .domov-ponudba-ikona {
+    background: transparent;
+    color: var(--domov-stevilo);
+    border: 2px solid var(--domov-stevilo);
+    border-radius: 50%;
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] #tvojaPriprava .section-inner,
+    html[data-videz="tabla"] .domov-ponudba-odsek .section-inner {
+        border-width: 8px;
+        padding: 22px 18px 24px;
+    }
+}
+html[data-videz="tabla"] #tvojaPriprava .step {
+    background: transparent;
+    border: 2px dashed var(--domov-crta);
+    box-shadow: none;
+}
+html[data-videz="tabla"] #tvojaPriprava .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+}
+html[data-videz="tabla"] #tvojaPriprava .step .step-num {
+    margin-bottom: 0;
+}
+html[data-videz="tabla"] #tvojaPriprava .step h3 {
+    font-family: var(--font-roka);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--text-primary);
+}
+html[data-videz="tabla"] #tvojaPriprava .step p {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+}
+html[data-videz="tabla"] #tvojaPriprava .step p {
+    color: var(--domov-tiho);
+}
+html[data-videz="tabla"] #tvojaPriprava .step {
+    position: relative;
+    padding-right: 96px;
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-risba {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 76px;
+    height: 57px;
+    color: var(--domov-stevilo);
+}
+html[data-videz="tabla"] #tvojaPriprava .step p {
+    margin-right: -72px;
+}
+html[data-videz="tabla"] .domov-stevilke {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--domov-crta);
+    font-family: var(--font-roka);
+    font-size: 24px;
+    color: var(--domov-tiho);
+}
+html[data-videz="tabla"] .domov-stevilke[hidden] {
+    display: none;
+}
+html[data-videz="tabla"] .domov-stevilke strong {
+    font-size: 40px;
+    color: var(--domov-stevilo);
+    margin-right: 6px;
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] .domov-stevilke {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        font-size: 20px;
+    }
+    html[data-videz="tabla"] .domov-stevilke strong {
+        display: block;
+        font-size: 34px;
+    }
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] #tvojaPriprava .step {
+        padding-right: 78px;
+    }
+    html[data-videz="tabla"] #tvojaPriprava .domov-risba {
+        width: 60px;
+        height: 45px;
+    }
+    html[data-videz="tabla"] #tvojaPriprava .step p {
+        margin-right: -56px;
+        margin-top: 16px;
+    }
+}
+/* Gumba za goste: na sredini pod številkami, kvadratna z zaobljenimi robovi v barvi gumba za meni */
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi {
+    justify-content: center;
+    margin-top: 30px;
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn {
+    display: inline-flex;
+    justify-content: center;
+    min-width: 240px;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: 700;
+    box-shadow: none;
+    border: 2px solid var(--gumb-poudarek);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-primary {
+    background: var(--gumb-poudarek);
+    color: var(--gumb-poudarek-besedilo);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-primary:hover {
+    background: var(--gumb-poudarek-hover);
+    border-color: var(--gumb-poudarek-hover);
+    color: var(--gumb-poudarek-besedilo);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+}
+html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn-secondary:hover {
+    background: color-mix(in srgb, var(--gumb-poudarek) 15%, transparent);
+}
+@media (max-width: 640px) {
+    html[data-videz="tabla"] #tvojaPriprava .domov-gumbi {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    html[data-videz="tabla"] #tvojaPriprava .domov-gumbi .btn {
+        min-width: 0;
+    }
+}
+@media (min-width: 821px) {
+    html[data-videz="tabla"] .footer-spodaj {
+        max-width: 1480px;
     }
 }

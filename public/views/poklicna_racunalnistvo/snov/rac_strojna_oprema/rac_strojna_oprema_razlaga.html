@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strojna oprema in predstavitev podatkov — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Strojna oprema in predstavitev podatkov za poklicno maturo iz računalništva: Von Neumannova arhitektura, procesor, pomnilniki, vodila, vhodno-izhodne enote, številski sistemi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Računalništvo · Snov · 4.1</span>
+          <h1>Strojna oprema in predstavitev podatkov</h1>
+          <p>Zgradba računalnika in zapis podatkov v njem. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>opiše zgradbo računalnika in naloge procesorja, pomnilnika in vodil,</li>
+              <li>loči vrste pomnilnikov (registri, predpomnilnik, RAM, ROM, SSD, HDD),</li>
+              <li>pretvarja med številskimi sistemi in računa velikosti podatkov.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 1. del pole in ustni izpit.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Zgradba računalnika</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Predstavitev podatkov</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 1</span>
+            <h2>Zgradba računalnika</h2>
+            <p>Procesor, pomnilnik, vodila, enote.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Von Neumannova arhitektura</strong>: procesor (krmilna enota, aritmetično-logična enota, registri), pomnilnik za program in podatke, vhodno-izhodne enote, povezane z <strong>vodili</strong> (podatkovno, naslovno, krmilno). Cikel ukaza: prevzem – dekodiranje – izvršitev.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Pomnilnik</th><th>Lastnost</th></tr></thead>
+                <tbody>
+                  <tr><td>registri, predpomnilnik (L1–L3)</td><td>najhitrejši, majhni, v procesorju</td></tr>
+                  <tr><td>RAM (DDR)</td><td>delovni, izgubi vsebino ob izklopu</td></tr>
+                  <tr><td>ROM / flash (UEFI)</td><td>trajni, zagon</td></tr>
+                  <tr><td>SSD (NVMe, SATA)</td><td>trajni, hiter, brez gibljivih delov</td></tr>
+                  <tr><td>HDD</td><td>trajni, magnetni, počasnejši, cenejši na GB</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Matična plošča: podnožje CPU, čipovje, reže RAM, PCIe, M.2, SATA, USB. Napajalnik (W, izkoristek 80 PLUS).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Izberi komponente</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za grafično delo izberi pomnilnik in disk ter utemelji.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi«, »konfiguracija«.</p><ul class="kljucne"><li>„strojna oprema“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Zahteve.</p><div class="na-nalogi"><p>Veliki projekti, hitro nalaganje.</p></div></li>
+              <li><p class="korak">RAM.</p><div class="na-nalogi"><p>32 GB DDR5 (velike datoteke v delovnem pomnilniku).</p></div></li>
+              <li><p class="korak">Disk.</p><div class="na-nalogi"><p>NVMe SSD za sistem in projekte, HDD za arhiv.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1 · 2</span>
+            <h2>Predstavitev podatkov</h2>
+            <p>Številski sistemi, kodiranje, velikosti.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Desetiško</th><th>Dvojiško</th><th>Šestnajstiško</th></tr></thead>
+                <tbody>
+                  <tr><td>10</td><td>1010</td><td>A</td></tr>
+                  <tr><td>255</td><td>1111 1111</td><td>FF</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>bit</strong>, <strong>bajt</strong> = 8 bitov; 1 KiB = 1024 B, 1 MiB = 1024 KiB (predpone SI: 1 kB = 1000 B),</li>
+              <li>znaki: ASCII (7 bitov), <strong>UTF-8</strong> (1–4 bajte),</li>
+              <li>slika: velikost = širina × višina × barvna globina (24 bitov = 3 B na piksel),</li>
+              <li>negativna cela števila: dvojiški komplement.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Velikost slike</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nestisnjena slika 1920 × 1080 s 24-bitno barvo. Velikost v MiB?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »velikost datoteke«.</p><ul class="kljucne"><li>„podatki“</li><li>„velikost“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Število pikslov.</p><div class="na-nalogi"><p>1920 · 1080 = 2 073 600.</p></div></li>
+              <li><p class="korak">Bajti.</p><div class="na-nalogi"><p>× 3 B = 6 220 800 B.</p></div></li>
+              <li><p class="korak">MiB.</p><div class="na-nalogi"><p>6 220 800 / 1 048 576 ≈ 5,93 MiB.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Izberi komponente</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Velikost slike</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Zamenjaš 1 KiB (1024 B) in 1 kB (1000 B).</li>
+              <li>RAM opišeš kot trajni pomnilnik.</li>
+              <li>Pri pretvorbi prebereš ostanke v napačnem vrstnem redu.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

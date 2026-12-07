@@ -91,4 +91,3 @@ html[data-predmet="glasba"] .tip-naloga { border-left-color: var(--zlato); }
 html[data-predmet="glasba"] .tip-naloga-oznaka, html[data-predmet="glasba"] .tip-naloge h5 { color: var(--primary); font-style: italic; text-transform: none; letter-spacing: 0.02em; }
 html[data-predmet="glasba"] .tip-naloge ol.postopek > li::before { background: var(--primary); color: var(--bg-card); border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%; transform: rotate(-20deg); }
 html[data-predmet="glasba"] .kazalo .kazalo-st { color: var(--zlato); font-family: var(--font-display); }
-html[data-predmet="glasba"][data-theme="dark"] .menu-btn { color: #121012; }

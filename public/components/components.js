@@ -5,44 +5,31 @@
 const MATHJAX_URL = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js";
 const MOBILE_BREAKPOINT = 768;
 const HIDE_HEADER_AFTER = 80; // px
-const TEMA_KLJUC = "piflar-tema";
+const TEMA_KLJUC = "piflar-tema-izbira";
 
 // ============================================================
-// 0. TEMA — nastavi se takoj, da stran ne utripne svetlo
+// 0. TEMA — začetno temo nastavi tema.js v <head> (pred izrisom). Privzeto velja
+//    nastavitev sistema; svetli ali temni način se izbere samo v Nastavitvah
+//    (racun.js kliče nastaviTemo).
 // ============================================================
+function nastaviTemo(tema) {
+  document.documentElement.dataset.theme = tema;
+}
+
 function shranjenaTema() {
   try {
-    return localStorage.getItem(TEMA_KLJUC);
+    const t = localStorage.getItem(TEMA_KLJUC);
+    return t === "dark" || t === "light" ? t : null;
   } catch {
-    return null;
+    return null; // zasebno okno
   }
 }
 
-function nastaviTemo(tema) {
-  document.documentElement.dataset.theme = tema;
-  const gumb = document.getElementById("temaPreklop");
-  if (!gumb) return;
-  const temna = tema === "dark";
-  gumb.setAttribute("aria-pressed", String(temna));
-  gumb.setAttribute("aria-label", temna ? "Vklopi svetli način" : "Vklopi temni način");
-}
-
-nastaviTemo(
-  shranjenaTema() ?? (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-);
-
 function initTema() {
-  const gumb = document.getElementById("temaPreklop");
-  if (!gumb) return;
-  nastaviTemo(document.documentElement.dataset.theme);
-  gumb.addEventListener("click", () => {
-    const nova = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    nastaviTemo(nova);
-    try {
-      localStorage.setItem(TEMA_KLJUC, nova);
-    } catch {
-      /* zasebno okno: tema velja do osvežitve */
-    }
+  // Brez izbire v Nastavitvah stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
+  const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+  mq?.addEventListener?.("change", (e) => {
+    if (!shranjenaTema()) nastaviTemo(e.matches ? "dark" : "light");
   });
 }
 
@@ -76,15 +63,50 @@ function loadMathJax() {
 }
 
 // ============================================================
+// SLIKE VIDEOV (poster) — naložijo se šele, ko je video blizu zaslona
+// ============================================================
+// Vsak sklop ima video za svetli in temni način (data-poster namesto poster), zato bi stran
+// sicer takoj naložila vse slike obeh. Skriti video (druga tema) se ne prikaže na zaslonu,
+// zato se njegova slika naloži šele, ko dijak preklopi temo.
+function initPosterji() {
+  const videi = document.querySelectorAll("video[data-poster]");
+  if (!videi.length) return;
+  const nastavi = (v) => {
+    v.poster = v.dataset.poster;
+    v.removeAttribute("data-poster");
+  };
+  if (!("IntersectionObserver" in window)) return videi.forEach(nastavi);
+  const opazovalec = new IntersectionObserver(
+    (vnosi) => {
+      for (const vnos of vnosi) {
+        if (!vnos.isIntersecting) continue;
+        nastavi(vnos.target);
+        opazovalec.unobserve(vnos.target);
+      }
+    },
+    { rootMargin: "800px 0px" }
+  );
+  videi.forEach((v) => opazovalec.observe(v));
+}
+
+// ============================================================
 // 2. KOMPONENTE (header, sidebar, footer)
 // ============================================================
-async function loadComponent(url, targetId) {
-  const el = document.getElementById(targetId);
+// tema.js v <head> zahteve začne že med branjem strani (window.piflarKomponente)
+async function naloziKomponento(ime) {
+  const zacetna = window.piflarKomponente?.[ime];
+  if (zacetna) return zacetna;
+  const url = `/components/${ime}.html`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url} → ${res.status}`);
+  return res.text();
+}
+
+async function loadComponent(ime) {
+  const el = document.getElementById(ime);
   if (!el) return;
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`${url} → ${res.status}`);
-    el.innerHTML = await res.text();
+    el.innerHTML = await naloziKomponento(ime);
   } catch (err) {
     console.error("Napaka pri nalaganju komponente:", err);
   }
@@ -93,11 +115,38 @@ async function loadComponent(url, targetId) {
 // ============================================================
 // 3. SIDEBAR (odpri/zapri, podmeniji, aktivna povezava)
 // ============================================================
+// Pod Maturo vsakega predmeta doda »Vaja za maturo« (vadbene pole po letih in po snovi),
+// za skupino »Maturitetne naloge po snovi«. Sidebar.html tako ostane enak za vse predmete.
+function dodajVajoVMeni(sidebar) {
+  const puscica =
+    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+  for (const meni of sidebar.querySelectorAll('.nav-sub[id$="-matura"]')) {
+    const predmet = meni.id.slice(0, -"-matura".length);
+    if (!/^[a-z_]+$/.test(predmet) || document.getElementById(`${predmet}-matura-vaja`)) continue;
+    const poSnovi = meni.querySelector(`a[href="/views/${predmet}/matura/po_snovi/po_snovi.html"]`)?.closest(".nav-sub-sub-group");
+    if (!poSnovi) continue;
+    const vaja = `/views/${predmet}/matura/vaja`;
+    const skupina = document.createElement("div");
+    skupina.className = "nav-sub-sub-group";
+    skupina.innerHTML = `
+      <div class="nav-sub-sub-header">
+        <a href="${vaja}/pole/pole.html" class="label">Vaja za maturo</a>
+        <button class="dropdown-toggle" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
+      </div>
+      <div class="nav-sub-sub-list" id="${predmet}-matura-vaja">
+        <a href="${vaja}/pole/pole.html">Vadbene pole</a>
+        <a href="${vaja}/po_snovi/po_snovi.html">Vadbene naloge po snovi</a>
+      </div>`;
+    poSnovi.after(skupina);
+  }
+}
+
 function initSidebar() {
   const sidebar = document.getElementById("sidebar");
   const mainContent = document.getElementById("mainContent");
   const menuBtn = document.getElementById("openSidebar");
   if (!sidebar) return;
+  dodajVajoVMeni(sidebar);
 
   const overlay = document.createElement("div");
   overlay.className = "overlay";
@@ -220,9 +269,11 @@ function veljavenPaket(u) {
 
 const IKONE_MENIJA = {
   profil: '<path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle>',
+  priprava: '<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path><path d="M9 16l2 2 4-4"></path>',
   naloge: '<path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>',
   nastavitve: '<circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>',
   narocnina: '<path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"></path>',
+  admin: '<path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"></path><path d="M9 12l2 2 4-4"></path>',
   odjava: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path>',
 };
 const ikona = (ime) =>
@@ -232,11 +283,15 @@ async function initUporabnik() {
   const el = document.getElementById("uporabnik");
   if (!el) return;
   const res = await fetch("/api/jaz").catch(() => null);
-  if (!res?.ok) return; // gost: ostane povezava "Prijava"
+  if (!res?.ok) return uskladiZUporabnikom(null); // gost: ostane povezava "Prijava"
   const u = await res.json();
   izrisiUporabnika(el, u);
-  // Stran Uredi podatke ob shranjevanju osveži krogec v glavi
-  window.addEventListener("piflar:uporabnik", (e) => izrisiUporabnika(el, e.detail));
+  uskladiZUporabnikom(u);
+  // Stran Uredi podatke ob shranjevanju osveži krogec v glavi, maturo in predmete
+  window.addEventListener("piflar:uporabnik", (e) => {
+    izrisiUporabnika(el, e.detail);
+    uskladiZUporabnikom(e.detail);
+  });
 }
 
 function izrisiUporabnika(el, u) {
@@ -291,9 +346,11 @@ function izrisiUporabnika(el, u) {
   const seznam = document.createElement("nav");
   seznam.className = "uporabnik-meni-seznam";
   seznam.innerHTML = `
+    <a href="/priprava.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("priprava")}Sprotno učenje</a>
     <a href="/napredek.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("naloge")}Moje naloge</a>
     <a href="/profil.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("profil")}Uredi podatke</a>
     <a href="/nastavitve.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("nastavitve")}Nastavitve</a>
+    ${u.admin ? `<a href="/admin.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("admin")}Admin</a>` : ""}
     <a href="/narocnina.html" class="btn btn-primary uporabnik-meni-narocnina" role="menuitem">${ikona("narocnina")}${paket ? "Spremeni naročnino" : "Naročnina in paketi"}</a>
     <button type="button" class="uporabnik-meni-vrstica uporabnik-meni-odjava" role="menuitem">${ikona("odjava")}Odjava</button>`;
   meni.appendChild(seznam);
@@ -366,6 +423,17 @@ function initIskanje() {
 
   const zacetni = new URLSearchParams(location.search).get(location.pathname === "/iskanje.html" ? "q" : "isci");
   if (zacetni) vnos.value = zacetni;
+  // Smo na strani zadetkov ali na strani, odprti iz zadetka (?isci=): X v iskalniku
+  // vrne na stran, kjer se je iskanje začelo.
+  const vIskanju = Boolean(zacetni);
+  function zapomniIzhodisce() {
+    if (vIskanju) return; // izhodišče je že shranjeno ob prvem iskanju
+    try {
+      sessionStorage.setItem(IZHODISCE_KLJUC, location.pathname + location.search + location.hash);
+    } catch {
+      /* zasebno okno */
+    }
+  }
 
   let zadnji = "", casovnik = null, aktivni = -1, kontroler = null;
 
@@ -459,6 +527,19 @@ function initIskanje() {
   });
   form.addEventListener("submit", (e) => {
     if (vnos.value.trim().length < 2) e.preventDefault();
+    else zapomniIzhodisce();
+  });
+  // klik na predlog (tudi Enter na izbranem predlogu)
+  seznam.addEventListener("click", (e) => {
+    if (e.target.closest("a[href]")) zapomniIzhodisce();
+  });
+  // X v iskalnem polju (dogodek "search" s praznim poljem)
+  vnos.addEventListener("search", () => {
+    if (vnos.value) return;
+    zadnji = "";
+    zapri();
+    if (vIskanju) nazajIzIskanja();
+    else if (header?.classList.contains("header--iskanje")) nastaviMobilno(false);
   });
   document.addEventListener("click", (e) => {
     if (!form.contains(e.target) && !odpri?.contains(e.target)) {
@@ -475,6 +556,23 @@ function initIskanje() {
     else zapri();
   }
   odpri?.addEventListener("click", () => nastaviMobilno(!header?.classList.contains("header--iskanje")));
+}
+
+// Stran, s katere je uporabnik začel iskati (zapiše jo initIskanje).
+const IZHODISCE_KLJUC = "ucilnica-pred-iskanjem";
+function nazajIzIskanja() {
+  let cilj = null;
+  try {
+    cilj = sessionStorage.getItem(IZHODISCE_KLJUC);
+    sessionStorage.removeItem(IZHODISCE_KLJUC);
+  } catch {
+    /* zasebno okno */
+  }
+  // samo poti na tej strani (brez //drug-streznik)
+  if (!cilj || !/^\/(?!\/)/.test(cilj)) {
+    cilj = location.pathname === "/iskanje.html" ? "/" : location.pathname;
+  }
+  location.href = cilj;
 }
 
 // ============================================================
@@ -614,7 +712,7 @@ function drevoKazala(view) {
     const otroci = [];
     let starsh3 = null; // zadnji h3, ki je v kazalu (h4 pod njim gredo en nivo nižje)
     for (const h of okvir.querySelectorAll("h3, h4")) {
-      if (h.closest("nav, .kazalo, .tip-primeri, .resitev, details")) continue;
+      if (h.closest("nav, .kazalo, .tip-primeri, .resitev, details, .pesem--os")) continue;
       if (!(h2.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
       if (naslednji && !(naslednji.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_PRECEDING)) break;
       const naslov = naslovBesedilo(h);
@@ -829,31 +927,44 @@ async function initMaturaPovezava() {
   const glava = document.querySelector(".view .page-header");
   if (!m || !glava) return;
   const [, predmet, slug] = m;
-  let stevilo;
+  // Prave pole RIC (matura/po_snovi) in vadbene pole (Vaja za maturo, matura/vaja/po_snovi)
+  const vrste = [
+    ["uradna", "Maturitetne naloge iz te snovi", "iz preteklih pol", `/views/${predmet}/matura/po_snovi/naloge.html`],
+    ["vadbena", "Vaja za maturo iz te snovi", "na vadbenih polah", `/views/${predmet}/matura/vaja/po_snovi/naloge.html`],
+  ];
+  let stevila;
   try {
-    const odg = await fetch(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}`);
-    if (!odg.ok) return;
-    stevilo = (await odg.json())[slug];
+    stevila = await Promise.all(
+      vrste.map(async ([vrsta]) => {
+        const odg = await fetch(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=${vrsta}`);
+        return odg.ok ? (await odg.json())[slug] ?? 0 : 0;
+      })
+    );
   } catch {
     return;
   }
-  if (!stevilo) return;
   const naslov = glava.querySelector("h1")?.textContent.trim() ?? "";
-  const a = document.createElement("a");
-  a.className = "link-item matura-povezava";
-  a.href = `/views/${predmet}/matura/po_snovi/naloge.html?poglavje=${encodeURIComponent(slug)}`;
-  const besedilo = document.createElement("span");
-  besedilo.className = "link-item-text";
-  const krepko = document.createElement("strong");
-  krepko.textContent = "Maturitetne naloge iz te snovi";
-  const opis = document.createElement("small");
-  opis.textContent = `${steviloNalogBesedilo(stevilo)} iz preteklih pol${naslov ? `: ${naslov}` : ""}`;
-  besedilo.append(krepko, opis);
-  const puscica = document.createElement("span");
-  puscica.className = "arrow";
-  puscica.textContent = "→";
-  a.append(besedilo, puscica);
-  (document.querySelector(".naloge-povezava") ?? glava).after(a);
+  let za = document.querySelector(".naloge-povezava") ?? glava;
+  vrste.forEach(([, ime, kje, url], i) => {
+    const stevilo = stevila[i];
+    if (!stevilo) return;
+    const a = document.createElement("a");
+    a.className = "link-item matura-povezava";
+    a.href = `${url}?poglavje=${encodeURIComponent(slug)}`;
+    const besedilo = document.createElement("span");
+    besedilo.className = "link-item-text";
+    const krepko = document.createElement("strong");
+    krepko.textContent = ime;
+    const opis = document.createElement("small");
+    opis.textContent = `${steviloNalogBesedilo(stevilo)} ${kje}${naslov ? `: ${naslov}` : ""}`;
+    besedilo.append(krepko, opis);
+    const puscica = document.createElement("span");
+    puscica.className = "arrow";
+    puscica.textContent = "→";
+    a.append(besedilo, puscica);
+    za.after(a);
+    za = a;
+  });
 }
 
 // ============================================================
@@ -896,14 +1007,87 @@ async function initNalogePovezava() {
 }
 
 // ============================================================
+// POVEZAVA NA PLONK LISTEK
+// ============================================================
+// Na strani z razlago doda povezavo na <slug>_plonk.html (vsa snov na enem listu A4),
+// če plonk listek obstaja (ustvari ga tools/plonk.mjs).
+async function initPlonkPovezava() {
+  const m = location.pathname.match(/^(\/views\/[^/]+\/snov\/[^/]+\/[^/]+)_razlaga\.html$/);
+  const glava = document.querySelector(".view .page-header");
+  if (!m || !glava) return;
+  const href = `${m[1]}_plonk.html`;
+  try {
+    const odg = await fetch(href, { method: "HEAD" });
+    if (!odg.ok) return;
+  } catch {
+    return;
+  }
+  const a = document.createElement("a");
+  a.className = "link-item plonk-povezava";
+  a.href = href;
+  const besedilo = document.createElement("span");
+  besedilo.className = "link-item-text";
+  const krepko = document.createElement("strong");
+  krepko.textContent = "Plonk listek";
+  const opis = document.createElement("small");
+  opis.textContent = "Vsa snov na enem listu A4, s primeri; za tisk ali telefon";
+  besedilo.append(krepko, opis);
+  const puscica = document.createElement("span");
+  puscica.className = "arrow";
+  puscica.textContent = "→";
+  a.append(besedilo, puscica);
+  glava.after(a);
+}
+
+// ============================================================
+// ČASOVNI TRAKOVI (components/casovni-trak.js), samo na straneh z .ct
+// ============================================================
+function initCasovniTrak() {
+  if (!document.querySelector(".ct")) return;
+  const s = document.createElement("script");
+  s.src = "/components/casovni-trak.js";
+  s.defer = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
+// PESMI Z RAZČLEMBO (components/pesem.js), samo na straneh s .pesem--os
+// ============================================================
+function initPesmi() {
+  if (!document.querySelector(".pesem--os") || document.querySelector('script[src="/components/pesem.js"]')) return;
+  const s = document.createElement("script");
+  s.src = "/components/pesem.js";
+  s.defer = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
+// TEDENSKA PRIPRAVA: merjenje predelane razlage (components/branje.js)
+// ============================================================
+function initBranje() {
+  if (!/^\/views\/[^/]+\/snov\/([^/]+)\/\1_razlaga\.html$/.test(location.pathname)) return;
+  // za »Nadaljuj, kjer si ostal(a)« na naslovnici (components/domov.js)
+  try {
+    const naslov = document.querySelector(".view h1")?.textContent.replace(/\s+/g, " ").trim();
+    const predmet = document.querySelector(".view .page-eyebrow")?.textContent.split("·")[0].trim();
+    if (naslov) localStorage.setItem("ucilnica-zadnja-snov", JSON.stringify({ url: location.pathname, naslov, predmet }));
+  } catch {
+    /* zasebno okno */
+  }
+  const s = document.createElement("script");
+  s.src = "/components/branje.js";
+  s.defer = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
 // STIKALO SPLOŠNA / POKLICNA MATURA
 // Stikala (.matura-stikalo) so v meniju, v glavi in na naslovnici. Izbira se
 // zapiše v <html data-matura> in localStorage; CSS skrije vsebino druge mature
-// ([data-matura-del]). Na strani predmeta druge mature odpre isti predmet na
-// izbrani maturi (če ga ima) ali naslovnico.
+// ([data-matura-del]). Na vseh drugih straneh preklop odpre naslovnico izbrane mature.
 // ============================================================
 const MATURA_KLJUC = "ucilnica-matura";
-const PM_PREDMETI = ["matematika", "slovenscina", "kemija"];
+const jeNaslovnica = () => location.pathname === "/" || location.pathname === "/index.html";
 
 function nastaviMaturo(matura) {
   document.documentElement.dataset.matura = matura;
@@ -928,16 +1112,9 @@ function initMaturaStikalo() {
     const matura = b.dataset.izberi;
     if (matura === document.documentElement.dataset.matura) return;
     nastaviMaturo(matura);
-    const m = location.pathname.match(/^\/views\/(poklicna_)?([a-z_]+)\//);
-    if (!m) return;
-    const naPoklicni = Boolean(m[1]);
-    if (naPoklicni === (matura === "poklicna")) return;
-    const predmet = m[2];
-    if (matura === "poklicna") {
-      location.href = PM_PREDMETI.includes(predmet) ? `/views/poklicna_${predmet}/poklicna_${predmet}.html` : "/#predmeti";
-    } else {
-      location.href = `/views/${predmet}/${predmet}.html`;
-    }
+    // Na naslovnici se vsebina zamenja na mestu; z vseh drugih strani (predmet,
+    // iskanje, profil …) gremo na naslovnico izbrane mature.
+    if (!jeNaslovnica()) location.href = "/";
   });
   // puščici levo/desno premakneta izbiro (radio skupina)
   document.addEventListener("keydown", (e) => {
@@ -951,28 +1128,236 @@ function initMaturaStikalo() {
 }
 
 // ============================================================
+// PODATKI IZ PROFILA NA STRANI
+// - vrsta šole izbere maturo: srednja strokovna → poklicna, gimnazija → splošna
+//   (ob prvi prijavi in vsakič, ko se vrsta šole v profilu spremeni; vmes lahko
+//   uporabnik maturo prosto preklaplja s stikalom)
+// - izbrani predmeti se pokažejo na vrhu naslovnice (razdelek Moji predmeti).
+//   Seznam se hrani tudi v brskalniku, da se razdelek izriše takoj, preden
+//   polica.js iz kart naredi knjige (glej konec datoteke).
+// ============================================================
+const MOJI_PREDMETI_KLJUC = "ucilnica-moji-predmeti";
+const MATURA_PROFIL_KLJUC = "ucilnica-matura-profil";
+
+function preberiShranjeno(kljuc) {
+  try {
+    return localStorage.getItem(kljuc);
+  } catch {
+    return null;
+  }
+}
+function zapisiShranjeno(kljuc, vrednost) {
+  try {
+    if (vrednost === null) localStorage.removeItem(kljuc);
+    else localStorage.setItem(kljuc, vrednost);
+  } catch {
+    /* zasebno okno */
+  }
+}
+
+function shranjeniPredmeti() {
+  try {
+    const p = JSON.parse(preberiShranjeno(MOJI_PREDMETI_KLJUC) || "[]");
+    return Array.isArray(p) ? p.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function uskladiZUporabnikom(u) {
+  // izbrani predmeti
+  const predmeti = u?.predmeti ?? [];
+  if (JSON.stringify(predmeti) !== JSON.stringify(shranjeniPredmeti())) {
+    zapisiShranjeno(MOJI_PREDMETI_KLJUC, predmeti.length ? JSON.stringify(predmeti) : null);
+    if (jeNaslovnica()) izrisiMojePredmete(predmeti, true);
+  }
+  if (!u) return;
+
+  // vrsta šole → matura
+  const tip = u.tipSole || "gimnazija";
+  const prej = preberiShranjeno(MATURA_PROFIL_KLJUC);
+  if (tip === prej) return;
+  zapisiShranjeno(MATURA_PROFIL_KLJUC, tip);
+  // ob prvem obisku po tej spremembi ne preklapljamo gimnazijcev, ki so si sami izbrali poklicno
+  if (prej === null && tip === "gimnazija") return;
+  const matura = tip === "srednja_strokovna" ? "poklicna" : "splosna";
+  // na strani predmeta matura sledi strani; izbira velja od naslednje splošne strani naprej
+  if (/^\/views\//.test(location.pathname)) zapisiShranjeno(MATURA_KLJUC, matura);
+  else nastaviMaturo(matura);
+}
+
+// Karte predmetov z naslovnice (slug → karta), prebrane pred polico
+let predlogeKart = null;
+function preberiPredlogeKart() {
+  if (predlogeKart) return predlogeKart;
+  predlogeKart = new Map();
+  for (const a of document.querySelectorAll("#predmeti a.chapter-card")) {
+    const m = a.getAttribute("href")?.match(/^\/views\/([a-z_]+)\/\1\.html$/);
+    if (m) predlogeKart.set(m[1], a.cloneNode(true));
+  }
+  return predlogeKart;
+}
+
+function izrisiMojePredmete(predmeti, poPolici = false) {
+  const karte = preberiPredlogeKart();
+  document.getElementById("mojiPredmeti")?.remove();
+  const izbrani = predmeti.filter((p) => karte.has(p));
+  if (!izbrani.length) return;
+  const vsiPredmeti = document.getElementById("predmeti");
+  if (!vsiPredmeti) return;
+
+  const odsek = document.createElement("section");
+  odsek.className = "section moji-predmeti";
+  odsek.id = "mojiPredmeti";
+  odsek.setAttribute("aria-labelledby", "mojiPredmetiNaslov");
+  const notranji = document.createElement("div");
+  notranji.className = "section-inner";
+  const glava = document.createElement("div");
+  glava.className = "section-head";
+  const h2 = document.createElement("h2");
+  h2.id = "mojiPredmetiNaslov";
+  h2.textContent = "Moji predmeti";
+  const opis = document.createElement("p");
+  const uredi = document.createElement("a");
+  uredi.href = "/profil.html#predmeti";
+  uredi.textContent = "Uredi izbiro";
+  opis.append("Predmeti, ki si jih izbral(a) v profilu. ", uredi);
+  glava.append(h2, opis);
+  notranji.append(glava);
+
+  for (const matura of ["splosna", "poklicna"]) {
+    const del = document.createElement("div");
+    del.dataset.maturaDel = matura;
+    const moji = izbrani.filter((p) => p.startsWith("poklicna_") === (matura === "poklicna"));
+    if (moji.length) {
+      const seznam = document.createElement("div");
+      seznam.className = "chapters";
+      seznam.append(...moji.map((p) => karte.get(p).cloneNode(true)));
+      del.append(seznam);
+    } else {
+      const prazno = document.createElement("p");
+      prazno.className = "moji-predmeti-prazno";
+      prazno.append(
+        `Za ${matura === "poklicna" ? "poklicno" : "splošno"} maturo še nisi izbral(a) predmetov. `,
+        Object.assign(document.createElement("a"), { href: "/profil.html#predmeti", textContent: "Izberi jih v profilu." })
+      );
+      del.append(prazno);
+    }
+    notranji.append(del);
+  }
+  odsek.append(notranji);
+  vsiPredmeti.before(odsek);
+  // videz »Tabla in polica«: polica je že postavljena, zato knjige za ta razdelek dodamo posebej
+  if (poPolici) window.piflarPolica?.naslovnica(odsek);
+}
+
+// ============================================================
+// PRIKAZ GESLA — gumb z očesom v vsakem polju za geslo (prijava,
+// registracija, potrditev e-naslova, sprememba gesla, izbris računa)
+// ============================================================
+const IKONA_OKO =
+  '<svg class="geslo-oko-odprto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>' +
+  '<svg class="geslo-oko-zaprto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9"></path><path d="M9.9 5.2A9.4 9.4 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2"></path><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>';
+
+function initPrikazGesla(koren = document) {
+  for (const vnos of koren.querySelectorAll('input[type="password"]')) {
+    if (vnos.closest(".geslo-ovoj")) continue;
+    const ovoj = document.createElement("span");
+    ovoj.className = "geslo-ovoj";
+    vnos.replaceWith(ovoj);
+    const gumb = document.createElement("button");
+    gumb.type = "button";
+    gumb.className = "geslo-oko";
+    gumb.innerHTML = IKONA_OKO;
+    const nastavi = (viden) => {
+      vnos.type = viden ? "text" : "password";
+      gumb.setAttribute("aria-pressed", String(viden));
+      gumb.setAttribute("aria-label", viden ? "Skrij geslo" : "Pokaži geslo");
+      gumb.title = viden ? "Skrij geslo" : "Pokaži geslo";
+    };
+    nastavi(false);
+    // klik ne sme vzeti fokusa polju (na telefonu bi se tipkovnica skrila)
+    gumb.addEventListener("mousedown", (e) => e.preventDefault());
+    gumb.addEventListener("click", () => nastavi(vnos.type === "password"));
+    // po ponastavitvi obrazca (npr. uspešna sprememba gesla) je geslo spet skrito
+    vnos.form?.addEventListener("reset", () => nastavi(false));
+    ovoj.append(vnos, gumb);
+  }
+}
+
+// ============================================================
+// OBISK: strežniku sporoči, da je stran res prikazana (za štetje obiskovalcev na admin strani).
+// Roboti JavaScripta navadno ne izvedejo, avtomatizirani brskalniki (navigator.webdriver) se ne štejejo.
+// Pošlje se samo pot strani in od kod je obiskovalec prišel (brez piškotkov).
+// ============================================================
+function sporociObisk() {
+  if (navigator.webdriver) return;
+  const poslji = () => {
+    const telo = JSON.stringify({ pot: location.pathname, vir: document.referrer || "" });
+    const blob = new Blob([telo], { type: "application/json" });
+    if (!navigator.sendBeacon?.("/api/obisk", blob))
+      fetch("/api/obisk", { method: "POST", headers: { "Content-Type": "application/json" }, body: telo, keepalive: true }).catch(() => {});
+  };
+  // Stran, ki jo brskalnik naloži vnaprej ali v ozadju, se šteje šele, ko jo obiskovalec res odpre
+  if (document.visibilityState === "visible") poslji();
+  else {
+    const ob = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", ob);
+      poslji();
+    };
+    document.addEventListener("visibilitychange", ob);
+  }
+}
+
+// ============================================================
+// OGLASI — components/oglasi.js (strežnik pove, ali naj se pokažejo; plačniki jih ne vidijo)
+// ============================================================
+function naloziOglase() {
+  const s = document.createElement("script");
+  s.src = "/components/oglasi.js";
+  s.async = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
 // ZAGON
 // ============================================================
 async function init() {
+  sporociObisk();
   const kazalo = pripraviKazaloStrani();
   loadMathJax();
+  initPosterji();
 
   await Promise.all([
-    loadComponent("/components/header.html", "header"),
-    loadComponent("/components/sidebar.html", "sidebar"),
-    loadComponent("/components/footer.html", "footer"),
+    loadComponent("header"),
+    loadComponent("sidebar"),
+    loadComponent("footer"),
   ]);
 
   initHeader();
   initSidebar();
+  naloziOglase();
   initMaturaStikalo();
   initUporabnik();
   initTema();
+  initPrikazGesla();
   initIskanje();
   initKazaloStrani(kazalo);
   initMaturaPovezava();
   initNalogePovezava();
+  initPlonkPovezava();
+  initBranje();
+  initCasovniTrak();
+  initPesmi();
   oznaciIskanje();
+}
+
+// Naslovnica: Moji predmeti iz brskalnika takoj (skripta je na koncu <body>, karte že
+// obstajajo), da jih polica.js, ki teče pred DOMContentLoaded, zloži na polico.
+if (jeNaslovnica() && document.getElementById("predmeti")) {
+  preberiPredlogeKart();
+  izrisiMojePredmete(shranjeniPredmeti());
 }
 
 if (document.readyState === "loading") {

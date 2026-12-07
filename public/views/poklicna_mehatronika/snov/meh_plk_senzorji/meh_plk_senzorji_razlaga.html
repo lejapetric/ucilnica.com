@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krmilniki, senzorji in HMI — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Krmilniki, senzorji in HMI za poklicno maturo iz mehatronike: Zgradba PLK, programski jeziki, logične operacije, časovniki, števci, senzorji, HMI in industrijska omrežja.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Mehatronika · Snov · 4.5</span>
+          <h1>Krmilniki, senzorji in HMI</h1>
+          <p>Krmiljenje mehatronskih sistemov s programirljivimi krmilniki. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pozna zgradbo in cikel PLK ter naslavljanje vhodov in izhodov,</li>
+              <li>napiše program z logičnimi operacijami, samodržanjem, časovniki in števci,</li>
+              <li>izbere ustrezen senzor (induktivni, kapacitivni, optični, ultrazvočni) in pozna HMI.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (program) in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> PLK in programiranje</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Senzorji in HMI</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.5 · 1</span>
+            <h2>PLK in programiranje</h2>
+            <p>LAD, FBD, ST, GRAFCET.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Cikel PLK: <strong>branje vhodov → izvajanje programa → pisanje izhodov</strong>. Programski jeziki (IEC 61131-3): lestvični (LAD), funkcijski bločni (FBD), strukturirani tekst (ST), sekvenčni (SFC/GRAFCET).</p>
+            <ul>
+              <li>samodržanje (Set/Reset ali vzporedni kontakt),</li>
+              <li>TON: izhod se vklopi s zakasnitvijo; TOF: izklopi z zakasnitvijo,</li>
+              <li>CTU/CTD: štetje kosov,</li>
+              <li><strong>GRAFCET</strong>: koraki in prehodi za zaporedna krmiljenja.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Zaporedje dveh valjev</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Valj A gre ven, nato B ven, nato oba nazaj (A+ B+ A− B−). Opiši GRAFCET.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »zaporedje«, »GRAFCET«.</p><ul class="kljucne"><li>„GRAFCET“</li><li>„zaporedje“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Koraki.</p><div class="na-nalogi"><p>0 začetek, 1 A+, 2 B+, 3 A−, 4 B−.</p></div></li>
+              <li><p class="korak">Prehodi.</p><div class="na-nalogi"><p>START, a1 (A zunaj), b1, a0, b0.</p></div></li>
+              <li><p class="korak">Izhodi.</p><div class="na-nalogi"><p>Y1 v koraku 1–2, Y2 v koraku 2–3 (glede na ventile).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.5 · 2</span>
+            <h2>Senzorji in HMI</h2>
+            <p>Izbira senzorja, analogni signali, vmesnik.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Senzor</th><th>Zazna</th><th>Opomba</th></tr></thead>
+                <tbody>
+                  <tr><td>induktivni</td><td>kovine</td><td>kratek doseg, robusten</td></tr>
+                  <tr><td>kapacitivni</td><td>vse snovi, tudi tekočine</td><td>nastavljiva občutljivost</td></tr>
+                  <tr><td>optični (odbojni, enosmerni)</td><td>predmete</td><td>večji doseg</td></tr>
+                  <tr><td>ultrazvočni</td><td>razdaljo</td><td>neodvisen od barve</td></tr>
+                  <tr><td>enkoder</td><td>kot, pot</td><td>inkrementalni/absolutni</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Analogni signali: <strong>4–20 mA</strong> (odporen na motnje, zazna prekinitev), 0–10 V. Izhodi senzorjev PNP (preklopi na +) ali NPN. <strong>HMI</strong>: zaslon na dotik za upravljanje in prikaz procesa; industrijska omrežja: Profinet, Profibus, Modbus, IO-Link.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Izberi senzor</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tekočem traku je treba šteti plastične steklenice. Kateri senzor?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi senzor«.</p><ul class="kljucne"><li>„senzor“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Material.</p><div class="na-nalogi"><p>Plastika → induktivni ne.</p></div></li>
+              <li><p class="korak">Možnosti.</p><div class="na-nalogi"><p>Optični enosmerni ali kapacitivni.</p></div></li>
+              <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>Optični (prozornost: odbojni s polarizacijskim filtrom).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Zaporedje dveh valjev</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Izberi senzor</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Induktivni senzor naj zazna plastiko (zazna le kovine).</li>
+              <li>Izklopna tipka kot delovni kontakt.</li>
+              <li>Časovnik TON zamenjaš s TOF.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

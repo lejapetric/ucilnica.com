@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Učilnica.com</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view admin">
+        <header class="page-header">
+          <span class="page-eyebrow">Admin</span>
+          <h1>Pregled strani</h1>
+        </header>
+
+        <p id="adminNapaka" class="prijava-sporocilo" role="alert"></p>
+
+        <div id="admin" hidden>
+          <section aria-labelledby="statNaslov">
+            <h2 id="statNaslov" class="admin-naslov">Danes <small id="statDan"></small></h2>
+            <div id="ploscice" class="admin-ploscice"></div>
+          </section>
+
+          <section class="racun-kartica admin-graf-kartica" aria-labelledby="grafNaslov">
+            <h2 id="grafNaslov">Obiskovalci v zadnjih 30 dneh</h2>
+            <div id="graf" class="admin-graf" role="img"></div>
+            <details class="admin-tabela-graf">
+              <summary>Pokaži kot tabelo</summary>
+              <div class="admin-tabela-ovoj"><table id="grafTabela" class="admin-tabela"></table></div>
+            </details>
+          </section>
+
+          <section class="racun-kartica" aria-labelledby="izvorNaslov">
+            <div class="admin-glava-razdelka">
+              <h2 id="izvorNaslov">Od kod so obiskovalci</h2>
+              <div class="racun-izbira" role="radiogroup" aria-label="Obdobje">
+                <label><input type="radio" name="obdobje" value="1" checked><span>Danes</span></label>
+                <label><input type="radio" name="obdobje" value="7"><span>7 dni</span></label>
+                <label><input type="radio" name="obdobje" value="30"><span>30 dni</span></label>
+              </div>
+            </div>
+            <p>Samo pravi obiskovalci (brskalnik je prikazal stran). Lokacija je približna, določena iz IP naslova.</p>
+            <div id="izvor" class="admin-izvor"></div>
+          </section>
+
+          <section class="racun-kartica" aria-labelledby="obiskiNaslov">
+            <h2 id="obiskiNaslov">Dnevnik obiskov <small id="obiskiSkupaj"></small></h2>
+            <p>Vsak ogled strani, prijava in registracija v zadnjih 30 dneh, nato se zapisi izbrišejo. Klikni IP ali osebo, da vidiš samo njihove obiske.</p>
+            <form id="obiskiFilter" class="admin-orodja" role="search">
+              <select name="dogodek" aria-label="Dogodek">
+                <option value="vsi">Vsi dogodki</option>
+                <option value="ogled">Ogledi strani</option>
+                <option value="prijava">Prijave</option>
+                <option value="registracija">Registracije</option>
+              </select>
+              <select name="kdo" aria-label="Kdo">
+                <option value="vsi">Vsi obiskovalci</option>
+                <option value="prijavljeni">Prijavljeni</option>
+                <option value="gostje">Gostje</option>
+              </select>
+              <input name="ip" type="search" placeholder="IP naslov" maxlength="64" aria-label="IP naslov">
+              <button type="button" id="obiskiPonastavi" class="btn btn-secondary" hidden>Pokaži vse</button>
+            </form>
+            <div class="admin-tabela-ovoj">
+              <table class="admin-tabela admin-obiski">
+                <thead>
+                  <tr><th>Čas</th><th>Kdo</th><th>Kaj</th><th>Lokacija</th><th>Naprava</th><th>Prišel iz</th><th>IP</th></tr>
+                </thead>
+                <tbody id="obiski"></tbody>
+              </table>
+            </div>
+            <div class="admin-strani">
+              <button type="button" id="obiskiPrejsnja" class="btn btn-secondary">Nazaj</button>
+              <span id="obiskiStran"></span>
+              <button type="button" id="obiskiNaslednja" class="btn btn-secondary">Naprej</button>
+            </div>
+          </section>
+
+          <section class="racun-kartica" aria-labelledby="uporabnikiNaslov">
+            <h2 id="uporabnikiNaslov">Uporabniki <small id="uporabnikiSkupaj"></small></h2>
+            <form id="iskanje" class="admin-orodja" role="search">
+              <input name="q" type="search" placeholder="Išči po imenu, e-naslovu ali šoli" maxlength="100" aria-label="Išči uporabnike">
+              <select name="filter" aria-label="Filter">
+                <option value="vsi">Vsi</option>
+                <option value="aktivni">Aktivni (30 dni)</option>
+                <option value="placljivi">S plačanim paketom</option>
+                <option value="nepotrjeni">Nepotrjen e-naslov</option>
+                <option value="blokirani">Blokirani</option>
+              </select>
+              <select name="razvrsti" aria-label="Razvrsti">
+                <option value="novi">Najnovejši</option>
+                <option value="aktivni">Nazadnje aktivni</option>
+                <option value="ime">Po priimku</option>
+              </select>
+            </form>
+            <div class="admin-tabela-ovoj">
+              <table class="admin-tabela admin-uporabniki">
+                <thead>
+                  <tr><th>Ime</th><th>E-naslov</th><th>Šola</th><th>Paket</th><th>Zadnji obisk</th><th>Registracija</th><th>Stanje</th></tr>
+                </thead>
+                <tbody id="uporabniki"></tbody>
+              </table>
+            </div>
+            <div class="admin-strani">
+              <button type="button" id="prejsnja" class="btn btn-secondary">Nazaj</button>
+              <span id="stran"></span>
+              <button type="button" id="naslednja" class="btn btn-secondary">Naprej</button>
+            </div>
+          </section>
+
+          <section class="racun-kartica" aria-labelledby="dnevnikNaslov">
+            <h2 id="dnevnikNaslov">Dnevnik sprememb</h2>
+            <p>Kdo od adminov je kdaj kaj spremenil.</p>
+            <div class="admin-tabela-ovoj">
+              <table class="admin-tabela">
+                <thead><tr><th>Čas</th><th>Admin</th><th>Akcija</th><th>Uporabnik</th><th>Podrobnosti</th></tr></thead>
+                <tbody id="dnevnik"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="adminOkno" class="admin-okno" aria-labelledby="oknoNaslov">
+    <div class="admin-okno-glava">
+      <div>
+        <h2 id="oknoNaslov"></h2>
+        <p id="oknoEmail"></p>
+      </div>
+      <button type="button" class="admin-zapri" data-zapri aria-label="Zapri">×</button>
+    </div>
+    <ul id="oknoOznake" class="admin-oznake"></ul>
+    <dl id="oknoDejavnost" class="admin-dejavnost"></dl>
+    <div id="oknoPrijave" class="admin-prijave" hidden>
+      <h3>Zadnje prijave</h3>
+      <ul id="oknoPrijaveSeznam"></ul>
+      <button type="button" id="oknoObiski" class="racun-povezava">Pokaži vse obiske te osebe</button>
+    </div>
+    <div id="oknoPlacila" class="admin-prijave" hidden>
+      <h3>Podatki za račun in plačila</h3>
+      <p id="oknoPlacnik"></p>
+      <ul id="oknoPlacilaSeznam"></ul>
+    </div>
+
+    <form id="urejanje" class="admin-urejanje" novalidate>
+      <h3>Podatki</h3>
+      <div class="prijava-polja-vrsta">
+        <label class="prijava-polje"><span>Ime</span><input name="ime" maxlength="100" required></label>
+        <label class="prijava-polje"><span>Priimek</span><input name="priimek" maxlength="100"></label>
+      </div>
+      <div class="prijava-polja-vrsta">
+        <label class="prijava-polje"><span>Starost</span><input name="starost" type="number" min="10" max="120"></label>
+        <label class="prijava-polje"><span>Šola</span><input name="sola" maxlength="120"></label>
+      </div>
+      <div class="prijava-polja-vrsta">
+        <label class="prijava-polje"><span>Vrsta šole</span>
+          <select name="tipSole"><option value="gimnazija">Gimnazija</option><option value="srednja_strokovna">Srednja strokovna šola</option></select></label>
+        <label class="prijava-polje"><span>Letnik</span>
+          <select name="letnik"><option value="">—</option><option value="1">1.</option><option value="2">2.</option><option value="3">3.</option><option value="4">4.</option></select></label>
+      </div>
+      <div class="prijava-polja-vrsta">
+        <label class="prijava-polje"><span>Leto mature</span><input name="letoMature" type="number" min="2000" max="2100"></label>
+        <label class="prijava-polje"><span>Raven matematike</span>
+          <select name="ravenMatematike"><option value="">—</option><option value="osnovna">Osnovna</option><option value="visja">Višja</option></select></label>
+      </div>
+      <h3>Paket</h3>
+      <div class="prijava-polja-vrsta">
+        <label class="prijava-polje"><span>Paket</span>
+          <select name="paket"><option value="brezplacno">Brezplačno</option><option value="osnovni">Osnovni</option><option value="premium">Premium</option></select></label>
+        <label class="prijava-polje"><span>Velja do <span class="prijava-neobvezno">(prazno = brez omejitve)</span></span><input name="paketVelja" type="date"></label>
+      </div>
+      <p class="racun-opomba">Ročna sprememba paketa ne spremeni naročnine v Stripe.</p>
+      <p id="urejanjeSporocilo" class="prijava-sporocilo" role="status"></p>
+      <div class="racun-gumbi">
+        <button type="submit" class="btn btn-primary">Shrani podatke</button>
+        <button type="button" id="potrdiEmail" class="btn btn-secondary" hidden>Ročno potrdi e-naslov</button>
+      </div>
+    </form>
+
+    <div class="admin-akcije">
+      <h3>Dostop</h3>
+      <div id="blokiranje">
+        <label class="prijava-polje"><span>Razlog blokiranja <span class="prijava-neobvezno">(neobvezno, vidiš ga samo admin)</span></span>
+          <input id="razlog" maxlength="300"></label>
+        <div class="racun-gumbi">
+          <button type="button" id="blokiraj" class="btn btn-nevarno">Blokiraj</button>
+          <button type="button" id="odblokiraj" class="btn btn-primary" hidden>Odblokiraj</button>
+          <button type="button" id="odjavi" class="btn btn-secondary">Odjavi z vseh naprav</button>
+        </div>
+      </div>
+      <p id="dostopSporocilo" class="prijava-sporocilo" role="status"></p>
+
+      <form id="izbris" class="admin-izbris" novalidate>
+        <h3>Izbris računa</h3>
+        <p>Izbriše račun, profil, napredek in obiske. Tega ni mogoče razveljaviti.</p>
+        <label class="prijava-polje"><span>Za potrditev vpiši e-naslov uporabnika</span>
+          <input name="email" type="email" autocomplete="off" maxlength="254"></label>
+        <p id="izbrisSporocilo" class="prijava-sporocilo" role="alert"></p>
+        <div class="racun-gumbi"><button type="submit" class="btn btn-nevarno">Izbriši račun</button></div>
+      </form>
+      <p id="zasciten" class="racun-opomba" hidden>To je admin račun: ni ga mogoče blokirati, odjaviti ali izbrisati tukaj.</p>
+    </div>
+  </dialog>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+  <script src="/components/admin.js" defer></script>
+</body>
+</html>
