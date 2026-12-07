@@ -42,18 +42,31 @@ test("zadnja rešena pola je odklenjena za vse, seznam ne vsebuje rešitev", () 
 });
 
 test("pole leta: spomladanski rok pred jesenskim, z nalogami samo na zahtevo", () => {
-  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2025", raven: "osnovna", naloge: "1" } });
+  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2025", raven: "osnovna", vrsta: "vadbena", naloge: "1" } });
   assert.deepEqual(body.map((p) => p.rok), ["spomladanski", "spomladanski", "jesenski", "jesenski"]);
   assert.deepEqual(body.map((p) => p.stevilka), [1, 2, 1, 2]);
   assert.ok(body.every((p) => p.leto === 2025 && Array.isArray(p.naloge)));
   assert.equal(body[0].naloge[0].razlaga, undefined); // gost, starejša pola
 
-  const zadnje = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2026", raven: "osnovna", naloge: "1" } }).body;
+  const zadnje = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2026", raven: "osnovna", vrsta: "vadbena", naloge: "1" } }).body;
   assert.ok(zadnje.length > 0 && zadnje.every((p) => p.naloge[0].razlaga)); // gost, zadnji rešeni rok
 });
 
+test("vrsta: prave pole RIC (uradna) in vadbene pole (vaja za maturo) sta ločeni", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "matematika", vrsta: "uradna" } }).body;
+  const vadbene = poklici(ctrl.maturaList, { query: { predmet: "matematika", vrsta: "vadbena" } }).body;
+  assert.ok(uradne.length > 0 && vadbene.length > 0);
+  assert.ok(uradne.every((p) => p.vrsta === "uradna" && p.id.startsWith("ric-")));
+  assert.ok(vadbene.every((p) => p.vrsta === "vadbena" && !p.id.startsWith("ric-")));
+  // zadnja rešena prava pola je javna tudi, ko obstaja vadbena pola istega roka
+  const zadnja = poklici(ctrl.maturaReadOne, { params: { maturaId: uradne[0].id } }).body;
+  assert.equal(zadnja.odklenjena, true);
+  const naloge = poklici(ctrl.maturaNaloge, { query: { predmet: "matematika", vrsta: "uradna" } }).body;
+  assert.ok(naloge.length > 0 && naloge.every((n) => n.pola.vrsta === "uradna"));
+});
+
 test("leto 2021: predmaturitetni preizkus pred spomladanskim in jesenskim rokom", () => {
-  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2021", raven: "osnovna" } });
+  const { body } = poklici(ctrl.maturaList, { query: { predmet: "matematika", leto: "2021", raven: "osnovna", vrsta: "vadbena" } });
   assert.deepEqual(body.map((p) => p.rok), ["predmaturitetni", "predmaturitetni", "spomladanski", "spomladanski", "jesenski", "jesenski"]);
 });
 
@@ -83,7 +96,7 @@ test("vse izpitne pole zadnjega rešenega roka so javne", async () => {
 });
 
 test("fizika: 36 pol, zadnji rok je javen, starejši zaklenjen (fizika ni v osnovnem paketu)", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "fizika" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "fizika", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 36);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -103,7 +116,7 @@ test("fizika: 36 pol, zadnji rok je javen, starejši zaklenjen (fizika ni v osno
 });
 
 test("kemija: 36 pol, zadnji rok je javen, starejši zaklenjen (kemija ni v osnovnem paketu)", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "kemija" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "kemija", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 36);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -123,7 +136,7 @@ test("kemija: 36 pol, zadnji rok je javen, starejši zaklenjen (kemija ni v osno
 });
 
 test("biologija: 32 pol, zadnji rok je javen, starejši zaklenjen (biologija ni v osnovnem paketu)", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "biologija" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "biologija", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 32);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -142,6 +155,64 @@ test("biologija: 32 pol, zadnji rok je javen, starejši zaklenjen (biologija ni 
   assert.ok(premium.body.naloge[0].razlaga);
 });
 
+test("biologija, prave pole RIC: 40 izbirnih nalog in 7 strukturiranih po 10 točk, povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "biologija", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-biologija-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-biologija-2025-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola1.naloge.length, 40);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-biologija-2025-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola2.naloge.map((n) => n.tocke), [10, 10, 10, 10, 10, 10, 10]);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
+});
+
+test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
+  assert.equal(uradne.length, 58);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-psihologija-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-psihologija-2025-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola1.naloge.map((n) => n.tocke), [12, 12, 12, 12]);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-psihologija-2025-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola2.naloge.map((n) => n.tocke), [...Array(14).fill(1), 15, 15, 15, 15]);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat && n.poglavje.length > 0));
+});
+
+test("kemija, prave pole RIC: 35 izbirnih nalog in 15 strukturiranih za 45 točk, povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "kemija", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-kemija-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-kemija-2025-jesenski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola1.naloge.length, 35);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-kemija-2025-jesenski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola2.naloge.length, 15);
+  assert.equal(pola2.naloge.reduce((s, n) => s + n.tocke, 0), 45);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
+});
+
+test("fizika, prave pole RIC: 35 izbirnih nalog in 6 strukturiranih po 15 točk, povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "fizika", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-fizika-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-fizika-2025-jesenski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola1.naloge.length, 35);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-fizika-2025-jesenski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola2.naloge.map((n) => n.tocke), [15, 15, 15, 15, 15, 15]);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
+});
+
+test("informatika, prave pole RIC: 15 nalog (36 točk) in 6 nalog (44 točk), povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "informatika", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-informatika-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-informatika-2026-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola1.naloge.length, 15);
+  assert.equal(pola1.naloge.reduce((s, n) => s + n.tocke, 0), 36);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-informatika-2026-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.equal(pola2.naloge.reduce((s, n) => s + n.tocke, 0), 44);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat));
+});
+
 test("z izklopljenim zaklepom (ZAKLEP ni 1) gost vidi rešitve vseh rešenih pol", () => {
   process.env.ZAKLEP = "0";
   try {
@@ -156,7 +227,7 @@ test("z izklopljenim zaklepom (ZAKLEP ni 1) gost vidi rešitve vseh rešenih pol
 });
 
 test("informatika: 12 pol, zadnji rok je javen, starejši zaklenjen (informatika ni v osnovnem paketu)", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "informatika" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "informatika", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 12);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -177,7 +248,7 @@ test("informatika: 12 pol, zadnji rok je javen, starejši zaklenjen (informatika
 });
 
 test("slovenščina: 34 pol (esej + razčlemba), pola 2 s prilogo, zadnji rok javen, starejši zaklenjen", () => {
-  const seznam = poklici(ctrl.maturaList, { query: { predmet: "slovenscina" } });
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "slovenscina", vrsta: "vadbena" } });
   assert.equal(seznam.body.length, 34);
   assert.ok(seznam.body.every((p) => p.raven === "enotna"));
 
@@ -200,9 +271,19 @@ test("slovenščina: 34 pol (esej + razčlemba), pola 2 s prilogo, zadnji rok ja
   const osnovni = poklici(ctrl.maturaReadOne, { params: { maturaId: id }, uporabnik: { paket: "osnovni" } });
   assert.equal(osnovni.body.odklenjena, true);
 
-  const naloge = poklici(ctrl.maturaNaloge, { query: { predmet: "slovenscina", poglavje: "esej" }, uporabnik: { paket: "premium" } });
+  const naloge = poklici(ctrl.maturaNaloge, { query: { predmet: "slovenscina", poglavje: "esej", vrsta: "vadbena" }, uporabnik: { paket: "premium" } });
   assert.equal(naloge.body.length, 36);
   assert.ok(naloge.body.every((n) => n.snov.startsWith("/views/slovenscina/snov/esej/esej_razlaga.html#dela-")));
+});
+
+test("slovenščina, prave pole RIC: esej + razčlemba, izhodiščnega besedila ne objavimo, povezave na RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "slovenscina", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-slovenscina-") && p.raven === "enotna"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-slovenscina-2026-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.ok(pola2.pdf.startsWith("https://www.ric.si/") && pola2.vir.includes("z dovoljenjem RIC"));
+  assert.ok(pola2.priloga.includes("ne objavljamo") && !pola2.priloga.includes("Besedomat je preizkus"));
+  assert.equal(pola2.naloge.filter((n) => !n.neobvezna).reduce((s, n) => s + n.tocke, 0), 90);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.snov && n.tema?.length));
 });
 
 test("število nalog po snovi se ujema s stranjo poglavja (naloga v več snoveh šteje pri vsaki)", () => {
@@ -215,9 +296,10 @@ test("število nalog po snovi se ujema s stranjo poglavja (naloga v več snoveh 
   assert.deepEqual(poklici(ctrl.maturaStevilo, { query: { predmet: "zgodovina" } }).body, {});
 });
 
-test("angleščina: 36 pol na dveh ravneh, pola 1 z delom A in B, pola 2 s posnetki, zadnji rok javen", () => {
+test("angleščina: 3 pole na izpitni dan za obe ravni, pola 1 z delom A in B, pola 2 s posnetki, zadnji rok javen", () => {
   const seznam = poklici(ctrl.maturaList, { query: { predmet: "anglescina" } });
-  assert.equal(seznam.body.length, 36);
+  assert.ok(seznam.body.length >= 36);
+  assert.equal(seznam.body.length % 6, 0);
   assert.deepEqual([...new Set(seznam.body.map((p) => p.raven))].sort(), ["osnovna", "visja"]);
 
   for (const raven of ["osnovna", "visja"]) {
@@ -238,4 +320,25 @@ test("angleščina: 36 pol na dveh ravneh, pola 1 z delom A in B, pola 2 s posne
   assert.equal(gost.body.naloge[0].rezultat, undefined);
   const osnovni = poklici(ctrl.maturaReadOne, { params: { maturaId: id }, uporabnik: { paket: "osnovni" } });
   assert.equal(osnovni.body.odklenjena, true);
+});
+
+test("nemščina: 3 pole na izpitni dan za obe ravni od 2012, pola 2 s posnetkom RIC, zadnji rok javen", () => {
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "nemscina" } });
+  assert.equal(seznam.body.length, 29 * 6);
+  assert.deepEqual([...new Set(seznam.body.map((p) => p.raven))].sort(), ["osnovna", "visja"]);
+
+  for (const raven of ["osnovna", "visja"]) {
+    const p1 = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-nemscina-${raven}-2026-spomladanski-1` } }).body;
+    assert.equal(p1.odklenjena, true);
+    assert.equal(p1.naloge.reduce((s, n) => s + n.tocke, 0), 43);
+    assert.ok(p1.naloge.every((n) => n.oznaka));
+
+    const najstarejsa = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-nemscina-${raven}-2012-spomladanski-1` } }).body;
+    assert.equal(najstarejsa.naloge.reduce((s, n) => s + n.tocke, 0), 43);
+  }
+
+  const id = "ric-nemscina-visja-2016-jesenski-2";
+  const gost = poklici(ctrl.maturaReadOne, { params: { maturaId: id } });
+  assert.equal(gost.body.odklenjena, false);
+  assert.equal(gost.body.naloge[0].rezultat, undefined);
 });

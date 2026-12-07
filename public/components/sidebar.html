@@ -1,8 +1,9 @@
 <!-- public/components/sidebar.html -->
 <div class="sidebar-header">
-  <a href="/" class="sidebar-logo">
-    <span class="header-brand-text">Piflar<span class="header-brand-dot">.</span>si</span>
-  </a>
+  <div class="matura-stikalo matura-stikalo--meni" role="radiogroup" aria-label="Vrsta mature">
+    <button type="button" role="radio" data-izberi="splosna" aria-checked="true">Splošna<span class="ms-dolgo"> matura</span></button>
+    <button type="button" role="radio" data-izberi="poklicna" aria-checked="false" tabindex="-1">Poklicna<span class="ms-dolgo"> matura</span></button>
+  </div>
   <button id="closeSidebar" class="close-btn" aria-label="Zapri meni">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -12,6 +13,7 @@
 </div>
 
 <nav class="sidebar-nav">
+<div class="nav-matura" data-matura-del="splosna">
 
   <!-- ============================================== -->
   <!-- MATEMATIKA                                      -->
@@ -162,6 +164,22 @@
               <a href="/views/matematika/matura/po_snovi/naloge.html?poglavje=kombinatorika">Kombinatorika</a>
               <a href="/views/matematika/matura/po_snovi/naloge.html?poglavje=verjetnostni_racun">Verjetnostni račun</a>
               <a href="/views/matematika/matura/po_snovi/naloge.html?poglavje=statistika">Statistika</a>
+            </div>
+          </div>
+
+          <!-- Ustni del mature -->
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/matematika/ustni/ustni.html" class="label">Ustni del</a>
+              <button class="dropdown-toggle" data-target="matematika-ustni" aria-label="Razširi ustni del">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="nav-sub-sub-list" id="matematika-ustni">
+              <a href="/views/matematika/ustni/ustni.html">Izpitni listki</a>
+              <a href="/views/matematika/ustni/kviz.html">Kviz</a>
             </div>
           </div>
 
@@ -705,6 +723,24 @@
         </div> <!-- /#kemija-matura -->
       </div> <!-- /.nav-sub-group (Matura) -->
 
+      <!-- Rešitve delovnega zvezka -->
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/kemija/zvezek/zvezek.html" class="label">Rešitve delovnega zvezka</a>
+          <button class="dropdown-toggle" data-target="kemija-zvezek" aria-label="Razširi rešitve delovnega zvezka">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="nav-sub-list" id="kemija-zvezek">
+          <a href="/views/kemija/zvezek/zvezek.html#letnik-1">1. letnik</a>
+          <a href="/views/kemija/zvezek/zvezek.html#letnik-2">2. letnik</a>
+          <a href="/views/kemija/zvezek/zvezek.html#letnik-3">3. letnik</a>
+          <a href="/views/kemija/zvezek/zvezek.html#letnik-4">4. letnik</a>
+        </div>
+      </div>
+
     </div> <!-- /#kemija-sub -->
   </div> <!-- /.nav-group (Kemija) -->
 
@@ -1074,6 +1110,24 @@
         </div> <!-- /#slovenscina-matura -->
       </div> <!-- /.nav-sub-group (Matura) -->
 
+      <!-- Rešitve delovnega zvezka -->
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/slovenscina/zvezek/zvezek.html" class="label">Rešitve delovnega zvezka</a>
+          <button class="dropdown-toggle" data-target="slovenscina-zvezek" aria-label="Razširi rešitve delovnega zvezka">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="nav-sub-list" id="slovenscina-zvezek">
+          <a href="/views/slovenscina/zvezek/zvezek.html#letnik-1">1. letnik</a>
+          <a href="/views/slovenscina/zvezek/zvezek.html#letnik-2">2. letnik</a>
+          <a href="/views/slovenscina/zvezek/zvezek.html#letnik-3">3. letnik</a>
+          <a href="/views/slovenscina/zvezek/zvezek.html#letnik-4">4. letnik</a>
+        </div>
+      </div>
+
     </div> <!-- /#slovenscina-sub -->
   </div> <!-- /.nav-group (Slovenščina) -->
 
@@ -1114,12 +1168,20 @@
           <a href="/views/anglescina/snov/modalni_glagoli/modalni_glagoli_razlaga.html">Modalni glagoli, nedoločnik in -ing</a>
           <a href="/views/anglescina/snov/cleni_predlogi_odvisniki/cleni_predlogi_odvisniki_razlaga.html">Členi, predlogi in odvisniki</a>
           <a href="/views/anglescina/snov/besedotvorje/besedotvorje_razlaga.html">Besedotvorje in besedišče</a>
+          <a href="/views/anglescina/snov/pridevniki_prislovi/pridevniki_prislovi_razlaga.html">Pridevniki, prislovi in primerjava</a>
+          <a href="/views/anglescina/snov/vprasanja_zaimki/vprasanja_zaimki_razlaga.html">Vprašanja, vprašalni dodatki in zaimki</a>
+          <a href="/views/anglescina/snov/odvisni_stavki/odvisni_stavki_razlaga.html">Časovni, namerni, posledični in dopustni stavki</a>
           <a href="/views/anglescina/snov/bralno_razumevanje/bralno_razumevanje_razlaga.html">Bralno razumevanje</a>
           <a href="/views/anglescina/snov/slusno_razumevanje/slusno_razumevanje_razlaga.html">Slušno razumevanje</a>
           <a href="/views/anglescina/snov/krajsi_pisni_sestavek/krajsi_pisni_sestavek_razlaga.html">Krajši pisni sestavek</a>
           <a href="/views/anglescina/snov/daljsi_pisni_sestavek/daljsi_pisni_sestavek_razlaga.html">Daljši pisni sestavek</a>
           <a href="/views/anglescina/snov/ustni_izpit/ustni_izpit_razlaga.html">Ustni izpit</a>
           <a href="/views/anglescina/snov/besedisce/besedisce_razlaga.html">Besedišče za maturo</a>
+          <a href="/views/anglescina/snov/opis_slike/opis_slike_razlaga.html">Opis slike in pogovor po temah</a>
+          <a href="/views/anglescina/snov/pisanje_eseja/pisanje_eseja_razlaga.html">Esej korak za korakom</a>
+          <a href="/views/anglescina/snov/visja_raven/visja_raven_razlaga.html">Višja raven: vse zahteve</a>
+          <a href="/views/anglescina/snov/slovnica_pregled/slovnica_pregled_razlaga.html">Pregled slovnice za maturo</a>
+          <a href="/views/anglescina/snov/knjizevna_dela/knjizevna_dela_razlaga.html">Književna dela za esej (VR)</a>
         </div>
       </div>
 
@@ -1141,12 +1203,20 @@
           <a href="/views/anglescina/naloge/naloge.html?snov=modalni_glagoli">Modalni glagoli, nedoločnik in -ing</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=cleni_predlogi_odvisniki">Členi, predlogi in odvisniki</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=besedotvorje">Besedotvorje in besedišče</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=pridevniki_prislovi">Pridevniki, prislovi in primerjava</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=vprasanja_zaimki">Vprašanja, vprašalni dodatki in zaimki</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=odvisni_stavki">Časovni, namerni, posledični in dopustni stavki</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=bralno_razumevanje">Bralno razumevanje</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=slusno_razumevanje">Slušno razumevanje</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=krajsi_pisni_sestavek">Krajši pisni sestavek</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=daljsi_pisni_sestavek">Daljši pisni sestavek</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=ustni_izpit">Ustni izpit</a>
           <a href="/views/anglescina/naloge/naloge.html?snov=besedisce">Besedišče za maturo</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=opis_slike">Opis slike in pogovor po temah</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=pisanje_eseja">Esej korak za korakom</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=visja_raven">Višja raven: vse zahteve</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=slovnica_pregled">Pregled slovnice za maturo</a>
+          <a href="/views/anglescina/naloge/naloge.html?snov=knjizevna_dela">Književna dela za esej (VR)</a>
         </div>
       </div>
 
@@ -1280,6 +1350,75 @@
           <a href="/views/nemscina/naloge/naloge.html?snov=ustni_izpit_de">Ustni izpit</a>
         </div>
       </div>
+
+      <!-- Matura -->
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/nemscina/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="nemscina-matura" aria-label="Razširi maturo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="nav-sub" id="nemscina-matura">
+
+          <!-- Maturitetne pole -->
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/nemscina/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="nemscina-matura-pole" aria-label="Razširi maturitetne pole">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="nav-sub-sub-list" id="nemscina-matura-pole">
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2021">Matura 2021</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2020">Matura 2020</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2019">Matura 2019</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2018">Matura 2018</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2017">Matura 2017</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2016">Matura 2016</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2015">Matura 2015</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2014">Matura 2014</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2013">Matura 2013</a>
+              <a href="/views/nemscina/matura/pole/leto.html?leto=2012">Matura 2012</a>
+            </div>
+          </div>
+
+          <!-- Maturitetne naloge po snovi -->
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/nemscina/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="nemscina-matura-snov" aria-label="Razširi maturitetne naloge po snovi">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="nav-sub-sub-list" id="nemscina-matura-snov">
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=skloni_cleni_de">Členi in skloni</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=besedni_red_de">Besedni red</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=odvisniki_de">Zložene povedi in odvisniki</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=glagolski_casi_de">Glagoli in časi</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=predlogi_de">Predlogi in skloni</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=pridevniska_sklanjatev_de">Pridevniki, zaimki in števniki</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=konjunktiv_de">Konjunktiv II in pogojni stavki</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=trpnik_de">Trpnik in deležniki</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=besedotvorje_de">Besedotvorje in besedišče</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=razumevanje_de">Bralno in slušno razumevanje</a>
+              <a href="/views/nemscina/matura/po_snovi/naloge.html?poglavje=pisno_sporocanje_de">Pisno sporočanje</a>
+            </div>
+          </div>
+
+        </div> <!-- /#nemscina-matura -->
+      </div> <!-- /.nav-sub-group (Matura) -->
 
     </div> <!-- /#nemscina-sub -->
   </div> <!-- /.nav-group (Nemščina) -->
@@ -1575,6 +1714,80 @@
         </div>
       </div>
 
+      <!-- Matura -->
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/psihologija/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="psihologija-matura" aria-label="Razširi maturo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="nav-sub" id="psihologija-matura">
+
+          <!-- Maturitetne pole -->
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/psihologija/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="psihologija-matura-pole" aria-label="Razširi maturitetne pole">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="nav-sub-sub-list" id="psihologija-matura-pole">
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2021">Matura 2021</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2020">Matura 2020</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2019">Matura 2019</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2018">Matura 2018</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2017">Matura 2017</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2016">Matura 2016</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2015">Matura 2015</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2014">Matura 2014</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2013">Matura 2013</a>
+              <a href="/views/psihologija/matura/pole/leto.html?leto=2012">Matura 2012</a>
+            </div>
+          </div>
+
+          <!-- Maturitetne naloge po snovi -->
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/psihologija/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="psihologija-matura-snov" aria-label="Razširi maturitetne naloge po snovi">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="nav-sub-sub-list" id="psihologija-matura-snov">
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=predmet_razvoj">Predmet in razvoj psihologije</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=metode">Metode psihologije</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=raziskovalne_tehnike">Raziskovalne tehnike</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=obdelava_podatkov">Zbiranje in obdelava psiholoških podatkov</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=custva">Čustva</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=motivacija">Motivacija in duševne obremenitve</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=zaznavanje">Občutenje in zaznavanje</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=ucenje">Učenje in pomnjenje</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=misljenje">Mišljenje</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=struktura_osebnosti">Pojem in struktura osebnosti</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=inteligentnost">Inteligentnost</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=razvoj_osebnosti">Razvoj osebnosti</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=teorije_osebnosti">Teorije osebnosti</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=socializacija_skupine">Socializacija in skupine</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=medosebni_odnosi">Medosebni odnosi in komunikacija</a>
+              <a href="/views/psihologija/matura/po_snovi/naloge.html?poglavje=stalisca_vrednote">Stališča, predsodki in moralni razvoj</a>
+            </div>
+          </div>
+
+        </div> <!-- /#psihologija-matura -->
+      </div> <!-- /.nav-sub-group (Matura) -->
+
     </div> <!-- /#psihologija-sub -->
   </div> <!-- /.nav-group (Psihologija) -->
 
@@ -1798,6 +2011,83 @@
         </div>
       </div>
 
+      <!-- Matura -->
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/ekonomija/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="ekonomija-matura" aria-label="Razširi maturo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="nav-sub" id="ekonomija-matura">
+
+          <!-- Maturitetne pole -->
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/ekonomija/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="ekonomija-matura-pole" aria-label="Razširi maturitetne pole">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="nav-sub-sub-list" id="ekonomija-matura-pole">
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2021">Matura 2021</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2020">Matura 2020</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2019">Matura 2019</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2018">Matura 2018</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2017">Matura 2017</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2016">Matura 2016</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2015">Matura 2015</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2014">Matura 2014</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2013">Matura 2013</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2012">Matura 2012</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2011">Matura 2011</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2010">Matura 2010</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2009">Matura 2009</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2008">Matura 2008</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2007">Matura 2007</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2006">Matura 2006</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2005">Matura 2005</a>
+              <a href="/views/ekonomija/matura/pole/leto.html?leto=2004">Matura 2004</a>
+            </div>
+          </div>
+
+          <!-- Maturitetne naloge po snovi -->
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/ekonomija/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="ekonomija-matura-snov" aria-label="Razširi maturitetne naloge po snovi">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="nav-sub-sub-list" id="ekonomija-matura-snov">
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=osnovni_ekonomski_pojmi">Osnovni ekonomski pojmi</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=povprasevanje_ponudba">Povpraševanje, ponudba in tržno ravnovesje</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=elasticnost">Elastičnost</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=podjetje_stroski">Podjetje, proizvodnja in stroški</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=trzne_strukture">Tržne strukture</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=bdp_rast">BDP in gospodarska rast</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=inflacija_brezposelnost">Inflacija in brezposelnost</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=denar_banke">Denar in bančni sistem</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=ekonomska_politika">Ekonomska politika</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=mednarodna_menjava">Mednarodna menjava</a>
+              <a href="/views/ekonomija/matura/po_snovi/naloge.html?poglavje=evropska_unija_ekonomija">Evropska unija in evro</a>
+            </div>
+          </div>
+
+        </div> <!-- /#ekonomija-matura -->
+      </div> <!-- /.nav-sub-group (Matura) -->
+
     </div> <!-- /#ekonomija-sub -->
   </div> <!-- /.nav-group (Ekonomija) -->
 
@@ -1944,5 +2234,1307 @@
   </div> <!-- /.nav-group (Umetnostna zgodovina) -->
 
   <!-- /NOVI PREDMETI -->
+
+</div> <!-- /splošna matura -->
+
+<div class="nav-matura" data-matura-del="poklicna">
+  <!-- POKLICNA MATURA -->
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_slovenscina/poklicna_slovenscina.html" class="nav-group-title">
+        <span class="label">Slovenščina</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_slovenscina-sub" aria-label="Razširi: slovenščina">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_slovenscina-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_slovenscina/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_slovenscina-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_slovenscina-snov">
+          <a href="/views/poklicna_slovenscina/snov/izpit_pm_slovenscina/izpit_pm_slovenscina_razlaga.html">Izpit iz slovenščine na poklicni maturi</a>
+          <a href="/views/poklicna_slovenscina/snov/razclemba_besedila/razclemba_besedila_razlaga.html">Razčlemba neumetnostnega besedila</a>
+          <a href="/views/poklicna_slovenscina/snov/publicisticna_strokovna/publicisticna_strokovna_razlaga.html">Publicistična in strokovna besedila</a>
+          <a href="/views/poklicna_slovenscina/snov/uradna_javna_besedila/uradna_javna_besedila_razlaga.html">Uradni dopisi in javna besedila</a>
+          <a href="/views/poklicna_slovenscina/snov/tvorba_besedila/tvorba_besedila_razlaga.html">Tvorba krajšega neumetnostnega besedila</a>
+          <a href="/views/poklicna_slovenscina/snov/besedje_pm/besedje_pm_razlaga.html">Besedje in poimenovalna zmožnost</a>
+          <a href="/views/poklicna_slovenscina/snov/skladnja_pm/skladnja_pm_razlaga.html">Skladnja in povedi</a>
+          <a href="/views/poklicna_slovenscina/snov/pravopis_slog_pm/pravopis_slog_pm_razlaga.html">Pravopis, pravorečje in slog</a>
+          <a href="/views/poklicna_slovenscina/snov/jezik_v_druzbi/jezik_v_druzbi_razlaga.html">Slovenščina v družbi in skozi čas</a>
+          <a href="/views/poklicna_slovenscina/snov/interpretacija_pm/interpretacija_pm_razlaga.html">Interpretacija umetnostnega besedila</a>
+          <a href="/views/poklicna_slovenscina/snov/knjizevnost_do_razsvetljenstva/knjizevnost_do_razsvetljenstva_razlaga.html">Od starega Orienta do razsvetljenstva</a>
+          <a href="/views/poklicna_slovenscina/snov/romantika_realizem_pm/romantika_realizem_pm_razlaga.html">Romantika in realizem</a>
+          <a href="/views/poklicna_slovenscina/snov/moderna_pm/moderna_pm_razlaga.html">Moderna</a>
+          <a href="/views/poklicna_slovenscina/snov/knjizevnost_prva_polovica/knjizevnost_prva_polovica_razlaga.html">Prva polovica 20. stoletja</a>
+          <a href="/views/poklicna_slovenscina/snov/knjizevnost_druga_polovica/knjizevnost_druga_polovica_razlaga.html">Druga polovica 20. stoletja in sodobnost</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html" class="label">Naloge</a>
+          <button class="dropdown-toggle" data-target="poklicna_slovenscina-naloge" aria-label="Razširi naloge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_slovenscina-naloge">
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=izpit_pm_slovenscina">Izpit iz slovenščine na poklicni maturi</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=razclemba_besedila">Razčlemba neumetnostnega besedila</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=publicisticna_strokovna">Publicistična in strokovna besedila</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=uradna_javna_besedila">Uradni dopisi in javna besedila</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=tvorba_besedila">Tvorba krajšega neumetnostnega besedila</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=besedje_pm">Besedje in poimenovalna zmožnost</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=skladnja_pm">Skladnja in povedi</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=pravopis_slog_pm">Pravopis, pravorečje in slog</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=jezik_v_druzbi">Slovenščina v družbi in skozi čas</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=interpretacija_pm">Interpretacija umetnostnega besedila</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=knjizevnost_do_razsvetljenstva">Od starega Orienta do razsvetljenstva</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=romantika_realizem_pm">Romantika in realizem</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=moderna_pm">Moderna</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=knjizevnost_prva_polovica">Prva polovica 20. stoletja</a>
+          <a href="/views/poklicna_slovenscina/naloge/naloge.html?snov=knjizevnost_druga_polovica">Druga polovica 20. stoletja in sodobnost</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_slovenscina/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="poklicna_slovenscina-matura" aria-label="Razširi maturo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub" id="poklicna_slovenscina-matura">
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_slovenscina/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="poklicna_slovenscina-matura-pole" aria-label="Razširi maturitetne pole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_slovenscina-matura-pole">
+              <a href="/views/poklicna_slovenscina/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/poklicna_slovenscina/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/poklicna_slovenscina/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/poklicna_slovenscina/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/poklicna_slovenscina/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/poklicna_slovenscina/matura/pole/leto.html?leto=2021">Matura 2021</a>
+            </div>
+          </div>
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="poklicna_slovenscina-matura-snov" aria-label="Razširi maturitetne naloge po snovi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_slovenscina-matura-snov">
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=izpit_pm_slovenscina">Izpit iz slovenščine na poklicni maturi</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=razclemba_besedila">Razčlemba neumetnostnega besedila</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=publicisticna_strokovna">Publicistična in strokovna besedila</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=uradna_javna_besedila">Uradni dopisi in javna besedila</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=tvorba_besedila">Tvorba krajšega neumetnostnega besedila</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=besedje_pm">Besedje in poimenovalna zmožnost</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=skladnja_pm">Skladnja in povedi</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=pravopis_slog_pm">Pravopis, pravorečje in slog</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=jezik_v_druzbi">Slovenščina v družbi in skozi čas</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=interpretacija_pm">Interpretacija umetnostnega besedila</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=knjizevnost_do_razsvetljenstva">Od starega Orienta do razsvetljenstva</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=romantika_realizem_pm">Romantika in realizem</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=moderna_pm">Moderna</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=knjizevnost_prva_polovica">Prva polovica 20. stoletja</a>
+              <a href="/views/poklicna_slovenscina/matura/po_snovi/naloge.html?poglavje=knjizevnost_druga_polovica">Druga polovica 20. stoletja in sodobnost</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_italijanscina/poklicna_italijanscina.html" class="nav-group-title">
+        <span class="label">Italijanščina</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_italijanscina-sub" aria-label="Razširi: italijanščina">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_italijanscina-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_italijanscina/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_italijanscina-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_italijanscina-snov">
+          <a href="/views/poklicna_italijanscina/snov/ita_izpit_pm/ita_izpit_pm_razlaga.html">Izpit iz italijanščine na poklicni maturi</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_analisi_testo/ita_analisi_testo_razlaga.html">Razumevanje neumetnostnega besedila</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_testi_funzionali/ita_testi_funzionali_razlaga.html">Tvorba neumetnostnih besedil</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_lessico/ita_lessico_razlaga.html">Besedišče in pomen besed</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_morfologia/ita_morfologia_razlaga.html">Besedne vrste</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_sintassi/ita_sintassi_razlaga.html">Skladnja stavka in povedi</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_lingua_societa/ita_lingua_societa_razlaga.html">Jezik, sporazumevanje in jezikovne zvrsti</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_saggio/ita_saggio_razlaga.html">Šolski esej (saggio argomentativo)</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_analisi_letteraria/ita_analisi_letteraria_razlaga.html">Analiza književnega besedila</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_letteratura_origini_cinquecento/ita_letteratura_origini_cinquecento_razlaga.html">Od dolce stil nuovo do renesanse</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_letteratura_seicento_ottocento/ita_letteratura_seicento_ottocento_razlaga.html">Od baroka do verizma in dekadentizma</a>
+          <a href="/views/poklicna_italijanscina/snov/ita_letteratura_novecento/ita_letteratura_novecento_razlaga.html">Književnost 20. stoletja</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_madzarscina/poklicna_madzarscina.html" class="nav-group-title">
+        <span class="label">Madžarščina</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_madzarscina-sub" aria-label="Razširi: madžarščina">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_madzarscina-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_madzarscina/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_madzarscina-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_madzarscina-snov">
+          <a href="/views/poklicna_madzarscina/snov/mad_izpit_pm/mad_izpit_pm_razlaga.html">Izpit iz madžarščine na poklicni maturi</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_szovegertes/mad_szovegertes_razlaga.html">Razumevanje neumetnostnega besedila</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_szovegalkotas/mad_szovegalkotas_razlaga.html">Tvorba krajšega besedila</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_hangtan_szotan/mad_hangtan_szotan_razlaga.html">Glasoslovje, besedje in besedne vrste</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_mondattan_szovegtan/mad_mondattan_szovegtan_razlaga.html">Skladnja, besedilo in pravopis</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_nyelv_tarsadalom/mad_nyelv_tarsadalom_razlaga.html">Jezik, sporazumevanje in zgodovina jezika</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_irodalmi_fogalmazas/mad_irodalmi_fogalmazas_razlaga.html">Šolski književni spis</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_irodalom_okor_barokk/mad_irodalom_okor_barokk_razlaga.html">Od Biblije do baroka</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_irodalom_felvilagosodas_realizmus/mad_irodalom_felvilagosodas_realizmus_razlaga.html">Od razsvetljenstva do realizma</a>
+          <a href="/views/poklicna_madzarscina/snov/mad_irodalom_20_szazad/mad_irodalom_20_szazad_razlaga.html">Književnost 20. stoletja</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_matematika/poklicna_matematika.html" class="nav-group-title">
+        <span class="label">Matematika</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_matematika-sub" aria-label="Razširi: matematika">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_matematika-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_matematika/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_matematika-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_matematika-snov">
+          <a href="/views/poklicna_matematika/snov/stevila_deljivost/stevila_deljivost_razlaga.html">Naravna in cela števila, deljivost</a>
+          <a href="/views/poklicna_matematika/snov/izrazi_potence/izrazi_potence_razlaga.html">Potence in algebrski izrazi</a>
+          <a href="/views/poklicna_matematika/snov/ulomki_odstotki/ulomki_odstotki_razlaga.html">Ulomki, razmerja in odstotki</a>
+          <a href="/views/poklicna_matematika/snov/realna_stevila_koreni/realna_stevila_koreni_razlaga.html">Realna števila, koreni in absolutna vrednost</a>
+          <a href="/views/poklicna_matematika/snov/geometrija_ravnine/geometrija_ravnine_razlaga.html">Osnove geometrije v ravnini</a>
+          <a href="/views/poklicna_matematika/snov/trikotnik_kotne/trikotnik_kotne_razlaga.html">Pravokotni trikotnik, sinusni in kosinusni izrek</a>
+          <a href="/views/poklicna_matematika/snov/obsegi_ploscine/obsegi_ploscine_razlaga.html">Obsegi in ploščine likov</a>
+          <a href="/views/poklicna_matematika/snov/povrsine_prostornine/povrsine_prostornine_razlaga.html">Površine in prostornine teles</a>
+          <a href="/views/poklicna_matematika/snov/linearna_funkcija/linearna_funkcija_razlaga.html">Linearna funkcija in linearne enačbe</a>
+          <a href="/views/poklicna_matematika/snov/kvadratna_funkcija/kvadratna_funkcija_razlaga.html">Kvadratna funkcija in kvadratna enačba</a>
+          <a href="/views/poklicna_matematika/snov/polinomi_racionalna/polinomi_racionalna_razlaga.html">Potenčna funkcija, polinomi in racionalna funkcija</a>
+          <a href="/views/poklicna_matematika/snov/eksponentna_logaritemska/eksponentna_logaritemska_razlaga.html">Eksponentna in logaritemska funkcija</a>
+          <a href="/views/poklicna_matematika/snov/kotne_funkcije_pm/kotne_funkcije_pm_razlaga.html">Kotne funkcije</a>
+          <a href="/views/poklicna_matematika/snov/zaporedja_pm/zaporedja_pm_razlaga.html">Zaporedja</a>
+          <a href="/views/poklicna_matematika/snov/statistika_pm/statistika_pm_razlaga.html">Obdelava podatkov</a>
+          <a href="/views/poklicna_matematika/snov/odvod_pm/odvod_pm_razlaga.html">Diferencialni račun</a>
+          <a href="/views/poklicna_matematika/snov/kombinatorika_verjetnost/kombinatorika_verjetnost_razlaga.html">Kombinatorika in verjetnost</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_matematika/naloge/naloge.html" class="label">Naloge</a>
+          <button class="dropdown-toggle" data-target="poklicna_matematika-naloge" aria-label="Razširi naloge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_matematika-naloge">
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=stevila_deljivost">Naravna in cela števila, deljivost</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=izrazi_potence">Potence in algebrski izrazi</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=ulomki_odstotki">Ulomki, razmerja in odstotki</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=realna_stevila_koreni">Realna števila, koreni in absolutna vrednost</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=geometrija_ravnine">Osnove geometrije v ravnini</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=trikotnik_kotne">Pravokotni trikotnik, sinusni in kosinusni izrek</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=obsegi_ploscine">Obsegi in ploščine likov</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=povrsine_prostornine">Površine in prostornine teles</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=linearna_funkcija">Linearna funkcija in linearne enačbe</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=kvadratna_funkcija">Kvadratna funkcija in kvadratna enačba</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=polinomi_racionalna">Potenčna funkcija, polinomi in racionalna funkcija</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=eksponentna_logaritemska">Eksponentna in logaritemska funkcija</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=kotne_funkcije_pm">Kotne funkcije</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=zaporedja_pm">Zaporedja</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=statistika_pm">Obdelava podatkov</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=odvod_pm">Diferencialni račun</a>
+          <a href="/views/poklicna_matematika/naloge/naloge.html?snov=kombinatorika_verjetnost">Kombinatorika in verjetnost</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_matematika/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="poklicna_matematika-matura" aria-label="Razširi maturo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub" id="poklicna_matematika-matura">
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_matematika/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="poklicna_matematika-matura-pole" aria-label="Razširi maturitetne pole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_matematika-matura-pole">
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2021">Matura 2021</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2020">Matura 2020</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2019">Matura 2019</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2018">Matura 2018</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2017">Matura 2017</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2016">Matura 2016</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2015">Matura 2015</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2014">Matura 2014</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2013">Matura 2013</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2012">Matura 2012</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2011">Matura 2011</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2010">Matura 2010</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2009">Matura 2009</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2008">Matura 2008</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2007">Matura 2007</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2006">Matura 2006</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2005">Matura 2005</a>
+              <a href="/views/poklicna_matematika/matura/pole/leto.html?leto=2004">Matura 2004</a>
+            </div>
+          </div>
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_matematika/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="poklicna_matematika-matura-snov" aria-label="Razširi maturitetne naloge po snovi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_matematika-matura-snov">
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=stevila_deljivost">Naravna in cela števila, deljivost</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=izrazi_potence">Potence in algebrski izrazi</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=ulomki_odstotki">Ulomki, razmerja in odstotki</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=realna_stevila_koreni">Realna števila, koreni in absolutna vrednost</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=geometrija_ravnine">Osnove geometrije v ravnini</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=trikotnik_kotne">Pravokotni trikotnik, sinusni in kosinusni izrek</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=obsegi_ploscine">Obsegi in ploščine likov</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=povrsine_prostornine">Površine in prostornine teles</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=linearna_funkcija">Linearna funkcija in linearne enačbe</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=kvadratna_funkcija">Kvadratna funkcija in kvadratna enačba</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=polinomi_racionalna">Potenčna funkcija, polinomi in racionalna funkcija</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=eksponentna_logaritemska">Eksponentna in logaritemska funkcija</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=kotne_funkcije_pm">Kotne funkcije</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=zaporedja_pm">Zaporedja</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=statistika_pm">Obdelava podatkov</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=odvod_pm">Diferencialni račun</a>
+              <a href="/views/poklicna_matematika/matura/po_snovi/naloge.html?poglavje=kombinatorika_verjetnost">Kombinatorika in verjetnost</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_anglescina/poklicna_anglescina.html" class="nav-group-title">
+        <span class="label">Angleščina</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_anglescina-sub" aria-label="Razširi: angleščina">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_anglescina-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_anglescina/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_anglescina-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_anglescina-snov">
+          <a href="/views/poklicna_anglescina/snov/izpit_pm_anglescina/izpit_pm_anglescina_razlaga.html">Izpit iz angleščine na poklicni maturi</a>
+          <a href="/views/poklicna_anglescina/snov/bralno_razumevanje_pm/bralno_razumevanje_pm_razlaga.html">Bralno razumevanje</a>
+          <a href="/views/poklicna_anglescina/snov/slusno_razumevanje_pm/slusno_razumevanje_pm_razlaga.html">Slušno razumevanje</a>
+          <a href="/views/poklicna_anglescina/snov/krajsi_sestavek_pm/krajsi_sestavek_pm_razlaga.html">Krajši pisni sestavek (50–70 besed)</a>
+          <a href="/views/poklicna_anglescina/snov/daljsi_sestavek_pm/daljsi_sestavek_pm_razlaga.html">Daljši pisni sestavek (150–180 besed)</a>
+          <a href="/views/poklicna_anglescina/snov/glagolski_casi_pm/glagolski_casi_pm_razlaga.html">Glagolski časi in modalni glagoli</a>
+          <a href="/views/poklicna_anglescina/snov/pogojniki_trpnik_pm/pogojniki_trpnik_pm_razlaga.html">Pogojniki, trpnik in poročani govor</a>
+          <a href="/views/poklicna_anglescina/snov/besedne_vrste_pm/besedne_vrste_pm_razlaga.html">Členi, predlogi, pridevniki in vprašanja</a>
+          <a href="/views/poklicna_anglescina/snov/besedisce_pm/besedisce_pm_razlaga.html">Besedišče in besedotvorje</a>
+          <a href="/views/poklicna_anglescina/snov/ustni_izpit_pm/ustni_izpit_pm_razlaga.html">Ustni izpit in splošne teme</a>
+          <a href="/views/poklicna_anglescina/snov/strokovna_anglescina_pm/strokovna_anglescina_pm_razlaga.html">Angleščina stroke in poslovna komunikacija</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_anglescina/naloge/naloge.html" class="label">Naloge</a>
+          <button class="dropdown-toggle" data-target="poklicna_anglescina-naloge" aria-label="Razširi naloge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_anglescina-naloge">
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=izpit_pm_anglescina">Izpit iz angleščine na poklicni maturi</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=bralno_razumevanje_pm">Bralno razumevanje</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=slusno_razumevanje_pm">Slušno razumevanje</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=krajsi_sestavek_pm">Krajši pisni sestavek (50–70 besed)</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=daljsi_sestavek_pm">Daljši pisni sestavek (150–180 besed)</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=glagolski_casi_pm">Glagolski časi in modalni glagoli</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=pogojniki_trpnik_pm">Pogojniki, trpnik in poročani govor</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=besedne_vrste_pm">Členi, predlogi, pridevniki in vprašanja</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=besedisce_pm">Besedišče in besedotvorje</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=ustni_izpit_pm">Ustni izpit in splošne teme</a>
+          <a href="/views/poklicna_anglescina/naloge/naloge.html?snov=strokovna_anglescina_pm">Angleščina stroke in poslovna komunikacija</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_anglescina/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="poklicna_anglescina-matura" aria-label="Razširi maturo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub" id="poklicna_anglescina-matura">
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_anglescina/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="poklicna_anglescina-matura-pole" aria-label="Razširi maturitetne pole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_anglescina-matura-pole">
+              <a href="/views/poklicna_anglescina/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/poklicna_anglescina/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/poklicna_anglescina/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/poklicna_anglescina/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/poklicna_anglescina/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/poklicna_anglescina/matura/pole/leto.html?leto=2021">Matura 2021</a>
+            </div>
+          </div>
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_anglescina/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="poklicna_anglescina-matura-snov" aria-label="Razširi maturitetne naloge po snovi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_anglescina-matura-snov">
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=izpit_pm_anglescina">Izpit iz angleščine na poklicni maturi</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=bralno_razumevanje_pm">Bralno razumevanje</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=slusno_razumevanje_pm">Slušno razumevanje</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=krajsi_sestavek_pm">Krajši pisni sestavek (50–70 besed)</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=daljsi_sestavek_pm">Daljši pisni sestavek (150–180 besed)</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=glagolski_casi_pm">Glagolski časi in modalni glagoli</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=pogojniki_trpnik_pm">Pogojniki, trpnik in poročani govor</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=besedne_vrste_pm">Členi, predlogi, pridevniki in vprašanja</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=besedisce_pm">Besedišče in besedotvorje</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=ustni_izpit_pm">Ustni izpit in splošne teme</a>
+              <a href="/views/poklicna_anglescina/matura/po_snovi/naloge.html?poglavje=strokovna_anglescina_pm">Angleščina stroke in poslovna komunikacija</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_avtomehatronika/poklicna_avtomehatronika.html" class="nav-group-title">
+        <span class="label">Avtomehatronika</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_avtomehatronika-sub" aria-label="Razširi: avtomehatronika">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_avtomehatronika-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_avtomehatronika/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_avtomehatronika-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_avtomehatronika-snov">
+          <a href="/views/poklicna_avtomehatronika/snov/avm_motor_delovanje/avm_motor_delovanje_razlaga.html">Delovanje motorja z notranjim zgorevanjem</a>
+          <a href="/views/poklicna_avtomehatronika/snov/avm_tvorba_zmesi/avm_tvorba_zmesi_razlaga.html">Tvorba zmesi, vžig in izpušni plini</a>
+          <a href="/views/poklicna_avtomehatronika/snov/avm_hibridni_elektricni/avm_hibridni_elektricni_razlaga.html">Hibridni in električni pogon</a>
+          <a href="/views/poklicna_avtomehatronika/snov/avm_prenos_moci/avm_prenos_moci_razlaga.html">Prenos moči</a>
+          <a href="/views/poklicna_avtomehatronika/snov/avm_zavore_krmilje/avm_zavore_krmilje_razlaga.html">Zavore, krmilje in vzmetenje</a>
+          <a href="/views/poklicna_avtomehatronika/snov/avm_elektrika_vozila/avm_elektrika_vozila_razlaga.html">Električni sistem vozila</a>
+          <a href="/views/poklicna_avtomehatronika/snov/avm_elektronika_diagnostika/avm_elektronika_diagnostika_razlaga.html">Senzorji, aktuatorji, vodila in diagnostika</a>
+          <a href="/views/poklicna_avtomehatronika/snov/avm_karoserija_vzdrzevanje/avm_karoserija_vzdrzevanje_razlaga.html">Karoserija, varnost in vzdrževanje</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_elektrotehnika/poklicna_elektrotehnika.html" class="nav-group-title">
+        <span class="label">Elektrotehnika</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_elektrotehnika-sub" aria-label="Razširi: elektrotehnika">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_elektrotehnika-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_elektrotehnika/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_elektrotehnika-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_elektrotehnika-snov">
+          <a href="/views/poklicna_elektrotehnika/snov/elt_enosmerna_vezja/elt_enosmerna_vezja_razlaga.html">Enosmerna vezja</a>
+          <a href="/views/poklicna_elektrotehnika/snov/elt_elektricno_magnetno_polje/elt_elektricno_magnetno_polje_razlaga.html">Električno in magnetno polje</a>
+          <a href="/views/poklicna_elektrotehnika/snov/elt_izmenicna_vezja/elt_izmenicna_vezja_razlaga.html">Izmenična vezja</a>
+          <a href="/views/poklicna_elektrotehnika/snov/elt_transformator_stroji/elt_transformator_stroji_razlaga.html">Transformator in električni stroji</a>
+          <a href="/views/poklicna_elektrotehnika/snov/elt_digitalna_tehnika/elt_digitalna_tehnika_razlaga.html">Številski sistemi in logične funkcije</a>
+          <a href="/views/poklicna_elektrotehnika/snov/elt_sekvencna_plk/elt_sekvencna_plk_razlaga.html">Sekvenčna vezja in krmilniki</a>
+          <a href="/views/poklicna_elektrotehnika/snov/elt_elektronska_vezja/elt_elektronska_vezja_razlaga.html">Elektronska vezja</a>
+          <a href="/views/poklicna_elektrotehnika/snov/elt_instalacije_zascita/elt_instalacije_zascita_razlaga.html">Električne inštalacije in zaščita</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_farmacija/poklicna_farmacija.html" class="nav-group-title">
+        <span class="label">Farmacija</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_farmacija-sub" aria-label="Razširi: farmacija">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_farmacija-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_farmacija/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_farmacija-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_farmacija-snov">
+          <a href="/views/poklicna_farmacija/snov/far_farmacevtske_oblike/far_farmacevtske_oblike_razlaga.html">Farmacevtske oblike in izdelava zdravil</a>
+          <a href="/views/poklicna_farmacija/snov/far_racunstvo/far_racunstvo_razlaga.html">Farmacevtsko računstvo in odmerjanje</a>
+          <a href="/views/poklicna_farmacija/snov/far_analiza/far_analiza_razlaga.html">Analiza zdravil</a>
+          <a href="/views/poklicna_farmacija/snov/far_otc_prebavila_dihala/far_otc_prebavila_dihala_razlaga.html">Zdravila brez recepta: dihala, prebavila, bolečina</a>
+          <a href="/views/poklicna_farmacija/snov/far_otc_koza_drugo/far_otc_koza_drugo_razlaga.html">Zdravila brez recepta: koža, oči, sečila in drugo</a>
+          <a href="/views/poklicna_farmacija/snov/far_rastlinske_droge/far_rastlinske_droge_razlaga.html">Rastlinske droge in naravne spojine</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_farmacija/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="poklicna_farmacija-matura" aria-label="Razširi maturo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub" id="poklicna_farmacija-matura">
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_farmacija/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="poklicna_farmacija-matura-pole" aria-label="Razširi maturitetne pole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_farmacija-matura-pole">
+              <a href="/views/poklicna_farmacija/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/poklicna_farmacija/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/poklicna_farmacija/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/poklicna_farmacija/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/poklicna_farmacija/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/poklicna_farmacija/matura/pole/leto.html?leto=2021">Matura 2021</a>
+            </div>
+          </div>
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_farmacija/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="poklicna_farmacija-matura-snov" aria-label="Razširi maturitetne naloge po snovi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_farmacija-matura-snov">
+              <a href="/views/poklicna_farmacija/matura/po_snovi/naloge.html?poglavje=far_farmacevtske_oblike">Farmacevtske oblike in izdelava zdravil</a>
+              <a href="/views/poklicna_farmacija/matura/po_snovi/naloge.html?poglavje=far_racunstvo">Farmacevtsko računstvo in odmerjanje</a>
+              <a href="/views/poklicna_farmacija/matura/po_snovi/naloge.html?poglavje=far_analiza">Analiza zdravil</a>
+              <a href="/views/poklicna_farmacija/matura/po_snovi/naloge.html?poglavje=far_otc_prebavila_dihala">Zdravila brez recepta: dihala, prebavila, bolečina</a>
+              <a href="/views/poklicna_farmacija/matura/po_snovi/naloge.html?poglavje=far_otc_koza_drugo">Zdravila brez recepta: koža, oči, sečila in drugo</a>
+              <a href="/views/poklicna_farmacija/matura/po_snovi/naloge.html?poglavje=far_rastlinske_droge">Rastlinske droge in naravne spojine</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_frizerstvo/poklicna_frizerstvo.html" class="nav-group-title">
+        <span class="label">Frizerstvo</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_frizerstvo-sub" aria-label="Razširi: frizerstvo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_frizerstvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_frizerstvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_frizerstvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_frizerstvo-snov">
+          <a href="/views/poklicna_frizerstvo/snov/fri_trihologija/fri_trihologija_razlaga.html">Trihologija in analiza las</a>
+          <a href="/views/poklicna_frizerstvo/snov/fri_lasisce/fri_lasisce_razlaga.html">Koža lasišča in spremembe</a>
+          <a href="/views/poklicna_frizerstvo/snov/fri_preparati_nega/fri_preparati_nega_razlaga.html">Frizerski preparati in profesionalna nega</a>
+          <a href="/views/poklicna_frizerstvo/snov/fri_barvna_teorija/fri_barvna_teorija_razlaga.html">Barvna teorija in barvne karte</a>
+          <a href="/views/poklicna_frizerstvo/snov/fri_barvanje/fri_barvanje_razlaga.html">Barvanje in razbarvanje</a>
+          <a href="/views/poklicna_frizerstvo/snov/fri_trajno_preoblikovanje/fri_trajno_preoblikovanje_razlaga.html">Trajno preoblikovanje las</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_gastronomija_turisticne/poklicna_gastronomija_turisticne.html" class="nav-group-title">
+        <span class="label">Gastronomija in turistične storitve</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_gastronomija_turisticne-sub" aria-label="Razširi: gastronomija in turistične storitve">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_gastronomija_turisticne-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_gastronomija_turisticne/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_gastronomija_turisticne-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_gastronomija_turisticne-snov">
+          <a href="/views/poklicna_gastronomija_turisticne/snov/gts_recepcija/gts_recepcija_razlaga.html">Receptorska dela</a>
+          <a href="/views/poklicna_gastronomija_turisticne/snov/gts_menuji_prehrana/gts_menuji_prehrana_razlaga.html">Menuji in prehrana</a>
+          <a href="/views/poklicna_gastronomija_turisticne/snov/gts_zivila_pijace/gts_zivila_pijace_razlaga.html">Živila in pijače</a>
+          <a href="/views/poklicna_gastronomija_turisticne/snov/gts_poslovanje/gts_poslovanje_razlaga.html">Uspešnost poslovanja in kalkulacije</a>
+          <a href="/views/poklicna_gastronomija_turisticne/snov/gts_podjetnistvo/gts_podjetnistvo_razlaga.html">Podjetništvo v gostinstvu in turizmu</a>
+          <a href="/views/poklicna_gastronomija_turisticne/snov/gts_kulinaricna_dediscina/gts_kulinaricna_dediscina_razlaga.html">Slovenska kulinarična dediščina in vina</a>
+          <a href="/views/poklicna_gastronomija_turisticne/snov/gts_dediscina_turizem/gts_dediscina_turizem_razlaga.html">Kulturna in naravna dediščina v turizmu</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_gastronomija_turizem/poklicna_gastronomija_turizem.html" class="nav-group-title">
+        <span class="label">Gastronomija in turizem s podjetništvom</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_gastronomija_turizem-sub" aria-label="Razširi: gastronomija in turizem s podjetništvom">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_gastronomija_turizem-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_gastronomija_turizem/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_gastronomija_turizem-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_gastronomija_turizem-snov">
+          <a href="/views/poklicna_gastronomija_turizem/snov/gtp_ekonomika_turizma/gtp_ekonomika_turizma_razlaga.html">Ekonomika gostinstva in turizma</a>
+          <a href="/views/poklicna_gastronomija_turizem/snov/gtp_prehrana_haccp/gtp_prehrana_haccp_razlaga.html">Zdrava prehrana in HACCP</a>
+          <a href="/views/poklicna_gastronomija_turizem/snov/gtp_predpisi_pogodbe/gtp_predpisi_pogodbe_razlaga.html">Pravni predpisi, DDV in prodajna pogodba</a>
+          <a href="/views/poklicna_gastronomija_turizem/snov/gtp_upravicenost_ustanovitev/gtp_upravicenost_ustanovitev_razlaga.html">Upravičenost poslovanja in ustanovitev podjetja</a>
+          <a href="/views/poklicna_gastronomija_turizem/snov/gtp_dediscina/gtp_dediscina_razlaga.html">Kulinarična in kulturna dediščina v turizmu</a>
+          <a href="/views/poklicna_gastronomija_turizem/snov/gtp_komuniciranje_vodenje/gtp_komuniciranje_vodenje_razlaga.html">Komuniciranje in vodenje</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_gospodarstvo/poklicna_gospodarstvo.html" class="nav-group-title">
+        <span class="label">Gospodarstvo</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_gospodarstvo-sub" aria-label="Razširi: gospodarstvo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_gospodarstvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_gospodarstvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_gospodarstvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_gospodarstvo-snov">
+          <a href="/views/poklicna_gospodarstvo/snov/gos_ustanavljanje/gos_ustanavljanje_razlaga.html">Ustanavljanje podjetja</a>
+          <a href="/views/poklicna_gospodarstvo/snov/gos_vodenje_organizacija/gos_vodenje_organizacija_razlaga.html">Vodenje in organizacija</a>
+          <a href="/views/poklicna_gospodarstvo/snov/gos_pogodbe_placila/gos_pogodbe_placila_razlaga.html">Prodajna pogodba in plačilni promet</a>
+          <a href="/views/poklicna_gospodarstvo/snov/gos_nabava_prodaja/gos_nabava_prodaja_razlaga.html">Nabava, zaloge in prodaja</a>
+          <a href="/views/poklicna_gospodarstvo/snov/gos_trzenje/gos_trzenje_razlaga.html">Trženje</a>
+          <a href="/views/poklicna_gospodarstvo/snov/gos_uspesnost/gos_uspesnost_razlaga.html">Uspešnost poslovanja</a>
+          <a href="/views/poklicna_gospodarstvo/snov/gos_dejavnosti_trg/gos_dejavnosti_trg_razlaga.html">Gospodarske dejavnosti in tržno gospodarstvo</a>
+          <a href="/views/poklicna_gospodarstvo/snov/gos_mednarodno_eu/gos_mednarodno_eu_razlaga.html">Mednarodno okolje, EU in trajnostni razvoj</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_graditev_objektov/poklicna_graditev_objektov.html" class="nav-group-title">
+        <span class="label">Graditev objektov</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_graditev_objektov-sub" aria-label="Razširi: graditev objektov">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_graditev_objektov-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_graditev_objektov/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_graditev_objektov-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_graditev_objektov-snov">
+          <a href="/views/poklicna_graditev_objektov/snov/gra_nacrti/gra_nacrti_razlaga.html">Načrti in projektna dokumentacija</a>
+          <a href="/views/poklicna_graditev_objektov/snov/gra_konstrukcije/gra_konstrukcije_razlaga.html">Gradbeni elementi in konstrukcije</a>
+          <a href="/views/poklicna_graditev_objektov/snov/gra_izolacije_sanacije/gra_izolacije_sanacije_razlaga.html">Izolacije, rosišče in sanacije</a>
+          <a href="/views/poklicna_graditev_objektov/snov/gra_instalacije/gra_instalacije_razlaga.html">Inštalacije v stavbah</a>
+          <a href="/views/poklicna_graditev_objektov/snov/gra_zemeljska_dela/gra_zemeljska_dela_razlaga.html">Zemeljska dela in oporni zidovi</a>
+          <a href="/views/poklicna_graditev_objektov/snov/gra_komunala_ceste/gra_komunala_ceste_razlaga.html">Vodovod, kanalizacija in ceste</a>
+          <a href="/views/poklicna_graditev_objektov/snov/gra_statika/gra_statika_razlaga.html">Statika</a>
+          <a href="/views/poklicna_graditev_objektov/snov/gra_trdnost/gra_trdnost_razlaga.html">Trdnost in dimenzioniranje</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_kemija/poklicna_kemija.html" class="nav-group-title">
+        <span class="label">Kemija</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_kemija-sub" aria-label="Razširi: kemija">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_kemija-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_kemija/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_kemija-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_kemija-snov">
+          <a href="/views/poklicna_kemija/snov/zmesi_laboratorij/zmesi_laboratorij_razlaga.html">Snovi, zmesi in laboratorijsko delo</a>
+          <a href="/views/poklicna_kemija/snov/atom_periodni_sistem/atom_periodni_sistem_razlaga.html">Zgradba atoma in periodni sistem</a>
+          <a href="/views/poklicna_kemija/snov/vezi_zgradba_molekul/vezi_zgradba_molekul_razlaga.html">Kemijske vezi in zgradba molekul</a>
+          <a href="/views/poklicna_kemija/snov/agregatna_stanja/agregatna_stanja_razlaga.html">Trdne snovi, tekočine in plini</a>
+          <a href="/views/poklicna_kemija/snov/raztopine_pm/raztopine_pm_razlaga.html">Raztopine</a>
+          <a href="/views/poklicna_kemija/snov/anorganska_nomenklatura/anorganska_nomenklatura_razlaga.html">Oksidacijska števila in anorganska nomenklatura</a>
+          <a href="/views/poklicna_kemija/snov/reakcije_energija/reakcije_energija_razlaga.html">Kemijska reakcija in energija</a>
+          <a href="/views/poklicna_kemija/snov/hitrost_ravnotezje/hitrost_ravnotezje_razlaga.html">Hitrost reakcije in kemijsko ravnotežje</a>
+          <a href="/views/poklicna_kemija/snov/kisline_baze_pm/kisline_baze_pm_razlaga.html">Kisline, baze in pH</a>
+          <a href="/views/poklicna_kemija/snov/redoks_elektrokemija/redoks_elektrokemija_razlaga.html">Redoks reakcije in elektrokemija</a>
+          <a href="/views/poklicna_kemija/snov/mnozina_stehiometrija/mnozina_stehiometrija_razlaga.html">Množina snovi in stehiometrija</a>
+          <a href="/views/poklicna_kemija/snov/racunanje_raztopine/racunanje_raztopine_razlaga.html">Računanje z raztopinami in plini</a>
+          <a href="/views/poklicna_kemija/snov/zrak_voda_nekovine/zrak_voda_nekovine_razlaga.html">Zrak, voda in nekovine</a>
+          <a href="/views/poklicna_kemija/snov/kovine_pm/kovine_pm_razlaga.html">Kovine</a>
+          <a href="/views/poklicna_kemija/snov/ogljikovodiki_pm/ogljikovodiki_pm_razlaga.html">Organske spojine in ogljikovodiki</a>
+          <a href="/views/poklicna_kemija/snov/halogenirani_kisikove/halogenirani_kisikove_razlaga.html">Halogenirani ogljikovodiki in kisikove spojine</a>
+          <a href="/views/poklicna_kemija/snov/biomolekule_pm/biomolekule_pm_razlaga.html">Ogljikovi hidrati, lipidi in dušikove spojine</a>
+          <a href="/views/poklicna_kemija/snov/polimeri_pm/polimeri_pm_razlaga.html">Polimeri</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_kemija/naloge/naloge.html" class="label">Naloge</a>
+          <button class="dropdown-toggle" data-target="poklicna_kemija-naloge" aria-label="Razširi naloge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_kemija-naloge">
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=zmesi_laboratorij">Snovi, zmesi in laboratorijsko delo</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=atom_periodni_sistem">Zgradba atoma in periodni sistem</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=vezi_zgradba_molekul">Kemijske vezi in zgradba molekul</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=agregatna_stanja">Trdne snovi, tekočine in plini</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=raztopine_pm">Raztopine</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=anorganska_nomenklatura">Oksidacijska števila in anorganska nomenklatura</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=reakcije_energija">Kemijska reakcija in energija</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=hitrost_ravnotezje">Hitrost reakcije in kemijsko ravnotežje</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=kisline_baze_pm">Kisline, baze in pH</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=redoks_elektrokemija">Redoks reakcije in elektrokemija</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=mnozina_stehiometrija">Množina snovi in stehiometrija</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=racunanje_raztopine">Računanje z raztopinami in plini</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=zrak_voda_nekovine">Zrak, voda in nekovine</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=kovine_pm">Kovine</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=ogljikovodiki_pm">Organske spojine in ogljikovodiki</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=halogenirani_kisikove">Halogenirani ogljikovodiki in kisikove spojine</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=biomolekule_pm">Ogljikovi hidrati, lipidi in dušikove spojine</a>
+          <a href="/views/poklicna_kemija/naloge/naloge.html?snov=polimeri_pm">Polimeri</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_kemija/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="poklicna_kemija-matura" aria-label="Razširi maturo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub" id="poklicna_kemija-matura">
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_kemija/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="poklicna_kemija-matura-pole" aria-label="Razširi maturitetne pole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_kemija-matura-pole">
+              <a href="/views/poklicna_kemija/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/poklicna_kemija/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/poklicna_kemija/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/poklicna_kemija/matura/pole/leto.html?leto=2023">Matura 2023</a>
+            </div>
+          </div>
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_kemija/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="poklicna_kemija-matura-snov" aria-label="Razširi maturitetne naloge po snovi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_kemija-matura-snov">
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=zmesi_laboratorij">Snovi, zmesi in laboratorijsko delo</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=atom_periodni_sistem">Zgradba atoma in periodni sistem</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=vezi_zgradba_molekul">Kemijske vezi in zgradba molekul</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=agregatna_stanja">Trdne snovi, tekočine in plini</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=raztopine_pm">Raztopine</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=anorganska_nomenklatura">Oksidacijska števila in anorganska nomenklatura</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=reakcije_energija">Kemijska reakcija in energija</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=hitrost_ravnotezje">Hitrost reakcije in kemijsko ravnotežje</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=kisline_baze_pm">Kisline, baze in pH</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=redoks_elektrokemija">Redoks reakcije in elektrokemija</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=mnozina_stehiometrija">Množina snovi in stehiometrija</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=racunanje_raztopine">Računanje z raztopinami in plini</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=zrak_voda_nekovine">Zrak, voda in nekovine</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=kovine_pm">Kovine</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=ogljikovodiki_pm">Organske spojine in ogljikovodiki</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=halogenirani_kisikove">Halogenirani ogljikovodiki in kisikove spojine</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=biomolekule_pm">Ogljikovi hidrati, lipidi in dušikove spojine</a>
+              <a href="/views/poklicna_kemija/matura/po_snovi/naloge.html?poglavje=polimeri_pm">Polimeri</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_kmetijstvo/poklicna_kmetijstvo.html" class="nav-group-title">
+        <span class="label">Kmetijstvo</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_kmetijstvo-sub" aria-label="Razširi: kmetijstvo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_kmetijstvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_kmetijstvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_kmetijstvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_kmetijstvo-snov">
+          <a href="/views/poklicna_kmetijstvo/snov/kme_tla_gnojenje/kme_tla_gnojenje_razlaga.html">Tla in gnojenje</a>
+          <a href="/views/poklicna_kmetijstvo/snov/kme_poljscine_krma/kme_poljscine_krma_razlaga.html">Poljščine in krmne rastline</a>
+          <a href="/views/poklicna_kmetijstvo/snov/kme_vrtnine_sadje_vino/kme_vrtnine_sadje_vino_razlaga.html">Vrtnine, sadje in vinska trta</a>
+          <a href="/views/poklicna_kmetijstvo/snov/kme_zivinoreja/kme_zivinoreja_razlaga.html">Živinoreja</a>
+          <a href="/views/poklicna_kmetijstvo/snov/kme_varstvo_rastlin/kme_varstvo_rastlin_razlaga.html">Varstvo rastlin</a>
+          <a href="/views/poklicna_kmetijstvo/snov/kme_trajnostni_razvoj/kme_trajnostni_razvoj_razlaga.html">Trajnostni razvoj in ekološko kmetovanje</a>
+          <a href="/views/poklicna_kmetijstvo/snov/kme_vodenje_trzenje/kme_vodenje_trzenje_razlaga.html">Vodenje kmetije, prodaja in svetovanje</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_kozmetika/poklicna_kozmetika.html" class="nav-group-title">
+        <span class="label">Kozmetika</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_kozmetika-sub" aria-label="Razširi: kozmetika">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_kozmetika-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_kozmetika/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_kozmetika-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_kozmetika-snov">
+          <a href="/views/poklicna_kozmetika/snov/koz_izdelki_sestava/koz_izdelki_sestava_razlaga.html">Sestava in oblike kozmetičnih izdelkov</a>
+          <a href="/views/poklicna_kozmetika/snov/koz_inci_zakonodaja/koz_inci_zakonodaja_razlaga.html">Označevanje, INCI in zakonodaja</a>
+          <a href="/views/poklicna_kozmetika/snov/koz_vrste_izdelkov/koz_vrste_izdelkov_razlaga.html">Vrste kozmetičnih izdelkov</a>
+          <a href="/views/poklicna_kozmetika/snov/koz_koza/koz_koza_razlaga.html">Zgradba in funkcije kože</a>
+          <a href="/views/poklicna_kozmetika/snov/koz_kozne_bolezni/koz_kozne_bolezni_razlaga.html">Spremembe in bolezni kože</a>
+          <a href="/views/poklicna_kozmetika/snov/koz_somatologija/koz_somatologija_razlaga.html">Somatologija</a>
+          <a href="/views/poklicna_kozmetika/snov/koz_kozmetologija/koz_kozmetologija_razlaga.html">Splošna kozmetologija</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_logistika/poklicna_logistika.html" class="nav-group-title">
+        <span class="label">Logistika</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_logistika-sub" aria-label="Razširi: logistika">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_logistika-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_logistika/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_logistika-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_logistika-snov">
+          <a href="/views/poklicna_logistika/snov/log_blago_embalaza/log_blago_embalaza_razlaga.html">Lastnosti blaga in embalaža</a>
+          <a href="/views/poklicna_logistika/snov/log_pripomocki_infrastruktura/log_pripomocki_infrastruktura_razlaga.html">Transportni pripomočki in infrastruktura</a>
+          <a href="/views/poklicna_logistika/snov/log_organizacija_prevoza/log_organizacija_prevoza_razlaga.html">Organizacija prevoza</a>
+          <a href="/views/poklicna_logistika/snov/log_kombinirani_specificni/log_kombinirani_specificni_razlaga.html">Kombinirani in specifični prevozi</a>
+          <a href="/views/poklicna_logistika/snov/log_potniski_trajnostni/log_potniski_trajnostni_razlaga.html">Potniški in trajnostni promet</a>
+          <a href="/views/poklicna_logistika/snov/log_skladiscenje/log_skladiscenje_razlaga.html">Skladiščenje</a>
+          <a href="/views/poklicna_logistika/snov/log_varno_delo/log_varno_delo_razlaga.html">Varno delo v logistiki</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_medijska_tehnologija/poklicna_medijska_tehnologija.html" class="nav-group-title">
+        <span class="label">Medijska in grafična tehnologija</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_medijska_tehnologija-sub" aria-label="Razširi: medijska in grafična tehnologija">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_medijska_tehnologija-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_medijska_tehnologija/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_medijska_tehnologija-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_medijska_tehnologija-snov">
+          <a href="/views/poklicna_medijska_tehnologija/snov/med_komuniciranje/med_komuniciranje_razlaga.html">Komuniciranje in mediji</a>
+          <a href="/views/poklicna_medijska_tehnologija/snov/med_barva_zvok/med_barva_zvok_razlaga.html">Svetloba, barva in zvok</a>
+          <a href="/views/poklicna_medijska_tehnologija/snov/med_tipografija/med_tipografija_razlaga.html">Tipografija</a>
+          <a href="/views/poklicna_medijska_tehnologija/snov/med_grafika_formati/med_grafika_formati_razlaga.html">Formati, vektorska in bitna grafika</a>
+          <a href="/views/poklicna_medijska_tehnologija/snov/med_prelom/med_prelom_razlaga.html">Prelom in priprava za tisk</a>
+          <a href="/views/poklicna_medijska_tehnologija/snov/med_tehnoloski_proces/med_tehnoloski_proces_razlaga.html">Tehnološki proces, tisk in kalkulacija</a>
+          <a href="/views/poklicna_medijska_tehnologija/snov/med_splet_av/med_splet_av_razlaga.html">Splet in avdiovizualna produkcija</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_mehatronika/poklicna_mehatronika.html" class="nav-group-title">
+        <span class="label">Mehatronika</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_mehatronika-sub" aria-label="Razširi: mehatronika">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_mehatronika-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_mehatronika/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_mehatronika-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_mehatronika-snov">
+          <a href="/views/poklicna_mehatronika/snov/meh_dokumentacija_elementi/meh_dokumentacija_elementi_razlaga.html">Tehnična dokumentacija in strojni elementi</a>
+          <a href="/views/poklicna_mehatronika/snov/meh_cnc/meh_cnc_razlaga.html">Obdelava in CNC</a>
+          <a href="/views/poklicna_mehatronika/snov/meh_elektrotehnika_stroji/meh_elektrotehnika_stroji_razlaga.html">Elektrotehnika in električni stroji</a>
+          <a href="/views/poklicna_mehatronika/snov/meh_pnevmatika_hidravlika/meh_pnevmatika_hidravlika_razlaga.html">Pnevmatika in hidravlika</a>
+          <a href="/views/poklicna_mehatronika/snov/meh_plk_senzorji/meh_plk_senzorji_razlaga.html">Krmilniki, senzorji in HMI</a>
+          <a href="/views/poklicna_mehatronika/snov/meh_regulacije_robotika/meh_regulacije_robotika_razlaga.html">Regulacije, robotika in vzdrževanje</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_naravovarstvo/poklicna_naravovarstvo.html" class="nav-group-title">
+        <span class="label">Naravovarstvo</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_naravovarstvo-sub" aria-label="Razširi: naravovarstvo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_naravovarstvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_naravovarstvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_naravovarstvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_naravovarstvo-snov">
+          <a href="/views/poklicna_naravovarstvo/snov/nar_ekosistemi/nar_ekosistemi_razlaga.html">Ekosistemi in dejavnosti v prostoru</a>
+          <a href="/views/poklicna_naravovarstvo/snov/nar_ekoremediacije/nar_ekoremediacije_razlaga.html">Ekoremediacije</a>
+          <a href="/views/poklicna_naravovarstvo/snov/nar_naravne_vrednote/nar_naravne_vrednote_razlaga.html">Varstvo naravnih vrednot</a>
+          <a href="/views/poklicna_naravovarstvo/snov/nar_vrste_habitati/nar_vrste_habitati_razlaga.html">Ogrožene vrste in habitatni tipi</a>
+          <a href="/views/poklicna_naravovarstvo/snov/nar_monitoring/nar_monitoring_razlaga.html">Ekološke analize in monitoring</a>
+          <a href="/views/poklicna_naravovarstvo/snov/nar_viri_energija/nar_viri_energija_razlaga.html">Naravni viri in energija</a>
+          <a href="/views/poklicna_naravovarstvo/snov/nar_odpadki/nar_odpadki_razlaga.html">Odpadki in krožno gospodarstvo</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_aranzerstvo/poklicna_aranzerstvo.html" class="nav-group-title">
+        <span class="label">Oblikovanje v aranžerstvu</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_aranzerstvo-sub" aria-label="Razširi: oblikovanje v aranžerstvu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_aranzerstvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_aranzerstvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_aranzerstvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_aranzerstvo-snov">
+          <a href="/views/poklicna_aranzerstvo/snov/ara_likovne_spremenljivke/ara_likovne_spremenljivke_razlaga.html">Likovne spremenljivke in barva</a>
+          <a href="/views/poklicna_aranzerstvo/snov/ara_perspektiva/ara_perspektiva_razlaga.html">Perspektiva in prostorsko prikazovanje</a>
+          <a href="/views/poklicna_aranzerstvo/snov/ara_kompozicija/ara_kompozicija_razlaga.html">Oblikovalske zakonitosti</a>
+          <a href="/views/poklicna_aranzerstvo/snov/ara_slogi_zgodnji/ara_slogi_zgodnji_razlaga.html">Zgodovinski slogi do baroka</a>
+          <a href="/views/poklicna_aranzerstvo/snov/ara_slogi_moderni/ara_slogi_moderni_razlaga.html">Slogi 19. in 20. stoletja</a>
+          <a href="/views/poklicna_aranzerstvo/snov/ara_izlozbe_prostor/ara_izlozbe_prostor_razlaga.html">Snovanje aranžiranja in oblikovanja prostora</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_racunalnistvo/poklicna_racunalnistvo.html" class="nav-group-title">
+        <span class="label">Računalništvo</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_racunalnistvo-sub" aria-label="Razširi: računalništvo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_racunalnistvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_racunalnistvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_racunalnistvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_racunalnistvo-snov">
+          <a href="/views/poklicna_racunalnistvo/snov/rac_strojna_oprema/rac_strojna_oprema_razlaga.html">Strojna oprema in predstavitev podatkov</a>
+          <a href="/views/poklicna_racunalnistvo/snov/rac_omrezja_osnove/rac_omrezja_osnove_razlaga.html">Omrežni modeli in naprave</a>
+          <a href="/views/poklicna_racunalnistvo/snov/rac_naslavljanje/rac_naslavljanje_razlaga.html">IP naslavljanje, podomrežja in VLAN</a>
+          <a href="/views/poklicna_racunalnistvo/snov/rac_podatkovne_baze/rac_podatkovne_baze_razlaga.html">Podatkovne baze in SQL</a>
+          <a href="/views/poklicna_racunalnistvo/snov/rac_algoritmi_programiranje/rac_algoritmi_programiranje_razlaga.html">Algoritmi in programiranje</a>
+          <a href="/views/poklicna_racunalnistvo/snov/rac_splet/rac_splet_razlaga.html">Spletne tehnologije</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_strojnistvo/poklicna_strojnistvo.html" class="nav-group-title">
+        <span class="label">Strojništvo</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_strojnistvo-sub" aria-label="Razširi: strojništvo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_strojnistvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_strojnistvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_strojnistvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_strojnistvo-snov">
+          <a href="/views/poklicna_strojnistvo/snov/str_tehnicna_dokumentacija/str_tehnicna_dokumentacija_razlaga.html">Tehnična dokumentacija</a>
+          <a href="/views/poklicna_strojnistvo/snov/str_statika_trdnost/str_statika_trdnost_razlaga.html">Statika in trdnost</a>
+          <a href="/views/poklicna_strojnistvo/snov/str_strojni_elementi/str_strojni_elementi_razlaga.html">Strojni elementi</a>
+          <a href="/views/poklicna_strojnistvo/snov/str_termodinamika/str_termodinamika_razlaga.html">Termodinamika</a>
+          <a href="/views/poklicna_strojnistvo/snov/str_prenos_toplote_energija/str_prenos_toplote_energija_razlaga.html">Prenos toplote in energijski viri</a>
+          <a href="/views/poklicna_strojnistvo/snov/str_obdelava_merjenje/str_obdelava_merjenje_razlaga.html">Obdelava z odrezovanjem in merjenje</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_veterinarstvo/poklicna_veterinarstvo.html" class="nav-group-title">
+        <span class="label">Veterinarstvo</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_veterinarstvo-sub" aria-label="Razširi: veterinarstvo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_veterinarstvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_veterinarstvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_veterinarstvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_veterinarstvo-snov">
+          <a href="/views/poklicna_veterinarstvo/snov/vet_anatomija/vet_anatomija_razlaga.html">Anatomija in fiziologija živali</a>
+          <a href="/views/poklicna_veterinarstvo/snov/vet_bolezenska_stanja/vet_bolezenska_stanja_razlaga.html">Bolezenska stanja</a>
+          <a href="/views/poklicna_veterinarstvo/snov/vet_parazitologija/vet_parazitologija_razlaga.html">Parazitologija</a>
+          <a href="/views/poklicna_veterinarstvo/snov/vet_klinicni_postopki/vet_klinicni_postopki_razlaga.html">Veterinarska tehnologija in klinični postopki</a>
+          <a href="/views/poklicna_veterinarstvo/snov/vet_laboratorij_higiena/vet_laboratorij_higiena_razlaga.html">Laboratorij, higiena živil in zoonoze</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_predsolska_vzgoja/poklicna_predsolska_vzgoja.html" class="nav-group-title">
+        <span class="label">Vzgoja predšolskega otroka</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_predsolska_vzgoja-sub" aria-label="Razširi: vzgoja predšolskega otroka">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_predsolska_vzgoja-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_predsolska_vzgoja/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_predsolska_vzgoja-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_predsolska_vzgoja-snov">
+          <a href="/views/poklicna_predsolska_vzgoja/snov/pvo_pedagogika/pvo_pedagogika_razlaga.html">Pedagogika in pedagoški pristopi</a>
+          <a href="/views/poklicna_predsolska_vzgoja/snov/pvo_razvoj/pvo_razvoj_razlaga.html">Razvoj predšolskega otroka</a>
+          <a href="/views/poklicna_predsolska_vzgoja/snov/pvo_kurikulum/pvo_kurikulum_razlaga.html">Kurikulum za vrtce in načrtovanje</a>
+          <a href="/views/poklicna_predsolska_vzgoja/snov/pvo_igra/pvo_igra_razlaga.html">Igra in področja dejavnosti</a>
+          <a href="/views/poklicna_predsolska_vzgoja/snov/pvo_zdravje/pvo_zdravje_razlaga.html">Varno in zdravo okolje</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_predsolska_vzgoja/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="poklicna_predsolska_vzgoja-matura" aria-label="Razširi maturo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub" id="poklicna_predsolska_vzgoja-matura">
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="poklicna_predsolska_vzgoja-matura-pole" aria-label="Razširi maturitetne pole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_predsolska_vzgoja-matura-pole">
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2021">Matura 2021</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2020">Matura 2020</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2019">Matura 2019</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2018">Matura 2018</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2017">Matura 2017</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2016">Matura 2016</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2015">Matura 2015</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/pole/leto.html?leto=2014">Matura 2014</a>
+            </div>
+          </div>
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_predsolska_vzgoja/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="poklicna_predsolska_vzgoja-matura-snov" aria-label="Razširi maturitetne naloge po snovi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_predsolska_vzgoja-matura-snov">
+              <a href="/views/poklicna_predsolska_vzgoja/matura/po_snovi/naloge.html?poglavje=pvo_pedagogika">Pedagogika in pedagoški pristopi</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/po_snovi/naloge.html?poglavje=pvo_razvoj">Razvoj predšolskega otroka</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/po_snovi/naloge.html?poglavje=pvo_kurikulum">Kurikulum za vrtce in načrtovanje</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/po_snovi/naloge.html?poglavje=pvo_igra">Igra in področja dejavnosti</a>
+              <a href="/views/poklicna_predsolska_vzgoja/matura/po_snovi/naloge.html?poglavje=pvo_zdravje">Varno in zdravo okolje</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_zasebno_varovanje/poklicna_zasebno_varovanje.html" class="nav-group-title">
+        <span class="label">Zasebno varovanje</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_zasebno_varovanje-sub" aria-label="Razširi: zasebno varovanje">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_zasebno_varovanje-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_zasebno_varovanje/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_zasebno_varovanje-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_zasebno_varovanje-snov">
+          <a href="/views/poklicna_zasebno_varovanje/snov/zav_varnost/zav_varnost_razlaga.html">Nacionalna varnost in zasebno varovanje</a>
+          <a href="/views/poklicna_zasebno_varovanje/snov/zav_pooblastila/zav_pooblastila_razlaga.html">Pooblastila varnostnika</a>
+          <a href="/views/poklicna_zasebno_varovanje/snov/zav_kazniva_dejanja/zav_kazniva_dejanja_razlaga.html">Kazniva dejanja in prekrški</a>
+          <a href="/views/poklicna_zasebno_varovanje/snov/zav_komuniciranje/zav_komuniciranje_razlaga.html">Komuniciranje, etika in evidence</a>
+          <a href="/views/poklicna_zasebno_varovanje/snov/zav_tehnicno/zav_tehnicno_razlaga.html">Tehnično varovanje</a>
+          <a href="/views/poklicna_zasebno_varovanje/snov/zav_vzd_prva_pomoc/zav_vzd_prva_pomoc_razlaga.html">Varnost in zdravje pri delu, prva pomoč</a>
+          <a href="/views/poklicna_zasebno_varovanje/snov/zav_pozar/zav_pozar_razlaga.html">Varstvo pred požarom</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_zdravstvena_nega/poklicna_zdravstvena_nega.html" class="nav-group-title">
+        <span class="label">Zdravstvena nega</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_zdravstvena_nega-sub" aria-label="Razširi: zdravstvena nega">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_zdravstvena_nega-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_zdravstvena_nega/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_zdravstvena_nega-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_zdravstvena_nega-snov">
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_varnost/zdn_varnost_razlaga.html">Varnost pacienta in zdravstvenega delavca</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_zivljenjske/zdn_zivljenjske_razlaga.html">Zdravstvena nega pri življenjskih aktivnostih</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_postopki/zdn_postopki_razlaga.html">Diagnostično-terapevtski postopki in zdravila</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_prva_pomoc/zdn_prva_pomoc_razlaga.html">Prva pomoč in nujna stanja</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_internisticna/zdn_internisticna_razlaga.html">Internistična in onkološka zdravstvena nega</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_kirurska/zdn_kirurska_razlaga.html">Kirurška in infekcijska zdravstvena nega</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_dusevno/zdn_dusevno_razlaga.html">Duševno zdravje</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_zena_otrok/zdn_zena_otrok_razlaga.html">Žena, otročnica in otrok</a>
+          <a href="/views/poklicna_zdravstvena_nega/snov/zdn_starostnik/zdn_starostnik_razlaga.html">Starostnik in paliativna oskrba</a>
+        </div>
+      </div>
+
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_zdravstvena_nega/matura/matura.html" class="label">Matura</a>
+          <button class="dropdown-toggle" data-target="poklicna_zdravstvena_nega-matura" aria-label="Razširi maturo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub" id="poklicna_zdravstvena_nega-matura">
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/pole.html" class="label">Maturitetne pole</a>
+              <button class="dropdown-toggle" data-target="poklicna_zdravstvena_nega-matura-pole" aria-label="Razširi maturitetne pole"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_zdravstvena_nega-matura-pole">
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2026">Matura 2026</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2025">Matura 2025</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2024">Matura 2024</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2023">Matura 2023</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2022">Matura 2022</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2021">Matura 2021</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2020">Matura 2020</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2019">Matura 2019</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2018">Matura 2018</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2017">Matura 2017</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2016">Matura 2016</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2015">Matura 2015</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2014">Matura 2014</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/pole/leto.html?leto=2013">Matura 2013</a>
+            </div>
+          </div>
+          <div class="nav-sub-sub-group">
+            <div class="nav-sub-sub-header">
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/po_snovi.html" class="label">Maturitetne naloge po snovi</a>
+              <button class="dropdown-toggle" data-target="poklicna_zdravstvena_nega-matura-snov" aria-label="Razširi maturitetne naloge po snovi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            </div>
+            <div class="nav-sub-sub-list" id="poklicna_zdravstvena_nega-matura-snov">
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_varnost">Varnost pacienta in zdravstvenega delavca</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_zivljenjske">Zdravstvena nega pri življenjskih aktivnostih</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_postopki">Diagnostično-terapevtski postopki in zdravila</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_prva_pomoc">Prva pomoč in nujna stanja</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_internisticna">Internistična in onkološka zdravstvena nega</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_kirurska">Kirurška in infekcijska zdravstvena nega</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_dusevno">Duševno zdravje</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_zena_otrok">Žena, otročnica in otrok</a>
+              <a href="/views/poklicna_zdravstvena_nega/matura/po_snovi/naloge.html?poglavje=zdn_starostnik">Starostnik in paliativna oskrba</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-header">
+      <a href="/views/poklicna_zivilstvo/poklicna_zivilstvo.html" class="nav-group-title">
+        <span class="label">Živilstvo in prehrana</span>
+      </a>
+      <button class="dropdown-toggle" data-target="poklicna_zivilstvo-sub" aria-label="Razširi: živilstvo in prehrana">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-sub" id="poklicna_zivilstvo-sub">
+      <div class="nav-sub-group">
+        <div class="nav-sub-header">
+          <a href="/views/poklicna_zivilstvo/snov/snov.html" class="label">Snov</a>
+          <button class="dropdown-toggle" data-target="poklicna_zivilstvo-snov" aria-label="Razširi snov"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="nav-sub-list" id="poklicna_zivilstvo-snov">
+          <a href="/views/poklicna_zivilstvo/snov/ziv_zita/ziv_zita_razlaga.html">Žita, mlinarstvo in pekarstvo</a>
+          <a href="/views/poklicna_zivilstvo/snov/ziv_slascice/ziv_slascice_razlaga.html">Slaščičarstvo in testenine</a>
+          <a href="/views/poklicna_zivilstvo/snov/ziv_sadje/ziv_sadje_razlaga.html">Sadje, zelenjava in pijače</a>
+          <a href="/views/poklicna_zivilstvo/snov/ziv_pivo/ziv_pivo_razlaga.html">Pivovarstvo in fermentirane pijače</a>
+          <a href="/views/poklicna_zivilstvo/snov/ziv_meso/ziv_meso_razlaga.html">Meso in mesni izdelki</a>
+          <a href="/views/poklicna_zivilstvo/snov/ziv_mleko/ziv_mleko_razlaga.html">Mleko, mlečni izdelki in jajca</a>
+          <a href="/views/poklicna_zivilstvo/snov/ziv_prehrana/ziv_prehrana_razlaga.html">Prehrana in dietetika</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- /POKLICNA MATURA -->
+</div> <!-- /poklicna matura -->
 
 </nav>

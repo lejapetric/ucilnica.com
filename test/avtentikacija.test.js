@@ -10,6 +10,10 @@ process.env.ZAKLEP = "1";
 const { default: app } = await import("../app.js");
 const { default: Uporabnik } = await import("../api/models/uporabnik.js");
 const { default: Napredek } = await import("../api/models/napredek.js");
+const { default: Ustni } = await import("../api/models/ustni.js");
+const { default: Priprava } = await import("../api/models/priprava.js");
+const { default: Branje } = await import("../api/models/branje.js");
+const { default: Obisk } = await import("../api/models/obisk.js");
 const eposta = await import("../api/utils/eposta.js");
 
 const baza = [];
@@ -43,6 +47,27 @@ Napredek.deleteMany = async (q) => {
   for (let i = napredek.length - 1; i >= 0; i--)
     if (String(napredek[i].uporabnik) === String(q.uporabnik)) napredek.splice(i, 1);
 };
+const ustniZapisi = [];
+Ustni.findOneAndUpdate = async (filter, posodobitev) => {
+  let z = ustniZapisi.find((n) => String(n.uporabnik) === String(filter.uporabnik) && n.vprasanje === filter.vprasanje);
+  if (!z) ustniZapisi.push((z = { ...filter, ponovitve: 0, stevci: { znam: 0, negotovo: 0, ne_znam: 0 } }));
+  Object.assign(z, posodobitev.$set);
+  z.ponovitve += posodobitev.$inc.ponovitve;
+  for (const [k, v] of Object.entries(posodobitev.$inc)) if (k.startsWith("stevci.")) z.stevci[k.slice(7)] += v;
+  return z;
+};
+Ustni.find = (filter) => {
+  const v = ustniZapisi.filter((n) => String(n.uporabnik) === String(filter.uporabnik) && (!filter.predmet || n.predmet === filter.predmet));
+  return { select: () => ({ lean: async () => v }) };
+};
+Ustni.deleteMany = async (q) => {
+  for (let i = ustniZapisi.length - 1; i >= 0; i--)
+    if (String(ustniZapisi[i].uporabnik) === String(q.uporabnik)) ustniZapisi.splice(i, 1);
+};
+const izbrisani = [];
+Priprava.deleteMany = async (q) => void izbrisani.push(["priprava", String(q.uporabnik)]);
+Branje.deleteMany = async (q) => void izbrisani.push(["branje", String(q.uporabnik)]);
+Obisk.deleteMany = async (q) => void izbrisani.push(["obisk", String(q.uporabnik)]);
 Object.defineProperty(mongoose.connection, "readyState", { get: () => 1, configurable: true });
 
 let server, url;
@@ -98,10 +123,16 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   // Nova povezava razveljavi staro
   const stari = zetonIzEposte();
   assert.equal((await post("/potrdi-email/ponovno", { email: "ana@primer.si" })).status, 200);
-  assert.equal((await post("/potrdi-email", { zeton: stari })).status, 400);
-  assert.equal((await post("/potrdi-email", { zeton: "x".repeat(43) })).status, 400);
+  assert.equal((await post("/potrdi-email", { zeton: stari, geslo })).status, 400);
+  assert.equal((await post("/potrdi-email", { zeton: "x".repeat(43), geslo })).status, 400);
+  // Brez gesla ali z napačnim geslom se e-naslov ne potrdi (in povezava ostane veljavna)
+  assert.equal((await post("/potrdi-email", { zeton: zetonIzEposte() })).status, 400);
+  const napacnoGeslo = await post("/potrdi-email", { zeton: zetonIzEposte(), geslo: "Drugo12345" });
+  assert.equal(napacnoGeslo.status, 400);
+  assert.equal((await napacnoGeslo.json()).geslo, true);
+  assert.equal(napacnoGeslo.headers.get("set-cookie"), null);
 
-  const potrditev = await post("/potrdi-email", { zeton: zetonIzEposte() });
+  const potrditev = await post("/potrdi-email", { zeton: zetonIzEposte(), geslo });
   assert.equal(potrditev.status, 200);
   const potrjen = await potrditev.json();
   assert.equal(potrjen.emailPotrjen, true);
@@ -151,7 +182,7 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   assert.equal((await (await get("/napredek?stanje=neuspesno", piskotek)).json()).length, 0);
 
   // Maturitetna izbirna naloga: napačen odgovor je neuspešen, pravilen uspešen
-  const mat = await (await get("/matura/naloge?predmet=fizika", piskotek)).json();
+  const mat = await (await get("/matura/naloge?predmet=fizika&vrsta=vadbena", piskotek)).json();
   const izbirna = mat.find((n) => n.odklenjena && n.odgovor?.tip === "izbira" && !n.odgovor.vec);
   assert.ok(izbirna, "odklenjena izbirna naloga iz fizike");
   const kljuc = `${izbirna.pola.id}-${izbirna.id}`;
@@ -172,6 +203,18 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   mz = (await (await get(`/napredek?vir=matura&poglavje=${mz.poglavja[0]}`, piskotek)).json()).find((z) => z.naloga === kljuc);
   assert.equal(mz.stanje, "neuspesno");
 
+  // Ustni del: samoocena se shrani prijavljenemu, zadnja ocena velja, števci se seštevajo
+  assert.equal((await post("/ustni/mat-u-or-3-1/ocena", { ocena: "znam" })).status, 401);
+  assert.equal((await post("/ustni/mat-u-or-3-1/ocena", { ocena: "mogoce" }, piskotek)).status, 400);
+  assert.equal((await post("/ustni/ne-obstaja/ocena", { ocena: "znam" }, piskotek)).status, 404);
+  assert.equal((await post("/ustni/mat-u-or-3-1/ocena", { ocena: "ne_znam" }, piskotek)).status, 200);
+  const ocena = await (await post("/ustni/mat-u-or-3-1/ocena", { ocena: "negotovo" }, piskotek)).json();
+  assert.equal(ocena.ocena, "negotovo");
+  assert.equal(ocena.ponovitve, 2);
+  assert.deepEqual(ocena.stevci, { znam: 0, negotovo: 1, ne_znam: 1 });
+  const ustniNapredek = await (await get("/ustni/napredek?predmet=matematika", piskotek)).json();
+  assert.deepEqual(ustniNapredek.map((z) => [z.vprasanje, z.ocena, z.poglavje]), [["mat-u-or-3-1", "negotovo", "mnozice"]]);
+
   const odjava = await post("/odjava", {}, piskotek);
   assert.equal(odjava.status, 204);
   assert.match(odjava.headers.get("set-cookie"), /piflar_zeton=;/);
@@ -180,19 +223,23 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
 test("urejanje profila, nastavitve, sprememba gesla in izbris računa", async () => {
   const geslo = "Profil1234";
   await post("/registracija", { ime: "Bor", priimek: "Kos", email: "bor@primer.si", geslo });
-  await post("/potrdi-email", { zeton: zetonIzEposte() });
+  await post("/potrdi-email", { zeton: zetonIzEposte(), geslo });
   const piskotek = piskotekIz(await post("/prijava", { email: "bor@primer.si", geslo }));
+  const drugaNaprava = piskotekIz(await post("/prijava", { email: "bor@primer.si", geslo }));
 
   assert.equal((await zahteva("PATCH", "/jaz", { ime: "Bor" })).status, 401);
   assert.equal((await zahteva("PATCH", "/jaz", { letnik: 7 }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { tipSole: "fakulteta" }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { ime: " " }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { slika: "javascript:alert(1)" }, piskotek)).status, 400);
+  assert.equal((await zahteva("PATCH", "/jaz", { predmeti: ["matematika", "../admin"] }, piskotek)).status, 400);
+  assert.equal((await zahteva("PATCH", "/jaz", { predmeti: "matematika" }, piskotek)).status, 400);
 
   const slika = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
   const res = await zahteva("PATCH", "/jaz", {
     ime: "Bor", priimek: "Kos", letnik: "4", tipSole: "srednja_strokovna", letoMature: "2027",
     ravenMatematike: "visja", sola: "Gimnazija Kranj", starost: "", slika, nastavitve: { novice: true },
+    predmeti: ["poklicna_matematika", "poklicna_slovenscina", "poklicna_matematika"],
   }, piskotek);
   assert.equal(res.status, 200);
   const u = await res.json();
@@ -202,15 +249,23 @@ test("urejanje profila, nastavitve, sprememba gesla in izbris računa", async ()
   assert.equal(u.slika, slika);
   assert.equal(u.nastavitve.novice, true);
   assert.equal(u.nastavitve.opomniki, true);
+  assert.deepEqual(u.predmeti, ["poklicna_matematika", "poklicna_slovenscina"]);
 
   assert.equal((await post("/jaz/geslo", { staro: "napacno", novo: "Novo12345" }, piskotek)).status, 400);
   assert.equal((await post("/jaz/geslo", { staro: geslo, novo: "slabo" }, piskotek)).status, 400);
-  assert.equal((await post("/jaz/geslo", { staro: geslo, novo: "Novo12345" }, piskotek)).status, 200);
+  const sprememba = await post("/jaz/geslo", { staro: geslo, novo: "Novo12345" }, piskotek);
+  assert.equal(sprememba.status, 200);
   assert.equal((await post("/prijava", { email: "bor@primer.si", geslo: "Novo12345" })).status, 200);
+  // Sprememba gesla odjavi druge naprave, ta naprava dobi nov piškotek
+  assert.equal((await get("/jaz", drugaNaprava)).status, 401);
+  assert.equal((await get("/jaz", piskotek)).status, 401);
+  const novPiskotek = piskotekIz(sprememba);
+  assert.equal((await get("/jaz", novPiskotek)).status, 200);
 
-  assert.equal((await zahteva("DELETE", "/jaz", { geslo }, piskotek)).status, 400);
-  assert.equal((await zahteva("DELETE", "/jaz", { geslo: "Novo12345" }, piskotek)).status, 204);
+  assert.equal((await zahteva("DELETE", "/jaz", { geslo }, novPiskotek)).status, 400);
+  assert.equal((await zahteva("DELETE", "/jaz", { geslo: "Novo12345" }, novPiskotek)).status, 204);
   assert.equal(baza.some((x) => x.email === "bor@primer.si"), false);
+  assert.deepEqual(izbrisani.map(([zbirka]) => zbirka), ["priprava", "branje", "obisk"], "izbriše tudi tedensko pripravo");
   assert.equal((await post("/prijava", { email: "bor@primer.si", geslo: "Novo12345" })).status, 401);
 });
 

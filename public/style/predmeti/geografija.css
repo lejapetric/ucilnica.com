@@ -100,4 +100,3 @@ html[data-predmet="geografija"] .tip-naloga-oznaka { color: var(--gozd); font-si
 html[data-predmet="geografija"] .tip-naloge h5 { font-family: var(--font-oznake); font-size: 15px; color: var(--okra); }
 html[data-predmet="geografija"] .tip-naloge ol.postopek > li::before { background: none; border: 2px solid var(--primary); color: var(--primary); line-height: 20px; }
 html[data-predmet="geografija"] .kazalo .kazalo-st { color: var(--okra); font-family: var(--font-oznake); font-size: 16px; }
-html[data-predmet="geografija"][data-theme="dark"] .menu-btn { color: #10181A; }

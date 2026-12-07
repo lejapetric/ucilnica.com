@@ -107,5 +107,3 @@ html[data-predmet="matematika"] .tip-naloge ol.postopek > li::before { font-fami
 html[data-predmet="matematika"][data-theme="dark"] .tip-naloge ol.postopek > li::before { background: var(--primary); color: #16181D; }
 html[data-predmet="matematika"] .kazalo .kazalo-st { font-family: var(--font-oznake); color: var(--rdeca); }
 html[data-predmet="matematika"] .link-item .arrow { color: var(--rdeca); }
-html[data-predmet="matematika"] .menu-btn { background: var(--platnica); }
-html[data-predmet="matematika"][data-theme="dark"] .menu-btn { background: var(--primary); color: #16181D; }

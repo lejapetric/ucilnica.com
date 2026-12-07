@@ -3,7 +3,7 @@
 // Stran izbere atribut data-stran na <script>.
 (() => {
   const stran = document.currentScript?.dataset.stran;
-  const TEMA_KLJUC = "piflar-tema";
+  const TEMA_KLJUC = "piflar-tema-izbira";
   const VELIKOST_SLIKE = 256; // px, slika se pomanjša v brskalniku
 
   const poslji = (metoda, pot, telo) =>
@@ -81,14 +81,63 @@
     form.letoMature.value = u.letoMature ?? "";
     form.querySelector(`[name="tipSole"][value="${u.tipSole ?? "gimnazija"}"]`).checked = true;
     form.querySelector(`[name="ravenMatematike"][value="${u.ravenMatematike ?? ""}"]`).checked = true;
-    const opomba = () =>
-      (document.getElementById("tipSoleOpomba").hidden = form.tipSole.value !== "srednja_strokovna");
-    form.querySelectorAll('[name="tipSole"]').forEach((r) => r.addEventListener("change", opomba));
-    opomba();
-    form.ime.addEventListener("input", izrisiSliko);
-    form.priimek.addEventListener("input", izrisiSliko);
+
+    // Moji predmeti: seznam predmetov splošne ali poklicne mature (po vrsti šole),
+    // imena vzamemo s kart na naslovnici, da je seznam vedno enak kot tam.
+    const izbrani = new Set(u.predmeti ?? []);
+    const izbira = document.getElementById("predmetiIzbira");
+    let vsiPredmeti = [];
+    const izrisiPredmete = () => {
+      const poklicna = form.tipSole.value === "srednja_strokovna";
+      const nasi = vsiPredmeti.filter((p) => p.slug.startsWith("poklicna_") === poklicna);
+      izbira.replaceChildren(
+        ...nasi.map((p) => {
+          const label = document.createElement("label");
+          const cb = Object.assign(document.createElement("input"), { type: "checkbox", value: p.slug, checked: izbrani.has(p.slug) });
+          cb.addEventListener("change", () => (cb.checked ? izbrani.add(p.slug) : izbrani.delete(p.slug)));
+          const ime = document.createElement("span");
+          ime.textContent = p.ime;
+          label.append(cb, ime);
+          return label;
+        })
+      );
+      if (!nasi.length) izbira.textContent = "Seznama predmetov ni bilo mogoče naložiti.";
+    };
+    try {
+      const html = await (await fetch("/")).text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      vsiPredmeti = [...doc.querySelectorAll("#predmeti a.chapter-card")]
+        .map((a) => ({ slug: a.getAttribute("href")?.match(/^\/views\/([a-z_]+)\/\1\.html$/)?.[1], ime: a.querySelector("h3")?.textContent.trim() }))
+        .filter((p) => p.slug && p.ime);
+    } catch {
+      /* brez seznama: izbira ostane prazna */
+    }
+    form.querySelectorAll('[name="tipSole"]').forEach((r) => r.addEventListener("change", izrisiPredmete));
+    izrisiPredmete();
+    // Glava na tabli: ime in oznake (šola, letnik, matura) iz shranjenih podatkov
+    const RAVNI = { osnovna: "osnovna", visja: "višja" };
+    const izrisiGlavo = () => {
+      const ime = [form.ime.value.trim(), form.priimek.value.trim()].filter(Boolean).join(" ");
+      document.getElementById("profilIme").textContent = ime || "Uredi podatke";
+      const oznake = [
+        u.sola,
+        u.letnik && `${u.letnik}. letnik`,
+        u.letoMature && `Matura ${u.letoMature}`,
+        RAVNI[u.ravenMatematike] && `Matematika: ${RAVNI[u.ravenMatematike]}`,
+      ].filter(Boolean);
+      document.getElementById("profilOznake").replaceChildren(
+        ...oznake.map((o) => Object.assign(document.createElement("li"), { textContent: o }))
+      );
+    };
+
+    form.ime.addEventListener("input", () => (izrisiSliko(), izrisiGlavo()));
+    form.priimek.addEventListener("input", () => (izrisiSliko(), izrisiGlavo()));
     izrisiSliko();
+    izrisiGlavo();
+    document.getElementById("slikaGumbi").hidden = false;
     form.hidden = false;
+    // povezava »Uredi izbiro« z naslovnice (/profil.html#predmeti): obrazec je bil skrit
+    if (location.hash === "#predmeti") document.getElementById("predmeti").scrollIntoView({ block: "start" });
 
     document.getElementById("slikaVnos").addEventListener("change", async (e) => {
       const datoteka = e.target.files?.[0];
@@ -120,11 +169,19 @@
         letnik: form.letnik.value,
         letoMature: form.letoMature.value,
         ravenMatematike: form.ravenMatematike.value,
+        // predmeti druge mature (npr. po menjavi šole) se ne shranijo; če seznama
+        // ni bilo mogoče naložiti, shranjene izbire ne spreminjamo
+        ...(vsiPredmeti.length && {
+          predmeti: [...izbrani].filter(
+            (p) => vsiPredmeti.some((x) => x.slug === p) && p.startsWith("poklicna_") === (form.tipSole.value === "srednja_strokovna")
+          ),
+        }),
         slika,
       });
       const telo = await res?.json().catch(() => null);
       if (!res?.ok) return sporoci(sporocilo, telo?.message || "Shranjevanje ni uspelo.");
       Object.assign(u, telo);
+      izrisiGlavo();
       obvestiGlavo(telo);
       sporoci(sporocilo, "Shranjeno.", true);
     });
@@ -138,7 +195,7 @@
     if (!u) return;
     document.getElementById("nastavitve").hidden = false;
 
-    // Tema: shrani se v brskalnik (kot stikalo v glavi); "Kot sistem" izbriše izbiro
+    // Tema: shrani se v brskalnik; "Kot sistem" (privzeto) izbriše izbiro
     let shranjena = null;
     try {
       shranjena = localStorage.getItem(TEMA_KLJUC);

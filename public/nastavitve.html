@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nastavitve | Piflar.si</title>
+  <title>Nastavitve | Učilnica.com</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,10 +29,22 @@
             <h2>Videz</h2>
             <div class="prijava-polje">
               <span>Tema</span>
-              <div class="racun-izbira" role="radiogroup" aria-label="Tema">
-                <label><input type="radio" name="tema" value="light"><span>Svetla</span></label>
-                <label><input type="radio" name="tema" value="dark"><span>Temna</span></label>
-                <label><input type="radio" name="tema" value="sistem"><span>Kot sistem</span></label>
+              <div class="tema-kartice" role="radiogroup" aria-label="Tema">
+                <label class="tema-kartica">
+                  <input type="radio" name="tema" value="light">
+                  <span class="tema-predogled tp-svetla"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span>
+                  <span class="tema-ime">Svetla<small>Vedno svetla stran</small></span>
+                </label>
+                <label class="tema-kartica">
+                  <input type="radio" name="tema" value="dark">
+                  <span class="tema-predogled tp-temna"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span>
+                  <span class="tema-ime">Temna<small>Vedno temna stran</small></span>
+                </label>
+                <label class="tema-kartica">
+                  <input type="radio" name="tema" value="sistem">
+                  <span class="tema-predogled tp-naprava"><span class="tp-pol tp-svetla"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span><span class="tp-pol tp-temna"><span class="tema-mini" aria-hidden="true"><span class="tm-glava"><i></i><i></i></span><span class="tm-telo"><span class="tm-naslov"></span><span class="tm-vrstica"></span><span class="tm-vrstica tm-kratka"></span><span class="tm-kartice"><i></i><i></i></span></span></span></span></span>
+                  <span class="tema-ime">Kot naprava<small>Sledi nastavitvi računalnika ali telefona</small></span>
+                </label>
               </div>
             </div>
             <label class="prijava-polje"><span>Jezik</span>
@@ -49,7 +61,7 @@
               <input type="checkbox" name="opomniki">
             </label>
             <label class="racun-stikalo">
-              <span>Novosti na Piflarju<small>Nova snov, nove rešene pole in posebne ponudbe.</small></span>
+              <span>Novosti na Učilnici<small>Nova snov, nove rešene pole in posebne ponudbe.</small></span>
               <input type="checkbox" name="novice">
             </label>
             <p id="obvestilaSporocilo" class="prijava-sporocilo uspeh" role="status"></p>

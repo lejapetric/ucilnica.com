@@ -1,0 +1,102 @@
+# Zimski rok 2023 (februar 2024), poklicna matura, prava pola RIC P233-C101-1-1; rešitve po navodilih P233-C101-1-3.
+from pm_slike import stolpicni
+from lib import U, naloga, tabela, mreza, krivulja, tocka, svg, MODRA, RDECA
+from slike import krivulja_omejena, crta, stevilska_premica
+
+LETO, ROK = 2023, "zimski"
+DATUM = "ponedeljek, 5. februar 2024"
+RIC = {"pola": "https://www.ric.si/mma/P233-C101-1-1.pdf/20240407133129/?m=1712489489",
+       "ocenjevanje": "https://www.ric.si/mma/P233-C101-1-3.pdf/20240407133130/?m=1712489489"}
+
+_f6 = lambda x: (4 * x - 2) / x
+_koraki = [7500, 4235, 8000, 8240, 8500, 2400, 9000]
+
+NALOGE = [
+    naloga("A1", "ulomki_odstotki", 4,
+           r"Mia sestavlja sestavljanko s \(1500\) kosi. Prvi dan je uporabila \(24\ \%\) vseh kosov, drugi dan je dodala \(\dfrac{3}{5}\) preostalih kosov, tretji dan pa še \(260\) kosov. Koliko kosov mora Mia še dodati, da bo sestavljanka dokončana?",
+           r"\(196\) kosov",
+           [("0,24 · 1500 = 360", "Prvi dan."), ("1500 − 360 = 1140", "Preostanek po prvem dnevu."),
+            (U("3", "5") + " · 1140 = 684", "Drugi dan."), ("!1500 − 360 − 684 − 260 = 196", "Toliko kosov še manjka.")]),
+    naloga("A2", "zaporedja_pm", 4,
+           r"Dopolnite zaporedje \(320, \_\_, \_\_, \_\_, \dfrac{5}{64}\) tako, da bo vseh pet števil tvorilo padajoče geometrijsko zaporedje.",
+           r"\(320, 40, 5, \dfrac{5}{8}, \dfrac{5}{64}\)",
+           [("a<sub>5</sub> = a<sub>1</sub>q<sup>4</sup>:  " + U("5", "64") + " = 320 q<sup>4</sup>", ""),
+            ("q<sup>4</sup> = " + U("1", "4096") + "  ⇒  q = " + U("1", "8"), "Zaporedje pada, zato vzamemo pozitivni q."),
+            ("!320, 40, 5, " + U("5", "8") + ", " + U("5", "64"), "")]),
+    naloga("A3", "linearna_funkcija", 4,
+           r"Najem avtomobila brez omejitve kilometrov stane \(50\) EUR na dan. Najem z omejitvijo na \(200\) prevoženih kilometrov na dan stane \(40\) EUR na dan, za vsak dodatni kilometer pa ponudnik zaračuna \(0{,}30\) EUR. Najmanj koliko kilometrov je treba prevoziti v enem dnevu, da je ugodnejši najem brez omejitve?",
+           r"Najmanj \(234\ \mathrm{km}\).",
+           [("0,30 · x > 50 − 40", "x je število dodatnih kilometrov."), ("x > 33,3", ""),
+            ("200 + 33,3 = 233,3", ""), ("!Najmanj 234 km", "")]),
+    naloga("A4", "kotne_funkcije_pm", 4,
+           r"Dana je funkcija \(f(x) = 2\sin\left(\dfrac{x}{2} + \dfrac{\pi}{6}\right) - 2\). Izračunajte začetno vrednost funkcije \(f\) in zapišite največjo vrednost, ki jo funkcija lahko doseže.",
+           r"\(f(0) = -1\), največja vrednost \(0\)",
+           [("f(0) = 2 sin " + U("π", "6") + " − 2 = 2 · " + U("1", "2") + " − 2", ""), ("!f(0) = −1", ""),
+            ("!2 · 1 − 2 = 0", "Sinus ima največjo vrednost 1.")]),
+    naloga("A5", "kvadratna_funkcija", 4,
+           r"Rešite neenačbo \((x + 2)^2 \le x^2 + 8\) in rešitev predstavite na številski premici.",
+           r"\(x \le 1\)",
+           [("x<sup>2</sup> + 4x + 4 ≤ x<sup>2</sup> + 8", ""), ("4x ≤ 4", ""), ("!x ≤ 1", ""),
+            ("@slika", stevilska_premica([(None, 1, False, True, MODRA)], od=-4, do=4))]),
+    naloga("A6", "polinomi_racionalna", 4,
+           r"Narišite graf racionalne funkcije \(f(x) = \dfrac{4x - 2}{x}\).",
+           r"ničla \(x = \dfrac{1}{2}\), pol \(x = 0\), vodoravna asimptota \(y = 4\)",
+           [("ničla: 4x − 2 = 0  ⇒  x = " + U("1", "2"), ""), ("pol: x = 0", ""),
+            ("asimptota: y = 4", "Števec in imenovalec imata enako stopnjo: razmerje vodilnih koeficientov."),
+            ("@slika", mreza((-6.5, 6.5), (-3.5, 10.5), lambda X, Y: krivulja_omejena(X, Y, _f6, -6.5, -0.01, -3.5, 10.5)
+                             + krivulja_omejena(X, Y, _f6, 0.01, 6.5, -3.5, 10.5) + crta(X, Y, -6.5, 4, 6.5, 4, crtkano=True)
+                             + tocka(X, Y, 0.5, 0, "1/2"), sirina=280))]),
+    naloga("A7", ["obsegi_ploscine", "trikotnik_kotne"], 4,
+           r"V enakokrakem trapezu \(ABCD\) sta dolžini osnovnic \(7\ \mathrm{cm}\) in \(3\ \mathrm{cm}\), kot \(\alpha\) ob daljši osnovnici pa meri \(30^\circ\). Izračunajte višino trapeza. Rezultat zaokrožite na tri decimalke.",
+           r"\(v \doteq 1{,}155\ \mathrm{cm}\)",
+           [("(a − c)/2 = (7 − 3)/2 = 2 cm", "Kateta pravokotnega trikotnika ob kraku."),
+            ("tan 30° = v/2", ""), ("!v = 2 tan 30° ≐ 1,155 cm", "")]),
+    naloga("A8", "povrsine_prostornine", 5,
+           r"V podjetju Kornet izdelujejo sladoled iz ohlajene sladoledne zmesi, v katero uvajajo plin. Prostornina zmesi po uvajanju plina naraste za \(80\ \%\). Največ koliko kepic oblike krogle s polmerom \(2\ \mathrm{cm}\) lahko naredijo iz \(1000\ \mathrm{cm}^3\) zmesi?",
+           r"Največ \(53\) kepic.",
+           [("1,8 · 1000 = 1800 cm<sup>3</sup>", "Prostornina po uvajanju plina."),
+            ("V<sub>k</sub> = " + U("4π · 2³", "3") + " ≐ 33,51 cm<sup>3</sup>", "Ena kepica."),
+            ("1800 : 33,51 ≐ 53,7", ""), ("!Največ 53 kepic.", "")]),
+    naloga("A9", ["kvadratna_funkcija", "odvod_pm"], 5,
+           r"Dana je funkcija \(f(x) = 2x^2 - x + c\), kjer je \(c\) realno število. Graf funkcije poteka skozi točko \(A(1, -4)\). Izračunajte \(c\) in smerni koeficient tangente na graf v točki \(A\).",
+           r"\(c = -5\), \(k_t = 3\)",
+           [("2 − 1 + c = −4", "f(1) = −4."), ("!c = −5", ""), ("f′(x) = 4x − 1", ""), ("!k<sub>t</sub> = f′(1) = 3", "")]),
+    naloga("A10", "eksponentna_logaritemska", 6,
+           r"Izračunajte abscisi presečišč grafov funkcij \(f(x) = 3^{x^2 + 3}\) in \(g(x) = 81\).",
+           r"\(x_1 = 1\), \(x_2 = -1\)",
+           [("3<sup>x² + 3</sup> = 81 = 3<sup>4</sup>", ""), ("x<sup>2</sup> + 3 = 4", "Enačimo eksponenta."),
+            ("x<sup>2</sup> = 1", ""), ("!x<sub>1</sub> = 1, x<sub>2</sub> = −1", "")]),
+    naloga("A11", "kombinatorika_verjetnost", 6,
+           r"Tine je vrgel dve običajni igralni kocki. Izračunajte verjetnosti dogodkov:<br>\(A\): na obeh kockah pade enako število pik;<br>\(B\): vsota pik je manj kot \(6\).<br>Kateri dogodek je bolj verjeten?",
+           r"\(P(A) = \dfrac{1}{6}\), \(P(B) = \dfrac{5}{18}\); bolj verjeten je \(B\).",
+           [("n = 6 · 6 = 36", ""), ("!P(A) = 6/36 = " + U("1", "6"), "Pari (1,1), …, (6,6)."),
+            ("m<sub>B</sub> = 1 + 2 + 3 + 4 = 10", "Vsota 2, 3, 4 ali 5."), ("!P(B) = 10/36 = " + U("5", "18"), ""),
+            ("!Bolj verjeten je B.", "5/18 > 3/18.")]),
+    naloga("B1", "polinomi_racionalna", 10,
+           r"Dana sta polinoma \(p(x) = x^4 - 6x^2 + 8x - 3\) in \(q(x) = x^2 + x - 2\).<br>1.1. Poenostavite \(p(x) + 6q(x)\). Zapišite količnik in ostanek pri deljenju \(p\) s \(q\). (5 točk)<br>1.2. Izračunajte ničle polinomov \(p\) in \(q\). Zapišite stopnjo pozitivne ničle polinoma \(h(x) = p(x) \cdot q(x)\). (5 točk)",
+           r"1.1. \(x^4 + 14x - 15\); \(k(x) = x^2 - x - 3\), \(r(x) = 9x - 9\) &nbsp; 1.2. \(p\): \(1\) (trojna), \(-3\); \(q\): \(1, -2\); stopnja \(4\)",
+           ["## 1.1", ("!p(x) + 6q(x) = x<sup>4</sup> + 14x − 15", "−6x² in +6x² se odštejeta."),
+            ("(x<sup>4</sup> − 6x<sup>2</sup> + 8x − 3) : (x<sup>2</sup> + x − 2) = x<sup>2</sup> − x − 3", "Deljenje polinomov."),
+            ("!k(x) = x<sup>2</sup> − x − 3, r(x) = 9x − 9", "Preizkus: (x² + x − 2)(x² − x − 3) + 9x − 9 = p(x)."),
+            "## 1.2", ("p(x) = (x − 1)<sup>3</sup>(x + 3)", "Hornerjev algoritem trikrat z x = 1."),
+            ("!p: x<sub>1,2,3</sub> = 1, x<sub>4</sub> = −3", ""), ("!q: x<sub>1</sub> = 1, x<sub>2</sub> = −2", "q(x) = (x − 1)(x + 2)."),
+            ("!h(x) = (x − 1)<sup>4</sup>(x + 3)(x + 2): stopnja 4", "Pozitivna ničla x = 1 nastopa 3 + 1 = 4-krat.")]),
+    naloga("B2", ["trikotnik_kotne", "povrsine_prostornine"], 10,
+           r"Osnovna ploskev pokončne tristrane prizme \(ABCDEF\) je trikotnik \(ABC\) s podatki \(b = 4{,}5\ \mathrm{cm}\), \(c = 5\ \mathrm{cm}\), \(\alpha = 150^\circ\). Prizma je visoka \(v = 6{,}7\ \mathrm{cm}\).<br>2.1. Izračunajte stranico \(a\) in ploščino plašča prizme. (4 točke)<br>2.2. Izračunajte prostornino prizme. Iz kozarca, v katerem je \(1\ \mathrm{dl}\) vode, v posodo oblike te prizme do vrha nalijemo vodo. Koliko dl vode ostane v kozarcu? (6 točk)",
+           r"2.1. \(a \doteq 9{,}18\ \mathrm{cm}\), \(S_{pl} \doteq 125{,}2\ \mathrm{cm}^2\) &nbsp; 2.2. \(V \doteq 37{,}7\ \mathrm{cm}^3\); ostane približno \(0{,}6\ \mathrm{dl}\)",
+           ["## 2.1", ("a<sup>2</sup> = 4,5<sup>2</sup> + 5<sup>2</sup> − 2 · 4,5 · 5 · cos 150°", "Kosinusni izrek."), ("!a ≐ 9,18 cm", ""),
+            ("!S<sub>pl</sub> = (9,18 + 4,5 + 5) · 6,7 ≐ 125,2 cm<sup>2</sup>", "Obseg osnovne ploskve krat višina."),
+            "## 2.2", ("S = " + U("bc sin α", "2") + " = " + U("4,5 · 5 · 0,5", "2") + " = 5,625 cm<sup>2</sup>", ""),
+            ("!V = 5,625 · 6,7 ≐ 37,7 cm<sup>3</sup>", ""), ("37,7 cm<sup>3</sup> = 0,0377 dm<sup>3</sup> = 0,377 dl", "1 dl = 0,1 dm³."),
+            ("!1 − 0,377 ≐ 0,6 dl", "Toliko vode ostane v kozarcu.")]),
+    naloga("B3", ["statistika_pm", "zaporedja_pm"], 10,
+           r"Mojca je z aplikacijo spremljala, koliko korakov naredi na dan. Po enem tednu je videla tak prikaz:"
+           + stolpicni(["pon", "tor", "sre", "čet", "pet", "sob", "ned"], _koraki, "število korakov", 10000, 1000)
+           + tabela(["Dan", "pon", "tor", "sre", "čet", "pet", "sob", "ned"], [["Koraki"] + [str(k) for k in _koraki]])
+           + r"3.1. Izračunajte aritmetično sredino števila korakov v tednu. Zapišite mediano. Koliko dni je Mojca naredila več korakov od aritmetične sredine? (5 točk)<br>3.2. Določite tista štiri števila korakov, ki tvorijo naraščajoče aritmetično zaporedje. Zapišite diferenco in člene zaporedja. Izračunajte deseti člen. (5 točk)",
+           r"3.1. \(\bar{x} \doteq 6839\), \(Me = 8000\); \(5\) dni &nbsp; 3.2. \(7500, 8000, 8500, 9000\); \(d = 500\), \(a_{10} = 12000\)",
+           ["## 3.1", ("!x̄ = 47875/7 ≐ 6839", ""), ("2400, 4235, 7500, 8000, 8240, 8500, 9000", "Uredimo po velikosti."),
+            ("!Me = 8000", "Srednja (četrta) vrednost."), ("!5 dni", "Vsi dnevi razen torka in sobote."),
+            "## 3.2", ("!7500, 8000, 8500, 9000", "Ponedeljek, sreda, petek, nedelja."), ("!d = 500", ""),
+            ("!a<sub>10</sub> = 7500 + 9 · 500 = 12000", "")]),
+]

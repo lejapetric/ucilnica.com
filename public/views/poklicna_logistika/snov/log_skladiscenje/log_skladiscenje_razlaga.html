@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skladiščenje — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Skladiščenje za poklicno maturo iz logistike: Vrste skladišč, skladiščna oprema, regali, viličarji, skladiščni procesi, FIFO in LIFO, inventura, storilnost.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Logistika · Snov · 4.6</span>
+          <h1>Skladiščenje</h1>
+          <p>Skladišče je vozlišče med nabavo, proizvodnjo in prodajo. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pozna vrste skladišč in skladiščno opremo (regali, transportna sredstva),</li>
+              <li>opiše skladiščne procese (prevzem, uskladiščenje, komisioniranje, odprema) in metode FIFO, LIFO, FEFO,</li>
+              <li>izračuna skladiščne kapacitete, obrat zalog in storilnost.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> 2. del pole (izračuni) in ustni izpit. Dovoljeno je žepno računalo.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Skladišča in oprema</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Skladiščni procesi in kazalniki</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 1</span>
+            <h2>Skladišča in oprema</h2>
+            <p>Vrste, regali, viličarji.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Vrste skladišč: odprta, pokrita, zaprta; splošna, posebna (hladilnice, za nevarno blago); centralna, distribucijska, carinska.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Oprema</th><th>Uporaba</th></tr></thead>
+                <tbody>
+                  <tr><td>paletni regali</td><td>palete, dostop do vsake</td></tr>
+                  <tr><td>pretočni regali</td><td>FIFO, blago drsi po valjčkih</td></tr>
+                  <tr><td>konzolni regali</td><td>dolgo blago (cevi, profili)</td></tr>
+                  <tr><td>visokoregalno avtomatizirano</td><td>velika gostota, avtomatski dvigalniki</td></tr>
+                  <tr><td>viličarji (čelni, retrak, visokoregalni), ročni paletni voziček</td><td>transport</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Označevanje lokacij (regal-nivo-mesto), črtne kode in RFID, skladiščni informacijski sistem (WMS).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Kapaciteta regala</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Paletni regal ima 12 polj, vsako s 4 nivoji in 3 paletnimi mesti. Koliko palet sprejme?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »kapaciteta«.</p><ul class="kljucne"><li>„skladiščna kapaciteta“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Mesta na polje.</p><div class="na-nalogi"><p>4 · 3 = 12.</p></div></li>
+              <li><p class="korak">Skupaj.</p><div class="na-nalogi"><p>12 · 12 = 144 palet.</p></div></li>
+              <li><p class="korak">Preveri nosilnost.</p><div class="na-nalogi"><p>Masa palete ≤ nosilnost nivoja/3.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 2</span>
+            <h2>Skladiščni procesi in kazalniki</h2>
+            <p>Prevzem, komisioniranje, FIFO, storilnost.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Procesi: <strong>prevzem</strong> (količinski in kakovostni, primerjava z dobavnico), <strong>uskladiščenje</strong>, <strong>hramba</strong>, <strong>komisioniranje</strong> (zbiranje po naročilu), pakiranje, <strong>odprema</strong>, <strong>inventura</strong> (redna letna, sprotna).</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Metoda</th><th>Kaj gre prvo ven</th></tr></thead>
+                <tbody>
+                  <tr><td>FIFO</td><td>prvo prejeto</td></tr>
+                  <tr><td>LIFO</td><td>zadnje prejeto</td></tr>
+                  <tr><td>FEFO</td><td>prvo s potekom roka</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pazi"><strong>Koeficient obrata zalog</strong> = poraba (prodaja) / povprečna zaloga; <strong>dnevi vezave</strong> = 365 / koeficient. <strong>Storilnost</strong> = opravljeno delo / čas (npr. komisionirane vrstice na uro).</div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Obrat zalog</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Letna prodaja 1 200 000 €, povprečna zaloga 200 000 €. Koeficient obrata in dnevi vezave?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »obrat zalog«.</p><ul class="kljucne"><li>„kazalniki skladišča“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Koeficient.</p><div class="na-nalogi"><p>1 200 000/200 000 = 6.</p></div></li>
+              <li><p class="korak">Dnevi vezave.</p><div class="na-nalogi"><p>365/6 ≈ 61 dni.</p></div></li>
+              <li><p class="korak">Razlaga.</p><div class="na-nalogi"><p>Zaloga se obrne 6-krat letno.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Kapaciteta regala</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Obrat zalog</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>FEFO zamenjaš s FIFO (pri FEFO odloča rok uporabe).</li>
+              <li>Kapaciteto regala računaš brez nosilnosti police.</li>
+              <li>Koeficient obrata obrneš.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

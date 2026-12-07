@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obdelava z odrezovanjem in merjenje — razlaga za poklicno maturo | Učilnica.com</title>
+  <meta name="description" content="Obdelava z odrezovanjem in merjenje za poklicno maturo iz strojništva: Struženje, frezanje, vrtanje, brušenje, rezalni parametri, orodja, CNC, merila in kontrola.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Poklicna matura · Strojništvo · Snov · 4.6</span>
+          <h1>Obdelava z odrezovanjem in merjenje</h1>
+          <p>Tehnologija izdelave in kontrola izdelkov. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Kaj preverja izpitni katalog</h3>
+          <p>Po predmetnem izpitnem katalogu za poklicno maturo kandidat:</p>
+          <ul>
+              <li>pozna postopke odrezovanja, stroje in orodja,</li>
+              <li>izračuna rezalno hitrost, vrtljaje, podajanje in strojni čas,</li>
+              <li>pozna merila (pomično merilo, mikrometer, merilna ura, kalibri) in napake merjenja.</li>
+          </ul>
+          <p><strong>Na izpitu:</strong> obe poli in ustni izpit (merilo, orodje). Dovoljena sta žepno računalo in strojniški priročnik.</p>
+        </div>
+
+        <nav class="kazalo" id="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1</span> Postopki in rezalni parametri</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">2</span> Merjenje in kontrola</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <!-- SKLOP 1 -->
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 1</span>
+            <h2>Postopki in rezalni parametri</h2>
+            <p>v_c, n, f, strojni čas.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="pazi"><strong>Vrtljaji:</strong> n = 1000 · v_c / (π · d); <strong>hitrost podajanja:</strong> v_f = f · n (struženje) ali v_f = f_z · z · n (frezanje); <strong>strojni čas:</strong> t = L / v_f.</div>
+            <p>Orodja: hitrorezno jeklo (HSS), karbidne trdine (HM), keramika, CBN, diamant. Rezalna tekočina hladi in maže. Obdelovalnost odvisna od materiala (aluminij velike v_c, nerjavno jeklo manjše).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Strojni čas struženja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vzdolžno struženje Ø60 mm, L = 120 mm, v_c = 150 m/min, f = 0,25 mm/vrt. Čas enega prehoda?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »strojni čas«.</p><ul class="kljucne"><li>„rezalni parametri“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vrtljaji.</p><div class="na-nalogi"><p>n = 1000 · 150/(π · 60) ≈ 796 min⁻¹.</p></div></li>
+              <li><p class="korak">Podajanje.</p><div class="na-nalogi"><p>v_f = 0,25 · 796 ≈ 199 mm/min.</p></div></li>
+              <li><p class="korak">Čas.</p><div class="na-nalogi"><p>t = 120/199 ≈ 0,6 min.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKLOP 2 -->
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6 · 2</span>
+            <h2>Merjenje in kontrola</h2>
+            <p>Merila, kalibri, napake.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Merilo</th><th>Natančnost</th><th>Uporaba</th></tr></thead>
+                <tbody>
+                  <tr><td>pomično merilo (nonij)</td><td>0,05 ali 0,02 mm</td><td>zunanje, notranje mere, globina</td></tr>
+                  <tr><td>mikrometer</td><td>0,01 mm</td><td>natančne zunanje mere</td></tr>
+                  <tr><td>merilna ura</td><td>0,01 mm</td><td>odstopanja, opletanje</td></tr>
+                  <tr><td>mejni kalibri</td><td>da/ne</td><td>serijska kontrola (»gre« / »ne gre«)</td></tr>
+                  <tr><td>koordinatni merilni stroj</td><td>µm</td><td>kompleksni deli</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Napake merjenja: sistematične (nepravilna ničla, temperatura – merimo pri 20 °C) in naključne (paralaksa, sila merjenja). Odčitek mikrometra: skala na tulcu + bobnič × 0,01 mm.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Odčitaj mikrometer</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tulcu je vidno 12,5 mm, bobnič kaže 23. Mera?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »odčitaj«, »mikrometer«.</p><ul class="kljucne"><li>„mikrometer“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Tulec.</p><div class="na-nalogi"><p>12,5 mm (vidna je polovična črtica).</p></div></li>
+              <li><p class="korak">Bobnič.</p><div class="na-nalogi"><p>23 · 0,01 = 0,23 mm.</p></div></li>
+              <li><p class="korak">Skupaj.</p><div class="na-nalogi"><p>12,73 mm.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>Strojni čas struženja</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>Odčitaj mikrometer</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Pri mikrometru pozabiš na pol milimetra na skali.</li>
+              <li>Vrtljaje računaš s premerom v m.</li>
+              <li>Mejni kaliber: »ne gre« stran mora iti.</li>
+            </ul>
+          </div>
+        </section>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+</body>
+</html>

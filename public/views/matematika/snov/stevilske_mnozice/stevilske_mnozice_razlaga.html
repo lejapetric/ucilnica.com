@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Številske množice — razlaga in postopki | Piflar.si</title>
+  <title>Številske množice — razlaga in postopki | Učilnica.com</title>
   <meta name="description" content="Številske množice za maturo po podpoglavjih kataloga: naravna in cela števila (deljivost, praštevila, D in v, indukcija, dvojiški sestav), racionalna števila (odstotki, procentni račun), realna števila (intervali, absolutna vrednost, napake) in kompleksna števila.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +68,7 @@
             <li><a href="#sklop-8"><span class="kazalo-st">8</span> Osnovni izrek o deljenju</a></li>
             <li><a href="#sklop-9"><span class="kazalo-st">9</span> Evklidov algoritem in zveza med D in v <span class="badge-vr">VR</span></a></li>
             <li><a href="#sklop-10"><span class="kazalo-st">10</span> Desetiški številski sestav</a></li>
-            <li><a href="#sklop-11"><span class="kazalo-st">11</span> Dvojiški številski sestav <span class="badge-vr">VR</span></a></li>
+            <li><a href="#sklop-11"><span class="kazalo-st">11</span> Dvojiški in drugi številski sestavi <span class="badge-vr">VR</span></a></li>
             <li class="kazalo-skupina">4.3.2 Racionalna števila</li>
             <li><a href="#sklop-12"><span class="kazalo-st">12</span> Računske operacije in njihove lastnosti</a></li>
             <li><a href="#sklop-13"><span class="kazalo-st">13</span> Desetiški zapis racionalnih števil</a></li>
@@ -130,6 +130,7 @@
             <h2>Računske operacije in njihove lastnosti</h2>
             <p>Seštevanje, odštevanje, množenje in deljenje v \(\mathbb{N}\) in \(\mathbb{Z}\), zakoni računanja, številska premica.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-1-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-1-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-1-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-1-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <h4>Zakaj cela števila</h4>
@@ -160,6 +161,20 @@
               <li>Vrstni red: oklepaji → potence → množenje in deljenje (od leve proti desni) → seštevanje in odštevanje.</li>
               <li>\(-3^2 = -9\), toda \((-3)^2 = 9\). Potenca se nanaša samo na tisto, kar je neposredno pod njo.</li>
             </ul>
+          
+            <h4>Notranje operacije v posameznih množicah</h4>
+            <p>Operacija je v množici <strong>notranja</strong> (množica je za to operacijo <strong>zaprta</strong>), če rezultat za poljubni števili iz množice spet leži v tej množici. Že en sam protiprimer pokaže, da operacija ni notranja.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Množica</th><th>\(+\)</th><th>\(-\)</th><th>\(\cdot\)</th><th>\(:\) (delitelj \(\ne 0\))</th></tr></thead>
+                <tbody>
+                  <tr><td>\(\mathbb{N}\)</td><td>da</td><td>ne: \(3 - 5 = -2\)</td><td>da</td><td>ne: \(3 : 5 = 0{,}6\)</td></tr>
+                  <tr><td>\(\mathbb{Z}\)</td><td>da</td><td>da</td><td>da</td><td>ne: \(3 : 5 = 0{,}6\)</td></tr>
+                  <tr><td>\(\mathbb{Q}\), \(\mathbb{R}\)</td><td>da</td><td>da</td><td>da</td><td>da</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Zato vsako novo številsko množico vpeljemo takrat, ko neka operacija v stari ni več izvedljiva: odštevanje nas pripelje iz \(\mathbb{N}\) v \(\mathbb{Z}\), deljenje iz \(\mathbb{Z}\) v \(\mathbb{Q}\), korenjenje iz \(\mathbb{Q}\) v \(\mathbb{R}\).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -186,6 +201,7 @@
             <h2>Praštevila in sestavljena števila</h2>
             <p>Kaj je praštevilo, kako ga prepoznamo in razcep na prafaktorje.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-2-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-2-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-2-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-2-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Praštevilo</strong> je naravno število, večje od 1, ki ima natanko dva delitelja: 1 in samega sebe. <strong>Sestavljeno število</strong> je naravno število, večje od 1, ki ima več kot dva delitelja. Število <strong>1 ni ne praštevilo ne sestavljeno število</strong>.</p>
@@ -210,6 +226,16 @@
             </div>
             <p>\(360 = 2^3 \cdot 3^2 \cdot 5\).</p>
             <p>Iz razcepa preberemo tudi <strong>število deliteljev</strong>: če je \(n = p_1^{k_1} p_2^{k_2} \cdots\), ima \(n\) natanko \((k_1 + 1)(k_2 + 1)\cdots\) deliteljev. Število 360 jih ima \(4 \cdot 3 \cdot 2 = 24\).</p>
+          
+            <h4>Eratostenovo rešeto</h4>
+            <p>Z rešetom poiščemo vsa praštevila do danega števila \(n\), na primer do 100:</p>
+            <ol>
+              <li>Zapiši števila od 2 do 100 (1 prečrtaj, ker ni praštevilo).</li>
+              <li>Prvo neprečrtano število je praštevilo (2). Prečrtaj vse njegove večkratnike, večje od njega: \(4, 6, 8, \dots\)</li>
+              <li>Naslednje neprečrtano število (3) je praštevilo. Prečrtaj \(6, 9, 12, \dots\) Nato enako s 5 in 7.</li>
+              <li>Ustaviš se, ko je naslednje praštevilo večje od \(\sqrt{n}\). Pri \(n = 100\) je \(\sqrt{100} = 10\), zato je dovolj prečrtati večkratnike 2, 3, 5 in 7. Vsa preostala števila so praštevila (do 100 jih je 25).</li>
+            </ol>
+            <p>Zakaj je dovolj priti do \(\sqrt{n}\)? Vsako sestavljeno število \(m \le n\) ima prafaktor, ki ni večji od \(\sqrt{m} \le \sqrt{n}\), zato je bilo prečrtano že prej.</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -237,6 +263,7 @@
             <h2>Matematična indukcija</h2>
             <p>Dokazovanje trditev, ki veljajo za vsa naravna števila.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-3-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-3-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-3-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-3-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Induktivno sklepanje</strong> pomeni, da iz nekaj primerov uganemo splošno pravilo (npr. \(1 = 1^2\), \(1 + 3 = 2^2\), \(1 + 3 + 5 = 3^2\) → vsota prvih \(n\) lihih števil je \(n^2\)). Ugibanje pa še ni dokaz. Posplošitev <strong>ovržemo</strong> z enim protiprimerom, <strong>dokažemo</strong> pa z matematično indukcijo.</p>
@@ -247,6 +274,7 @@
               <li><strong>Indukcijski korak:</strong> iz predpostavke, da \(T(n)\) drži (indukcijska predpostavka), sledi, da drži tudi \(T(n + 1)\).</li>
             </ol>
             <p>Predstavljaj si vrsto domin: prva pade (baza), in vsaka, ki pade, podre naslednjo (korak). Zato padejo vse.</p>
+            <p><strong>Domneva za \(n\)-ti odvod.</strong> Izračunamo nekaj prvih odvodov, opazimo vzorec (predznak, potenca števila, koeficient ob \(n\)) in zapišemo domnevo \(f^{(n)}(x) = \ldots\). Dokažemo jo z indukcijo: preverimo \(n = 1\), v indukcijskem koraku pa odvajamo izraz za \(f^{(n)}\) in pokažemo, da dobimo izraz za \(f^{(n + 1)}\).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -264,6 +292,7 @@
               <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Dokažite, da je \(n^3 + 2n\) deljivo s 3 za vsak \(n \in \mathbb{N}\).</p><p>Baza: \(1 + 2 = 3\). Predpostavka: \(3 \mid n^3 + 2n\).</p><p>\((n + 1)^3 + 2(n + 1) = (n^3 + 2n) + 3(n^2 + n + 1)\). Oba dela sta deljiva s 3, zato tudi vsota.</p></div>
               <div class="primer"><p><strong>Primer 2:</strong> Dokažite \(1 + 2 + \dots + n = \frac{n(n + 1)}{2}\).</p><p>Baza: \(1 = \frac{1 \cdot 2}{2}\).</p><p>Korak: \(\frac{n(n + 1)}{2} + (n + 1) = \frac{(n + 1)(n + 2)}{2}\).</p></div>
               <div class="primer"><p><strong>Primer 3:</strong> Dokažite, da je \(5^n - 1\) deljivo s 4.</p><p>Baza: \(5 - 1 = 4\).</p><p>Korak: \(5^{n+1} - 1 = 5 \cdot 5^n - 1 = 5(5^n - 1) + 4\). Oba člena sta deljiva s 4.</p></div>
+              <div class="primer"><p><strong>Primer 4:</strong> (višja raven) Za \(f(x) = x e^{-x}\) postavite domnevo za \(f^{(n)}(x)\) in jo dokažite.</p><p>\(f^{\prime}(x) = e^{-x} - xe^{-x} = -e^{-x}(x - 1)\), \(f^{\prime\prime}(x) = e^{-x}(x - 2)\). Domneva: \(f^{(n)}(x) = (-1)^n e^{-x}(x - n)\).</p><p>\(n = 1\): \(-e^{-x}(x - 1)\) drži.</p><p>Korak: \(\left((-1)^n e^{-x}(x - n)\right)^{\prime} = (-1)^n\left(-e^{-x}(x - n) + e^{-x}\right) = (-1)^{n + 1}e^{-x}(x - (n + 1))\), kar je domneva za \(n + 1\).</p></div>
             </div>
           </div>
         </section>
@@ -275,6 +304,7 @@
             <h2>Desetiški mestni zapis</h2>
             <p>Vrednost števke je odvisna od njenega mesta.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-4-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-4-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-4-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-4-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>V zapisu \(\overline{abc}\) (trimestno število s števkami \(a, b, c\)) ima vsaka števka drugačno vrednost glede na mesto: \(a\) so stotice, \(b\) desetice, \(c\) enice.</p>
@@ -308,6 +338,7 @@
             <h2>Kriteriji deljivosti z 2, 3, 4, 5, 6, 8, 9 in 10</h2>
             <p>Kako brez deljenja ugotovimo, ali je število deljivo.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-5-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-5-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-5-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-5-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <div class="tabela-wrap">
@@ -358,6 +389,7 @@
             <h2>Relacija deljivosti</h2>
             <p>Zapis \(a \mid b\) in njegove lastnosti.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-6-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-6-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-6-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-6-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Število \(a \ne 0\) <strong>deli</strong> število \(b\) (pišemo \(a \mid b\)), če obstaja celo število \(k\), da je \(b = k \cdot a\). Pravimo tudi: \(a\) je delitelj \(b\), \(b\) je večkratnik \(a\).</p>
@@ -387,6 +419,8 @@
               <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Pokažite, da je \(n^2 + n\) sodo za vsak \(n \in \mathbb{Z}\).</p><p>\(n(n + 1)\) je produkt dveh zaporednih števil, eno je sodo.</p></div>
               <div class="primer"><p><strong>Primer 2:</strong> \(a\) in \(b\) sta deljiva s 7. Pokažite, da je \(3a - 2b\) deljivo s 7.</p><p>\(a = 7k\), \(b = 7m\): \(3a - 2b = 7(3k - 2m)\).</p></div>
               <div class="primer"><p><strong>Primer 3:</strong> Pokažite, da je razlika kvadratov dveh zaporednih lihih števil deljiva z 8.</p><p>\((2n + 1)^2 - (2n - 1)^2 = 8n\).</p></div>
+              <div class="primer"><p><strong>Primer 4:</strong> Ali je \(3^{50} + 3^{52}\) deljivo z 10? Ali je \(20!\) deljivo s 7?</p><p>Izpostavimo manjšo potenco: \(3^{50} + 3^{52} = 3^{50}(1 + 9) = 10 \cdot 3^{50}\). Je deljivo z 10.</p><p>\(20! = 1 \cdot 2 \cdots 7 \cdots 20\) ima faktor 7, zato je deljivo s 7 (\(n!\) je deljivo z vsakim naravnim \(k \le n\)).</p></div>
+              <div class="primer"><p><strong>Primer 5:</strong> Pokažite, da je vsota treh zaporednih potenc števila 2 deljiva s 7.</p><p>\(2^n + 2^{n + 1} + 2^{n + 2} = 2^n(1 + 2 + 4) = 7 \cdot 2^n\).</p></div>
             </div>
           </div>
         </section>
@@ -398,6 +432,7 @@
             <h2>Največji skupni delitelj in najmanjši skupni večkratnik</h2>
             <p>\(D(a, b)\) in \(v(a, b)\) iz razcepa na prafaktorje.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-7-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-7-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-7-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-7-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <div class="concept-list two-col">
@@ -445,6 +480,7 @@
             <h2>Osnovni izrek o deljenju</h2>
             <p>Deljenje z ostankom.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-8-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-8-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-8-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-8-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Za poljubni celi števili \(a\) in \(b &gt; 0\) obstajata natanko eno celo število \(k\) (količnik) in natanko en ostanek \(r\), da velja:</p>
@@ -482,6 +518,7 @@
             <h2>Evklidov algoritem in zveza med D in v</h2>
             <p>Hitro iskanje \(D(a, b)\) brez razcepa in formula \(D \cdot v = a \cdot b\).</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-9-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-9-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-9-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-9-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Evklidov algoritem temelji na dejstvu: če je \(a = k b + r\), je \(D(a, b) = D(b, r)\). Večje število zato zamenjamo z ostankom in ponavljamo, dokler ostanek ni 0. <strong>Zadnji neničelni ostanek</strong> je \(D(a, b)\).</p>
@@ -501,6 +538,12 @@
             <div class="formula-card">\(D(a, b) \cdot v(a, b) = a \cdot b\)</div>
             <p>Iz nje dobimo \(v\) brez razcepa: \(v(252, 198) = \dfrac{252 \cdot 198}{18} = 2772\). Velja samo za <strong>dve</strong> števili.</p>
             <p>Če je \(D(a, b) = d\), lahko pišemo \(a = d \cdot m\), \(b = d \cdot n\), kjer sta \(m\) in \(n\) tuji števili. Potem je \(v(a, b) = d \cdot m \cdot n\).</p>
+          
+            <h4>Verižni ulomek (dodatno)</h4>
+            <p>Količniki iz Evklidovega algoritma dajo zapis ulomka v obliki <strong>verižnega ulomka</strong>. Za \(\frac{43}{30}\):</p>
+            <p>\(43 = 1 \cdot 30 + 13\), \(30 = 2 \cdot 13 + 4\), \(13 = 3 \cdot 4 + 1\), \(4 = 4 \cdot 1 + 0\). Količniki so \(1, 2, 3, 4\), zato</p>
+            <div class="formula-card">\(\dfrac{43}{30} = 1 + \cfrac{1}{2 + \cfrac{1}{3 + \cfrac{1}{4}}}\)</div>
+            <p>Preizkus računamo od spodaj navzgor: \(3 + \frac14 = \frac{13}{4}\), \(2 + \frac{4}{13} = \frac{30}{13}\), \(1 + \frac{13}{30} = \frac{43}{30}\).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -529,6 +572,7 @@
             <h2>Desetiški številski sestav</h2>
             <p>Zapis števila s potencami števila 10.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-10-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-10-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-10-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-10-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>V desetiškem sestavu uporabljamo 10 števk (0–9) in osnovo 10. Vsako mesto je 10-krat vrednejše od mesta desno od njega. <strong>Razviti zapis</strong> števila:</p>
@@ -556,9 +600,10 @@
         <section class="sklop sklop--visja" id="sklop-11">
           <header class="sklop-header">
             <span class="sklop-num">4.3.1 · 11</span><span class="badge-vr">Višja raven</span>
-            <h2>Dvojiški številski sestav</h2>
-            <p>Zapis števil samo s števkama 0 in 1.</p>
+            <h2>Dvojiški in drugi številski sestavi</h2>
+            <p>Zapis števil samo s števkama 0 in 1 ter v sestavu s poljubno osnovo.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-11-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-11-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-11-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-11-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Dvojiški sestav ima osnovo 2 in števki 0 in 1. Mesta imajo vrednosti \(2^0 = 1, 2^1 = 2, 2^2 = 4, 2^3 = 8, 2^4 = 16, 2^5 = 32, \dots\)</p>
@@ -580,11 +625,21 @@
               </table>
             </div>
             <p>\(45 = 101101_2\).</p>
+          
+            <h4>Številski sestav z osnovo \(b\)</h4>
+            <p>Enako deluje vsak sestav z naravno osnovo \(b \ge 2\). Uporabljamo števke \(0, 1, \dots, b - 1\), mesta imajo vrednosti \(1, b, b^2, b^3, \dots\) Osnovo zapišemo v indeksu: \(243_5\) ali \(243_{(5)}\).</p>
+            <ul>
+              <li><strong>V desetiški sestav:</strong> \(243_5 = 2 \cdot 5^2 + 4 \cdot 5 + 3 = 50 + 20 + 3 = 73\).</li>
+              <li><strong>Iz desetiškega:</strong> zaporedno deli z \(b\) in ostanke preberi od spodaj navzgor. \(73 : 5 = 14\), ost. 3; \(14 : 5 = 2\), ost. 4; \(2 : 5 = 0\), ost. 2, torej \(73 = 243_5\).</li>
+              <li><strong>Med dvema nedesetiškima sestavoma</strong> gremo čez desetiški: \(302_5 = 3 \cdot 25 + 2 = 77\), nato \(77\) zaporedno delimo s 3: ostanki \(2, 1, 2, 2\), od spodaj \(2212_3\).</li>
+              <li>Zapis \(243_3\) nima pomena, ker sestav z osnovo 3 pozna samo števke 0, 1, 2. <strong>Vsaka števka mora biti manjša od osnove.</strong></li>
+            </ul>
+            <p>V <strong>šestnajstiškem</strong> sestavu (osnova 16) za števke 10 do 15 pišemo črke \(A, B, C, D, E, F\): \(1A_{16} = 1 \cdot 16 + 10 = 26\), \(FF_{16} = 15 \cdot 16 + 15 = 255\). Ker je \(16 = 2^4\), ena šestnajstiška števka ustreza natanko štirim dvojiškim: \(1010\,1111_2 = AF_{16}\).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Pretvarjanje med desetiškim in dvojiškim sestavom</h4>
+              <h4>Tip 11: Pretvarjanje med številskimi sestavi</h4>
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(1101_2 + 111_2\) in rezultat zapišite v dvojiškem sestavu.</p></div>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> število z indeksom 2 (\(1011_2\)) ali navodilo „v dvojiškem sestavu“.</p><ul class="kljucne"><li>„zapišite v dvojiškem sestavu“</li><li>„\(\dots_2\)“</li><li>„binarno“</li></ul></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
@@ -596,6 +651,8 @@
               <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Pretvorite \(101101_2\) v desetiški sestav.</p><p>\(32 + 8 + 4 + 1 = 45\).</p></div>
               <div class="primer"><p><strong>Primer 2:</strong> Zapišite 37 v dvojiškem sestavu.</p><p>\(37 = 32 + 4 + 1 = 100101_2\).</p></div>
               <div class="primer"><p><strong>Primer 3:</strong> Koliko je \(11_2 \cdot 101_2\)?</p><p>\(3 \cdot 5 = 15 = 1111_2\).</p></div>
+              <div class="primer"><p><strong>Primer 4:</strong> Pretvorite \(1203_4\) v desetiški sestav in nato v petiški sestav.</p><p>\(1 \cdot 64 + 2 \cdot 16 + 0 \cdot 4 + 3 = 99\). \(99 : 5 = 19\), ost. 4; \(19 : 5 = 3\), ost. 4; \(3 : 5 = 0\), ost. 3. Od spodaj: \(99 = 344_5\).</p></div>
+              <div class="primer"><p><strong>Primer 5:</strong> Za katero osnovo \(b\) velja \(121_b = 49\)?</p><p>\(b^2 + 2b + 1 = (b + 1)^2 = 49\), zato \(b + 1 = 7\) in \(b = 6\). Števke 1, 2 so manjše od 6, rešitev je smiselna.</p></div>
             </div>
           </div>
         </section>
@@ -616,6 +673,7 @@
             <h2>Računske operacije in njihove lastnosti</h2>
             <p>Računanje z ulomki in prikaz na številski premici.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-12-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-12-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-12-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-12-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>V \(\mathbb{Z}\) deljenje ni vedno izvedljivo (\(2 : 3 \notin \mathbb{Z}\)), zato vpeljemo ulomke. V \(\mathbb{Q}\) je vsako neničelno število obrnljivo: \(\frac{a}{b} \cdot \frac{b}{a} = 1\).</p>
@@ -662,6 +720,7 @@
             <h2>Desetiški zapis racionalnih števil</h2>
             <p>Končne in periodične decimalke ter pretvorba v ulomek.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-13-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-13-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-13-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-13-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Vsako racionalno število ima <strong>končen</strong> ali <strong>neskončen periodičen</strong> decimalni zapis. Kateri je, je odvisno od imenovalca okrajšanega ulomka:</p>
@@ -705,6 +764,7 @@
             <h2>Deleži in odstotki</h2>
             <p>Delež kot ulomek, decimalka ali odstotek.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-14-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-14-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-14-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-14-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Delež</strong> pove, kolikšen del celote je nek del: \(\text{delež} = \dfrac{\text{del}}{\text{celota}}\). Delež lahko zapišemo kot ulomek, decimalno število ali odstotek.</p>
@@ -719,6 +779,15 @@
               </table>
             </div>
             <p>Deleže pogosto prikazujemo s <strong>tortnim diagramom</strong>: delež \(p\) ustreza kotu \(p \cdot 360^\circ\) (25 % → 90°).</p>
+          
+            <h4>Premo in obratno sorazmerje (sklepni račun)</h4>
+            <p>Količini sta <strong>premo sorazmerni</strong>, če se pri večkratniku ene druga poveča enako mnogokrat: \(y = k \cdot x\), količnik \(\frac{y}{x}\) je stalen (cena in število kosov). Sta <strong>obratno sorazmerni</strong>, če se pri večkratniku ene druga enako mnogokrat zmanjša: \(x \cdot y = k\), produkt je stalen (število delavcev in čas dela).</p>
+            <p>Pri sklepnem računu gremo vedno čez „eno enoto“:</p>
+            <ul>
+              <li>Premo: 3 vstopnice stanejo 27 €, 1 vstopnica \(27 : 3 = 9\) €, 5 vstopnic \(5 \cdot 9 = 45\) €.</li>
+              <li>Obratno: 4 slikopleskarji prepleskajo stanovanje v 6 urah, 1 slikopleskar v \(4 \cdot 6 = 24\) urah, 3 slikopleskarji v \(24 : 3 = 8\) urah.</li>
+            </ul>
+            <p>Pri <strong>skupnem delu</strong> seštevamo deleže, ki jih vsak naredi v eni uri. Če prvi opravi delo v 10 urah, drugi v 15 urah, v eni uri skupaj naredita \(\frac{1}{10} + \frac{1}{15} = \frac{1}{6}\) dela, zato delo opravita v 6 urah. Več o tem je pri <a href="/views/matematika/snov/algebrski_izrazi_enacbe_neenacbe/algebrski_izrazi_enacbe_neenacbe_razlaga.html#sklop-6">besedilnih nalogah z linearno enačbo</a>, grafa sorazmerij pa sta pri <a href="/views/matematika/snov/funkcije/linearna_razlaga.html">linearni</a> in <a href="/views/matematika/snov/funkcije/potencna_razlaga.html">potenčni funkciji</a>.</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -745,6 +814,7 @@
             <h2>Procentni račun</h2>
             <p>Osnova, relativni delež, procentni delež; podražitve, pocenitve in DDV.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-15-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-15-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-15-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-15-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>V procentnem računu nastopajo tri količine:</p>
@@ -763,6 +833,17 @@
             </ul>
             <h4>Odstotne točke</h4>
             <p>Če se obrestna mera dvigne s 4 % na 5 %, se je dvignila za <strong>1 odstotno točko</strong>, relativno pa za \(\frac{1}{4} = 25\,\%\).</p>
+          
+            <h4>Promili</h4>
+            <p>Procent je stotina, <strong>promil</strong> (\(‰\)) je tisočina celote: \(1\,‰ = \frac{1}{1000} = 0{,}1\,\%\). Računamo enako kot s procenti, le da delimo s 1000. Morje s slanostjo \(38\,‰\) ima v 5 kg vode \(\frac{38}{1000} \cdot 5000\ \text{g} = 190\ \text{g}\) soli. Promile srečaš še pri alkoholu v krvi in naklonu cest ali tirov.</p>
+            <h4>Plača: bruto, neto in dohodnina</h4>
+            <ul>
+              <li><strong>Bruto plača</strong> je znesek, dogovorjen v pogodbi.</li>
+              <li><strong>Neto plača</strong> = bruto plača − prispevki delavca za socialno varnost − akontacija dohodnine.</li>
+              <li><strong>Izplačilo</strong> = neto plača + povračila stroškov (prevoz, prehrana).</li>
+              <li><strong>Strošek delodajalca</strong> = bruto plača + prispevki delodajalca (+ povračila stroškov).</li>
+            </ul>
+            <p>Dohodnina je <strong>progresivna</strong>: lestvica je razdeljena na razrede in višja stopnja velja <strong>samo za del osnove nad mejo razreda</strong>, ne za celo osnovo. Stopnje in meje se spreminjajo, v nalogi so vedno podane. Zgled z izmišljeno lestvico (do 10 000 € 16 %, nad tem 26 %): pri osnovi 14 000 € je dohodnina \(0{,}16 \cdot 10\,000 + 0{,}26 \cdot 4000 = 1600 + 1040 = 2640\) €, kar je \(\frac{2640}{14\,000} \approx 18{,}9\,\%\) osnove (in ne 26 %).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -780,6 +861,8 @@
               <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Cena z 22 % DDV je 61 €. Kolikšna je cena brez DDV?</p><p>\(61 : 1{,}22 = 50\) €.</p></div>
               <div class="primer"><p><strong>Primer 2:</strong> Plača se je s 1200 € povečala na 1290 €. Za koliko odstotkov?</p><p>\(\dfrac{90}{1200} = 0{,}075 = 7{,}5\,\%\).</p></div>
               <div class="primer"><p><strong>Primer 3:</strong> Cena se dvakrat zapored zniža za 20 %. Za koliko odstotkov se je znižala skupaj?</p><p>\(0{,}8^2 = 0{,}64\), znižala se je za 36 % (ne za 40 %).</p></div>
+              <div class="primer"><p><strong>Primer 4:</strong> Bruto plača je 1800 €, prispevki delavca so 22,1 % bruto plače, akontacija dohodnine je 140 €. Kolikšna je neto plača?</p><p>Prispevki: \(0{,}221 \cdot 1800 = 397{,}80\) €. Neto: \(1800 - 397{,}80 - 140 = 1262{,}20\) €.</p></div>
+              <div class="primer"><p><strong>Primer 5:</strong> Delež stranke je zrasel z 8 % na 10 %. Za koliko odstotnih točk in za koliko odstotkov?</p><p>Za \(10 - 8 = 2\) odstotni točki, relativno pa za \(\frac{2}{8} = 25\,\%\).</p></div>
             </div>
           </div>
         </section>
@@ -800,6 +883,7 @@
             <h2>Iracionalna števila</h2>
             <p>Števila, ki jih ne moremo zapisati kot ulomek.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-16-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-16-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-16-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-16-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Iracionalno število</strong> je realno število, ki ni racionalno: njegov decimalni zapis je <strong>neskončen in neperiodičen</strong>. Primeri: \(\sqrt{2}, \sqrt{3}, \sqrt{5}, \sqrt[3]{2}, \pi, e, \log 2\), \(0{,}101001000100001\dots\)</p>
@@ -844,6 +928,7 @@
             <h2>Realna števila na številski premici</h2>
             <p>Realna os in konstrukcija kvadratnih korenov.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-17-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-17-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-17-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-17-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Med realnimi števili in točkami premice je <strong>povratno enolična</strong> (bijektivna) zveza: vsakemu realnemu številu pripada natanko ena točka in vsaki točki natanko eno realno število. Takšni premici rečemo <strong>realna os</strong>. Realna števila so urejena: \(a &lt; b\) pomeni, da leži \(a\) levo od \(b\).</p>
@@ -906,6 +991,7 @@
             <h2>Intervali</h2>
             <p>Zapis strnjenih podmnožic realne osi.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-18-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-18-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-18-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-18-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <div class="tabela-wrap">
@@ -951,6 +1037,7 @@
             <h2>Končni decimalni približki</h2>
             <p>Zaokroževanje na decimalna mesta in na veljavne števke.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-19-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-19-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-19-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-19-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Iracionalnih števil ne moremo zapisati natančno z decimalkami, zato uporabljamo <strong>približke</strong>: \(\sqrt{2} \approx 1{,}414\), \(\pi \approx 3{,}1416\).</p>
@@ -991,6 +1078,7 @@
             <h2>Absolutna vrednost realnega števila in njene lastnosti</h2>
             <p>Absolutna vrednost kot razdalja in kot predpis po primerih.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-20-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-20-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-20-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-20-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <div class="concept-list two-col">
@@ -1044,6 +1132,7 @@
             <h2>Enačbe z absolutno vrednostjo</h2>
             <p>Reševanje s primeri in z razdaljo.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-21-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-21-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-21-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-21-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <h4>Osnovna enačba \(|E| = c\)</h4>
@@ -1084,6 +1173,7 @@
             <h2>Neenačbe z absolutno vrednostjo</h2>
             <p>Manj kot → en interval, več kot → dva intervala.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-22-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-22-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-22-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-22-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Za \(c &gt; 0\):</p>
@@ -1124,6 +1214,7 @@
             <h2>Absolutna in relativna napaka</h2>
             <p>Kako natančen je približek in kako se napake prenašajo pri računanju.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-23-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-23-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-23-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-23-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Naj bo \(x\) natančna vrednost in \(\bar x\) njen približek (izmerjena vrednost).</p>
@@ -1188,6 +1279,7 @@
             <h2>Geometrijska predstavitev kompleksnih števil v ravnini</h2>
             <p>Kompleksna ravnina, konjugirano število in absolutna vrednost.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-24-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-24-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-24-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-24-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Enačba \(x^2 = -1\) v \(\mathbb{R}\) nima rešitve, ker je kvadrat realnega števila nenegativen. Zato vpeljemo <strong>imaginarno enoto</strong> \(i\) z lastnostjo \(i^2 = -1\). Kompleksno število je \(z = a + bi\):</p>
@@ -1247,6 +1339,7 @@
             <p>Točka na krožnici \(|z| = r\), ki s pozitivno realno osjo oklepa kot \(\varphi\), je \(z = r\cos\varphi + r\sin\varphi\, i\) (koordinati \(x = r\cos\varphi\), \(y = r\sin\varphi\)). Oglišča pravilnega \(n\)-kotnika s središčem v 0 so na taki krožnici in so med seboj zamaknjena za \(360^\circ/n\). Primer: šestkotnik z \(w_1 = 5i\) (kot \(90^\circ\)) ima oglišča pri kotih \(90^\circ, 150^\circ, 210^\circ, \ldots\):</p>
             <p>\[w_2 = 5\cos 150^\circ + 5\sin 150^\circ\, i = -\tfrac{5\sqrt3}{2} + \tfrac52 i,\quad w_3 = -\tfrac{5\sqrt3}{2} - \tfrac52 i,\quad w_4 = -5i,\ \ldots\]</p>
             <p>Presek dveh množic \(|z - z_1| = r_1\) in \(|z - z_2| = r_2\) iščemo kot presek dveh krožnic: zapišemo \(z = x + yi\), dobimo enačbi krožnic in ju odštejemo, da ostane linearna enačba.</p>
+            <p><strong>Najmanjša in največja \(|z|\) na množici.</strong> \(|z|\) je razdalja točke \(z\) od izhodišča. Za krog \(|z - w_0| \le r\) (izhodišče zunaj kroga) je najmanjša vrednost \(|w_0| - r\), največja \(|w_0| + r\); obe dosežemo na premici skozi 0 in \(w_0\), v točkah \(z = w_0 \cdot \frac{|w_0| \mp r}{|w_0|}\). Pri pravokotniku je največja \(|z|\) v najbolj oddaljenem oglišču. Težišče pravokotnika je presečišče diagonal (razpolovišče diagonale).</p>
           </div>
           <div class="sklop-naloge">
             <h3>Tipi nalog v tem sklopu</h3>
@@ -1263,6 +1356,7 @@
               <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Izračunajte \(|{-4 + 3i}|\).</p><p>\(\sqrt{16 + 9} = 5\).</p></div>
               <div class="primer"><p><strong>Primer 2:</strong> Narišite množico \(\{z;\ |z - 1| \le 2\}\).</p><p>Krog s središčem v točki \((1, 0)\) in polmerom 2, skupaj z robom.</p></div>
               <div class="primer"><p><strong>Primer 3:</strong> Narišite množico \(\{z;\ \operatorname{Re}(z) = 2\}\).</p><p>Navpična premica \(x = 2\).</p></div>
+              <div class="primer"><p><strong>Primer 4:</strong> (višja raven) Za katera števila iz množice \(|z - (3 + 4i)| \le 2\) je \(|z|\) najmanjša oziroma največja?</p><p>Središče \(w_0 = 3 + 4i\), \(|w_0| = 5\), polmer 2.</p><p>Najmanjša \(|z| = 5 - 2 = 3\) pri \(z = \frac{3}{5}(3 + 4i) = \frac{9}{5} + \frac{12}{5}i\).</p><p>Največja \(|z| = 5 + 2 = 7\) pri \(z = \frac{7}{5}(3 + 4i) = \frac{21}{5} + \frac{28}{5}i\).</p></div>
             </div>
           </div>
         </section>
@@ -1274,6 +1368,7 @@
             <h2>Računske operacije in njihove lastnosti</h2>
             <p>Seštevanje (tudi grafično), množenje, potence \(i\), deljenje in obratna vrednost.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-25-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-25-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-25-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-25-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Naj bo \(z = a + bi\) in \(w = c + di\).</p>
@@ -1359,6 +1454,7 @@
             <h2>Reševanje enačb z realnimi koeficienti</h2>
             <p>Kompleksne rešitve kvadratne enačbe.</p>
           </header>
+          <div class="sklop-video"><span class="sklop-video-oznaka">Video razlaga</span><video class="video-svetla" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-26-svetla.jpg" src="/videi/matematika/stevilske_mnozice/sklop-26-svetla.mp4"></video><video class="video-temna" controls preload="none" playsinline data-poster="/videi/matematika/stevilske_mnozice/sklop-26-temna.jpg" src="/videi/matematika/stevilske_mnozice/sklop-26-temna.mp4"></video></div><!-- /sklop-video -->
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Kvadratna enačba \(ax^2 + bx + c = 0\) z realnimi koeficienti in diskriminanto \(D = b^2 - 4ac &lt; 0\) nima realnih rešitev, ima pa dve kompleksni:</p>
@@ -1408,11 +1504,11 @@
                   <tr><td>„ostanek pri deljenju“</td><td><a href="#tip-8">Tip 8</a></td></tr>
                   <tr><td>„Evklidov algoritem“, dana \(D\) in \(v\)</td><td><a href="#tip-9">Tip 9</a></td></tr>
                   <tr><td>„razviti zapis“, „s potencami števila 10“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„dvojiški sestav“, indeks \(_2\)</td><td><a href="#tip-11">Tip 11</a></td></tr>
+                  <tr><td>„dvojiški sestav“, indeks \(_2\), \(_5\), \(_{16}\), „osnova“</td><td><a href="#tip-11">Tip 11</a></td></tr>
                   <tr><td>izraz z ulomki, „okrajšajte“</td><td><a href="#tip-12">Tip 12</a></td></tr>
                   <tr><td>periodična decimalka, „končen decimalni zapis“</td><td><a href="#tip-13">Tip 13</a></td></tr>
                   <tr><td>„kolikšen delež“, „v odstotkih“</td><td><a href="#tip-14">Tip 14</a></td></tr>
-                  <tr><td>cena, popust, podražitev, DDV, „za koliko %“</td><td><a href="#tip-15">Tip 15</a></td></tr>
+                  <tr><td>cena, popust, podražitev, DDV, plača, promili, „za koliko %“</td><td><a href="#tip-15">Tip 15</a></td></tr>
                   <tr><td>„racionalno ali iracionalno“, „v katero množico“</td><td><a href="#tip-16">Tip 16</a></td></tr>
                   <tr><td>„konstruirajte \(\sqrt{n}\) na številski premici“</td><td><a href="#tip-17">Tip 17</a></td></tr>
                   <tr><td>„zapišite z intervalom“</td><td><a href="#tip-18">Tip 18</a></td></tr>

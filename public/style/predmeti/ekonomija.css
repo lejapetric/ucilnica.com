@@ -91,4 +91,3 @@ html[data-predmet="ekonomija"] .tip-naloga { border-left-color: var(--primary); 
 html[data-predmet="ekonomija"] .tip-naloga-oznaka, html[data-predmet="ekonomija"] .tip-naloge h5 { color: var(--primary); }
 html[data-predmet="ekonomija"] .tip-naloge ol.postopek > li::before { font-family: var(--font-oznake); background: var(--primary-soft); color: var(--primary); border-radius: 2px; }
 html[data-predmet="ekonomija"] .kazalo .kazalo-st { font-family: var(--font-oznake); color: var(--primary); }
-html[data-predmet="ekonomija"][data-theme="dark"] .menu-btn { color: #0D1611; }

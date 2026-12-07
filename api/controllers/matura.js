@@ -8,16 +8,18 @@ import Napredek from "../models/napredek.js";
 
 const javne = javneResenePole(matura);
 
-// Vrstni red: novejša leta najprej, v letu predmaturitetni preizkus, nato spomladanski in jesenski rok
-const ROKI = ["predmaturitetni", "spomladanski", "jesenski"];
+// Vrstni red: novejša leta najprej, v letu predmaturitetni preizkus, nato spomladanski, jesenski in zimski rok (poklicna matura)
+const ROKI = ["predmaturitetni", "spomladanski", "jesenski", "zimski"];
 const poVrsti = (a, b) => b.leto - a.leto || ROKI.indexOf(a.rok) - ROKI.indexOf(b.rok);
 const razvrscene = [...matura].sort(poVrsti);
+const polePoId = new Map(matura.map((p) => [p.id, p]));
 
 // Naloga lahko spada v več poglavij: "poglavje": "funkcije" ali ["funkcije", "diferencialni_racun"]
 const poglavjaNaloge = (naloga) => [naloga.poglavje ?? []].flat();
 
-function prikazNaloge({ razlaga, rezultat, ...naloga }, odklenjena) {
-  return odklenjena ? { ...naloga, razlaga, rezultat } : naloga;
+// Video razlaga rešitve (naloga.video) je del rešitve: brez dostopa je ne pošljemo
+function prikazNaloge({ razlaga, rezultat, video, ...naloga }, odklenjena) {
+  return odklenjena ? { ...naloga, razlaga, rezultat, ...(video ? { video } : {}) } : naloga;
 }
 
 function prikazPole(pola, uporabnik, zNalogami) {
@@ -28,14 +30,16 @@ function prikazPole(pola, uporabnik, zNalogami) {
   return rezultat;
 }
 
-function filtriraj(pole, { predmet, raven, leto }) {
+// vrsta: "uradna" (prave pole RIC) ali "vadbena" (vaja za maturo); brez vrste vse
+function filtriraj(pole, { predmet, raven, leto, vrsta }) {
+  if (vrsta) pole = pole.filter((p) => p.vrsta === vrsta);
   if (predmet) pole = pole.filter((p) => p.predmet === predmet);
   if (raven) pole = pole.filter((p) => p.raven === raven);
   if (leto) pole = pole.filter((p) => String(p.leto) === String(leto));
   return pole;
 }
 
-// GET /api/matura?predmet=matematika&raven=osnovna&leto=2026&naloge=1
+// GET /api/matura?predmet=matematika&raven=osnovna&leto=2026&vrsta=uradna&naloge=1
 const maturaList = (req, res) => {
   const zNalogami = req.query.naloge === "1";
   const pole = filtriraj(razvrscene, req.query);
@@ -45,13 +49,13 @@ const maturaList = (req, res) => {
 // GET /api/matura/naloge?predmet=matematika&poglavje=diferencialni_racun,integralski_racun&raven=visja
 // Naloge iz vseh pol, ki spadajo v izbrana poglavja (brez poglavja: vse naloge predmeta).
 const maturaNaloge = (req, res) => {
-  const izbrana = req.query.poglavje ? new Set(req.query.poglavje.split(",")) : null;
+  const izbrana = req.query.poglavje ? new Set(String(req.query.poglavje).split(",")) : null;
   const naloge = [];
   for (const pola of filtriraj(razvrscene, req.query)) {
     const odklenjena = lahkoVidiResitve(req.uporabnik, pola, javne);
     const vir = {
       id: pola.id, leto: pola.leto, rok: pola.rok, raven: pola.raven, stevilka: pola.stevilka,
-      izvedba: pola.izvedba, pdf: pola.pdf ?? null, vir: pola.vir,
+      izvedba: pola.izvedba, pdf: pola.pdf ?? null, vir: pola.vir, vrsta: pola.vrsta,
     };
     for (const naloga of pola.naloge ?? []) {
       if (izbrana && !poglavjaNaloge(naloga).some((p) => izbrana.has(p))) continue;
@@ -85,7 +89,7 @@ const maturaStevilo = (req, res) => {
 // vsaj en samodejno preverjen del napačen. Če mora dele primerjati sam, se ne shrani.
 const maturaOdgovor = async (req, res) => {
   const { pola: polaId, naloga: nalogaId, odgovor } = req.body ?? {};
-  const pola = matura.find((p) => p.id === polaId);
+  const pola = polePoId.get(polaId);
   const naloga = pola?.naloge?.find((n) => n.id === String(nalogaId));
   if (!naloga || !naloga.rezultat) return res.status(404).json({ message: "Naloga ne obstaja." });
   if (!lahkoVidiResitve(req.uporabnik, pola, javne))
@@ -105,7 +109,7 @@ const maturaOdgovor = async (req, res) => {
 
 // GET /api/matura/:maturaId
 const maturaReadOne = (req, res) => {
-  const pola = matura.find((p) => p.id === req.params.maturaId);
+  const pola = polePoId.get(req.params.maturaId);
   if (!pola) return res.status(404).json({ message: "Maturitetna pola ne obstaja." });
   res.status(200).json(prikazPole(pola, req.uporabnik, true));
 };

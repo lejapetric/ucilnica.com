@@ -14,9 +14,24 @@
 const koren = document.getElementById("matura");
 const parametri = new URLSearchParams(location.search);
 const predmet = koren?.dataset.predmet ?? "matematika";
-const OSNOVA = `/views/${predmet}/matura`;
+// data-vrsta="uradna" (privzeto): prave pole RIC na straneh matura/pole in matura/po_snovi;
+// data-vrsta="vadbena": vadbene pole Učilnica.com na straneh matura/vaja/pole in matura/vaja/po_snovi
+const VRSTA = koren?.dataset.vrsta === "vadbena" ? "vadbena" : "uradna";
+const OSNOVA = `/views/${predmet}/matura${VRSTA === "vadbena" ? "/vaja" : ""}`;
+const URL_VAJE = `/views/${predmet}/matura/vaja/pole/pole.html`;
 
 const SKLOPI_PREDMETA = {
+  psihologija: {
+    1: "Psihologija kot znanost",
+    2: "Duševni procesi",
+    3: "Osebnost",
+    4: "Medosebni odnosi",
+  },
+  ekonomija: {
+    1: "Mikroekonomija",
+    2: "Makroekonomija",
+    3: "Mednarodna ekonomija in EU",
+  },
   matematika: {
     1: "Logika in množice",
     2: "Algebra in funkcije",
@@ -46,10 +61,57 @@ const SKLOPI_PREDMETA = {
     2: "Informacijska tehnologija",
     3: "Predstavitev informacije",
     4: "Delo s podatki",
-  },  slovenscina: {
+  },
+  slovenscina: {
     1: "Jezik",
     2: "Književnost",
     3: "Esej",
+  },
+  poklicna_matematika: {
+    1: "Številske množice",
+    2: "Geometrija",
+    3: "Algebrske funkcije in enačbe",
+    4: "Transcendentne funkcije in enačbe",
+    5: "Zaporedja in obdelava podatkov",
+    6: "Diferencialni račun, kombinatorika in verjetnost",
+  },
+  poklicna_slovenscina: {
+    1: "Neumetnostna besedila (izpitna pola 1)",
+    2: "Jezik",
+    3: "Književnost (izpitna pola 2 in ustni izpit)",
+  },
+  poklicna_kemija: {
+    1: "Splošna in anorganska kemija",
+    2: "Kemijsko računstvo",
+    3: "Fizikalna kemija",
+    4: "Organska kemija",
+  },
+  poklicna_farmacija: {
+    1: "Oblikovanje zdravil",
+    2: "Analiza zdravil",
+    3: "Zdravila brez recepta",
+    4: "Rastlinske droge in naravne spojine",
+  },
+  poklicna_zdravstvena_nega: {
+    1: "Temelji zdravstvene nege",
+    2: "Zdravstvena nega odraslega",
+    3: "Posebne skupine pacientov",
+  },
+  poklicna_predsolska_vzgoja: {
+    1: "Pedagogika in razvoj",
+    2: "Delo v oddelku",
+    3: "Varno in zdravo okolje",
+  },
+  poklicna_anglescina: {
+    1: "Izpit ter bralno in slušno razumevanje",
+    2: "Pisno sporočanje (izpitna pola 3)",
+    3: "Jezik",
+    4: "Ustni izpit",
+  },
+  nemscina: {
+    1: "Poznavanje in raba jezika",
+    2: "Bralno in slušno razumevanje",
+    3: "Pisno sporočanje",
   },
   anglescina: {
     1: "Poznavanje in raba jezika",
@@ -60,9 +122,10 @@ const SKLOPI_PREDMETA = {
 const SKLOPI = SKLOPI_PREDMETA[predmet] ?? {};
 // Fizika, kemija, biologija, informatika in slovenščina imajo eno samo raven ("enotna"): izbire ravni in oznake ravni takrat ne prikažemo
 const RAVNI = { osnovna: "Osnovna raven", visja: "Višja raven", enotna: "Splošna matura" };
-const ENA_RAVEN = ["fizika", "kemija", "biologija", "informatika", "slovenscina"].includes(predmet);
+// Poklicna matura (poklicna_<predmet>) ima eno raven.
+const ENA_RAVEN = ["fizika", "kemija", "biologija", "informatika", "slovenscina", "ekonomija", "psihologija"].includes(predmet) || predmet.startsWith("poklicna_");
 const imeRavni = (raven) => (raven === "enotna" ? "" : RAVNI[raven]?.toLowerCase() ?? raven);
-const ROKI = { predmaturitetni: "Predmaturitetni preizkus", spomladanski: "Spomladanski rok", jesenski: "Jesenski rok" };
+const ROKI = { predmaturitetni: "Predmaturitetni preizkus", spomladanski: "Spomladanski rok", jesenski: "Jesenski rok", zimski: "Zimski rok" };
 
 // ------------------------------------------------------------
 // Pomočniki (enaki kot v naloge.js)
@@ -109,6 +172,17 @@ function povezava(href, besedilo, razred) {
   return a;
 }
 
+// Prazna stran pravih pol: povezava na vadbene pole (Vaja za maturo)
+function prazno(besedilo) {
+  const p = el("p", "mn-prazno", besedilo);
+  if (VRSTA === "uradna") {
+    p.append(" Do takrat vadi na ");
+    p.append(povezava(URL_VAJE, "vadbenih polah"));
+    p.append(".");
+  }
+  return p;
+}
+
 const tocke = (t) => (t === 1 ? "1 točka" : t === 2 ? "2 točki" : t <= 4 ? `${t} točke` : `${t} točk`);
 const steviloNalog = (n) => (n === 1 ? "1 naloga" : n === 2 ? "2 nalogi" : n === 3 || n === 4 ? `${n} naloge` : `${n} nalog`);
 // Povezava do razlage snovi: naloga.snov (točna podstran) ali razlaga poglavja
@@ -149,6 +223,24 @@ function nastaviPrikaz(kartica, prikaz) {
   if (gPostopek) gPostopek.textContent = prikaz === "postopek" ? "Skrij postopek" : "Prikaži postopek";
 }
 
+// Video razlaga rešitve: bela tabla v svetlem, zelena v temnem načinu (slog v snov.css)
+function videoResitve(naloga, razred) {
+  if (!naloga.video) return null;
+  const ovoj = el("div", `sklop-video video-resitve ${razred}`);
+  ovoj.append(el("span", "sklop-video-oznaka", "Video razlaga rešitve"));
+  for (const t of ["svetla", "temna"]) {
+    const v = document.createElement("video");
+    v.className = `video-${t}`;
+    v.controls = true;
+    v.preload = "none";
+    v.playsInline = true;
+    v.poster = `${naloga.video}-${t}.jpg`;
+    v.src = `${naloga.video}-${t}.mp4`;
+    ovoj.append(v);
+  }
+  return ovoj;
+}
+
 function zaklenjeno(naloga) {
   if (!naloga.resena) return el("p", "mn-zaklep", "Rešitve za to polo še pripravljamo.");
   const p = el("p", "mn-zaklep", "Rešitve te pole so na voljo s paketom. ");
@@ -167,7 +259,7 @@ let prijavljen = false;
 const kljuc = (naloga) => `${naloga.pola.id}-${naloga.id}`;
 
 async function naloziNapredek() {
-  const res = await fetch(`/api/napredek?vir=matura&predmet=${predmet}`).catch(() => null);
+  const res = await fetch(`/api/napredek?vir=${VRSTA === "uradna" ? "uradna" : "matura"}&predmet=${predmet}`).catch(() => null);
   if (!res?.ok) return;
   prijavljen = true;
   for (const z of await res.json()) if (z.stanje) napredek.set(z.naloga, z.stanje);
@@ -404,7 +496,10 @@ function renderNaloga(naloga, { naslov, vir }) {
 
   if (naloga.odklenjena && naloga.rezultat) {
     const postopek = el("div", "naloga-postopek mn-postopek");
-    postopek.append(el("h4", "", "Postopek"), el("div", "", naloga.razlaga ?? ""));
+    postopek.append(el("h4", "", "Postopek"));
+    const vid = videoResitve(naloga, "");
+    if (vid) postopek.append(vid);
+    postopek.append(el("div", "", naloga.razlaga ?? ""));
     const resitev = el("div", "naloga-postopek mn-resitev");
     resitev.append(el("p", "naloga-rezultat", `<strong>Rezultat:</strong> ${naloga.rezultat}`));
     kartica.append(postopek, resitev);
@@ -462,6 +557,8 @@ function renderList(naloga, { pola, stran, skupaj, prviVDelu }) {
       rez.append(el("span", "pola-rezultat-oznaka", "Rešitev:"), el("span", "pola-rezultat-vsebina", naloga.rezultat));
       prostor.append(rez);
     }
+    const vid = videoResitve(naloga, "mn-post");
+    if (vid) prostor.append(vid);
     prostor.append(el("div", "mn-post pola-resitev", naloga.razlaga));
   } else {
     const zaklep = zaklenjeno(naloga);
@@ -636,8 +733,9 @@ function renderPola(pola, naslovPdf) {
     });
     desno.append(g);
   }
-  if (pola.pdf) {
-    const a = povezava(pola.pdf, "Uradna pola (RIC)", "btn btn-secondary");
+  for (const [url, ime] of [[pola.pdf, "Uradna pola (RIC)"], [pola.ocenjevanje, "Navodila za ocenjevanje (RIC)"]]) {
+    if (!url) continue;
+    const a = povezava(url, ime, "btn btn-secondary");
     a.target = "_blank";
     a.rel = "noopener";
     a.addEventListener("click", (e) => e.stopPropagation());
@@ -670,19 +768,178 @@ function renderPola(pola, naslovPdf) {
   return sekcija;
 }
 
+// ------------------------------------------------------------
+// Kazalo pol (desni rob, kot kazalo pri snovi): roki, pole in naloge.
+// Pokaže, na kateri poli in nalogi je dijak; na ozkem zaslonu je predal.
+// ------------------------------------------------------------
+let kazaloPolOdstrani = null;
+
+function kazaloPol(skupine) {
+  kazaloPolOdstrani?.();
+  const vsebnik = document.querySelector(".view")?.parentElement;
+  if (!vsebnik || !skupine.length) return;
+
+  const aside = el("aside", "stran-kazalo pola-kazalo");
+  aside.id = "stranKazalo";
+  aside.setAttribute("aria-label", "Kazalo pol");
+  const glava = el("div", "stran-kazalo-glava");
+  const naslov = povezava("#", "Kazalo pol", "stran-kazalo-naslov");
+  naslov.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0 });
+    zapriPredal();
+  });
+  const zapri = gumb("×", "stran-kazalo-zapri");
+  zapri.setAttribute("aria-label", "Zapri kazalo");
+  glava.append(naslov, zapri);
+  const kje = el("p", "pola-kazalo-kje");
+  aside.append(glava, kje);
+
+  const povezave = new Map(); // kartica naloge → <a>
+  const elementi = []; // [kartica, sekcija, zaporedna, vseh, imePole, rok]
+  const pole = []; // [sekcija, blok v kazalu]
+  for (const { rok, vRoku } of skupine) {
+    aside.append(el("p", "pola-kazalo-rok", rok));
+    for (const { pola, sekcija, ime } of vRoku) {
+      const blok = el("div", "pola-kazalo-pola");
+      const a = povezava(`#${pola.id}`, "", "pola-kazalo-ime");
+      a.append(el("span", "", ime), el("small", "", pola.naloge.length ? steviloNalog(pola.naloge.length) : "v pripravi"));
+      a.addEventListener("click", () => (sekcija.open = true));
+      blok.append(a);
+      const seznam = el("ol", "stran-kazalo-nivo2");
+      let prejDel = null;
+      pola.naloge.forEach((naloga, i) => {
+        const del = /^[ABC]\d/.test(naloga.id) ? naloga.id[0] : null;
+        if (del && del !== prejDel) seznam.append(el("li", "pola-kazalo-del", pola.deli?.[del] ?? DELI[del]));
+        prejDel = del;
+        const kartica = sekcija.querySelector(`#${CSS.escape(`${pola.id}-${naloga.id}`)}`);
+        if (!kartica) return;
+        const l = povezava(`#${kartica.id}`, "");
+        l.append(el("span", "", naloga.oznaka ?? `Naloga ${naloga.id}`));
+        if (naloga.tocke) l.append(el("small", "", `${naloga.tocke} t`));
+        l.addEventListener("click", () => (sekcija.open = true));
+        const li = el("li");
+        li.append(l);
+        seznam.append(li);
+        povezave.set(kartica, l);
+        elementi.push([kartica, sekcija, i + 1, pola.naloge.length, ime, rok]);
+      });
+      blok.append(seznam);
+      aside.append(blok);
+      pole.push([sekcija, blok]);
+    }
+  }
+  vsebnik.classList.add("view-container--kazalo");
+  vsebnik.append(aside);
+
+  // Gumb za ozke zaslone: kazalo se odpre kot predal z desne
+  const odpri = gumb("", "stran-kazalo-odpri");
+  odpri.setAttribute("aria-controls", "stranKazalo");
+  odpri.setAttribute("aria-expanded", "false");
+  const odpriBesedilo = el("span", "", "Kazalo");
+  odpri.append(el("span", "pola-kazalo-ikona", "☰"), odpriBesedilo);
+  document.body.append(odpri);
+
+  function zapriPredal() {
+    aside.classList.remove("predal-odprt");
+    odpri.setAttribute("aria-expanded", "false");
+  }
+  odpri.addEventListener("click", () => {
+    const odprt = aside.classList.toggle("predal-odprt");
+    odpri.setAttribute("aria-expanded", String(odprt));
+    if (odprt) aside.querySelector("a.aktivno")?.scrollIntoView({ block: "center" });
+  });
+  zapri.addEventListener("click", zapriPredal);
+  aside.addEventListener("click", (e) => {
+    if (e.target.closest("a")) zapriPredal();
+  });
+  const obTipki = (e) => e.key === "Escape" && zapriPredal();
+  const obKliku = (e) => {
+    if (aside.classList.contains("predal-odprt") && !aside.contains(e.target) && !odpri.contains(e.target)) zapriPredal();
+  };
+  document.addEventListener("keydown", obTipki);
+  document.addEventListener("click", obKliku);
+
+  // Trenutna naloga: zadnja v odprti poli, ki je že nad tretjino zaslona
+  let aktivna = null;
+  function osvezi() {
+    for (const [sekcija, blok] of pole) blok.classList.toggle("odprta", sekcija.open);
+    const meja = window.innerHeight / 3;
+    let trenutni = null;
+    for (const e of elementi) {
+      if (!e[1].open) continue;
+      if (!trenutni || e[0].getBoundingClientRect().top <= meja) trenutni = e;
+      else break;
+    }
+    const kartica = trenutni?.[0] ?? null;
+    if (kartica === aktivna) return;
+    if (aktivna) {
+      povezave.get(aktivna).classList.remove("aktivno");
+      povezave.get(aktivna).removeAttribute("aria-current");
+    }
+    pole.forEach(([, blok]) => blok.classList.remove("trenutna"));
+    aktivna = kartica;
+    if (!trenutni) {
+      kje.textContent = "Odpri polo, da vidiš njene naloge.";
+      odpriBesedilo.textContent = "Kazalo";
+      return;
+    }
+    const [, sekcija, i, vseh, ime, rok] = trenutni;
+    const a = povezave.get(kartica);
+    a.classList.add("aktivno");
+    a.setAttribute("aria-current", "location");
+    pole.find(([s]) => s === sekcija)?.[1].classList.add("trenutna");
+    kje.textContent = `${rok} · ${ime} · naloga ${i} od ${vseh}`;
+    odpriBesedilo.textContent = `${ime} · ${i}/${vseh}`;
+    // Aktivna povezava naj ostane vidna v kazalu (brez premikanja strani)
+    const okvir = aside.getBoundingClientRect();
+    const r = a.getBoundingClientRect();
+    if (r.top < okvir.top + 40 || r.bottom > okvir.bottom - 16) aside.scrollTop += r.top - okvir.top - okvir.height / 3;
+  }
+  let caka = false;
+  const obPomiku = () => {
+    if (caka) return;
+    caka = true;
+    requestAnimationFrame(() => {
+      caka = false;
+      osvezi();
+    });
+  };
+  const obOdpiranju = (e) => {
+    if (e.target.matches?.("details.matura-pola")) {
+      aktivna = aktivna && null;
+      osvezi();
+    }
+  };
+  window.addEventListener("scroll", obPomiku, { passive: true });
+  window.addEventListener("resize", obPomiku, { passive: true });
+  koren.addEventListener("toggle", obOdpiranju, true);
+  osvezi();
+
+  kazaloPolOdstrani = () => {
+    window.removeEventListener("scroll", obPomiku);
+    window.removeEventListener("resize", obPomiku);
+    koren.removeEventListener("toggle", obOdpiranju, true);
+    document.removeEventListener("keydown", obTipki);
+    document.removeEventListener("click", obKliku);
+    aside.remove();
+    odpri.remove();
+  };
+}
+
 async function stranPole() {
   const leto = parametri.get("leto");
   const [pole, snovi] = await Promise.all([
-    api(`/api/matura?predmet=${predmet}&naloge=1${leto ? `&leto=${encodeURIComponent(leto)}` : ""}`),
+    api(`/api/matura?predmet=${predmet}&vrsta=${VRSTA}&naloge=1${leto ? `&leto=${encodeURIComponent(leto)}` : ""}`),
     api(`/api/snovi?predmet=${predmet}`).catch(() => []),
   ]);
   SNOVI = Object.fromEntries(snovi.map((s) => [s.slug, s]));
   if (leto) {
     document.querySelector(".page-header h1").textContent = `Matura ${leto}`;
-    document.title = `Matura ${leto}: maturitetne pole | Piflar.si`;
+    document.title = `Matura ${leto}: maturitetne pole | Učilnica.com`;
   }
   if (!pole.length) {
-    koren.replaceChildren(el("p", "mn-prazno", "Pole za to leto še pripravljamo."));
+    koren.replaceChildren(prazno(VRSTA === "uradna" ? "Prave pole tega leta še prepisujemo." : "Pole za to leto še pripravljamo."));
     return;
   }
 
@@ -698,6 +955,7 @@ async function stranPole() {
       [`Matura ${p.leto}`, `${ROKI[p.rok].toLowerCase()}${p.izvedba > 1 ? ` (${p.izvedba}. izpitni dan)` : ""}`, imeRavni(p.raven), `izpitna pola ${p.stevilka ?? ""}`.trim()]
         .filter(Boolean)
         .join(", ");
+    const zaKazalo = [];
     for (const l of leta) {
       if (!leto) vsebina.append(el("h2", "matura-leto", `Matura ${l}`));
       for (const rok of Object.keys(ROKI)) {
@@ -705,11 +963,18 @@ async function stranPole() {
         if (!vRoku.length) continue;
         const skupina = el("section", "matura-rok");
         skupina.append(el("h2", "matura-rok-naslov", ROKI[rok]));
-        vRoku.forEach((p) => skupina.append(renderPola(p, naslovPdf)));
+        const vKazalu = [];
+        vRoku.forEach((p) => {
+          const sekcija = renderPola(p, naslovPdf);
+          skupina.append(sekcija);
+          vKazalu.push({ pola: p, sekcija, ime: sekcija.querySelector(".matura-pola-naslov h3").textContent });
+        });
         vsebina.append(skupina);
+        zaKazalo.push({ rok: leto ? ROKI[rok] : `${ROKI[rok]} ${l}`, vRoku: vKazalu });
       }
     }
     typeset(vsebina);
+    kazaloPol(zaKazalo);
   }
 
   const vrstica = orodja(() => [`Matura${leto ? ` ${leto}` : ""}`, predmet, imeRavni(raven)].filter(Boolean).join(", "), { brezPrikaza: true });
@@ -718,7 +983,10 @@ async function stranPole() {
     raven = r;
     izrisi();
   });
-  koren.replaceChildren(...(ravni.length > 1 ? [izbira] : []), vrstica, vsebina);
+  // Izbira ravni in prenos PDF v eni vrstici nad polami
+  const vrh = el("div", "matura-pole-vrh");
+  vrh.append(...(ravni.length > 1 ? [izbira] : []), vrstica);
+  koren.replaceChildren(vrh, vsebina);
   izrisi();
   await poIzrisu(vsebina);
   // Povezava z naloge po snovi (#<pola>-<naloga>): pola je že odprta, skoči na nalogo
@@ -733,7 +1001,7 @@ async function stranPole() {
 // Stran: seznam let (Maturitetne pole)
 // ------------------------------------------------------------
 async function stranLeta() {
-  const pole = await api(`/api/matura?predmet=${predmet}`);
+  const pole = await api(`/api/matura?predmet=${predmet}&vrsta=${VRSTA}`);
   const leta = [...new Set(pole.map((p) => p.leto))];
   const seznam = el("div", "link-list");
   for (const leto of leta) {
@@ -746,7 +1014,7 @@ async function stranLeta() {
     a.querySelector("small").textContent = `${roki}${ravni}`;
     seznam.append(a);
   }
-  if (!leta.length) seznam.append(el("p", "mn-prazno", "Pole še pripravljamo."));
+  if (!leta.length) seznam.append(prazno(VRSTA === "uradna" ? "Prave pole tega predmeta še prepisujemo." : "Pole še pripravljamo."));
   koren.replaceChildren(seznam);
 }
 
@@ -768,7 +1036,7 @@ async function stranSnov() {
   else if (poglavje) naslov = `${poglavje.stevilka} ${poglavje.naslov}`;
   else if (sklop) naslov = `${sklop}. ${SKLOPI[sklop]}`;
   document.querySelector(".page-header h1").textContent = naslov;
-  document.title = `${tema?.naslov ?? poglavje?.naslov ?? naslov}: maturitetne naloge | Piflar.si`;
+  document.title = `${tema?.naslov ?? poglavje?.naslov ?? naslov}: maturitetne naloge | Učilnica.com`;
   const opis = document.querySelector(".page-header p");
   if (poglavje && opis) {
     const ime = tema ? `podpoglavje ${tema.naslov.toLowerCase()} (${poglavje.naslov})` : `poglavje ${poglavje.naslov.toLowerCase()}`;
@@ -776,7 +1044,7 @@ async function stranSnov() {
     opis.append(povezava(tema ? `${urlSnovi(poglavje.slug)}#sklop-${tema.sklop}` : urlSnovi(poglavje.slug), "Preberi razlago"), ".");
   }
 
-  let naloge = await api(`/api/matura/naloge?predmet=${predmet}&poglavje=${izbrana.map((s) => s.slug).join(",")}`);
+  let naloge = await api(`/api/matura/naloge?predmet=${predmet}&vrsta=${VRSTA}&poglavje=${izbrana.map((s) => s.slug).join(",")}`);
   if (tema) naloge = naloge.filter((n) => [n.tema ?? []].flat().includes(tema.id));
   const ravni = [["", "Vse ravni"], ["osnovna", "Osnovna"], ["visja", "Višja"]];
   let raven = RAVNI[parametri.get("raven")] ? parametri.get("raven") : "";
@@ -804,9 +1072,9 @@ async function stranSnov() {
       seznam.forEach((n, i) => vsebina.append(renderNaloga(n, { naslov: n.oznaka ? `Naloga ${i + 1} · ${n.oznaka}` : `Naloga ${i + 1}`, vir: true })));
     }
     if (!vsebina.hasChildNodes())
-      vsebina.append(el("p", "mn-prazno", stanje === "neuspesno"
-        ? "Tu ni nobene neuspešno rešene naloge. Odlično!"
-        : stanje ? "Nobena naloga ne ustreza izbiri." : "Za to izbiro še ni maturitetnih nalog."));
+      vsebina.append(stanje === "neuspesno"
+        ? el("p", "mn-prazno", "Tu ni nobene neuspešno rešene naloge. Odlično!")
+        : stanje ? el("p", "mn-prazno", "Nobena naloga ne ustreza izbiri.") : prazno("Za to izbiro še ni maturitetnih nalog."));
     typeset(vsebina);
   }
 
@@ -837,7 +1105,7 @@ async function stranSnov() {
 async function stranSklopi() {
   const [snovi, naloge] = await Promise.all([
     api(`/api/snovi?predmet=${predmet}`),
-    api(`/api/matura/naloge?predmet=${predmet}`),
+    api(`/api/matura/naloge?predmet=${predmet}&vrsta=${VRSTA}`),
   ]);
   const stevilo = (slug) => naloge.filter((n) => [n.poglavje].flat().includes(slug)).length;
   const strani = `${OSNOVA}/po_snovi/naloge.html`;
