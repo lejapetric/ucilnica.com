@@ -498,6 +498,8 @@
       jaz = j;
       izrisiStatistiko(s);
       $("admin").hidden = false;
+      // Povezava na testiranje strani in pol (samo razvojna različica)
+      api("GET", "/testiranje/omogoceno").then((t) => ($("povezavaTestiranje").hidden = !t?.omogoceno)).catch(() => {});
       await Promise.all([naloziUporabnike(), naloziDnevnik(), naloziIzvor(), naloziObiske()]);
     } catch (err) {
       prikaziNapako(err);

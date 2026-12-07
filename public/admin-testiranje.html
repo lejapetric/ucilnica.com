@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testiranje | Admin | Učilnica.com</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view admin">
+        <header class="page-header">
+          <span class="page-eyebrow"><a href="/admin.html">Admin</a></span>
+          <h1>Testiranje strani in pol</h1>
+          <p>Odkljukaj, kar si pregledala. Če se odkljukana stran ali pola kasneje spremeni, dobi oznako »Preveri znova«.</p>
+        </header>
+
+        <p id="testNapaka" class="prijava-sporocilo" role="alert"></p>
+
+        <div id="testiranje" hidden>
+          <div id="testPloscice" class="admin-ploscice"></div>
+
+          <section class="racun-kartica" aria-labelledby="seznamNaslov">
+            <h2 id="seznamNaslov">Strani in pole</h2>
+            <form id="testFilter" class="admin-orodja test-orodja" role="search">
+              <select name="predmet" aria-label="Predmet"><option value="">Vsi predmeti</option></select>
+              <select name="skupina" aria-label="Vrsta"><option value="">Vse vrste</option></select>
+              <select name="stanje" aria-label="Stanje">
+                <option value="">Vsa stanja</option>
+                <option value="ne">Še nepregledano</option>
+                <option value="znova">Preveri znova</option>
+                <option value="ok">Preverjeno</option>
+              </select>
+              <input name="q" type="search" placeholder="Išči, npr. 2019 jesenski" maxlength="100" aria-label="Išči">
+            </form>
+            <p id="testStevec" class="test-stevec"></p>
+            <div class="admin-tabela-ovoj">
+              <table class="admin-tabela test-tabela">
+                <thead><tr><th>Preverjeno</th><th>Stran ali pola</th><th>Predmet</th><th>Vrsta</th><th>Stanje</th></tr></thead>
+                <tbody id="testVrstice"></tbody>
+              </table>
+            </div>
+            <div class="admin-strani"><button type="button" id="testVec" class="btn btn-secondary" hidden>Pokaži več</button></div>
+          </section>
+
+          <section class="racun-kartica" aria-labelledby="poPredmetihNaslov">
+            <h2 id="poPredmetihNaslov">Napredek po predmetih</h2>
+            <div class="admin-tabela-ovoj">
+              <table class="admin-tabela test-tabela">
+                <thead><tr><th>Predmet</th><th>Opravljeno</th><th>Preverjeno</th><th>Preveri znova</th><th>Vseh</th></tr></thead>
+                <tbody id="testPredmeti"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="racun-opomba">Odtis strani je njena HTML datoteka (pri nalogah za vajo še naloge snovi, pri ustnem delu vprašanja), odtis pole so njene naloge, rešitve in postopki.
+            Spremembe videza (components/, style/) ne označijo strani za ponovno preverjanje. Kljukice so skupne vsem adminom.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+  <script src="/components/testiranje.js" defer></script>
+</body>
+</html>
