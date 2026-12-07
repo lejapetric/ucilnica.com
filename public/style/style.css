@@ -2172,6 +2172,68 @@ mjx-container[jax="CHTML"][display="true"] {
     cursor: not-allowed;
 }
 
+.narocnina-obdobje[hidden],
+.narocnina-podatki[hidden],
+.narocnina-placila[hidden] {
+    display: none;
+}
+
+.narocnina-podatki,
+.narocnina-placila {
+    margin-top: var(--space-6, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.narocnina-podatki .prijava-sporocilo {
+    color: var(--danger);
+}
+
+.narocnina-izbran {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.prijava-polja-vrsta.narocnina-kraj {
+    grid-template-columns: 1fr 2fr 1.5fr;
+}
+
+.narocnina-podjetje summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.narocnina-soglasje {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.narocnina-soglasje input {
+    margin-top: 0.25em;
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+    accent-color: var(--primary);
+}
+
+.narocnina-gumbi {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.narocnina-placila ul {
+    padding-left: var(--space-5);
+    color: var(--text-secondary);
+}
+
 .narocnina-opomba {
     margin-top: var(--space-5);
     font-size: var(--text-sm);
@@ -3025,7 +3087,8 @@ mjx-container[jax="CHTML"][display="true"] {
 }
 
 @media (max-width: 520px) {
-    .prijava-polja-vrsta {
+    .prijava-polja-vrsta,
+    .prijava-polja-vrsta.narocnina-kraj {
         grid-template-columns: 1fr;
     }
 }
@@ -5594,4 +5657,185 @@ html[data-theme="dark"] .logo-znak {
 
 .admin-prijave .racun-povezava {
     align-self: flex-start;
+}
+
+/* ============================================================
+   OGLASI (components/oglasi.js) — samo za goste in brez plačanega paketa
+   Računalnik: navpičen oglas v svojem pasu ob vsaki strani (vsebina se umakne, nič ne prekriva).
+   Telefon: pas spodaj z gumbom za zapiranje (nižji od 30 % zaslona, po pravilih Google).
+   ============================================================ */
+:root {
+    --oglas-pas: 192px;
+    --oglas-spodaj-visina: 62px;
+}
+
+body.oglasi-ob-straneh #mainContent {
+    position: relative;
+    padding-left: var(--oglas-pas);
+    padding-right: var(--oglas-pas);
+}
+
+/* Na straneh s kazalom je desni oglas pod kazalom, zato desnega pasu ni */
+body.oglasi-s-kazalom #mainContent {
+    padding-right: 0;
+}
+
+.oglas-stran {
+    z-index: 900; /* pod menijem in glavo */
+    width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+/* Levo: pas čez celo višino vsebine; prvi oglas se pomika s stranjo, drugi je prilepljen */
+.oglas-stran--levo {
+    position: absolute;
+    top: var(--space-4);
+    bottom: var(--space-4);
+    left: 16px;
+}
+
+.oglas-stran--desno {
+    position: fixed;
+    top: calc(var(--header-height) + var(--space-4));
+    right: 16px;
+}
+
+.oglas-blok {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.oglas-blok--lepljiv {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+}
+
+/* Desni stolpec s kazalom: kazalo in pod njim oglas, oba skupaj prilepljena */
+.kazalo-stolpec {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.kazalo-stolpec > .stran-kazalo {
+    position: static;
+    max-height: calc(100vh - var(--header-height) - var(--space-6) - var(--oglas-kazalo-visina, 0px));
+}
+
+.oglas-pod-kazalom .oglas-oznaka {
+    align-self: flex-start;
+}
+
+/* Ožji zaslon: kazalo je predal, oglasa pod njim ni */
+@media (max-width: 1180px) {
+    .kazalo-stolpec {
+        display: contents;
+    }
+
+    .kazalo-stolpec > .stran-kazalo {
+        position: fixed;
+        max-height: none;
+    }
+
+    .oglas-pod-kazalom {
+        display: none;
+    }
+}
+
+.oglas-oznaka {
+    align-self: flex-start;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.oglas-brez {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.oglas-predogled {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    background: repeating-linear-gradient(45deg, var(--bg-card), var(--bg-card) 10px, var(--border-color) 10px, var(--border-color) 11px);
+    border: 1px dashed var(--border-color);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.oglas-spodaj {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    padding: 6px 36px 6px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    height: calc(var(--oglas-spodaj-visina) + env(safe-area-inset-bottom));
+}
+
+.oglas-zapri {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body.oglas-spodaj-odprt {
+    padding-bottom: calc(var(--oglas-spodaj-visina) + env(safe-area-inset-bottom));
+}
+
+body.oglas-spodaj-odprt .stran-kazalo-odpri {
+    bottom: calc(var(--oglas-spodaj-visina) + env(safe-area-inset-bottom) + var(--space-4));
+}
+
+.oglas-soglasje {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.oglas-soglasje:hover {
+    text-decoration: underline;
+}
+
+@media print {
+    .oglas-stran,
+    .oglas-pod-kazalom,
+    .oglas-spodaj {
+        display: none !important;
+    }
+
+    body.oglasi-ob-straneh #mainContent {
+        padding: 0;
+    }
 }

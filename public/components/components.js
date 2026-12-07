@@ -829,7 +829,7 @@ function drevoKazala(view) {
     const otroci = [];
     let starsh3 = null; // zadnji h3, ki je v kazalu (h4 pod njim gredo en nivo nižje)
     for (const h of okvir.querySelectorAll("h3, h4")) {
-      if (h.closest("nav, .kazalo, .tip-primeri, .resitev, details")) continue;
+      if (h.closest("nav, .kazalo, .tip-primeri, .resitev, details, .pesem--os")) continue;
       if (!(h2.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
       if (naslednji && !(naslednji.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_PRECEDING)) break;
       const naslov = naslovBesedilo(h);
@@ -1168,6 +1168,17 @@ function initCasovniTrak() {
 }
 
 // ============================================================
+// PESMI Z RAZČLEMBO (components/pesem.js), samo na straneh s .pesem--os
+// ============================================================
+function initPesmi() {
+  if (!document.querySelector(".pesem--os") || document.querySelector('script[src="/components/pesem.js"]')) return;
+  const s = document.createElement("script");
+  s.src = "/components/pesem.js";
+  s.defer = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
 // TEDENSKA PRIPRAVA: merjenje predelane razlage (components/branje.js)
 // ============================================================
 function initBranje() {
@@ -1417,6 +1428,16 @@ function sporociObisk() {
 }
 
 // ============================================================
+// OGLASI — components/oglasi.js (strežnik pove, ali naj se pokažejo; plačniki jih ne vidijo)
+// ============================================================
+function naloziOglase() {
+  const s = document.createElement("script");
+  s.src = "/components/oglasi.js";
+  s.async = true;
+  document.body.appendChild(s);
+}
+
+// ============================================================
 // ZAGON
 // ============================================================
 async function init() {
@@ -1433,6 +1454,7 @@ async function init() {
 
   initHeader();
   initSidebar();
+  naloziOglase();
   initMaturaStikalo();
   initUporabnik();
   initTema();
@@ -1444,6 +1466,7 @@ async function init() {
   initPlonkPovezava();
   initBranje();
   initCasovniTrak();
+  initPesmi();
   oznaciIskanje();
 }
 
