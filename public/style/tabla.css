@@ -623,12 +623,12 @@ html[data-videz="tabla"] .subsection.na-polici {
 html[data-videz="tabla"] .page-header > .tabla-listek {
     position: absolute;
     top: 30px;
-    right: 250px;
+    right: 320px;
     z-index: 3;
-    width: 128px;
-    min-height: 108px;
+    width: 150px;
+    min-height: 126px;
     max-width: none;
-    padding: 18px 11px 9px;
+    padding: 21px 13px 11px;
     display: flex;
     flex-direction: column;
     gap: 3px;
@@ -669,18 +669,18 @@ html[data-videz="tabla"] .page-header > .tabla-listek strong::before {
     border: 1px solid rgba(0, 0, 0, 0.06);
 }
 html[data-videz="tabla"] .page-header > .tabla-listek strong {
-    font: 700 19px/1.05 var(--font-roka);
+    font: 700 22px/1.05 var(--font-roka);
     color: #2B2A26;
 }
 html[data-videz="tabla"] .page-header > .tabla-listek span {
-    font-size: 11px;
+    font-size: 12.5px;
     line-height: 1.25;
     color: #5E5A4E;
 }
 html[data-videz="tabla"] .page-header > .tabla-listek em {
     margin-top: auto;
     align-self: flex-end;
-    font: 700 14px var(--font-roka);
+    font: 700 16px var(--font-roka);
     font-style: normal;
     color: #C8202F;
 }
@@ -694,7 +694,7 @@ html[data-videz="tabla"] .page-header > .tabla-listek:focus-visible {
         display: none;
     }
     html[data-videz="tabla"] .page-header > .tabla-listek {
-        right: 44px;
+        right: 70px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -728,7 +728,7 @@ html[data-videz="tabla"] .page-header > .tabla-listek:focus-visible {
         top: auto;
         right: auto;
         display: flex;
-        width: 128px;
+        width: 150px;
         min-height: 0;
         margin: 18px 10px 4px auto;
     }
