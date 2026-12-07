@@ -3682,6 +3682,23 @@ details.matura-pola[open] .matura-pola-puscica {
     font-style: italic;
 }
 
+/* Sociologija, prave pole RIC: vir (izhodiščno besedilo) pri strukturirani nalogi */
+.so-vir {
+    margin: 0.5rem 0 0.8rem;
+    padding: 0.5rem 0.8rem;
+    border-left: 3px solid var(--papir-crta, #C9CCD2);
+    font-size: 0.95em;
+}
+
+.so-vir p {
+    margin: 0.25rem 0;
+}
+
+.so-vir-izvor {
+    font-size: 0.85em;
+    color: var(--text-muted);
+}
+
 .sl-okvir {
     border: 1.5px solid currentColor;
     padding: 0 0.2em;
