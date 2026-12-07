@@ -1032,128 +1032,132 @@ function initKazaloStrani(poglavja) {
 }
 
 // ============================================================
-// POVEZAVA NA MATURITETNE NALOGE IZ SNOVI
+// STRAN Z RAZLAGO: PLONK LISTEK NA TABLI IN KVADRATKI POD NJO
 // ============================================================
-// Na strani z razlago (/views/<predmet>/snov/<slug>/<slug>_razlaga.html) pod glavo doda
-// povezavo na stran z vsemi maturitetnimi nalogami iz te snovi, če jih predmet ima.
-const steviloNalogBesedilo = (n) =>
-  n === 1 ? "1 naloga" : n === 2 ? "2 nalogi" : n === 3 || n === 4 ? `${n} naloge` : `${n} nalog`;
-
-async function initMaturaPovezava() {
-  const m = location.pathname.match(/^\/views\/([^/]+)\/snov\/([^/]+)\/\2_razlaga\.html$/);
+// Na strani z razlago (/views/<predmet>/snov/<slug>/<slug>_razlaga.html):
+// - plonk listek (<slug>_plonk.html, ustvari tools/plonk/plonk.mjs) je samolepilni listek
+//   na tabli, enak kot »Plonk listki« na strani predmeta (polica.js, tabla.css .tabla-listek);
+// - pod tablo so kvadratki: Naloge za vajo, Matura (prave pole RIC, matura/po_snovi),
+//   Testna matura (vadbene pole, matura/vaja/po_snovi) in Sprotno učenje. Kvadratek z nalogami
+//   se pokaže le, če snov naloge ima. Sprotno učenje: naročnik vidi napredek (izriše ga
+//   branje.js), prijavljen brez naročnine povabilo k naročnini, gost povabilo k prijavi.
+async function initPloscice() {
+  const m = location.pathname.match(/^(\/views\/([^/]+)\/snov\/([^/]+)\/\3)_razlaga\.html$/);
   const glava = document.querySelector(".view .page-header");
   if (!m || !glava) return;
-  const [, predmet, slug] = m;
-  // Prave pole RIC (matura/po_snovi) in vadbene pole (Vaja za maturo, matura/vaja/po_snovi)
-  const vrste = [
-    ["uradna", "Maturitetne naloge iz te snovi", "iz preteklih pol", `/views/${predmet}/matura/po_snovi/naloge.html`],
-    ["vadbena", "Vaja za maturo iz te snovi", "na vadbenih polah", `/views/${predmet}/matura/vaja/po_snovi/naloge.html`],
-  ];
-  let stevila;
-  try {
-    stevila = await Promise.all(
-      vrste.map(async ([vrsta]) => {
-        const odg = await fetch(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=${vrsta}`);
-        return odg.ok ? (await odg.json())[slug] ?? 0 : 0;
-      })
-    );
-  } catch {
-    return;
-  }
+  const [, osnova, predmet, slug] = m;
+  const stevilo = (url) =>
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => d[slug] ?? 0)
+      .catch(() => 0);
+  const [vaje, uradna, vadbena, plonk, uporabnik] = await Promise.all([
+    stevilo(`/api/naloge/stevilo?predmet=${encodeURIComponent(predmet)}`),
+    stevilo(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=uradna`),
+    stevilo(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=vadbena`),
+    fetch(`${osnova}_plonk.html`, { method: "HEAD" })
+      .then((r) => r.ok)
+      .catch(() => false),
+    fetch("/api/jaz")
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
   const naslov = glava.querySelector("h1")?.textContent.trim() ?? "";
-  let za = document.querySelector(".naloge-povezava") ?? glava;
-  vrste.forEach(([, ime, kje, url], i) => {
-    const stevilo = stevila[i];
-    if (!stevilo) return;
+  const tabla = document.documentElement.dataset.videz === "tabla";
+
+  // Plonk listek: na tabli samolepilni listek, v osnovnem videzu kvadratek
+  if (plonk && tabla) {
     const a = document.createElement("a");
-    a.className = "link-item matura-povezava";
-    a.href = `${url}?poglavje=${encodeURIComponent(slug)}`;
-    const besedilo = document.createElement("span");
-    besedilo.className = "link-item-text";
-    const krepko = document.createElement("strong");
-    krepko.textContent = ime;
-    const opis = document.createElement("small");
-    opis.textContent = `${steviloNalogBesedilo(stevilo)} ${kje}${naslov ? `: ${naslov}` : ""}`;
-    besedilo.append(krepko, opis);
-    const puscica = document.createElement("span");
-    puscica.className = "arrow";
-    puscica.textContent = "→";
-    a.append(besedilo, puscica);
-    za.after(a);
-    za = a;
+    a.className = "tabla-listek tabla-listek--snov";
+    a.href = `${osnova}_plonk.html`;
+    a.setAttribute("aria-label", `Plonk listek: ${naslov || "vsa snov"} na enem listu A4`);
+    a.innerHTML = "<strong>Plonk listek</strong><span>Vsa snov na enem listu A4</span><em>Odpri →</em>";
+    glava.classList.add("ima-listek");
+    glava.appendChild(a);
+  }
+
+  const ploscice = document.createElement("nav");
+  ploscice.className = "snov-ploscice";
+  ploscice.setAttribute("aria-label", "Vaja in napredek");
+  const dodaj = ({ vrsta, href, st, ime, kratko, opis, ikona }) => {
+    const a = document.createElement("a");
+    a.className = `snov-ploscica snov-ploscica--${vrsta}`;
+    a.href = href;
+    a.innerHTML = `<span class="snov-ploscica-ikona" aria-hidden="true">${ikona}</span><span class="snov-ploscica-puscica" aria-hidden="true">→</span>`;
+    if (st !== undefined) {
+      const b = document.createElement("span");
+      b.className = "snov-ploscica-st";
+      b.textContent = st;
+      a.append(b);
+    }
+    const i = document.createElement("strong");
+    i.className = "snov-ploscica-ime";
+    i.innerHTML = `<span class="snov-ploscica-dolgo"></span><span class="snov-ploscica-kratko" aria-hidden="true"></span>`;
+    i.firstChild.textContent = ime;
+    i.lastChild.textContent = kratko ?? ime;
+    const o = document.createElement("small");
+    o.className = "snov-ploscica-opis";
+    o.textContent = opis;
+    a.append(i, o);
+    ploscice.append(a);
+    return a;
+  };
+  if (vaje)
+    dodaj({
+      vrsta: "vaje",
+      href: `${osnova}_naloge.html`,
+      st: vaje,
+      ime: "Naloge za vajo",
+      kratko: "Vaje",
+      opis: "od lahkih do zelo težkih",
+      ikona: "✎",
+    });
+  if (uradna)
+    dodaj({
+      vrsta: "matura",
+      href: `/views/${predmet}/matura/po_snovi/naloge.html?poglavje=${encodeURIComponent(slug)}`,
+      st: uradna,
+      ime: "Matura",
+      opis: "naloge iz preteklih pol",
+      ikona: "M",
+    });
+  if (vadbena)
+    dodaj({
+      vrsta: "testna",
+      href: `/views/${predmet}/matura/vaja/po_snovi/naloge.html?poglavje=${encodeURIComponent(slug)}`,
+      st: vadbena,
+      ime: "Testna matura",
+      kratko: "Testna",
+      opis: "naloge na vadbenih polah",
+      ikona: "T",
+    });
+  if (plonk && !tabla)
+    dodaj({ vrsta: "plonk", href: `${osnova}_plonk.html`, ime: "Plonk listek", kratko: "Plonk", opis: "vsa snov na listu A4", ikona: "✦" });
+
+  // Sprotno učenje
+  const narocnik = uporabnik && veljavenPaket(uporabnik);
+  const napredek = dodaj({
+    vrsta: narocnik ? "napredek" : "povabilo",
+    href: narocnik ? "/priprava.html" : uporabnik ? "/narocnina.html" : `/prijava.html`,
+    ime: "Sprotno učenje",
+    kratko: "Napredek",
+    opis: narocnik
+      ? "predelaj razlago"
+      : uporabnik
+        ? "Z naročnino spremljaš, koliko snovi si že predelal(a)."
+        : "Prijavi se in spremljaj, koliko snovi si že predelal(a).",
+    ikona: "📈",
   });
-}
-
-// ============================================================
-// POVEZAVA NA NALOGE ZA VAJO
-// ============================================================
-// Na strani z razlago (/views/<predmet>/snov/<slug>/<slug>_razlaga.html) pod glavo doda
-// povezavo na <slug>_naloge.html, če ima snov naloge za vajo.
-const besediloStevilaVaj = (n) =>
-  n === 1 ? "1 naloga" : n === 2 ? "2 nalogi" : n === 3 || n === 4 ? `${n} naloge` : `${n} nalog`;
-
-async function initNalogePovezava() {
-  const m = location.pathname.match(/^\/views\/([^/]+)\/snov\/([^/]+)\/\2_razlaga\.html$/);
-  const glava = document.querySelector(".view .page-header");
-  if (!m || !glava) return;
-  const [, predmet, slug] = m;
-  let stevilo;
-  try {
-    const odg = await fetch(`/api/naloge/stevilo?predmet=${encodeURIComponent(predmet)}`);
-    if (!odg.ok) return;
-    stevilo = (await odg.json())[slug];
-  } catch {
-    return;
+  if (!narocnik) {
+    const g = document.createElement("span");
+    g.className = "snov-ploscica-gumb";
+    g.textContent = uporabnik ? "Naroči se →" : "Prijava →";
+    napredek.append(g);
   }
-  if (!stevilo) return;
-  const a = document.createElement("a");
-  a.className = "link-item naloge-povezava";
-  a.href = `/views/${predmet}/snov/${slug}/${slug}_naloge.html`;
-  const besedilo = document.createElement("span");
-  besedilo.className = "link-item-text";
-  const krepko = document.createElement("strong");
-  krepko.textContent = "Naloge za vajo";
-  const opis = document.createElement("small");
-  opis.textContent = `${besediloStevilaVaj(stevilo)}, od lahkih do zelo težkih, z rezultati in postopki`;
-  besedilo.append(krepko, opis);
-  const puscica = document.createElement("span");
-  puscica.className = "arrow";
-  puscica.textContent = "→";
-  a.append(besedilo, puscica);
-  glava.after(a);
-}
-
-// ============================================================
-// POVEZAVA NA PLONK LISTEK
-// ============================================================
-// Na strani z razlago doda povezavo na <slug>_plonk.html (vsa snov na enem listu A4),
-// če plonk listek obstaja (ustvari ga tools/plonk.mjs).
-async function initPlonkPovezava() {
-  const m = location.pathname.match(/^(\/views\/[^/]+\/snov\/[^/]+\/[^/]+)_razlaga\.html$/);
-  const glava = document.querySelector(".view .page-header");
-  if (!m || !glava) return;
-  const href = `${m[1]}_plonk.html`;
-  try {
-    const odg = await fetch(href, { method: "HEAD" });
-    if (!odg.ok) return;
-  } catch {
-    return;
-  }
-  const a = document.createElement("a");
-  a.className = "link-item plonk-povezava";
-  a.href = href;
-  const besedilo = document.createElement("span");
-  besedilo.className = "link-item-text";
-  const krepko = document.createElement("strong");
-  krepko.textContent = "Plonk listek";
-  const opis = document.createElement("small");
-  opis.textContent = "Vsa snov na enem listu A4, s primeri; za tisk ali telefon";
-  besedilo.append(krepko, opis);
-  const puscica = document.createElement("span");
-  puscica.className = "arrow";
-  puscica.textContent = "→";
-  a.append(besedilo, puscica);
-  glava.after(a);
+  if (!ploscice.children.length) return;
+  glava.after(ploscice);
+  // branje.js izriše napredek v kvadratek, ko ga najde
+  document.dispatchEvent(new CustomEvent("piflar-ploscice", { detail: { narocnik: !!narocnik } }));
 }
 
 // ============================================================
@@ -1461,9 +1465,7 @@ async function init() {
   initPrikazGesla();
   initIskanje();
   initKazaloStrani(kazalo);
-  initMaturaPovezava();
-  initNalogePovezava();
-  initPlonkPovezava();
+  initPloscice();
   initBranje();
   initCasovniTrak();
   initPesmi();
