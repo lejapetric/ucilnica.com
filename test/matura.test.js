@@ -179,6 +179,18 @@ test("sociologija, prave pole RIC: 4 strukturirane naloge po 20 točk in 5 eseje
   assert.ok(pola2.naloge.every((n) => n.tip === "esej" && n.razlaga && n.rezultat && n.poglavje.length > 0));
 });
 
+test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
+  assert.equal(uradne.length, 58);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-psihologija-") && p.raven === "enotna"));
+  const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-psihologija-2025-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola1.naloge.map((n) => n.tocke), [12, 12, 12, 12]);
+  assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));
+  const pola2 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-psihologija-2025-spomladanski-2" }, uporabnik: { paket: "premium" } }).body;
+  assert.deepEqual(pola2.naloge.map((n) => n.tocke), [...Array(14).fill(1), 15, 15, 15, 15]);
+  assert.ok(pola2.naloge.every((n) => n.razlaga && n.rezultat && n.poglavje.length > 0));
+});
+
 test("kemija, prave pole RIC: 35 izbirnih nalog in 15 strukturiranih za 45 točk, povezave na RIC", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "kemija", vrsta: "uradna" } }).body;
   assert.ok(uradne.length >= 2 && uradne.every((p) => p.id.startsWith("ric-kemija-") && p.raven === "enotna"));
@@ -321,4 +333,25 @@ test("angleščina: 3 pole na izpitni dan za obe ravni, pola 1 z delom A in B, p
   assert.equal(gost.body.naloge[0].rezultat, undefined);
   const osnovni = poklici(ctrl.maturaReadOne, { params: { maturaId: id }, uporabnik: { paket: "osnovni" } });
   assert.equal(osnovni.body.odklenjena, true);
+});
+
+test("nemščina: 3 pole na izpitni dan za obe ravni od 2012, pola 2 s posnetkom RIC, zadnji rok javen", () => {
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "nemscina" } });
+  assert.equal(seznam.body.length, 29 * 6);
+  assert.deepEqual([...new Set(seznam.body.map((p) => p.raven))].sort(), ["osnovna", "visja"]);
+
+  for (const raven of ["osnovna", "visja"]) {
+    const p1 = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-nemscina-${raven}-2026-spomladanski-1` } }).body;
+    assert.equal(p1.odklenjena, true);
+    assert.equal(p1.naloge.reduce((s, n) => s + n.tocke, 0), 43);
+    assert.ok(p1.naloge.every((n) => n.oznaka));
+
+    const najstarejsa = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-nemscina-${raven}-2012-spomladanski-1` } }).body;
+    assert.equal(najstarejsa.naloge.reduce((s, n) => s + n.tocke, 0), 43);
+  }
+
+  const id = "ric-nemscina-visja-2016-jesenski-2";
+  const gost = poklici(ctrl.maturaReadOne, { params: { maturaId: id } });
+  assert.equal(gost.body.odklenjena, false);
+  assert.equal(gost.body.naloge[0].rezultat, undefined);
 });

@@ -15,6 +15,7 @@ import ctrlStevilke from "../controllers/stevilke.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
 import { zabeleziOgled } from "../utils/obiski.js";
+import { odgovorOglasi } from "../utils/oglasi.js";
 
 // Omejitve poskusov: ugibanje gesel, množično ustvarjanje računov in pošiljanje e-pošte.
 // Na IP so meje višje, ker si cel razred na šoli lahko deli en IP naslov.
@@ -41,6 +42,12 @@ router.post("/obisk", obiskIp, (req, res) => {
   res.status(204).end();
 });
 
+// OGLASI: ali naj stran pokaže oglase (plačniki paketa jih ne vidijo)
+router.get("/oglasi", (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  res.json(odgovorOglasi(req.uporabnik));
+});
+
 // UPORABNIKI
 router.post("/registracija", registracijaIp, registracijaEmail, zahtevajBazo, ctrlAvt.registracija);
 router.post("/potrdi-email", potrdiIp, zahtevajBazo, ctrlAvt.potrdiEmail);
@@ -54,6 +61,7 @@ router.delete("/jaz", zahtevajPrijavo, gesloUporabnik, ctrlProfil.izbrisi);
 
 // PLAČILA (webhook je v app.js)
 router.get("/placila/cenik", ctrlPlacila.cenikGet);
+router.get("/placila/podatki", zahtevajBazo, zahtevajPrijavo, ctrlPlacila.podatkiGet);
 router.post("/placila/checkout", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.checkout);
 router.post("/placila/portal", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.portal);
 
