@@ -108,6 +108,11 @@ const SKLOPI_PREDMETA = {
     3: "Jezik",
     4: "Ustni izpit",
   },
+  nemscina: {
+    1: "Poznavanje in raba jezika",
+    2: "Bralno in slušno razumevanje",
+    3: "Pisno sporočanje",
+  },
   anglescina: {
     1: "Poznavanje in raba jezika",
     2: "Bralno in slušno razumevanje",
