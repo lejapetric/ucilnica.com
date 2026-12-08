@@ -372,7 +372,8 @@ def izdelaj(n, st, pola):
     elif v == "tr":
         if pr:
             li.append(_li_primer(f'{oblikuj(pr[0])}<br>{oblikuj(pr[1])}'))
-        for i, (a, b, o, r) in enumerate(p, 1):
+        for i, t in enumerate(p, 1):
+            a, b, o, r = t if len(t) == 4 else (t[0], "« ______ »", *t[1:])
             li.append(_li(i, f"{oblikuj(a)}<br>{oblikuj(b)}"))
             odgovori.append(o)
             razlage.append(r)
