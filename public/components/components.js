@@ -9,11 +9,18 @@ const TEMA_KLJUC = "piflar-tema-izbira";
 
 // ============================================================
 // 0. TEMA — začetno temo nastavi tema.js v <head> (pred izrisom). Privzeto velja
-//    nastavitev sistema; svetli ali temni način se izbere samo v Nastavitvah
-//    (racun.js kliče nastaviTemo).
+//    nastavitev sistema; svetli ali temni način se izbere s stikalom v glavi
+//    (#temaPreklop) ali v Nastavitvah (racun.js kliče nastaviTemo). Obe zapišeta
+//    izbiro pod isti ključ.
 // ============================================================
 function nastaviTemo(tema) {
   document.documentElement.dataset.theme = tema;
+  const gumb = document.getElementById("temaPreklop");
+  if (!gumb) return;
+  const temna = tema === "dark";
+  gumb.setAttribute("aria-pressed", String(temna));
+  gumb.setAttribute("aria-label", temna ? "Vklopi svetli način" : "Vklopi temni način");
+  gumb.title = temna ? "Svetli način" : "Temni način";
 }
 
 function shranjenaTema() {
@@ -26,7 +33,17 @@ function shranjenaTema() {
 }
 
 function initTema() {
-  // Brez izbire v Nastavitvah stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
+  nastaviTemo(document.documentElement.dataset.theme);
+  document.getElementById("temaPreklop")?.addEventListener("click", () => {
+    const nova = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    nastaviTemo(nova);
+    try {
+      localStorage.setItem(TEMA_KLJUC, nova);
+    } catch {
+      /* zasebno okno: tema velja do osvežitve */
+    }
+  });
+  // Brez lastne izbire stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
   const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
   mq?.addEventListener?.("change", (e) => {
     if (!shranjenaTema()) nastaviTemo(e.matches ? "dark" : "light");
