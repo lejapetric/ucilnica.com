@@ -5708,10 +5708,9 @@ html[data-theme="dark"] .logo-znak {
     gap: 6px;
     margin: 14px 0 0;
     font-size: 13px;
-    color: var(--text-muted);
-    opacity: 0.85;
+    font-weight: 600;
+    color: var(--rdeca, #DC2626);
 }
 .izdelava-opomba svg {
     flex: none;
-    color: #E0B44C;
 }
