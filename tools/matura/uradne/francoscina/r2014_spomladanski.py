@@ -83,7 +83,7 @@ OR = {
                 ("chanter", "chansons", "»écrire des chansons«."),
             ], navodilo="1.2 Complétez les espaces vides par le terme convenable tiré de la même famille de mots que le mot en italique.", poglavja=["besedisce_fr"]),
             MOT("Paul-Henri De La Rue, snowboarder français", [
-                ("se faire", "s’est fait", "Enkratno dejanje; povratni glagol z être (fait se ne ujema pred nedoločnikom/samostalnikom)."),
+                ("se faire", "s’est fait", "Enkratno dejanje; povratni glagol z être, brez ujemanja, ker neposredni predmet (trois fractures) sledi glagolu."),
                 ("rester", "est resté", "Zaključeno obdobje (»Pendant un an«)."),
                 ("être", "a été (sprejemljivo: était)", "Zaključeno obdobje šestih mesecev."),
                 ("ne pas perdre", "n’a pas perdu", "Zaključeno dejanje."),
