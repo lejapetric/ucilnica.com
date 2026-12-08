@@ -362,9 +362,9 @@ test("francoščina: 3 pole na izpitni dan, višja raven tudi jeseni do 2018, po
   assert.deepEqual([...new Set(seznam.body.map((p) => p.raven))].sort(), ["osnovna", "visja"]);
 
   for (const raven of ["osnovna", "visja"]) {
-    const p1 = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-francoscina-${raven}-2025-spomladanski-1` } }).body;
+    const p1 = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-francoscina-${raven}-2025-jesenski-1` } }).body;
     assert.equal(p1.odklenjena, true);
-    assert.equal(p1.naloge.reduce((s, n) => s + n.tocke, 0), 46);
+    assert.equal(p1.naloge.reduce((s, n) => s + n.tocke, 0), raven === "osnovna" ? 40 : 42);
     assert.ok(p1.naloge.every((n) => n.oznaka));
 
     const najstarejsa = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-francoscina-${raven}-2012-spomladanski-1` } }).body;
