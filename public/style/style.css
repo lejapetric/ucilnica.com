@@ -5701,47 +5701,16 @@ html[data-theme="dark"] .logo-znak {
     align-self: flex-start;
 }
 
-/* Naslovnica: obvestilo, da je stran še v izdelavi */
-.izdelava-obvestilo {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    max-width: 1200px;
-    margin: 16px auto 0;
-    padding: 14px 18px;
-    background: #FEF3C7;
-    color: #78350F;
-    border: 1px solid #F59E0B;
-    border-left: 5px solid #D97706;
-    border-radius: var(--radius-sm, 10px);
-    font-size: 15px;
-    line-height: 1.5;
-    position: relative;
-    z-index: 2;
+/* Naslovnica: majhna opomba na tabli, da je stran še v izdelavi */
+.izdelava-opomba {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 14px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rdeca, #DC2626);
 }
-.izdelava-obvestilo svg {
+.izdelava-opomba svg {
     flex: none;
-    margin-top: 1px;
-    color: #D97706;
-}
-.izdelava-obvestilo p {
-    margin: 0;
-}
-.izdelava-obvestilo strong {
-    font-weight: 700;
-}
-[data-theme="dark"] .izdelava-obvestilo {
-    background: #3A2A0B;
-    color: #FDE68A;
-    border-color: #B45309;
-    border-left-color: #F59E0B;
-}
-[data-theme="dark"] .izdelava-obvestilo svg {
-    color: #FBBF24;
-}
-@media (max-width: 768px) {
-    .izdelava-obvestilo {
-        margin: 12px 12px 0;
-        font-size: 14px;
-    }
 }
