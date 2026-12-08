@@ -1,0 +1,291 @@
+# Francoščina, spomladanski rok 2025 (M251-261-1-1/2/3 osnovna, M251-262-1-1/2/3 višja raven). Naloge RIC,
+# rešitve po navodilih za ocenjevanje M251-261-1-4; razlage so naše.
+LETO, ROK = 2025, "spomladanski"
+DATUM = "torek, 10. junij 2025"
+RIC = {
+    "OR": {1: "https://www.ric.si/mma/M251-261-1-1.pdf/2025101311090272/?m=1760346542", 2: "https://www.ric.si/mma/M251-261-1-2.pdf/2025101311090249/?m=1760346542", 3: "https://www.ric.si/mma/M251-261-1-3.pdf/2025101311090271/?m=1760346542"},
+    "VR": {1: "https://www.ric.si/mma/M251-262-1-1.pdf/2025101311090252/?m=1760346542", 2: "https://www.ric.si/mma/M251-262-1-2.pdf/2025101311090200/?m=1760346542", 3: "https://www.ric.si/mma/M251-262-1-3.pdf/2025101311090203/?m=1760346542"},
+    "ocenjevanje": "https://www.ric.si/mma/M251-261-1-4.pdf/2025101311090298/?m=1760346542",
+    "posnetek": "https://www.ric.si/mma_bin.php?id=2025101609403071",
+}
+TOCKE = {("OR", 1): 45, ("OR", 2): 18, ("OR", 3): 38, ("VR", 1): 41, ("VR", 2): 18, ("VR", 3): 38}
+
+VIRI = {
+    "L’histoire du Guide Michelin": ("D’après: finedininglovers.fr, 2022",
+        "Članek o nastanku vodnika Michelin: brezplačna prva izdaja leta 1900 za voznike, anonimni inšpektorji in sistem treh zvezdic iz leta 1931."),
+    "Videoclub, jeunesse flamboyante et talent brut": ("D’après: lebeaubug.fr, lavagueparallele.com, 2022",
+        "Intervju z Matthieujem Reynaudom iz francoskega elektropop dueta Videoclub; vprašanja je treba povezati z odgovori (dva odgovora sta odveč)."),
+    "C’est quoi, être végan?": ("D’après: 1jour1actu.com, 2022",
+        "Kratek članek za mlade o veganstvu: razlika med vegani in vegetarijanci, razlogi zanj in vitamin B12. Najprej besedotvorje, nato izbirne vrzeli."),
+    "Les jeux vidéo": ("D’après: Okapi N°1097", "Bralčevo pismo trinajstletnika, ki mu mama omejuje igranje videoiger, in odgovor svetovalke. Glagoli v oklepajih (brez preteklih časov)."),
+    "Kauli Vaast, le surfeur qui monte!": ("D’après: 1jour1actu.com, 2022", "Portret tahitijskega deskarja Kaulija Vaasta, ki poleg tekmovanj tudi študira. Besedilo z vrzelmi (ena beseda)."),
+    "Karine Tuil: «J’écris pour comprendre ce qui m’échappe»": ("D’après: madame.lefigaro.fr, 2022",
+        "Intervju s pisateljico Karine Tuil o romanu »La Décision«, v katerem je glavna oseba preiskovalna sodnica za terorizem."),
+    "L’Art de perdre": ("Alice Zeniter, «L’Art de perdre»",
+        "Odlomek iz romana: Naïma se spominja strica Moja in razmišlja o Alžiriji, deželi svojih prednikov, ki je ni poznala."),
+    "Entre mon père et moi, c’est le clash": ("D’après: Okapi N°965", "Bralčevo pismo o sporih z očetom in odgovor svetovalke. Glagoli v oklepajih (brez preteklih časov)."),
+    "C’est qui, Léonard de Vinci?": ("D’après: 1jour1actu.com, 2022", "Kratek življenjepis Leonarda da Vincija s šestimi slovničnimi napakami v označenih vrsticah."),
+    "Madère, l’île au printemps éternel": ("D’après: nouvelobs.com, 2022", "Potopis o Madeiri: Funchal, Pico do Arieiro, levade, severna obala in tržnica. Besedilo z vrzelmi (ena beseda)."),
+    "Rainer Nõlvak": ("franceinfo, «L’étoile du jour»", "Radijski prispevek o Estoncu Rainerju Nõlvaku, pobudniku svetovnega dneva čiščenja (World Cleanup Day)."),
+    "Vitória Bueno": ("franceinfo, «L’étoile du jour»", "Radijski prispevek o brazilski balerini Vitórii Bueno, ki se je rodila brez rok."),
+}
+
+NOLVAK = VF("Rainer Nõlvak", [
+    ("Rainer Nõlvak est professeur d’informatique.", "F", "Je »entrepreneur dans l’informatique«, podjetnik, ne učitelj."),
+    ("Le «World Cleanup Day» existe depuis douze ans.", "V", "»Ça fait douze ans maintenant qu’elle a lieu chaque année.«"),
+    ("Les Estoniens ont l’habitude de jeter leurs déchets dans la forêt.", "V", "»C’est une mauvaise habitude en Estonie: … on s’en débarrasse dans les bois.«"),
+    ("Les municipalités ont financé le projet de Rainer Nõlvak.", "F", "Občine so rekle, »qu’elles n’avaient pas le budget«; dan je organiziral sam."),
+    ("Le message de la journée nationale de nettoyage était «Ramassons les ordures des autres!».", "F",
+     "Ker je bilo to sporočilo odbijajoče, so ga spremenili v »Nettoyons le cœur de l’Estonie«."),
+    ("La première journée nationale de nettoyage a été une réussite.", "V", "»Et ça a marché«: 50 000 prostovoljcev in 10 000 ton odpadkov."),
+    ("La Slovénie a été le premier pays à suivre l’exemple de l’Estonie.", "F", "Prva je bila soseda Latvija (»D’abord la voisine, la Lettonie«), šele nato Slovenija."),
+    ("L’an dernier, les volontaires de 180 pays ont participé à la journée de nettoyage.", "V", "»20 millions de volontaires … dans 180 pays«."),
+    ("L’objectif de Rainer Nõlvak est de rendre nos sociétés plus durables.", "V", "»on essaye de rendre nos sociétés plus durables«."),
+    ("Rainer Nõlvak espère qu’à l’avenir son initiative deviendra obligatoire dans tous les pays.", "F",
+     "Upa ravno nasprotno: da nekoč ne bo več česa pobirati in bo akcija »inutile« (nepotrebna)."),
+])
+
+OR = {
+    1: {
+        "A": [
+            VF("L’histoire du Guide Michelin", [
+                ("La société Michelin publie son guide tous les deux ans.", "F", "Vodnik izide »chaque année«, vsako leto."),
+                ("Le Guide Michelin est réservé aux gastronomes.", "F", "Ime poznajo tudi ljudje, ki ne zahajajo v gurmanske restavracije, vodnik pa navaja tudi cenejše lokale."),
+                ("Dans le guide, on trouve aussi des idées pour se nourrir à des prix abordables.", "V",
+                 "»une liste des restaurants plus accessibles, des bistrots aux food-trucks«."),
+                ("Au départ, l’usine Michelin fabriquait des voitures.", "F", "Tovarna je izdelovala pnevmatike (»usine de production de pneus«)."),
+                ("Le premier Guide Michelin était payant.", "F", "Vseh 35 000 izvodov so razdelili »gratuitement«."),
+            ], navodilo="Indiquez si les affirmations suivantes sont vraies (V) ou fausses (F) en mettant une croix dans la case appropriée."),
+            REP("L’histoire du Guide Michelin", [
+                ("Pourquoi était-il difficile de voyager en voiture quand les frères Michelin ont publié leur premier guide?",
+                 "Les routes étaient (souvent) mal indiquées. / Les routes étaient (parfois) dangereuses. / Les temps de trajets étaient longs.",
+                 "»les routes sont souvent mal indiquées et parfois dangereuses, les temps de trajets sont longs«; zadošča en razlog."),
+                ("À qui le premier Guide Michelin a-t-il surtout été destiné?", "Aux automobilistes. / Aux voyageurs.",
+                 "Vodnik je dajal informacije, »utiles à un chauffeur voyageant en France«."),
+                ("Qui attribue les étoiles Michelin aux restaurants?", "Une équipe d’inspecteurs.", "»Une équipe d’inspecteurs est engagée pour examiner les restaurants«, anonimno."),
+                ("Qu’est-ce qui distingue le Guide Michelin des autres guides gastronomiques?",
+                 "Le système de classement basé sur les trois étoiles. / Un système de notation unique.",
+                 "Edinstveni sistem ocenjevanja s tremi zvezdicami je vodniku dal »un avantage sur ses concurrents«."),
+            ], navodilo="Répondez aux questions."),
+            REL("Videoclub, jeunesse flamboyante et talent brut", {
+                "A": "Izdati album tako mlad je sreča.", "B": "Priredbo so naredili kot presenečenje za prijatelja.",
+                "C": "Retro pop, elektro z vplivi indieja.", "D": "Glasba, ob kateri se počuti napadenega.",
+                "E": "Delo v dvoje je bolj pomirjujoče kot strašljivo.", "F": "Malo pod stresom, a navdušeni pred izidom albuma.",
+                "G": "Pesem Suricate ni vesela.", "H": "Oba sta oboževalca skupine Odezenne.",
+                "I": "Strah ga je odraščanja in konca mladosti.", "J": "Oče kitarist, doma je zgodaj začel skladati.",
+                "K": "Včasih sta preveč nagonska.", "L": "Številke so ju šokirale, tudi na TikToku.",
+            }, [
+                ("Comment allez-vous en cette année 2021?", "F", "Vprašanje o počutju: »On est un peu stressés mais … très excités pour la sortie de l’album«."),
+                ("Comment présenteriez-vous votre musique aux gens qui ne vous connaissent pas encore?", "C", "Opis zvrsti: »un projet rétro-pop, électro«."),
+                ("Est-ce que c’est un avantage d’être à deux dans cette drôle d’aventure?", "E", "Odgovor govori o delu v paru: »plus rassurant qu’autre chose«."),
+                ("Comment la musique a-t-elle commencé pour vous?", "J", "Začetki: oče kitarist, domači studio, »j’ai commencé à composer tout seul«."),
+                ("Votre album Euphories est sorti en janvier. Ça fait quoi de réaliser un tel exploit à 19 ans?", "A",
+                 "»Sortir un album si jeune, c’est une chance.«"),
+                ("Parmi les artistes français, y a-t-il quelqu’un qui vous inspire en particulier?", "H", "Navdih: bordojska skupina Odezenne."),
+                ("On parle beaucoup de votre tube Amour plastique. … Aviez-vous vu venir ce succès?", "L", "»Non, pas vraiment. Ces chiffres nous ont vraiment choqués.«"),
+                ("Qu’est-ce qui vous angoisse le plus dans le fait de devenir adulte?", "I", "»Ce qui me fait peur, c’est tout: le fait de grandir …«"),
+                ("En septembre dernier, vous avez fait une reprise en anglais du rappeur XXXTentacion. Comment l’idée vous est-elle venue?", "B",
+                 "Pesem so priredili za prijatelja, ki je velik oboževalec tega izvajalca."),
+                ("Quelles sont les faiblesses de Videoclub?", "K", "Šibkost: »on est peut-être un peu trop instinctifs«. Odveč sta D in G."),
+            ], navodilo="Reliez les questions (marquées par des chiffres) aux réponses (marquées par des lettres). Attention: il y a plus de réponses que de questions."),
+        ],
+        "B": [
+            MOT("C’est quoi, être végan?", [
+                ("conseiller", "conseils", "»sans les ___ d’un médecin«: samostalnik v množini za členom »les« (le conseil → les conseils)."),
+                ("roi", "royale", "Pridevnik iz »roi« ob ženskem samostalniku »l’Académie«: royal → royale."),
+                ("différent", "différence", "»Quelle est la ___ entre …«: samostalnik ženskega spola, la différence."),
+            ], navodilo="Lisez le texte et complétez chaque espace vide par le terme convenable tiré de la même famille de mots que le mot en italique.",
+               poglavja=["besedisce_fr"]),
+            TLC("C’est quoi, être végan?", [
+                (["eux", "elles", "lui"], "A", "Poudarjeni zaimek po predlogu »pour« za »les végans« (moški spol množine): pour eux."),
+                (["sa", "son", "leur"], "A", "»la santé« je ženskega spola in se nanaša na eno osebo (un végan): sa santé."),
+                (["fabriquant", "fabriquer", "fabrication"], "B", "Za »servir à« sledi nedoločnik: elle sert à fabriquer."),
+                (["que", "dont", "qui"], "C", "Oziralni zaimek v vlogi osebka (kompleti vsebujejo vitamin): des compléments qui contiennent."),
+                (["par", "chez", "avec"], "A", "Trpnik: »être accompagné par un médecin« (vršilec dejanja s »par«)."),
+            ], navodilo="Continuez à lire le texte et cochez la bonne réponse.", poglavja=["zaimki_fr", "besedisce_fr"]),
+            MOT("Les jeux vidéo", [
+                ("pouvoir", "peuvent", "Osebek »Tous mes amis« (ils), présent: ils peuvent."),
+                ("comprendre", "comprends", "Je comprends (présent, kot »je reconnais« v isti povedi)."),
+                ("faire", "fait", "Elle le fait pour ton bien: présent 3. osebe ednine."),
+                ("prévenir", "prévenir", "Po »il faut« sledi nedoločnik."),
+                ("vouloir", "veux", "Za »si« pri realnem pogoju je présent: si tu veux."),
+                ("attendre", "attend / attendra", "Ta mère attend (présent) ali attendra (futur); preteklih časov naloga ne dovoli."),
+                ("avoir", "a / aura", "Elle a besoin ali elle aura besoin de sentir …"),
+                ("travailler", "travaillant", "Za »en« stoji gérondif: en travaillant."),
+            ], navodilo="Lisez le texte, puis inscrivez les formes convenables des verbes entre parenthèses à la place indiquée. Attention: n’utilisez pas les temps du passé.",
+               poglavja=["sedanjik_fr", "prihodnjik_pogojnik_fr"]),
+            TL("Kauli Vaast, le surfeur qui monte!", [
+                ("en", "Gérondif: »en gagnant deux grandes compétitions«."),
+                ("qui", "Oziralni zaimek v vlogi osebka: le surfeur qui monte."),
+                ("y", "»y« nadomesti kraj (dans l’eau): je peux y rester des heures."),
+                ("se", "Povratni glagol se souvenir: Kauli se souvient."),
+                ("ses / les", "Svojilni zaimek za množino: il n’a jamais abandonné ses études."),
+                ("Quand / Lorsque", "Časovni veznik: Quand je rentre d’une compétition …"),
+                ("pour", "Namen: il étudie pour devenir professeur."),
+                ("en", "Prevozno sredstvo: en avion."),
+                ("à / comment", "apprendre à + nedoločnik (ali apprendre comment surfer)."),
+                ("une", "»j’ai mis une heure«: nedoločni člen ženskega spola (une heure)."),
+            ], navodilo="Lisez le texte et complétez-le (un mot par espace).", poglavja=["besedisce_fr", "zaimki_fr"]),
+        ],
+    },
+    2: {
+        "A": [NOLVAK],
+        "B": [
+            REP("Vitória Bueno", [
+                ("Quel est le métier artistique de Vitória?", "Ballerine. / Danseuse.", "»une jeune ballerine brésilienne«."),
+                ("En quoi est-elle différente?", ["Elle est atteinte du syndrome de Down.", "Elle n’a pas de bras.", "Elle ne peut pas marcher."], "B",
+                 "»cette danseuse n’a pas de bras«."),
+                ("Quel âge a-t-elle?", ["15 ans.", "16 ans.", "17 ans."], "B", "»Elle a 16 ans.«"),
+                ("Face à la différence de sa fille, la mère est", ["optimiste.", "indifférente.", "inquiète."], "C",
+                 "Mati Wanda »souffre psychologiquement et s’inquiète pour elle«."),
+                ("Qui a remarqué le talent de Vitória à l’âge de cinq ans?", ["Son psychologue.", "Son physiothérapeute.", "Sa mère."], "B",
+                 "»C’est son physiothérapeute qui, lorsqu’elle a eu cinq ans, a conseillé …«"),
+                ("Comment écrit-elle des textes sur Instagram?", ["Avec ses orteils.", "Avec sa bouche.", "Avec sa main."], "A", "»écrit les textes avec ses orteils« (s prsti na nogah)."),
+                ("Que lui a attribué une célèbre académie?", ["Un diplôme.", "Un rôle de soliste.", "Une médaille."], "C",
+                 "Royal Academy of Dance »lui ont décerné une médaille«."),
+                ("Complétez la devise de Vitória: «Si je tombe, je me relève, j’improvise, mais je garde la ___ haute, et je danse.»", "tête",
+                 "»je garde la tête haute«: z dvignjeno glavo."),
+            ], navodilo="Écoutez attentivement l’enregistrement et répondez à la question, cochez la bonne réponse ou complétez la phrase."),
+        ],
+    },
+    3: [
+        PIS("Mail", "Vous vous êtes disputé(e) avec votre meilleur(e) ami(e).\n\nVous écrivez un mail à votre correspondant(e) français(e) pour lui "
+            "parler de cette dispute. Vous décrirez où vous avez fait la connaissance de votre meilleur(e) ami(e) et ce que vous aimez faire "
+            "ensemble. Vous expliquerez ensuite la raison de votre dispute et vous direz quel effet cette dispute a eu sur vous.", [], "120–150", [
+            "## Zgradba e-sporočila prijatelju",
+            ("Objet: kratka zadeva, npr. »Une dispute avec Ana«.", "Zadeva je del oblike e-sporočila."),
+            ("Nagovor: »Salut Julie,« ali »Chère Julie,« in uvodna poved.", "Prijatelju tikaš (tu)."),
+            ("1. iztočnica: kje sta se spoznala (»Nous nous sommes rencontrés à l’école primaire …«).", "Passé composé za dogodek, imparfait za okoliščine."),
+            ("2. iztočnica: kaj rada počneta skupaj (»Nous aimons faire du vélo, aller au cinéma …«).", "Présent za navade."),
+            ("3. iztočnica: razlog za prepir (»Elle a raconté mon secret à …«).", "Pripoved v passé composé."),
+            ("4. iztočnica: kako je prepir vplival nate (»Je suis triste, je dors mal, je ne sais pas quoi faire …«).", "Izrazi čustev: être déçu(e), avoir de la peine."),
+            ("Zaključek: prošnja za nasvet in pozdrav (»Qu’est-ce que tu ferais à ma place? Je t’embrasse, Maja«).", "120–150 besed."),
+        ], 18),
+        COMP("Dans une composition, vous traiterez un des deux sujets proposés.", [
+            "Ma chambre, mon univers", "Les jeunes engagés peuvent changer le monde. Commentez cette affirmation.",
+        ], "220–250", [
+            "## Načrt za drugo temo (mladi in angažiranost)",
+            ("Uvod: predstavi temo s primerom (Greta Thunberg, prostovoljci, podnebni shodi) in postavi vprašanje.", "»Aujourd’hui, de nombreux jeunes s’engagent …«"),
+            ("1. odstavek: argumenti za (energija, družbena omrežja, prostovoljstvo, pritisk na politike).", "»D’abord, …«, »De plus, …«"),
+            ("2. odstavek: omejitve (premalo moči, šola, starost za volitve).", "»Cependant, …«, »Il faut reconnaître que …«"),
+            ("Sklep: lastno mnenje in osebni primer.", "»En conclusion, je pense que …«; 220–250 besed."),
+            "Pri prvi temi opiši sobo kot svoj prostor: kaj je v njej, kaj ti pomeni in zakaj je tvoje zatočišče; uporabi opisne pridevnike in imparfait/présent.",
+        ], 20),
+    ],
+}
+
+VR = {
+    1: {
+        "A": [
+            REP("Karine Tuil: «J’écris pour comprendre ce qui m’échappe»", [
+                ("Quelle est la profession du personnage principal du nouveau roman de Karine Tuil?", "Elle est juge d’instruction antiterroriste.",
+                 "Roman »brosse le portrait d’une juge d’instruction antiterroriste«."),
+                ("Qu’est-ce qui a donné à l’écrivaine l’envie d’écrire ce roman?",
+                 "Le fait d’avoir assisté à un procès d’un djihadiste français. / Le fait d’avoir rencontré des juges. / Les attentats terroristes de 2007.",
+                 "»j’ai assisté au procès d’un djihadiste français … j’ai rencontré beaucoup de juges«."),
+                ("Pourquoi les décisions que prend le personnage principal sont-elles décisives pour l’État?", "Car elles engagent la sécurité de la nation.",
+                 "»chaque prise de décision peut engager la sécurité de la nation«."),
+                ("Quelle est la profession du mari du personnage principal du roman?", "Il est écrivain.", "»son époux, un écrivain juif sur le déclin«."),
+                ("Quelle est la profession de l’amant du personnage principal du roman?", "Il est avocat.", "»une liaison avec un avocat qui défend un djihadiste«."),
+                ("Que se demande le personnage principal tout au long du roman?", "Si elle peut faire confiance à quelqu’un.",
+                 "»est-ce que je peux faire confiance à quelqu’un«."),
+                ("Quelle caractéristique de la société influence le comportement du personnage principal du roman?", "La violence.",
+                 "»La narratrice en vient à être contaminée par la violence sociale.«"),
+                ("Pourquoi les jeunes qu’interroge le personnage principal détestent-ils la France?", "À cause du manque d’espérance.",
+                 "Skupna točka mladih: »le manque d’espérance«."),
+                ("Dans quel pays a vécu l’écrivaine quand elle était enfant?", "En France.",
+                 "Starša sta se v Franciji naselila pred njenim rojstvom; Tunizija je dežela staršev, ne njena."),
+            ], navodilo="Répondez aux questions."),
+            QCM("L’Art de perdre", [
+                ("Le titre qui résumerait le mieux l’extrait choisi est", ["«L’histoire de l’Algérie».", "«La nostalgie du pays lointain».", "«Les souvenirs d’un voyage en famille»."], "B",
+                 "Odlomek govori o oddaljeni Alžiriji, ki jo Naïma in Mo nosita v sebi; zgodovine dežele ne obravnava."),
+                ("Mo, l’oncle de Naïma,", ["n’est jamais venu la voir quand elle était petite.", "avait depuis toujours une allure décontractée.", "travaillait pour une entreprise française."], "B",
+                 "Kape, fluorescentne trenirke in visoke superge: sproščen, mladosten videz."),
+                ("Quand il était jeune, Mo", ["était un bon élève.", "était heureux et optimiste.", "menait une vie triste."], "C",
+                 "»il était toujours un peu malheureux … sa jeunesse ratée«."),
+                ("La mélancolie de Mo est liée à", ["un pays.", "une histoire d’amour malheureuse.", "la perte d’un ami."], "A",
+                 "»sa détresse avait la taille d’un pays manquant«."),
+                ("Les sœurs de Naïma", ["évoquent souvent l’Algérie parce qu’elles y sont nées.", "évoquent souvent l’Algérie même si elles sont nées en France.", "ne parlent pas de l’Algérie."], "C",
+                 "Mo jim je zameril, da so »oublié un pays qu’elles n’ont jamais connu«: o njej ne govorijo."),
+                ("Quand elle était petite, Naïma", ["passait souvent ses vacances en Algérie.", "a passé une fois ses vacances en Algérie.", "n’a jamais visité l’Algérie."], "C",
+                 "Počitnice je preživljala v Cotentinu; Alžirijo je prvič videla pri 29 letih."),
+                ("L’aspect physique de Naïma", ["lui a posé des problèmes à l’école.", "révèle son origine.", "ne révèle pas son origine."], "B",
+                 "»sa peau brune, ses cheveux noirs … qu’elle portait en elle et sur son visage«."),
+                ("Naïma a connu l’Algérie grâce aux", ["articles publiés sur Internet.", "récits de ses sœurs.", "cours d’histoire-géo au lycée."], "A",
+                 "»Cela, Naïma le savait par Wikipédia, pas par les récits familiaux«."),
+            ], navodilo="Cochez la bonne réponse."),
+        ],
+        "B": [
+            MOT("Entre mon père et moi, c’est le clash", [
+                ("faire", "fais", "Présent kot »je me vexe, je m’énerve«: je lui fais la tête."),
+                ("être accompagné", "est accompagnée", "Trpnik v présent, deležnik se ujema z »cette période« (ž. sp.)."),
+                ("pouvoir", "peuvent / pourraient / pourront", "Osebek je »des changements« (množina)."),
+                ("réagir", "réagit", "Osebek »on« → 3. oseba ednine: on réagit."),
+                ("s’enfermer", "t’enfermer", "Po »de ne pas« nedoločnik; povratni zaimek se ujema z nagovorjenim (tu): ne pas t’enfermer."),
+                ("aller", "va", "Velelnik 2. osebe ednine glagola aller je brez -s: va te calmer."),
+                ("se sentir", "te sens / te sentiras", "Za »quand« présent ali futur (prihodnje dejanje): quand tu te sentiras apaisé."),
+                ("suivre", "suivre", "Za »tu peux« nedoločnik."),
+            ], navodilo="Lisez le texte, puis inscrivez les formes convenables des verbes entre parenthèses à la place indiquée. Attention: n’utilisez pas les temps du passé.",
+               poglavja=["sedanjik_fr", "prihodnjik_pogojnik_fr"]),
+            FAU("C’est qui, Léonard de Vinci?", [
+                (1, "est vécu", "a vécu", "Vivre tvori passé composé z »avoir«."),
+                (4, "la minuscule village", "le", "»village« je moškega spola: le minuscule village."),
+                (6, "celle-ci", "celui-ci", "Kazalni zaimek se nanaša na Verrocchia (moški spol)."),
+                (11, "le plus connue", "connu", "Pridevnik se ujema s »chef-d’œuvre« (moški spol)."),
+                (14, "son mort", "sa", "»la mort« je ženskega spola: jusqu’à sa mort."),
+                (16, "a su exploré", "explorer", "Za modalnim »savoir« stoji nedoločnik: il a su explorer."),
+            ], navodilo="Dans le texte ci-dessous il y a six fautes – aux lignes 1, 4, 6, 11, 14 et 16. Ces fautes ne sont ni des fautes d’orthographe ni des fautes de ponctuation. Repérez-les et corrigez-les dans le texte."),
+            TL("Madère, l’île au printemps éternel", [
+                ("pas", "»ne manque pas d’atouts«: zanikanje ne … pas."),
+                ("de", "Pred števnikom: plus de 10 000."),
+                ("soleil / jour", "»Au lever du soleil«, ob sončnem vzhodu."),
+                ("sur / de", "»une belle vue sur toute la vallée«."),
+                ("découvrir / explorer / visiter / admirer / voir / trouver", "Za »pour« nedoločnik glagola, ki pomeni spoznati ali videti."),
+                ("siècle", "»dès le XVIe siècle«."),
+                ("l’ / cette", "»toute l’île«: člen ali kazalni zaimek pred samostalnikom »île«."),
+                ("en", "»une excursion en bateau«."),
+                ("pour", "»un spot idéal pour admirer«: namen."),
+                ("ce", "»tout ce que Madère offre«."),
+            ], navodilo="Lisez le texte et complétez-le (un mot par espace).", poglavja=["besedisce_fr", "cleni_fr"]),
+        ],
+    },
+    2: {
+        "A": [NOLVAK],
+        "B": [
+            REP("Vitória Bueno", [
+                ("Quel est le métier artistique de Vitória?", "Ballerine. / Danseuse.", "»une jeune ballerine brésilienne«."),
+                ("En quoi est-elle différente?", "Elle n’a pas de bras.", "»cette danseuse n’a pas de bras«."),
+                ("Quel âge a-t-elle?", "16 ans.", "»Elle a 16 ans.«"),
+                ("Qui est particulièrement inquiet face à sa différence?", "Sa mère.", "»sa mère Wanda, qui … s’inquiète pour elle depuis sa naissance«."),
+                ("Qui a remarqué le talent de Vitória à l’âge de cinq ans?", "Son physiothérapeute.", "»C’est son physiothérapeute qui …«"),
+                ("Comment se brosse-t-elle les dents?", "Avec son pied.", "»Vih se lave les dents en tenant la brosse avec son pied«."),
+                ("Que lui a attribué une célèbre académie?", "Une médaille.", "»lui ont décerné une médaille«."),
+                ("Complétez la devise de Vitória: «Si je tombe, je me relève, j’improvise, mais je garde la ___ haute, et je danse.»", "tête", "»je garde la tête haute«."),
+            ], navodilo="Écoutez attentivement l’enregistrement et répondez aux questions ou complétez la phrase."),
+        ],
+    },
+    3: [
+        PIS("Mail", "Odločili ste se, da si boste po končani srednji šoli pred nadaljevanjem šolanja vzeli prosto leto, ki ga boste preživeli zelo "
+            "aktivno. V e-pismu svojemu francoskemu prijatelju/svoji francoski prijateljici navedite razlog za to odločitev in opišite, kaj boste "
+            "to leto počeli ter na kakšen način boste svoje dejavnosti financirali. Seznanite ga/jo tudi s tem, kako so se na vašo odločitev "
+            "odzvali vaši starši in prijatelji.", [], "150–180", [
+            "## Zgradba e-sporočila",
+            ("Objet: »Mon année sabbatique«; nagovor »Cher Lucas,« ali »Salut Léa,«.", "Tikanje, prijateljski ton."),
+            ("Razlog za odločitev: utrujenost po maturi, želja po izkušnjah, negotovost glede študija.", "»J’ai décidé de prendre une année de pause parce que …«"),
+            ("Kaj boš počel: potovanje, prostovoljstvo, tečaj jezika, delo v tujini.", "Futur simple: »Je partirai …, je travaillerai …«."),
+            ("Financiranje: počitniško delo, prihranki, štipendija.", "»Pour financer mes activités, je …«"),
+            ("Odziv staršev in prijateljev.", "Passé composé: »Mes parents ont été surpris, mais …«"),
+            ("Zaključek: povabilo ali vprašanje in pozdrav.", "150–180 besed."),
+        ], 18),
+        COMP("La rencontre avec No est pour Lou l’occasion d’entrer dans le monde adulte. Elle se retrouve face à des réalités difficiles. "
+             "Dans une composition, illustrée d’exemples concrets tirés du roman, présentez au moins deux réalités difficiles auxquelles est "
+             "confrontée Lou et expliquez comment elle les vit.", [], "250–300", [
+            "## Načrt sestavka o romanu",
+            ("Uvod: predstavi roman (Delphine de Vigan, No et moi) in Lou, nadarjeno trinajstletnico, ki za šolski referat spozna brezdomko No.", "Vsebino povzemi v dveh povedih."),
+            ("1. realnost: brezdomstvo in revščina (življenje na ulici, mraz, nasilje, zavetišča).", "Konkreten prizor: Lou išče No po Parizu."),
+            ("2. realnost: bolečina v lastni družini (mamina depresija po smrti otroka).", "Kako Lou to doživlja: osamljenost, potreba, da pomaga."),
+            ("3. možnost: meje pomoči odraslih in razočaranje, ko No odide.", "Lou spozna, da ne more rešiti vsega."),
+            ("Sklep: kako Lou odraste in kaj se nauči.", "250–300 besed; vsak odstavek podpri s primerom iz romana."),
+        ], 20, delo="Delphine de Vigan: «No et moi»"),
+    ],
+}
