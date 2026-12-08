@@ -148,7 +148,7 @@ function dodajVajoVMeni(sidebar) {
     skupina.innerHTML = `
       <div class="nav-sub-sub-header">
         <a href="${vaja}/pole/pole.html" class="label">Vaja za maturo</a>
-        <button class="dropdown-toggle" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
+        <button type="button" class="dropdown-toggle" aria-expanded="false" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
       </div>
       <div class="nav-sub-sub-list" id="${predmet}-matura-vaja">
         <a href="${vaja}/pole/pole.html">Vadbene pole</a>
