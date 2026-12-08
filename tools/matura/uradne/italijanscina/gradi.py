@@ -342,7 +342,7 @@ def izdelaj(n, st, pola):
             oblike.add(ob)
             if ob == "sc":
                 q, m, c, r = post
-                assert c in "ABCDEFGH"[:len(m)], f"{n['naslov']}: {c}"
+                assert all(x in "ABCDEFGH"[:len(m)] for x in c.split(", ")), f"{n['naslov']}: {c}"
                 li.append(_li(i, f"{oblikuj(q)}<br>{_moz(m)}"))
             elif ob == "vf":
                 q, c, r = post
