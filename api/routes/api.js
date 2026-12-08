@@ -6,6 +6,7 @@ import ctrlNaloge from "../controllers/naloge.js";
 import ctrlAvt from "../controllers/avtentikacija.js";
 import ctrlProfil from "../controllers/profil.js";
 import ctrlPlacila from "../controllers/placila.js";
+import { narocninaVklopljena } from "../utils/dostop.js";
 import ctrlNapredek from "../controllers/napredek.js";
 import ctrlIskanje from "../controllers/iskanje.js";
 import ctrlUstni from "../controllers/ustni.js";
@@ -53,9 +54,12 @@ router.post("/jaz/geslo", zahtevajPrijavo, gesloUporabnik, ctrlProfil.spremeniGe
 router.delete("/jaz", zahtevajPrijavo, gesloUporabnik, ctrlProfil.izbrisi);
 
 // PLAČILA (webhook je v app.js)
-router.get("/placila/cenik", ctrlPlacila.cenikGet);
-router.post("/placila/checkout", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.checkout);
-router.post("/placila/portal", zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.portal);
+// Naročnina je začasno izklopljena (NAROCNINA=1 jo vklopi): poti plačil vrnejo 404
+const zahtevajNarocnino = (req, res, next) =>
+  narocninaVklopljena() ? next() : res.status(404).json({ message: "Naročnina trenutno ni na voljo." });
+router.get("/placila/cenik", zahtevajNarocnino, ctrlPlacila.cenikGet);
+router.post("/placila/checkout", zahtevajNarocnino, zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.checkout);
+router.post("/placila/portal", zahtevajNarocnino, zahtevajBazo, zahtevajPrijavo, placilaUporabnik, ctrlPlacila.portal);
 
 // SNOV
 router.get("/stevilke", ctrlStevilke.steviloVsebine);

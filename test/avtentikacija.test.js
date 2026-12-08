@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 
 process.env.JWT_SECRET = "testna-skrivnost";
 process.env.NODE_ENV ??= "test";
+process.env.NAROCNINA = "1";
 process.env.ZAKLEP = "1";
 const { default: app } = await import("../app.js");
 const { default: Uporabnik } = await import("../api/models/uporabnik.js");

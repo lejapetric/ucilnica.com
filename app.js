@@ -54,6 +54,12 @@ app.get(["/", "/index.html"], (req, res) => {
   res.type("html").send(naslovnicaHtml(naslovnica, javniNaslov(req)));
 });
 
+// Naročnina je začasno izklopljena (NAROCNINA=1 jo vklopi): stran Naročnina preusmeri na naslovnico
+app.get(["/narocnina.html", "/components/narocnina.js"], (req, res, next) => {
+  if (process.env.NAROCNINA === "1") return next();
+  res.redirect(302, "/");
+});
+
 // Statične datoteke iz public/. Strani, skripte, slogi in podatki (HTML, JS, CSS, JSON) se
 // spreminjajo z vsako objavo, zato jih brskalnik vsakič preveri (no-cache z ETag, 304, če se niso
 // spremenili). Sicer bi po objavi še en dan kazal star meni in stare skripte. Slike in pisave

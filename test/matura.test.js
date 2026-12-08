@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import ctrl from "../api/controllers/matura.js";
 
 // Ti testi preverjajo pravila zaklepa, zato ga vklopimo (privzeto je začasno izklopljen).
+process.env.NAROCNINA = "1";
 process.env.ZAKLEP = "1";
 
 function poklici(handler, { params = {}, query = {}, uporabnik = null } = {}) {

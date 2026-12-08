@@ -9,6 +9,9 @@
 
 // "3,5" -> 3.5, "-1/2" -> -0.5, "7,9·10^-5", "7,9e-5", "2,5 m", "x = 4"; NaN, če niz ni število
 export function parseStevilo(niz) {
+  // Več števil hkrati ("4 ali 8", "4 8") ni en odgovor: dijak bi lahko ugibal
+  const besede = String(niz ?? "").trim().split(/\s+/);
+  if (besede.filter((b) => /^[+-]?\d+(?:[.,]\d+)?$/.test(b)).length > 1) return NaN;
   let s = String(niz ?? "").trim().replace(/[−–]/g, "-").replace(/\s+/g, "");
   s = s.replace(/^[A-Za-zα-ωΑ-Ω](?:_?\w+)?=(?=[-+\d.,])/, "");
   const m = s.match(/^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?:\/([+-]?\d+(?:[.,]\d+)?)|[·*x×]10\^\(?([+-]?\d+)\)?|[eE]([+-]?\d+))?(.*)$/);
@@ -16,6 +19,7 @@ export function parseStevilo(niz) {
   const [, st, imenovalec, eksp10, ekspE, ostanek] = m;
   // za številom sme biti samo enota (m, kJ, m/s^2, %), ne še ena številka
   if (ostanek && !/^[A-Za-zčšžµμΩ°%‰][A-Za-zčšžµμΩ°%‰/·.\-^\d()]*$/.test(ostanek)) return NaN;
+  if (ostanek && /(?:^|[^a-zčšž])(?:ali|oz|or|in|and|ter)[+-]?\d/i.test(ostanek)) return NaN;
   const x = Number(st.replace(",", "."));
   if (imenovalec !== undefined) return x / Number(imenovalec.replace(",", "."));
   const e = eksp10 ?? ekspE;

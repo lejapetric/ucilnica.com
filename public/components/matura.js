@@ -140,6 +140,9 @@ function povezava(href, besedilo, razred) {
   return a;
 }
 
+// Prave pole RIC še niso objavljene: obvestilo, da bodo dodane, in povezava na vadbene pole
+const URADNE_KMALU = "Prave maturitetne pole (RIC) bodo dodane v kratkem.";
+
 // Prazna stran pravih pol: povezava na vadbene pole (Vaja za maturo)
 function prazno(besedilo) {
   const p = el("p", "mn-prazno", besedilo);
@@ -211,8 +214,7 @@ function videoResitve(naloga, razred) {
 
 function zaklenjeno(naloga) {
   if (!naloga.resena) return el("p", "mn-zaklep", "Rešitve za to polo še pripravljamo.");
-  const p = el("p", "mn-zaklep", "Rešitve te pole so na voljo s paketom. ");
-  p.append(povezava("/narocnina.html", "Odkleni rešitve"));
+  const p = el("p", "mn-zaklep", "Rešitve te pole bodo kmalu na voljo.");
   return p;
 }
 
@@ -907,7 +909,7 @@ async function stranPole() {
     document.title = `Matura ${leto}: maturitetne pole | Učilnica.com`;
   }
   if (!pole.length) {
-    koren.replaceChildren(prazno(VRSTA === "uradna" ? "Prave pole tega leta še prepisujemo." : "Pole za to leto še pripravljamo."));
+    koren.replaceChildren(prazno(VRSTA === "uradna" ? URADNE_KMALU : leto ? "Pole za to leto še pripravljamo." : "Pole še pripravljamo."));
     return;
   }
 
@@ -982,7 +984,7 @@ async function stranLeta() {
     a.querySelector("small").textContent = `${roki}${ravni}`;
     seznam.append(a);
   }
-  if (!leta.length) seznam.append(prazno(VRSTA === "uradna" ? "Prave pole tega predmeta še prepisujemo." : "Pole še pripravljamo."));
+  if (!leta.length) seznam.append(prazno(VRSTA === "uradna" ? URADNE_KMALU : "Pole še pripravljamo."));
   koren.replaceChildren(seznam);
 }
 
@@ -1042,7 +1044,7 @@ async function stranSnov() {
     if (!vsebina.hasChildNodes())
       vsebina.append(stanje === "neuspesno"
         ? el("p", "mn-prazno", "Tu ni nobene neuspešno rešene naloge. Odlično!")
-        : stanje ? el("p", "mn-prazno", "Nobena naloga ne ustreza izbiri.") : prazno("Za to izbiro še ni maturitetnih nalog."));
+        : stanje ? el("p", "mn-prazno", "Nobena naloga ne ustreza izbiri.") : prazno(VRSTA === "uradna" ? URADNE_KMALU : "Za to izbiro še ni maturitetnih nalog."));
     typeset(vsebina);
   }
 

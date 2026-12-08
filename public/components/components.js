@@ -9,11 +9,18 @@ const TEMA_KLJUC = "piflar-tema-izbira";
 
 // ============================================================
 // 0. TEMA — začetno temo nastavi tema.js v <head> (pred izrisom). Privzeto velja
-//    nastavitev sistema; svetli ali temni način se izbere samo v Nastavitvah
-//    (racun.js kliče nastaviTemo).
+//    nastavitev sistema; svetli ali temni način se izbere s stikalom v glavi
+//    (#temaPreklop) ali v Nastavitvah (racun.js kliče nastaviTemo). Obe zapišeta
+//    izbiro pod isti ključ.
 // ============================================================
 function nastaviTemo(tema) {
   document.documentElement.dataset.theme = tema;
+  const gumb = document.getElementById("temaPreklop");
+  if (!gumb) return;
+  const temna = tema === "dark";
+  gumb.setAttribute("aria-pressed", String(temna));
+  gumb.setAttribute("aria-label", temna ? "Vklopi svetli način" : "Vklopi temni način");
+  gumb.title = temna ? "Svetli način" : "Temni način";
 }
 
 function shranjenaTema() {
@@ -26,7 +33,17 @@ function shranjenaTema() {
 }
 
 function initTema() {
-  // Brez izbire v Nastavitvah stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
+  nastaviTemo(document.documentElement.dataset.theme);
+  document.getElementById("temaPreklop")?.addEventListener("click", () => {
+    const nova = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    nastaviTemo(nova);
+    try {
+      localStorage.setItem(TEMA_KLJUC, nova);
+    } catch {
+      /* zasebno okno: tema velja do osvežitve */
+    }
+  });
+  // Brez lastne izbire stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
   const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
   mq?.addEventListener?.("change", (e) => {
     if (!shranjenaTema()) nastaviTemo(e.matches ? "dark" : "light");
@@ -131,7 +148,7 @@ function dodajVajoVMeni(sidebar) {
     skupina.innerHTML = `
       <div class="nav-sub-sub-header">
         <a href="${vaja}/pole/pole.html" class="label">Vaja za maturo</a>
-        <button class="dropdown-toggle" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
+        <button type="button" class="dropdown-toggle" aria-expanded="false" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
       </div>
       <div class="nav-sub-sub-list" id="${predmet}-matura-vaja">
         <a href="${vaja}/pole/pole.html">Vadbene pole</a>
@@ -351,7 +368,6 @@ function izrisiUporabnika(el, u) {
     <a href="/profil.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("profil")}Uredi podatke</a>
     <a href="/nastavitve.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("nastavitve")}Nastavitve</a>
     ${u.admin ? `<a href="/admin.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("admin")}Admin</a>` : ""}
-    <a href="/narocnina.html" class="btn btn-primary uporabnik-meni-narocnina" role="menuitem">${ikona("narocnina")}${paket ? "Spremeni naročnino" : "Naročnina in paketi"}</a>
     <button type="button" class="uporabnik-meni-vrstica uporabnik-meni-odjava" role="menuitem">${ikona("odjava")}Odjava</button>`;
   meni.appendChild(seznam);
 
@@ -505,7 +521,7 @@ function initIskanje() {
 
   vnos.addEventListener("input", () => {
     clearTimeout(casovnik);
-    casovnik = setTimeout(poisci, 160);
+    casovnik = setTimeout(poisci, 250);
   });
   vnos.addEventListener("focus", () => {
     if (seznam.childElementCount && vnos.value.trim().length >= 2) {
@@ -1017,24 +1033,20 @@ async function initPloscice() {
   if (plonk && !tabla)
     dodaj({ vrsta: "plonk", href: `${osnova}_plonk.html`, ime: "Plonk listek", kratko: "Plonk", opis: "vsa snov na listu A4", ikona: "✦" });
 
-  // Sprotno učenje
-  const narocnik = uporabnik && veljavenPaket(uporabnik);
+  // Sprotno učenje (naročnina je začasno izklopljena, zato je na voljo vsem prijavljenim)
+  const narocnik = Boolean(uporabnik);
   const napredek = dodaj({
     vrsta: narocnik ? "napredek" : "povabilo",
-    href: narocnik ? "/priprava.html" : uporabnik ? "/narocnina.html" : `/prijava.html`,
+    href: narocnik ? "/priprava.html" : `/prijava.html`,
     ime: "Sprotno učenje",
     kratko: "Napredek",
-    opis: narocnik
-      ? "predelaj razlago"
-      : uporabnik
-        ? "Z naročnino spremljaš, koliko snovi si že predelal(a)."
-        : "Prijavi se in spremljaj, koliko snovi si že predelal(a).",
+    opis: narocnik ? "predelaj razlago" : "Prijavi se in spremljaj, koliko snovi si že predelal(a).",
     ikona: "📈",
   });
   if (!narocnik) {
     const g = document.createElement("span");
     g.className = "snov-ploscica-gumb";
-    g.textContent = uporabnik ? "Naroči se →" : "Prijava →";
+    g.textContent = "Prijava →";
     napredek.append(g);
   }
   if (!ploscice.children.length) return;

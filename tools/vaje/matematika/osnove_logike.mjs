@@ -1,4 +1,4 @@
-import { izbira, stevilo } from "../lib.mjs";
+import { izbira, stevilo, sklon } from "../lib.mjs";
 
 // Izjavni izrazi: [op, levo, desno] ali ime spremenljivke
 const OP = { "¬": "\\neg", "∧": "\\land", "∨": "\\lor", "⇒": "\\Rightarrow", "⇔": "\\Leftrightarrow" };
@@ -61,7 +61,7 @@ export default function ({ z, slug, serija }) {
   for (const n of [2, 3, 4, 5]) {
     d(stevilo({
       tezavnost: 1, vrednost: 2 ** n,
-      besedilo: `Koliko vrstic (brez glave) ima pravilnostna tabela izjave, v kateri nastopa ${n} različnih enostavnih izjav?`,
+      besedilo: `Koliko vrstic (brez glave) ima pravilnostna tabela izjave, v kateri ${sklon(n, ["nastopa", "nastopata", "nastopajo", "nastopa"])} ${n} ${sklon(n, ["različna enostavna izjava", "različni enostavni izjavi", "različne enostavne izjave", "različnih enostavnih izjav"])}?`,
       rezultat: `\\(2^{${n}} = ${2 ** n}\\)`,
       postopek: `<p>Vsaka enostavna izjava ima 2 možni vrednosti, zato je vseh kombinacij \\(2 \\cdot 2 \\cdots 2 = 2^{${n}} = ${2 ** n}\\).</p>`,
     }));
