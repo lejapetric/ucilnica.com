@@ -355,3 +355,25 @@ test("nemščina: 3 pole na izpitni dan za obe ravni od 2012, pola 2 s posnetkom
   assert.equal(gost.body.odklenjena, false);
   assert.equal(gost.body.naloge[0].rezultat, undefined);
 });
+
+test("francoščina: 3 pole na izpitni dan, višja raven tudi jeseni do 2018, pola 2 s posnetkom RIC, zadnji rok javen", () => {
+  const seznam = poklici(ctrl.maturaList, { query: { predmet: "francoscina" } });
+  assert.equal(seznam.body.length, 48 * 3);
+  assert.deepEqual([...new Set(seznam.body.map((p) => p.raven))].sort(), ["osnovna", "visja"]);
+
+  for (const raven of ["osnovna", "visja"]) {
+    const p1 = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-francoscina-${raven}-2025-jesenski-1` } }).body;
+    assert.equal(p1.odklenjena, true);
+    assert.equal(p1.naloge.reduce((s, n) => s + n.tocke, 0), raven === "osnovna" ? 40 : 42);
+    assert.ok(p1.naloge.every((n) => n.oznaka));
+
+    const najstarejsa = poklici(ctrl.maturaReadOne, { params: { maturaId: `ric-francoscina-${raven}-2012-spomladanski-1` } }).body;
+    assert.equal(najstarejsa.naloge.reduce((s, n) => s + n.tocke, 0), raven === "osnovna" ? 46 : 45);
+  }
+  assert.equal(seznam.body.filter((p) => p.raven === "visja" && p.leto === 2022 && p.rok === "jesenski").length, 0);
+
+  const id = "ric-francoscina-visja-2017-spomladanski-2";
+  const gost = poklici(ctrl.maturaReadOne, { params: { maturaId: id } });
+  assert.equal(gost.body.odklenjena, false);
+  assert.equal(gost.body.naloge[0].rezultat, undefined);
+});
