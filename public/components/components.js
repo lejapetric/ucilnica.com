@@ -505,7 +505,7 @@ function initIskanje() {
 
   vnos.addEventListener("input", () => {
     clearTimeout(casovnik);
-    casovnik = setTimeout(poisci, 160);
+    casovnik = setTimeout(poisci, 250);
   });
   vnos.addEventListener("focus", () => {
     if (seznam.childElementCount && vnos.value.trim().length >= 2) {

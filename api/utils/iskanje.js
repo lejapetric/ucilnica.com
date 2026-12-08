@@ -26,13 +26,13 @@ const NASLOVI = new Set(["h1", "h2", "h3", "h4"]);
 // ------------------------------------------------------------
 const STRESICE = { č: "c", ć: "c", š: "s", ž: "z", đ: "d" };
 export function zlozi(niz) {
-  let out = "";
+  const out = [];
   for (const c of niz) {
     const m = c.toLowerCase();
     const z = m.length === c.length ? m : c;
-    out += STRESICE[z] ?? z;
+    out.push(STRESICE[z] ?? z);
   }
-  return out;
+  return out.join("");
 }
 
 // Iskalni izraz: zložen, presledki se ujemajo s katerim koli belim prostorom.
@@ -173,7 +173,9 @@ export function razcleni(html) {
     sklad.push(e);
   }
   sv.push(D.length);
-  return { S, D, sv, razponi, naslovi };
+  // S in D sta zložena znak za znakom; join ju splošči v en sam niz (sicer V8 hrani
+  // milijone drobnih delov in indeks porabi nekaj sto MB pomnilnika)
+  return { S: [S].join(""), D: [D].join(""), sv, razponi, naslovi };
 }
 
 function podatkiStrani(html) {
@@ -222,15 +224,26 @@ export async function zgradiIndeks(mapa = VIEWS_DIR) {
     const r = razcleni(html);
     if (!r || !r.S.trim()) continue;
     const url = "/" + relative(PUBLIC_DIR, pot).split(sep).join("/");
-    strani.push({ url, ...podatkiStrani(html), ...r, Z: zlozi(r.S) });
+    // Za iskanje potrebujemo samo zloženo besedilo Z (enake dolžine kot S), D za kontekst in
+    // preslikavo sv. sv hranimo kot Uint32Array (4 B na znak namesto ~8–16 B v navadnem polju),
+    // S pa zavržemo. Tako indeks porabi nekajkrat manj pomnilnika (prej ~400 MB, kar je
+    // na strežniku sesulo proces).
+    const { S, sv, ...ostalo } = r;
+    strani.push({ url, ...podatkiStrani(html), ...ostalo, sv: Uint32Array.from(sv), Z: zlozi(S) });
   }
   strani.sort((a, b) => vrstniRedPredmeta(a.predmet) - vrstniRedPredmeta(b.predmet) || primerjajStevilke(a.stevilka || "999", b.stevilka || "999") || a.url.localeCompare(b.url));
   return strani;
 }
 
-export async function indeks() {
-  if (!predpomnilnik || Date.now() - predpomnilnik.cas > OSVEZI_PO_MS) {
-    predpomnilnik = { cas: Date.now(), strani: await zgradiIndeks() };
+// Indeks se gradi samo enkrat naenkrat: sočasne zahteve počakajo na isto gradnjo
+// (prej je vsaka zahteva med gradnjo začela svojo in proces je ostal brez pomnilnika).
+export function indeks() {
+  if (!predpomnilnik || (predpomnilnik.cas && Date.now() - predpomnilnik.cas > OSVEZI_PO_MS)) {
+    const gradnja = zgradiIndeks().then(
+      (strani) => { predpomnilnik = { cas: Date.now(), strani: Promise.resolve(strani) }; return strani; },
+      (err) => { predpomnilnik = null; throw err; },
+    );
+    predpomnilnik = { cas: 0, strani: gradnja };
   }
   return predpomnilnik.strani;
 }
@@ -276,7 +289,7 @@ export function isci(strani, q) {
     for (const [od, do_] of najdeni) {
       const vsebujejo = stran.razponi.filter((r) => r.od <= od && od < r.do);
       const notranji = vsebujejo.reduce((a, r) => (!a || r.globina > a.globina ? r : a), null);
-      const meja = notranji ?? { od: 0, do: stran.S.length };
+      const meja = notranji ?? { od: 0, do: stran.Z.length };
       const k = prviOd(najdeni, od) - prviOd(najdeni, meja.od);
       const vNaslovu = stran.naslovi.some(([a, b]) => a <= od && od < b);
       const zacetekBesede = od === 0 || !/[\p{L}\p{N}]/u.test(stran.Z[od - 1]);
