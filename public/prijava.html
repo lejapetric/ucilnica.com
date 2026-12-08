@@ -123,6 +123,7 @@
 
       function nastaviNacin() {
         document.getElementById("naslov").textContent = registracija ? "Registracija" : "Prijava";
+        document.title = `${registracija ? "Registracija" : "Prijava"} | Učilnica.com`;
         document.getElementById("nadnaslov").textContent = registracija ? "Nov račun" : "Račun";
         document.getElementById("podnaslov").textContent = registracija
           ? "Brezplačen račun shrani tvoj napredek pri nalogah in sprotno učenje."
@@ -184,6 +185,11 @@
       function napakaObrazca(p) {
         if (!p.ime.trim() || !p.priimek.trim()) return "Vpiši ime in priimek.";
         if (!p.email.trim()) return "Vpiši e-naslov.";
+        if (!form.email.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) return "Vpiši veljaven e-naslov (npr. ime@gmail.com).";
+        if (p.starost) {
+          const starost = Number(p.starost);
+          if (!Number.isInteger(starost) || starost < 10 || starost > 120) return "Starost mora biti celo število med 10 in 120.";
+        }
         if (!Object.values(PRAVILA).every((pogoj) => pogoj(p.geslo)))
           return "Geslo mora imeti vsaj 8 znakov, 1 veliko tiskano črko in 1 številko.";
         if (p.geslo !== p.geslo2) return "Gesli se ne ujemata.";
@@ -205,6 +211,10 @@
           if (!podatki.starost) delete podatki.starost;
         } else {
           for (const k of ["ime", "priimek", "starost", "geslo2"]) delete podatki[k];
+          if (!podatki.email?.trim() || !podatki.geslo) {
+            sporocilo.textContent = "Vpiši e-naslov in geslo.";
+            return;
+          }
         }
         const gumb = document.getElementById("potrdi");
         gumb.disabled = true;

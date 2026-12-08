@@ -206,3 +206,14 @@ export function sci(x, d = 3) {
 export function kolicina({ vrednost, enota, tol = 0.01, ...n }) {
   return stevilo({ ...n, vrednost, enota, toleranca: Math.abs(vrednost) * tol || 1e-9 });
 }
+
+// Slovnično število za število n: sklon(n, ["element", "elementa", "elementi", "elementov"])
+// → 1 element, 2 elementa, 3 elementi, 5 elementov (ednina, dvojina, množina 3–4, rodilnik 5+).
+// Enako pravilo kot sklon() v public/components/domov.js.
+export function sklon(n, [ednina, dvojina, mnozina, rodilnik]) {
+  const s = Math.abs(n) % 100;
+  if (s === 1) return ednina;
+  if (s === 2) return dvojina;
+  if (s === 3 || s === 4) return mnozina;
+  return rodilnik;
+}

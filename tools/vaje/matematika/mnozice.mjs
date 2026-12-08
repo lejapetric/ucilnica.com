@@ -1,4 +1,4 @@
-import { izbira, stevilo, mnozica } from "../lib.mjs";
+import { izbira, stevilo, mnozica, sklon } from "../lib.mjs";
 
 const zapis = (m) => (m.length ? `\\{${m.join(", ")}\\}` : "\\emptyset");
 const nakljucnaMnozica = (r, n, od = 1, do_ = 12) => {
@@ -77,11 +77,11 @@ export default function ({ z, slug, serija }) {
   });
   serija("potencna", 5, (r) => {
     const n = r.int(2, 7);
-    return stevilo({ tezavnost: 1, vrednost: 2 ** n, besedilo: `Množica \\(A\\) ima ${n} elementov. Koliko elementov ima potenčna množica \\(\\mathcal{P}(A)\\)?`, rezultat: `\\(2^{${n}} = ${2 ** n}\\)`, postopek: `<p>Potenčna množica vsebuje vse podmnožice, tudi \\(\\emptyset\\) in \\(A\\). Za vsak element se odločimo, ali je v podmnožici ali ne: \\(2^{${n}} = ${2 ** n}\\).</p>` });
+    return stevilo({ tezavnost: 1, vrednost: 2 ** n, besedilo: `Množica \\(A\\) ima ${n} ${sklon(n, ["element", "elementa", "elemente", "elementov"])}. Koliko elementov ima potenčna množica \\(\\mathcal{P}(A)\\)?`, rezultat: `\\(2^{${n}} = ${2 ** n}\\)`, postopek: `<p>Potenčna množica vsebuje vse podmnožice, tudi \\(\\emptyset\\) in \\(A\\). Za vsak element se odločimo, ali je v podmnožici ali ne: \\(2^{${n}} = ${2 ** n}\\).</p>` });
   });
   serija("kartezicni", 5, (r) => {
     const a = r.int(2, 6), b = r.int(2, 7);
-    return stevilo({ tezavnost: 1, vrednost: a * b, besedilo: `Množica \\(A\\) ima ${a} elementov, množica \\(B\\) pa ${b}. Koliko urejenih parov vsebuje \\(A \\times B\\)?`, rezultat: `\\(m(A \\times B) = ${a * b}\\)`, postopek: `<p>\\(m(A \\times B) = m(A) \\cdot m(B) = ${a} \\cdot ${b} = ${a * b}\\)</p>` });
+    return stevilo({ tezavnost: 1, vrednost: a * b, besedilo: `Množica \\(A\\) ima ${a} ${sklon(a, ["element", "elementa", "elemente", "elementov"])}, množica \\(B\\) pa ${b}. Koliko urejenih parov vsebuje \\(A \\times B\\)?`, rezultat: `\\(m(A \\times B) = ${a * b}\\)`, postopek: `<p>\\(m(A \\times B) = m(A) \\cdot m(B) = ${a} \\cdot ${b} = ${a * b}\\)</p>` });
   });
   serija("podmnozice-pogoj", 6, (r, i) => {
     const n = r.int(4, 8);

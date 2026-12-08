@@ -39,3 +39,12 @@ test("vse naloge v naloge.json so veljavne", () => {
     assert.doesNotThrow(() => preveriOdgovor(n.odgovor, ""), `${n.id}: neznan tip odgovora`);
   }
 });
+
+test("več števil hkrati ni pravilen odgovor (ugibanje)", () => {
+  const odg = { tip: "stevilo", vrednost: 4 };
+  assert.equal(preveriOdgovor(odg, "4 ali 8"), false);
+  assert.equal(preveriOdgovor(odg, "8 ali 4"), false);
+  assert.equal(preveriOdgovor(odg, "4 8"), false);
+  assert.equal(preveriOdgovor(odg, "4 vrstice"), true);
+  assert.equal(preveriOdgovor(odg, "x = 4"), true);
+});

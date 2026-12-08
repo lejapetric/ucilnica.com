@@ -4462,3 +4462,20 @@ details.matura-pola[open] .matura-pola-puscica {
     line-height: 1.6;
 }
 .lf-prazno a { color: var(--primary); font-weight: 600; }
+
+/* Telefon: dolga povezava »Snov: …« ob nalogi ne sme raztegniti strani čez zaslon */
+@media (max-width: 768px) {
+    .pola-vrh-desno,
+    .mn-kot,
+    .mn-snov {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .mn-kot {
+        flex-shrink: 1;
+    }
+    .mn-snov {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
