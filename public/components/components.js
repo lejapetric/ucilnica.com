@@ -368,7 +368,6 @@ function izrisiUporabnika(el, u) {
     <a href="/profil.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("profil")}Uredi podatke</a>
     <a href="/nastavitve.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("nastavitve")}Nastavitve</a>
     ${u.admin ? `<a href="/admin.html" class="uporabnik-meni-vrstica" role="menuitem">${ikona("admin")}Admin</a>` : ""}
-    <a href="/narocnina.html" class="btn btn-primary uporabnik-meni-narocnina" role="menuitem">${ikona("narocnina")}${paket ? "Spremeni naročnino" : "Naročnina in paketi"}</a>
     <button type="button" class="uporabnik-meni-vrstica uporabnik-meni-odjava" role="menuitem">${ikona("odjava")}Odjava</button>`;
   meni.appendChild(seznam);
 
@@ -1034,24 +1033,20 @@ async function initPloscice() {
   if (plonk && !tabla)
     dodaj({ vrsta: "plonk", href: `${osnova}_plonk.html`, ime: "Plonk listek", kratko: "Plonk", opis: "vsa snov na listu A4", ikona: "✦" });
 
-  // Sprotno učenje
-  const narocnik = uporabnik && veljavenPaket(uporabnik);
+  // Sprotno učenje (naročnina je začasno izklopljena, zato je na voljo vsem prijavljenim)
+  const narocnik = Boolean(uporabnik);
   const napredek = dodaj({
     vrsta: narocnik ? "napredek" : "povabilo",
-    href: narocnik ? "/priprava.html" : uporabnik ? "/narocnina.html" : `/prijava.html`,
+    href: narocnik ? "/priprava.html" : `/prijava.html`,
     ime: "Sprotno učenje",
     kratko: "Napredek",
-    opis: narocnik
-      ? "predelaj razlago"
-      : uporabnik
-        ? "Z naročnino spremljaš, koliko snovi si že predelal(a)."
-        : "Prijavi se in spremljaj, koliko snovi si že predelal(a).",
+    opis: narocnik ? "predelaj razlago" : "Prijavi se in spremljaj, koliko snovi si že predelal(a).",
     ikona: "📈",
   });
   if (!narocnik) {
     const g = document.createElement("span");
     g.className = "snov-ploscica-gumb";
-    g.textContent = uporabnik ? "Naroči se →" : "Prijava →";
+    g.textContent = "Prijava →";
     napredek.append(g);
   }
   if (!ploscice.children.length) return;

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { imaPolniDostop, javneResenePole, lahkoVidiResitve } from "../api/utils/dostop.js";
 
 // Ti testi preverjajo pravila zaklepa, zato ga vklopimo (privzeto je začasno izklopljen).
+process.env.NAROCNINA = "1";
 process.env.ZAKLEP = "1";
 
 const zdaj = new Date("2026-10-24");
@@ -36,4 +37,16 @@ test("javna je samo zadnja rešena pola za vsak predmet in raven", () => {
   assert.equal(lahkoVidiResitve(null, pole[0], javne, zdaj), false);
   assert.equal(lahkoVidiResitve(null, pole[2], javne, zdaj), true);
   assert.equal(lahkoVidiResitve({ paket: "osnovni" }, pole[0], javne, zdaj), true);
+});
+
+test("brez NAROCNINA=1 je zaklep izklopljen tudi z ZAKLEP=1 (vse pole odklenjene)", async () => {
+  const { zaklepVklopljen, lahkoVidiResitve } = await import("../api/utils/dostop.js");
+  const prej = process.env.NAROCNINA;
+  delete process.env.NAROCNINA;
+  try {
+    assert.equal(zaklepVklopljen(), false);
+    assert.equal(lahkoVidiResitve(null, { id: "x", predmet: "matematika" }, new Set()), true);
+  } finally {
+    process.env.NAROCNINA = prej;
+  }
 });
