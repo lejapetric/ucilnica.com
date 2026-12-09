@@ -48,3 +48,20 @@ export function posljiPotrditev(uporabnik, povezava) {
 </table></td></tr></table></body></html>`,
   });
 }
+
+export function posljiPonastavitev(uporabnik, povezava) {
+  const ime = escape(uporabnik.ime);
+  return posljiEposto({
+    za: uporabnik.email,
+    zadeva: "Ponastavitev gesla | Učilnica.com",
+    besedilo: `Živjo ${uporabnik.ime}!\n\nZa nastavitev novega gesla na Učilnica.com odpri povezavo:\n${povezava}\n\nPovezava velja 1 uro in jo lahko uporabiš samo enkrat. Če nisi zahteval(a) novega gesla, to sporočilo prezri: tvoje geslo ostane enako.`,
+    html: `<!doctype html><html lang="sl"><body style="margin:0;background:#F7F8FB;font-family:Inter,Arial,sans-serif;color:#171A2E">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border:1px solid #E7E9F2;border-radius:16px;padding:32px">
+<tr><td style="font-size:20px;font-weight:700;padding-bottom:24px">Učilnica<span style="color:#4F46E5">.</span>com</td></tr>
+<tr><td style="font-size:16px;line-height:1.55;padding-bottom:24px">Živjo ${ime}!<br><br>Za nastavitev novega gesla klikni na gumb.</td></tr>
+<tr><td style="padding-bottom:24px"><a href="${escape(povezava)}" style="display:inline-block;background:#4F46E5;color:#FFFFFF;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:10px">Nastavi novo geslo</a></td></tr>
+<tr><td style="font-size:13px;line-height:1.5;color:#5B6178">Povezava velja 1 uro in jo lahko uporabiš samo enkrat. Če gumb ne deluje, odpri:<br><a href="${escape(povezava)}" style="color:#4F46E5;word-break:break-all">${escape(povezava)}</a><br><br>Če nisi zahteval(a) novega gesla, to sporočilo prezri: tvoje geslo ostane enako.</td></tr>
+</table></td></tr></table></body></html>`,
+  });
+}

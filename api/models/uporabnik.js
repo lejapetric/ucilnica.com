@@ -20,6 +20,9 @@ const uporabnikSchema = new mongoose.Schema(
     // sha256 žetona iz povezave v e-pošti (sam žeton gre samo v e-pošto)
     potrditevHash: { type: String, select: false, index: { sparse: true } },
     potrditevVelja: { type: Date, select: false },
+    // Pozabljeno geslo: sha256 enkratnega žetona iz e-pošte in do kdaj velja (1 ura)
+    ponastavitevHash: { type: String, select: false, index: { sparse: true } },
+    ponastavitevVelja: { type: Date, select: false },
     // Poveča se ob spremembi gesla: vse prej izdane prijave (piškotki) prenehajo veljati
     sejaVerzija: { type: Number, default: 0 },
     // Blokiran račun se ne more prijaviti (nastavi admin); ob blokiranju se odjavi z vseh naprav
@@ -60,6 +63,8 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.gesloHash;
         delete ret.potrditevHash;
         delete ret.potrditevVelja;
+        delete ret.ponastavitevHash;
+        delete ret.ponastavitevVelja;
         delete ret.obdelanaPlacila;
         delete ret.stripeKupec;
         delete ret.sejaVerzija;

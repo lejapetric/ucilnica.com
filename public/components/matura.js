@@ -229,6 +229,7 @@ let prijavljen = false;
 const kljuc = (naloga) => `${naloga.pola.id}-${naloga.id}`;
 
 async function naloziNapredek() {
+  if (!(await window.piflarJaz?.())) return; // gost: napredka ni
   const res = await fetch(`/api/napredek?vir=${VRSTA === "uradna" ? "uradna" : "matura"}&predmet=${predmet}`).catch(() => null);
   if (!res?.ok) return;
   prijavljen = true;

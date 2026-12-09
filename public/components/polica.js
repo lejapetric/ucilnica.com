@@ -649,7 +649,10 @@
   // plonk listkov predmeta (views/<predmet>/plonk/plonk.html, ustvari tools/plonk/kazalo.mjs).
   function plonkNaTabli(predmet, glava) {
     var href = "/views/" + predmet + "/plonk/plonk.html";
-    fetch(href).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+    var obstaja = window.piflarPlonk ? window.piflarPlonk().then(function (s) { return s.has(href); }) : Promise.resolve(true);
+    obstaja.then(function (da) {
+      return da ? fetch(href).then(function (r) { return r.ok ? r.text() : ""; }) : "";
+    }).then(function (html) {
       if (!html) return;
       var st = (html.match(/class="plonk-kartica"/g) || []).length;
       if (!st) return;

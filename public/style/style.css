@@ -5714,3 +5714,13 @@ html[data-theme="dark"] .logo-znak {
 .izdelava-opomba svg {
     flex: none;
 }
+
+/* Prijava: povezava Pozabljeno geslo */
+.prijava-pozabljeno {
+    margin: -4px 0 8px;
+    font-size: 14px;
+    text-align: right;
+}
+.prijava-pozabljeno a {
+    color: var(--primary);
+}

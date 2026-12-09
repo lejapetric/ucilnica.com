@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pozabljeno geslo | Učilnica.com</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view prijava">
+        <header class="page-header">
+          <span class="page-eyebrow">Račun</span>
+          <h1 id="naslov">Pozabljeno geslo</h1>
+        </header>
+
+        <!-- 1. korak: e-naslov -->
+        <form id="zahteva" class="racun-tabla-obrazec" novalidate hidden>
+          <p class="racun-tabla-pod">Vpiši e-naslov svojega računa. Poslali ti bomo povezavo za novo geslo.</p>
+          <label class="prijava-polje">
+            <span>E-naslov</span>
+            <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ime@gmail.com">
+          </label>
+          <p id="sporociloZahteve" class="prijava-sporocilo" role="alert"></p>
+          <div class="racun-tabla-gumbi">
+            <button type="submit" id="poslji" class="btn btn-primary">Pošlji povezavo</button>
+            <a href="/prijava.html" class="btn btn-secondary">Nazaj na prijavo</a>
+          </div>
+        </form>
+
+        <section id="poslano" class="prijava-poslano" hidden aria-live="polite">
+          <p>Če račun z e-naslovom <strong id="poslanoEmail"></strong> obstaja, smo nanj poslali povezavo za novo geslo. Povezava velja 1 uro.</p>
+          <p class="prijava-pravila">Ni sporočila? Poglej v mapo z neželeno pošto ali promocije.</p>
+          <a href="/prijava.html" class="btn btn-secondary">Nazaj na prijavo</a>
+        </section>
+
+        <!-- 2. korak: novo geslo (povezava iz e-pošte) -->
+        <form id="novo" class="racun-tabla-obrazec" novalidate hidden>
+          <p class="racun-tabla-pod">Izberi novo geslo. Po spremembi boš odjavljen(a) z vseh drugih naprav.</p>
+          <label class="prijava-polje">
+            <span>Novo geslo</span>
+            <input name="geslo" type="password" autocomplete="new-password" required minlength="8" maxlength="200">
+          </label>
+          <label class="prijava-polje">
+            <span>Potrdi novo geslo</span>
+            <input name="geslo2" type="password" autocomplete="new-password" required maxlength="200">
+          </label>
+          <ul class="prijava-pravila">
+            <li>Vsaj 8 znakov, 1 velika tiskana črka in 1 številka</li>
+          </ul>
+          <p id="sporociloNovo" class="prijava-sporocilo" role="alert"></p>
+          <div class="racun-tabla-gumbi">
+            <button type="submit" id="shrani" class="btn btn-primary">Shrani novo geslo</button>
+          </div>
+        </form>
+
+        <section id="napaka" class="prijava-poslano" hidden>
+          <p id="sporocilo" class="prijava-sporocilo" role="alert"></p>
+          <a href="/ponastavi-geslo.html" class="btn btn-primary">Zahtevaj novo povezavo</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="/components/components.js"></script>
+  <script>
+    (() => {
+      const q = new URLSearchParams(location.search);
+      const zeton = q.get("zeton");
+      // Žeton odstranimo iz naslova, da ne ostane v zgodovini brskalnika
+      if (zeton) history.replaceState(null, "", location.pathname);
+      const $ = (id) => document.getElementById(id);
+      const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!zeton) {
+        const form = $("zahteva");
+        form.hidden = false;
+        form.email.value = q.get("email") ?? "";
+        form.email.focus();
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = form.email.value.trim();
+          $("sporociloZahteve").textContent = "";
+          if (!EMAIL.test(email)) {
+            $("sporociloZahteve").textContent = "Vpiši veljaven e-naslov (npr. ime@gmail.com).";
+            return;
+          }
+          $("poslji").disabled = true;
+          const res = await fetch("/api/pozabljeno-geslo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+          }).catch(() => null);
+          $("poslji").disabled = false;
+          if (!res?.ok) {
+            const telo = await res?.json().catch(() => null);
+            $("sporociloZahteve").textContent = telo?.message || "Povezava s strežnikom ni uspela. Poskusi znova.";
+            return;
+          }
+          form.hidden = true;
+          $("poslanoEmail").textContent = email;
+          $("poslano").hidden = false;
+        });
+        return;
+      }
+
+      document.title = "Novo geslo | Učilnica.com";
+      $("naslov").textContent = "Novo geslo";
+      const form = $("novo");
+      form.hidden = false;
+      form.geslo.focus();
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const geslo = form.geslo.value;
+        $("sporociloNovo").textContent = "";
+        if (geslo.length < 8 || !/\p{Lu}/u.test(geslo) || !/\d/.test(geslo)) {
+          $("sporociloNovo").textContent = "Geslo mora imeti vsaj 8 znakov, 1 veliko tiskano črko in 1 številko.";
+          return;
+        }
+        if (geslo !== form.geslo2.value) {
+          $("sporociloNovo").textContent = "Gesli se ne ujemata.";
+          return;
+        }
+        $("shrani").disabled = true;
+        const res = await fetch("/api/ponastavi-geslo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ zeton, geslo }),
+        }).catch(() => null);
+        $("shrani").disabled = false;
+        if (res?.ok) {
+          location.replace("/");
+          return;
+        }
+        const telo = await res?.json().catch(() => null);
+        if (telo?.geslo || res?.status === 429) {
+          $("sporociloNovo").textContent = telo?.message || "Poskusi znova.";
+          return;
+        }
+        form.hidden = true;
+        $("sporocilo").textContent = telo?.message || "Povezava ni veljavna ali je potekla. Zahtevaj novo.";
+        $("napaka").hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
