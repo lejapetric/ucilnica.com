@@ -15,7 +15,7 @@ tavtologija :: vedno resnična :: \(A \vee \neg A\)
 protislovje :: vedno neresnična :: \(A \wedge \neg A\)
 \(A \Rightarrow B \sim \neg A \vee B\) :: implikacija brez puščice :: \(\neg(A \Rightarrow B) \sim A \wedge \neg B\)
 \(\neg(A \wedge B) \sim \neg A \vee \neg B\) :: De Morgan (tudi \(\neg(A \vee B) \sim \neg A \wedge \neg B\)) :: ni res, da (dežuje in sneži) = ne dežuje ali ne sneži
-\(A \Rightarrow B \sim \neg B \Rightarrow \neg A\) :: obrat s kontrapozicijo :: če je deljivo s 4, je sodo = če ni sodo, ni deljivo s 4
+\(A \Rightarrow B \sim \neg B \Rightarrow \neg A\) :: kontrapozicija (ni obrat \(B \Rightarrow A\)) :: če je deljivo s 4, je sodo = če ni sodo, ni deljivo s 4
 ! Implikacija z neresnično predpostavko je vedno resnična.
 ! Negacija »in« je »ali« (in obratno).
 
@@ -70,7 +70,7 @@ deli z \(b\), beri ostanke od spodaj :: iz desetiškega v osnovo \(b\) :: \(13 =
 ## Indukcija
 1. preveri za \(n = 1\); 2. iz \(n\) dokaži \(n + 1\) :: matematična indukcija :: \(1 + 3 + \ldots + (2n - 1) = n^2\)
 ! Ničla ni praštevilo, 1 tudi ne; 2 je edino sodo praštevilo.
-! \(|a + b| \le |a| + |b|\), enakost samo pri istem predznaku.
+! \(|a + b| \le |a| + |b|\), enakost, ko \(ab \ge 0\).
 
 === algebrski_izrazi_enacbe_neenacbe
 ## Potenciranje izrazov
@@ -224,7 +224,7 @@ enaki preseki na vseh višinah :: Cavalierijevo pravilo: enaki prostornini :: po
 ## Obrestni račun
 \(G = G_0\left(1 + \frac{pt}{100}\right)\) :: navadno obrestovanje :: 5000 €, 3 %, 4 leta: \(5000 \cdot 1{,}12 = 5600\) €
 \(G_n = G_0 r^n,\ r = 1 + \frac{p}{100}\) :: obrestno obrestovanje :: \(5000 \cdot 1{,}03^4 = 5627{,}54\) €
-\(r_r = 1 + \frac{p}{100m},\ r_k = \sqrt[m]{r}\) :: relativna, konformna (\(m\) obdobij) :: 6 % mesečno: \(r_r = 1{,}005\), \(r_k = \sqrt[12]{1{,}06}\)
+\(r_r = 1 + \frac{p}{100m},\ r_k = \sqrt[m]{r}\) :: relativna, konformna (\(m\) obdobij) :: 6 % letno, mesečni pripis: \(r_r = 1{,}005\), \(r_k = \sqrt[12]{1{,}06}\)
 \(G_0 = \frac{G_n}{r^n}\) :: diskontiranje (na danes) :: 2000 € čez 1 leto, 4 %: \(\frac{2000}{1{,}04} = 1923{,}08\) €
 ## Anuitete in amortizacija
 \(a = D \frac{r^n (r - 1)}{r^n - 1}\) :: iz \(D r^n = a \frac{r^n - 1}{r - 1}\) :: \(D = 10\,000\), 6 %, 5 let: \(a = 2373{,}96\) €
@@ -357,7 +357,7 @@ Hornerjev algoritem :: hitro računanje \(p(a)\) in deljenje z \(x - a\) :: \(x^
 ## Ničle
 \(p(a) = 0 \iff (x - a) \mid p(x)\) :: ničla in faktor :: \(x = 1\) je ničla \(x^3 - 1\)
 cele ničle delijo \(a_0\) :: kandidati \(\pm\) delitelji :: \(x^3 - 6x^2 + 11x - 6\): \(1, 2, 3\)
-sode stopnje: graf se dotakne osi :: lihe stopnje: graf jo seka :: \((x - 1)^2(x + 2)\)
+ničla sode stopnje: graf se dotakne osi :: ničla lihe stopnje: graf jo seka :: \((x - 1)^2(x + 2)\)
 \(p(x) = a_n(x - x_1)\cdots(x - x_n)\) :: osnovni izrek algebre: \(n\) kompleksnih ničel :: \(x^2 + 1 = (x - i)(x + i)\)
 ## Neenačbe
 ničle + predznak med njimi :: tabela predznakov ali skica :: \((x - 1)(x + 2) > 0\): \(x < -2\) ali \(x > 1\)
@@ -416,7 +416,7 @@ dopolni do popolnega kvadrata :: iz splošne oblike :: \(x^2 - 4x = (x - 2)^2 - 
 \(y^2 = 2px\) :: gorišče \(F\left(\frac{p}{2}, 0\right)\), vodnica \(x = -\frac{p}{2}\) :: \(y^2 = 8x\): \(F(2, 0)\)
 \(x^2 = 2py\) :: odprta navzgor :: \(x^2 = 4y\): \(F(0, 1)\)
 ## Presečišča
-vstavi premico v stožnico :: \(D\) kvadratne enačbe: 2, 1 (tangenta), 0 :: \(x^2 + y^2 = 2,\ y = x\): \((\pm 1, \pm 1)\)
+vstavi premico v stožnico :: \(D\) kvadratne enačbe: 2, 1 (tangenta), 0 :: \(x^2 + y^2 = 2,\ y = x\): \((1, 1)\), \((-1, -1)\)
 ! Elipsa: \(e^2 = a^2 - b^2\); hiperbola: \(e^2 = a^2 + b^2\).
 
 === diferencialni_racun
