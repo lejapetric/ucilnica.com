@@ -134,6 +134,32 @@ export function popraviVejice(html) {
   return String(html).split(/(\\\(.*?\\\))/s).map((del, i) => (i % 2 ? del : del.replaceAll("{,}", ","))).join("");
 }
 
+// Predlog s/z pred številom se ravna po izgovoru števila: z 1 (ena), s 4 (štiri), s 500 (petsto), z 72 (dvainsedemdeset)
+const ENICE = ["nič", "ena", "dva", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet"];
+const DESETICE = { 10: "deset", 11: "enajst", 12: "dvanajst", 13: "trinajst", 14: "štirinajst", 15: "petnajst", 16: "šestnajst", 17: "sedemnajst", 18: "osemnajst", 19: "devetnajst", 20: "dvajset", 30: "trideset", 40: "štirideset", 50: "petdeset", 60: "šestdeset", 70: "sedemdeset", 80: "osemdeset", 90: "devetdeset" };
+const STOTICE = ["", "sto", "dvesto", "tristo", "štiristo", "petsto", "šeststo", "sedemsto", "osemsto", "devetsto"];
+function besedaStevila(n) {
+  if (n < 10) return ENICE[n];
+  if (n < 20) return DESETICE[n];
+  if (n < 100) return n % 10 ? ENICE[n % 10] : DESETICE[n];
+  if (n < 1000) return STOTICE[Math.floor(n / 100)];
+  if (n < 2000) return "tisoč";
+  if (n < 1e6) return besedaStevila(Math.floor(n / 1000));
+  if (n < 2e6) return "milijon";
+  return besedaStevila(Math.floor(n / 1e6));
+}
+export function predlogSZ(stevilo) {
+  const n = Number(String(stevilo).replace(/[\s.\u00a0\u202f]/g, "").match(/^\d+/)[0]);
+  return "ptksšcčfh".includes(besedaStevila(n)[0]) ? "s" : "z";
+}
+const SZ = /(?<![\p{L}\p{N}\\])([sz]|^Z|(?<=\. )Z) ((?:\\\(\s*)?)(\d[\d ]*(?:[,.]\d+)?)/gu;
+export function popraviSZ(html) {
+  return String(html).replace(SZ, (m, p, latex, st) => {
+    const prav = predlogSZ(st);
+    return (p === p.toUpperCase() ? prav.toUpperCase() : prav) + " " + latex + st;
+  });
+}
+
 // Zbirka nalog enega predmeta
 export function zbirka(predmet) {
   const naloge = [];
@@ -144,8 +170,8 @@ export function zbirka(predmet) {
     dodaj(poglavje, naloga) {
       for (const k of ["besedilo", "odgovor", "rezultat", "postopek", "tezavnost"])
         if (naloga[k] === undefined || naloga[k] === "") throw new Error(`${predmet}/${poglavje}: manjka ${k} (${naloga.besedilo})`);
-      for (const k of ["besedilo", "rezultat", "postopek", "namig"]) if (typeof naloga[k] === "string") naloga[k] = popraviVejice(naloga[k]);
-      if (naloga.moznosti) naloga.moznosti = naloga.moznosti.map(popraviVejice);
+      for (const k of ["besedilo", "rezultat", "postopek", "namig"]) if (typeof naloga[k] === "string") naloga[k] = popraviSZ(popraviVejice(naloga[k]));
+      if (naloga.moznosti) naloga.moznosti = naloga.moznosti.map((m) => popraviSZ(popraviVejice(m)));
       stevci[poglavje] = (stevci[poglavje] ?? 0) + 1;
       naloge.push({
         id: `${predmet}-${poglavje}-v${stevci[poglavje]}`,
