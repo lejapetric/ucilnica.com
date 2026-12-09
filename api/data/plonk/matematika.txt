@@ -49,7 +49,7 @@ deljivost s 3 in 9 :: vsota števk deljiva s 3 oz. 9 :: 4 572: vsota 18, deljivo
 deljivost s 4 in 8 :: zadnji dve (tri) števki deljivi s 4 (8) :: 1 316: 16 je deljivo s 4
 \(a = k b + r,\ 0 \le r < b\) :: osnovni izrek o deljenju :: \(47 = 5 \cdot 9 + 2\)
 \(D(a, b) \cdot v(a, b) = a \cdot b\) :: največji skupni delitelj in najmanjši večkratnik :: \(D(12, 18) = 6\), \(v = \frac{216}{6} = 36\)
-Evklidov algoritem :: deli s ostankom, dokler ostanek ni 0 :: \(84 = 1 \cdot 60 + 24,\ 60 = 2 \cdot 24 + 12,\ 24 = 2 \cdot 12\): \(D = 12\)
+Evklidov algoritem :: deli z ostankom, dokler ostanek ni 0 :: \(84 = 1 \cdot 60 + 24,\ 60 = 2 \cdot 24 + 12,\ 24 = 2 \cdot 12\): \(D = 12\)
 ## Številski sestavi
 \((a_n \ldots a_0)_b = a_n b^n + \ldots + a_0\) :: zapis v osnovi \(b\) :: \((1011)_2 = 8 + 2 + 1 = 11\)
 deli z \(b\), beri ostanke od spodaj :: iz desetiškega v osnovo \(b\) :: \(13 = (1101)_2\)
@@ -162,7 +162,7 @@ kot premice z ravnino :: kot med premico in njeno projekcijo :: telesna diagonal
 \(P = 4\pi r^2,\ V = \frac{4\pi r^3}{3}\) :: krogla :: \(r = 3\): \(V = 36\pi\)
 \(D = a\sqrt3,\ d = a\sqrt2\) :: telesna, ploskovna diagonala kocke :: \(a = 2\): \(D = 2\sqrt3\)
 ## Vrtenine in Cavalieri
-vrtenje pravokotnika okoli stranice :: valj :: trikotnik okoli katete: stožec
+vrtenje pravokotnika okoli stranice :: valj :: pravokotni trikotnik okoli katete: stožec
 enaki preseki na vseh višinah :: Cavalierijevo pravilo: enaki prostornini :: poševna prizma: \(V = O v\)
 ! Pri piramidi in stožcu ne pozabi \(\frac13\).
 ! Višina \(v\) in stranica \(s\) stožca nista isto.
@@ -389,7 +389,7 @@ pomnoži z imenovalcem, preveri pogoj :: racionalna enačba :: \(\frac{2}{x - 1}
 \(\cos(x \pm y) = \cos x \cos y \mp \sin x \sin y\) :: kosinus vsote :: \(\cos 15^\circ = \frac{\sqrt6 + \sqrt2}{4}\)
 \(\sin 2x = 2\sin x\cos x,\ \cos 2x = \cos^2 x - \sin^2 x\) :: dvojni kot :: \(\sin x = \frac35\) (I. kv.): \(\sin 2x = \frac{24}{25}\)
 ## Grafi
-\(f(x) = a\sin(bx + c) + d\) :: amplituda \(|a|\), perioda \(\frac{2\pi}{b}\) :: \(2\sin 3x\): perioda \(\frac{2\pi}{3}\)
+\(f(x) = a\sin(bx + c) + d\) :: amplituda \(|a|\), perioda \(\frac{2\pi}{|b|}\) :: \(2\sin 3x\): perioda \(\frac{2\pi}{3}\)
 \(\tan x\): perioda \(\pi\) :: poli v \(\frac{\pi}{2} + k\pi\) :: \(\tan\frac{\pi}{4} = 1\)
 \(180^\circ = \pi\) :: stopinje v radiane :: \(60^\circ = \frac{\pi}{3}\)
 ## Enačbe
