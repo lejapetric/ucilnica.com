@@ -99,7 +99,7 @@
 
   async function zacni() {
     if (!$("tvojaPriprava")) return;
-    const u = await json("/api/jaz");
+    const u = await (window.piflarJaz ? window.piflarJaz() : json("/api/jaz?gost=1"));
     if (!u) return stevilke(); // gost: trije koraki in številke
     document.querySelector('[data-domov="gost"]').hidden = true;
     document.querySelector('[data-domov="prijavljen"]').hidden = false;

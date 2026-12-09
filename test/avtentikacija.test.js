@@ -20,7 +20,11 @@ const eposta = await import("../api/utils/eposta.js");
 const baza = [];
 const zSelect = (v) => ({ select: () => v, then: (ok, err) => Promise.resolve(v).then(ok, err) });
 Uporabnik.findOne = (q) =>
-  zSelect(baza.find((u) => (q.email ? u.email === q.email : u.potrditevHash === q.potrditevHash)) ?? null);
+  zSelect(
+    baza.find((u) =>
+      q.email ? u.email === q.email : q.ponastavitevHash ? u.ponastavitevHash === q.ponastavitevHash : u.potrditevHash === q.potrditevHash
+    ) ?? null
+  );
 Uporabnik.findById = (id) => zSelect(baza.find((u) => String(u._id) === String(id)) ?? null);
 Uporabnik.prototype.save = async function () {
   if (baza.includes(this)) return this;
@@ -297,4 +301,38 @@ test("napaka pri pošiljanju e-pošte ne podre registracije", async () => {
     console.error = napakePrej;
     delete process.env.RESEND_API_KEY;
   }
+});
+
+test("pozabljeno geslo: e-pošta s povezavo, novo geslo, stara prijava ne velja več", async () => {
+  const u = new Uporabnik({ ime: "Pozabljiva", email: "pozabi@primer.si", emailPotrjen: true });
+  await u.nastaviGeslo("Staro1234");
+  baza.push(u);
+  const stara = piskotekIz(await post("/prijava", { email: "pozabi@primer.si", geslo: "Staro1234" }));
+  assert.equal((await get("/jaz", stara)).status, 200);
+
+  // Odgovor je enak za neobstoječ e-naslov (ni mogoče ugotoviti, kdo ima račun)
+  const prej = eposta.zadnjaEposta;
+  const neznan = await post("/pozabljeno-geslo", { email: "nihce@primer.si" });
+  assert.equal(neznan.status, 200);
+  assert.equal(eposta.zadnjaEposta, prej, "za neobstoječ račun ni e-pošte");
+
+  const zahteva = await post("/pozabljeno-geslo", { email: "Pozabi@Primer.si" });
+  assert.equal(zahteva.status, 200);
+  assert.equal(eposta.zadnjaEposta.za, "pozabi@primer.si");
+  assert.match(eposta.zadnjaEposta.besedilo, /ponastavi-geslo\.html\?zeton=/);
+  const zeton = zetonIzEposte();
+
+  assert.equal((await post("/ponastavi-geslo", { zeton: "x".repeat(43), geslo: "Novo12345" })).status, 400);
+  const slabo = await post("/ponastavi-geslo", { zeton, geslo: "kratko" });
+  assert.equal(slabo.status, 400);
+  assert.equal((await slabo.json()).geslo, true);
+
+  const ok = await post("/ponastavi-geslo", { zeton, geslo: "Novo12345" });
+  assert.equal(ok.status, 200);
+  assert.ok(piskotekIz(ok), "po novem geslu je prijavljen");
+  assert.equal((await get("/jaz", stara)).status, 401, "stara prijava ne velja več");
+  assert.equal((await post("/prijava", { email: "pozabi@primer.si", geslo: "Staro1234" })).status, 401);
+  assert.equal((await post("/prijava", { email: "pozabi@primer.si", geslo: "Novo12345" })).status, 200);
+  // povezavo je mogoče uporabiti samo enkrat
+  assert.equal((await post("/ponastavi-geslo", { zeton, geslo: "Tretje12345" })).status, 400);
 });

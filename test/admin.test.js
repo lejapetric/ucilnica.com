@@ -108,6 +108,10 @@ test("blokiranje: odjavi z vseh naprav, prepreči prijavo, zapiše v dnevnik; od
   // star piškotek ne velja, nov (s pravo različico) tudi ne, ker je račun blokiran
   assert.equal((await fetch(url + "/api/jaz", { headers: { Cookie: stariPiskotek } })).status, 401);
   assert.equal((await zahteva("GET", "/jaz", ana)).status, 401);
+  // gost z ?gost=1: 200 in null (brez napake v konzoli)
+  const gost = await fetch(url + "/api/jaz?gost=1");
+  assert.equal(gost.status, 200);
+  assert.equal(await gost.json(), null);
   // prijava s pravim geslom: 403 z razlogom
   const prijava = await zahteva("POST", "/prijava", null, { email: "ana@primer.si", geslo: "Geslo1234" });
   assert.equal(prijava.status, 403);

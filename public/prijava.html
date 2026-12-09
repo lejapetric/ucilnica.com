@@ -51,6 +51,7 @@
                     <input name="geslo2" type="password" autocomplete="new-password" maxlength="200">
                   </label>
                 </div>
+                <p class="prijava-pozabljeno" data-prijava><a href="/ponastavi-geslo.html" id="pozabljeno">Pozabljeno geslo?</a></p>
                 <ul id="pravila" class="prijava-pravila" data-registracija hidden aria-live="polite">
                   <li data-pravilo="dolzina">Vsaj 8 znakov</li>
                   <li data-pravilo="velika">Vsaj 1 velika tiskana črka</li>
@@ -97,7 +98,7 @@
               </div>
               <div class="racun-tabla-tocka">
                 <span class="racun-tabla-ikona"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg></span>
-                <div><strong>Vse rešitve</strong>Nerešene pole in zadnja rešena pola so na voljo vsem. Z naročnino odkleneš vse rešitve.</div>
+                <div><strong>Vadbene pole</strong>Vse vadbene pole z rešitvami in postopki so brezplačne.</div>
               </div>
             </aside>
           </div>
@@ -130,12 +131,19 @@
           : "Nadaljuj s pripravo na maturo.";
         document.getElementById("potrdi").textContent = registracija ? "Registriraj se" : "Prijava";
         document.querySelectorAll("[data-registracija]").forEach((el) => (el.hidden = !registracija));
+        document.querySelectorAll("[data-prijava]").forEach((el) => (el.hidden = registracija));
         form.geslo.autocomplete = registracija ? "new-password" : "current-password";
         document.getElementById("preklopBesedilo").textContent = registracija ? "Že imaš račun?" : "Še nimaš računa?";
         document.getElementById("preklop").textContent = registracija ? "Prijavi se" : "Registriraj se";
         sporocilo.textContent = "";
         ponovno.hidden = true;
       }
+
+      // Pozabljeno geslo: e-naslov, ki je že vpisan, se prenese na stran za novo geslo
+      document.getElementById("pozabljeno").addEventListener("click", (e) => {
+        const email = form.email.value.trim();
+        if (email) e.currentTarget.href = `/ponastavi-geslo.html?email=${encodeURIComponent(email)}`;
+      });
 
       function preveriPravila() {
         for (const [ime, pogoj] of Object.entries(PRAVILA))

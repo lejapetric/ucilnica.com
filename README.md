@@ -14,7 +14,8 @@ Stran teče na <http://localhost:3000>. Nastavitve so v `.env` (glej `.env.examp
 `PORT`, `MONGODB_URI` (npr. brezplačni MongoDB Atlas), `JWT_SECRET` ter za e-pošto
 `RESEND_API_KEY` in `EPOSTA_POSILJATELJ` (brez ključa se povezava za potrditev izpiše v konzolo).
 Brez `MONGODB_URI` stran deluje, le prijava ni na voljo.
-Zaklep rešitev starejših pol je začasno izklopljen (vsi vidijo vse); vklopiš ga z `ZAKLEP=1` v `.env`.
+Naročnina je začasno izklopljena (ni strani Naročnina, plačil in zaklepa, vse vadbene pole so odklenjene);
+vklopiš jo z `NAROCNINA=1`, zaklep rešitev starejših pol pa poleg tega z `ZAKLEP=1` v `.env`.
 Admin stran (`/admin.html`: obiski, uporabniki, blokiranje) vidijo računi z e-naslovi v `ADMIN_EMAIL` (ločeni z vejico).
 
 `npm test` zažene teste (preverjanje odgovorov, pravila dostopa, prijava).

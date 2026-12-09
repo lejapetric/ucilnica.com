@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import Uporabnik from "../models/uporabnik.js";
 import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
-import { posljiPotrditev } from "../utils/eposta.js";
+import { posljiPotrditev, posljiPonastavitev } from "../utils/eposta.js";
 import { javniNaslov } from "../utils/seo.js";
 import { jeAdmin } from "../utils/admin.js";
 import { zabeleziDogodek } from "../utils/obiski.js";
@@ -148,6 +148,53 @@ const prijava = async (req, res) => {
   res.status(200).json(uporabnik);
 };
 
+// POST /api/pozabljeno-geslo  { email }  → e-pošta s povezavo za novo geslo (velja 1 uro).
+// Odgovor je vedno enak, da se ne da ugotoviti, kateri e-naslovi imajo račun.
+const PONASTAVITEV_VELJA_MS = 60 * 60 * 1000;
+const pozabljenoGeslo = async (req, res) => {
+  const { email } = req.body ?? {};
+  if (typeof email === "string" && email.length <= 254 && EMAIL.test(email.trim())) {
+    const uporabnik = await Uporabnik.findOne({ email: email.toLowerCase().trim() });
+    if (uporabnik && !uporabnik.blokiran) {
+      const zeton = crypto.randomBytes(32).toString("base64url");
+      uporabnik.ponastavitevHash = hash(zeton);
+      uporabnik.ponastavitevVelja = new Date(Date.now() + PONASTAVITEV_VELJA_MS);
+      await uporabnik.save();
+      const povezava = `${javniUrl(req)}/ponastavi-geslo.html?zeton=${zeton}`;
+      try {
+        await posljiPonastavitev(uporabnik, povezava);
+      } catch (err) {
+        console.error(`E-pošte za ponastavitev gesla (${uporabnik.email}) ni bilo mogoče poslati: ${err.message}`);
+      }
+    }
+  }
+  res.status(200).json({ message: "Če račun s tem e-naslovom obstaja, smo ti poslali povezavo za novo geslo." });
+};
+
+// POST /api/ponastavi-geslo  { zeton, geslo }  → nastavi novo geslo, odjavi vse naprave in prijavi.
+// Ker je povezava prišla na e-naslov, je s tem e-naslov tudi potrjen.
+const ponastaviGeslo = async (req, res) => {
+  const { zeton, geslo } = req.body ?? {};
+  if (typeof zeton !== "string" || zeton.length < 20 || zeton.length > 100)
+    return res.status(400).json({ message: "Povezava ni veljavna." });
+  const napaka = napakaGesla(geslo);
+  if (napaka) return res.status(400).json({ message: napaka, geslo: true });
+  const uporabnik = await Uporabnik.findOne({ ponastavitevHash: hash(zeton) }).select("+ponastavitevVelja +gesloHash");
+  if (!uporabnik || !(uporabnik.ponastavitevVelja > new Date()))
+    return res.status(400).json({ message: "Povezava ni veljavna ali je potekla. Zahtevaj novo." });
+  if (uporabnik.blokiran) return res.status(403).json({ message: BLOKIRAN, blokiran: true });
+  await uporabnik.nastaviGeslo(geslo);
+  uporabnik.ponastavitevHash = undefined;
+  uporabnik.ponastavitevVelja = undefined;
+  uporabnik.emailPotrjen = true;
+  uporabnik.potrditevHash = undefined;
+  uporabnik.potrditevVelja = undefined;
+  uporabnik.sejaVerzija = (uporabnik.sejaVerzija ?? 0) + 1;
+  await uporabnik.save();
+  nastaviPrijavo(res, uporabnik);
+  res.status(200).json(uporabnik);
+};
+
 // POST /api/odjava
 const odjava = (req, res) => {
   pobrisiPrijavo(res);
@@ -155,10 +202,15 @@ const odjava = (req, res) => {
 };
 
 // GET /api/jaz  (admin: true, če je uporabnik admin, da glava pokaže povezavo na admin stran)
+// GET /api/jaz?gost=1  gost dobi 200 in null namesto 401 (da brskalnik ne izpiše napake)
 const jaz = (req, res) => {
+  if (!req.uporabnik) {
+    if (req.query.gost === "1") return res.status(200).json(null);
+    return res.status(401).json({ message: "Za to se moraš prijaviti." });
+  }
   const u = req.uporabnik.toJSON();
   if (jeAdmin(req.uporabnik)) u.admin = true;
   res.status(200).json(u);
 };
 
-export default { registracija, potrdiEmail, ponovnoPotrditev, prijava, odjava, jaz };
+export default { registracija, potrdiEmail, ponovnoPotrditev, pozabljenoGeslo, ponastaviGeslo, prijava, odjava, jaz };

@@ -152,6 +152,7 @@
 
   // ---------------- zagon ----------------
   async function zagon() {
+    if (!(await window.piflarJaz?.())) return; // gost: nič ne merimo
     let res;
     try {
       res = await fetch(`/api/priprava/branje?predmet=${encodeURIComponent(predmet)}&slug=${encodeURIComponent(slug)}`);

@@ -13,6 +13,7 @@ import ctrlUstni from "../controllers/ustni.js";
 import ctrlPriprava from "../controllers/priprava.js";
 import ctrlAdmin from "../controllers/admin.js";
 import ctrlStevilke from "../controllers/stevilke.js";
+import ctrlPlonk from "../controllers/plonk.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
 import { zabeleziOgled } from "../utils/obiski.js";
@@ -28,6 +29,9 @@ const registracijaEmail = omejitev({ ime: "registracija-email", najvec: 10, okno
 const potrdiIp = omejitev({ ime: "potrdi-ip", najvec: 30, oknoMs: 15 * MIN });
 const ponovnoIp = omejitev({ ime: "ponovno-ip", najvec: 10, oknoMs: URA });
 const ponovnoEmail = omejitev({ ime: "ponovno-email", najvec: 3, oknoMs: URA, kljuc: poEmailu });
+const pozabljenoIp = omejitev({ ime: "pozabljeno-ip", najvec: 10, oknoMs: URA });
+const pozabljenoEmail = omejitev({ ime: "pozabljeno-email", najvec: 3, oknoMs: URA, kljuc: poEmailu });
+const ponastaviIp = omejitev({ ime: "ponastavi-ip", najvec: 30, oknoMs: 15 * MIN });
 const gesloUporabnik = omejitev({ ime: "geslo-uporabnik", najvec: 10, oknoMs: 15 * MIN, kljuc: poUporabniku });
 const obiskIp = omejitev({ ime: "obisk-ip", najvec: 300, oknoMs: 15 * MIN });
 const placilaUporabnik = omejitev({ ime: "placila-uporabnik", najvec: 20, oknoMs: URA, kljuc: poUporabniku });
@@ -47,8 +51,10 @@ router.post("/registracija", registracijaIp, registracijaEmail, zahtevajBazo, ct
 router.post("/potrdi-email", potrdiIp, zahtevajBazo, ctrlAvt.potrdiEmail);
 router.post("/potrdi-email/ponovno", ponovnoIp, ponovnoEmail, zahtevajBazo, ctrlAvt.ponovnoPotrditev);
 router.post("/prijava", prijavaIp, prijavaEmail, zahtevajBazo, ctrlAvt.prijava);
+router.post("/pozabljeno-geslo", pozabljenoIp, pozabljenoEmail, zahtevajBazo, ctrlAvt.pozabljenoGeslo);
+router.post("/ponastavi-geslo", ponastaviIp, zahtevajBazo, ctrlAvt.ponastaviGeslo);
 router.post("/odjava", ctrlAvt.odjava);
-router.get("/jaz", zahtevajPrijavo, ctrlAvt.jaz);
+router.get("/jaz", ctrlAvt.jaz); // gost: 401, z ?gost=1 pa 200 null
 router.patch("/jaz", zahtevajPrijavo, ctrlProfil.posodobi);
 router.post("/jaz/geslo", zahtevajPrijavo, gesloUporabnik, ctrlProfil.spremeniGeslo);
 router.delete("/jaz", zahtevajPrijavo, gesloUporabnik, ctrlProfil.izbrisi);
@@ -63,6 +69,7 @@ router.post("/placila/portal", zahtevajNarocnino, zahtevajBazo, zahtevajPrijavo,
 
 // SNOV
 router.get("/stevilke", ctrlStevilke.steviloVsebine);
+router.get("/plonk", ctrlPlonk.plonkSeznam);
 router.get("/snovi", ctrlSnovi.snoviList);
 router.get("/snovi/:slug", ctrlSnovi.snovReadOne);
 

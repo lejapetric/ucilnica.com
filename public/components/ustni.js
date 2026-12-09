@@ -142,6 +142,12 @@ function preberiGosta() {
 }
 
 async function naloziOcene() {
+  if (window.piflarJaz && !(await window.piflarJaz())) {
+    // gost: ocene so v brskalniku
+    prijavljen = false;
+    for (const [id, z] of Object.entries(preberiGosta())) ocene.set(id, z);
+    return;
+  }
   try {
     const zapisi = await api(`/api/ustni/napredek?${new URLSearchParams({ predmet })}`);
     prijavljen = true;

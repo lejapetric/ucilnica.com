@@ -7,6 +7,28 @@ const MOBILE_BREAKPOINT = 768;
 const HIDE_HEADER_AFTER = 80; // px
 const TEMA_KLJUC = "piflar-tema-izbira";
 
+// Prijavljen uporabnik ali null za gosta. Na strani se vpraša samo enkrat (glava, kvadratki,
+// naslovnica, napredek pri nalogah), gost pa ne dobi napake 401 v konzoli.
+let jazObljuba = null;
+function piflarJaz() {
+  jazObljuba ??= fetch("/api/jaz?gost=1")
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+  return jazObljuba;
+}
+window.piflarJaz = piflarJaz;
+
+// Množica obstoječih plonk listkov (/api/plonk), da strani ne ugibajo z zahtevami, ki vrnejo 404
+let plonkObljuba = null;
+function piflarPlonk() {
+  plonkObljuba ??= fetch("/api/plonk")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((s) => new Set(s))
+    .catch(() => new Set());
+  return plonkObljuba;
+}
+window.piflarPlonk = piflarPlonk;
+
 // ============================================================
 // 0. TEMA — začetno temo nastavi tema.js v <head> (pred izrisom). Privzeto velja
 //    nastavitev sistema; svetli ali temni način se izbere s stikalom v glavi
@@ -299,9 +321,8 @@ const ikona = (ime) =>
 async function initUporabnik() {
   const el = document.getElementById("uporabnik");
   if (!el) return;
-  const res = await fetch("/api/jaz").catch(() => null);
-  if (!res?.ok) return uskladiZUporabnikom(null); // gost: ostane povezava "Prijava"
-  const u = await res.json();
+  const u = await piflarJaz();
+  if (!u) return uskladiZUporabnikom(null); // gost: ostane povezava "Prijava"
   izrisiUporabnika(el, u);
   uskladiZUporabnikom(u);
   // Stran Uredi podatke ob shranjevanju osveži krogec v glavi, maturo in predmete
@@ -954,12 +975,8 @@ async function initPloscice() {
     stevilo(`/api/naloge/stevilo?predmet=${encodeURIComponent(predmet)}`),
     stevilo(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=uradna`),
     stevilo(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=vadbena`),
-    fetch(`${osnova}_plonk.html`, { method: "HEAD" })
-      .then((r) => r.ok)
-      .catch(() => false),
-    fetch("/api/jaz")
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null),
+    piflarPlonk().then((s) => s.has(`${osnova}_plonk.html`)),
+    piflarJaz(),
   ]);
   const naslov = glava.querySelector("h1")?.textContent.trim() ?? "";
   const tabla = document.documentElement.dataset.videz === "tabla";
