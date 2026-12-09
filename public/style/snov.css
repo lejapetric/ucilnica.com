@@ -4120,12 +4120,6 @@ details.matura-pola[open] .matura-pola-puscica {
 .zv-rezultati--besedilo > li { margin: 0 0 .4rem; line-height: 1.55; }
 .zv-rezultati--besedilo .tabela-wrap { margin-top: .35rem; }
 
-/* video razlaga rešitve maturitetne naloge */
-.video-resitve { padding: 0; margin: 8px 0 14px; }
-@media print {
-    .video-resitve { display: none !important; }
-}
-
 /* ============================================================
    REŠITVE DELOVNEGA ZVEZKA (/views/<predmet>/zvezek/)
    ============================================================ */

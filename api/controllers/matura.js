@@ -17,9 +17,8 @@ const polePoId = new Map(matura.map((p) => [p.id, p]));
 // Naloga lahko spada v več poglavij: "poglavje": "funkcije" ali ["funkcije", "diferencialni_racun"]
 const poglavjaNaloge = (naloga) => [naloga.poglavje ?? []].flat();
 
-// Video razlaga rešitve (naloga.video) je del rešitve: brez dostopa je ne pošljemo
-function prikazNaloge({ razlaga, rezultat, video, ...naloga }, odklenjena) {
-  return odklenjena ? { ...naloga, razlaga, rezultat, ...(video ? { video } : {}) } : naloga;
+function prikazNaloge({ razlaga, rezultat, ...naloga }, odklenjena) {
+  return odklenjena ? { ...naloga, razlaga, rezultat } : naloga;
 }
 
 function prikazPole(pola, uporabnik, zNalogami) {
