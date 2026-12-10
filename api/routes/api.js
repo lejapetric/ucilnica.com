@@ -16,7 +16,7 @@ import ctrlStevilke from "../controllers/stevilke.js";
 import ctrlPlonk from "../controllers/plonk.js";
 import { naloziUporabnika, zahtevajPrijavo, zahtevajBazo, zahtevajAdmina } from "../middleware/uporabnik.js";
 import { omejitev, poEmailu, poUporabniku } from "../middleware/varnost.js";
-import { zabeleziOgled } from "../utils/obiski.js";
+import { zabeleziOgled, zabeleziCas } from "../utils/obiski.js";
 
 // Omejitve poskusov: ugibanje gesel, množično ustvarjanje računov in pošiljanje e-pošte.
 // Na IP so meje višje, ker si cel razred na šoli lahko deli en IP naslov.
@@ -33,6 +33,8 @@ const pozabljenoIp = omejitev({ ime: "pozabljeno-ip", najvec: 10, oknoMs: URA })
 const pozabljenoEmail = omejitev({ ime: "pozabljeno-email", najvec: 3, oknoMs: URA, kljuc: poEmailu });
 const ponastaviIp = omejitev({ ime: "ponastavi-ip", najvec: 30, oknoMs: 15 * MIN });
 const gesloUporabnik = omejitev({ ime: "geslo-uporabnik", najvec: 10, oknoMs: 15 * MIN, kljuc: poUporabniku });
+// čas na strani: vsak odprt zavihek enkrat na minuto, cel razred si lahko deli IP
+const casIp = omejitev({ ime: "cas-ip", najvec: 3000, oknoMs: 15 * MIN });
 const obiskIp = omejitev({ ime: "obisk-ip", najvec: 300, oknoMs: 15 * MIN });
 const placilaUporabnik = omejitev({ ime: "placila-uporabnik", najvec: 20, oknoMs: URA, kljuc: poUporabniku });
 
@@ -43,6 +45,11 @@ router.use(naloziUporabnika);
 // OBISK: brskalnik sporoči, da je stran prikazana (šteje samo prave obiskovalce, ne robotov)
 router.post("/obisk", obiskIp, (req, res) => {
   zabeleziOgled(req, req.body ?? {});
+  res.status(204).end();
+});
+// ČAS NA STRANI: brskalnik sporoči, koliko sekund je bil obiskovalec aktiven
+router.post("/obisk/cas", casIp, (req, res) => {
+  zabeleziCas(req, req.body ?? {});
   res.status(204).end();
 });
 

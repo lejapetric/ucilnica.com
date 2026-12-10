@@ -22,7 +22,7 @@ const CASOVNI_PAS = "Europe/Ljubljana";
 // Podatki, ki jih admin vidi v seznamu in podrobnostih (brez gesla, žetonov in slike)
 const POLJA =
   "ime priimek email emailPotrjen starost tipSole letnik letoMature ravenMatematike sola " +
-  "paket paketVelja blokiran blokiranRazlog blokiranOb zadnjiObisk createdAt updatedAt";
+  "paket paketVelja blokiran blokiranRazlog blokiranOb zadnjiObisk casNaStrani createdAt updatedAt";
 
 const SKRITO = [
   "gesloHash",
@@ -102,6 +102,7 @@ const statistika = async (req, res) => {
     novi7,
     novi30,
     paketi,
+    casVesCas,
   ] = await Promise.all([
     Obisk.aggregate([
       { $match: { dan: { $gte: dnevi[0] } } },
@@ -116,6 +117,9 @@ const statistika = async (req, res) => {
           ogledi: { $sum: { $cond: [{ $ne: ["$clovek", false] }, "$ogledi", 0] } },
           roboti: { $sum: { $cond: [{ $eq: ["$clovek", false] }, 1, 0] } },
           zahteve: { $sum: { $ifNull: ["$zahteve", 0] } },
+          // čas na strani v sekundah: vsi obiskovalci in samo prijavljeni
+          cas: { $sum: { $ifNull: ["$cas", 0] } },
+          casPrijavljeni: { $sum: { $cond: [{ $ifNull: ["$uporabnik", false] }, { $ifNull: ["$cas", 0] }, 0] } },
         },
       },
     ]),
@@ -141,6 +145,18 @@ const statistika = async (req, res) => {
       },
       { $group: { _id: "$paket", n: { $sum: 1 } } },
     ]),
+    // ves izmerjeni čas na strani (zapisi obiskov se hranijo 400 dni)
+    Obisk.aggregate([
+      { $match: { cas: { $gt: 0 } } },
+      {
+        $group: {
+          _id: null,
+          cas: { $sum: "$cas" },
+          casPrijavljeni: { $sum: { $cond: [{ $ifNull: ["$uporabnik", false] }, "$cas", 0] } },
+          od: { $min: "$dan" },
+        },
+      },
+    ]),
   ]);
 
   const obiski = new Map(obiskiPoDnevih.map((o) => [o._id, o]));
@@ -152,6 +168,8 @@ const statistika = async (req, res) => {
     ogledi: obiski.get(d)?.ogledi ?? 0,
     roboti: obiski.get(d)?.roboti ?? 0,
     zahteve: obiski.get(d)?.zahteve ?? 0,
+    cas: obiski.get(d)?.cas ?? 0,
+    casPrijavljeni: obiski.get(d)?.casPrijavljeni ?? 0,
     registracije: registracije.get(d) ?? 0,
   }));
   const zadnjih7 = poDnevih.slice(-7);
@@ -159,8 +177,17 @@ const statistika = async (req, res) => {
   const placljivi = Object.fromEntries(paketi.map((p) => [p._id, p.n]));
 
   res.status(200).json({
-    danes: poDnevih.at(-1) ?? { dan: danes, obiskovalci: 0, prijavljeni: 0, ogledi: 0, roboti: 0, zahteve: 0, registracije: 0 },
-    zadnjih7: { obiskovalci: vsota(zadnjih7, "obiskovalci"), ogledi: vsota(zadnjih7, "ogledi") },
+    danes: poDnevih.at(-1) ?? { dan: danes, obiskovalci: 0, prijavljeni: 0, ogledi: 0, roboti: 0, zahteve: 0, cas: 0, casPrijavljeni: 0, registracije: 0 },
+    zadnjih7: { obiskovalci: vsota(zadnjih7, "obiskovalci"), ogledi: vsota(zadnjih7, "ogledi"), cas: vsota(zadnjih7, "cas") },
+    // čas na strani v sekundah
+    cas: {
+      danes: poDnevih.at(-1)?.cas ?? 0,
+      zadnjih7: vsota(zadnjih7, "cas"),
+      zadnjih30: vsota(poDnevih, "cas"),
+      skupaj: casVesCas[0]?.cas ?? 0,
+      skupajPrijavljeni: casVesCas[0]?.casPrijavljeni ?? 0,
+      od: casVesCas[0]?.od ?? null,
+    },
     uporabniki: {
       skupaj,
       potrjeni: skupaj - nepotrjeni,
@@ -178,7 +205,7 @@ const statistika = async (req, res) => {
   });
 };
 
-// GET /api/admin/uporabniki?q=&filter=vsi|aktivni|blokirani|nepotrjeni|placljivi&razvrsti=novi|aktivni|ime&stran=1
+// GET /api/admin/uporabniki?q=&filter=vsi|aktivni|blokirani|nepotrjeni|placljivi&razvrsti=novi|aktivni|ime|cas&stran=1
 const FILTRI = {
   vsi: () => ({}),
   aktivni: () => ({ zadnjiObisk: { $gte: new Date(Date.now() - 30 * DAN_MS) } }),
@@ -190,6 +217,7 @@ const RAZVRSTI = {
   novi: { createdAt: -1 },
   aktivni: { zadnjiObisk: -1, createdAt: -1 },
   ime: { priimek: 1, ime: 1 },
+  cas: { casNaStrani: -1, zadnjiObisk: -1 },
 };
 
 const seznam = async (req, res) => {
@@ -197,6 +225,7 @@ const seznam = async (req, res) => {
   const filter = FILTRI[String(req.query.filter)] ?? FILTRI.vsi;
   const razvrsti = RAZVRSTI[String(req.query.razvrsti)] ?? RAZVRSTI.novi;
   const stran = Math.max(1, Math.min(10_000, Number.parseInt(req.query.stran, 10) || 1));
+  await izprazniObiske(); // da je čas na strani svež
 
   const pogoj = filter();
   if (q) {
@@ -231,6 +260,7 @@ const seznam = async (req, res) => {
 const podrobnosti = async (req, res) => {
   const id = String(req.params.id);
   if (!ID.test(id)) return res.status(404).json({ message: "Uporabnik ne obstaja." });
+  await izprazniObiske(); // da je čas na strani svež
   const u = await Uporabnik.findById(id)
     .select(POLJA + " stripeKupec")
     .lean();
@@ -242,7 +272,15 @@ const podrobnosti = async (req, res) => {
     Ustni.countDocuments({ uporabnik: oid }),
     Obisk.aggregate([
       { $match: { uporabnik: oid, dan: { $gte: zadnjiDnevi(30)[0] } } },
-      { $group: { _id: null, dni: { $sum: 1 }, ogledi: { $sum: "$ogledi" } } },
+      {
+        $group: {
+          _id: null,
+          dni: { $sum: 1 },
+          ogledi: { $sum: "$ogledi" },
+          cas: { $sum: { $ifNull: ["$cas", 0] } },
+          casDanes: { $sum: { $cond: [{ $eq: ["$dan", dan()] }, { $ifNull: ["$cas", 0] }, 0] } },
+        },
+      },
     ]),
     AdminDnevnik.find({ uporabnik: oid }).sort({ cas: -1 }).limit(20).lean(),
     Ogled.find({ uporabnik: oid, dogodek: { $in: ["prijava", "registracija"] } })
@@ -261,6 +299,10 @@ const podrobnosti = async (req, res) => {
       ustni,
       dniObiska30: obiski[0]?.dni ?? 0,
       ogledi30: obiski[0]?.ogledi ?? 0,
+      // čas na strani v sekundah
+      casDanes: obiski[0]?.casDanes ?? 0,
+      cas30: obiski[0]?.cas ?? 0,
+      casSkupaj: u.casNaStrani ?? 0,
     },
     dnevnik,
     prijave,

@@ -196,7 +196,10 @@ test("izbris zahteva e-naslov za potrditev in pobriše vse podatke", async () =>
 
 test("statistika: obiski po dnevih in števila uporabnikov", async () => {
   const danes = obiski.dan();
-  Obisk.aggregate = async () => [{ _id: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40, roboti: 30, zahteve: 90 }];
+  Obisk.aggregate = async (cevovod) =>
+    cevovod[0].$match.cas
+      ? [{ _id: null, cas: 90_000, casPrijavljeni: 60_000, od: "2026-12-10" }]
+      : [{ _id: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40, roboti: 30, zahteve: 90, cas: 3600, casPrijavljeni: 1200 }];
   Obisk.bulkWrite = async () => {};
   const stari = { aggregate: Uporabnik.aggregate, countDocuments: Uporabnik.countDocuments };
   let klic = 0;
@@ -209,8 +212,19 @@ test("statistika: obiski po dnevih in števila uporabnikov", async () => {
     const s = await res.json();
     assert.equal(s.poDnevih.length, 30);
     assert.equal(s.poDnevih.at(-1).dan, danes);
-    assert.deepEqual(s.danes, { dan: danes, obiskovalci: 12, prijavljeni: 3, ogledi: 40, roboti: 30, zahteve: 90, registracije: 2 });
+    assert.deepEqual(s.danes, {
+      dan: danes,
+      obiskovalci: 12,
+      prijavljeni: 3,
+      ogledi: 40,
+      roboti: 30,
+      zahteve: 90,
+      cas: 3600,
+      casPrijavljeni: 1200,
+      registracije: 2,
+    });
     assert.equal(s.zadnjih7.obiskovalci, 12);
+    assert.deepEqual(s.cas, { danes: 3600, zadnjih7: 3600, zadnjih30: 3600, skupaj: 90_000, skupajPrijavljeni: 60_000, od: "2026-12-10" });
     assert.deepEqual(s.uporabniki, {
       skupaj: 100,
       potrjeni: 93,
@@ -323,6 +337,52 @@ test("štetje obiskov: zahteve strani (tudi roboti) in pravi ogledi iz brskalnik
   assert.equal(String(zadnji[0].updateOne.filter._id), String(ana._id));
   assert.equal(obiski.cakajociObiski().length, 0);
   assert.equal(obiski.cakajociOgledi().length, 0);
+});
+
+test("čas na strani: brskalnik sporoča aktivne sekunde, šteje se največ, kolikor je minilo", async () => {
+  obiski.pocistiObiske();
+  const brskalnik = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+  const cas = (telo, dodatno = {}) =>
+    fetch(url + "/api/obisk/cas", {
+      method: "POST",
+      headers: { "User-Agent": brskalnik, "Content-Type": "application/json", ...dodatno },
+      body: JSON.stringify(telo),
+    });
+  assert.equal((await cas({ sekunde: 60 }, { Cookie: piskotek(ana) })).status, 204);
+  await cas({ sekunde: 60 }, { Cookie: piskotek(ana) }); // drug zavihek takoj za tem: skoraj nič ni minilo
+  await cas({ sekunde: 100_000 }); // gost, ponarejeno: največ 2 minuti
+  await cas({ sekunde: "x" });
+  await cas({ sekunde: -5 });
+  await cas({ sekunde: 30 }, { "User-Agent": "Googlebot/2.1 (+http://www.google.com/bot.html)" });
+
+  const z = obiski.cakajociObiski();
+  const prijavljen = z.find((o) => o.obiskovalec.startsWith("u:"));
+  assert.ok(prijavljen.cas >= 60 && prijavljen.cas <= 66, `prijavljen: ${prijavljen.cas}`);
+  assert.equal(prijavljen.clovek, true);
+  const gost = z.find((o) => o.obiskovalec.startsWith("g:"));
+  assert.equal(gost.cas, 120);
+  assert.equal(z.length, 2, "robot se ne šteje");
+
+  // po 30 sekundah se šteje 30 (+ rezerva), ne 60
+  const zdaj = new Date(Date.now() + 30_000);
+  const req = { get: (h) => ({ "user-agent": brskalnik })[h], ip: "127.0.0.1", headers: { cookie: piskotek(ana) } };
+  const dodano = obiski.zabeleziCas(req, { sekunde: 60 }, zdaj);
+  assert.ok(dodano >= 30 && dodano <= 36, `dodano: ${dodano}`);
+
+  const zapisano = [];
+  Obisk.bulkWrite = async (ops) => void zapisano.push(...ops);
+  const uporabniki = [];
+  const stari = Uporabnik.bulkWrite;
+  Uporabnik.bulkWrite = async (ops) => void uporabniki.push(...ops);
+  try {
+    await obiski.izprazniObiske();
+  } finally {
+    Uporabnik.bulkWrite = stari;
+  }
+  assert.equal(zapisano.find((o) => o.updateOne.filter.obiskovalec.startsWith("g:")).updateOne.update.$inc.cas, 120);
+  assert.equal(uporabniki.length, 1);
+  assert.equal(String(uporabniki[0].updateOne.filter._id), String(ana._id));
+  assert.ok(uporabniki[0].updateOne.update.$inc.casNaStrani >= 90);
 });
 
 test("prijava se zapiše v dnevnik obiskov z napravo", async () => {

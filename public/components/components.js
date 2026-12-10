@@ -1344,10 +1344,63 @@ function sporociObisk() {
 }
 
 // ============================================================
+// ČAS NA STRANI: koliko časa je obiskovalec res na strani (za admin stran).
+// Šteje se samo, ko je zavihek viden in je obiskovalec v zadnjih 5 minutah premaknil miško,
+// pritisnil tipko ali se pomaknil po strani (stran, odprta čez noč, se ne šteje).
+// Nabran čas se pošlje vsako minuto in ob zaprtju ali skritju zavihka (samo število sekund).
+// ============================================================
+function merjenjeCasa() {
+  if (navigator.webdriver) return;
+  const NEDEJAVEN_MS = 5 * 60 * 1000;
+  const TIK_MS = 5000;
+  let dejavnost = Date.now();
+  let tik = Date.now();
+  let vidna = document.visibilityState === "visible";
+  let nabrano = 0; // ms
+
+  const zabelezi = () => {
+    const zdaj = Date.now();
+    // med dvema tikoma največ 2 tika (spanje računalnika ali zamrznjen zavihek se ne šteje)
+    if (vidna && zdaj - dejavnost < NEDEJAVEN_MS) nabrano += Math.min(zdaj - tik, 2 * TIK_MS);
+    tik = zdaj;
+  };
+  const poslji = () => {
+    zabelezi();
+    const sekunde = Math.round(nabrano / 1000);
+    if (sekunde < 1) return;
+    nabrano -= sekunde * 1000;
+    const telo = JSON.stringify({ sekunde });
+    const blob = new Blob([telo], { type: "application/json" });
+    if (!navigator.sendBeacon?.("/api/obisk/cas", blob))
+      fetch("/api/obisk/cas", { method: "POST", headers: { "Content-Type": "application/json" }, body: telo, keepalive: true }).catch(() => {});
+  };
+
+  const aktiven = () => {
+    dejavnost = Date.now();
+  };
+  for (const dogodek of ["pointerdown", "pointermove", "keydown", "scroll", "wheel", "touchstart"])
+    addEventListener(dogodek, aktiven, { passive: true, capture: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      tik = Date.now();
+      dejavnost = Date.now();
+      vidna = true;
+    } else {
+      poslji(); // šteje še čas do skritja
+      vidna = false;
+    }
+  });
+  addEventListener("pagehide", poslji);
+  setInterval(zabelezi, TIK_MS);
+  setInterval(poslji, 60 * 1000);
+}
+
+// ============================================================
 // ZAGON
 // ============================================================
 async function init() {
   sporociObisk();
+  merjenjeCasa();
   const kazalo = pripraviKazaloStrani();
   loadMathJax();
   initPosterji();
