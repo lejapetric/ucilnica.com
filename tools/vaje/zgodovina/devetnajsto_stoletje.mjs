@@ -8,7 +8,7 @@ export default function ({ serija, pojmi, vprasanja }) {
       ["je bila marčna revolucija in program Zedinjena Slovenija", 1848], ["je bilo v Avstriji odpravljeno podložništvo", 1848], ["je bila zgrajena južna železnica do Ljubljane", 1849], ["je bila združena Italija (razglasitev kraljevine)", 1861],
       ["se je začela ameriška državljanska vojna", 1861], ["je bila sklenjena avstro-ogrska poravnava", 1867], ["je bil prvi slovenski tabor (Ljutomer)", 1868], ["je bila združena Nemčija", 1871],
       ["je bil berlinski kongres", 1878], ["je bila ustanovljena Slovenska matica", 1864], ["sta Marx in Engels objavila Komunistični manifest", 1848], ["je bila ustanovljena Jugoslovanska socialnodemokratska stranka", 1896],
-      ["je bila bitka pri Waterlooju", 1815], ["je bila v ZDA odpravljena sužnost (13. amandma)", 1865],
+      ["je bila bitka pri Waterlooju", 1815], ["je bilo v ZDA odpravljeno suženjstvo (13. amandma)", 1865],
     ],
     osebe: [["Napoleon Bonaparte", "je ustanovil Ilirske province"], ["Valentin Vodnik", "je urejal prve slovenske časopise (Lublanske novice)"], ["France Prešeren", "je napisal Zdravljico"], ["Janez Bleiweis", "je urejal Kmetijske in rokodelske novice"], ["Klemens von Metternich", "je bil avstrijski kancler in zagovornik restavracije"], ["Otto von Bismarck", "je združil Nemčijo"], ["Giuseppe Garibaldi", "je vodil boj za združitev Italije"], ["Abraham Lincoln", "je vodil ZDA v državljanski vojni"], ["James Watt", "je izboljšal parni stroj"], ["Karl Marx", "je napisal Kapital"], ["Matija Majar Ziljski", "je prvi zahteval Zedinjeno Slovenijo"], ["Franc Jožef I.", "je bil avstrijski cesar med letoma 1848 in 1916"]],
   });

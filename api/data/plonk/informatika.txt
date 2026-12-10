@@ -32,7 +32,7 @@ odprtokodna / lastniška :: licence :: Linux / macOS
 LAN, WAN, internet :: velikost :: šolsko omrežje: LAN
 topologije :: zvezda, vodilo, obroč :: stikalo v zvezdi
 ## Naslovi in protokoli
-IP naslov, MAC naslov :: logični / fizični :: 192.168.1.10
+IP-naslov, MAC-naslov :: logični / fizični :: 192.168.1.10
 TCP/IP plasti :: aplikacijska, transportna, omrežna, povezavna :: HTTP, TCP, IP, Ethernet
 DNS :: ime → IP :: www.piflar.si → IP
 ## Varnost
@@ -93,7 +93,7 @@ ekspertni sistem, odločitveno drevo :: odločanje :: DEX
 def, return :: funkcije :: def kvadrat(x): return x * x
 seznami, nizi :: indeksi od 0 :: s[0], s[-1], len(s)
 ## Diagram E-R
-entiteta, atribut, relacija :: 1 : 1, 1 : N, M : N :: dijak–predmet: M : N
+entiteta, atribut, razmerje :: 1 : 1, 1 : N, M : N :: dijak–predmet: M : N
 ## Funkcije v preglednicah
 =SUM, =AVERAGE, =IF, =VLOOKUP, =COUNTIF :: pogoste :: =IF(B2>=2;"pozitivno";"negativno")
 ## Odločitveno drevo

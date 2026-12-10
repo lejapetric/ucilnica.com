@@ -71,7 +71,7 @@ export default function ({ z, slug, serija }) {
   const povedi = [
     ["Ljubljana je glavno mesto Slovenije.", true, "Poved je trditev, ki je pravilna."],
     ["Število 15 je praštevilo.", true, "Je trditev (nepravilna, ker je 15 = 3 · 5), torej je izjava."],
-    ["Zapri vrata!", false, "Ukaz ni ne pravilen ne nepraviln, zato ni izjava."],
+    ["Zapri vrata!", false, "Ukaz ni ne pravilen ne nepravilen, zato ni izjava."],
     ["Ali je danes ponedeljek?", false, "Vprašanje ni izjava, ker mu ne moremo pripisati logične vrednosti."],
     ["\\(x + 3 = 7\\)", false, "To je izjavna forma: vrednost je odvisna od \\(x\\), zato sama zase ni izjava."],
     ["\\(2 + 3 = 7\\)", true, "Je trditev (nepravilna), torej je izjava."],

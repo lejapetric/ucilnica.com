@@ -100,7 +100,7 @@ topnost plinov :: pada s temperaturo :: topla gazirana pijača hitro izgubi CO�
 \(c = \frac{n}{V}\) :: množinska koncentracija (mol/l) :: 0,2 mol v 0,5 l: 0,4 M
 \(\gamma = \frac{m}{V}\) :: masna koncentracija (g/l) :: \(\gamma = cM\)
 \(c = \frac{w \rho}{M}\) :: pretvarjanje :: 36 % HCl, \(\rho = 1{,}18\) g/ml: \(c = 11{,}6\) M
-\(c_1 V_1 = c_2 V_2\) :: redčenje :: 100 ml 2 M v 400 ml: 0,5 M
+\(c_1 V_1 = c_2 V_2\) :: redčenje :: 100 ml 2 M razredčimo na 400 ml: 0,5 M
 ## Hidratacija
 ioni obdani z vodo :: raztapljanje ionskih snovi :: Na⁺(aq), Cl⁻(aq)
 \(\Delta H_{raz} = \Delta H_{mreže} + \Delta H_{hidr}\) :: toplota raztapljanja :: NH₄NO₃ ohlaja
@@ -232,7 +232,7 @@ poimenovanje :: najdaljša veriga, najnižji lokanti :: 2-metilbutan
 strukturna :: enaka formula, druga veriga ali položaj :: butan in 2-metilpropan
 cis/trans (geometrijska) :: okoli dvojne vezi :: cis-but-2-en
 optična :: kiralni C s štirimi različnimi skupinami :: mlečna kislina
-! Lokante izberi tako, da je vsota najmanjša.
+! Lokante izberi tako, da je ob prvi razliki lokant čim manjši.
 
 === organske_reakcije
 ## Cepitev vezi
@@ -267,8 +267,8 @@ popolno gorenje → CO₂ + H₂O :: nepopolno → CO, saje :: CH₄ + 2 O₂ �
 R–X :: halogen na ogljiku :: CH₃Cl klorometan
 polarna vez C–X :: C je delno pozitiven :: napad nukleofila
 ## Reakcije
-nukleofilna substitucija :: X zamenja OH⁻ :: CH₃Br + OH⁻ → CH₃OH + Br⁻
-eliminacija :: z bazo v alkoholu nastane alken :: 2-brombutan → but-2-en
+nukleofilna substitucija :: OH⁻ zamenja X :: CH₃Br + OH⁻ → CH₃OH + Br⁻
+eliminacija :: z bazo v alkoholu nastane alken :: 2-bromobutan → but-2-en
 ## Okolje
 freoni (CFC) :: tanjšajo ozonski plašč :: prepovedani
 topila, PVC, teflon :: uporaba :: kloroform

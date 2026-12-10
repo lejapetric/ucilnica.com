@@ -828,7 +828,7 @@ for c in sorted(set(s)):
             <h4>Kopiranje in absolutni naslovi</h4>
             <p>Pred kopiranjem formule vprašaj: kateri del se mora premikati in kateri ostati? Celico s stalnim podatkom (stopnja DDV v E2, popust v B1) zakleni z <code class="k">$E$2</code>; obseg, ki je za vse vrstice isti, tudi: <code class="k">=COUNTIF($C$4:$H$9;5)</code>. Pri kopiranju v desno se spreminjajo stolpci, navzdol vrstice; <code class="k">$C4</code> zaklene le stolpec, <code class="k">C$4</code> le vrstico.</p>
             <h4>Formule, ki se sklicujejo na druge celice s formulo</h4>
-            <p>Ko formulo z relativnim naslovom kopiramo navzgor ali navzdol, se sklic premika skupaj z njo. Primer: v B6 je <code class="k">=IF(A6&gt;10;A6;A6+B7)</code> in v A6 je 1. Kopija v B5 je <code class="k">=IF(A5&gt;10;A5;A5+B6)</code>. Ker so A2 do A5 tudi 1, dobimo od spodaj navzgor: B6 = 1 + B7 (prazna = 0) = 1, B5 = 1 + 1 = 2, …, B2 = 5. Pri takih nalogah računaj od celice, ki ne odvisi od nobene druge, proti iskani.</p>
+            <p>Ko formulo z relativnim naslovom kopiramo navzgor ali navzdol, se sklic premika skupaj z njo. Primer: v B6 je <code class="k">=IF(A6&gt;10;A6;A6+B7)</code> in v A6 je 1. Kopija v B5 je <code class="k">=IF(A5&gt;10;A5;A5+B6)</code>. Ker so A2 do A5 tudi 1, dobimo od spodaj navzgor: B6 = 1 + B7 (prazna = 0) = 1, B5 = 1 + 1 = 2, …, B2 = 5. Pri takih nalogah računaj od celice, ki ni odvisna od nobene druge, proti iskani.</p>
                       <h4>Datum in čas <span class="badge-vr">Razširitev</span></h4>
             <p>Preglednica hrani datum kot <strong>zaporedno število dni</strong> (v Excelu je 1. 1. 1900 dan 1), čas pa kot <strong>del dneva</strong> (12:00 je 0,5). Zato lahko z datumi računamo: <code class="k">=B2-A2</code> da število dni med datumoma, <code class="k">=A2+30</code> datum čez 30 dni. Razlika časov <code class="k">=B2-A2</code> da del dneva; v ure jo pretvorimo z množenjem s 24.</p>
             <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Funkcija</th><th>Vrne</th></tr></thead><tbody>
@@ -965,13 +965,13 @@ for c in sorted(set(s)):
           </div>
           <div class="info-card">
             <ul>
-              <li>Pri iskanju največjega elementa začneš s 0 namesto s prvim elementom (napačno pri samih negativnih številih).</li>
+              <li>Pri iskanju največjega elementa začneš z 0 namesto s prvim elementom (napačno pri samih negativnih številih).</li>
               <li>Pozabiš, da <code class="k">range(a, b)</code> ne vključi števila b.</li>
               <li>Pri sledenju zanki preveriš pogoj po izvedbi telesa namesto pred njo.</li>
               <li>Za primarni ključ izbereš ime, ISBN ali drugo neenolično polje.</li>
               <li>Telefonsko številko shraniš kot število (izgubi se vodilna ničla).</li>
               <li>Pri kopiranju formule ne zakleneš celice s stalno vrednostjo ($).</li>
-              <li>Pri odločitvenem modelu pri ceni višji ceni daš višjo oceno ali uteži ne seštejejo v 100 %.</li>
+              <li>Pri odločitvenem modelu višji ceni daš višjo oceno ali uteži ne seštejejo v 100 %.</li>
             </ul>
           </div>
         </section>

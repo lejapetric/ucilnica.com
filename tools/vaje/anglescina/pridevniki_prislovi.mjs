@@ -25,7 +25,7 @@ export default function ({ serija }) {
     ["She speaks English very ___ (good).", "well", ["good", "goodly", "better"], "Prislov od good je well.", 1],
     ["The soup smells ___ (delicious).", "delicious", ["deliciously", "more deliciously", "delicious-ly"], "Za glagoli zaznavanja (smell, taste, look, sound) stoji pridevnik.", 1],
     ["Please drive ___ (careful). The roads are icy.", "carefully", ["careful", "carefuly", "care"], "Glagol drive opisuje prislov: careful → carefully.", 1],
-    ["You look ___ (tired). Did you sleep at all?", "tired", ["tiredly", "tiring", "tire"], "look = izgledati, sledi pridevnik."],
+    ["You look ___ (tired). Did you sleep at all?", "tired", ["tiredly", "tiring", "tire"], "look = biti videti (izgledati), sledi pridevnik."],
     ["He works very ___ (hard) – he's always the last to leave.", "hard", ["hardly", "hardy", "harder than"], "hard je tudi prislov; hardly pomeni komaj.", 3],
     ["I can ___ hear you. Can you speak up?", "hardly", ["hard", "hardy", "harder"], "hardly = komaj.", 3],
     ["Have you seen any good films ___?", "lately", ["late", "later", "latest"], "lately = v zadnjem času; late = pozno.", 3],
