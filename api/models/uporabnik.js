@@ -31,6 +31,8 @@ const uporabnikSchema = new mongoose.Schema(
     blokiranOb: Date,
     // Zadnji obisk strani (na ~10 minut natančno), za število aktivnih uporabnikov na admin strani
     zadnjiObisk: { type: Date, index: true },
+    // Skupni aktivni čas na strani v sekundah (od začetka merjenja), za admin stran
+    casNaStrani: { type: Number, default: 0 },
 
     // Profil
     slika: { type: String, maxlength: 120_000 }, // data:image/jpeg;base64,… (pomanjšana v brskalniku)
@@ -71,6 +73,7 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.blokiranRazlog;
         delete ret.blokiranOb;
         delete ret.zadnjiObisk;
+        delete ret.casNaStrani;
         delete ret.__v;
         return ret;
       },

@@ -26,6 +26,9 @@ const CASOVNI_PAS = "Europe/Ljubljana";
 const IZPRAZNI_MS = 60 * 1000;
 const NAJVEC_V_POMNILNIKU = 50_000;
 const NAJVEC_OGLEDOV = 20_000;
+// Čas na strani: brskalnik sporoča aktivni čas (stran je vidna, obiskovalec ni nedejaven) vsako minuto
+const NAJVEC_SEKUND = 120; // eno sporočilo šteje največ 2 minuti
+const REZERVA_S = 5; // zamuda omrežja med dvema sporočiloma
 
 // "2026-12-01" po slovenskem času (dan se začne ob polnoči v Sloveniji, ne v UTC)
 const oblikaDneva = new Intl.DateTimeFormat("sv-SE", { timeZone: CASOVNI_PAS, year: "numeric", month: "2-digit", day: "2-digit" });
@@ -124,8 +127,11 @@ export function virObiska(vir, gostitelj) {
 // ------------------------------------------------------------
 // Zbiranje v pomnilniku
 // ------------------------------------------------------------
-// dan|obiskovalec → { dan, obiskovalec, uporabnik, ogledi, zahteve, clovek, zadnji }
+// dan|obiskovalec → { dan, obiskovalec, uporabnik, ogledi, zahteve, cas, clovek, zadnji }
 let cakajoci = new Map();
+// obiskovalec → kdaj je nazadnje sporočil čas (da več zavihkov ali ponarejena sporočila ne štejejo
+// več časa, kot ga je res minilo)
+let zadnjiCas = new Map();
 // posamezni ogledi in prijave za dnevnik
 let dnevnik = [];
 
@@ -136,7 +142,7 @@ function zapis(req, zdaj) {
   let z = cakajoci.get(id);
   if (!z) {
     if (cakajoci.size >= NAJVEC_V_POMNILNIKU) return null;
-    z = { dan: danes, obiskovalec: kljuc, uporabnik, ogledi: 0, zahteve: 0, clovek: false, zadnji: zdaj };
+    z = { dan: danes, obiskovalec: kljuc, uporabnik, ogledi: 0, zahteve: 0, cas: 0, clovek: false, zadnji: zdaj };
     cakajoci.set(id, z);
   }
   z.zadnji = zdaj;
@@ -162,6 +168,23 @@ export function zabeleziOgled(req, { pot, vir } = {}, zdaj = new Date()) {
     vir: virObiska(vir, req.get("host")),
   });
   return true;
+}
+
+// Brskalnik: obiskovalec je bil toliko sekund aktiven na strani (POST /api/obisk/cas).
+// Šteje se največ toliko, kolikor je minilo od prejšnjega sporočila tega obiskovalca.
+export function zabeleziCas(req, { sekunde } = {}, zdaj = new Date()) {
+  if (jeBot(req.get("user-agent"))) return 0;
+  const s = Math.floor(Number(sekunde));
+  if (!Number.isFinite(s) || s <= 0) return 0;
+  const z = zapis(req, zdaj);
+  if (!z) return 0;
+  const prej = zadnjiCas.get(z.obiskovalec);
+  const minilo = prej ? (zdaj - prej) / 1000 + REZERVA_S : NAJVEC_SEKUND;
+  const dodaj = Math.max(0, Math.min(s, NAJVEC_SEKUND, Math.floor(minilo)));
+  zadnjiCas.set(z.obiskovalec, zdaj);
+  z.cas += dodaj;
+  z.clovek = true;
+  return dodaj;
 }
 
 // Prijava ali registracija (iz kontrolerja)
@@ -192,6 +215,9 @@ export function belezObiske(req, res, next) {
 
 // Zapiše zbrane obiske v bazo. Pokliče ga časovnik in admin stran (da so številke sveže).
 export async function izprazniObiske() {
+  // stara sporočila časa niso več potrebna (prej kot pred NAJVEC_SEKUND se tako ali tako ne štejejo)
+  const meja = Date.now() - NAJVEC_SEKUND * 1000;
+  for (const [k, cas] of zadnjiCas) if (cas < meja) zadnjiCas.delete(k);
   if ((!cakajoci.size && !dnevnik.length) || !bazaPovezana()) return;
   const zapisi = [...cakajoci.values()];
   const ogledi = dnevnik;
@@ -204,7 +230,7 @@ export async function izprazniObiske() {
           updateOne: {
             filter: { dan: z.dan, obiskovalec: z.obiskovalec },
             update: {
-              $inc: { ogledi: z.ogledi, zahteve: z.zahteve },
+              $inc: { ogledi: z.ogledi, zahteve: z.zahteve, cas: z.cas },
               ...(z.clovek ? { $set: { clovek: true } } : {}),
               $setOnInsert: { uporabnik: z.uporabnik ?? undefined, zacetek: z.zadnji, ...(z.clovek ? {} : { clovek: false }) },
             },
@@ -221,11 +247,21 @@ export async function izprazniObiske() {
         { ordered: false }
       );
     }
+    // zadnji obisk in skupni čas na strani prijavljenih
     const zadnji = new Map();
-    for (const z of zapisi) if (z.uporabnik && z.clovek) zadnji.set(z.uporabnik, z.zadnji);
+    for (const z of zapisi)
+      if (z.uporabnik && z.clovek) {
+        const prej = zadnji.get(z.uporabnik);
+        zadnji.set(z.uporabnik, { zadnji: prej && prej.zadnji > z.zadnji ? prej.zadnji : z.zadnji, cas: (prej?.cas ?? 0) + z.cas });
+      }
     if (zadnji.size)
       await Uporabnik.bulkWrite(
-        [...zadnji].map(([id, cas]) => ({ updateOne: { filter: { _id: id }, update: { $max: { zadnjiObisk: cas } } } })),
+        [...zadnji].map(([id, { zadnji: cas, cas: sekunde }]) => ({
+          updateOne: {
+            filter: { _id: id },
+            update: { $max: { zadnjiObisk: cas }, ...(sekunde ? { $inc: { casNaStrani: sekunde } } : {}) },
+          },
+        })),
         { ordered: false }
       );
   } catch (err) {
@@ -243,5 +279,6 @@ export const cakajociObiski = () => [...cakajoci.values()];
 export const cakajociOgledi = () => [...dnevnik];
 export const pocistiObiske = () => {
   cakajoci = new Map();
+  zadnjiCas = new Map();
   dnevnik = [];
 };
