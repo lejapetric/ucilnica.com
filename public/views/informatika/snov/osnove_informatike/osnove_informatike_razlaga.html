@@ -340,7 +340,7 @@
               <tr><td>C</td><td>110</td><td>1</td></tr>
               <tr><td>D</td><td>111</td><td>10</td></tr>
             </tbody></table></div>
-            <p>Pri napačni kodi je 0 predpona kode 01 in 1 predpona kode 10: zaporedje 010 lahko pomeni ABA... ali AD ali BA. Pri pravilni kodi beremo od leve in takoj, ko prepoznamo kodo, zapišemo znak: 0110100 → 0|110|10|0 → ACBA.</p>
+            <p>Pri napačni kodi je 0 predpona kode 01 in 1 predpona kode 10: zaporedje 010 lahko pomeni ACA ali AD ali BA. Pri pravilni kodi beremo od leve in takoj, ko prepoznamo kodo, zapišemo znak: 0110100 → 0|110|10|0 → ACBA.</p>
             <p>Povprečna dolžina kode: \(\bar{k} = \sum p_i k_i\), kjer je \(p_i\) delež (verjetnost) znaka. Pri enako pogostih znakih koda različne dolžine ne prihrani nič. Štiri enako pogoste črke (A, C, G, T v genomu) zapišemo z 2 bitoma namesto z 8-bitno kodo ASCII, kar zmanjša zapis na četrtino.</p>
             <h4>Čete (RLE, kodiranje ponovitev)</h4>
             <p><strong>Četa</strong> je zaporedje enakih zaporednih vrednosti. Namesto vsake vrednosti zapišemo pare <em>dolžina × vrednost</em>: 0, 0, 2, 2, 2, 3 → 2 × 0, 3 × 2, 1 × 3. Zapis je krajši le, če so čete dolge (risbe z velikimi enobarvnimi ploskvami, faks, ikone); pri fotografijah ali pri zaporedju brez ponovitev je lahko celo daljši, ker vsak par zahteva bite za dolžino in za vrednost. To je stiskanje <strong>brez izgub</strong>.</p>
