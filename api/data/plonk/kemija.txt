@@ -85,7 +85,7 @@ prebitni reaktant :: ostane; računaj iz omejujočega :: 4 g H₂ + 16 g O₂: O
 \(\Delta H > 0\) :: endotermna (porablja toploto) :: razpad CaCO₃
 termokemijska enačba :: \(\Delta H\) za zapisane množine :: C + O₂ → CO₂, \(\Delta H = -394\) kJ
 ## Hessov zakon in vezne energije
-\(\Delta H_r = \sum \Delta H_{tv}(\text{prod}) - \sum \Delta H_{tv}(\text{reakt})\) :: iz tvornih entalpij :: elementi imajo \(\Delta H_{tv} = 0\)
+\(\Delta H_r = \sum \Delta H_{tv}(\text{prod}) - \sum \Delta H_{tv}(\text{reakt})\) :: iz tvorbenih entalpij :: elementi imajo \(\Delta H_{tv} = 0\)
 \(\Delta H_r = \sum E_{vez}(\text{pretrgane}) - \sum E_{vez}(\text{nastale})\) :: iz veznih energij :: H₂ + Cl₂ → 2 HCl: \(436 + 243 - 2 \cdot 432 = -185\) kJ
 Hessov zakon :: \(\Delta H\) ni odvisna od poti :: seštevanje enačb (in njihovih \(\Delta H\))
 ! Pri obratni reakciji \(\Delta H\) zamenja predznak.
@@ -202,7 +202,7 @@ ligandi :: NH₃, H₂O, Cl⁻, CN⁻ :: heksaakva, tetraamin
 === elementi_spojine_tehnologije
 ## Aluminij
 pasivacija :: zaščitna plast Al₂O₃ :: ne korodira naprej
-elektroliza boksita :: pridobivanje :: veliko električne energije
+elektroliza glinice (Al₂O₃) v kriolitu :: pridobivanje iz boksita :: veliko električne energije
 ## Kisline
 H₂SO₄ :: kontaktni postopek, dehidrira :: S → SO₂ → SO₃ → H₂SO₄
 HNO₃ :: Ostwaldov postopek, oksidant :: NH₃ → NO → NO₂ → HNO₃
@@ -225,8 +225,8 @@ nanotehnologija :: delci 1–100 nm :: grafen, nanocevke
 molekulska, racionalna, skeletna :: zapisi :: C₂H₆O: CH₃CH₂OH
 ## Funkcionalne skupine
 –OH alkohol (-ol), –CHO aldehid (-al) :: kisikove skupine :: etanol, etanal
-C=O keton (-on), –COOH kislina (-ojska) :: :: propanon, etanojska kislina
-–COO– ester, –NH₂ amin :: :: metil etanoat, metanamin
+C=O keton (-on), –COOH kislina (-ojska) :: kisikove skupine :: propanon, etanojska kislina
+–COO– ester, –NH₂ amin :: kisikova in dušikova skupina :: metil etanoat, metanamin
 poimenovanje :: najdaljša veriga, najnižji lokanti :: 2-metilbutan
 ## Izomerija
 strukturna :: enaka formula, druga veriga ali položaj :: butan in 2-metilpropan
@@ -304,15 +304,15 @@ H₂N–CHR–COOH :: amino in karboksilna skupina :: glicin (R = H)
 ion dvojček :: H₃N⁺–CHR–COO⁻ :: v vodni raztopini
 ## Peptidi in proteini
 peptidna vez –CO–NH– :: kondenzacija aminokislin :: dipeptid + H₂O
-primarna, sekundarna, terciarna, kvaterna :: zgradba proteinov :: α-vijačnica, β-ploskev
+primarna, sekundarna, terciarna, kvartarna :: zgradba proteinov :: α-vijačnica, β-ploskev
 denaturacija :: toplota, kisline, težke kovine :: kuhanje jajca
-biuretna reakcija :: dokaz proteinov (vijolično) :: Cu²⁺ v bazičnem
+biuretska reakcija :: dokaz proteinov (vijolično) :: Cu²⁺ v bazičnem
 ! Peptidna vez nastane s kondenzacijo (izstopi voda).
 
 === polimeri
 ## Polimerizacija
 adicijska :: monomeri z dvojno vezjo :: eten → polieten
-kondenzacijska :: izstopi mala molekula (voda) :: najlon, poliester
+kondenzacijska :: izstopi majhna molekula (voda) :: najlon, poliester
 ## Vrste
 naravni :: škrob, celuloza, proteini, DNK, kavčuk :: celuloza v bombažu
 sintezni :: PE, PVC, PS, PET, najlon :: PET plastenke
