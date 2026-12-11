@@ -40,7 +40,7 @@ ploščina pod \(v(t)\) = pot :: naklon \(v(t)\) = pospešek :: trikotnik pod \(
 ## Prožnost in trenje
 \(F = k\,x\) :: Hookov zakon :: \(k = 200\ \text{N/m}, x = 0{,}05\ \text{m}\): \(F = 10\ \text{N}\)
 \(F_{tr} = k_{tr} F_n\) :: trenje (lepenje: \(F_l \le k_l F_n\)) :: \(F_n = 50\ \text{N}, k = 0{,}3\): \(15\ \text{N}\)
-\(F_n = mg\cos\alpha\) :: na klancu :: dolvzporedna \(mg\sin\alpha\)
+\(F_n = mg\cos\alpha\) :: na klancu :: vzporedna komponenta: \(mg\sin\alpha\)
 \(F_u = \frac12 c_u \rho S v^2\) :: upor sredstva :: dvakratna hitrost: 4-krat večji upor
 ## Tlak
 \(p = \frac{F}{S}\) :: tlak, \(1\ \text{Pa} = 1\ \text{N/m}^2\) :: \(100\ \text{N}\) na \(0{,}01\ \text{m}^2\): \(10^4\ \text{Pa}\)
