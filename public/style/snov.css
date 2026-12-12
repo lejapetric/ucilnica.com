@@ -4457,6 +4457,55 @@ details.matura-pola[open] .matura-pola-puscica {
 }
 .lf-prazno a { color: var(--primary); font-weight: 600; }
 
+/* List s formulami, prepisan v HTML (tools/formule-matura/list_html.py): bel list papirja
+   z vsemi formulami; vnosi, ki jih snov rabi, so podčrtani z markerjem. */
+.lf-html {
+    display: grid;
+    grid-template-columns: minmax(0, 780px);
+    justify-content: center;
+    gap: var(--space-6);
+    padding-top: 10px;
+}
+.lf-prazno + .lf-html { margin-top: var(--space-2); }
+.lf-papir-html {
+    cursor: default;
+    padding: 22px 26px 18px;
+    color: #111;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    transform: rotate(-0.25deg);
+}
+.lf-html .lf-papir-html:nth-child(2) { transform: rotate(0.3deg); }
+.lf-naslov-lista { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; color: #111; }
+.lf-vnos {
+    margin: 0 0 8px;
+    padding: 2px 6px 2px 2.2em;
+    text-indent: -1.6em;
+    border-radius: 3px 9px 4px 8px / 6px 4px 8px 5px;
+}
+.lf-vnos strong { font-weight: 700; }
+.lf-vnos.lf-oznacen { background: var(--lf-marker); }
+.lf-fz { display: inline-block; max-width: 100%; text-indent: 0; }
+.lf-f {
+    display: inline-block;
+    text-indent: 0;
+    border: 1px solid #111;
+    padding: 1px 4px;
+    margin: 3px 0;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+}
+.lf-papir-html mjx-container { color: #111; }
+.lf-st-strani { margin: 10px 0 0; text-align: center; font-size: 0.78rem; color: #666; }
+[data-theme="dark"] .lf-papir-html { background: #E6E3DA; }
+@media (max-width: 700px) {
+    .lf-papir-html { padding: 18px 14px 14px; font-size: 0.86rem; }
+    .lf-papir-html mjx-container { font-size: 90% !important; }
+    .lf-vnos { padding-left: 1.6em; text-indent: -1.2em; }
+}
+
 /* Telefon: dolga povezava »Snov: …« ob nalogi ne sme raztegniti strani čez zaslon */
 @media (max-width: 768px) {
     .pola-vrh-desno,

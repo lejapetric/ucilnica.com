@@ -7,6 +7,11 @@
 \(A \vee B\) :: disjunkcija »ali«: N samo, ko sta obe N :: \(2 < 3 \vee 3 < 1\): R
 \(A \Rightarrow B\) :: implikacija: N samo pri R \(\Rightarrow\) N :: \(N \Rightarrow R\) je R
 \(A \Leftrightarrow B\) :: ekvivalenca: R, ko imata enako vrednost :: \(R \Leftrightarrow N\): N
+| \(A\) | \(B\) | \(\neg A\) | \(A \wedge B\) | \(A \vee B\) | \(A \Rightarrow B\) | \(A \Leftrightarrow B\)
+| R | R | N | R | R | R | R
+| R | N | N | N | R | N | N
+| N | R | R | N | R | R | N
+| N | N | R | N | N | R | R
 ## Vrstni red in tabela
 \(\neg,\ \wedge,\ \vee,\ \Rightarrow,\ \Leftrightarrow\) :: od najmočnejše do najšibkejše :: \(\neg A \vee B \wedge C = (\neg A) \vee (B \wedge C)\)
 \(2^n\) vrstic :: resničnostna tabela za \(n\) izjav :: 3 izjave: 8 vrstic

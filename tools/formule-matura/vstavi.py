@@ -15,6 +15,11 @@ Zagon:  python3 tools/formule-matura/vstavi.py
 import pathlib
 import re
 
+import list_html
+
+# Snovi, kjer je list s formulami prepisan v HTML (list_html.py) in ne slika strani.
+HTML_SNOVI = {"osnove_logike"}
+
 KOREN = pathlib.Path(__file__).resolve().parents[2]
 VIEWS = KOREN / "public" / "views"
 ZACETEK, KONEC = "<!-- LIST-FORMUL -->", "<!-- /LIST-FORMUL -->"
@@ -234,15 +239,23 @@ def _plosca(strani_lista, vnosi, kljuci, ime, razred=""):
     return f'<div class="lf-plosca{razred}"><div class="lf-strani{ena}">{"".join(figure)}</div></div>'
 
 
-def blok_matematika(kljuci):
-    plosca_or = _plosca(["or-03"], MAT_OR, kljuci, "osnovno raven", " lf-plosca-or")
-    plosca_vr = _plosca(["vr-03", "vr-04"], MAT_VR, kljuci, "višjo raven", " lf-plosca-vr")
+def blok_matematika(kljuci, html=False):
+    if html:
+        plosca_or = list_html.plosca(list_html.OR, kljuci, "osnovno raven", " lf-plosca-or")
+        plosca_vr = list_html.plosca(list_html.VR, kljuci, "višjo raven", " lf-plosca-vr")
+        opis = ('Ta list dobiš priložen izpitni poli. Z <span class="lf-legenda"><span class="lf-vzorec">'
+                '</span>označenimi</span> formulami rešuješ spodnje naloge.')
+    else:
+        plosca_or = _plosca(["or-03"], MAT_OR, kljuci, "osnovno raven", " lf-plosca-or")
+        plosca_vr = _plosca(["vr-03", "vr-04"], MAT_VR, kljuci, "višjo raven", " lf-plosca-vr")
+        opis = ('Ta list dobiš priložen izpitni poli. <span class="lf-legenda"><span class="lf-vzorec">'
+                '</span>Označene</span> formule uporabljaš v tej snovi.')
     return f"""{ZACETEK}
         <section class="list-formul" aria-labelledby="lf-naslov">
           <div class="lf-glava">
             <div>
               <h2 id="lf-naslov">List s formulami na maturi</h2>
-              <p>Ta list dobiš priložen izpitni poli. <span class="lf-legenda"><span class="lf-vzorec"></span>Označene</span> formule uporabljaš v tej snovi.</p>
+              <p>{opis}</p>
             </div>
             <div class="lf-raven" role="radiogroup" aria-label="Raven">
               <input type="radio" name="lf-raven" id="lf-or" checked><label for="lf-or">Osnovna raven</label>
@@ -292,7 +305,7 @@ def main():
         assert len(poti) == 1, (slug, poti)
         for k in kljuci:
             assert k in MAT_OR or k in MAT_VR, (slug, k)
-        vstavi(poti[0], blok_matematika(kljuci))
+        vstavi(poti[0], blok_matematika(kljuci, slug in HTML_SNOVI))
     for slug, kljuci in FIZ_SNOV.items():
         pot = VIEWS / "fizika" / "snov" / slug / f"{slug}_razlaga.html"
         for k in kljuci:
