@@ -111,6 +111,8 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   assert.equal((await reg.json()).email, "ana@primer.si");
   assert.equal(reg.headers.get("set-cookie"), null, "pred potrditvijo ni prijave");
   assert.equal(baza[0].starost, 18);
+  assert.equal(baza[0].tipSole, "neznano", "privzeta vrsta šole je neznano");
+  assert.equal(baza[0].letnik, undefined);
   assert.equal(eposta.zadnjaEposta.za, "ana@primer.si");
   assert.match(eposta.zadnjaEposta.html, /Potrdi e-naslov/);
 
@@ -335,4 +337,20 @@ test("pozabljeno geslo: e-pošta s povezavo, novo geslo, stara prijava ne velja 
   assert.equal((await post("/prijava", { email: "pozabi@primer.si", geslo: "Novo12345" })).status, 200);
   // povezavo je mogoče uporabiti samo enkrat
   assert.equal((await post("/ponastavi-geslo", { zeton, geslo: "Tretje12345" })).status, 400);
+});
+
+test("registracija z neobvezno šolo in letnikom izračuna leto mature", async () => {
+  const geslo = "Sola12345";
+  const osnova = { ime: "Iza", priimek: "Rus", email: "iza@primer.si", geslo };
+  assert.equal((await post("/registracija", { ...osnova, tipSole: "fakulteta" })).status, 400);
+  assert.equal((await post("/registracija", { ...osnova, letnik: "5" })).status, 400);
+  assert.equal((await post("/registracija", { ...osnova, sola: "x".repeat(121) })).status, 400);
+  const res = await post("/registracija", { ...osnova, tipSole: "gimnazija", sola: " Gimnazija Vič ", letnik: "4" });
+  assert.equal(res.status, 201);
+  const u = baza.find((x) => x.email === "iza@primer.si");
+  assert.equal(u.tipSole, "gimnazija");
+  assert.equal(u.sola, "Gimnazija Vič");
+  assert.equal(u.letnik, 4);
+  const zdaj = new Date();
+  assert.equal(u.letoMature, zdaj.getMonth() >= 6 ? zdaj.getFullYear() + 1 : zdaj.getFullYear());
 });

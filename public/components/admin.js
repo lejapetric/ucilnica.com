@@ -370,7 +370,7 @@
     }
 
     for (const k of ["ime", "priimek", "starost", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket"])
-      form[k].value = u[k] ?? (k === "tipSole" ? "gimnazija" : k === "paket" ? "brezplacno" : "");
+      form[k].value = u[k] ?? (k === "tipSole" ? "neznano" : k === "paket" ? "brezplacno" : "");
     form.paketVelja.value = u.paketVelja ? new Date(u.paketVelja).toISOString().slice(0, 10) : "";
     $("potrdiEmail").hidden = u.emailPotrjen;
 

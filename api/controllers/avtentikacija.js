@@ -1,7 +1,8 @@
 // api/controllers/avtentikacija.js
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
-import Uporabnik from "../models/uporabnik.js";
+import Uporabnik, { TIPI_SOL } from "../models/uporabnik.js";
+import { letoMatureZaLetnik } from "../utils/priprava.js";
 import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
 import { posljiPotrditev, posljiPonastavitev } from "../utils/eposta.js";
 import { javniNaslov } from "../utils/seo.js";
@@ -44,12 +45,13 @@ async function posljiNovoPotrditev(req, uporabnik) {
   }
 }
 
-// POST /api/registracija  { ime, priimek, starost?, email, geslo }
+// POST /api/registracija  { ime, priimek, starost?, email, geslo, tipSole?, sola?, letnik? }
+// Vrsta šole, šola in letnik so neobvezni; iz letnika se izračuna leto mature.
 // Račun se ustvari nepotrjen; prijava je mogoča šele po kliku na povezavo v e-pošti.
 // Če nepotrjen račun s tem e-naslovom že obstaja, se podatki in geslo prepišejo in
 // pošlje se nova povezava (npr. ko prva e-pošta ni prišla).
 const registracija = async (req, res) => {
-  const { ime, priimek, starost, email, geslo } = req.body ?? {};
+  const { ime, priimek, starost, email, geslo, tipSole, sola, letnik } = req.body ?? {};
   if ([ime, priimek, email].some((v) => typeof v !== "string" || !v.trim()))
     return res.status(400).json({ message: "Izpolni ime, priimek, e-naslov in geslo." });
   if (!EMAIL.test(email)) return res.status(400).json({ message: "E-naslov ni veljaven." });
@@ -61,12 +63,31 @@ const registracija = async (req, res) => {
     if (!Number.isInteger(leta) || leta < 10 || leta > 120)
       return res.status(400).json({ message: "Starost ni veljavna." });
   }
+  const prazno = (v) => v === undefined || v === null || v === "";
+  if (!prazno(tipSole) && !TIPI_SOL.includes(tipSole))
+    return res.status(400).json({ message: "Vrsta šole ni veljavna." });
+  if (!prazno(sola) && (typeof sola !== "string" || sola.trim().length > 120))
+    return res.status(400).json({ message: "Ime šole je predolgo." });
+  let razred;
+  if (!prazno(letnik)) {
+    razred = Number(letnik);
+    if (!Number.isInteger(razred) || razred < 1 || razred > 4)
+      return res.status(400).json({ message: "Letnik ni veljaven." });
+  }
 
   const obstojec = await Uporabnik.findOne({ email: email.toLowerCase().trim() });
   if (obstojec && obstojec.emailPotrjen !== false)
     return res.status(409).json({ message: "Uporabnik s tem e-naslovom že obstaja." });
   const uporabnik = obstojec ?? new Uporabnik({ email, emailPotrjen: false });
-  Object.assign(uporabnik, { ime, priimek, starost: leta });
+  Object.assign(uporabnik, {
+    ime,
+    priimek,
+    starost: leta,
+    tipSole: prazno(tipSole) ? "neznano" : tipSole,
+    sola: prazno(sola) ? "" : sola.trim(),
+    letnik: razred,
+    letoMature: letoMatureZaLetnik(razred),
+  });
   await uporabnik.nastaviGeslo(geslo);
   let poslano;
   try {

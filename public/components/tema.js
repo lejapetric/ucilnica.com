@@ -107,7 +107,20 @@
     matura = "splosna";
   }
   if (matura) shrani("ucilnica-matura", matura);
-  else matura = preberi("ucilnica-matura");
+  else {
+    matura = preberi("ucilnica-matura");
+    // Prijavljen uporabnik z znano vrsto šole: ob prvi strani obiska (seja brskalnika)
+    // se odpre njegova matura; vmes jo lahko prosto preklaplja (components.js).
+    var tip = preberi("ucilnica-matura-profil");
+    var seja = null;
+    try {
+      seja = sessionStorage.getItem("ucilnica-matura-seja");
+    } catch (e) {
+      /* zasebno okno */
+    }
+    if (seja !== tip && (tip === "gimnazija" || tip === "srednja_strokovna"))
+      matura = tip === "srednja_strokovna" ? "poklicna" : "splosna";
+  }
   html.dataset.matura = matura === "poklicna" ? "poklicna" : "splosna";
 
   // Videz »Tabla in polica« (preizkus): privzeto vklopljen. Primerjava s

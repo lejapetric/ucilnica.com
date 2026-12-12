@@ -3167,10 +3167,73 @@ mjx-container[jax="CHTML"][display="true"] {
     color: var(--text-muted);
 }
 
+/* registracija: starost je ozko polje na robu vrstice z imenom in priimkom */
+.prijava-polja-vrsta--starost {
+    grid-template-columns: 1fr 1fr 92px;
+}
+
+/* registracija: neobvezni podatki o šoli */
+.prijava-sola {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1.5px dashed var(--border-color);
+    min-width: 0;
+}
+
+.prijava-sola[hidden] {
+    display: none;
+}
+
+.prijava-sola legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.prijava-sola legend + * {
+    clear: both;
+}
+
+.prijava-polja-vrsta--sola {
+    grid-template-columns: minmax(0, 1fr) 150px;
+}
+
+/* letnik vedno desno v prvi vrsti, gimnazija in ime šole levo drug pod drugim */
+.prijava-polja-vrsta--sola > * {
+    grid-column: 1;
+}
+
+.prijava-polja-vrsta--sola > :last-child {
+    grid-column: 2;
+    grid-row: 1;
+}
+
 @media (max-width: 520px) {
     .prijava-polja-vrsta {
         grid-template-columns: 1fr;
     }
+
+    .prijava-polja-vrsta--starost {
+        grid-template-columns: minmax(0, 1fr) 92px;
+    }
+
+    .prijava-polja-vrsta--sola {
+        grid-template-columns: minmax(0, 1fr) 120px;
+    }
+
+    .prijava-polja-vrsta--starost > :first-child {
+        grid-column: 1 / -1;
+    }
+
 }
 
 .prijava-polja-vrsta > *,
@@ -5077,33 +5140,118 @@ html[data-theme="dark"] .logo-znak {
 /* ============================================================
    MOJI PREDMETI — izbira v profilu (racun.js) in razdelek na naslovnici (components.js)
    ============================================================ */
-.racun-predmeti {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 8px;
+.racun-predmeti-glava {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.racun-predmeti label {
+.racun-predmeti-stevec {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.racun-predmeti {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.racun-predmeti-skupina {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.racun-predmeti-mreza {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+/* ploščica predmeta: znak v barvi predmeta, ime in kljukica */
+.racun-predmet {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     padding: 10px 12px;
     border: 1.5px solid var(--border-color);
-    border-radius: 10px;
-    font-weight: 500;
+    border-radius: 12px;
+    background: var(--bg-card);
+    font-weight: 600;
     cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
 }
 
-.racun-predmeti label:has(input:checked) {
-    border-color: var(--primary);
-    background: var(--primary-soft);
+.racun-predmet:hover {
+    border-color: color-mix(in srgb, var(--predmet) 55%, var(--border-color));
 }
 
-.racun-predmeti input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--primary);
+.racun-predmet input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.racun-predmet-znak {
+    display: grid;
+    place-items: center;
     flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--predmet) 14%, transparent);
+    color: var(--predmet);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+html[data-theme="dark"] .racun-predmet-znak {
+    color: color-mix(in srgb, var(--predmet) 55%, white);
+    background: color-mix(in srgb, var(--predmet) 30%, transparent);
+}
+
+.racun-predmet-ime {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.racun-predmet-kljukica {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-color);
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.racun-predmet:has(input:checked) {
+    border-color: var(--predmet);
+    background: color-mix(in srgb, var(--predmet) 8%, var(--bg-card));
+}
+
+.racun-predmet:has(input:checked) .racun-predmet-znak {
+    background: var(--predmet);
+    color: #fff;
+}
+
+.racun-predmet:has(input:checked) .racun-predmet-kljukica {
+    border-color: var(--predmet);
+    background: var(--predmet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+
+.racun-predmet:has(input:focus-visible) {
+    outline: 2px solid var(--predmet);
+    outline-offset: 2px;
 }
 
 .moji-predmeti-prazno {

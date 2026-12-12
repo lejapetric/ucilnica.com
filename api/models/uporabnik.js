@@ -3,8 +3,9 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { PAKETI } from "../utils/dostop.js";
 
-// Tipi šol: srednja strokovna šola → poklicna matura, gimnazija → splošna matura.
-export const TIPI_SOL = ["gimnazija", "srednja_strokovna"];
+// Tipi šol: srednja strokovna šola → poklicna matura, gimnazija → splošna matura,
+// neznano = uporabnik vrste šole (še) ni izbral (privzeto ob registraciji).
+export const TIPI_SOL = ["neznano", "gimnazija", "srednja_strokovna"];
 export const RAVNI = ["osnovna", "visja"];
 
 const uporabnikSchema = new mongoose.Schema(
@@ -36,7 +37,7 @@ const uporabnikSchema = new mongoose.Schema(
 
     // Profil
     slika: { type: String, maxlength: 120_000 }, // data:image/jpeg;base64,… (pomanjšana v brskalniku)
-    tipSole: { type: String, enum: TIPI_SOL, default: "gimnazija" },
+    tipSole: { type: String, enum: TIPI_SOL, default: "neznano" },
     letnik: { type: Number, min: 1, max: 4 },
     letoMature: { type: Number, min: 2000, max: 2100 },
     ravenMatematike: { type: String, enum: RAVNI },

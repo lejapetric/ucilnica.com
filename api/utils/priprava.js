@@ -245,6 +245,13 @@ export function letoMature(uporabnik, zdaj = new Date()) {
   return m >= 7 ? y + 1 : y;
 }
 
+// Leto mature iz letnika (1–4): 4. letnik piše maturo ob koncu tega šolskega leta,
+// 3. letnik leto kasneje … (od julija naprej šteje že naslednje šolsko leto)
+export function letoMatureZaLetnik(letnik, zdaj = new Date()) {
+  if (!Number.isInteger(letnik) || letnik < 1 || letnik > 4) return undefined;
+  return letoMature(null, zdaj) + (4 - letnik);
+}
+
 // Datumi mature za izbrane predmete: { vrsta, leto, rok, vir, zacetek, izpiti, mejniki } ali null,
 // če za to leto in rok podatkov še ni. Poklicna matura, če so vsi predmeti poklicni.
 export function maturaZa(koledar, { predmeti = [], leto, rok = "spomladanski" }) {

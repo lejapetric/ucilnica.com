@@ -260,10 +260,10 @@ html[data-videz="tabla"] .hero-cta,
 html[data-videz="tabla"] .hero-stats {
     display: none;
 }
-html[data-videz="tabla"] #predmeti {
+html[data-videz="tabla"] #predmeti.section {
     padding-top: 0;
 }
-html[data-videz="tabla"] #predmeti .section-head {
+html[data-videz="tabla"] #predmeti.section .section-head {
     display: none;
 }
 html[data-videz="tabla"] .hero-stats {
