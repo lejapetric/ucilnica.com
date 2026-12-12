@@ -122,14 +122,27 @@ def _besedilo(s):
     # okvirček skupaj z ločilom za njim, da se pika ali vejica ne prelomi v novo vrstico
     s = re.sub(r"\[\[(.+?)\]\]([.,]?)",
                lambda x: f'<span class="lf-fz"><span class="lf-f">\\({_tex(x[1])}\\)</span>{x[2]}</span>', s)
-    s = re.sub(r"\$(.+?)\$", lambda x: f"\\({_tex(x[1])}\\)", s)
+    s = re.sub(r"\$(.+?)\$([.,]?)",
+               lambda x: (f'<span class="lf-nw">\\({_tex(x[1])}\\){x[2]}</span>' if x[2]
+                          else f"\\({_tex(x[1])}\\)"), s)
     return s.replace(" < ", " &lt; ").replace(" > ", " &gt; ")
 
 
+def ima_formule(strani, kljuci):
+    return any(k in kljuci for stran in strani for k, _ in stran)
+
+
 def plosca(strani, kljuci, ime, razred):
-    """Plošča z listom (ena ali dve strani) v HTML; vnosi iz `kljuci` so označeni."""
+    """Plošča z listom v HTML. Pokažejo se samo strani z označenimi vnosi (iz `kljuci`):
+    obe drug ob drugi ali ena na sredini. Brez označenih vnosov le kratka opomba."""
+    if not ima_formule(strani, kljuci):
+        return (f'<div class="lf-plosca{razred}"><p class="lf-prazno">Na listu za {ime} za to snov '
+                "ni formul, zato si jih moraš zapomniti.</p></div>")
+    n = len(strani)
     papirji = []
     for i, stran in enumerate(strani):
+        if not any(k in kljuci for k, _ in stran):
+            continue
         vnosi = []
         for kljuc, vnos in stran:
             naslov, besedilo = V[vnos]
@@ -137,12 +150,8 @@ def plosca(strani, kljuci, ime, razred):
             vnosi.append(f'<p class="lf-vnos{oznacen}"><strong>({naslov})</strong> '
                          f"{_besedilo(besedilo)}</p>")
         glava = '<h3 class="lf-naslov-lista">Formule</h3>' if i == 0 else ""
-        napis = (f'<p class="lf-st-strani">{i + 1}. stran od {len(strani)}</p>'
-                 if len(strani) > 1 else "")
+        napis = f'<p class="lf-st-strani">{i + 1}. stran od {n}</p>' if n > 1 else ""
         papirji.append(f'<div class="lf-papir lf-papir-html">{glava}{"".join(vnosi)}{napis}</div>')
-    opomba = ""
-    if not any(k in kljuci for stran in strani for k, _ in stran):
-        opomba = (f'<p class="lf-prazno">Na listu za {ime} za to snov ni nobene formule, zato ni '
-                  "nič označeno. Pravila iz spodnje razlage moraš znati na pamet.</p>")
-    return (f'<div class="lf-plosca{razred}">{opomba}'
-            f'<div class="lf-html">{"".join(papirji)}</div></div>')
+    ena = " lf-ena" if len(papirji) == 1 else ""
+    return (f'<div class="lf-plosca{razred}">'
+            f'<div class="lf-html{ena}">{"".join(papirji)}</div></div>')

@@ -617,6 +617,28 @@ function nazajIzIskanja() {
 // ============================================================
 const BREZ_ISKANJA = "svg, script, style, nav, template, noscript, textarea, mjx-container";
 
+// List s formulami v HTML: formula, širša od lista, se pomanjša, da je vidna v celoti
+// (brez drsenja). Ob spremembi širine okna se izračuna znova.
+function lfPrilagodi() {
+  const formule = document.querySelectorAll(".lf-papir-html .lf-f");
+  if (!formule.length) return;
+  const izracunaj = () => formule.forEach((f) => {
+    f.style.fontSize = "";
+    const vnos = f.closest(".lf-vnos");
+    if (!vnos || !f.offsetWidth) return;
+    const slog = getComputedStyle(vnos);
+    const prostor = vnos.clientWidth - parseFloat(slog.paddingLeft) - parseFloat(slog.paddingRight) - 8;
+    if (f.offsetWidth > prostor) f.style.fontSize = `${Math.floor((prostor / f.offsetWidth) * 100)}%`;
+  });
+  poMathJaxu().then(() => {
+    izracunaj();
+    let cas;
+    window.addEventListener("resize", () => { clearTimeout(cas); cas = setTimeout(izracunaj, 150); });
+    // ob preklopu ravni postane vidna druga plošča
+    document.querySelectorAll('.lf-raven input').forEach((i) => i.addEventListener("change", izracunaj));
+  });
+}
+
 function poMathJaxu() {
   return new Promise((resolve) => {
     if (!window.MathJax) return resolve();
@@ -1414,6 +1436,7 @@ async function init() {
   merjenjeCasa();
   const kazalo = pripraviKazaloStrani();
   loadMathJax();
+  lfPrilagodi();
   initPosterji();
 
   await Promise.all([
