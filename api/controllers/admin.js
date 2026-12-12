@@ -330,7 +330,7 @@ const uredi = async (req, res) => {
     if ("starost" in p) nastavi("starost", celo(p.starost, "Starost", 10, 120));
     if ("letnik" in p) nastavi("letnik", celo(p.letnik, "Letnik", 1, 4));
     if ("letoMature" in p) nastavi("letoMature", celo(p.letoMature, "Leto mature", 2000, 2100));
-    if ("tipSole" in p) nastavi("tipSole", izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "gimnazija");
+    if ("tipSole" in p) nastavi("tipSole", izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "neznano");
     if ("ravenMatematike" in p) nastavi("ravenMatematike", izbira(p.ravenMatematike, "Raven matematike", RAVNI));
     if ("paket" in p) nastavi("paket", izbira(p.paket, "Paket", PAKETI) ?? "brezplacno");
     if ("paketVelja" in p) {

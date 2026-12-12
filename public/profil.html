@@ -63,11 +63,14 @@
               <div class="racun-izbira" role="radiogroup" aria-label="Vrsta šole">
                 <label><input type="radio" name="tipSole" value="gimnazija"><span>Gimnazija</span></label>
                 <label><input type="radio" name="tipSole" value="srednja_strokovna"><span>Srednja strokovna šola</span></label>
+                <label><input type="radio" name="tipSole" value="neznano"><span>Neznano</span></label>
               </div>
-              <small id="tipSoleOpomba">Gimnazija opravlja splošno maturo, srednja strokovna šola poklicno. Po shranjevanju se ti na naslovnici pokaže tvoja matura.</small>
+              <small id="tipSoleOpomba">Gimnazija opravlja splošno maturo, srednja strokovna šola poklicno. Ko prideš na stran, se ti odpre tvoja matura.</small>
             </div>
+            <label class="prijava-polje" hidden><span>Gimnazija <span class="prijava-neobvezno">(neobvezno)</span></span>
+              <select name="solaIzbira"></select></label>
             <label class="prijava-polje"><span>Ime šole <span class="prijava-neobvezno">(neobvezno)</span></span>
-              <input name="sola" type="text" maxlength="120" placeholder="npr. Gimnazija Bežigrad"></label>
+              <input name="sola" type="text" maxlength="120" placeholder="npr. Šolski center Kranj"></label>
             <label class="prijava-polje"><span>Letnik</span>
               <select name="letnik">
                 <option value="">Izberi</option>
@@ -83,7 +86,8 @@
             <p class="racun-opomba">Podatki o maturi nam pomagajo prilagoditi snov in opomnike.</p>
             <div class="racun-matura">
               <label class="prijava-polje"><span>Leto mature</span>
-                <select name="letoMature" id="letoMature"><option value="">Izberi</option></select></label>
+                <select name="letoMature" id="letoMature"><option value="">Izberi</option></select>
+                <small id="letoMatureOpomba" hidden>Izračunano iz letnika.</small></label>
               <div class="prijava-polje">
                 <span>Raven matematike na maturi</span>
                 <div class="racun-izbira" role="radiogroup" aria-label="Raven matematike">
@@ -96,7 +100,10 @@
           </section>
 
           <section class="racun-kartica racun-kartica--siroka" id="predmeti">
-            <h2>Moji predmeti</h2>
+            <div class="racun-predmeti-glava">
+              <h2>Moji predmeti</h2>
+              <span id="predmetiStevec" class="racun-predmeti-stevec" aria-live="polite"></span>
+            </div>
             <p class="racun-opomba" id="predmetiOpomba">Izberi predmete, ki jih opravljaš na maturi. Po shranjevanju se ti pokažejo na vrhu naslovnice.</p>
             <div id="predmetiIzbira" class="racun-predmeti" role="group" aria-labelledby="predmetiOpomba"></div>
           </section>
@@ -116,6 +123,7 @@
   <div id="footer"></div>
 
   <script src="/components/components.js"></script>
+  <script src="/components/sola.js" defer></script>
   <script src="/components/racun.js" data-stran="profil" defer></script>
 </body>
 </html>

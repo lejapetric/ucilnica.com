@@ -1163,14 +1163,17 @@ function initMaturaStikalo() {
 // ============================================================
 // PODATKI IZ PROFILA NA STRANI
 // - vrsta šole izbere maturo: srednja strokovna → poklicna, gimnazija → splošna
-//   (ob prvi prijavi in vsakič, ko se vrsta šole v profilu spremeni; vmes lahko
-//   uporabnik maturo prosto preklaplja s stikalom)
+//   (ob vsakem obisku strani, tj. novi seji brskalnika, in ko se vrsta šole v profilu
+//   spremeni; vmes lahko uporabnik maturo prosto preklaplja s stikalom). Če vrsta
+//   šole ni znana (neznano), velja zadnja izbira stikala.
 // - izbrani predmeti se pokažejo na vrhu naslovnice (razdelek Moji predmeti).
 //   Seznam se hrani tudi v brskalniku, da se razdelek izriše takoj, preden
 //   polica.js iz kart naredi knjige (glej konec datoteke).
 // ============================================================
 const MOJI_PREDMETI_KLJUC = "ucilnica-moji-predmeti";
 const MATURA_PROFIL_KLJUC = "ucilnica-matura-profil";
+// sessionStorage: vrsta šole, za katero je bila matura v tej seji že nastavljena
+const MATURA_SEJA_KLJUC = "ucilnica-matura-seja";
 
 function preberiShranjeno(kljuc) {
   try {
@@ -1204,15 +1207,23 @@ function uskladiZUporabnikom(u) {
     zapisiShranjeno(MOJI_PREDMETI_KLJUC, predmeti.length ? JSON.stringify(predmeti) : null);
     if (jeNaslovnica()) izrisiMojePredmete(predmeti, true);
   }
-  if (!u) return;
+  if (!u) {
+    zapisiShranjeno(MATURA_PROFIL_KLJUC, null);
+    return;
+  }
 
-  // vrsta šole → matura
-  const tip = u.tipSole || "gimnazija";
-  const prej = preberiShranjeno(MATURA_PROFIL_KLJUC);
-  if (tip === prej) return;
+  // vrsta šole → matura (tema.js jo nastavi že pred izrisom, če vrsto šole pozna)
+  const tip = u.tipSole || "neznano";
   zapisiShranjeno(MATURA_PROFIL_KLJUC, tip);
-  // ob prvem obisku po tej spremembi ne preklapljamo gimnazijcev, ki so si sami izbrali poklicno
-  if (prej === null && tip === "gimnazija") return;
+  if (tip !== "gimnazija" && tip !== "srednja_strokovna") return;
+  let seja = null;
+  try {
+    seja = sessionStorage.getItem(MATURA_SEJA_KLJUC);
+    sessionStorage.setItem(MATURA_SEJA_KLJUC, tip);
+  } catch {
+    /* zasebno okno */
+  }
+  if (seja === tip) return;
   const matura = tip === "srednja_strokovna" ? "poklicna" : "splosna";
   // na strani predmeta matura sledi strani; izbira velja od naslednje splošne strani naprej
   if (/^\/views\//.test(location.pathname)) zapisiShranjeno(MATURA_KLJUC, matura);

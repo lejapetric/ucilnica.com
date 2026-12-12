@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import {
   zacetekTedna, mejeTedna, pristejDni, zgradbaIzHtml, zgradbaStrani, najmanjCasa, sklopPredelan,
   povzetekBranja, pristejBranje, izmenicno, priporocenTempo, tedniDoMature, casOpravljene, niz,
-  maturaZa, letoMature, danesLj,
+  maturaZa, letoMature, letoMatureZaLetnik, danesLj,
 } from "../api/utils/priprava.js";
 import { snovi, koledarMature } from "../api/data/index.js";
 
@@ -154,4 +154,13 @@ test("leto mature: iz profila ali konec tekočega šolskega leta", () => {
   assert.equal(letoMature({}, new Date("2027-03-01T12:00:00Z")), 2027);
   assert.equal(letoMature({}, new Date("2027-07-02T12:00:00Z")), 2028);
   assert.equal(danesLj(new Date("2026-11-22T23:30:00Z")), "2026-11-23");
+});
+
+test("leto mature iz letnika", () => {
+  const nov = new Date("2026-12-12T12:00:00Z");
+  assert.equal(letoMatureZaLetnik(4, nov), 2027);
+  assert.equal(letoMatureZaLetnik(3, nov), 2028);
+  assert.equal(letoMatureZaLetnik(1, nov), 2030);
+  assert.equal(letoMatureZaLetnik(4, new Date("2027-07-02T12:00:00Z")), 2028, "od julija naprej novo šolsko leto");
+  assert.equal(letoMatureZaLetnik(5, nov), undefined);
 });

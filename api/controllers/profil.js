@@ -61,7 +61,7 @@ const posodobi = async (req, res) => {
     if ("starost" in p) u.starost = celo(p.starost, "Starost", 10, 120);
     if ("letnik" in p) u.letnik = celo(p.letnik, "Letnik", 1, 4);
     if ("letoMature" in p) u.letoMature = celo(p.letoMature, "Leto mature", 2000, 2100);
-    if ("tipSole" in p) u.tipSole = izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "gimnazija";
+    if ("tipSole" in p) u.tipSole = izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "neznano";
     if ("ravenMatematike" in p) u.ravenMatematike = izbira(p.ravenMatematike, "Raven matematike", RAVNI);
     if ("predmeti" in p) {
       if (!Array.isArray(p.predmeti) || p.predmeti.length > MAX_PREDMETOV || !p.predmeti.every((x) => PREDMETI.has(x)))

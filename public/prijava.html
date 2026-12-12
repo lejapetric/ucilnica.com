@@ -27,7 +27,7 @@
               <p id="podnaslov" class="racun-tabla-pod">Nadaljuj s pripravo na maturo.</p>
 
               <form id="obrazec" class="racun-tabla-obrazec" novalidate>
-                <div class="prijava-polja-vrsta" data-registracija hidden>
+                <div class="prijava-polja-vrsta prijava-polja-vrsta--starost" data-registracija hidden>
                   <label class="prijava-polje">
                     <span>Ime</span>
                     <input name="ime" type="text" autocomplete="given-name" maxlength="100">
@@ -35,6 +35,10 @@
                   <label class="prijava-polje">
                     <span>Priimek</span>
                     <input name="priimek" type="text" autocomplete="family-name" maxlength="100">
+                  </label>
+                  <label class="prijava-polje prijava-polje--starost">
+                    <span>Starost</span>
+                    <input name="starost" type="number" inputmode="numeric" min="10" max="120" placeholder="neobv." aria-label="Starost (neobvezno)">
                   </label>
                 </div>
                 <label class="prijava-polje">
@@ -57,10 +61,34 @@
                   <li data-pravilo="velika">Vsaj 1 velika tiskana črka</li>
                   <li data-pravilo="stevilka">Vsaj 1 številka</li>
                 </ul>
-                <label class="prijava-polje" data-registracija hidden>
-                  <span>Starost <span class="prijava-neobvezno">(neobvezno)</span></span>
-                  <input name="starost" type="number" inputmode="numeric" min="10" max="120" placeholder="npr. 18">
-                </label>
+                <fieldset class="prijava-sola" data-registracija hidden>
+                  <legend>Šola <span class="prijava-neobvezno">(neobvezno)</span></legend>
+                  <div class="racun-izbira" role="radiogroup" aria-label="Vrsta šole">
+                    <label><input type="radio" name="tipSole" value="gimnazija"><span>Gimnazija</span></label>
+                    <label><input type="radio" name="tipSole" value="srednja_strokovna"><span>Srednja strokovna šola</span></label>
+                    <label><input type="radio" name="tipSole" value="neznano" checked><span>Neznano</span></label>
+                  </div>
+                  <div class="prijava-polja-vrsta prijava-polja-vrsta--sola">
+                    <label class="prijava-polje" hidden>
+                      <span>Gimnazija</span>
+                      <select name="solaIzbira"></select>
+                    </label>
+                    <label class="prijava-polje">
+                      <span>Ime šole</span>
+                      <input name="sola" type="text" maxlength="120" placeholder="npr. Šolski center Kranj">
+                    </label>
+                    <label class="prijava-polje">
+                      <span>Letnik</span>
+                      <select name="letnik">
+                        <option value="">Izberi</option>
+                        <option value="1">1. letnik</option>
+                        <option value="2">2. letnik</option>
+                        <option value="3">3. letnik</option>
+                        <option value="4">4. letnik</option>
+                      </select>
+                    </label>
+                  </div>
+                </fieldset>
                 <p id="sporocilo" class="prijava-sporocilo" role="alert"></p>
                 <div class="racun-tabla-gumbi">
                   <button type="submit" id="potrdi" class="btn btn-primary">Prijava</button>
@@ -106,9 +134,12 @@
   <div id="footer"></div>
 
   <script src="/components/components.js"></script>
+  <script src="/components/sola.js"></script>
   <script>
     (() => {
       const form = document.getElementById("obrazec");
+      // šola: gimnazija s seznama ali vpis imena (components/sola.js)
+      window.ucilnicaSola?.vezi(form);
       const sporocilo = document.getElementById("sporocilo");
       const ponovno = document.getElementById("ponovno");
       const PRAVILA = {
@@ -212,9 +243,10 @@
             return;
           }
           delete podatki.geslo2;
-          if (!podatki.starost) delete podatki.starost;
+          delete podatki.solaIzbira;
+          for (const k of ["starost", "sola", "letnik"]) if (!podatki[k]?.trim()) delete podatki[k];
         } else {
-          for (const k of ["ime", "priimek", "starost", "geslo2"]) delete podatki[k];
+          for (const k of ["ime", "priimek", "starost", "geslo2", "tipSole", "solaIzbira", "sola", "letnik"]) delete podatki[k];
           if (!podatki.email?.trim() || !podatki.geslo) {
             sporocilo.textContent = "Vpiši e-naslov in geslo.";
             return;

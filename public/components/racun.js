@@ -5,6 +5,14 @@
   const stran = document.currentScript?.dataset.stran;
   const TEMA_KLJUC = "piflar-tema-izbira";
   const VELIKOST_SLIKE = 256; // px, slika se pomanjša v brskalniku
+  // Barve predmetov (enake kot knjige na polici, components/polica.js)
+  const BARVE_PREDMETOV = {
+    matematika: "#D2343F", slovenscina: "#B5782B", anglescina: "#1F3A68", fizika: "#1E4FB8",
+    kemija: "#0B7285", biologija: "#2E7D4F", informatika: "#2458D3", geografija: "#1F6A8A",
+    zgodovina: "#8A5A21", nemscina: "#B8261C", francoscina: "#24418F", italijanscina: "#A84A27",
+    spanscina: "#1C56A3", psihologija: "#6A4CA8", sociologija: "#0E6F68", filozofija: "#3A4A6B",
+    ekonomija: "#16704A", glasba: "#7A1F3D", umetnostna_zgodovina: "#9A4317",
+  };
 
   const poslji = (metoda, pot, telo) =>
     fetch(pot, {
@@ -79,29 +87,69 @@
     form.sola.value = u.sola ?? "";
     form.letnik.value = u.letnik ?? "";
     form.letoMature.value = u.letoMature ?? "";
-    form.querySelector(`[name="tipSole"][value="${u.tipSole ?? "gimnazija"}"]`).checked = true;
+    (form.querySelector(`[name="tipSole"][value="${u.tipSole}"]`) ?? form.querySelector('[name="tipSole"][value="neznano"]')).checked = true;
+    // gimnazija s seznama, leto mature iz letnika (components/sola.js)
+    window.ucilnicaSola?.vezi(form);
     form.querySelector(`[name="ravenMatematike"][value="${u.ravenMatematike ?? ""}"]`).checked = true;
 
-    // Moji predmeti: seznam predmetov splošne ali poklicne mature (po vrsti šole),
-    // imena vzamemo s kart na naslovnici, da je seznam vedno enak kot tam.
+    // Moji predmeti: seznam predmetov splošne ali poklicne mature (po vrsti šole; če
+    // vrsta šole ni znana, oba), imena vzamemo s kart na naslovnici, da je seznam
+    // vedno enak kot tam. Vsak predmet je ploščica v barvi predmeta (kot na polici).
     const izbrani = new Set(u.predmeti ?? []);
     const izbira = document.getElementById("predmetiIzbira");
+    const stevec = document.getElementById("predmetiStevec");
     let vsiPredmeti = [];
+    const vidniPredmeti = () => {
+      const tip = form.tipSole.value;
+      if (tip === "neznano") return vsiPredmeti;
+      return vsiPredmeti.filter((p) => p.slug.startsWith("poklicna_") === (tip === "srednja_strokovna"));
+    };
+    const osveziStevec = () => {
+      const n = vidniPredmeti().filter((p) => izbrani.has(p.slug)).length;
+      stevec.textContent = n ? `Izbranih: ${n}` : "";
+    };
+    const ploscica = (p) => {
+      const label = document.createElement("label");
+      label.className = "racun-predmet";
+      label.style.setProperty("--predmet", BARVE_PREDMETOV[p.slug.replace(/^poklicna_/, "")] ?? "var(--primary)");
+      const cb = Object.assign(document.createElement("input"), { type: "checkbox", value: p.slug, checked: izbrani.has(p.slug) });
+      cb.addEventListener("change", () => {
+        cb.checked ? izbrani.add(p.slug) : izbrani.delete(p.slug);
+        osveziStevec();
+      });
+      const znak = document.createElement("span");
+      znak.className = "racun-predmet-znak";
+      znak.setAttribute("aria-hidden", "true");
+      znak.textContent = p.ime.slice(0, 2);
+      const ime = document.createElement("span");
+      ime.className = "racun-predmet-ime";
+      ime.textContent = p.ime;
+      const kljukica = document.createElement("span");
+      kljukica.className = "racun-predmet-kljukica";
+      kljukica.setAttribute("aria-hidden", "true");
+      label.append(cb, znak, ime, kljukica);
+      return label;
+    };
     const izrisiPredmete = () => {
-      const poklicna = form.tipSole.value === "srednja_strokovna";
-      const nasi = vsiPredmeti.filter((p) => p.slug.startsWith("poklicna_") === poklicna);
+      const nasi = vidniPredmeti();
+      const skupine = [
+        ["Splošna matura", nasi.filter((p) => !p.slug.startsWith("poklicna_"))],
+        ["Poklicna matura", nasi.filter((p) => p.slug.startsWith("poklicna_"))],
+      ].filter(([, s]) => s.length);
       izbira.replaceChildren(
-        ...nasi.map((p) => {
-          const label = document.createElement("label");
-          const cb = Object.assign(document.createElement("input"), { type: "checkbox", value: p.slug, checked: izbrani.has(p.slug) });
-          cb.addEventListener("change", () => (cb.checked ? izbrani.add(p.slug) : izbrani.delete(p.slug)));
-          const ime = document.createElement("span");
-          ime.textContent = p.ime;
-          label.append(cb, ime);
-          return label;
+        ...skupine.flatMap(([naslov, seznam]) => {
+          const mreza = document.createElement("div");
+          mreza.className = "racun-predmeti-mreza";
+          mreza.append(...seznam.map(ploscica));
+          if (skupine.length === 1) return [mreza];
+          const h = document.createElement("h3");
+          h.className = "racun-predmeti-skupina";
+          h.textContent = naslov;
+          return [h, mreza];
         })
       );
       if (!nasi.length) izbira.textContent = "Seznama predmetov ni bilo mogoče naložiti.";
+      osveziStevec();
     };
     try {
       const html = await (await fetch("/")).text();
@@ -172,9 +220,7 @@
         // predmeti druge mature (npr. po menjavi šole) se ne shranijo; če seznama
         // ni bilo mogoče naložiti, shranjene izbire ne spreminjamo
         ...(vsiPredmeti.length && {
-          predmeti: [...izbrani].filter(
-            (p) => vsiPredmeti.some((x) => x.slug === p) && p.startsWith("poklicna_") === (form.tipSole.value === "srednja_strokovna")
-          ),
+          predmeti: [...izbrani].filter((p) => vidniPredmeti().some((x) => x.slug === p)),
         }),
         slika,
       });
