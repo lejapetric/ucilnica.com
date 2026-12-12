@@ -181,6 +181,7 @@
     };
 
     form.uporabniskoIme.addEventListener("input", () => (izrisiSliko(), izrisiGlavo()));
+    const preveriIme = window.piflarPreveriIme(form.uporabniskoIme);
     izrisiSliko();
     izrisiGlavo();
     document.getElementById("slikaGumbi").hidden = false;
@@ -210,6 +211,7 @@
       const ui = form.uporabniskoIme.value.trim();
       if (ui.length < 3 || ui.length > 30 || !/^[\p{L}\p{N}._-]+$/u.test(ui))
         return sporoci(sporocilo, "Uporabniško ime mora imeti 3–30 znakov: črke, številke, pike, vezaje ali podčrtaje (brez presledkov).");
+      if (!(await preveriIme())) return sporoci(sporocilo, "To uporabniško ime je že zasedeno. Izberi drugo.");
       const res = await poslji("PATCH", "/api/jaz", {
         uporabniskoIme: ui,
         sola: form.sola.value,

@@ -46,6 +46,16 @@ async function posljiNovoPotrditev(req, uporabnik) {
   }
 }
 
+// GET /api/uporabnisko-ime?ime=…  → { prosto, napaka? }  (sprotno preverjanje v obrazcu;
+// prijavljenemu uporabniku njegovo ime šteje kot prosto)
+const preveriUporabniskoIme = async (req, res) => {
+  const ime = typeof req.query.ime === "string" ? req.query.ime : "";
+  const napaka = napakaUporabniskegaImena(ime);
+  if (napaka) return res.status(200).json({ prosto: false, napaka });
+  const zasedeno = await jeZasedeno(ime, req.uporabnik?._id);
+  res.status(200).json(zasedeno ? { prosto: false, napaka: "To uporabniško ime je že zasedeno." } : { prosto: true });
+};
+
 // POST /api/registracija  { uporabniskoIme, email, geslo, tipSole?, sola?, letnik? }
 // Vrsta šole, šola in letnik so neobvezni; iz letnika se izračuna leto mature.
 // Račun se ustvari nepotrjen; prijava je mogoča šele po kliku na povezavo v e-pošti.
@@ -149,15 +159,17 @@ const laznoPreverjanje = async (geslo) => {
 };
 
 // POST /api/prijava  { email, geslo }
+// Polje email sprejme e-naslov ali uporabniško ime (brez @).
+const NAPACNA_PRIJAVA = "Napačen e-naslov, uporabniško ime ali geslo.";
 const prijava = async (req, res) => {
   const { email, geslo } = req.body ?? {};
   if (typeof email !== "string" || typeof geslo !== "string" || !email.trim() || !geslo)
-    return res.status(400).json({ message: "Vpiši e-naslov in geslo." });
-  if (email.length > 254 || geslo.length > 200)
-    return res.status(401).json({ message: "Napačen e-naslov ali geslo." });
-  const uporabnik = await Uporabnik.findOne({ email: email.toLowerCase().trim() }).select("+gesloHash");
+    return res.status(400).json({ message: "Vpiši e-naslov ali uporabniško ime in geslo." });
+  if (email.length > 254 || geslo.length > 200) return res.status(401).json({ message: NAPACNA_PRIJAVA });
+  const kdo = email.trim().toLowerCase();
+  const uporabnik = await Uporabnik.findOne(kdo.includes("@") ? { email: kdo } : { uporabniskoImeKljuc: kdo }).select("+gesloHash");
   const pravilno = uporabnik ? await uporabnik.preveriGeslo(geslo) : await laznoPreverjanje(geslo);
-  if (!pravilno) return res.status(401).json({ message: "Napačen e-naslov ali geslo." });
+  if (!pravilno) return res.status(401).json({ message: NAPACNA_PRIJAVA });
   if (uporabnik.emailPotrjen === false)
     return res.status(403).json({
       message: "E-naslov še ni potrjen. Klikni na povezavo, ki smo ti jo poslali po e-pošti.",
@@ -234,4 +246,4 @@ const jaz = (req, res) => {
   res.status(200).json(u);
 };
 
-export default { registracija, potrdiEmail, ponovnoPotrditev, pozabljenoGeslo, ponastaviGeslo, prijava, odjava, jaz };
+export default { preveriUporabniskoIme, registracija, potrdiEmail, ponovnoPotrditev, pozabljenoGeslo, ponastaviGeslo, prijava, odjava, jaz };

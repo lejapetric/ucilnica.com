@@ -40,9 +40,9 @@
         <form id="profil" class="racun-kartice" novalidate hidden>
           <section class="racun-kartica">
             <h2>Osebni podatki</h2>
-            <label class="prijava-polje"><span>Uporabniško ime</span>
+            <label class="prijava-polje"><span>Uporabniško ime <span class="prijava-obvezno" aria-hidden="true">*</span></span>
               <input name="uporabniskoIme" type="text" autocomplete="username" minlength="3" maxlength="30" required spellcheck="false">
-              <small>Tako te vidijo na strani. 3–30 znakov, brez presledkov.</small></label>
+              <small data-ime-stanje>Tako te vidijo na strani. 3–30 znakov, brez presledkov.</small></label>
             <label class="prijava-polje"><span>E-naslov</span>
               <input name="email" type="email" disabled>
               <small>E-naslova zaenkrat ni mogoče spremeniti.</small></label>

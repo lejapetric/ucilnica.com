@@ -280,6 +280,53 @@ function prikaznoIme(u) {
 }
 window.piflarIme = prikaznoIme;
 
+// Sprotno preverjanje uporabniškega imena (registracija, Uredi podatke): med tipkanjem
+// vpraša strežnik, ali je ime prosto, in to izpiše pod poljem (<small data-ime-stanje>).
+// Vrne funkcijo, ki ob oddaji obrazca počaka na odgovor in vrne true, če je ime prosto.
+const UPORABNISKO_IME = /^[\p{L}\p{N}._-]{3,30}$/u;
+function preveriUporabniskoIme(vnos) {
+  const stanje = vnos.closest(".prijava-polje")?.querySelector("[data-ime-stanje]");
+  const navodilo = stanje?.textContent ?? "";
+  let zadnje = null; // { ime, obljuba }
+  let casovnik;
+  const pokazi = (besedilo, razred) => {
+    if (!stanje) return;
+    stanje.textContent = besedilo;
+    stanje.classList.toggle("ime-prosto", razred === "prosto");
+    stanje.classList.toggle("ime-zasedeno", razred === "zasedeno");
+  };
+  const preveri = () => {
+    const ime = vnos.value.trim();
+    if (zadnje?.ime === ime) return zadnje.obljuba;
+    let obljuba;
+    if (!ime) obljuba = Promise.resolve({ prosto: false, napaka: null });
+    else if (!UPORABNISKO_IME.test(ime))
+      obljuba = Promise.resolve({
+        prosto: false,
+        napaka: ime.length < 3 || ime.length > 30 ? "Uporabniško ime mora imeti od 3 do 30 znakov." : "Dovoljene so črke, številke, pike, vezaji in podčrtaji (brez presledkov).",
+      });
+    else
+      obljuba = fetch(`/api/uporabnisko-ime?ime=${encodeURIComponent(ime)}`)
+        .then((r) => (r.ok ? r.json() : { prosto: true, nepreverjeno: true }))
+        .catch(() => ({ prosto: true, nepreverjeno: true })); // brez povezave odloči strežnik ob oddaji
+    zadnje = { ime, obljuba };
+    obljuba.then((o) => {
+      if (vnos.value.trim() !== ime) return;
+      if (!ime) pokazi(navodilo);
+      else if (o.prosto) pokazi(o.nepreverjeno ? navodilo : "✓ Uporabniško ime je prosto.", o.nepreverjeno ? null : "prosto");
+      else pokazi(o.napaka || "To uporabniško ime je že zasedeno.", "zasedeno");
+    });
+    return obljuba;
+  };
+  vnos.addEventListener("input", () => {
+    clearTimeout(casovnik);
+    casovnik = setTimeout(preveri, 350);
+  });
+  vnos.addEventListener("blur", preveri);
+  return async () => (await preveri()).prosto;
+}
+window.piflarPreveriIme = preveriUporabniskoIme;
+
 // Inicialke iz uporabniškega imena: prva črka in prva naslednja velika črka
 // ("LejaPetrič" → LP, "bor.kos" → BK), sicer iz imena in priimka
 function inicialke(u) {

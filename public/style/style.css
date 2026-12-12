@@ -5947,3 +5947,19 @@ html[data-theme="dark"] .racun-predmet-znak {
 .sola-seznam .sola-seznam-prazno:hover {
     background: none;
 }
+
+/* obvezna polja in stanje uporabniškega imena (prijava.html, profil.html) */
+.prijava-obvezno {
+    color: var(--danger, #D2343F);
+    font-weight: 700;
+}
+
+.prijava-polje small.ime-prosto {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.prijava-polje small.ime-zasedeno {
+    color: var(--danger, #D2343F);
+    font-weight: 600;
+}

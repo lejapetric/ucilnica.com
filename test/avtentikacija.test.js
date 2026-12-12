@@ -156,6 +156,18 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   assert.equal(prijava.status, 200);
   const piskotek = piskotekIz(prijava);
 
+  // prijava z uporabniškim imenom (velike/male črke niso pomembne)
+  assert.equal((await post("/prijava", { email: "ananovak", geslo })).status, 200);
+  assert.equal((await post("/prijava", { email: "ananovak", geslo: "Napacno123" })).status, 401);
+  assert.equal((await post("/prijava", { email: "nekdo", geslo })).status, 401);
+
+  // sprotno preverjanje uporabniškega imena
+  const prosto = async (ime, piskotek) => (await (await get(`/uporabnisko-ime?ime=${encodeURIComponent(ime)}`, piskotek)).json()).prosto;
+  assert.equal(await prosto("anaNOVAK"), false, "zasedeno ne glede na velike črke");
+  assert.equal(await prosto("AnaNovak", piskotek), true, "svoje ime je prosto");
+  assert.equal(await prosto("Nekdo.Drug"), true);
+  assert.equal(await prosto("a b"), false);
+
   assert.equal((await get("/jaz")).status, 401);
   assert.equal((await (await get("/jaz", piskotek)).json()).uporabniskoIme, "AnaNovak");
 
