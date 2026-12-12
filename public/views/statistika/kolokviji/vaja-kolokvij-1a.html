@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: 1. kolokvij za vajo (A) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Nov kolokvij za vajo iz statistike (opisna statistika, slučajne spremenljivke) v obliki pravega kolokvija, z rešitvami po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Kolokvij za vajo</span>
+          <h1>1. kolokvij za vajo, različica A</h1>
+          <p>Opisna statistika in slučajne spremenljivke. Enaka oblika kot pravi kolokvij: teorija (40 točk) in naloge (60 točk), 90 minut, dovoljena sta list s formulami in tabela \(\Phi(z)\). Rešitve odpri šele po reševanju.</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Na vzorcu 150 zaposlenih so merili čas vožnje v službo (min). SPSS: Mean 34,2; Median 32; Mode 30; Std. Deviation 8,4; Variance 70,56; Range 45; Percentiles 25: 28, 50: 32, 75: 39.</p>
+            <p>(a) Razloži povprečje in mediano. (b) Izračunaj variacijski koeficient in ga razloži. (c) Približno koliko zaposlenih se vozi več kot 39 minut? (d) Ali je porazdelitev simetrična? Utemelji.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Zaposleni se v povprečju vozijo 34,2 minute; polovica se jih vozi največ 32 minut, polovica vsaj 32 minut.</p><p>(b) \(K_v = \frac{8{,}4}{34{,}2} \cdot 100 = 24{,}6\,\%\): zmerna razpršenost.</p><p>(c) \(q_3 = 39\): četrtina zaposlenih se vozi več kot 39 minut, to je približno \(0{,}25 \cdot 150 \approx 37\) ljudi.</p><p>(d) Ne: \(\bar x = 34{,}2 &gt; M_e = 32 &gt; M_o = 30\), porazdelitev je asimetrična v desno (nekaj zelo dolgih voženj dvigne povprečje).</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Teža jabolk je \(N(180, 20)\) g. (a) Verjetnost, da je jabolko težje od 200 g? (b) Delež jabolk med 150 in 210 g? (c) Najtežjih 5 % jabolk gre v izvoz. Kolikšna je najmanjša teža izvoznega jabolka? (d) Koliko od 2000 jabolk je lažjih od 150 g? Skice!</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(z = \frac{200 - 180}{20} = 1\): \(P = 0{,}5 - 0{,}3413 = 0{,}1587\).</p><p>(b) \(z_1 = -1{,}5\), \(z_2 = 1{,}5\): \(2 \cdot 0{,}4332 = 0{,}8664\).</p><p>(c) Desno od meje je 5 %: \(\Phi(z) = 0{,}45\), \(z = 1{,}645\); \(x = 180 + 1{,}645 \cdot 20 = 212{,}9\) g.</p><p>(d) \(P(X &lt; 150) = 0{,}5 - 0{,}4332 = 0{,}0668\); \(0{,}0668 \cdot 2000 \approx 134\) jabolk.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Dnevna poraba vode (l) 120 gospodinjstev: [100, 150): 14, [150, 200): 30, [200, 250): 40, [250, 300): 24, [300, 350]: 12.</p>
+            <p>(a) Izračunaj \(p_i\) in \(F_i\). (b) \(\bar x\), \(s\), \(K_v\). (c) Mediana in modus. (d) Kolikšen delež gospodinjstev porabi več kot 280 l?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(p_i\): 0,117; 0,25; 0,333; 0,2; 0,1. \(F_i\): 14, 44, 84, 108, 120.</p><p>(b) Sredine 125, 175, 225, 275, 325. \(\sum f_i x_{si} = 26500\), \(\bar x = 220{,}83\) l. \(\sum f_i x_{si}^2 = 6\,245\,000\): \(s^2 = \frac{6\,245\,000 - 120 \cdot 220{,}83^2}{119} = 3301{,}8\), \(s = 57{,}5\) l, \(K_v = 26{,}0\,\%\).</p><p>(c) \(\frac{n}{2} = 60\), \(F_2 = 44 &lt; 60 \le F_3 = 84\): \(M_e = 200 + \frac{60 - 44}{40} \cdot 50 = 220\) l. Modalni razred [200, 250): \(M_o = 200 + \frac{40 - 30}{(40 - 30) + (40 - 24)} \cdot 50 = 219{,}2\) l.</p><p>(d) \(R_{280} = F_3 + f_4 \cdot \frac{280 - 250}{50} = 84 + 24 \cdot 0{,}6 = 98{,}4\); \(P_{280} = \frac{98{,}4}{120} = 82\,\%\). Več kot 280 l porabi 18 % gospodinjstev.</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>12 % spletnih naročil kupci vrnejo. Opazujemo 15 naročil, \(X\) je število vrnjenih. (a) Zakon in funkcijska oblika. (b) Verjetnost, da sta vrnjeni natanko dve. (c) Verjetnost, da je vrnjeno največ eno. (d) \(M(X)\) in \(\sigma(X)\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(X \sim B(15;\ 0{,}12)\): \(P(X = k) = \binom{15}{k} 0{,}12^k 0{,}88^{15-k}\), \(k = 0, \dots, 15\).</p><p>(b) \(P(X = 2) = 105 \cdot 0{,}0144 \cdot 0{,}88^{13} = 0{,}287\).</p><p>(c) \(P(X \le 1) = 0{,}88^{15} + 15 \cdot 0{,}12 \cdot 0{,}88^{14} = 0{,}147 + 0{,}301 = 0{,}448\).</p><p>(d) \(M(X) = 1{,}8\), \(\sigma(X) = \sqrt{15 \cdot 0{,}12 \cdot 0{,}88} = 1{,}26\).</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/vaja-kolokvij-1b.html"><span class="link-item-text"><strong>1. kolokvij za vajo, različica B</strong><small>Še en kolokvij iste snovi</small></span><span class="arrow">→</span></a>
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Pravi primeri in primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

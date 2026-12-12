@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osnove verjetnosti in kombinatorike — razlaga in rešene naloge | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: poskus in dogodki, računanje z dogodki, klasična definicija verjetnosti, lastnosti verjetnosti, neodvisni in nezdružljivi dogodki, pravilo produkta in vsote, permutacije, variacije, kombinacije. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 3</span>
+          <h1>Osnove verjetnostnega računa</h1>
+          <p>Poskus, naključni dogodki in računanje z njimi, klasična definicija verjetnosti in njene lastnosti ter kombinatorika, s katero preštejemo ugodne in vse možne izide. To je osnova za slučajne spremenljivke v naslednjih dveh poglavjih.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>4</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>6</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>6</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule z lista na izpitu</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th></th><th>Formula</th><th>Pomen</th></tr></thead>
+            <tbody>
+              <tr><td>Verjetnost dogodka \(A\)</td><td>\(P(A) = \dfrac{m}{n}\)</td><td>\(m\) število ugodnih, \(n\) število vseh možnih izidov</td></tr>
+              <tr><td>Izbiranje (pravilo produkta / vsote)</td><td>IN: \(n = n_1 \cdot n_2 \cdots n_k\); ALI: \(n = n_1 + n_2 + \dots + n_k\)</td><td></td></tr>
+              <tr><td>Permutacije</td><td>\(P_n = n!\) \((0! = 1)\)</td><td>izberemo vse, nobeden se ne ponovi</td></tr>
+              <tr><td>Variacije</td><td>\(V_n^r = \dfrac{n!}{(n-r)!}\)</td><td>\(n\) elementov na \(r\) mest, vrstni red JE pomemben</td></tr>
+              <tr><td>Kombinacije</td><td>\(K_n^r = \dfrac{n!}{(n-r)!\,r!} = \dbinom{n}{r}\)</td><td>\(r\) izmed \(n\), vrstni red NI pomemben</td></tr>
+            </tbody>
+          </table></div>
+          <div class="matura-grid"><div class="matura-levo"><ul>
+            <li>\(P(A) \in [0, 1]\), \(P(N) = 0\), \(P(G) = 1\), \(P(\bar A) = 1 - P(A)\)</li>
+            <li>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\); nezdružljiva: \(P(A \cup B) = P(A) + P(B)\)</li>
+            <li>neodvisna: \(P(A \cap B) = P(A) \cdot P(B)\); nezdružljiva: \(P(A \cap B) = 0\)</li>
+          </ul></div></div>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">3.1</span> Poskus, dogodki in računanje z dogodki</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">3.2</span> Verjetnost in njene lastnosti</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">3.3</span> Kombinatorika</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">3.4</span> Verjetnost s kombinatoriko</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">3.1</span>
+            <h2>Poskus, dogodki in računanje z dogodki</h2>
+            <p>Naključni, gotovi in nemogoči dogodek, vsota, produkt in nasprotni dogodek.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Poskus</strong> je izvedba natanko določenih pogojev, pri katerih opazujemo enega ali več dogodkov. Če se dogodek v nekaterih ponovitvah zgodi, v drugih pa ne, in izida ne znamo napovedati z gotovostjo, je to <strong>naključni (slučajni) dogodek</strong>. Primer: poskus „met kocke“, dogodek „pade 5 pik“.</p>
+            <div class="concept-list two-col">
+              <div class="concept"><h4>Gotov dogodek \(G\)</h4><p class="concept-desc">Zgodi se v vsaki izvedbi poskusa (pri metu kocke: „pade največ 6 pik“).</p></div>
+              <div class="concept"><h4>Nemogoč dogodek \(N\)</h4><p class="concept-desc">Ne zgodi se nikoli („pade 7 pik“).</p></div>
+              <div class="concept"><h4>Vsota \(A \cup B\)</h4><p class="concept-desc">Zgodi se, ko se zgodi \(A\) <strong>ali</strong> \(B\) (vsaj eden).</p></div>
+              <div class="concept"><h4>Produkt \(A \cap B\)</h4><p class="concept-desc">Zgodi se, ko se zgodita <strong>oba</strong>, \(A\) in \(B\).</p></div>
+              <div class="concept"><h4>Nasprotni dogodek \(\bar A\)</h4><p class="concept-desc">Zgodi se natanko tedaj, ko se \(A\) ne zgodi: \(A \cup \bar A = G\), \(A \cap \bar A = N\).</p></div>
+              <div class="concept"><h4>Nezdružljiva dogodka</h4><p class="concept-desc">Ne moreta se zgoditi hkrati: \(A \cap B = N\).</p></div>
+            </div>
+            <p><strong>Elementarni dogodek</strong> se ne da razstaviti; <strong>sestavljeni</strong> dogodek je vsota nezdružljivih dogodkov. Množica dogodkov \(S = \{E_1, E_2, \dots\}\) je <strong>popoln sistem dogodkov</strong>, če se v vsaki ponovitvi poskusa zgodi natanko eden od njih.</p>
+            <p>Pri metu kocke (\(E_i\): „pade \(i\) pik“) je \(S = \{E_1, \dots, E_6\}\) popoln sistem. „Liho število pik“ je \(A = E_1 \cup E_3 \cup E_5\), „sodo“ je \(B = E_2 \cup E_4 \cup E_6 = \bar A\); \(A\) in \(B\) sta nezdružljiva.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Zapiši dogodek z elementarnimi dogodki</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pri metu kocke zapišite dogodke: \(C\) „padlo je vsaj 5 pik“, \(D\) „padle so manj kot 3 pike“, \(F\) „padlo je več kot 3 in manj kot 6 pik“. Ali sta \(C\) in \(D\) nezdružljiva?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „zapišite dogodek“, „vsota / produkt dogodkov“, „nezdružljiva“, „nasprotni dogodek“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Naštej izide, pri katerih se dogodek zgodi. „Vsaj“ vključuje mejo, „manj kot“ ne.</p><div class="na-nalogi"><p>\(C\): 5 ali 6 pik. \(D\): 1 ali 2 piki. \(F\): 4 ali 5 pik.</p></div></li>
+              <li><p class="korak">Zapiši kot vsoto elementarnih dogodkov.</p><div class="na-nalogi"><p>\(C = E_5 \cup E_6\), \(D = E_1 \cup E_2\), \(F = E_4 \cup E_5\).</p></div></li>
+              <li><p class="korak">Nezdružljivost: ali imata dogodka skupen izid?</p><div class="na-nalogi"><p>\(C \cap D = N\): nezdružljiva. \(C \cap F = E_5\): združljiva.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">3.2</span>
+            <h2>Verjetnost in njene lastnosti</h2>
+            <p>Klasična definicija, nasprotni dogodek, vsota dogodkov, neodvisnost.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Verjetnost meri, kako pogosto se dogodek zgodi: je delež pojavitev v zelo veliko ponovitvah poskusa. Če so vsi izidi enako verjetni, velja <strong>klasična definicija</strong>:</p>
+            <div class="formula-card">\(P(A) = \dfrac{m}{n} = \dfrac{\text{število ugodnih izidov}}{\text{število vseh možnih izidov}}\)</div>
+            <ul>
+              <li>\(P(A) \in [0, 1]\), \(P(N) = 0\), \(P(G) = 1\).</li>
+              <li><strong>Nasprotni dogodek:</strong> \(P(\bar A) = 1 - P(A)\). Uporabno pri „vsaj eden“: \(P(\text{vsaj eden}) = 1 - P(\text{nobeden})\).</li>
+              <li><strong>Vsota:</strong> \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\). Produkt odštejemo, ker smo ga šteli dvakrat. Pri nezdružljivih dogodkih je \(P(A \cap B) = 0\).</li>
+              <li><strong>Neodvisna dogodka:</strong> verjetnost enega ne vpliva na drugega (npr. zaporedni meti kovanca): \(P(A \cap B) = P(A) \cdot P(B)\).</li>
+            </ul>
+            <div class="pazi"><strong>Pazi:</strong> nezdružljiva in neodvisna nista isto. Nezdružljiva dogodka s pozitivno verjetnostjo sta celo <em>odvisna</em>: če se zgodi \(A\), se \(B\) zagotovo ne.</div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Klasična verjetnost (preštej izide)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hkrati vržemo modro in zeleno pošteno kocko. Kolikšna je verjetnost, da je vsota pik (a) enaka 8, (b) manjša od 5? (zbirka 2.2)</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enako verjetni izidi (kocka, kovanec, karte, žrebanje), „kolikšna je verjetnost“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Določi vse možne izide \(n\) (pravilo produkta).</p><div class="na-nalogi"><p>Kocki ločimo po barvi: \(n = 6 \cdot 6 = 36\) parov (modra, zelena).</p></div></li>
+              <li><p class="korak">Naštej ali preštej ugodne izide \(m\).</p><div class="na-nalogi"><p>(a) Vsota 8: (2,6), (3,5), (4,4), (5,3), (6,2), \(m = 5\). (b) Vsota 2, 3 ali 4: (1,1); (1,2), (2,1); (1,3), (2,2), (3,1), \(m = 6\).</p></div></li>
+              <li><p class="korak">\(P = m/n\), okrajšaj.</p><div class="na-nalogi"><p>(a) \(P = \dfrac{5}{36} = 0{,}139\). (b) \(P = \dfrac{6}{36} = \dfrac16 = 0{,}167\).</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1 (zbirka 2.1):</strong> Verjetnost, da pri 4 metih kovanca vedno pade ista stran?</p><p>\(n = 2^4 = 16\), ugodna sta GGGG in CCCC: \(P = \dfrac{2}{16} = \dfrac18\).</p></div>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Tip 3: Verjetnost vsote dogodkov („ali“)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V skupini je 15 fantov in 10 deklet. Tretjina fantov in petina deklet ima modre oči. Kolikšna je verjetnost, da je naključno izbrana oseba fant ali ima modre oči?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „… ali …“, „bodisi … bodisi …“; dve lastnosti, ki se lahko zgodita hkrati.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Označi dogodka in izračunaj njuni verjetnosti.</p><div class="na-nalogi"><p>\(F\): fant, \(P(F) = \dfrac{15}{25}\). Modre oči ima \(5 + 2 = 7\) oseb: \(P(M) = \dfrac{7}{25}\).</p></div></li>
+              <li><p class="korak">Ali sta združljiva? Izračunaj \(P(A \cap B)\).</p><div class="na-nalogi"><p>Fant z modrimi očmi: 5 oseb, \(P(F \cap M) = \dfrac{5}{25}\).</p></div></li>
+              <li><p class="korak">Vstavi v \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\).</p><div class="na-nalogi"><p>\(P(F \cup M) = \dfrac{15 + 7 - 5}{25} = \dfrac{17}{25} = 0{,}68\).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">3.3</span>
+            <h2>Kombinatorika</h2>
+            <p>Pravilo produkta in vsote, permutacije, variacije, kombinacije.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Kombinatorika</strong> prešteva razporeditve končne množice. Z njo določimo \(m\) in \(n\) v klasični definiciji verjetnosti.</p>
+            <ul>
+              <li><strong>Pravilo produkta</strong> (IN): izbiramo v \(k\) zaporednih korakih z \(n_1, n_2, \dots, n_k\) možnostmi: \(n = n_1 n_2 \cdots n_k\). Nina ima 4 majice, 3 krila in 2 para nogavic: \(4 \cdot 3 \cdot 2 = 24\) načinov.</li>
+              <li><strong>Pravilo vsote</strong> (ALI): izberemo eno možnost iz ene od paroma tujih množic: \(n = n_1 + \dots + n_k\). 2 para hlač ali 4 krila: \(2 + 4 = 6\).</li>
+              <li><strong>Permutacije</strong> \(P_n = n!\): razporeditve vseh \(n\) različnih elementov na \(n\) mest.</li>
+              <li><strong>Variacije</strong> \(V_n^r = \dfrac{n!}{(n-r)!}\): \(r\) izmed \(n\) na \(r\) mest, <strong>vrstni red je pomemben</strong> (predsednik, namestnik, tajnik).</li>
+              <li><strong>Kombinacije</strong> \(K_n^r = \dbinom{n}{r}\): izberemo \(r\) izmed \(n\), <strong>vrstni red ni pomemben</strong> (loto, ekipa, karte v roki, knjige s police).</li>
+            </ul>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Vprašanje</th><th>Ali izberemo vse?</th><th>Ali je vrstni red pomemben?</th><th>Formula</th></tr></thead><tbody>
+              <tr><td>razporedi vse v vrsto</td><td>da</td><td>da</td><td>\(n!\)</td></tr>
+              <tr><td>izberi \(r\) z vlogami / na mesta</td><td>ne</td><td>da</td><td>\(V_n^r\)</td></tr>
+              <tr><td>izberi \(r\) brez vlog</td><td>ne</td><td>ne</td><td>\(\binom{n}{r}\)</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Tip 4: Permutacije s pogoji (skupine skupaj)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na koliko načinov lahko v vrsto razporedimo 4 ženske in 3 moške, če (a) stojijo poljubno, (b) stojijo moški skupaj in ženske skupaj, (c) stojijo vsi trije moški skupaj?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „v vrsto“, „razporedimo“, „skupaj“, „na prvem mestu mora biti …“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Brez pogojev: \(n!\).</p><div class="na-nalogi"><p>(a) \(7! = 5040\).</p></div></li>
+              <li><p class="korak">Skupino, ki mora stati skupaj, obravnavaj kot eno enoto. Premešaj enote, nato še elemente znotraj vsake skupine.</p><div class="na-nalogi"><p>(b) 2 enoti: \(2!\), znotraj: \(4!\) in \(3!\): \(2! \cdot 4! \cdot 3! = 288\). (c) 4 ženske + 1 skupina moških = 5 enot: \(5! \cdot 3! = 720\).</p></div></li>
+              <li><p class="korak">Pogoj na mestu (npr. prva cifra): začni pri mestu s pogojem in uporabi pravilo produkta.</p><div class="na-nalogi"><p>Primer: 9-mestna števila iz cifer 1–9 (vsaka enkrat), večja ali enaka 400 000 000: prva cifra 4–9 (6 možnosti), nato \(8!\): \(6 \cdot 8! = 241\,920\).</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Tip 5: Variacije ali kombinacije?</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>(a) Na koliko načinov v 10-članskem društvu izberemo predsednika, namestnika in tajnika? (b) Na koliko načinov selektor izmed 12 igralcev izbere 5-člansko ekipo (vsi igrajo na vseh mestih)?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izbiramo le del elementov; ključno je, ali imajo izbrani različne vloge.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vprašaj se: če izbranim zamenjam vrstni red / vloge, ali dobim drugačen izid?</p><div class="na-nalogi"><p>(a) Da (Ana predsednica, Bor tajnik ≠ obratno): variacije. (b) Ne (ekipa je ista): kombinacije.</p></div></li>
+              <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>(a) \(V_{10}^3 = \dfrac{10!}{7!} = 10 \cdot 9 \cdot 8 = 720\). (b) \(\dbinom{12}{5} = 792\).</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Na koliko načinov izmed 8 različnih kart izberemo 3?</p><p>\(\binom{8}{3} = 56\).</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">3.4</span>
+            <h2>Verjetnost s kombinatoriko</h2>
+            <p>Ugodne in vse izide preštejemo s kombinatoriko.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Pri izbiranju iz skupine z dvema vrstama elementov (člani / nečlani, dobri / slabi) je verjetnost, da med \(r\) izbranimi dobimo natanko \(k\) elementov prve vrste:</p>
+            <div class="formula-card">\(P = \dfrac{\binom{M}{k}\binom{N-M}{r-k}}{\binom{N}{r}}\)</div>
+            <p>kjer je \(N\) vseh elementov, \(M\) elementov prve vrste. Števec: na koliko načinov izberemo \(k\) iz prve in \(r - k\) iz druge vrste (pravilo produkta); imenovalec: vsi izbori \(r\) izmed \(N\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Tip 6: Izbor iz dveh skupin</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Od 50 ljudi jih 35 ni v nobeni stranki, ostali so člani strank. Na slepo izberemo 5 ljudi. Kolikšna je verjetnost, da sta natanko dva člana stranke? (zbirka 2.4)</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „izberemo \(r\)“, „natanko \(k\) od njih …“, izbiramo brez vračanja.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Določi \(N\), \(M\), \(r\), \(k\).</p><div class="na-nalogi"><p>\(N = 50\), članov \(M = 15\), \(r = 5\), \(k = 2\) (in 3 nečlani).</p></div></li>
+              <li><p class="korak">Vsi izidi: \(\binom{N}{r}\); ugodni: \(\binom{M}{k}\binom{N-M}{r-k}\).</p><div class="na-nalogi"><p>\(n = \binom{50}{5} = 2\,118\,760\); \(m = \binom{15}{2}\binom{35}{3} = 105 \cdot 6545 = 687\,225\).</p></div></li>
+              <li><p class="korak">Deli.</p><div class="na-nalogi"><p>\(P = \dfrac{687\,225}{2\,118\,760} = 0{,}324\).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 2. poglavja zbirke (Osnove verjetnostnega računa).</p>
+          </div>
+          <article class="st-naloga" id="z1">
+            <h3>Naloga 1</h3>
+            <p>Kolikšna je verjetnost, da pri štirih zaporednih metih kovanca le-ta vedno pade na isto stran?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary>
+              <p>Vsi izidi: \(2^4 = 16\). Ugodna: vedno grb ali vedno cifra, \(m = 2\). \(P = \dfrac{2}{16} = \dfrac18 = 0{,}125\).</p>
+              <p>Drugače: meti so neodvisni; prvi met je poljuben, ostali trije morajo biti enaki prvemu: \(\left(\tfrac12\right)^3 = \tfrac18\).</p>
+            </details>
+          </article>
+          <article class="st-naloga" id="z2">
+            <h3>Naloga 2</h3>
+            <p>Hkrati vržemo modro in zeleno kocko. Verjetnost, da je vsota pik (a) enaka osem, (b) manjša kot pet?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary>
+              <p>\(n = 36\). (a) (2,6), (3,5), (4,4), (5,3), (6,2): \(P = \dfrac{5}{36} = 0{,}139\). (b) Vsote 2, 3, 4: \(1 + 2 + 3 = 6\) parov, \(P = \dfrac{6}{36} = \dfrac16\).</p>
+            </details>
+          </article>
+          <article class="st-naloga" id="z3">
+            <h3>Naloga 3</h3>
+            <p>Deset različnih knjig, med njimi štirje romani, razporedimo na polico. Verjetnost, da romani stojijo skupaj?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary>
+              <p>Vse razporeditve: \(10!\). Romane zlepimo v eno enoto: 6 drugih knjig + 1 enota = 7 enot, \(7!\) razporeditev, znotraj enote \(4!\). \(P = \dfrac{7! \cdot 4!}{10!} = \dfrac{24}{10 \cdot 9 \cdot 8} = \dfrac{1}{30} = 0{,}033\).</p>
+            </details>
+          </article>
+          <article class="st-naloga" id="z4">
+            <h3>Naloga 4</h3>
+            <p>Od 50 ljudi jih 35 ni v nobeni stranki. Izberemo 5 ljudi. Verjetnost, da sta natanko dva člana kakšne stranke?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary>
+              <p>Glej tip 6: \(P = \dfrac{\binom{15}{2}\binom{35}{3}}{\binom{50}{5}} = \dfrac{105 \cdot 6545}{2\,118\,760} = 0{,}324\).</p>
+            </details>
+          </article>
+          <article class="st-naloga" id="z5">
+            <h3>Naloga 5</h3>
+            <p>V razredu je 14 fantov in 12 deklet. Sedmina fantov in četrtina deklet obiskuje glasbeno šolo. Verjetnost, da je izbrana oseba (a) fant in ne obiskuje glasbene šole, (b) bodisi dekle bodisi obiskuje glasbeno šolo?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary>
+              <p>Glasbeno šolo obiskujeta \(14/7 = 2\) fanta in \(12/4 = 3\) dekleta; skupaj 26 oseb.</p>
+              <p><strong>(a)</strong> Fantov brez glasbene šole je \(14 - 2 = 12\): \(P = \dfrac{12}{26} = \dfrac{6}{13} = 0{,}462\).</p>
+              <p><strong>(b)</strong> \(D\): dekle, \(G\): glasbena šola. \(P(D \cup G) = \dfrac{12}{26} + \dfrac{5}{26} - \dfrac{3}{26} = \dfrac{14}{26} = \dfrac{7}{13} = 0{,}538\).</p>
+            </details>
+          </article>
+          <article class="st-naloga" id="z6">
+            <h3>Naloga 6</h3>
+            <p>Kolikšna je verjetnost, da bomo iz črk besede UNIVERZA sestavili besedo, ki se začne ali konča s samoglasnikom?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary>
+              <p>Beseda ima 8 različnih črk, samoglasniki so U, I, E, A (4). Vse besede (premešanke): \(8!\).</p>
+              <p>Lažje z nasprotnim dogodkom: beseda se <em>ne</em> začne in <em>ne</em> konča s samoglasnikom, torej sta prva in zadnja črka soglasnika: \(4 \cdot 3\) možnosti, vmes \(6!\). \(P(\bar A) = \dfrac{4 \cdot 3 \cdot 6!}{8!} = \dfrac{12}{56} = \dfrac{3}{14}\).</p>
+              <p>\(P(A) = 1 - \dfrac{3}{14} = \dfrac{11}{14} = 0{,}786\).</p>
+              <p>Preverba s formulo za vsoto: \(P(\text{začne}) = P(\text{konča}) = \tfrac48\), \(P(\text{oboje}) = \dfrac{4 \cdot 3}{8 \cdot 7} = \tfrac{3}{14}\): \(\tfrac12 + \tfrac12 - \tfrac{3}{14} = \tfrac{11}{14}\). ✓</p>
+            </details>
+          </article>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head"><h2>Ključ: kateri tip naloge je to?</h2></div>
+          <div class="info-card"><div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+            <tbody>
+              <tr><td>„zapišite dogodek“, „nezdružljiva“</td><td><a href="#tip-1">Tip 1</a></td></tr>
+              <tr><td>kocke, kovanci, „kolikšna je verjetnost“</td><td><a href="#tip-2">Tip 2</a></td></tr>
+              <tr><td>„… ali …“, „bodisi … bodisi“</td><td><a href="#tip-3">Tip 3</a></td></tr>
+              <tr><td>„v vrsto“, „skupaj“</td><td><a href="#tip-4">Tip 4</a></td></tr>
+              <tr><td>„izberemo \(r\) izmed \(n\)“, „odbor“, „ekipa“</td><td><a href="#tip-5">Tip 5</a></td></tr>
+              <tr><td>„natanko \(k\) od izbranih je …“</td><td><a href="#tip-6">Tip 6</a></td></tr>
+            </tbody>
+          </table></div></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>Pri „ali“ pozabiš odšteti \(P(A \cap B)\).</li>
+            <li>Kombinacije uporabiš, kjer je vrstni red pomemben (in obratno).</li>
+            <li>Pri dveh kockah štejejo pari (2,6) in (6,2) kot različna izida.</li>
+            <li>„Vsaj eden“ računaš z mnogimi primeri namesto z \(1 - P(\text{nobeden})\).</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/snov/diskretne_spremenljivke/diskretne_spremenljivke_razlaga.html">
+              <span class="link-item-text"><strong>Naslednje poglavje: Diskretne slučajne spremenljivke</strong><small>Binomska, negativna binomska, Poissonova porazdelitev</small></span><span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

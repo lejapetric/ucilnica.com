@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: 2. kolokvij (primer) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Primer 2. kolokvija iz statistike (ocenjevanje parametrov, testiranje hipotez, korelacija, regresija, časovne vrste) z rešitvami po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Kolokviji in izpiti</span>
+          <h1>2. kolokvij (primer, 12. 5. 2022)</h1>
+          <p>Ocenjevanje parametrov, testiranje hipotez, povezanost, odvisnost in časovne vrste. Teorija (40 točk) in naloge (60 točk).</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Novo zdravilo proti alergiji so testirali na 200 ljudeh. 98 % interval zaupanja za delež ljudi, pri katerih so simptomi kmalu izginili, je \([0{,}83;\ 0{,}87]\). (a) Vzorčni delež \(\bar p\). (b) Koliko od 200 ljudi je zaznalo učinek? (c) Ali lahko pri \(\alpha = 0{,}02\) trdimo, da je populacijski delež višji od 84 %? (d) Kateri 99 % interval je lahko pravilen: (i) \([0{,}795;\ 0{,}850]\), (ii) \([0{,}785;\ 0{,}915]\), (iii) \([0{,}840;\ 0{,}965]\)?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Interval je \([\bar p - TS, \bar p + TS]\), zato je \(\bar p\) njegova sredina: \(\bar p = \frac{0{,}83 + 0{,}87}{2} = 0{,}85\).</p><p>(b) \(0{,}85 \cdot 200 = 170\) ljudi.</p><p>(c) \(H_0: p = 0{,}84\), \(H_1: p &gt; 0{,}84\). \(z = \frac{0{,}85 - 0{,}84}{\sqrt{0{,}84 \cdot 0{,}16 / 200}} = 0{,}39\). Kritično: \(z \ge z_{0{,}02} = 2{,}05\). \(H_0\) ne zavrnemo: ne moremo trditi, da je delež višji od 84 %. (Tudi iz intervala: 0,84 leži v njem.)</p><p>(d) 99 % interval ima isto sredino \(\bar p = 0{,}85\) in je širši od 98 %. (i) ima sredino 0,8225, (iii) 0,9025; samo (ii) ima sredino 0,85 in je širši. Pravilen je (ii).</p><p>Razlaga: <a href="/views/statistika/snov/ocenjevanje_parametrov/ocenjevanje_parametrov_razlaga.html#tip-6">Ocenjevanje, tip 6</a>, <a href="/views/statistika/snov/testiranje_hipotez/testiranje_hipotez_razlaga.html#tip-8">Testiranje, tip 8</a>.</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Življenjska doba elektronske naprave (ure) in temperatura okolja (°C), izpis SPSS: Correlations: Pearson Correlation \(-0{,}958\), Sig. (2-tailed) \(0{,}000\). Model Summary: R Square 0,919. Coefficients: (Constant) 18811,982; temperatura \(-292{,}125\).</p>
+            <p>(a) Vzorčni Pearsonov koeficient in pomen. (b) Hipotezi dvostranskega testa linearne povezanosti in sklep pri \(\alpha = 0{,}05\). (c) Enačba regresijske premice; katera spremenljivka je neodvisna in katera odvisna? (d) Točkasta ocena življenjske dobe pri 23 °C. (e) Koeficient določenosti in pomen.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(r = -0{,}958\): na vzorcu zelo močna negativna linearna povezanost; pri višji temperaturi je življenjska doba krajša.</p><p>(b) \(H_0: \rho = 0\), \(H_1: \rho \ne 0\). \(p = 0{,}000 &lt; 0{,}05\): \(H_0\) zavrnemo, linearna povezanost obstaja tudi v populaciji.</p><p>(c) \(y = 18811{,}98 - 292{,}125x\); \(X\) = temperatura (neodvisna), \(Y\) = življenjska doba (odvisna). Vsaka stopinja več v povprečju skrajša življenjsko dobo za 292 ur.</p><p>(d) \(y(23) = 18811{,}98 - 292{,}125 \cdot 23 = 12093\) ur.</p><p>(e) \(D = 0{,}919\): 91,9 % variabilnosti življenjske dobe pojasni linearna zveza s temperaturo.</p><p>Razlaga: <a href="/views/statistika/snov/korelacija/korelacija_razlaga.html#tip-2">Korelacija</a>, <a href="/views/statistika/snov/regresija/regresija_razlaga.html#tip-2">Regresija</a>.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Mlekarna trdi, da nov postopek podaljša obstojnost mleka iz trenutnih 90 dni. Na 28 paketih je povprečna obstojnost 92,4 dni, \(s = 3{,}6\) dni. (a) Test pri \(\alpha = 0{,}05\). (b) Ali velja enak sklep pri \(\alpha = 0{,}01\) in \(\alpha = 0{,}1\)?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(H_0: \mu = 90\), \(H_1: \mu &gt; 90\). Majhen vzorec: \(t = \frac{92{,}4 - 90}{3{,}6}\sqrt{28} = 3{,}53\), \(df = 27\). Kritično: \(t \ge t_{0{,}05;27} = 1{,}703\). \(H_0\) zavrnemo: trditev razvojnega oddelka potrdimo.</p><p>(b) \(t_{0{,}01;27} = 2{,}473\) in \(t_{0{,}1;27} = 1{,}314\): \(3{,}53\) je večje od obeh, sklep je pri obeh stopnjah enak.</p><p>Razlaga: <a href="/views/statistika/snov/testiranje_hipotez/testiranje_hipotez_razlaga.html#tip-3">Testiranje, tip 3</a>.</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Povprečna cena m² parcele v 7 letih: 23, 27, 25, 32, 33, 28, 35 €. (a) (i) Četrti bazni indeks pri \(y_b = \bar y\), (ii) drugi tempo rasti, (iii) prvi koeficient dinamike, (iv) tretji verižni indeks. (b) Linearni trend. (c) Ali v 9. letu pričakujemo ceno nad 37 €?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\bar y = 29\). (i) \(I_{4/b} = \frac{32}{29} \cdot 100 = 110{,}3\). (ii) \(T_2 = \frac{27 - 23}{23} \cdot 100 = 17{,}4\,\%\). (iii) \(K_2 = \frac{27}{23} = 1{,}174\). (iv) \(I_3 = \frac{25}{27} \cdot 100 = 92{,}6\).</p><p>(b) \(T = -3, \dots, 3\), \(\sum T^2 = 28\), \(\sum Ty = 46\): \(y(T) = 29 + 1{,}643T\).</p><p>(c) 9. leto: \(T = 5\), \(y = 37{,}21\) €. Da, po trendu bo cena nad 37 €.</p><p>Razlaga: <a href="/views/statistika/snov/casovne_vrste/casovne_vrste_razlaga.html#tip-1">Časovne vrste</a>.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Še primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

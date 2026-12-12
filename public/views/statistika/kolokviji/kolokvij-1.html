@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: 1. kolokvij (primer) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Primer 1. kolokvija iz statistike (opisna statistika, slučajne spremenljivke) z rešitvami po korakih: izpis SPSS, normalna porazdelitev, grupirani podatki, negativna binomska porazdelitev.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Kolokviji in izpiti</span>
+          <h1>1. kolokvij (primer, 29. 3. 2022)</h1>
+          <p>Opisna statistika in slučajne spremenljivke. Teorija (40 točk) in naloge (60 točk). Najprej reši sam, nato odpri rešitev. Pri vsaki nalogi je povezava na tip naloge v razlagi.</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Na zavodu za zaposlovanje so proučevali starost ljudi ob prvi zaposlitvi. SPSS: \(N = 180\); Mean 23,78; Median 24; Mode 25; Std. Deviation 3,685; Variance 13,579; Range 15; Percentiles 25: 21, 50: 24, 75: 27. Frekvenčna porazdelitev:</p>
+            <div class="tabela-wrap"><table class="tabela st-spss"><thead><tr><th>starost</th><th>Frequency</th><th>Percent</th><th>Cumulative Percent</th></tr></thead><tbody>
+            <tr><td>15–17</td><td>6</td><td>3,3</td><td>3,3</td></tr><tr><td>18–20</td><td>28</td><td>15,6</td><td>18,9</td></tr><tr><td>21–23</td><td>53</td><td>29,4</td><td>48,3</td></tr><tr><td>24–26</td><td>44</td><td>24,4</td><td>72,8</td></tr><tr><td>27–29</td><td>38</td><td>21,1</td><td>93,9</td></tr><tr><td>30–32</td><td>11</td><td>6,1</td><td>100,0</td></tr>
+            </tbody></table></div>
+            <p>(a) Povprečna starost? (b) Izpiši mere razpršenosti in eno pojasni. (c) Interpretiraj vrednosti v 2. razredu in izračunaj \(F_2\). (d) Delež starejših od 23 let? (e) Ali je več kot 43 takih, ki so bili stari največ 21 let?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Mean: 23,78 leta.</p><p>(b) Variacijski razmik (Range) 15 let, varianca 13,579, standardni odklon 3,685 leta: starost ob prvi zaposlitvi se od povprečja v povprečju razlikuje za približno 3,7 leta.</p><p>(c) 28 anketiranih (15,6 %) je bilo ob prvi zaposlitvi starih 18 do 20 let; 18,9 % jih je bilo starih največ 20 let. \(F_2 = 6 + 28 = 34\).</p><p>(d) Do vključno 23 let je 48,3 %, starejših je \(100 - 48{,}3 = 51{,}7\,\%\).</p><p>(e) \(q_1 = P_{25} = 21\): vsaj 25 % anketiranih je bilo starih največ 21 let, to je \(0{,}25 \cdot 180 = 45 &gt; 43\). Da.</p><p>Razlaga: <a href="/views/statistika/snov/opisna_statistika/opisna_statistika_razlaga.html#sklop-7">Opisna statistika, izpis SPSS</a>.</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Življenjska doba kalkulatorja je \(N(56, 15)\) mesecev. (a) Verjetnost, da bo daljša od 50 mesecev? (b) Garancija je 24 mesecev. Verjetnost, da se pokvari v garanciji? Izračune opremi s skicami.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Življenjska doba nad 50 mesecev" xmlns="http://www.w3.org/2000/svg">
+<polygon points="206.7,160.0 206.7,32.0 210.6,28.8 214.4,26.1 218.3,24.0 222.2,22.5 226.1,21.6 230.0,21.3 233.9,21.6 237.8,22.5 241.7,24.0 245.6,26.1 249.4,28.8 253.3,32.0 257.2,35.6 261.1,39.7 265.0,44.1 268.9,48.9 272.8,54.0 276.7,59.3 280.6,64.7 284.4,70.3 288.3,75.9 292.2,81.5 296.1,87.0 300.0,92.5 303.9,97.8 307.8,103.0 311.7,107.9 315.6,112.7 319.4,117.2 323.3,121.4 327.2,125.4 331.1,129.1 335.0,132.6 338.9,135.7 342.8,138.6 346.7,141.2 350.6,143.6 354.4,145.7 358.3,147.7 362.2,149.4 366.1,150.9 370.0,152.2 373.9,153.4 377.8,154.4 381.7,155.3 385.6,156.0 389.4,156.7 393.3,157.2 397.2,157.7 401.1,158.1 405.0,158.5 408.9,158.7 412.8,159.0 416.7,159.2 420.6,159.3 424.4,159.5 428.3,159.6 432.2,159.7 436.1,159.7 440.0,159.8 440.0,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="206.7" y1="160" x2="206.7" y2="165" class="s-os"/><text x="206.7" y="178" text-anchor="middle" class="s-os-txt">50</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">56</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">meseci</text>
+</svg><figcaption>(a) \(z = \frac{50 - 56}{15} = -0{,}4\); \(P(X &gt; 50) = 0{,}5 + \Phi(0{,}4) = 0{,}5 + 0{,}1554 = 0{,}655\).</figcaption></figure><figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Pokvari se v garanciji" xmlns="http://www.w3.org/2000/svg">
+<polygon points="20.0,160.0 20.0,159.8 21.4,159.8 22.9,159.7 24.3,159.7 25.7,159.7 27.1,159.7 28.6,159.6 30.0,159.6 31.4,159.6 32.9,159.5 34.3,159.5 35.7,159.5 37.2,159.4 38.6,159.4 40.0,159.3 41.4,159.3 42.9,159.2 44.3,159.1 45.7,159.1 47.2,159.0 48.6,158.9 50.0,158.8 51.4,158.7 52.9,158.6 54.3,158.5 55.7,158.4 57.2,158.3 58.6,158.2 60.0,158.0 61.4,157.9 62.9,157.7 64.3,157.5 65.7,157.4 67.2,157.2 68.6,157.0 70.0,156.8 71.5,156.5 72.9,156.3 74.3,156.1 75.7,155.8 77.2,155.5 78.6,155.2 80.0,154.9 81.5,154.6 82.9,154.2 84.3,153.9 85.7,153.5 87.2,153.1 88.6,152.7 90.0,152.2 91.5,151.7 92.9,151.2 94.3,150.7 95.7,150.2 97.2,149.6 98.6,149.0 100.0,148.4 101.5,147.8 102.9,147.1 104.3,146.4 105.8,145.6 105.8,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="105.8" y1="160" x2="105.8" y2="165" class="s-os"/><text x="105.8" y="178" text-anchor="middle" class="s-os-txt">24</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">56</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">meseci</text>
+</svg><figcaption>(b) \(z = \frac{24 - 56}{15} = -2{,}13\); \(P(X &lt; 24) = 0{,}5 - 0{,}4834 = 0{,}0166\): 1,7 % kalkulatorjev se pokvari v garanciji.</figcaption></figure><p>Razlaga: <a href="/views/statistika/snov/zvezne_spremenljivke/zvezne_spremenljivke_razlaga.html#tip-3">Zvezne spremenljivke, tip 3</a>.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Rezultati teka na 600 m (s) na sprejemnem izpitu so grupirani v razrede širine 5 s:</p>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>\(i\)</th><th>razred</th><th>\(f_i\)</th><th>\(F_i\)</th><th>\(p_i\)</th><th>sredina</th></tr></thead><tbody>
+            <tr><td>1</td><td>[85, 90)</td><td></td><td>10</td><td></td><td>87,5</td></tr><tr><td>2</td><td>[90, 95)</td><td>12</td><td></td><td></td><td></td></tr><tr><td>3</td><td>[95, 100)</td><td></td><td></td><td>0,3</td><td></td></tr><tr><td>4</td><td>[100, 105)</td><td>53</td><td></td><td></td><td></td></tr><tr><td>5</td><td>[105, 110]</td><td></td><td>200</td><td></td><td></td></tr>
+            </tbody></table></div>
+            <p>(a) Dopolni tabelo. (b) Najmanj koliko časa je tekel kandidat, ki se je uvrstil med 20 % najpočasnejših? (c) Modus.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(n = F_5 = 200\). \(f_1 = F_1 = 10\); \(f_3 = 0{,}3 \cdot 200 = 60\); \(f_5 = 200 - 10 - 12 - 60 - 53 = 65\).</p>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>razred</th><th>\(f_i\)</th><th>\(F_i\)</th><th>\(p_i\)</th><th>sredina</th></tr></thead><tbody>
+            <tr><td>[85, 90)</td><td>10</td><td>10</td><td>0,05</td><td>87,5</td></tr><tr><td>[90, 95)</td><td>12</td><td>22</td><td>0,06</td><td>92,5</td></tr><tr><td>[95, 100)</td><td>60</td><td>82</td><td>0,30</td><td>97,5</td></tr><tr><td>[100, 105)</td><td>53</td><td>135</td><td>0,265</td><td>102,5</td></tr><tr><td>[105, 110]</td><td>65</td><td>200</td><td>0,325</td><td>107,5</td></tr>
+            </tbody></table></div>
+            <p>(b) Najpočasnejših 20 % ima čas nad mejo, pod katero je 80 %: iščemo \(x_{0{,}8}\). \(np = 160\); \(F_4 = 135 &lt; 160 \le F_5\): 5. razred. \(x_{0{,}8} = 105 + \frac{160 - 135}{65} \cdot 5 = 106{,}92\) s. Kandidat med 20 % najpočasnejših je tekel vsaj 106,9 s.</p>
+            <p>(c) Modalni razred je 5. (\(f = 65\)); za njim ni razreda, zato \(f_{k+1} = 0\): \(M_o = 105 + \frac{65 - 53}{(65 - 53) + (65 - 0)} \cdot 5 = 105 + \frac{12}{77} \cdot 5 = 105{,}78\) s.</p><p>Razlaga: <a href="/views/statistika/snov/opisna_statistika/opisna_statistika_razlaga.html">Opisna statistika, grupirani podatki</a>.</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Delavec gre na malico, ko izdela 8 uporabnih izdelkov. Izdelek je uporaben z verjetnostjo \(\frac78\). \(X\) šteje vse izdelke, ki jih izdela do malice. (a) Zakon? (b) Funkcijska oblika. (c) Izdelek traja 30 minut. Koliko časa v povprečju dela do malice? (d) Verjetnost, da izdela več kot 12 izdelkov?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Ponavlja, dokler ne doseže 8 uspehov: negativna binomska, \(X \sim B_N(8, \frac78)\).</p><p>(b) \(P(X = k) = \binom{k-1}{7}\left(\frac78\right)^8\left(\frac18\right)^{k-8}\), \(k = 8, 9, 10, \dots\)</p><p>(c) \(M(X) = \frac{r}{p} = \frac{8}{7/8} = \frac{64}{7} = 9{,}14\) izdelka; \(9{,}14 \cdot 30 = 274{,}3\) minute, približno 4 ure in 34 minut.</p><p>(d) \(P(X &gt; 12) = 1 - [P(8) + \dots + P(12)] = 1 - (0{,}3436 + 0{,}3436 + 0{,}1933 + 0{,}0805 + 0{,}0277) = 0{,}011\).</p><p>Razlaga: <a href="/views/statistika/snov/diskretne_spremenljivke/diskretne_spremenljivke_razlaga.html#tip-5">Diskretne spremenljivke, tip 5</a>.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Še primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: 2. kolokvij za vajo (B) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Nov kolokvij za vajo iz statistike (hi-kvadrat test, Spearmanov koeficient, delež, regresija) z rešitvami po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Kolokvij za vajo</span>
+          <h1>2. kolokvij za vajo, različica B</h1>
+          <p>Ocenjevanje parametrov, testiranje hipotez, povezanost in odvisnost. Teorija (40 točk) in naloge (60 točk), 90 minut.</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Anketirali so 200 ljudi: med 100 kadilci se jih 38 redno ukvarja s športom, 62 ne; med 100 nekadilci 57 da, 43 ne. (a) Zapiši kontingenčno tabelo z robnimi vsotami. (b) Ali je ukvarjanje s športom pri \(\alpha = 0{,}05\) povezano s kajenjem? (c) Normiran koeficient kontingence.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Vrstici 100, 100; stolpca (šport da / ne) 95, 105; \(n = 200\).</p><p>(b) \(H_0\): nista povezana; \(H_1\): sta povezana. \(38 \cdot 43 - 62 \cdot 57 = -1900\). \(\chi^2 = \frac{200 \cdot 1900^2}{95 \cdot 105 \cdot 100 \cdot 100} = 7{,}24 \ge 3{,}841\): \(H_0\) zavrnemo, kajenje in šport sta povezana.</p><p>(c) \(C = \sqrt{\frac{7{,}24}{207{,}24}} = 0{,}187\), \(C_{nor} = 0{,}26\): šibka do srednja povezanost.</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Dva ocenjevalca sta razvrstila 8 kandidatov. Prvi: 1, 2, 3, 4, 5, 6, 7, 8; drugi (za iste kandidate): 2, 3, 1, 5, 4, 7, 8, 6. (a) \(r_S\). (b) Ali sta razvrstitvi povezani pri \(\alpha = 0{,}05\) in 0,01 (dvostranski test)?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(d\): −1, −1, 2, −1, 1, −1, −1, 2; \(\sum d^2 = 14\). \(r_S = 1 - \frac{6 \cdot 14}{8 \cdot 63} = 0{,}833\).</p><p>(b) Tabela, \(n = 8\), dvostranski: 0,738 (0,05) in 0,881 (0,01). Pri 0,05 \(H_0\) zavrnemo (povezani sta), pri 0,01 ne.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Od 400 anketiranih jih 132 uporablja aplikacijo. (a) 95 % interval za populacijski delež. (b) Ali lahko pri \(\alpha = 0{,}05\) trdimo, da aplikacijo uporablja več kot 30 % ljudi? (c) Kako velik vzorec bi potrebovali, da bi bila napaka ocene pri 95 % največ 3 odstotne točke?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\bar p = 0{,}33\); \(TS = 1{,}96\sqrt{\frac{0{,}33 \cdot 0{,}67}{400}} = 0{,}046\): \(p \in [0{,}284;\ 0{,}376]\).</p><p>(b) \(H_0: p = 0{,}3\), \(H_1: p &gt; 0{,}3\). \(z = \frac{0{,}03}{\sqrt{0{,}3 \cdot 0{,}7 / 400}} = 1{,}31 &lt; 1{,}645\): \(H_0\) ne zavrnemo.</p><p>(c) \(n \ge \frac{1{,}96^2 \cdot 0{,}33 \cdot 0{,}67}{0{,}03^2} = 943{,}8\): vsaj 944 ljudi.</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Število ur vaje \(x\): 2, 4, 5, 7, 8, 10; točke na testu \(y\): 15, 22, 24, 30, 35, 38. (a) Regresijska premica. (b) \(r\) in \(D\). (c) Test \(H_0: b = 0\) pri \(\alpha = 0{,}05\). (d) 95 % interval za točke študenta, ki vadi 6 ur.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\sum x = 36\), \(\sum y = 164\), \(\sum xy = 1108\), \(\sum x^2 = 258\), \(\sum y^2 = 4854\); \(\bar x = 6\), \(\bar y = 27{,}33\). \(S_{xy} = 124\), \(S_{xx} = 42\), \(S_{yy} = 371{,}33\). \(\hat b = 2{,}952\), \(\hat a = 9{,}62\): \(y = 9{,}62 + 2{,}952x\).</p><p>(b) \(r = \frac{124}{\sqrt{42 \cdot 371{,}33}} = 0{,}993\). \(s_\varepsilon^2 = \frac{371{,}33 - 2{,}952 \cdot 124}{4} = 1{,}31\), \(s_y^2 = 74{,}27\): \(D = 0{,}982\).</p><p>(c) \(t = \frac{2{,}952}{1{,}144}\sqrt{42} = 16{,}7 \ge t_{0{,}025;4} = 2{,}776\): \(b \ne 0\), ure vaje značilno vplivajo na rezultat.</p><p>(d) \(y_0 = 27{,}33\); \(TS = 2{,}776 \cdot 1{,}144 \cdot \sqrt{\frac76 + 0} = 3{,}43\): \([23{,}9;\ 30{,}8]\) točke.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Pravi primeri in primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

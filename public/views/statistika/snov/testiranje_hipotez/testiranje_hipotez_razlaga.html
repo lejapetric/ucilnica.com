@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testiranje hipotez — razlaga in rešene naloge | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: ničelna in alternativna hipoteza, stopnja značilnosti, napaka 1. in 2. vrste, testna statistika, kritično območje, p-vrednost. Test populacijskega povprečja (z in t), razlike povprečij in populacijskega deleža, branje izpisov SPSS. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 7</span>
+          <h1>Testiranje hipotez</h1>
+          <p>Trditev o populaciji (povprečje je 30 minut, zdravilo je učinkovitejše) preverimo z vzorcem. Vsak test gre po istih petih korakih: hipotezi, stopnja značilnosti, testna statistika, kritično območje, sklep.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>5</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>8</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>11</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>15 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule z lista na izpitu</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>Ničelna hipoteza</th><th>Velik vzorec \(n \ge 30\)</th><th>Majhen vzorec \(n &lt; 30\)</th></tr></thead>
+            <tbody>
+              <tr><td>\(H_0: \mu = \mu_0\)</td><td>\(z = \frac{\bar x - \mu_0}{s}\sqrt n\)</td><td>\(t = \frac{\bar x - \mu_0}{s}\sqrt n\), \(df = n - 1\)</td></tr>
+              <tr><td>\(H_0: \mu_1 = \mu_2\)</td><td>\(z = \dfrac{\bar x_1 - \bar x_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}\)</td><td>\(t = \dfrac{\bar x_1 - \bar x_2}{s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}\), \(df = n_1 + n_2 - 2\)</td></tr>
+              <tr><td>\(H_0: p = p_0\)</td><td>\(z = \dfrac{\bar p - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}\)</td><td>—</td></tr>
+            </tbody>
+          </table></div>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>\(H_1\)</th><th>Kritično območje (\(z\))</th><th>Kritično območje (\(t\))</th></tr></thead>
+            <tbody>
+              <tr><td>\(\mu \ne \mu_0\) (dvostranski)</td><td>\(|z| \ge z_{\alpha/2}\)</td><td>\(|t| \ge t_{\alpha/2;\,df}\)</td></tr>
+              <tr><td>\(\mu &gt; \mu_0\) (desnostranski)</td><td>\(z \ge z_\alpha\)</td><td>\(t \ge t_{\alpha;\,df}\)</td></tr>
+              <tr><td>\(\mu &lt; \mu_0\) (levostranski)</td><td>\(z \le -z_\alpha\)</td><td>\(t \le -t_{\alpha;\,df}\)</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">7.1</span> Osnovni pojmi in pet korakov testa</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">7.2</span> Test populacijskega povprečja</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">7.3</span> Test razlike dveh povprečij</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">7.4</span> Test populacijskega deleža</a></li>
+            <li><a href="#sklop-5"><span class="kazalo-st">7.5</span> p-vrednost in izpis SPSS</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">7.1</span>
+            <h2>Osnovni pojmi in pet korakov testa</h2>
+            <p>Hipoteze, napake, kritično območje.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <ul>
+              <li><strong>Ničelna hipoteza \(H_0\)</strong>: trditev „ni razlike / ni spremembe“; vedno vsebuje enačaj (\(\mu = \mu_0\), \(p = p_0\), \(\mu_1 = \mu_2\)).</li>
+              <li><strong>Alternativna (delovna) hipoteza \(H_1\)</strong>: to, kar želimo dokazati: \(\ne\) (dvostranski test), \(&gt;\) ali \(&lt;\) (enostranski test).</li>
+              <li><strong>Stopnja značilnosti (pomembnosti) \(\alpha\)</strong>: verjetnost, da zavrnemo \(H_0\), čeprav drži (<strong>napaka 1. vrste</strong>). Običajno 0,05, 0,01 ali 0,1. <strong>Napaka 2. vrste</strong>: \(H_0\) ne zavrnemo, čeprav ne drži.</li>
+              <li><strong>Testna statistika</strong>: koliko standardnih napak je vzorčni rezultat od vrednosti v \(H_0\).</li>
+              <li><strong>Kritično območje</strong>: vrednosti testne statistike, ki so ob veljavni \(H_0\) malo verjetne (skupna verjetnost \(\alpha\)). Če statistika pade vanj, \(H_0\) zavrnemo.</li>
+            </ul>
+            <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Desnostransko kritično območje" xmlns="http://www.w3.org/2000/svg">
+<polygon points="326.0,160.0 326.0,124.2 327.9,126.0 329.8,127.9 331.7,129.6 333.6,131.3 335.5,132.9 337.4,134.5 339.3,136.0 341.2,137.4 343.1,138.8 345.0,140.1 346.9,141.4 348.8,142.5 350.7,143.7 352.6,144.7 354.5,145.8 356.4,146.7 358.3,147.6 360.2,148.5 362.1,149.3 364.0,150.1 365.9,150.8 367.8,151.5 369.7,152.1 371.6,152.7 373.5,153.3 375.4,153.8 377.3,154.3 379.2,154.7 381.1,155.2 383.0,155.5 384.9,155.9 386.8,156.3 388.7,156.6 390.6,156.9 392.5,157.1 394.4,157.4 396.3,157.6 398.2,157.8 400.1,158.0 402.0,158.2 403.9,158.4 405.8,158.5 407.7,158.7 409.6,158.8 411.5,158.9 413.4,159.0 415.3,159.1 417.2,159.2 419.1,159.3 421.0,159.3 422.9,159.4 424.8,159.5 426.7,159.5 428.6,159.6 430.5,159.6 432.4,159.7 434.3,159.7 436.2,159.7 438.1,159.8 440.0,159.8 440.0,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">0</text>
+<line x1="326.0" y1="160" x2="326.0" y2="165" class="s-os"/><text x="326.0" y="178" text-anchor="middle" class="s-os-txt">z_α</text>
+</svg><figcaption>\(H_1: \mu &gt; \mu_0\): kritično območje je desni rep s ploščino \(\alpha\). Pri \(H_1: \mu \ne \mu_0\) sta repa dva, vsak s ploščino \(\alpha/2\).</figcaption></figure>
+            <h4>Pet korakov vsakega testa</h4>
+            <ol>
+              <li>Zapiši \(H_0\) in \(H_1\) (smer \(H_1\) določi besedilo: „več kot“, „dlje“, „učinkovitejše“ → \(&gt;\); „manj“, „zmanjša“ → \(&lt;\); „razlikuje“, „ujema“ → \(\ne\)).</li>
+              <li>Zapiši \(\alpha\) in izberi porazdelitev (\(n \ge 30\): \(z\); \(n &lt; 30\): \(t\)).</li>
+              <li>Izračunaj testno statistiko.</li>
+              <li>Določi kritično območje (kritična vrednost iz tabele).</li>
+              <li>Sklep: statistika v kritičnem območju → \(H_0\) zavrnemo in sprejmemo \(H_1\); sicer \(H_0\) ne zavrnemo. Sklep zapiši z besedami naloge.</li>
+            </ol>
+            <div class="pazi"><strong>Pazi:</strong> če \(H_0\) ne zavrnemo, to ne pomeni, da smo jo dokazali; le podatki ne zadoščajo za \(H_1\). Trditev, ki jo nekdo želi dokazati („novi postopek zmanjša“), vedno postavimo v \(H_1\).</div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">7.2</span>
+            <h2>Test populacijskega povprečja</h2>
+            <p>Ali se povprečje populacije razlikuje od dane vrednosti \(\mu_0\).</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>\(H_0: \mu = \mu_0\). Testna statistika je \(\frac{\bar x - \mu_0}{s}\sqrt n\); pri velikem vzorcu jo primerjamo z \(z\), pri majhnem s \(t_{n-1}\). Kritične vrednosti: v tabeli \(t\) pri enostranskem testu stolpec \(\alpha\), pri dvostranskem stolpec \(\alpha/2\); za \(z\) uporabi vrstico \(\infty\) (1,282; 1,645; 1,960; 2,326; 2,576).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Dvostranski test povprečja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Predvideni čas izdelave je 30 minut. Na 25 izdelkih je povprečje 28,6 min, \(s = 4{,}2\) min. Pri \(\alpha = 0{,}1\) testiraj, ali se izdeluje v skladu z načrtom.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „ujema“, „v skladu“, „ali je trditev napačna“, „razlikuje“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 30\), \(H_1: \mu \ne 30\).</p></div></li>
+              <li><p class="korak">\(\alpha\) in porazdelitev.</p><div class="na-nalogi"><p>\(\alpha = 0{,}1\), \(n = 25 &lt; 30\): \(t\), \(df = 24\).</p></div></li>
+              <li><p class="korak">Testna statistika.</p><div class="na-nalogi"><p>\(t = \frac{28{,}6 - 30}{4{,}2}\sqrt{25} = -1{,}667\).</p></div></li>
+              <li><p class="korak">Kritično območje.</p><div class="na-nalogi"><p>\(|t| \ge t_{0{,}05;\,24} = 1{,}711\).</p></div></li>
+              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>\(|-1{,}667| &lt; 1{,}711\): \(H_0\) ne zavrnemo. Ni dokazov, da bi se čas izdelave razlikoval od načrtovanih 30 minut.</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Enostranski test povprečja, velik vzorec</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Norma za sestavljanje zaboja je 26 min. Na 100 zabojih je \(\bar x = 26{,}41\) min, \(s = 1{,}57\) min. Ali je norma preostra (\(\alpha = 0{,}05\))?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> \(n \ge 30\) in smer: „več kot“, „dlje“, „preostra“, „manj kot“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Hipotezi (preostra norma = delavci v povprečju potrebujejo več časa).</p><div class="na-nalogi"><p>\(H_0: \mu = 26\), \(H_1: \mu &gt; 26\).</p></div></li>
+              <li><p class="korak">Testna statistika \(z\).</p><div class="na-nalogi"><p>\(z = \frac{26{,}41 - 26}{1{,}57}\sqrt{100} = 2{,}61\).</p></div></li>
+              <li><p class="korak">Kritično območje \(z \ge z_\alpha\).</p><div class="na-nalogi"><p>\(z \ge 1{,}645\).</p></div></li>
+              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>\(2{,}61 \ge 1{,}645\): \(H_0\) zavrnemo. Pri \(\alpha = 0{,}05\) lahko trdimo, da je norma preostra.</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Tip 3: Enostranski test povprečja, majhen vzorec</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Mlekarna trdi, da nov postopek podaljša obstojnost mleka z 90 dni. Na 28 paketih je povprečje 92,4 dni, \(s = 3{,}6\) dni. Test pri \(\alpha = 0{,}05\); ali velja enak sklep pri 0,01 in 0,1?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> \(n &lt; 30\) in smer.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 90\), \(H_1: \mu &gt; 90\).</p></div></li>
+              <li><p class="korak">\(t\) s \(df = n - 1\).</p><div class="na-nalogi"><p>\(t = \frac{92{,}4 - 90}{3{,}6}\sqrt{28} = 3{,}53\), \(df = 27\).</p></div></li>
+              <li><p class="korak">Kritične vrednosti za vse \(\alpha\).</p><div class="na-nalogi"><p>\(t_{0{,}05;27} = 1{,}703\), \(t_{0{,}01;27} = 2{,}473\), \(t_{0{,}1;27} = 1{,}314\).</p></div></li>
+              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>3,53 je večje od vseh treh: \(H_0\) zavrnemo pri vseh treh stopnjah. Nov postopek podaljša obstojnost mleka.</p></div></li>
+              </ol>
+              <div class="pazi"><strong>Pazi:</strong> če zavrnemo pri \(\alpha = 0{,}01\), zavrnemo tudi pri 0,05 in 0,1 (kritično območje je tam večje). Obratno ne velja.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">7.3</span>
+            <h2>Test razlike dveh povprečij</h2>
+            <p>Ali se povprečji dveh populacij razlikujeta.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>\(H_0: \mu_1 = \mu_2\) (oz. \(\mu_1 - \mu_2 = 0\)); \(H_1\): \(\mu_1 \ne \mu_2\), \(\mu_1 &gt; \mu_2\) ali \(\mu_1 &lt; \mu_2\). Pri velikih vzorcih \(z\) s \(\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\), pri majhnih \(t\) z združenim odklonom \(s_p\) in \(df = n_1 + n_2 - 2\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Tip 4: Razlika povprečij, velika vzorca</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gimnazija 1: 30 dijakov, ocena 3,8, \(s = 0{,}35\). Gimnazija 2: 32 dijakov, ocena 4, \(s = 0{,}4\). Ali so dijaki 2. gimnazije v povprečju uspešnejši (\(\alpha = 0{,}05\) in 0,01)?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve skupini, oba \(n \ge 30\).</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 &lt; \mu_2\).</p></div></li>
+              <li><p class="korak">Testna statistika.</p><div class="na-nalogi"><p>\(z = \frac{3{,}8 - 4}{\sqrt{\frac{0{,}1225}{30} + \frac{0{,}16}{32}}} = \frac{-0{,}2}{0{,}0953} = -2{,}10\).</p></div></li>
+              <li><p class="korak">Kritično območje (levostransko).</p><div class="na-nalogi"><p>\(\alpha = 0{,}05\): \(z \le -1{,}645\); \(\alpha = 0{,}01\): \(z \le -2{,}326\).</p></div></li>
+              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>Pri 0,05 \(H_0\) zavrnemo: dijaki 2. gimnazije so uspešnejši. Pri 0,01 \(H_0\) ne zavrnemo (\(-2{,}10 &gt; -2{,}326\)).</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Tip 5: Razlika povprečij, majhna vzorca</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>Linija 1: 12 izdelkov, 35,4 min, \(s = 4{,}6\). Linija 2: 15 izdelkov, 38,5 min, \(s = 4{,}2\). Ali je pri \(\alpha = 0{,}01\) čas na 1. liniji krajši?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve skupini, vsaj ena \(n &lt; 30\).</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 &lt; \mu_2\).</p></div></li>
+              <li><p class="korak">Združena varianca.</p><div class="na-nalogi"><p>\(s_p^2 = \frac{11 \cdot 4{,}6^2 + 14 \cdot 4{,}2^2}{25} = 19{,}19\), \(s_p = 4{,}38\).</p></div></li>
+              <li><p class="korak">Testna statistika.</p><div class="na-nalogi"><p>\(t = \frac{35{,}4 - 38{,}5}{4{,}38\sqrt{\frac1{12} + \frac1{15}}} = \frac{-3{,}1}{1{,}697} = -1{,}83\), \(df = 25\).</p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(t \le -t_{0{,}01;25} = -2{,}485\). \(-1{,}83 &gt; -2{,}485\): \(H_0\) ne zavrnemo. Pri \(\alpha = 0{,}01\) ne moremo trditi, da je čas na 1. liniji krajši.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">7.4</span>
+            <h2>Test populacijskega deleža</h2>
+            <p>Ali je delež v populaciji enak dani vrednosti \(p_0\).</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>\(H_0: p = p_0\). Testna statistika \(z = \frac{\bar p - p_0}{\sqrt{p_0(1-p_0)/n}}\) (v imenovalcu je \(p_0\) iz hipoteze, ne \(\bar p\)!). Kritično območje kot pri povprečju z \(z\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Tip 6: Test deleža</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Staro zdravilo je učinkovito v 68 %. Novo je bilo učinkovito pri 48 od 60 pacientov. Ali je novo učinkovitejše (\(\alpha = 0{,}05\))?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> odstotek v trditvi, „\(k\) od \(n\)“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: p = 0{,}68\), \(H_1: p &gt; 0{,}68\).</p></div></li>
+              <li><p class="korak">\(\bar p\) in \(z\).</p><div class="na-nalogi"><p>\(\bar p = \frac{48}{60} = 0{,}8\); \(z = \frac{0{,}8 - 0{,}68}{\sqrt{0{,}68 \cdot 0{,}32 / 60}} = \frac{0{,}12}{0{,}0602} = 1{,}99\).</p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(z \ge 1{,}645\): \(1{,}99 \ge 1{,}645\), \(H_0\) zavrnemo. Novo zdravilo je učinkovitejše.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-5">
+          <header class="sklop-header">
+            <span class="sklop-num">7.5</span>
+            <h2>p-vrednost in izpis SPSS</h2>
+            <p>Sklep brez tabele kritičnih vrednosti.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>p-vrednost</strong> je verjetnost, da bi ob veljavni \(H_0\) dobili tako ali še bolj skrajen rezultat. Pravilo: <strong>če je \(p \le \alpha\), \(H_0\) zavrnemo</strong>; če je \(p &gt; \alpha\), je ne zavrnemo.</p>
+            <p>SPSS izpiše <em>Sig. (2-tailed)</em>, to je p-vrednost <strong>dvostranskega</strong> testa. Pri enostranskem testu jo razpolovimo (če je smer razlike v vzorcu ista kot v \(H_1\)).</p>
+            <p><strong>Zveza z intervalom zaupanja:</strong> dvostranski test pri \(\alpha\) zavrne \(H_0: \mu = \mu_0\) natanko takrat, ko \(\mu_0\) ne leži v intervalu zaupanja s stopnjo \(1 - \alpha\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Tip 7: Sklep iz izpisa SPSS</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>Policija trdi, da preiskava traja v povprečju 80 dni, varuh človekovih pravic meni, da dlje. 20 preiskav: 83,3 dni, \(s = 15{,}3\). SPSS (Test Value = 80): \(t = 0{,}963\), \(df = 19\), Sig. (2-tailed) \(= 0{,}348\), Mean Difference 3,3, 95 % CI razlike \([-3{,}87;\ 10{,}47]\). (a) Ime testa. (b) Sklep pri \(\alpha = 0{,}05\).</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> tabela s Sig., t, df.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Prepoznaj test.</p><div class="na-nalogi"><p>(a) \(t\)-test za en vzorec (test populacijskega povprečja, majhen vzorec).</p></div></li>
+              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 80\), \(H_1: \mu &gt; 80\).</p></div></li>
+              <li><p class="korak">p-vrednost za tvoj test.</p><div class="na-nalogi"><p>Enostranski: \(p = \frac{0{,}348}{2} = 0{,}174\).</p></div></li>
+              <li><p class="korak">Primerjaj z \(\alpha\).</p><div class="na-nalogi"><p>(b) \(0{,}174 &gt; 0{,}05\): \(H_0\) ne zavrnemo. Ne moremo trditi, da preiskava traja v povprečju več kot 80 dni.</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Tip 8: Test deleža iz danega intervala zaupanja</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>98 % interval za delež (\(n = 200\)) je \([0{,}83;\ 0{,}87]\). Ali lahko pri \(\alpha = 0{,}02\) trdimo, da je delež večji od 84 %?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je interval, sprašujejo po testu.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Iz intervala \(\bar p\) (sredina).</p><div class="na-nalogi"><p>\(\bar p = 0{,}85\).</p></div></li>
+              <li><p class="korak">Hipotezi in \(z\).</p><div class="na-nalogi"><p>\(H_0: p = 0{,}84\), \(H_1: p &gt; 0{,}84\). \(z = \frac{0{,}85 - 0{,}84}{\sqrt{0{,}84 \cdot 0{,}16/200}} = \frac{0{,}01}{0{,}0259} = 0{,}39\).</p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(z_{0{,}02}\): \(\Phi(z) = 0{,}48 \Rightarrow z = 2{,}05\). \(0{,}39 &lt; 2{,}05\): \(H_0\) ne zavrnemo. To se vidi tudi iz intervala: 0,84 leži v njem, zato delež ni dokazano večji od 84 %.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 6. poglavja zbirke (Testiranje hipotez).</p>
+          </div>
+          <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
+            <p>Predvideni čas 30 min; 25 izdelkov, 28,6 min, \(s = 4{,}2\). Test pri \(\alpha = 0{,}1\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Rešeno v <a href="#tip-1">tipu 1</a>: \(t = -1{,}667\), \(|t| &lt; 1{,}711\), \(H_0\) ne zavrnemo: izdeluje se v skladu z načrtom.</p></details></article>
+          <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
+            <p>Rdeča luč naj bi v povprečju trajala 30 s. 40 semaforjev: 32,2 s, \(s = 1{,}4\) s. Ali je trditev napačna (\(\alpha = 0{,}01\))?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(H_0: \mu = 30\), \(H_1: \mu \ne 30\). \(n = 40\): \(z = \frac{32{,}2 - 30}{1{,}4}\sqrt{40} = 9{,}94\). Kritično: \(|z| \ge 2{,}576\). \(H_0\) zavrnemo: trditev strokovnjakov je napačna (rdeča luč traja dlje).</p></details></article>
+          <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
+            <p>Doslej najmanj 1,5 mg nikotina. Nov postopek naj bi zmanjšal vsebnost. 20 cigaret: 1,42 mg, \(s = 0{,}07\) mg. \(\alpha = 0{,}05\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(H_0: \mu = 1{,}5\), \(H_1: \mu &lt; 1{,}5\). \(t = \frac{1{,}42 - 1{,}5}{0{,}07}\sqrt{20} = -5{,}11\), \(df = 19\). Kritično: \(t \le -1{,}729\). \(H_0\) zavrnemo: trditev razvojnega oddelka lahko potrdijo.</p></details></article>
+          <article class="st-naloga" id="z4"><h3>Naloga 4</h3>
+            <p>Reklama: v povprečju vsaj 31 milj na galono. 8 voženj: 28, 29, 33, 27, 30, 31, 25, 29. Ovržemo trditev pri \(\alpha = 0{,}05\)? Pri 0,01?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\bar x = 29\), \(s^2 = \frac{6770 - 8 \cdot 29^2}{7} = 6\), \(s = 2{,}449\). \(H_0: \mu = 31\), \(H_1: \mu &lt; 31\). \(t = \frac{29 - 31}{2{,}449}\sqrt8 = -2{,}31\), \(df = 7\).</p><p>\(\alpha = 0{,}05\): \(t \le -1{,}895\) → \(H_0\) zavrnemo, trditev iz reklame ovržemo. \(\alpha = 0{,}01\): \(t \le -2{,}998\) → \(H_0\) ne zavrnemo, trditve ne moremo ovreči.</p></details></article>
+          <article class="st-naloga" id="z5"><h3>Naloga 5</h3>
+            <p>Ali je norma 26 minut za sestavljanje zabojev (opisna statistika, naloga 6) preostra? \(\alpha = 0{,}05\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Rešeno v <a href="#tip-2">tipu 2</a>: \(z = 2{,}61 \ge 1{,}645\), norma je preostra.</p></details></article>
+          <article class="st-naloga" id="z6"><h3>Naloga 6</h3>
+            <p>Gimnaziji: 30 dijakov, 3,8 (0,35) in 32 dijakov, 4 (0,4). Ali so dijaki 2. gimnazije uspešnejši pri 0,05 in 0,01?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Rešeno v <a href="#tip-4">tipu 4</a>: \(z = -2{,}10\); pri 0,05 da, pri 0,01 ne.</p></details></article>
+          <article class="st-naloga" id="z7"><h3>Naloga 7</h3>
+            <p>Ure branja tiska: srednje izobraženi 7, 6, 8, 9, 11, 13; visoko izobraženi 8, 11, 10, 9, 11, 13, 10, 11, 12, 15. Ali visoko izobraženi berejo več (\(\alpha = 0{,}1\))?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Srednje: \(\bar x_1 = 9\), \(s_1^2 = 6{,}8\). Visoko: \(\bar x_2 = 11\), \(s_2^2 = 4\). \(H_0: \mu_1 = \mu_2\), \(H_1: \mu_2 &gt; \mu_1\).</p><p>\(s_p^2 = \frac{5 \cdot 6{,}8 + 9 \cdot 4}{14} = 5\), \(s_p = 2{,}236\). \(t = \frac{11 - 9}{2{,}236\sqrt{\frac16 + \frac1{10}}} = \frac{2}{1{,}155} = 1{,}73\), \(df = 14\). Kritično: \(t \ge 1{,}345\). \(H_0\) zavrnemo: visoko izobraženi v povprečju berejo več.</p></details></article>
+          <article class="st-naloga" id="z8"><h3>Naloga 8</h3>
+            <p>pH: raztopina A, 6 vzorcev, 7,52 (0,024); B, 5 vzorcev, 7,49 (0,032). Ali se pH razlikuje (\(\alpha = 0{,}05\))?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(H_0: \mu_A = \mu_B\), \(H_1: \mu_A \ne \mu_B\). \(s_p^2 = \frac{5 \cdot 0{,}024^2 + 4 \cdot 0{,}032^2}{9} = 0{,}000775\), \(s_p = 0{,}0278\). \(t = \frac{0{,}03}{0{,}0278\sqrt{\frac16 + \frac15}} = 1{,}78\), \(df = 9\). Kritično: \(|t| \ge 2{,}262\). \(H_0\) ne zavrnemo: razlike v pH ne moremo potrditi.</p></details></article>
+          <article class="st-naloga" id="z9"><h3>Naloga 9</h3>
+            <p>Dobavitelj deklarira največ 7 % izmeta. Med 200 izdelki je 24 slabih. Ali je pošiljka deklarirane kvalitete (\(\alpha = 0{,}05\))?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\bar p = 0{,}12\). \(H_0: p = 0{,}07\), \(H_1: p &gt; 0{,}07\). \(z = \frac{0{,}12 - 0{,}07}{\sqrt{0{,}07 \cdot 0{,}93/200}} = \frac{0{,}05}{0{,}0180} = 2{,}77 \ge 1{,}645\). \(H_0\) zavrnemo: izmeta je več kot 7 %, pošiljka ni deklarirane kvalitete.</p></details></article>
+          <article class="st-naloga" id="z10"><h3>Naloga 10</h3>
+            <p>Staro zdravilo 68 %, novo 48 od 60. Ali je novo učinkovitejše (\(\alpha = 0{,}05\))?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Rešeno v <a href="#tip-6">tipu 6</a>: \(z = 1{,}99 \ge 1{,}645\), novo je učinkovitejše.</p></details></article>
+          <article class="st-naloga" id="z11"><h3>Naloga 11</h3>
+            <p>Policija trdi: najmanj 45 % klicev je povezanih z ogrožanjem življenja. Od 200 klicev je takih 70. \(\alpha = 0{,}01\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\bar p = 0{,}35\). \(H_0: p = 0{,}45\), \(H_1: p &lt; 0{,}45\). \(z = \frac{0{,}35 - 0{,}45}{\sqrt{0{,}45 \cdot 0{,}55/200}} = \frac{-0{,}1}{0{,}0352} = -2{,}84 \le -2{,}326\). \(H_0\) zavrnemo: trditvi policijske uprave ne moremo zaupati.</p></details></article>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head"><h2>Ključ: kateri tip naloge je to?</h2></div>
+          <div class="info-card"><div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+            <tbody>
+              <tr><td>„ujema“, „razlikuje“, „trditev je napačna“ (ena skupina)</td><td><a href="#tip-1">Tip 1</a></td></tr>
+              <tr><td>„več / manj kot“, ena skupina, \(n \ge 30\)</td><td><a href="#tip-2">Tip 2</a></td></tr>
+              <tr><td>„več / manj kot“, ena skupina, \(n &lt; 30\)</td><td><a href="#tip-3">Tip 3</a></td></tr>
+              <tr><td>dve skupini, velika vzorca</td><td><a href="#tip-4">Tip 4</a></td></tr>
+              <tr><td>dve skupini, majhna vzorca</td><td><a href="#tip-5">Tip 5</a></td></tr>
+              <tr><td>odstotek, „\(k\) od \(n\)“</td><td><a href="#tip-6">Tip 6</a></td></tr>
+              <tr><td>izpis SPSS, Sig.</td><td><a href="#tip-7">Tip 7</a></td></tr>
+              <tr><td>dan interval zaupanja, nato test</td><td><a href="#tip-8">Tip 8</a></td></tr>
+            </tbody>
+          </table></div></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>Trditev, ki jo želimo dokazati, postaviš v \(H_0\) namesto v \(H_1\).</li>
+            <li>Pri enostranskem testu vzameš \(t_{\alpha/2}\) namesto \(t_\alpha\).</li>
+            <li>Pri levostranskem testu primerjaš z \(+z_\alpha\) namesto \(-z_\alpha\).</li>
+            <li>Pri testu deleža v imenovalcu uporabiš \(\bar p\) namesto \(p_0\).</li>
+            <li>Iz Sig. (2-tailed) sklepaš pri enostranskem testu, ne da bi jo razpolovil.</li>
+            <li>Napišeš „\(H_0\) sprejmemo / dokazali smo \(H_0\)“ namesto „\(H_0\) ne zavrnemo“.</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/snov/kontingencne_tabele/kontingencne_tabele_razlaga.html">
+              <span class="link-item-text"><strong>Naslednje poglavje: Kontingenčne tabele</strong><small>Povezanost dveh opisnih spremenljivk</small></span><span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>
