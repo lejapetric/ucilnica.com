@@ -27,7 +27,8 @@
     filozofija: "#3A4A6B",
     ekonomija: "#16704A",
     glasba: "#7A1F3D",
-    umetnostna_zgodovina: "#9A4317"
+    umetnostna_zgodovina: "#9A4317",
+    statistika: "#D2343F"
   };
   var OBVEZNI = ["slovenscina", "matematika", "anglescina", "poklicna_slovenscina"];
   // predmeti poklicne mature (poklicna_<predmet>) imajo barvo in znak osnovnega predmeta

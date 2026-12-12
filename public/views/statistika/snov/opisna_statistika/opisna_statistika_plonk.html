@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opisna statistika — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Opisna statistika na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 2</span>
+              <h1>Opisna statistika</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="opisna_statistika_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Srednje vrednosti</h2>
+              <div class="pl-r"><div class="pl-f">\(\bar x = \frac{\sum x_i}{n}\)</div><div class="pl-o">aritmetična sredina</div><div class="pl-p">2, 4, 9: \(\bar x = 5\)</div></div>
+              <div class="pl-r pl-r--dolga"><div class="pl-f">\(\bar x = \frac{\sum f_i x_i}{n}\)</div><div class="pl-o">sredina iz frekvenčne tabele (\(x_i\) sredina razreda) ::</div></div>
+              <div class="pl-r pl-r--dolga"><div class="pl-f">\(Me\)</div><div class="pl-o">srednja vrednost urejenega niza (pri sodem \(n\) povprečje sredinskih)</div><div class="pl-p">1, 3, 8, 10: \(Me = 5{,}5\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(Mo\)</div><div class="pl-o">najpogostejša vrednost</div><div class="pl-p">2, 3, 3, 7: \(Mo = 3\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(Me = x_0 + \frac{n/2 - F_{-1}}{f_{Me}} \cdot d\)</div><div class="pl-o">mediana razvrščenih podatkov</div><div class="pl-p">\(F_{-1}\) kumulativa pred razredom</div></div>
+              <div class="pl-r pl-r--dolga"><div class="pl-f">\(Mo = x_0 + \frac{f_1 - f_0}{(f_1 - f_0) + (f_1 - f_2)} \cdot d\)</div><div class="pl-o">modus razvrščenih podatkov</div><div class="pl-p">\(f_0, f_2\) sosednja razreda</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Razpršenost</h2>
+              <div class="pl-r"><div class="pl-f">\(s^2 = \frac{\sum (x_i - \bar x)^2}{n - 1}\)</div><div class="pl-o">vzorčna varianca (deljeno z \(n - 1\))</div><div class="pl-p">\(s = \sqrt{s^2}\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(KV = \frac{s}{\bar x} \cdot 100\,\%\)</div><div class="pl-o">koeficient variabilnosti</div><div class="pl-p">primerja razpršenost različnih enot</div></div>
+              <div class="pl-r"><div class="pl-f">\(R = x_{max} - x_{min}\)</div><div class="pl-o">variacijski razmik ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(Q = Q_3 - Q_1\)</div><div class="pl-o">kvartilni razmik ::</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">3</span>Kvantili posamičnih podatkov</h2>
+              <div class="pl-r"><div class="pl-f">\(np\) celo</div><div class="pl-o">\(x_p = \frac{x_{(np)} + x_{(np+1)}}{2}\)</div><div class="pl-p">\(n = 20\), \(p = 0{,}25\): povprečje 5. in 6.</div></div>
+              <div class="pl-r"><div class="pl-f">\(np\) ni celo</div><div class="pl-o">\(x_p = x_{(\lceil np \rceil)}\)</div><div class="pl-p">\(n = 18\), \(p = 0{,}25\): 5. podatek</div></div>
+              <div class="pl-r pl-r--dolga"><div class="pl-f">\(P_x = \frac{F_{-1} + f(x - x_0)/d}{n} \cdot 100\)</div><div class="pl-o">percentilni rang razvrščenih podatkov ::</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Najprej podatke uredi po velikosti.</li>
+                <li>Varianca vzorca: deli z \(n - 1\), ne z \(n\).</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Opisna statistika</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

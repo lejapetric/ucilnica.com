@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korelacija — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Korelacija na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 9</span>
+              <h1>Korelacija</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="korelacija_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Pearsonov koeficient</h2>
+              <div class="pl-r"><div class="pl-f">\(r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\)</div><div class="pl-o">linearna povezanost, \(-1 \le r \le 1\) ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(S_{xy} = \sum xy - n\bar x\bar y\)</div><div class="pl-o">vsote za izračun</div><div class="pl-p">\(S_{xx} = \sum x^2 - n\bar x^2\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\)</div><div class="pl-o">test \(\rho = 0\), \(df = n - 2\) ::</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Fisherjeva transformacija</h2>
+              <div class="pl-r"><div class="pl-f">\(z = \frac{\sqrt{n-3}}{2}\ln\frac{(1+r)(1-\rho_0)}{(1-r)(1+\rho_0)}\)</div><div class="pl-o">test \(\rho = \rho_0\) ::</div></div>
+              <div class="pl-r pl-r--dolga"><div class="pl-f">\(k = \frac{2z_{\alpha/2}}{\sqrt{n-3}}\), \(\rho_\mp = \frac{1+r-(1-r)e^{\pm k}}{1+r+(1-r)e^{\pm k}}\)</div><div class="pl-o">interval zaupanja za \(\rho\) ::</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">3</span>Spearman</h2>
+              <div class="pl-r"><div class="pl-f">\(r_S = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\)</div><div class="pl-o">korelacija rangov</div><div class="pl-p">vezani rangi: povprečje mest</div></div>
+              <div class="pl-r"><div class="pl-f">\(r_S \ge r_{krit}\)</div><div class="pl-o">\(H_0\) zavrnemo (tabela po Zarju) ::</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Korelacija ne pomeni vzročnosti.</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Korelacija</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

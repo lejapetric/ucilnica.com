@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linearna regresija — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Linearna regresija na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 10</span>
+              <h1>Linearna regresija</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="regresija_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Premica</h2>
+              <div class="pl-r"><div class="pl-f">\(\hat b = \frac{S_{xy}}{S_{xx}}\)</div><div class="pl-o">naklon: sprememba \(y\), ko \(x\) zraste za 1 ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(\hat a = \bar y - \hat b\bar x\)</div><div class="pl-o">začetna vrednost</div><div class="pl-p">premica gre skozi \((\bar x, \bar y)\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(\hat y = \hat a + \hat b x\)</div><div class="pl-o">napoved</div><div class="pl-p">le znotraj razpona \(x\)</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Kakovost modela</h2>
+              <div class="pl-r"><div class="pl-f">\(s_\varepsilon^2 = \frac{S_{yy} - \hat b S_{xy}}{n - 2}\)</div><div class="pl-o">nepojasnjena varianca ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(D = 1 - \frac{s_\varepsilon^2}{s_y^2}\), \(s_y^2 = \frac{S_{yy}}{n-1}\)</div><div class="pl-o">determinacijski koeficient</div><div class="pl-p">delež pojasnjene variance</div></div>
+              <div class="pl-r"><div class="pl-f">\(t = \frac{\hat b}{s_\varepsilon/\sqrt{S_{xx}}}\)</div><div class="pl-o">test \(b = 0\), \(df = n - 2\) ::</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Predznak \(\hat b\) je enak predznaku \(r\).</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Linearna regresija</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -16,7 +16,8 @@ import {
 } from "../utils/priprava.js";
 
 // Snovi, ki imajo stran z razlago (samo te lahko dijak predela)
-const snoviZRazlago = snovi.filter((s) => imaRazlago(s.predmet, s.slug));
+// Statistika je fakultetni predmet brez mature, zato ni del priprave na maturo
+const snoviZRazlago = snovi.filter((s) => s.predmet !== "statistika" && imaRazlago(s.predmet, s.slug));
 const kljuc = (s) => `${s.predmet}/${s.slug}`;
 const poKljucu = new Map(snoviZRazlago.map((s) => [kljuc(s), s]));
 const PREDMETI = [...new Set(snoviZRazlago.map((s) => s.predmet))];

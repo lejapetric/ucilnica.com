@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistično ocenjevanje parametrov — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Statistično ocenjevanje parametrov na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 6</span>
+              <h1>Statistično ocenjevanje parametrov</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="ocenjevanje_parametrov_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Intervali zaupanja</h2>
+              <div class="pl-r"><div class="pl-f">\(\bar x \pm z_{\alpha/2}\frac{s}{\sqrt n}\)</div><div class="pl-o">povprečje, velik vzorec (\(n \ge 30\))</div><div class="pl-p">95 %: \(z = 1{,}96\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(\bar x \pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}\)</div><div class="pl-o">povprečje, majhen vzorec</div><div class="pl-p">\(df = n - 1\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(p \pm z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}\)</div><div class="pl-o">delež ::</div></div>
+              <div class="pl-r"><div class="pl-f">\((\bar x_1 - \bar x_2) \pm z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\)</div><div class="pl-o">razlika povprečij ::</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Velikost vzorca</h2>
+              <div class="pl-r"><div class="pl-f">\(n = \left(\frac{z\sigma}{e}\right)^2\)</div><div class="pl-o">za povprečje</div><div class="pl-p">zaokroži navzgor</div></div>
+              <div class="pl-r"><div class="pl-f">\(n = \frac{z^2 p(1-p)}{e^2}\)</div><div class="pl-o">za delež; neznan \(p\): \(0{,}5\) ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(\bar x = \frac{a + b}{2}\), \(e = \frac{b - a}{2}\)</div><div class="pl-o">iz danega intervala \([a, b]\) ::</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Večja stopnja zaupanja da širši interval.</li>
+                <li>Velikost vzorca vedno zaokroži navzgor.</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Statistično ocenjevanje parametrov</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>
