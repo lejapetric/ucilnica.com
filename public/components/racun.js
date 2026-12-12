@@ -12,6 +12,7 @@
     zgodovina: "#8A5A21", nemscina: "#B8261C", francoscina: "#24418F", italijanscina: "#A84A27",
     spanscina: "#1C56A3", psihologija: "#6A4CA8", sociologija: "#0E6F68", filozofija: "#3A4A6B",
     ekonomija: "#16704A", glasba: "#7A1F3D", umetnostna_zgodovina: "#9A4317",
+    statistika: "#D2343F",
   };
 
   const poslji = (metoda, pot, telo) =>

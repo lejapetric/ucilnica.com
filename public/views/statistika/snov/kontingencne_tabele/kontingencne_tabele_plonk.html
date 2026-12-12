@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontingenčne tabele — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Kontingenčne tabele na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 8</span>
+              <h1>Kontingenčne tabele</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="kontingencne_tabele_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Test neodvisnosti</h2>
+              <div class="pl-r"><div class="pl-f">\(f' = \frac{f_{i\bullet} f_{\bullet j}}{n}\)</div><div class="pl-o">pričakovana frekvenca ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(\chi^2 = \sum \frac{(f - f')^2}{f'}\)</div><div class="pl-o">splošno</div><div class="pl-p">\(df = (v-1)(s-1)\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(\chi^2 = \frac{n(f_{11}f_{22} - f_{12}f_{21})^2}{f_{1\bullet} f_{2\bullet} f_{\bullet1} f_{\bullet2}}\)</div><div class="pl-o">tabela 2 × 2</div><div class="pl-p">\(df = 1\), \(\chi^2_{0{,}05} = 3{,}841\)</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Moč povezanosti</h2>
+              <div class="pl-r"><div class="pl-f">\(C = \sqrt{\frac{\chi^2}{\chi^2 + n}}\)</div><div class="pl-o">kontingenčni koeficient ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(C_{nor} = C\sqrt2\)</div><div class="pl-o">normirani (2 × 2), od 0 do 1</div><div class="pl-p">do 0,2 šibka, nad 0,5 močna</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>\(\chi^2\) ne pove smeri povezanosti.</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Kontingenčne tabele</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

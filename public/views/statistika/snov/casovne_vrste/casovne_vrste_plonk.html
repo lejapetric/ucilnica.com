@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Časovne vrste — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Časovne vrste na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 11</span>
+              <h1>Časovne vrste</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="casovne_vrste_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Indeksi</h2>
+              <div class="pl-r"><div class="pl-f">\(I_{k/b} = \frac{y_k}{y_b} \cdot 100\)</div><div class="pl-o">bazni indeks ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(I_k = \frac{y_k}{y_{k-1}} \cdot 100\)</div><div class="pl-o">verižni indeks</div><div class="pl-p">od 2. obdobja naprej</div></div>
+              <div class="pl-r"><div class="pl-f">\(T_k = I_k - 100\)</div><div class="pl-o">stopnja (tempo) rasti v % ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(K_k = \frac{I_k}{100}\)</div><div class="pl-o">koeficient dinamike ::</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Linearni trend</h2>
+              <div class="pl-r"><div class="pl-f">\(T\) liho \(n\)</div><div class="pl-o">…, −1, 0, 1, … ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(T\) sodo \(n\)</div><div class="pl-o">…, −3, −1, 1, 3, … (korak 2) ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(\hat a = \frac{\sum y}{n}\), \(\hat b = \frac{\sum Ty}{\sum T^2}\)</div><div class="pl-o">trend \(y(T) = \hat a + \hat b T\) ::</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Pri sodem \(n\) je letna sprememba \(2\hat b\).</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Časovne vrste</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

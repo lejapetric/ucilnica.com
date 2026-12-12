@@ -12,6 +12,7 @@ const PREDMETI = {
   francoscina: "Francoščina", italijanscina: "Italijanščina", spanscina: "Španščina",
   psihologija: "Psihologija", sociologija: "Sociologija", filozofija: "Filozofija",
   ekonomija: "Ekonomija", glasba: "Glasba", umetnostna_zgodovina: "Umetnostna zgodovina",
+  statistika: "Statistika",
 };
 const VIRI = {
   vaja: {

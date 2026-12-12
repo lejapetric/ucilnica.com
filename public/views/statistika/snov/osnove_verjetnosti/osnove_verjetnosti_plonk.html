@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osnove verjetnostnega računa — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Osnove verjetnostnega računa na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 3</span>
+              <h1>Osnove verjetnostnega računa</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="osnove_verjetnosti_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Pravila</h2>
+              <div class="pl-r pl-r--dolga"><div class="pl-f">\(P(A) = \frac{m}{n}\)</div><div class="pl-o">klasična definicija: ugodni / vsi enako verjetni izidi</div><div class="pl-p">kocka, sodo: \(3/6\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(\bar A) = 1 - P(A)\)</div><div class="pl-o">nasprotni dogodek</div><div class="pl-p">vsaj ena šestica: \(1 - (5/6)^n\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(A \cup B) = P(A) + P(B) - P(AB)\)</div><div class="pl-o">unija</div><div class="pl-p">nezdružljiva: \(P(AB) = 0\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(A \mid B) = \frac{P(AB)}{P(B)}\)</div><div class="pl-o">pogojna verjetnost ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(AB) = P(A)P(B)\)</div><div class="pl-o">neodvisna dogodka</div><div class="pl-p">dva meta kovanca</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Popolna verjetnost in Bayes</h2>
+              <div class="pl-r"><div class="pl-f">\(P(A) = \sum P(H_i)P(A \mid H_i)\)</div><div class="pl-o">formula popolne verjetnosti</div><div class="pl-p">hipoteze \(H_i\) se izključujejo</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(H_k \mid A) = \frac{P(H_k)P(A \mid H_k)}{P(A)}\)</div><div class="pl-o">Bayesova formula</div><div class="pl-p">kateri stroj je naredil slab izdelek</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">3</span>Kombinatorika</h2>
+              <div class="pl-r"><div class="pl-f">\(n!\)</div><div class="pl-o">permutacije \(n\) elementov</div><div class="pl-p">\(4! = 24\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(\binom{n}{k} = \frac{n!}{k!(n-k)!}\)</div><div class="pl-o">kombinacije: izbor brez vrstnega reda</div><div class="pl-p">\(\binom{5}{2} = 10\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(\frac{n!}{(n-k)!}\)</div><div class="pl-o">variacije: izbor z vrstnim redom ::</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Nezdružljiva in neodvisna nista isto.</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Osnove verjetnostnega računa</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

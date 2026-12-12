@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zvezne slučajne spremenljivke — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Zvezne slučajne spremenljivke na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 5</span>
+              <h1>Zvezne slučajne spremenljivke</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="zvezne_spremenljivke_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Enakomerna in eksponentna</h2>
+              <div class="pl-r"><div class="pl-f">\(P(c \le X \le d) = \frac{d - c}{b - a}\)</div><div class="pl-o">enakomerna na \([a, b]\)</div><div class="pl-p">\(E = \frac{a + b}{2}\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(X &gt; x) = e^{-\lambda x}\)</div><div class="pl-o">eksponentna, \(\lambda = 1/\mu\)</div><div class="pl-p">\(P(X \le x) = 1 - e^{-\lambda x}\)</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Normalna \(N(\mu, \sigma)\)</h2>
+              <div class="pl-r"><div class="pl-f">\(z = \frac{x - \mu}{\sigma}\)</div><div class="pl-o">standardizacija ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(\Phi(z) = P(0 \le Z \le z)\)</div><div class="pl-o">vrednost v tabeli</div><div class="pl-p">\(\Phi(-z) = -\Phi(z)\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(Z &lt; z) = 0{,}5 + \Phi(z)\)</div><div class="pl-o">levo od \(z\)</div><div class="pl-p">\(P(Z &gt; z) = 0{,}5 - \Phi(z)\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(P(a &lt; X &lt; b) = \Phi(z_2) - \Phi(z_1)\)</div><div class="pl-o">med dvema mejama ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(x = \mu + z\sigma\)</div><div class="pl-o">meja za dani delež</div><div class="pl-p">zgornjih 10 %: \(\Phi(z) = 0{,}4\), \(z = 1{,}282\)</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">3</span>Aproksimacija binomske</h2>
+              <div class="pl-r"><div class="pl-f">\(npq &gt; 9\)</div><div class="pl-o">binomsko lahko nadomestimo z normalno</div><div class="pl-p">\(\mu = np\), \(\sigma = \sqrt{npq}\)</div></div>
+              <table class="pl-tabela"><thead><tr><th>ploščina \(\Phi\)</th><th>0,40</th><th>0,45</th><th>0,475</th><th>0,49</th><th>0,495</th></tr></thead><tbody><tr><td>\(z\)</td><td>1,282</td><td>1,645</td><td>1,96</td><td>2,326</td><td>2,576</td></tr></tbody></table>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Nariši skico in poglej, na kateri strani je iskana ploščina.</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Zvezne slučajne spremenljivke</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>
