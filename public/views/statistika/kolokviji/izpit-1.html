@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: izpit (primer 1) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Primer izpita iz statistike z rešitvami po korakih: porazdelitveni zakon, interval zaupanja za delež, razsevni diagram, časovne vrste, frekvenčna porazdelitev, aproksimacija binomske z normalno, test razlike povprečij, regresija.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Kolokviji in izpiti</span>
+          <h1>Izpit (primer 1)</h1>
+          <p>Celotna snov. Teorija (4 naloge po 10 %) in naloge (4 naloge po 15 točk).</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">10 %</span></h3>
+            <p>\(X\) z zalogo vrednosti \(\{1, 2, 3, 4\}\) ima zakon \(X \sim \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 \\ \frac{k}{2} &amp; k &amp; \frac{k}{4} &amp; k \end{pmatrix}\). (a) Določi \(k\). (b) Verjetnost, da \(X\) zavzame vrednost 3 ali manj.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\frac{k}{2} + k + \frac{k}{4} + k = \frac{11k}{4} = 1 \Rightarrow k = \frac{4}{11}\).</p><p>(b) \(P(X \le 3) = \frac{k}{2} + k + \frac{k}{4} = \frac{7k}{4} = \frac{7}{11} = 0{,}636\) (ali \(1 - P(X = 4) = 1 - \frac{4}{11}\)).</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">10 %</span></h3>
+            <p>Na 200 alergikih so izračunali 98 % interval zaupanja za delež ljudi, pri katerih so simptomi izginili takoj po zaužitju zdravila: \([0{,}83;\ 0{,}87]\). (a) Celovito obrazloži rezultat. (b) Koliko od 200 ljudi je zaznalo učinek?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) S 98 % zaupanjem lahko trdimo, da zdravilo takoj odpravi simptome pri 83 % do 87 % vseh alergikov (v populaciji). Če bi raziskavo ponavljali, bi 98 % tako izračunanih intervalov pokrilo pravi delež; tveganje, da ga ne pokrije, je 2 %.</p><p>(b) \(\bar p = 0{,}85\), \(0{,}85 \cdot 200 = 170\) ljudi.</p></details></article>
+          <article class="st-naloga" id="t3"><h3>3. naloga <span class="st-tocke">10 %</span></h3>
+            <p>Za 10 žensk so na grafikonu prikazali težo (kg) in višino (cm); točke tvorijo naraščajoč oblak, ki ni na premici. (a) Ime grafikona in namen. (b) Kateri \(r\) se najbolje prilega: \(1\); \(0{,}83\); \(-0{,}83\); \(0{,}083\)? Utemelji.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Razsevni diagram: z njim ugotavljamo, ali in kako sta povezani dve številski spremenljivki.</p><p>(b) \(r = 0{,}83\). Povezanost je pozitivna (višje ženske so v povprečju težje), zato ne \(-0{,}83\); je močna, zato ne 0,083 (skoraj ni povezanosti); točke ne ležijo natanko na premici, zato ne 1 (popolna povezanost).</p></details></article>
+          <article class="st-naloga" id="t4"><h3>4. naloga <span class="st-tocke">10 %</span></h3>
+            <p>Število nočitev v hotelu jan–jun: 297, 280, 315, 291, 322, 329. (a) S katero metodo napovemo nočitve za naslednje tri mesece? (b) Določi tehnični čas.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Z linearnim trendom časovne vrste (ekstrapolacija trenda).</p><p>(b) \(n = 6\) je sod: \(T = -5, -3, -1, 1, 3, 5\) (julij, avgust, september: 7, 9, 11). Trend: \(y(T) = 305{,}67 + 3{,}743T\), napoved 332, 339 in 347 nočitev.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Število obiskov zdravnika na mesec (ljudje od 50 do 60 let): 0: 5, 1: 9, 2: 11, 3: 8, 4: 10, 5: 6, 6: 5, 7: 3 ljudi. (a) Grafični prikaz. (b) Relativne frekvence. (c) Modus, mediana, aritmetična sredina.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><figure class="slika"><svg viewBox="0 0 460 240" role="img" aria-label="Število obiskov zdravnika na mesec" xmlns="http://www.w3.org/2000/svg">
+<line x1="46" y1="196.0" x2="446" y2="196.0" class="s-mreza"/><text x="40" y="200.0" text-anchor="end" class="s-os-txt">0</text>
+<line x1="46" y1="150.5" x2="446" y2="150.5" class="s-mreza"/><text x="40" y="154.5" text-anchor="end" class="s-os-txt">3</text>
+<line x1="46" y1="105.0" x2="446" y2="105.0" class="s-mreza"/><text x="40" y="109.0" text-anchor="end" class="s-os-txt">6</text>
+<line x1="46" y1="59.5" x2="446" y2="59.5" class="s-mreza"/><text x="40" y="63.5" text-anchor="end" class="s-os-txt">9</text>
+<line x1="46" y1="14.0" x2="446" y2="14.0" class="s-mreza"/><text x="40" y="18.0" text-anchor="end" class="s-os-txt">12</text>
+<rect x="55.0" y="120.2" width="32.0" height="75.8" class="s-stolpec"/>
+<text x="71.0" y="116.2" text-anchor="middle" class="s-txt-muted">5</text>
+<text x="71.0" y="212" text-anchor="middle" class="s-os-txt">0</text>
+<rect x="105.0" y="59.5" width="32.0" height="136.5" class="s-stolpec"/>
+<text x="121.0" y="55.5" text-anchor="middle" class="s-txt-muted">9</text>
+<text x="121.0" y="212" text-anchor="middle" class="s-os-txt">1</text>
+<rect x="155.0" y="29.2" width="32.0" height="166.8" class="s-stolpec"/>
+<text x="171.0" y="25.2" text-anchor="middle" class="s-txt-muted">11</text>
+<text x="171.0" y="212" text-anchor="middle" class="s-os-txt">2</text>
+<rect x="205.0" y="74.7" width="32.0" height="121.3" class="s-stolpec"/>
+<text x="221.0" y="70.7" text-anchor="middle" class="s-txt-muted">8</text>
+<text x="221.0" y="212" text-anchor="middle" class="s-os-txt">3</text>
+<rect x="255.0" y="44.3" width="32.0" height="151.7" class="s-stolpec"/>
+<text x="271.0" y="40.3" text-anchor="middle" class="s-txt-muted">10</text>
+<text x="271.0" y="212" text-anchor="middle" class="s-os-txt">4</text>
+<rect x="305.0" y="105.0" width="32.0" height="91.0" class="s-stolpec"/>
+<text x="321.0" y="101.0" text-anchor="middle" class="s-txt-muted">6</text>
+<text x="321.0" y="212" text-anchor="middle" class="s-os-txt">5</text>
+<rect x="355.0" y="120.2" width="32.0" height="75.8" class="s-stolpec"/>
+<text x="371.0" y="116.2" text-anchor="middle" class="s-txt-muted">5</text>
+<text x="371.0" y="212" text-anchor="middle" class="s-os-txt">6</text>
+<rect x="405.0" y="150.5" width="32.0" height="45.5" class="s-stolpec"/>
+<text x="421.0" y="146.5" text-anchor="middle" class="s-txt-muted">3</text>
+<text x="421.0" y="212" text-anchor="middle" class="s-os-txt">7</text>
+<line x1="46" y1="196" x2="446" y2="196" class="s-os"/><line x1="46" y1="14" x2="46" y2="196" class="s-os"/>
+<text x="46" y="12" class="s-txt-muted">število ljudi</text>
+</svg><figcaption>(a) Stolpčni diagram (diskretna spremenljivka: stolpci so ločeni).</figcaption></figure><p>(b) \(n = 57\): \(p_i = f_i / 57\): 0,088; 0,158; 0,193; 0,140; 0,175; 0,105; 0,088; 0,053.</p><p>(c) \(M_o = 2\) obiska (\(f = 11\)). Kumulativne frekvence 5, 14, 25, 33, …; mediana je 29. vrednost (\(n\) lih): \(F_3 = 25 &lt; 29 \le F_4 = 33\), torej \(M_e = 3\) obiski. \(\bar x = \frac{0 \cdot 5 + 1 \cdot 9 + 2 \cdot 11 + 3 \cdot 8 + 4 \cdot 10 + 5 \cdot 6 + 6 \cdot 5 + 7 \cdot 3}{57} = \frac{176}{57} = 3{,}09\) obiska.</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>\(X \sim B(n, p)\) aproksimiramo z \(N(60, 6)\). (a) \(n\) in \(p\). (b) Ocena verjetnosti, da je \(X\) med 40 in 70.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(np = 60\), \(\sqrt{npq} = 6 \Rightarrow npq = 36\); \(q = \frac{36}{60} = 0{,}6\), \(p = 0{,}4\), \(n = 150\).</p><p>(b) \(z_1 = \frac{40 - 60}{6} = -3{,}33\), \(z_2 = \frac{70 - 60}{6} = 1{,}67\): \(P = \Phi(3{,}33) + \Phi(1{,}67) = 0{,}4996 + 0{,}4525 = 0{,}952\).</p></details></article>
+          <article class="st-naloga" id="n3"><h3>3. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Linija 1: 12 izdelkov, povprečni čas 35,4 min, \(s = 4{,}6\). Linija 2: 15 izdelkov, 38,5 min, \(s = 4{,}2\). Ali je pri \(\alpha = 0{,}01\) populacijski povprečni čas na 1. liniji krajši?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 &lt; \mu_2\). \(s_p^2 = \frac{11 \cdot 21{,}16 + 14 \cdot 17{,}64}{25} = 19{,}19\), \(s_p = 4{,}38\). \(t = \frac{35{,}4 - 38{,}5}{4{,}38\sqrt{\frac1{12} + \frac1{15}}} = -1{,}83\), \(df = 25\). Kritično: \(t \le -2{,}485\). \(H_0\) ne zavrnemo: pri \(\alpha = 0{,}01\) ne moremo trditi, da je čas na 1. liniji krajši.</p></details></article>
+          <article class="st-naloga" id="n4"><h3>4. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>IQ \(x\): 95, 85, 80, 70, 60; rezultat izpita \(y\): 85, 95, 70, 65, 70. (a) Regresijska premica. (b) \(D\). (c) 99 % interval za rezultat študenta z IQ 80 %.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(S_{xy} = 470\), \(S_{xx} = 730\), \(S_{yy} = 630\); \(\hat b = 0{,}644\), \(\hat a = 26{,}78\): \(y = 26{,}78 + 0{,}644x\).</p><p>(b) \(s_y^2 = 157{,}5\), \(s_\varepsilon^2 = 109{,}13\), \(D = 0{,}307\).</p><p>(c) \(y_0 = 78{,}3\); \(TS = 5{,}841 \cdot 10{,}45 \cdot \sqrt{1{,}2 + \frac{4}{730}} = 67{,}0\): \([11{,}3;\ 145{,}3]\), smiselno \([11{,}3;\ 100]\,\%\). Celoten postopek: <a href="/views/statistika/snov/regresija/regresija_razlaga.html#tip-5">Regresija, tip 5</a>.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Še primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

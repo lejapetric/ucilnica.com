@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korelacija: Pearsonov in Spearmanov koeficient — razlaga in rešene naloge | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: razsevni diagram, kovarianca, Pearsonov koeficient korelacije, test linearne povezanosti, test in interval zaupanja za ρ (Fisherjeva transformacija), Spearmanov koeficient korelacije ranžirnih vrst in test monotone povezanosti. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 9</span>
+          <h1>Korelacija</h1>
+          <p>Kako močno in v kateri smeri sta povezani dve številski spremenljivki? Pearsonov koeficient \(r\) meri linearno povezanost, Spearmanov \(r_S\) pa povezanost rangov. Z vzorca sklepamo na populacijo s testi in intervalom zaupanja.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>4</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>5</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>4</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule z lista na izpitu</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th></th><th>Formula</th><th>Kritično območje</th></tr></thead>
+            <tbody>
+              <tr><td>Pearsonov koeficient</td><td>\(r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\); \(S_{xy} = \sum x_i y_i - n\bar x\bar y\), \(S_{xx} = \sum x_i^2 - n\bar x^2\), \(S_{yy} = \sum y_i^2 - n\bar y^2\)</td><td>\(r \in [-1, 1]\)</td></tr>
+              <tr><td>Test \(H_0: \rho = 0\)</td><td>\(t = \dfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}\)</td><td>\(|t| \ge t_{\alpha/2;\,n-2}\), \(t \ge t_{\alpha;\,n-2}\), \(t \le -t_{\alpha;\,n-2}\)</td></tr>
+              <tr><td>Test \(H_0: \rho = \rho_0\)</td><td>\(z = \dfrac{\sqrt{n-3}}{2}\ln\dfrac{(1+r)(1-\rho_0)}{(1-r)(1+\rho_0)}\)</td><td>\(z \ge z_\alpha\) ali \(z \le -z_\alpha\)</td></tr>
+              <tr><td>Interval za \(\rho\)</td><td>\(k = \frac{2z_{\alpha/2}}{\sqrt{n-3}}\); \(\rho_- = \dfrac{1+r-(1-r)e^{k}}{1+r+(1-r)e^{k}}\), \(\rho_+ = \dfrac{1+r-(1-r)e^{-k}}{1+r+(1-r)e^{-k}}\)</td><td></td></tr>
+              <tr><td>Spearmanov koeficient</td><td>\(r_S = 1 - \dfrac{6\sum (v_i - w_i)^2}{n(n^2 - 1)}\), \(v_i, w_i\) ranga</td><td>\(n \le 30\): \(|r_S| \ge r_{S,krit}\) (tabela); \(n &gt; 30\): \(z = r_S\sqrt{n-1}\)</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">9.1</span> Razsevni diagram in Pearsonov koeficient</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">9.2</span> Test linearne povezanosti \(\rho = 0\)</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">9.3</span> Test za \(\rho = \rho_0\) in interval zaupanja za \(\rho\)</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">9.4</span> Spearmanov koeficient korelacije rangov</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">9.1</span>
+            <h2>Razsevni diagram in Pearsonov koeficient</h2>
+            <p>Smer in moč linearne povezanosti na vzorcu.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Razsevni diagram</strong> nariše vsak par \((x_i, y_i)\) kot točko. Iz njega vidimo, ali sta spremenljivki povezani, v kateri smeri in ali je zveza približno linearna.</p>
+            <p>Splošna mera povezanosti je <strong>kovarianca</strong> \(\mathrm{Cov}(X, Y)\); ker ni standardizirana (odvisna je od enot), jo normiramo in dobimo <strong>Pearsonov koeficient korelacije</strong> \(\rho\) (populacija), ki ga ocenimo z vzorčnim \(r\). Uporaba je utemeljena za zvezni (normalno porazdeljeni) spremenljivki.</p>
+            <ul>
+              <li>\(r = 1\) ali \(r = -1\): popolna linearna zveza (vse točke na premici).</li>
+              <li>\(r = 0\): ni linearne zveze.</li>
+              <li>\(r \in (0, 1]\): pozitivna povezanost (ko \(x\) raste, \(y\) v povprečju raste); \(r \in [-1, 0)\): negativna.</li>
+              <li>Okvirno po absolutni vrednosti: do 0,3 šibka, 0,3–0,7 srednja, nad 0,7 močna povezanost.</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Izračun Pearsonovega \(r\)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Čas izpolnjevanja obrazca (min), dopoldne \(x\): 8,2; 9,6; 7,0; 9,4; 10,9; 7,1; 9,0; 6,6; 8,4; 10,5; popoldne \(y\): 8,7; 9,6; 6,9; 8,5; 11,3; 7,6; 9,2; 6,3; 8,4; 12,3. (a) Razsevni diagram. (b) \(r\).</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> pari podatkov, „koeficient korelacije“, „kako močno sta povezani“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Nariši razsevni diagram.</p><div class="na-nalogi"><figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Razsevni diagram: dopoldne in popoldne" xmlns="http://www.w3.org/2000/svg">
+<line x1="52" y1="207.7" x2="444" y2="207.7" class="s-mreza"/><text x="46" y="211.7" text-anchor="end" class="s-os-txt">6</text>
+<line x1="52" y1="179.9" x2="444" y2="179.9" class="s-mreza"/><text x="46" y="183.9" text-anchor="end" class="s-os-txt">7</text>
+<line x1="52" y1="152.1" x2="444" y2="152.1" class="s-mreza"/><text x="46" y="156.1" text-anchor="end" class="s-os-txt">8</text>
+<line x1="52" y1="124.3" x2="444" y2="124.3" class="s-mreza"/><text x="46" y="128.3" text-anchor="end" class="s-os-txt">9</text>
+<line x1="52" y1="96.6" x2="444" y2="96.6" class="s-mreza"/><text x="46" y="100.6" text-anchor="end" class="s-os-txt">10</text>
+<line x1="52" y1="68.8" x2="444" y2="68.8" class="s-mreza"/><text x="46" y="72.8" text-anchor="end" class="s-os-txt">11</text>
+<line x1="52" y1="41.0" x2="444" y2="41.0" class="s-mreza"/><text x="46" y="45.0" text-anchor="end" class="s-os-txt">12</text>
+<text x="110.5" y="232" text-anchor="middle" class="s-os-txt">7</text>
+<text x="189.1" y="232" text-anchor="middle" class="s-os-txt">8</text>
+<text x="267.6" y="232" text-anchor="middle" class="s-os-txt">9</text>
+<text x="346.2" y="232" text-anchor="middle" class="s-os-txt">10</text>
+<text x="424.8" y="232" text-anchor="middle" class="s-os-txt">11</text>
+<line x1="52" y1="216" x2="444" y2="216" class="s-os"/><line x1="52" y1="16" x2="52" y2="216" class="s-os"/>
+<circle cx="204.8" cy="132.7" r="4" class="s-tocka"/>
+<circle cx="314.8" cy="107.7" r="4" class="s-tocka"/>
+<circle cx="110.5" cy="182.7" r="4" class="s-tocka"/>
+<circle cx="299.1" cy="138.2" r="4" class="s-tocka"/>
+<circle cx="417.0" cy="60.4" r="4" class="s-tocka"/>
+<circle cx="118.3" cy="163.2" r="4" class="s-tocka"/>
+<circle cx="267.6" cy="118.8" r="4" class="s-tocka"/>
+<circle cx="79.0" cy="199.3" r="4" class="s-tocka"/>
+<circle cx="220.5" cy="141.0" r="4" class="s-tocka"/>
+<circle cx="385.5" cy="32.7" r="4" class="s-tocka"/>
+<text x="444" y="250" text-anchor="end" class="s-txt-muted">dopoldne (min)</text><text x="56" y="26" class="s-txt-muted">popoldne (min)</text>
+</svg><figcaption>Točke ležijo blizu naraščajoče premice: pričakujemo močno pozitivno povezanost.</figcaption></figure></div></li>
+              <li><p class="korak">Izračunaj vsote \(\sum x\), \(\sum y\), \(\sum xy\), \(\sum x^2\), \(\sum y^2\) (tabela s stolpci \(x, y, xy, x^2, y^2\)).</p><div class="na-nalogi"><p>\(n = 10\), \(\sum x = 86{,}7\), \(\sum y = 88{,}8\), \(\sum xy = 792{,}92\), \(\sum x^2 = 771{,}35\), \(\sum y^2 = 819{,}34\); \(\bar x = 8{,}67\), \(\bar y = 8{,}88\).</p></div></li>
+              <li><p class="korak">\(S_{xy}\), \(S_{xx}\), \(S_{yy}\).</p><div class="na-nalogi"><p>\(S_{xy} = 792{,}92 - 10 \cdot 8{,}67 \cdot 8{,}88 = 23{,}024\); \(S_{xx} = 771{,}35 - 10 \cdot 8{,}67^2 = 19{,}661\); \(S_{yy} = 819{,}34 - 10 \cdot 8{,}88^2 = 30{,}796\).</p></div></li>
+              <li><p class="korak">\(r\) in razlaga.</p><div class="na-nalogi"><p>\(r = \frac{23{,}024}{\sqrt{19{,}661 \cdot 30{,}796}} = 0{,}936\): na vzorcu je zelo močna pozitivna linearna povezanost.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer (izpit):</strong> Razsevni diagram teže in višine 10 žensk kaže naraščajoč oblak točk, ki ni na premici. Kateri \(r\) se najbolje prilega: \(1\); \(0{,}83\); \(-0{,}83\); \(0{,}083\)?</p><p>Grafikon je razsevni diagram; z njim ugotavljamo povezanost dveh številskih spremenljivk. \(r = 0{,}83\): povezanost je pozitivna (izključi \(-0{,}83\)), močna (izključi 0,083, ki pomeni skoraj nobene povezanosti) in ni popolna, ker točke ne ležijo natanko na premici (izključi 1).</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">9.2</span>
+            <h2>Test linearne povezanosti \(\rho = 0\)</h2>
+            <p>Ali povezanost obstaja tudi v populaciji.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Tudi če v populaciji povezanosti ni, je \(r\) na vzorcu zaradi naključja redko točno 0. Zato testiramo \(H_0: \rho = 0\) proti \(H_1: \rho \ne 0\) (povezanost obstaja), \(\rho &gt; 0\) (pozitivna) ali \(\rho &lt; 0\) (negativna). Statistika \(t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\) ima \(n - 2\) prostostnih stopenj.</p>
+            <p>V izpisu SPSS (Correlations) je Pearson Correlation \(r\), Sig. (2-tailed) pa p-vrednost dvostranskega testa: če je \(p \le \alpha\), \(H_0\) zavrnemo.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Test linearne povezanosti</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>30 kupcev, starost \(X\) in znesek računa \(Y\): \(S_{xy} = 1300{,}2\), \(S_{xx} = 2050{,}5\), \(S_{yy} = 1235{,}1\). (a) \(r\) in pomen. (b) Ali pri \(\alpha = 0{,}01\) obstaja pozitivna linearna povezanost?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „ali obstaja (pozitivna / negativna) linearna povezanost“, „ali sta povezani v populaciji“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Izračunaj \(r\).</p><div class="na-nalogi"><p>(a) \(r = \frac{1300{,}2}{\sqrt{2050{,}5 \cdot 1235{,}1}} = 0{,}817\): na vzorcu močna pozitivna linearna povezanost (starejši kupci v povprečju zapravijo več).</p></div></li>
+              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \rho = 0\), \(H_1: \rho &gt; 0\).</p></div></li>
+              <li><p class="korak">Testna statistika.</p><div class="na-nalogi"><p>\(t = \frac{0{,}817\sqrt{28}}{\sqrt{1 - 0{,}817^2}} = 7{,}50\).</p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(t \ge t_{0{,}01;28} = 2{,}467\): \(H_0\) zavrnemo. Med starostjo in zapravljivostjo obstaja pozitivna linearna povezanost.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer (kolokvij, SPSS):</strong> Življenjska doba naprave in temperatura: Pearson Correlation \(-0{,}958\), Sig. (2-tailed) \(0{,}000\). Pomen in test pri \(\alpha = 0{,}05\)?</p><p>\(r = -0{,}958\): zelo močna negativna linearna povezanost (pri višji temperaturi naprava živi manj časa). \(H_0: \rho = 0\), \(H_1: \rho \ne 0\); \(p = 0{,}000 &lt; 0{,}05\), \(H_0\) zavrnemo: linearna povezanost obstaja tudi v populaciji.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">9.3</span>
+            <h2>Test za \(\rho = \rho_0\) in interval zaupanja za \(\rho\)</h2>
+            <p>Fisherjeva transformacija.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Če testiramo, ali je \(\rho\) enak neki vrednosti \(\rho_0 \ne 0\) (npr. 0,9), \(r\) ni več simetrično porazdeljen. Pomagamo si s transformacijo \(\frac12\ln\frac{1+r}{1-r}\), ki je približno normalna. Iz nje dobimo statistiko \(z\) (formula zgoraj) in interval zaupanja \([\rho_-, \rho_+]\), ki <strong>ni simetričen</strong> okoli \(r\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Tip 3: Interval zaupanja za \(\rho\)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tajnica: \(r = 0{,}936\), \(n = 10\). 99 % interval zaupanja za \(\rho\).</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „interval zaupanja za populacijski koeficient korelacije“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">\(z_{\alpha/2}\) in \(k = \frac{2z_{\alpha/2}}{\sqrt{n-3}}\).</p><div class="na-nalogi"><p>\(z_{0{,}005} = 2{,}576\), \(k = \frac{5{,}152}{\sqrt7} = 1{,}947\); \(e^{k} = 7{,}01\), \(e^{-k} = 0{,}143\).</p></div></li>
+              <li><p class="korak">Vstavi v \(\rho_-\) in \(\rho_+\).</p><div class="na-nalogi"><p>\(1 + r = 1{,}936\), \(1 - r = 0{,}064\). \(\rho_- = \frac{1{,}936 - 0{,}064 \cdot 7{,}01}{1{,}936 + 0{,}064 \cdot 7{,}01} = \frac{1{,}487}{2{,}385} = 0{,}62\); \(\rho_+ = \frac{1{,}936 - 0{,}0092}{1{,}936 + 0{,}0092} = 0{,}99\).</p></div></li>
+              <li><p class="korak">Razlaga.</p><div class="na-nalogi"><p>\(\rho \in [0{,}62;\ 0{,}99]\): z 99 % zaupanjem je populacijska povezanost pozitivna, od srednje močne do skoraj popolne.</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Tip 4: Test \(H_0: \rho = \rho_0\)</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tajnica: testiraj \(H_0: \rho = 0{,}9\) proti \(H_1: \rho &gt; 0{,}9\) pri \(\alpha = 0{,}05\).</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v hipotezi je konkretna vrednost \(\rho_0 \ne 0\).</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Statistika \(z\).</p><div class="na-nalogi"><p>\(z = \frac{\sqrt7}{2}\ln\frac{1{,}936 \cdot 0{,}1}{0{,}064 \cdot 1{,}9} = 1{,}323 \cdot \ln 1{,}583 = 0{,}61\).</p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(z \ge 1{,}645\): \(0{,}61 &lt; 1{,}645\), \(H_0\) ne zavrnemo. Ne moremo trditi, da je \(\rho\) večji od 0,9.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">9.4</span>
+            <h2>Spearmanov koeficient korelacije rangov</h2>
+            <p>Za range in podatke, ki niso normalni.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Kadar imamo range (vrstni red, ocene degustatorjev) ali spremenljivki nista normalni, uporabimo <strong>Spearmanov koeficient</strong> \(r_S\). Meri <strong>monotono</strong> povezanost: ali z naraščanjem ene spremenljivke druga v glavnem narašča (ali pada).</p>
+            <ol>
+              <li>Vsaki spremenljivki posebej dodeli range \(v_i\), \(w_i\) (1 najmanjšemu). <strong>Vezani rangi:</strong> enakim vrednostim dodeli povprečje mest (dve vrednosti na 9. in 10. mestu dobita 9,5).</li>
+              <li>Izračunaj razlike \(d_i = v_i - w_i\) in \(\sum d_i^2\).</li>
+              <li>\(r_S = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\).</li>
+            </ol>
+            <p><strong>Test</strong> \(H_0: \rho_S = 0\): pri \(n \le 30\) je testna statistika kar \(r_S\), kritično vrednost odčitamo v <a href="/views/statistika/formule.html#tabela-spearman">tabeli kritičnih vrednosti</a> (stolpec za enostranski ali dvostranski test); pri \(n &gt; 30\) \(z = r_S\sqrt{n-1}\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Tip 5: Spearmanov koeficient in test</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Degustatorja rangirata 10 vin: 1. degustator 3, 5, 2, 10, 8, 6, 1, 7, 4, 9; 2. degustator 5, 3, 1, 9,5, 8, 7, 2, 9,5, 4, 6. (a) \(r_S\). (b) Test povezanosti pri \(\alpha = 0{,}05\) in 0,01.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> rangi, vrstni red, „Spearman“, „korelacija ranžirnih vrst“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Range že imamo (sicer jih določi). Razlike in kvadrati.</p><div class="na-nalogi"><p>\(d\): −2, 2, 1, 0,5, 0, −1, −1, −2,5, 0, 3; \(d^2\): 4, 4, 1, 0,25, 0, 1, 1, 6,25, 0, 9; \(\sum d^2 = 26{,}5\).</p></div></li>
+              <li><p class="korak">\(r_S\).</p><div class="na-nalogi"><p>\(r_S = 1 - \frac{6 \cdot 26{,}5}{10 \cdot 99} = 1 - 0{,}161 = 0{,}839\).</p></div></li>
+              <li><p class="korak">Hipotezi in kritična vrednost iz tabele.</p><div class="na-nalogi"><p>\(H_0: \rho_S = 0\), \(H_1: \rho_S \ne 0\) (dvostranski). \(n = 10\): \(r_{krit} = 0{,}648\) (0,05) in 0,794 (0,01).</p></div></li>
+              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>\(0{,}839 \ge 0{,}794\) in \(\ge 0{,}648\): pri obeh stopnjah \(H_0\) zavrnemo. Oceni degustatorjev sta povezani (ocenjujeta podobno).</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 8. poglavja zbirke (Korelacija).</p>
+          </div>
+          <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
+            <p>Tajnica (podatki v tipu 1). (a) Razsevni diagram. (b) \(r\). (c) 99 % interval za \(\rho\). (d) \(H_0: \rho = 0{,}9\) proti \(\rho &gt; 0{,}9\), \(\alpha = 0{,}05\). (e) Ali obstaja pozitivna linearna povezanost (\(\alpha = 0{,}05\))?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a), (b) <a href="#tip-1">Tip 1</a>: \(r = 0{,}936\). (c) <a href="#tip-3">Tip 3</a>: \([0{,}62;\ 0{,}99]\). (d) <a href="#tip-4">Tip 4</a>: \(z = 0{,}61\), \(H_0\) ne zavrnemo.</p><p>(e) \(H_0: \rho = 0\), \(H_1: \rho &gt; 0\). \(t = \frac{0{,}936\sqrt8}{\sqrt{1 - 0{,}936^2}} = 7{,}50 \ge t_{0{,}05;8} = 1{,}860\): \(H_0\) zavrnemo, pozitivna linearna povezanost obstaja.</p></details></article>
+          <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
+            <p>7 tablet, trdnost \(x\) (MPa): 3; 3,5; 4; 5; 5,3; 6; 7,6; obrabnost \(y\) (%): 12,2; 12,5; 10,8; 8,2; 8,6; 6,5; 3,9. (a) Razsevni diagram. (b) \(r\). (c) \(H_0: \rho = -0{,}9\) proti \(\rho &lt; -0{,}9\) pri 0,05 in 0,01. (d) Ali obstaja negativna linearna povezanost (0,05)?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Razsevni diagram: trdnost in obrabnost" xmlns="http://www.w3.org/2000/svg">
+<line x1="52" y1="197.4" x2="444" y2="197.4" class="s-mreza"/><text x="46" y="201.4" text-anchor="end" class="s-os-txt">4</text>
+<line x1="52" y1="158.6" x2="444" y2="158.6" class="s-mreza"/><text x="46" y="162.6" text-anchor="end" class="s-os-txt">6</text>
+<line x1="52" y1="119.9" x2="444" y2="119.9" class="s-mreza"/><text x="46" y="123.9" text-anchor="end" class="s-os-txt">8</text>
+<line x1="52" y1="81.1" x2="444" y2="81.1" class="s-mreza"/><text x="46" y="85.1" text-anchor="end" class="s-os-txt">10</text>
+<line x1="52" y1="42.4" x2="444" y2="42.4" class="s-mreza"/><text x="46" y="46.4" text-anchor="end" class="s-os-txt">12</text>
+<text x="79.0" y="232" text-anchor="middle" class="s-os-txt">3</text>
+<text x="152.5" y="232" text-anchor="middle" class="s-os-txt">4</text>
+<text x="226.0" y="232" text-anchor="middle" class="s-os-txt">5</text>
+<text x="299.4" y="232" text-anchor="middle" class="s-os-txt">6</text>
+<text x="372.9" y="232" text-anchor="middle" class="s-os-txt">7</text>
+<line x1="52" y1="216" x2="444" y2="216" class="s-os"/><line x1="52" y1="16" x2="52" y2="216" class="s-os"/>
+<circle cx="79.0" cy="38.5" r="4" class="s-tocka"/>
+<circle cx="115.8" cy="32.7" r="4" class="s-tocka"/>
+<circle cx="152.5" cy="65.6" r="4" class="s-tocka"/>
+<circle cx="226.0" cy="116.0" r="4" class="s-tocka"/>
+<circle cx="248.0" cy="108.2" r="4" class="s-tocka"/>
+<circle cx="299.4" cy="148.9" r="4" class="s-tocka"/>
+<circle cx="417.0" cy="199.3" r="4" class="s-tocka"/>
+<text x="444" y="250" text-anchor="end" class="s-txt-muted">trdnost (MPa)</text><text x="56" y="26" class="s-txt-muted">obrabnost (%)</text>
+</svg><figcaption>(a) Točke ležijo skoraj na padajoči premici.</figcaption></figure><p>(b) \(\sum x = 34{,}4\), \(\sum y = 62{,}7\), \(\sum xy = 278{,}77\), \(\sum x^2 = 184{,}1\), \(\sum y^2 = 620{,}39\). \(S_{xy} = -29{,}356\), \(S_{xx} = 15{,}049\), \(S_{yy} = 58{,}777\). \(r = \frac{-29{,}356}{\sqrt{15{,}049 \cdot 58{,}777}} = -0{,}987\): zelo močna negativna povezanost.</p><p>(c) \(z = \frac{\sqrt4}{2}\ln\frac{(1 - 0{,}987)(1 + 0{,}9)}{(1 + 0{,}987)(1 - 0{,}9)} = \ln\frac{0{,}0245}{0{,}1987} = -2{,}09\). Pri 0,05: \(z \le -1{,}645\) → \(H_0\) zavrnemo, \(\rho &lt; -0{,}9\). Pri 0,01: \(z \le -2{,}326\) → \(H_0\) ne zavrnemo.</p><p>(d) \(t = \frac{-0{,}987\sqrt5}{\sqrt{1 - 0{,}987^2}} = -13{,}76 \le -t_{0{,}05;5} = -2{,}015\): negativna linearna povezanost obstaja (trdnejše tablete se manj obrabijo).</p></details></article>
+          <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
+            <p>12 smučarjev, štartne številke 1–12, časi: 1,32; 1,29; 1,35; 1,38; 1,36; 1,37; 1,42; 1,39; 1,43; 1,45; 1,47; 1,44. (a) \(r_S\). (b) Test \(H_0\): nista povezana, \(H_1\): pozitivno povezana, \(\alpha = 0{,}05\). Razlaga?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Rangi časov (od najhitrejšega): 2, 1, 3, 6, 4, 5, 8, 7, 9, 11, 12, 10. Razlike s štartnimi številkami: −1, 1, 0, −2, 1, 1, −1, 1, 0, −1, −1, 2; \(\sum d^2 = 16\). \(r_S = 1 - \frac{6 \cdot 16}{12 \cdot 143} = 0{,}944\).</p><p>(b) Enostranski test, \(n = 12\): \(r_{krit} = 0{,}503\). \(0{,}944 \ge 0{,}503\): \(H_0\) zavrnemo. Višja štartna številka pomeni počasnejši čas: proga se s številom voženj slabša (na primer razrita podlaga), čeprav so številke žrebali naključno.</p></details></article>
+          <article class="st-naloga" id="z4"><h3>Naloga 4</h3>
+            <p>Degustatorja vin (podatki v tipu 5). (a) \(r_S\). (b) Test povezanosti pri 0,05 in 0,01.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Rešeno v <a href="#tip-5">tipu 5</a>: \(r_S = 0{,}839\); povezanost potrdimo pri obeh stopnjah.</p></details></article>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head"><h2>Ključ: kateri tip naloge je to?</h2></div>
+          <div class="info-card"><div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+            <tbody>
+              <tr><td>„izračunajte \(r\)“, razsevni diagram</td><td><a href="#tip-1">Tip 1</a></td></tr>
+              <tr><td>„ali obstaja (pozitivna / negativna) linearna povezanost“</td><td><a href="#tip-2">Tip 2</a></td></tr>
+              <tr><td>„interval zaupanja za \(\rho\)“</td><td><a href="#tip-3">Tip 3</a></td></tr>
+              <tr><td>„\(\rho\) je enak 0,9 proti večji“</td><td><a href="#tip-4">Tip 4</a></td></tr>
+              <tr><td>rangi, „Spearman“</td><td><a href="#tip-5">Tip 5</a></td></tr>
+            </tbody>
+          </table></div></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>Pri \(t\)-testu vzameš \(n - 1\) namesto \(n - 2\) prostostnih stopenj.</li>
+            <li>Pri Fisherjevem testu zamenjaš \(\rho_0\) in \(r\) v ulomku.</li>
+            <li>Pri vezanih rangih ne vzameš povprečja mest.</li>
+            <li>V Spearmanovi tabeli bereš stolpec za napačen (eno- / dvostranski) test.</li>
+            <li>Korelacijo razložiš kot vzročnost („temperatura povzroča …“): korelacija pove le, da sta povezani.</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/snov/regresija/regresija_razlaga.html">
+              <span class="link-item-text"><strong>Naslednje poglavje: Linearna regresija</strong><small>Regresijska premica in napoved</small></span><span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

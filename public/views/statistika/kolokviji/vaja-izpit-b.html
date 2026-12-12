@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: izpit za vajo (B) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Nov izpit za vajo iz statistike (celotna snov) z rešitvami po korakih: eksponentna porazdelitev, hi-kvadrat, regresija, indeksi, kvartili, negativna binomska, test povprečja.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Izpit za vajo</span>
+          <h1>Izpit za vajo, različica B</h1>
+          <p>Celotna snov. Teorija (4 naloge po 10 točk) in naloge (4 naloge po 15 točk).</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Čas čakanja na avtobus je porazdeljen eksponentno s povprečjem 8 minut. (a) Verjetnost, da čakamo več kot 10 minut. (b) Verjetnost, da čakamo manj kot 4 minute.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\lambda = \frac18\) na minuto. (a) \(e^{-10/8} = 0{,}287\). (b) \(1 - e^{-4/8} = 0{,}393\).</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Za kontingenčno tabelo 2 × 2 (spol in izbira smeri) je \(\chi^2 = 2{,}9\). (a) Hipotezi. (b) Sklep pri \(\alpha = 0{,}05\) in \(\alpha = 0{,}1\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(H_0\): spol in izbira smeri nista povezana; \(H_1\): sta povezana.</p><p>(b) \(df = 1\). Pri 0,05: \(2{,}9 &lt; 3{,}841\), \(H_0\) ne zavrnemo. Pri 0,1: \(2{,}9 \ge 2{,}706\), \(H_0\) zavrnemo: pri tej (manj strogi) stopnji sta povezana.</p></details></article>
+          <article class="st-naloga" id="t3"><h3>3. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Regresijska premica med urami treninga na teden \(x\) in številom zadetkov na tekmi \(y\) je \(y = 4{,}2 + 0{,}85x\), \(D = 0{,}64\). (a) Razloži \(\hat b\) in \(\hat a\). (b) Razloži \(D\). (c) Kolikšen je \(r\)?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Vsaka dodatna ura treninga na teden v povprečju prinese 0,85 zadetka več; igralec brez treninga bi v povprečju dosegel 4,2 zadetka.</p><p>(b) 64 % razlik v številu zadetkov pojasni čas treninga, 36 % drugi dejavniki.</p><p>(c) \(r \approx \sqrt{0{,}64} = 0{,}8\), pozitiven, ker je \(\hat b &gt; 0\). (Približno, ker je \(D\) po formuli s tega predmeta prilagojen.)</p></details></article>
+          <article class="st-naloga" id="t4"><h3>4. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Prihodki podjetja (1000 €) v letih 2019–2023: 240, 252, 270, 261, 288. Izračunaj bazne indekse (2019 = 100), verižne indekse in tempe rasti. Razloži tempo rasti za leto 2022.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Bazni: 100; 105; 112,5; 108,75; 120. Verižni: –; 105; 107,14; 96,67; 110,34. Tempi rasti: –; 5 %; 7,14 %; −3,33 %; 10,34 %. Leta 2022 so bili prihodki za 3,33 % nižji kot leta 2021.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Starost obiskovalcev muzeja: [10, 20): 12, [20, 30): 25, [30, 40): 33, [40, 50): 20, [50, 60]: 10. (a) Kvartili. (b) Modus. (c) Aritmetična sredina.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(n = 100\), \(F\): 12, 37, 70, 90, 100.</p><p>(a) \(q_1\): \(np = 25\), \(F_1 = 12 &lt; 25 \le 37\): \(20 + \frac{25 - 12}{25} \cdot 10 = 25{,}2\). \(q_2\): \(np = 50\), 3. razred: \(30 + \frac{50 - 37}{33} \cdot 10 = 33{,}94\). \(q_3\): \(np = 75\), 4. razred: \(40 + \frac{75 - 70}{20} \cdot 10 = 42{,}5\) let.</p><p>(b) \(M_o = 30 + \frac{33 - 25}{(33 - 25) + (33 - 20)} \cdot 10 = 33{,}81\) leta.</p><p>(c) \(\bar x = \frac{12 \cdot 15 + 25 \cdot 25 + 33 \cdot 35 + 20 \cdot 45 + 10 \cdot 55}{100} = 34{,}1\) leta.</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Košarkar zadene prosti met z verjetnostjo 0,7. Meče, dokler ne zadene trikrat. (a) Zakon. (b) Verjetnost, da potrebuje natanko 4 mete. (c) Verjetnost, da potrebuje največ 5 metov. (d) Povprečno število metov.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(X \sim B_N(3;\ 0{,}7)\). (b) \(P(X = 4) = \binom32 0{,}7^3 0{,}3 = 0{,}309\). (c) \(P(3) + P(4) + P(5) = 0{,}343 + 0{,}309 + 0{,}185 = 0{,}837\). (d) \(M(X) = \frac{3}{0{,}7} = 4{,}29\) meta.</p></details></article>
+          <article class="st-naloga" id="n3"><h3>3. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Zavitki kave naj bi tehtali 495 g. Na 64 zavitkih je povprečje 487 g, \(s = 24\) g. (a) Ali so zavitki pri \(\alpha = 0{,}01\) v povprečju lažji? (b) 99 % interval za povprečno težo.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(H_0: \mu = 495\), \(H_1: \mu &lt; 495\). \(z = \frac{487 - 495}{24}\sqrt{64} = -2{,}67 \le -2{,}326\): \(H_0\) zavrnemo, zavitki so v povprečju lažji.</p><p>(b) \(TS = 2{,}576 \cdot \frac{24}{8} = 7{,}73\): \(\mu \in [479{,}3;\ 494{,}7]\) g.</p></details></article>
+          <article class="st-naloga" id="n4"><h3>4. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Starost avtomobila \(x\) (let): 1, 3, 4, 6, 8, 9; vrednost \(y\) (1000 €): 9, 7, 7, 5, 3, 2. (a) Regresijska premica. (b) \(D\). (c) 95 % interval za \(b\). (d) 95 % interval za vrednost 5 let starega avtomobila.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\sum x = 31\), \(\sum y = 33\), \(\sum xy = 130\), \(\sum x^2 = 207\), \(\sum y^2 = 217\); \(\bar x = 5{,}167\), \(\bar y = 5{,}5\). \(S_{xy} = -40{,}5\), \(S_{xx} = 46{,}83\), \(S_{yy} = 35{,}5\). \(\hat b = -0{,}865\), \(\hat a = 9{,}97\): \(y = 9{,}97 - 0{,}865x\); avto na leto v povprečju izgubi 865 €.</p><p>(b) \(s_\varepsilon^2 = \frac{35{,}5 - 0{,}865 \cdot 40{,}5}{4} = 0{,}119\), \(s_y^2 = 7{,}1\): \(D = 0{,}983\).</p><p>(c) \(TS = 2{,}776 \cdot \frac{0{,}345}{\sqrt{46{,}83}} = 0{,}140\): \(b \in [-1{,}005;\ -0{,}725]\).</p><p>(d) \(y_0 = 5{,}64\); \(TS = 2{,}776 \cdot 0{,}345 \cdot \sqrt{\frac76 + \frac{0{,}028}{46{,}83}} = 1{,}04\): \([4{,}61;\ 6{,}68]\) tisoč €.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Pravi primeri in primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: 2. kolokvij za vajo (A) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Nov kolokvij za vajo iz statistike (interval zaupanja, regresija v SPSS, test razlike povprečij, časovne vrste) z rešitvami po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Kolokvij za vajo</span>
+          <h1>2. kolokvij za vajo, različica A</h1>
+          <p>Ocenjevanje parametrov, testiranje hipotez, povezanost, odvisnost in časovne vrste. Teorija (40 točk) in naloge (60 točk), 90 minut.</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Na vzorcu 36 študentov so izračunali 95 % interval zaupanja za povprečno število ur študija na teden: \([52{,}1;\ 57{,}9]\). (a) Vzorčno povprečje. (b) Napaka ocene in vzorčni standardni odklon. (c) Ali bi bil 99 % interval širši ali ožji? Izračunaj ga. (d) Ali lahko pri \(\alpha = 0{,}05\) trdimo, da se povprečje razlikuje od 53 ur?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\bar x = \frac{52{,}1 + 57{,}9}{2} = 55\) ur.</p><p>(b) \(TS = \frac{57{,}9 - 52{,}1}{2} = 2{,}9\). Iz \(TS = 1{,}96 \cdot \frac{s}{\sqrt{36}}\): \(s = \frac{2{,}9 \cdot 6}{1{,}96} = 8{,}88\) ure.</p><p>(c) Širši (večja gotovost). \(TS = 2{,}576 \cdot \frac{8{,}88}{6} = 3{,}81\): \([51{,}19;\ 58{,}81]\).</p><p>(d) \(H_0: \mu = 53\), \(H_1: \mu \ne 53\). 53 leži v 95 % intervalu, zato \(H_0\) ne zavrnemo. (Preverba: \(z = \frac{55 - 53}{8{,}88} \cdot 6 = 1{,}35 &lt; 1{,}96\).)</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">20 točk</span></h3>
+            <p>Za 12 trgovin so proučevali stroške oglaševanja (1000 €) in prodajo (1000 €). SPSS: Pearson Correlation 0,872, Sig. (2-tailed) 0,000; R Square 0,760; Coefficients: (Constant) 12,4, oglaševanje 3,15.</p>
+            <p>(a) Razloži \(r\). (b) Hipotezi testa linearne povezanosti in sklep pri \(\alpha = 0{,}01\). (c) Enačba premice in pomen naklona. (d) Napoved prodaje pri 5000 € oglaševanja. (e) Koeficient določenosti.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Močna pozitivna linearna povezanost: trgovine, ki več oglašujejo, v povprečju več prodajo.</p><p>(b) \(H_0: \rho = 0\), \(H_1: \rho \ne 0\); \(p = 0{,}000 &lt; 0{,}01\): \(H_0\) zavrnemo, povezanost obstaja.</p><p>(c) \(y = 12{,}4 + 3{,}15x\): vsakih 1000 € oglaševanja več v povprečju prinese 3150 € več prodaje.</p><p>(d) \(y(5) = 12{,}4 + 15{,}75 = 28{,}15\), torej 28 150 €.</p><p>(e) \(D = 0{,}760\): 76 % razlik v prodaji pojasni oglaševanje.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Metoda A: 14 študentov, povprečje 72,5 točke, \(s = 6{,}2\). Metoda B: 16 študentov, 67,8 točke, \(s = 5{,}6\). (a) Ali je pri \(\alpha = 0{,}05\) metoda A uspešnejša? (b) 95 % interval za razliko povprečij.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(H_0: \mu_A = \mu_B\), \(H_1: \mu_A &gt; \mu_B\). \(s_p^2 = \frac{13 \cdot 38{,}44 + 15 \cdot 31{,}36}{28} = 34{,}65\), \(s_p = 5{,}89\). \(t = \frac{4{,}7}{5{,}89\sqrt{\frac1{14} + \frac1{16}}} = 2{,}18\), \(df = 28\). Kritično: \(t \ge 1{,}701\). \(H_0\) zavrnemo: metoda A je uspešnejša.</p><p>(b) \(TS = 2{,}048 \cdot 5{,}89 \cdot \sqrt{\frac{30}{224}} = 4{,}41\): \(\mu_A - \mu_B \in [0{,}29;\ 9{,}11]\) točke.</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">30 točk</span></h3>
+            <p>Prodaja (1000 kosov) v 8 četrtletjih: 52, 55, 61, 58, 66, 70, 69, 75. (a) Bazni indeksi z bazo 1. četrtletje, verižni indeksi in tempi rasti. (b) Linearni trend. (c) Napoved za naslednji dve četrtletji.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>\(k\)</th><th>\(y\)</th><th>\(I_{k/1}\)</th><th>\(I_k\)</th><th>\(T_k\) (%)</th></tr></thead><tbody>
+            <tr><td>1</td><td>52</td><td>100</td><td>–</td><td>–</td></tr><tr><td>2</td><td>55</td><td>105,77</td><td>105,77</td><td>5,77</td></tr><tr><td>3</td><td>61</td><td>117,31</td><td>110,91</td><td>10,91</td></tr><tr><td>4</td><td>58</td><td>111,54</td><td>95,08</td><td>−4,92</td></tr><tr><td>5</td><td>66</td><td>126,92</td><td>113,79</td><td>13,79</td></tr><tr><td>6</td><td>70</td><td>134,62</td><td>106,06</td><td>6,06</td></tr><tr><td>7</td><td>69</td><td>132,69</td><td>98,57</td><td>−1,43</td></tr><tr><td>8</td><td>75</td><td>144,23</td><td>108,70</td><td>8,70</td></tr>
+            </tbody></table></div>
+            <p>(b) \(n = 8\) sod: \(T = -7, -5, \dots, 7\), \(\sum T^2 = 168\), \(\sum y = 506\), \(\sum Ty = 266\). \(\hat a = 63{,}25\), \(\hat b = 1{,}583\): \(y(T) = 63{,}25 + 1{,}583T\) (na četrtletje \(+3{,}17\)).</p><p>(c) 9. četrtletje \(T = 9\): 77,5; 10. četrtletje \(T = 11\): 80,7 tisoč kosov.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/vaja-kolokvij-2b.html"><span class="link-item-text"><strong>2. kolokvij za vajo, različica B</strong><small>Še en kolokvij iste snovi</small></span><span class="arrow">→</span></a>
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Pravi primeri in primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

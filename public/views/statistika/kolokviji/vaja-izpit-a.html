@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistika: izpit za vajo (A) z rešitvami | Učilnica.com</title>
+  <meta name="description" content="Nov izpit za vajo iz statistike (celotna snov) v obliki pravega izpita, z rešitvami po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Izpit za vajo</span>
+          <h1>Izpit za vajo, različica A</h1>
+          <p>Celotna snov. Teorija (4 naloge po 10 točk) in naloge (4 naloge po 15 točk).</p>
+        </header>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Teorija</h2></div>
+          <article class="st-naloga" id="t1"><h3>1. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Število otrok v 50 družinah: 0: 8, 1: 15, 2: 17, 3: 7, 4: 3. Izračunaj modus, mediano, aritmetično sredino in standardni odklon.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(M_o = 2\). Kumulativno 8, 23, 40, 47, 50; \(n = 50\) sod, mediana je povprečje 25. in 26. vrednosti, obe sta 2: \(M_e = 2\). \(\bar x = \frac{0 + 15 + 34 + 21 + 12}{50} = 1{,}64\). \(\sum f_i x_i^2 = 194\): \(s^2 = \frac{194 - 50 \cdot 1{,}64^2}{49} = 1{,}215\), \(s = 1{,}10\) otroka.</p></details></article>
+          <article class="st-naloga" id="t2"><h3>2. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Inteligenčni kvocient je \(N(100, 15)\). (a) Delež ljudi z IQ nad 130. (b) Klub sprejema zgornja 2 %. Kolikšen IQ je potreben?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(z = 2\): \(0{,}5 - 0{,}4772 = 0{,}0228\), 2,3 %.</p><p>(b) \(\Phi(z) = 0{,}48 \Rightarrow z = 2{,}05\); \(x = 100 + 2{,}05 \cdot 15 = 130{,}8\).</p></details></article>
+          <article class="st-naloga" id="t3"><h3>3. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Primerjali so mesečne plače moških in žensk (po 25 v vsaki skupini). SPSS Independent Samples Test: \(t = 2{,}41\), \(df = 48\), Sig. (2-tailed) 0,020, Mean Difference 112 €. (a) Ime testa in hipotezi. (b) Sklep pri \(\alpha = 0{,}05\) in \(\alpha = 0{,}01\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(t\)-test za dva neodvisna vzorca (test razlike povprečij). \(H_0: \mu_M = \mu_Ž\), \(H_1: \mu_M \ne \mu_Ž\).</p><p>(b) \(p = 0{,}020 \le 0{,}05\): \(H_0\) zavrnemo, povprečni plači se razlikujeta. \(0{,}020 &gt; 0{,}01\): pri 0,01 razlike ne moremo potrditi.</p></details></article>
+          <article class="st-naloga" id="t4"><h3>4. naloga <span class="st-tocke">10 točk</span></h3>
+            <p>Število članov društva v 5 letih: 12, 15, 14, 18, 21. (a) Tehnični čas. (b) Linearni trend. (c) Napoved za 6. leto.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(T = -2, -1, 0, 1, 2\). (b) \(\hat a = \frac{80}{5} = 16\), \(\sum Ty = 21\), \(\sum T^2 = 10\), \(\hat b = 2{,}1\): \(y = 16 + 2{,}1T\). (c) \(T = 3\): \(22{,}3 \approx 22\) članov.</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naloge</h2></div>
+          <article class="st-naloga" id="n1"><h3>1. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>1,5 % žarnic je okvarjenih. V škatli je 200 žarnic. Oceni verjetnost, da so okvarjene (a) največ 2, (b) vsaj 4.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(B(200;\ 0{,}015)\), \(p \le 0{,}05\), \(n \ge 20\): aproksimacija s Poissonovo, \(\lambda = 3\).</p><p>(a) \(e^{-3}(1 + 3 + 4{,}5) = 0{,}423\).</p><p>(b) \(1 - e^{-3}(1 + 3 + 4{,}5 + 4{,}5) = 1 - 0{,}647 = 0{,}353\).</p></details></article>
+          <article class="st-naloga" id="n2"><h3>2. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Prostornina 8 plastenk (ml): 498, 502, 497, 501, 499, 503, 500, 496. (a) 95 % interval za povprečno prostornino. (b) Ali pri \(\alpha = 0{,}05\) povprečje odstopa od 500 ml?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\bar x = 499{,}5\); \(s^2 = \frac{1\,996\,044 - 8 \cdot 499{,}5^2}{7} = 6\), \(s = 2{,}449\). \(t_{0{,}025;7} = 2{,}365\), \(TS = 2{,}365 \cdot \frac{2{,}449}{\sqrt8} = 2{,}05\): \(\mu \in [497{,}45;\ 501{,}55]\) ml.</p><p>(b) \(H_0: \mu = 500\), \(H_1: \mu \ne 500\). \(t = \frac{-0{,}5}{2{,}449}\sqrt8 = -0{,}58\), \(|t| &lt; 2{,}365\): \(H_0\) ne zavrnemo. To vidimo tudi iz (a): 500 leži v intervalu.</p></details></article>
+          <article class="st-naloga" id="n3"><h3>3. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>Z metodo A je izpit opravilo 45 od 60 študentov, z metodo B 32 od 60. Ali je uspeh pri \(\alpha = 0{,}05\) povezan z metodo? Izračunaj tudi \(C_{nor}\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Tabela: A 45 / 15, B 32 / 28; stolpca 77 in 43, \(n = 120\). \(45 \cdot 28 - 15 \cdot 32 = 780\). \(\chi^2 = \frac{120 \cdot 780^2}{77 \cdot 43 \cdot 60 \cdot 60} = 6{,}13 \ge 3{,}841\): uspeh je povezan z metodo. \(C = 0{,}220\), \(C_{nor} = 0{,}31\).</p></details></article>
+          <article class="st-naloga" id="n4"><h3>4. naloga <span class="st-tocke">15 točk</span></h3>
+            <p>\(x\): 1, 2, 3, 4, 5, 6, 7, 8; \(y\): 3, 5, 4, 7, 8, 8, 10, 11. (a) \(r\). (b) Ali pri \(\alpha = 0{,}01\) obstaja pozitivna linearna povezanost? (c) 95 % interval za \(\rho\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\sum x = 36\), \(\sum y = 56\), \(\sum xy = 299\), \(\sum x^2 = 204\), \(\sum y^2 = 448\). \(S_{xy} = 47\), \(S_{xx} = 42\), \(S_{yy} = 56\): \(r = \frac{47}{\sqrt{42 \cdot 56}} = 0{,}969\).</p><p>(b) \(t = \frac{0{,}969\sqrt6}{\sqrt{1 - 0{,}969^2}} = 9{,}63 \ge t_{0{,}01;6} = 3{,}143\): pozitivna povezanost obstaja.</p><p>(c) \(k = \frac{2 \cdot 1{,}96}{\sqrt5} = 1{,}753\), \(e^k = 5{,}77\). \(\rho_- = \frac{1{,}969 - 0{,}031 \cdot 5{,}77}{1{,}969 + 0{,}031 \cdot 5{,}77} = 0{,}83\), \(\rho_+ = \frac{1{,}969 - 0{,}031 / 5{,}77}{1{,}969 + 0{,}031 / 5{,}77} = 0{,}99\).</p></details></article>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/vaja-izpit-b.html"><span class="link-item-text"><strong>Izpit za vajo, različica B</strong><small>Še en izpit</small></span><span class="arrow">→</span></a>
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html"><span class="link-item-text"><strong>Vsi kolokviji in izpiti</strong><small>Pravi primeri in primeri za vajo</small></span><span class="arrow">→</span></a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

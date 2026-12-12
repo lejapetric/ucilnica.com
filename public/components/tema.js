@@ -61,6 +61,12 @@
     /^\/views\/(biologija|fizika|geografija|informatika|kemija|matematika|slovenscina|zgodovina|anglescina|nemscina|francoscina|italijanscina|spanscina|psihologija|sociologija|filozofija|ekonomija|glasba|umetnostna_zgodovina)\//
   );
   if (m) slogPredmeta(m[1]);
+  // Statistika (za fakulteto, zaenkrat pod gimnazijo) si videz izposodi pri matematiki;
+  // data-slug ohrani ime predmeta za polico (polica.js) in barvo/znak (PM_OSNOVA spodaj).
+  if (/^\/views\/statistika\//.test(pot)) {
+    html.dataset.slug = "statistika";
+    slogPredmeta("matematika");
+  }
 
   // Splošna ali poklicna matura: na straneh predmeta velja matura predmeta
   // (poklicna_<predmet>), drugje zadnja izbira (stikalo v meniju, glavi in na
@@ -96,6 +102,7 @@
     zivilstvo: "kemija",
     /* /PM_OSNOVA */
   };
+  PM_OSNOVA.statistika = "matematika"; // ni poklicni predmet; videz matematike
   window.piflarPmOsnova = PM_OSNOVA;
   var pm = pot.match(/^\/views\/poklicna_([a-z_]+)\//);
   var matura = null;

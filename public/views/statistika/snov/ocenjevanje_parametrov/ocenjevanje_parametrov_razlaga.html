@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistično ocenjevanje parametrov — intervali zaupanja | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: populacija in vzorec, točkasta in intervalska ocena, interval zaupanja za populacijsko povprečje (velik in majhen vzorec, t-porazdelitev), za razliko povprečij in za populacijski delež, potrebna velikost vzorca. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 6</span>
+          <h1>Statistično ocenjevanje parametrov</h1>
+          <p>Iz vzorca sklepamo na celo populacijo. Točkasta ocena je eno število (vzorčno povprečje), interval zaupanja pa pove, v katerem razponu z izbrano gotovostjo leži pravi populacijski parameter.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>5</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>7</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>9</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule z lista na izpitu</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>Interval zaupanja</th><th>Velik vzorec \(n \ge 30\) (\(z\))</th><th>Majhen vzorec \(n &lt; 30\) (\(t\))</th></tr></thead>
+            <tbody>
+              <tr><td>Populacijsko povprečje: \(\mu \in [\bar x \pm TS]\)</td><td>\(TS = z_{\alpha/2} \cdot \frac{s}{\sqrt n}\)</td><td>\(TS = t_{\alpha/2;\,n-1} \cdot \frac{s}{\sqrt n}\)</td></tr>
+              <tr><td>Razlika povprečij: \(\mu_1 - \mu_2 \in [(\bar x_1 - \bar x_2) \pm TS]\)</td><td>\(TS = z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\)</td><td>\(TS = t_{\alpha/2;\,n_1+n_2-2} \cdot s_p\sqrt{\frac{n_1+n_2}{n_1 n_2}}\), \(s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}\)</td></tr>
+              <tr><td>Populacijski delež: \(p \in [\bar p \pm TS]\)</td><td>\(TS = z_{\alpha/2}\sqrt{\frac{\bar p(1-\bar p)}{n}}\)</td><td>—</td></tr>
+            </tbody>
+          </table></div>
+          <p>Pogoste vrednosti: stopnja zaupanja 90 % → \(z_{\alpha/2} = 1{,}645\); 95 % → 1,96; 98 % → 2,326; 99 % → 2,576.</p>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">6.1</span> Populacija, vzorec in točkasta ocena</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">6.2</span> Interval zaupanja za povprečje</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">6.3</span> Interval zaupanja za razliko povprečij</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">6.4</span> Interval zaupanja za delež</a></li>
+            <li><a href="#sklop-5"><span class="kazalo-st">6.5</span> Napaka ocene in velikost vzorca</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">6.1</span>
+            <h2>Populacija, vzorec in točkasta ocena</h2>
+            <p>Parametri populacije in statistike vzorca.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Populacije (vseh polic, vseh tranzistorjev) ne moremo pregledati, zato vzamemo <strong>naključni vzorec</strong> velikosti \(n\). Količine populacije so <strong>parametri</strong> (\(\mu\), \(\sigma\), \(p\)) in so neznane; količine vzorca so <strong>statistike</strong> (\(\bar x\), \(s\), \(\bar p\)) in jih izračunamo.</p>
+            <div class="tabela-wrap"><table class="tabela">
+              <thead><tr><th></th><th>Populacija (parameter)</th><th>Vzorec (točkasta ocena)</th></tr></thead>
+              <tbody>
+                <tr><td>povprečje</td><td>\(\mu\)</td><td>\(\bar x = \frac1n\sum x_i\)</td></tr>
+                <tr><td>standardni odklon</td><td>\(\sigma\)</td><td>\(s = \sqrt{\frac{1}{n-1}\sum (x_i - \bar x)^2}\)</td></tr>
+                <tr><td>delež</td><td>\(p\)</td><td>\(\bar p = \frac{k}{n}\) (\(k\) enot z lastnostjo)</td></tr>
+              </tbody>
+            </table></div>
+            <p><strong>Točkasta ocena</strong> je eno število in skoraj nikoli ni točno enaka parametru. Vsak drug vzorec da drugačen \(\bar x\): \(\bar X\) je slučajna spremenljivka. Po centralnem limitnem izreku je za velik \(n\) porazdeljena približno normalno, \(\bar X \approx N\left(\mu, \frac{\sigma}{\sqrt n}\right)\). Količini \(\frac{s}{\sqrt n}\) rečemo <strong>standardna napaka</strong>.</p>
+            <p><strong>Intervalska ocena (interval zaupanja)</strong> je interval \([\bar x - TS, \bar x + TS]\), ki s <strong>stopnjo zaupanja \(1 - \alpha\)</strong> (npr. 95 %) pokrije pravi parameter. \(TS\) je <strong>napaka ocene</strong> (polovica širine intervala).</p>
+            <div class="pazi"><strong>Kako razložiti interval:</strong> „S 95 % zaupanjem lahko trdimo, da je populacijsko povprečje med 1536 € in 2162 €.“ Pomen: če bi vzorčenje ponovili velikokrat, bi 95 % tako izračunanih intervalov pokrilo pravo \(\mu\). Interval govori o populaciji, ne o posameznih enotah.</div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">6.2</span>
+            <h2>Interval zaupanja za povprečje</h2>
+            <p>Velik vzorec z \(z\), majhen vzorec s \(t\).</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Pri <strong>velikem vzorcu</strong> (\(n \ge 30\)) uporabimo normalno porazdelitev: \(z_{\alpha/2}\) je vrednost, pri kateri je med \(-z_{\alpha/2}\) in \(z_{\alpha/2}\) ploščina \(1 - \alpha\).</p>
+            <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Osrednjih 95 odstotkov ploščine" xmlns="http://www.w3.org/2000/svg">
+<polygon points="115.7,160.0 115.7,139.7 119.5,137.0 123.3,134.0 127.1,130.7 130.9,127.2 134.7,123.5 138.5,119.4 142.3,115.2 146.2,110.6 150.0,105.9 153.8,100.9 157.6,95.8 161.4,90.5 165.2,85.1 169.0,79.7 172.8,74.2 176.6,68.7 180.5,63.3 184.3,58.0 188.1,52.9 191.9,48.0 195.7,43.3 199.5,39.0 203.3,35.1 207.1,31.6 210.9,28.5 214.8,26.0 218.6,23.9 222.4,22.5 226.2,21.6 230.0,21.3 233.8,21.6 237.6,22.5 241.4,23.9 245.2,26.0 249.1,28.5 252.9,31.6 256.7,35.1 260.5,39.0 264.3,43.3 268.1,48.0 271.9,52.9 275.7,58.0 279.5,63.3 283.4,68.7 287.2,74.2 291.0,79.7 294.8,85.1 298.6,90.5 302.4,95.8 306.2,100.9 310.0,105.9 313.8,110.6 317.7,115.2 321.5,119.4 325.3,123.5 329.1,127.2 332.9,130.7 336.7,134.0 340.5,137.0 344.3,139.7 344.3,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="115.7" y1="160" x2="115.7" y2="165" class="s-os"/><text x="115.7" y="178" text-anchor="middle" class="s-os-txt">−1,96</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">0</text>
+<line x1="344.3" y1="160" x2="344.3" y2="165" class="s-os"/><text x="344.3" y="178" text-anchor="middle" class="s-os-txt">1,96</text>
+</svg><figcaption>Pri 95 % je v sredini 0,95, v vsakem repu 0,025: \(\Phi(z) = 0{,}475\), \(z_{0{,}025} = 1{,}96\).</figcaption></figure>
+            <p>Pri <strong>majhnem vzorcu</strong> (\(n &lt; 30\), populacija normalna) je ocena \(s\) manj zanesljiva, zato uporabimo širšo <strong>Studentovo \(t\)-porazdelitev</strong> s \(n - 1\) prostostnimi stopnjami. Vrednost \(t_{\alpha/2;\,n-1}\) odčitamo v tabeli \(t\) v stolpcu \(\alpha/2\) (pri 95 % stolpec 0,025) in vrstici \(n - 1\). Ko \(n\) raste, se \(t\) približuje \(z\) (vrstica \(\infty\)).</p>
+            <p>Interval je <strong>širši</strong>, če je višja stopnja zaupanja, večji \(s\) ali manjši \(n\).</p>
+            <p>Tabele so na strani <a href="/views/statistika/formule.html#tabela-t">Formule in tabele</a>.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Interval zaupanja za \(\mu\), velik vzorec</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>30 tranzistorjev ima povprečno življenjsko dobo 1210 ur s standardnim odklonom 92 ur. Interval zaupanja za populacijsko povprečje pri 90 %, 95 % in 99 %.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> \(n \ge 30\), dana \(\bar x\) in \(s\), „interval zaupanja za povprečje“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Zapiši \(n\), \(\bar x\), \(s\), \(1 - \alpha\) in odloči: \(n \ge 30 \Rightarrow z\).</p><div class="na-nalogi"><p>\(n = 30\), \(\bar x = 1210\), \(s = 92\).</p></div></li>
+              <li><p class="korak">Poišči \(z_{\alpha/2}\).</p><div class="na-nalogi"><p>90 %: 1,645; 95 %: 1,96; 99 %: 2,576.</p></div></li>
+              <li><p class="korak">\(TS = z_{\alpha/2}\frac{s}{\sqrt n}\).</p><div class="na-nalogi"><p>\(\frac{92}{\sqrt{30}} = 16{,}80\). \(TS\): 27,6; 32,9; 43,3.</p></div></li>
+              <li><p class="korak">Interval \([\bar x - TS, \bar x + TS]\) in razlaga.</p><div class="na-nalogi"><p>90 %: \([1182{,}4;\ 1237{,}6]\); 95 %: \([1177{,}1;\ 1242{,}9]\); 99 %: \([1166{,}7;\ 1253{,}3]\) ur. Večja gotovost zahteva širši interval.</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Interval zaupanja za \(\mu\), majhen vzorec</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na vzorcu 24 polic je povprečna premija 1849 € s standardnim odklonom 740 €. 95 % interval zaupanja za populacijsko povprečje.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> \(n &lt; 30\).</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Prostostne stopnje \(n - 1\) in \(t_{\alpha/2;\,n-1}\).</p><div class="na-nalogi"><p>\(df = 23\), \(\alpha/2 = 0{,}025\): \(t = 2{,}069\).</p></div></li>
+              <li><p class="korak">\(TS = t \cdot \frac{s}{\sqrt n}\).</p><div class="na-nalogi"><p>\(TS = 2{,}069 \cdot \frac{740}{\sqrt{24}} = 2{,}069 \cdot 151{,}05 = 312{,}5\).</p></div></li>
+              <li><p class="korak">Interval in razlaga.</p><div class="na-nalogi"><p>\(\mu \in [1536{,}5;\ 2161{,}5]\) €. S 95 % zaupanjem je povprečna premija vseh klientov med 1536 in 2162 €.</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Tip 3: Interval zaupanja iz surovih podatkov</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Število pijač na avtomatu v 20 dneh: 56, 44, 53, 40, 65, 39, 36, 41, 47, 55, 51, 50, 72, 45, 69, 38, 40, 51, 47, 53. 95 % interval za povprečje.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> namesto \(\bar x\) in \(s\) so dani podatki (ali frekvenčna tabela).</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Izračunaj \(\bar x\) in \(s\) (z \(n - 1\)!).</p><div class="na-nalogi"><p>\(\sum x_i = 992\), \(\bar x = 49{,}6\); \(\sum x_i^2 = 51172\): \(s^2 = \frac{51172 - 20 \cdot 49{,}6^2}{19} = 103{,}62\), \(s = 10{,}18\).</p></div></li>
+              <li><p class="korak">Nadaljuj kot pri tipu 1 ali 2.</p><div class="na-nalogi"><p>\(t_{0{,}025;\,19} = 2{,}093\); \(TS = 2{,}093 \cdot \frac{10{,}18}{\sqrt{20}} = 4{,}76\); \(\mu \in [44{,}8;\ 54{,}4]\) pijač na dan.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">6.3</span>
+            <h2>Interval zaupanja za razliko povprečij</h2>
+            <p>Dva neodvisna vzorca iz dveh populacij.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Primerjamo povprečji dveh populacij (ženske / moški, rudnik 1 / rudnik 2). Točkasta ocena za \(\mu_1 - \mu_2\) je \(\bar x_1 - \bar x_2\).</p>
+            <ul>
+              <li><strong>Velika vzorca</strong> (oba \(\ge 30\)): \(TS = z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\).</li>
+              <li><strong>Majhna vzorca</strong> (normalni populaciji z enakima variancama): najprej <strong>združena varianca</strong> \(s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}\), nato \(TS = t_{\alpha/2;\,n_1+n_2-2} \cdot s_p\sqrt{\frac{n_1+n_2}{n_1 n_2}}\).</li>
+            </ul>
+            <p><strong>Razlaga:</strong> če interval vsebuje 0, razlike med populacijama ne moremo potrditi; če je cel nad 0, je \(\mu_1 &gt; \mu_2\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Tip 4: Razlika povprečij, majhna vzorca</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>10 zapornic: povprečna starost 35,8, \(s = 2{,}9\). 12 zapornikov: 32,1, \(s = 3{,}2\). 99 % interval za razliko povprečnih starosti.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dva vzorca, „razlika populacijskih povprečij“, vsaj en \(n &lt; 30\).</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Združena varianca \(s_p^2\).</p><div class="na-nalogi"><p>\(s_p^2 = \frac{9 \cdot 2{,}9^2 + 11 \cdot 3{,}2^2}{20} = \frac{75{,}69 + 112{,}64}{20} = 9{,}42\), \(s_p = 3{,}07\).</p></div></li>
+              <li><p class="korak">\(t_{\alpha/2;\,n_1+n_2-2}\).</p><div class="na-nalogi"><p>\(t_{0{,}005;\,20} = 2{,}845\).</p></div></li>
+              <li><p class="korak">\(TS\) in interval okoli \(\bar x_1 - \bar x_2\).</p><div class="na-nalogi"><p>\(TS = 2{,}845 \cdot 3{,}07 \cdot \sqrt{\frac{22}{120}} = 3{,}74\). \(\bar x_1 - \bar x_2 = 3{,}7\): \(\mu_1 - \mu_2 \in [-0{,}04;\ 7{,}44]\) let.</p></div></li>
+              <li><p class="korak">Razlaga.</p><div class="na-nalogi"><p>Interval (tesno) vsebuje 0, zato pri 99 % ne moremo trditi, da so zapornice v povprečju starejše.</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Tip 5: Razlika povprečij, velika vzorca</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Isti podatki, a vzorca velikosti 30 in 30.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> oba \(n \ge 30\).</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">\(TS = z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\).</p><div class="na-nalogi"><p>\(TS = 2{,}576\sqrt{\frac{8{,}41}{30} + \frac{10{,}24}{30}} = 2{,}576 \cdot 0{,}789 = 2{,}03\).</p></div></li>
+              <li><p class="korak">Interval in razlaga.</p><div class="na-nalogi"><p>\(\mu_1 - \mu_2 \in [1{,}67;\ 5{,}73]\) let. Interval ne vsebuje 0: pri večjih vzorcih bi lahko trdili, da so zapornice v povprečju starejše.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">6.4</span>
+            <h2>Interval zaupanja za delež</h2>
+            <p>Kolikšen del populacije ima neko lastnost.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Če ima \(k\) od \(n\) enot v vzorcu lastnost, je \(\bar p = \frac{k}{n}\). Za velik vzorec:</p>
+            <div class="formula-card">\(p \in \left[\bar p - z_{\alpha/2}\sqrt{\frac{\bar p(1-\bar p)}{n}},\ \bar p + z_{\alpha/2}\sqrt{\frac{\bar p(1-\bar p)}{n}}\right]\)</div>
+            <p>Iz danega intervala \([a, b]\) dobiš nazaj \(\bar p = \frac{a+b}{2}\) (sredina) in \(TS = \frac{b-a}{2}\).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Tip 6: Interval zaupanja za delež</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Med 3150 glasovnicami je 63 neveljavnih. (a) Vzorčni delež. (b) 99 % interval zaupanja za populacijski delež.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „\(k\) od \(n\)“, „delež“, „odstotek“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">\(\bar p = k/n\).</p><div class="na-nalogi"><p>(a) \(\bar p = \frac{63}{3150} = 0{,}02\).</p></div></li>
+              <li><p class="korak">\(TS = z_{\alpha/2}\sqrt{\bar p(1-\bar p)/n}\).</p><div class="na-nalogi"><p>\(\sqrt{\frac{0{,}02 \cdot 0{,}98}{3150}} = 0{,}002494\); \(TS = 2{,}576 \cdot 0{,}002494 = 0{,}0064\).</p></div></li>
+              <li><p class="korak">Interval in razlaga.</p><div class="na-nalogi"><p>(b) \(p \in [0{,}0136;\ 0{,}0264]\): z 99 % zaupanjem je neveljavnih med 1,4 % in 2,6 % vseh glasovnic.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer (kolokvij, izpit):</strong> Na vzorcu 200 alergikov je 98 % interval za delež tistih, ki jim je zdravilo pomagalo, \([0{,}83;\ 0{,}87]\). (a) Razloži. (b) Koliko od 200 ljudi je zaznalo učinek? (c) Kateri 99 % interval je lahko pravilen: \([0{,}795;\ 0{,}850]\), \([0{,}785;\ 0{,}915]\), \([0{,}840;\ 0{,}965]\)?</p><p>(a) Z 98 % zaupanjem lahko trdimo, da simptomi kmalu po zaužitju izginejo pri 83 % do 87 % vseh alergikov. (b) \(\bar p = \frac{0{,}83 + 0{,}87}{2} = 0{,}85\), \(0{,}85 \cdot 200 = 170\) ljudi. (c) 99 % interval mora imeti isto sredino 0,85 in biti širši od 98 %: samo \([0{,}785;\ 0{,}915]\) (sredina 0,85, širina 0,13 &gt; 0,04).</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-5">
+          <header class="sklop-header">
+            <span class="sklop-num">6.5</span>
+            <h2>Napaka ocene in velikost vzorca</h2>
+            <p>Kako velik vzorec potrebujemo za dano natančnost.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Napaka ocene je \(TS\). Če zahtevamo, da napaka ne preseže \(E\), iz \(TS \le E\) izrazimo \(n\):</p>
+            <div class="formula-card">povprečje: \(n \ge \left(\frac{z_{\alpha/2} \cdot s}{E}\right)^2, \qquad\) delež: \(n \ge \frac{z_{\alpha/2}^2\,\bar p(1-\bar p)}{E^2}\)</div>
+            <p>Dobljeni \(n\) vedno zaokrožimo <strong>navzgor</strong>.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Tip 7: Potrebna velikost vzorca</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V vzorcu je 20 % slabih izdelkov. Kako velik vzorec potrebujemo, da se delež pri stopnji zaupanja 0,97 ne bo razlikoval od pravega za več kot 5 odstotnih točk?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „kako velik vzorec“, „napaka ne preseže“, „ali velikost vzorca zadošča“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">\(z_{\alpha/2}\) za dano stopnjo zaupanja.</p><div class="na-nalogi"><p>\(\Phi(z) = \frac{0{,}97}{2} = 0{,}485 \Rightarrow z = 2{,}17\).</p></div></li>
+              <li><p class="korak">Vstavi v formulo za \(n\).</p><div class="na-nalogi"><p>\(n \ge \frac{2{,}17^2 \cdot 0{,}2 \cdot 0{,}8}{0{,}05^2} = 301{,}4\).</p></div></li>
+              <li><p class="korak">Zaokroži navzgor.</p><div class="na-nalogi"><p>Potrebujemo vsaj 302 izdelka.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 5. poglavja zbirke (Statistično ocenjevanje parametrov).</p>
+          </div>
+          <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
+            <p>24 polic: povprečna premija 1849 €, \(s = 740\) €. 95 % interval za populacijsko povprečje.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Majhen vzorec, \(t_{0{,}025;\,23} = 2{,}069\). \(TS = 2{,}069 \cdot \frac{740}{\sqrt{24}} = 312{,}5\). \(\mu \in [1536{,}5;\ 2161{,}5]\) €.</p></details></article>
+          <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
+            <p>Število pijač v 20 dneh (podatki v tipu 3). 95 % interval za povprečno dnevno število.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\bar x = 49{,}6\), \(s = 10{,}18\), \(t_{0{,}025;\,19} = 2{,}093\), \(TS = 4{,}76\): \(\mu \in [44{,}8;\ 54{,}4]\).</p></details></article>
+          <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
+            <p>30 tranzistorjev, \(\bar x = 1210\) ur, \(s = 92\) ur. Interval pri (a) 90 %, (b) 95 %, (c) 99 %.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(n = 30\): \(z\). Standardna napaka \(\frac{92}{\sqrt{30}} = 16{,}80\). (a) \(TS = 1{,}645 \cdot 16{,}80 = 27{,}6\): \([1182{,}4;\ 1237{,}6]\). (b) \(TS = 32{,}9\): \([1177{,}1;\ 1242{,}9]\). (c) \(TS = 43{,}3\): \([1166{,}7;\ 1253{,}3]\) ur.</p></details></article>
+          <article class="st-naloga" id="z4"><h3>Naloga 4</h3>
+            <p>Za porabo lesa (149 gospodarstev, opisna statistika, naloga 5) izračunajte 99 % interval za povprečno porabo.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Iz grupiranih podatkov: \(\bar x = 14{,}64\) m³, \(s = 6{,}27\) m³ (glej <a href="/views/statistika/snov/opisna_statistika/opisna_statistika_razlaga.html#zbirka">opisno statistiko</a>). \(TS = 2{,}576 \cdot \frac{6{,}27}{\sqrt{149}} = 1{,}32\). \(\mu \in [13{,}32;\ 15{,}96]\) m³.</p></details></article>
+          <article class="st-naloga" id="z5"><h3>Naloga 5</h3>
+            <p>Starost voznikov s prekrški: [18,23): 38, [23,28): 43, [28,33): 52, [33,38): 46, [38,43): 31, [43,48): 26, [48,53): 22, [53,58): 17, [58,63): 11, [63,68]: 8. (a) 95 % interval za povprečno starost. (b) Ali vzorec zadošča, da je pri stopnji zaupanja 0,9 napaka ocene največ 1 leto?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(n = 294\), sredine razredov 20,5; 25,5; …; 65,5. \(\sum f_i x_{si} = 10777\), \(\bar x = 36{,}66\) let; \(\sum f_i x_{si}^2 = 438003{,}5\), \(s^2 = \frac{438003{,}5 - 294 \cdot 36{,}656^2}{293} = 146{,}61\), \(s = 12{,}11\) let.</p><p>(a) \(TS = 1{,}96 \cdot \frac{12{,}11}{\sqrt{294}} = 1{,}38\): \(\mu \in [35{,}27;\ 38{,}04]\) let.</p><p>(b) Pri 0,9: \(TS = 1{,}645 \cdot 0{,}706 = 1{,}16 &gt; 1\). Vzorec ne zadošča; potrebovali bi \(n \ge \left(\frac{1{,}645 \cdot 12{,}11}{1}\right)^2 = 396{,}7\), torej vsaj 397 voznikov.</p></details></article>
+          <article class="st-naloga" id="z6"><h3>Naloga 6</h3>
+            <p>10 zapornic (35,8; \(s = 2{,}9\)), 12 zapornikov (32,1; \(s = 3{,}2\)). (a) 99 % interval za razliko povprečij. (b) Enako, če bi bila vzorca velikosti 30.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Rešeno v <a href="#tip-4">tipu 4</a>: \([-0{,}04;\ 7{,}44]\) let. (b) Rešeno v <a href="#tip-5">tipu 5</a>: \([1{,}67;\ 5{,}73]\) let.</p></details></article>
+          <article class="st-naloga" id="z7"><h3>Naloga 7</h3>
+            <p>Kalorična vrednost premoga: 1. rudnik 8500, 8330, 8480, 8030, 7960; 2. rudnik 7710, 7890, 7920, 8270, 7860. Ob enakih variancah 99 % interval za razliko povprečij.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\bar x_1 = 8260\), \(s_1^2 = 63450\); \(\bar x_2 = 7930\), \(s_2^2 = 42650\). \(s_p^2 = \frac{4 \cdot 63450 + 4 \cdot 42650}{8} = 53050\), \(s_p = 230{,}3\).</p><p>\(t_{0{,}005;\,8} = 3{,}355\); \(TS = 3{,}355 \cdot 230{,}3 \cdot \sqrt{\frac{10}{25}} = 488{,}7\). \(\mu_1 - \mu_2 \in [330 - 488{,}7;\ 330 + 488{,}7] = [-158{,}7;\ 818{,}7]\). Interval vsebuje 0: razlike med rudnikoma pri 99 % ne moremo potrditi.</p></details></article>
+          <article class="st-naloga" id="z8"><h3>Naloga 8</h3>
+            <p>Med 1000 učitelji je 512 žensk. 95 % interval za delež učiteljic.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\bar p = 0{,}512\); \(TS = 1{,}96\sqrt{\frac{0{,}512 \cdot 0{,}488}{1000}} = 0{,}031\). \(p \in [0{,}481;\ 0{,}543]\): delež učiteljic je med 48,1 % in 54,3 %.</p></details></article>
+          <article class="st-naloga" id="z9"><h3>Naloga 9</h3>
+            <p>V vzorcu je 20 % slabih izdelkov. Kako velik vzorec potrebujemo, da se delež pri stopnji zaupanja (a) 0,97, (b) 0,94 ne razlikuje od pravega za več kot 5 %?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(z = 2{,}17\): \(n \ge \frac{2{,}17^2 \cdot 0{,}16}{0{,}0025} = 301{,}4 \Rightarrow 302\). (b) \(\Phi(z) = 0{,}47 \Rightarrow z = 1{,}88\): \(n \ge \frac{1{,}88^2 \cdot 0{,}16}{0{,}0025} = 226{,}2 \Rightarrow 227\) izdelkov.</p></details></article>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head"><h2>Ključ: kateri tip naloge je to?</h2></div>
+          <div class="info-card"><div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+            <tbody>
+              <tr><td>interval za povprečje, \(n \ge 30\)</td><td><a href="#tip-1">Tip 1</a></td></tr>
+              <tr><td>interval za povprečje, \(n &lt; 30\)</td><td><a href="#tip-2">Tip 2</a></td></tr>
+              <tr><td>dani so posamezni podatki</td><td><a href="#tip-3">Tip 3</a></td></tr>
+              <tr><td>dva vzorca, vsaj en majhen</td><td><a href="#tip-4">Tip 4</a></td></tr>
+              <tr><td>dva velika vzorca</td><td><a href="#tip-5">Tip 5</a></td></tr>
+              <tr><td>„\(k\) od \(n\)“, delež</td><td><a href="#tip-6">Tip 6</a></td></tr>
+              <tr><td>„kako velik vzorec“, „napaka ne preseže“</td><td><a href="#tip-7">Tip 7</a></td></tr>
+            </tbody>
+          </table></div></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>Pri majhnem vzorcu uporabiš \(z\) namesto \(t\) ali pozabiš, da je \(df = n - 1\).</li>
+            <li>V tabeli \(t\) vzameš stolpec \(\alpha\) namesto \(\alpha/2\).</li>
+            <li>Deliš s \(s\) namesto s \(\frac{s}{\sqrt n}\).</li>
+            <li>Pri velikosti vzorca zaokrožiš navzdol.</li>
+            <li>Interval razložiš kot „95 % enot leži v intervalu“ (govori o povprečju populacije, ne o enotah).</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/snov/testiranje_hipotez/testiranje_hipotez_razlaga.html">
+              <span class="link-item-text"><strong>Naslednje poglavje: Testiranje hipotez</strong><small>Ničelna in alternativna hipoteza, kritično območje</small></span><span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

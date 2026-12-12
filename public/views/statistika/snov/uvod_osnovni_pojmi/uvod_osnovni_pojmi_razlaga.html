@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uvod in osnovni statistični pojmi — razlaga | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: kaj je statistika, populacija, enota, spremenljivka in vzorec, vrste spremenljivk in merske skale. Razlaga in rešeni tipi nalog.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 1</span>
+          <h1>Uvod in osnovni statistični pojmi</h1>
+          <p>S čim se ukvarja statistika, kaj so statistična populacija, enota, spremenljivka in vzorec, kako delimo spremenljivke in na katerih skalah jih merimo. Ti pojmi se pojavijo v prvi nalogi skoraj vsakega kolokvija, zato jih moraš znati natančno poimenovati.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>4</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>5</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">1.1</span> S čim se ukvarja statistika</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">1.2</span> Populacija, enota, spremenljivka in vzorec</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">1.3</span> Delitev statističnih spremenljivk</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">1.4</span> Merske skale</a></li>
+            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">1.1</span>
+            <h2>S čim se ukvarja statistika</h2>
+            <p>Naloge statistike, opisna in inferenčna statistika, potek predmeta.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Statistika</strong> je veda, ki zbira, ureja, prikazuje in analizira podatke ter na njihovi podlagi sklepa o pojavih, ki jih ne moremo opazovati v celoti. Osnovne naloge statistike so tri:</p>
+            <div class="concept-list">
+              <div class="concept">
+                <h4>1. Zbiranje podatkov</h4>
+                <p class="concept-desc">Ankete, eksperimenti, meritve, uradne evidence.</p>
+              </div>
+              <div class="concept">
+                <h4>2. Razvrščanje in urejanje podatkov</h4>
+                <p class="concept-desc">Frekvenčne tabele in porazdelitve, grafični prikazi, opisne mere (mere pozicije, srednje vrednosti in razpršenosti).</p>
+              </div>
+              <div class="concept">
+                <h4>3. Analiziranje podatkov</h4>
+                <p class="concept-desc">Vzorčenje, statistično sklepanje in ocenjevanje (intervali zaupanja, testiranje hipotez, povezanost spremenljivk).</p>
+              </div>
+            </div>
+            <h4>Opisna in inferenčna statistika</h4>
+            <ul>
+              <li><strong>Opisna (deskriptivna) statistika</strong> podatke, ki jih imamo, uredi in povzame: tabele, grafi, povprečje, standardni odklon. O ničemer ne sklepa, samo opiše.</li>
+              <li><strong>Inferenčna statistika (statistično sklepanje)</strong> iz podatkov <em>vzorca</em> sklepa o <em>populaciji</em>: oceni neznani parameter (npr. povprečje vseh študentov) ali preveri domnevo (hipotezo). Pri tem vedno nastopa verjetnost, saj je sklep lahko napačen.</li>
+            </ul>
+            <p>Most med obema delom je <strong>verjetnostni račun</strong>: z njim opišemo, kako se rezultati vzorca naključno spreminjajo. Zato predmet poteka v tem vrstnem redu:</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Del predmeta</th><th>Poglavja</th><th>Preverjanje</th></tr></thead>
+                <tbody>
+                  <tr><td>Opisna statistika in verjetnost</td><td>1 Uvod, 2 Opisna statistika, 3 Osnove verjetnosti, 4 Diskretne in 5 Zvezne slučajne spremenljivke</td><td>1. kolokvij</td></tr>
+                  <tr><td>Statistično sklepanje</td><td>6 Ocenjevanje parametrov, 7 Testiranje hipotez, 8 Kontingenčne tabele, 9 Korelacija, 10 Regresija, 11 Časovne vrste</td><td>2. kolokvij</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Statistiko uporabljajo skoraj vse stroke: matematična, bio, ekonomska, poslovna, družboslovna in tehnična statistika, demografija, psihologija, fizika. V praksi računamo s statističnimi paketi (npr. <strong>SPSS</strong>), zato moraš na kolokviju znati prebrati tudi izpis iz SPSS (tabele <em>Statistics</em>, <em>Frequencies</em>, <em>Correlations</em>, <em>Coefficients</em>).</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Tip 1: Opisna ali inferenčna statistika?</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali gre za opisno ali inferenčno statistiko? (a) Izračunamo povprečno oceno 25 študentov v skupini. (b) Na podlagi 400 anketiranih volivcev ocenimo delež vseh volivcev, ki bodo volili stranko A.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo, ali rezultat velja samo za opazovane enote ali ga posplošimo na večjo skupino.</p><ul class="kljucne"><li>„oceni za vse“</li><li>„ali lahko trdimo za populacijo“</li><li>„opiši podatke“</li></ul></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Ugotovi, ali imamo podatke za vse enote, o katerih govorimo.</p><div class="na-nalogi"><p>(a) Da, zanimajo nas samo ti 25 študentov. (b) Ne, anketirali smo le 400 od vseh volivcev.</p></div></li>
+              <li><p class="korak">Če samo povzamemo podatke, je opisna statistika. Če sklepamo na večjo skupino, je inferenčna.</p><div class="na-nalogi"><p>(a) opisna statistika, (b) inferenčna statistika (ocenjevanje deleža populacije).</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Iz vzorca 30 izdelkov preverimo, ali je povprečna teža vseh izdelkov res 500 g.</p><p>Inferenčna statistika: testiranje hipoteze o populacijskem povprečju.</p></div>
+              <div class="primer"><p><strong>Primer 2:</strong> Narišemo stolpčni diagram ocen celega letnika.</p><p>Opisna statistika: prikaz podatkov, ki jih imamo v celoti.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">1.2</span>
+            <h2>Populacija, enota, spremenljivka in vzorec</h2>
+            <p>Štirje pojmi, ki jih moraš znati za vsak primer zapisati.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <div class="concept-list two-col">
+              <div class="concept">
+                <h4>Statistična populacija</h4>
+                <p class="concept-desc">Končna ali neskončna množica, na kateri opazujemo ali merimo neko količino. Primer: vsi redno vpisani študenti UM v tekočem študijskem letu.</p>
+              </div>
+              <div class="concept">
+                <h4>Statistična enota</h4>
+                <p class="concept-desc">En primerek populacije, na katerem merimo. Primer: posamezni študent.</p>
+              </div>
+              <div class="concept">
+                <h4>Statistični znak (spremenljivka)</h4>
+                <p class="concept-desc">Merljiva ali opazovana lastnost enot, opisna ali številska. Primer: spol, starost, telesna višina, ocena iz matematike, krvna skupina.</p>
+              </div>
+              <div class="concept">
+                <h4>Vzorec</h4>
+                <p class="concept-desc">Podmnožica populacije, ki jo izberemo za analizo. Primer: 100 naključno izbranih redno vpisanih študentov UM.</p>
+              </div>
+            </div>
+            <p>Celotne populacije pogosto ne moremo preučiti (predraga, prevelika, meritev uniči izdelek). Zato lastnosti populacije proučujemo na <strong>vzorcu</strong> in iz njega sklepamo na populacijo. Sklep je zanesljiv le, če je vzorec <strong>reprezentativen</strong>, torej dobro predstavlja populacijo. K temu prispevata:</p>
+            <ul>
+              <li><strong>velikost vzorca</strong>: večji kot je vzorec, bolje opisuje populacijo in bolj zanesljivi so rezultati;</li>
+              <li><strong>naključnost izbire</strong>: vsaka enota populacije mora imeti enako možnost, da pride v vzorec.</li>
+            </ul>
+            <div class="pazi"><strong>Pazi:</strong> enota je <em>en</em> primerek (en študent, eno podjetje), populacija pa <em>množica vseh</em> enot. Spremenljivka ni vrednost (npr. „25 let“), ampak lastnost („starost“).</div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Tip 2: Določi populacijo, enoto, spremenljivko in vzorec</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Z naključno izbranim vzorcem so proučevali število otrok v slovenskih družinah. Kaj je statistična populacija, enota, znak (spremenljivka)? (zbirka, 1. poglavje, 2. naloga a)</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besede „populacija“, „enota“, „znak“, „spremenljivka“, „vzorec“ v navodilu. Pogosto je to prvi del daljše naloge.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Vprašaj se: <em>na čem</em> merimo? To je enota (ednina).</p><div class="na-nalogi"><p>Merimo na eni družini: enota je <strong>slovenska družina</strong>.</p></div></li>
+              <li><p class="korak">Populacija so <em>vse</em> take enote, o katerih želimo sklepati.</p><div class="na-nalogi"><p>Populacija: <strong>vse slovenske družine</strong>.</p></div></li>
+              <li><p class="korak">Spremenljivka je lastnost, ki jo merimo na vsaki enoti. Dodaj še, kakšna je (glej sklop 1.3).</p><div class="na-nalogi"><p>Spremenljivka: <strong>število otrok v družini</strong> (številska, diskretna).</p></div></li>
+              <li><p class="korak">Vzorec so tiste enote, ki smo jih res opazovali.</p><div class="na-nalogi"><p>Vzorec: <strong>114 naključno izbranih slovenskih družin</strong> (\(9 + 35 + 31 + 22 + 13 + 4 = 114\)).</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Proučujemo podjetja na Gorenjskem, ki prodajajo obutev.</p><p>Populacija: vsa podjetja na Gorenjskem, ki prodajajo obutev. Enota: posamezno podjetje. Spremenljivke: velikost podjetja, sedež, število zaposlenih, delež izvoza. Vzorec: nekaj naključno izbranih takih podjetij.</p></div>
+              <div class="primer"><p><strong>Primer 2:</strong> Na zavodu za zaposlovanje so na vzorcu 180 ljudi proučevali starost ob prvi zaposlitvi.</p><p>Populacija: vsi zaposleni ljudje (ki so se prvič zaposlili). Enota: oseba. Spremenljivka: starost ob prvi zaposlitvi v letih (številska, zvezna, razmernostna skala). Vzorec: 180 naključno izbranih oseb.</p></div>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Tip 3: Ali je vzorec reprezentativen?</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za oceno povprečne mesečne porabe študentov UM za hrano so anketirali 20 študentov, ki so bili ob 13h v menzi. Ali je vzorec reprezentativen?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je način izbire vzorca; vprašajo, ali je primeren ali zakaj rezultati niso zanesljivi.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Preveri naključnost: ali ima vsaka enota populacije enako možnost, da je izbrana?</p><div class="na-nalogi"><p>Ne. Študenti, ki ne jedo v menzi, sploh ne morejo priti v vzorec, tisti v menzi pa za hrano verjetno porabijo drugače kot drugi.</p></div></li>
+              <li><p class="korak">Preveri velikost: ali je vzorec dovolj velik glede na populacijo in namen?</p><div class="na-nalogi"><p>20 študentov je za oceno na desettisočih študentih malo.</p></div></li>
+              <li><p class="korak">Sklep in predlog izboljšave.</p><div class="na-nalogi"><p>Vzorec ni reprezentativen. Bolje: naključno izbrati npr. 200 študentov iz seznama vseh vpisanih.</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">1.3</span>
+            <h2>Delitev statističnih spremenljivk</h2>
+            <p>Po naravi podatkov (opisne, številske) in po zalogi vrednosti (diskretne, zvezne).</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <h4>Po naravi podatkov</h4>
+            <div class="concept-list two-col">
+              <div class="concept">
+                <h4>Opisne (atributivne)</h4>
+                <p class="concept-desc">Vrednosti opišemo z besedami: spol, narodnost, barva oči, kraj bivanja (LJ, MB, CE …), krvna skupina (A, B, AB, 0).</p>
+              </div>
+              <div class="concept">
+                <h4>Številske (numerične)</h4>
+                <p class="concept-desc">Vrednosti so realna števila: starost, višina, čas teka na 100 m, število strani knjige, število zaposlenih, cena, temperatura v °C.</p>
+              </div>
+            </div>
+            <h4>Po zalogi vrednosti</h4>
+            <div class="concept-list two-col">
+              <div class="concept">
+                <h4>Diskretne</h4>
+                <p class="concept-desc">Končna ali števno neskončna zaloga vrednosti (vrednosti lahko „preštejemo“): spol, krvna skupina, stopnja izobrazbe, število otrok, število zaposlenih, število okvar naprave, število strank.</p>
+              </div>
+              <div class="concept">
+                <h4>Zvezne</h4>
+                <p class="concept-desc">Neštevna zaloga vrednosti, praviloma interval; zavzamejo katerokoli vrednost na intervalu: teža, višina, starost, delež izvoza, dobiček, življenjska doba naprave, čas prihoda stranke.</p>
+              </div>
+            </div>
+            <p>Zvezno spremenljivko lahko obravnavamo kot diskretno, če ji omejimo zalogo vrednosti (težo zaokrožimo na kilograme, višino na centimetre). V praksi je razvrščanje včasih sporno; vedno pa velja, da so <strong>opisne spremenljivke diskretne</strong>.</p>
+            <div class="pazi"><strong>Pazi:</strong> „število …“ je skoraj vedno <strong>diskretna</strong> številska spremenljivka (število otrok, okvar, klicev). „Čas“, „teža“, „dolžina“ so <strong>zvezne</strong>, tudi če so zapisane zaokroženo.</div>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Tip 4: Razvrsti spremenljivko</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razvrsti spremenljivke: (a) krvna skupina, (b) število okvar stroja v polletju, (c) čas popravila stroja v urah, (d) stopnja izobrazbe.</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „opisna ali številska“, „diskretna ali zvezna“, „kakšna je spremenljivka“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Ali so vrednosti besede ali števila? Besede: opisna. Števila, s katerimi ima smisel računati: številska.</p><div class="na-nalogi"><p>(a) in (d) sta opisni, (b) in (c) sta številski.</p></div></li>
+              <li><p class="korak">Ali lahko vrednosti naštejemo (končno ali 0, 1, 2, …)? Diskretna. Ali lahko zavzame vsako vrednost na intervalu? Zvezna.</p><div class="na-nalogi"><p>(a) diskretna (4 vrednosti), (b) diskretna (0, 1, 2, …), (c) zvezna (vsak čas na intervalu), (d) diskretna.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Delež izvoza podjetja.</p><p>Številska, zvezna (vsaka vrednost med 0 in 1).</p></div>
+              <div class="primer"><p><strong>Primer 2:</strong> Število strank, ki v eni uri pride na bankomat.</p><p>Številska, diskretna (0, 1, 2, …; števno neskončna).</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">1.4</span>
+            <h2>Merske skale</h2>
+            <p>Kvaliteta merjenja: nominalna, ordinalna, intervalna in razmernostna skala.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Skale so urejene od najšibkejše do najmočnejše; vsaka ima vse lastnosti prejšnjih in še eno več.</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>Skala</th><th>Kaj lahko z vrednostmi delamo</th><th>Primeri</th><th>Vrsta spremenljivke</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Imenska (nominalna)</strong></td><td>le razlikujemo (enako / različno)</td><td>spol, barva oči, krvna skupina</td><td>opisna</td></tr>
+                  <tr><td><strong>Urejenostna (ordinalna)</strong></td><td>še uredimo (manjše / večje)</td><td>velikost podjetja (velika, srednja, mala), dohodek (pod-, nad-povprečen), pijača (mrzla, hladna, topla, vroča)</td><td>opisna</td></tr>
+                  <tr><td><strong>Intervalna</strong></td><td>še računamo razlike; ima enoto mere, ničla je dogovorjena</td><td>temperatura v °C ali °F, letnica</td><td>številska</td></tr>
+                  <tr><td><strong>Razmernostna</strong></td><td>še računamo razmerja; ničla je absolutna (pomeni „nič“)</td><td>dohodek, starost, teža, višina, čas</td><td>številska</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Test razmernostne skale: ali ima smisel stavek „dvakrat več“? Dohodek 200 000 € je dvakrat večji od 100 000 €, oseba stara 10 let je dvakrat mlajša od osebe stare 20 let. Pri 20 °C pa ni „dvakrat topleje“ kot pri 10 °C, ker 0 °C ne pomeni „brez toplote“: temperatura v °C je intervalna.</p>
+            <p>Merska skala določa, katere mere smemo računati: pri nominalni le modus, pri ordinalni še mediano in kvantile, pri intervalni in razmernostni tudi aritmetično sredino in standardni odklon.</p>
+          </div>
+          <div class="sklop-naloge">
+            <h3>Tipi nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Tip 5: Na kateri skali merimo?</h4>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na kateri merski skali merimo: (a) kraj bivanja, (b) oceno zadovoljstva 1 = nezadovoljen, 2 = nevtralen, 3 = zadovoljen, (c) temperaturo zraka v °C, (d) mesečno plačo v €?</p></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „merska skala“, „kvaliteta merjenja“, „nominalna, ordinalna …“.</p></div>
+              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <li><p class="korak">Ali lahko vrednosti smiselno uredimo? Če ne: nominalna.</p><div class="na-nalogi"><p>(a) Krajev ne moremo urediti po velikosti: nominalna.</p></div></li>
+              <li><p class="korak">Ali so razlike med vrednostmi enake in merjene v enoti? Če ne: ordinalna.</p><div class="na-nalogi"><p>(b) Vrstni red je, a „razlika“ med nevtralen in zadovoljen ni merjena: ordinalna (številke so le oznake).</p></div></li>
+              <li><p class="korak">Ali je ničla absolutna (0 pomeni „nič“)? Če ne: intervalna, če da: razmernostna.</p><div class="na-nalogi"><p>(c) 0 °C je dogovor: intervalna. (d) 0 € pomeni brez plače, „dvakrat večja plača“ ima smisel: razmernostna.</p></div></li>
+              </ol>
+              <div class="pazi"><strong>Pazi:</strong> če so kategorije zapisane s števili (1, 2, 3), spremenljivka zato še ni številska. Odloča pomen vrednosti.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="kljuc">
+          <div class="subsection-head">
+            <h2>Ključ: kateri tip naloge je to?</h2>
+          </div>
+          <div class="info-card">
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
+                <tbody>
+                  <tr><td>„opisna ali inferenčna“, „ali velja za vse“</td><td><a href="#tip-1">Tip 1</a></td></tr>
+                  <tr><td>„populacija, enota, znak, vzorec“</td><td><a href="#tip-2">Tip 2</a></td></tr>
+                  <tr><td>„ali je vzorec primeren / reprezentativen“</td><td><a href="#tip-3">Tip 3</a></td></tr>
+                  <tr><td>„opisna / številska“, „diskretna / zvezna“</td><td><a href="#tip-4">Tip 4</a></td></tr>
+                  <tr><td>„merska skala“, „nominalna, ordinalna …“</td><td><a href="#tip-5">Tip 5</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Pogoste napake</h2>
+          </div>
+          <div class="info-card">
+            <ul>
+              <li>Za spremenljivko napišeš vrednost („3 otroci“) namesto lastnosti („število otrok v družini“).</li>
+              <li>Zamenjaš enoto in populacijo (enota je vedno ednina).</li>
+              <li>Opisno spremenljivko s kategorijami 1, 2, 3 razglasiš za številsko.</li>
+              <li>Temperaturo v °C uvrstiš na razmernostno skalo.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head">
+            <h2>Vadi naprej</h2>
+          </div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/snov/opisna_statistika/opisna_statistika_razlaga.html">
+              <span class="link-item-text"><strong>Naslednje poglavje: Opisna statistika</strong><small>Frekvenčne tabele, kvantili, povprečje, standardni odklon</small></span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>
