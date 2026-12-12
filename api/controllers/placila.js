@@ -53,7 +53,7 @@ const checkout = async (req, res) => {
   if (!uporabnik.stripeKupec) {
     const kupec = await stripe.customers.create({
       email: uporabnik.email,
-      name: uporabnik.ime,
+      name: [uporabnik.ime, uporabnik.priimek].filter(Boolean).join(" ") || uporabnik.uporabniskoIme,
       metadata: { uporabnik: String(uporabnik._id) },
     });
     uporabnik.stripeKupec = kupec.id;

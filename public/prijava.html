@@ -27,20 +27,11 @@
               <p id="podnaslov" class="racun-tabla-pod">Nadaljuj s pripravo na maturo.</p>
 
               <form id="obrazec" class="racun-tabla-obrazec" novalidate>
-                <div class="prijava-polja-vrsta prijava-polja-vrsta--starost" data-registracija hidden>
-                  <label class="prijava-polje">
-                    <span>Ime</span>
-                    <input name="ime" type="text" autocomplete="given-name" maxlength="100">
-                  </label>
-                  <label class="prijava-polje">
-                    <span>Priimek</span>
-                    <input name="priimek" type="text" autocomplete="family-name" maxlength="100">
-                  </label>
-                  <label class="prijava-polje prijava-polje--starost">
-                    <span>Starost</span>
-                    <input name="starost" type="number" inputmode="numeric" min="10" max="120" placeholder="neobv." aria-label="Starost (neobvezno)">
-                  </label>
-                </div>
+                <label class="prijava-polje" data-registracija hidden>
+                  <span>Uporabniško ime</span>
+                  <input name="uporabniskoIme" type="text" autocomplete="username" minlength="3" maxlength="30" placeholder="npr. LejaP" spellcheck="false">
+                  <small>Tako te vidijo na strani. 3–30 znakov, brez presledkov.</small>
+                </label>
                 <label class="prijava-polje">
                   <span>E-naslov</span>
                   <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ime@gmail.com">
@@ -66,16 +57,11 @@
                   <div class="racun-izbira" role="radiogroup" aria-label="Vrsta šole">
                     <label><input type="radio" name="tipSole" value="gimnazija"><span>Gimnazija</span></label>
                     <label><input type="radio" name="tipSole" value="srednja_strokovna"><span>Srednja strokovna šola</span></label>
-                    <label><input type="radio" name="tipSole" value="neznano" checked><span>Neznano</span></label>
                   </div>
                   <div class="prijava-polja-vrsta prijava-polja-vrsta--sola">
-                    <label class="prijava-polje" hidden>
-                      <span>Gimnazija</span>
-                      <select name="solaIzbira"></select>
-                    </label>
                     <label class="prijava-polje">
                       <span>Ime šole</span>
-                      <input name="sola" type="text" maxlength="120" placeholder="npr. Šolski center Kranj">
+                      <input name="sola" type="text" maxlength="120" placeholder="Začni tipkati, npr. Bežigrad">
                     </label>
                     <label class="prijava-polje">
                       <span>Letnik</span>
@@ -218,13 +204,12 @@
       });
 
       function napakaObrazca(p) {
-        if (!p.ime.trim() || !p.priimek.trim()) return "Vpiši ime in priimek.";
+        const ui = (p.uporabniskoIme ?? "").trim();
+        if (!ui) return "Vpiši uporabniško ime.";
+        if (ui.length < 3 || ui.length > 30) return "Uporabniško ime mora imeti od 3 do 30 znakov.";
+        if (!/^[\p{L}\p{N}._-]+$/u.test(ui)) return "Uporabniško ime lahko vsebuje le črke, številke, pike, vezaje in podčrtaje (brez presledkov).";
         if (!p.email.trim()) return "Vpiši e-naslov.";
         if (!form.email.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) return "Vpiši veljaven e-naslov (npr. ime@gmail.com).";
-        if (p.starost) {
-          const starost = Number(p.starost);
-          if (!Number.isInteger(starost) || starost < 10 || starost > 120) return "Starost mora biti celo število med 10 in 120.";
-        }
         if (!Object.values(PRAVILA).every((pogoj) => pogoj(p.geslo)))
           return "Geslo mora imeti vsaj 8 znakov, 1 veliko tiskano črko in 1 številko.";
         if (p.geslo !== p.geslo2) return "Gesli se ne ujemata.";
@@ -243,10 +228,10 @@
             return;
           }
           delete podatki.geslo2;
-          delete podatki.solaIzbira;
-          for (const k of ["starost", "sola", "letnik"]) if (!podatki[k]?.trim()) delete podatki[k];
+          podatki.uporabniskoIme = podatki.uporabniskoIme.trim();
+          for (const k of ["sola", "letnik"]) if (!podatki[k]?.trim()) delete podatki[k];
         } else {
-          for (const k of ["ime", "priimek", "starost", "geslo2", "tipSole", "solaIzbira", "sola", "letnik"]) delete podatki[k];
+          for (const k of ["uporabniskoIme", "geslo2", "tipSole", "sola", "letnik"]) delete podatki[k];
           if (!podatki.email?.trim() || !podatki.geslo) {
             sporocilo.textContent = "Vpiši e-naslov in geslo.";
             return;

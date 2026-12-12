@@ -274,7 +274,21 @@ function initHeader() {
 const NAZIVI_PAKETOV = { osnovni: "Osnovni", premium: "Premium" };
 const NAZIVI_SOL = { gimnazija: "Gimnazija", srednja_strokovna: "Srednja strokovna šola" };
 
+// Prikazno ime: uporabniško ime (starejši računi brez njega: ime in priimek)
+function prikaznoIme(u) {
+  return u.uporabniskoIme || [u.ime, u.priimek].filter(Boolean).join(" ");
+}
+window.piflarIme = prikaznoIme;
+
+// Inicialke iz uporabniškega imena: prva črka in prva naslednja velika črka
+// ("LejaPetrič" → LP, "bor.kos" → BK), sicer iz imena in priimka
 function inicialke(u) {
+  const ui = (u.uporabniskoIme ?? "").trim();
+  if (ui) {
+    const besede = ui.match(/\p{Lu}?[\p{Ll}\p{N}]*/gu)?.filter(Boolean) ?? [];
+    const deli = besede.length > 1 ? besede : ui.split(/[._-]+/).filter(Boolean);
+    return ((deli[0]?.charAt(0) ?? "") + (deli[1]?.charAt(0) ?? "")).toUpperCase() || "?";
+  }
   const crka = (s) => (s ?? "").trim().charAt(0).toUpperCase();
   return crka(u.ime) + crka(u.priimek) || "?";
 }
@@ -334,7 +348,7 @@ async function initUporabnik() {
 
 function izrisiUporabnika(el, u) {
   document.getElementById("headerNarocnina")?.setAttribute("hidden", "");
-  const polnoIme = [u.ime, u.priimek].filter(Boolean).join(" ");
+  const polnoIme = prikaznoIme(u);
 
   const gumb = document.createElement("button");
   gumb.type = "button";

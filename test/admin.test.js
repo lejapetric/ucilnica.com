@@ -25,9 +25,10 @@ const nov = (podatki) => new Uporabnik({ gesloHash: "x", ...podatki });
 let baza, dnevnik, izbrisano;
 let leja, drugi, ana, nepotrjen;
 
-const zSelect = (v) => ({ select: () => v, lean: () => v, then: (ok, err) => Promise.resolve(v).then(ok, err) });
+const zSelect = (v) => ({ select: () => zSelect(v), lean: () => v, then: (ok, err) => Promise.resolve(v).then(ok, err) });
 Uporabnik.findById = (id) => zSelect(baza.find((u) => String(u._id) === String(id)) ?? null);
-Uporabnik.findOne = (q) => zSelect(baza.find((u) => u.email === q.email) ?? null);
+Uporabnik.findOne = (q) =>
+  zSelect(baza.find((u) => (q.uporabniskoImeKljuc ? u.uporabniskoIme?.toLowerCase() === q.uporabniskoImeKljuc : u.email === q.email)) ?? null);
 Uporabnik.prototype.save = async function () {
   return this;
 };
@@ -38,7 +39,7 @@ AdminDnevnik.create = async (z) => void dnevnik.push(z);
 Object.defineProperty(mongoose.connection, "readyState", { get: () => 1, configurable: true });
 
 beforeEach(async () => {
-  leja = nov({ ime: "Leja", email: "leja@primer.si" });
+  leja = nov({ ime: "Leja", uporabniskoIme: "Leja", email: "leja@primer.si" });
   drugi = nov({ ime: "Drugi", email: "drugi@primer.si" });
   ana = nov({ ime: "Ana", priimek: "Novak", email: "ana@primer.si" });
   nepotrjen = nov({ ime: "Neža", email: "neza@primer.si", emailPotrjen: false });
@@ -159,7 +160,7 @@ test("urejanje podatkov in paketa, ročna potrditev e-naslova", async () => {
   assert.match(dnevnik[0].podrobnosti, /ime: Ana → Anja/);
   assert.match(dnevnik[0].podrobnosti, /paket: brezplacno → premium/);
 
-  for (const napacno of [{ paket: "zlati" }, { letnik: 7 }, { ime: "" }, { paketVelja: "jutri" }, { emailPotrjen: false }]) {
+  for (const napacno of [{ paket: "zlati" }, { letnik: 7 }, { uporabniskoIme: "a b" }, { uporabniskoIme: "Leja" }, { paketVelja: "jutri" }, { emailPotrjen: false }]) {
     res = await zahteva("PATCH", `/admin/uporabniki/${ana._id}`, leja, napacno);
     assert.equal(res.status, 400, JSON.stringify(napacno));
   }

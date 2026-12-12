@@ -40,20 +40,13 @@
         <form id="profil" class="racun-kartice" novalidate hidden>
           <section class="racun-kartica">
             <h2>Osebni podatki</h2>
-            <div class="prijava-polja-vrsta">
-              <label class="prijava-polje"><span>Ime</span>
-                <input name="ime" type="text" autocomplete="given-name" maxlength="100" required></label>
-              <label class="prijava-polje"><span>Priimek</span>
-                <input name="priimek" type="text" autocomplete="family-name" maxlength="100" required></label>
-            </div>
-            <div class="prijava-polja-vrsta">
-              <label class="prijava-polje"><span>Starost <span class="prijava-neobvezno">(neobvezno)</span></span>
-                <input name="starost" type="number" inputmode="numeric" min="10" max="120"></label>
-              <label class="prijava-polje"><span>E-naslov</span>
-                <input name="email" type="email" disabled>
-                <small>E-naslova zaenkrat ni mogoče spremeniti.</small></label>
-            </div>
-            <p class="racun-opomba">Brez slike je v krogcu prikazana začetnica imena in priimka.</p>
+            <label class="prijava-polje"><span>Uporabniško ime</span>
+              <input name="uporabniskoIme" type="text" autocomplete="username" minlength="3" maxlength="30" required spellcheck="false">
+              <small>Tako te vidijo na strani. 3–30 znakov, brez presledkov.</small></label>
+            <label class="prijava-polje"><span>E-naslov</span>
+              <input name="email" type="email" disabled>
+              <small>E-naslova zaenkrat ni mogoče spremeniti.</small></label>
+            <p class="racun-opomba">Brez slike so v krogcu prikazane začetnice uporabniškega imena.</p>
           </section>
 
           <section class="racun-kartica">
@@ -63,14 +56,11 @@
               <div class="racun-izbira" role="radiogroup" aria-label="Vrsta šole">
                 <label><input type="radio" name="tipSole" value="gimnazija"><span>Gimnazija</span></label>
                 <label><input type="radio" name="tipSole" value="srednja_strokovna"><span>Srednja strokovna šola</span></label>
-                <label><input type="radio" name="tipSole" value="neznano"><span>Neznano</span></label>
               </div>
-              <small id="tipSoleOpomba">Gimnazija opravlja splošno maturo, srednja strokovna šola poklicno. Ko prideš na stran, se ti odpre tvoja matura.</small>
+              <small id="tipSoleOpomba">Gimnazija opravlja splošno maturo, srednja strokovna šola poklicno. Ko prideš na stran, se ti odpre tvoja matura. Če ne izbereš nobene, je vrsta šole neznana.</small>
             </div>
-            <label class="prijava-polje" hidden><span>Gimnazija <span class="prijava-neobvezno">(neobvezno)</span></span>
-              <select name="solaIzbira"></select></label>
             <label class="prijava-polje"><span>Ime šole <span class="prijava-neobvezno">(neobvezno)</span></span>
-              <input name="sola" type="text" maxlength="120" placeholder="npr. Šolski center Kranj"></label>
+              <input name="sola" type="text" maxlength="120" placeholder="Začni tipkati, npr. Bežigrad"></label>
             <label class="prijava-polje"><span>Letnik</span>
               <select name="letnik">
                 <option value="">Izberi</option>
