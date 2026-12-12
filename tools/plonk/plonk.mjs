@@ -153,7 +153,7 @@ ${snov.pasti.map((p) => `                <li>${ubezi(p)}</li>`).join("\n")}
           <div class="pl-vsebina">
 ${sklopi.join("\n\n")}
           </div>
-          <footer class="pl-noga">piflar.si · plonk listek · ${ubezi(naslov)}</footer>
+          <footer class="pl-noga">učilnica.com · plonk listek · ${ubezi(naslov)}</footer>
         </article>
 
       </div>
