@@ -162,3 +162,19 @@ html[data-theme="dark"] .plonk-kartica { filter: brightness(.9) saturate(.9); }
     .pl-o { font-size: 9.5pt; }
     .pl-noga { margin-top: 6px; font-size: 7.5pt; }
 }
+
+/* Tabela na plonk listku (npr. resničnostna tabela): vrstica »| a | b« v viru */
+.pl-tabela {
+    break-inside: avoid; margin: 6px 0 4px; border-collapse: collapse;
+    background: var(--pl-bg); font-size: 14px; max-width: 100%;
+}
+.pl-tabela th, .pl-tabela td {
+    border: 1.5px solid var(--pl-text); padding: 2px 7px; text-align: center;
+}
+.pl-tabela th { font-weight: 400; }
+.pl-tabela td { font-family: var(--pl-roka); font-size: 16px; color: var(--pl-soft); }
+.pl-tabela th:nth-child(2), .pl-tabela td:nth-child(2) { border-right-width: 3px; }
+.plonk .pl-tabela mjx-container { font-size: 95% !important; }
+@media (max-width: 640px) {
+    .pl-tabela th, .pl-tabela td { padding: 2px 4px; }
+}

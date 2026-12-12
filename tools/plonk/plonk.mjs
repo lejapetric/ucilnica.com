@@ -6,6 +6,7 @@
 //   ## Naslov sklopa              nov sklop (oštevilči se sam)
 //   formula :: pomen :: primer    vrstica; pomen in primer sta neobvezna
 //   ! past                        opozorilo v okvirčku »Pazi« na koncu
+//   | a | b | c                   vrstica tabele (prva zaporedna je glava), npr. resničnostna
 //   + <predmet>:<snov>[#1,3]      prevzame sklope (vse ali le naštete, od 1) in pasti
 //                                 druge snovi, npr. + matematika:funkcije/kvadratna#1,2
 // Besedilo se ubeži (<, >, &); **krepko** postane <strong>. Formule v \( … \).
@@ -46,6 +47,12 @@ function preberi(predmet) {
       sklop = null;
     } else if (v.startsWith("! ")) {
       snov.pasti.push(v.slice(2).trim());
+    } else if (v.startsWith("| ")) {
+      if (!sklop) throw new Error(`${predmet}.txt:${i + 1}: tabela brez sklopa`);
+      const celice = v.slice(2).split(" | ").map((x) => x.trim());
+      const zadnja = sklop.vrstice.at(-1);
+      if (zadnja?.tabela) zadnja.tabela.push(celice);
+      else sklop.vrstice.push({ tabela: [celice] });
     } else {
       if (!sklop) throw new Error(`${predmet}.txt:${i + 1}: vrstica brez sklopa`);
       const [f = "", o = "", p = ""] = v.split(" :: ").map((x) => x.trim());
@@ -92,7 +99,12 @@ function stran(predmet, snov) {
   const vrh = `Plonk listek · ${[imePredmeta, stevilka].filter(Boolean).join(" ")}`;
 
   const sklopi = snov.sklopi.map((s, i) => {
-    const vrstice = s.vrstice.map(({ f, o, p }) => {
+    const vrstice = s.vrstice.map(({ f, o, p, tabela }) => {
+      if (tabela) {
+        const [glava, ...telo] = tabela;
+        const tr = (celice, oznaka) => `<tr>${celice.map((c) => `<${oznaka}>${ubezi(c)}</${oznaka}>`).join("")}</tr>`;
+        return `              <table class="pl-tabela"><thead>${tr(glava, "th")}</thead><tbody>${telo.map((r) => tr(r, "td")).join("")}</tbody></table>`;
+      }
       const dolga = dolzina(f) + dolzina(o) > 58 || (f && dolzina(f) > 34);
       const deli = [];
       if (f) deli.push(`<div class="pl-f">${ubezi(f)}</div>`);
