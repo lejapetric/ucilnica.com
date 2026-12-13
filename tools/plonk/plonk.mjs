@@ -110,10 +110,7 @@ function stran(predmet, snov) {
           const r = razred(c, i);
           return `<${oznaka}${r ? ` class="${r}"` : ""}>${ubezi(c)}</${oznaka}>`;
         }).join("")}</tr>`;
-        const grupa = vhod
-          ? `<tr class="lz-grupa"><th colspan="${vhod}" class="lz-meja">${vhod > 2 ? "izjave" : "izjavi"}</th><th colspan="${glava.length - vhod}">vrednost sestavljene izjave</th></tr>`
-          : "";
-        return `              <table class="pl-tabela lz-mreza"><thead>${grupa}${tr(glava, "th")}</thead><tbody>${telo.map((r) => tr(r, "td")).join("")}</tbody></table>`;
+        return `              <table class="pl-tabela lz-mreza"><thead>${tr(glava, "th")}</thead><tbody>${telo.map((r) => tr(r, "td")).join("")}</tbody></table>`;
       }
       const dolga = dolzina(f) + dolzina(o) > 58 || (f && dolzina(f) > 34);
       const deli = [];

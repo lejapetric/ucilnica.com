@@ -132,7 +132,7 @@
               <figure class="rt-tabela"><figcaption>Z 1 in 0</figcaption>
               <div class="tabela-wrap">
               <table class="tabela lz-mreza">
-                <thead><tr class="lz-grupa"><th colspan="2" class="lz-meja">izjavi</th><th colspan="5">vrednost sestavljene izjave</th></tr>
+                <thead>
                   <tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(\neg A\)</th><th>\(A \land B\)</th><th>\(A \lor B\)</th><th>\(A \Rightarrow B\)</th><th>\(A \Leftrightarrow B\)</th></tr>
                 </thead>
                 <tbody>
@@ -147,7 +147,7 @@
               <figure class="rt-tabela"><figcaption>Z R in N</figcaption>
               <div class="tabela-wrap">
               <table class="tabela lz-mreza">
-                <thead><tr class="lz-grupa"><th colspan="2" class="lz-meja">izjavi</th><th colspan="5">vrednost sestavljene izjave</th></tr>
+                <thead>
                   <tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(\neg A\)</th><th>\(A \land B\)</th><th>\(A \lor B\)</th><th>\(A \Rightarrow B\)</th><th>\(A \Leftrightarrow B\)</th></tr>
                 </thead>
                 <tbody>
@@ -472,7 +472,7 @@
             <p>Primer: ali je \((A \Rightarrow B) \land A \Rightarrow B\) tavtologija? (To je znano sklepanje <em>modus ponens</em>.)</p>
             <div class="tabela-wrap">
               <table class="tabela lz-mreza">
-                <thead><tr class="lz-grupa"><th colspan="2" class="lz-meja">izjavi</th><th colspan="3">vrednost sestavljene izjave</th></tr><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th><th>\((A \Rightarrow B) \land A\)</th><th>\((A \Rightarrow B) \land A \Rightarrow B\)</th></tr></thead>
+                <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th><th>\((A \Rightarrow B) \land A\)</th><th>\((A \Rightarrow B) \land A \Rightarrow B\)</th></tr></thead>
                 <tbody>
                   <tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r poudarek">1</td></tr>
                   <tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-r poudarek">1</td></tr>
@@ -497,7 +497,7 @@
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Preštej enostavne izjave \(n\). Tabela ima \(2^n\) vrstic.</p><div class="na-nalogi"><p>Enostavni izjavi sta dve (\(A\), \(B\)), zato ima tabela \(2^2 = 4\) vrstice.</p></div></li>
               <li><p class="korak">Sistematično vpiši vse kombinacije in dodaj stolpec za vsak del izjave (po vrstnem redu operacij).</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela lz-mreza">
-              <thead><tr class="lz-grupa"><th colspan="2" class="lz-meja">izjavi</th><th colspan="4">vrednost sestavljene izjave</th></tr><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \land B\)</th><th>\(\neg(A \land B)\)</th><th>\(\neg A\)</th><th>izjava</th></tr></thead>
+              <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \land B\)</th><th>\(\neg(A \land B)\)</th><th>\(\neg A\)</th><th>izjava</th></tr></thead>
               <tbody>
               <tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-r">1</td></tr>
               <tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-n">0</td></tr>
@@ -579,7 +579,7 @@
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Naredi <strong>eno</strong> tabelo z \(2^n\) vrsticami za obe izjavi.</p><div class="na-nalogi"><p>Dve enostavni izjavi, torej 4 vrstice.</p></div></li>
               <li><p class="korak">Izračunaj zadnji stolpec za vsako izjavo.</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela lz-mreza">
-              <thead><tr class="lz-grupa"><th colspan="2" class="lz-meja">izjavi</th><th colspan="3">vrednost sestavljene izjave</th></tr><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th><th>\(\neg A\)</th><th>\(\neg A \lor B\)</th></tr></thead>
+              <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th><th>\(\neg A\)</th><th>\(\neg A \lor B\)</th></tr></thead>
               <tbody>
               <tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-r">1</td></tr>
               <tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-n">0</td></tr>
