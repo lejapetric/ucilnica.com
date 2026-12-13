@@ -32,12 +32,15 @@ export async function posljiEposto({ za, zadeva, html, besedilo }) {
   return true;
 }
 
+// V pozdravu uporabniško ime (starejši računi brez njega: ime)
+const imeZaPozdrav = (u) => u.uporabniskoIme || u.ime || "";
+
 export function posljiPotrditev(uporabnik, povezava) {
-  const ime = escape(uporabnik.ime);
+  const ime = escape(imeZaPozdrav(uporabnik));
   return posljiEposto({
     za: uporabnik.email,
     zadeva: "Potrdi svoj e-naslov | Učilnica.com",
-    besedilo: `Živjo ${uporabnik.ime}!\n\nZa potrditev e-naslova in prijavo na Učilnica.com odpri povezavo:\n${povezava}\n\nPovezava velja 24 ur. Če se nisi registriral(a), to sporočilo prezri.`,
+    besedilo: `Živjo ${imeZaPozdrav(uporabnik)}!\n\nZa potrditev e-naslova in prijavo na Učilnica.com odpri povezavo:\n${povezava}\n\nPovezava velja 24 ur. Če se nisi registriral(a), to sporočilo prezri.`,
     html: `<!doctype html><html lang="sl"><body style="margin:0;background:#F7F8FB;font-family:Inter,Arial,sans-serif;color:#171A2E">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border:1px solid #E7E9F2;border-radius:16px;padding:32px">
@@ -50,11 +53,11 @@ export function posljiPotrditev(uporabnik, povezava) {
 }
 
 export function posljiPonastavitev(uporabnik, povezava) {
-  const ime = escape(uporabnik.ime);
+  const ime = escape(imeZaPozdrav(uporabnik));
   return posljiEposto({
     za: uporabnik.email,
     zadeva: "Ponastavitev gesla | Učilnica.com",
-    besedilo: `Živjo ${uporabnik.ime}!\n\nZa nastavitev novega gesla na Učilnica.com odpri povezavo:\n${povezava}\n\nPovezava velja 1 uro in jo lahko uporabiš samo enkrat. Če nisi zahteval(a) novega gesla, to sporočilo prezri: tvoje geslo ostane enako.`,
+    besedilo: `Živjo ${imeZaPozdrav(uporabnik)}!\n\nZa nastavitev novega gesla na Učilnica.com odpri povezavo:\n${povezava}\n\nPovezava velja 1 uro in jo lahko uporabiš samo enkrat. Če nisi zahteval(a) novega gesla, to sporočilo prezri: tvoje geslo ostane enako.`,
     html: `<!doctype html><html lang="sl"><body style="margin:0;background:#F7F8FB;font-family:Inter,Arial,sans-serif;color:#171A2E">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border:1px solid #E7E9F2;border-radius:16px;padding:32px">

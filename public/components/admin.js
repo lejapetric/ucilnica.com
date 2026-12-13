@@ -64,6 +64,8 @@
     return datum(d);
   }
   const NAZIVI_PAKETOV = { brezplacno: "Brezplačno", osnovni: "Osnovni", premium: "Premium" };
+  // uporabniško ime; starejši računi brez njega: ime in priimek
+  const prikaznoIme = (u) => u.uporabniskoIme || [u.ime, u.priimek].filter(Boolean).join(" ") || "—";
   const NAZIVI_SOL = { gimnazija: "Gimnazija", srednja_strokovna: "Srednja strokovna" };
   const NAZIVI_AKCIJ = { uredi: "Urejanje", blokiraj: "Blokiranje", odblokiraj: "Odblokiranje", odjavi: "Odjava z naprav", izbrisi: "Izbris" };
   const paketVelja = (u) => u.paket !== "brezplacno" && (!u.paketVelja || new Date(u.paketVelja) >= new Date());
@@ -280,7 +282,7 @@
     $("uporabniki").replaceChildren(
       ...(s.uporabniki.length
         ? s.uporabniki.map((u) => {
-            const ime = [u.ime, u.priimek].filter(Boolean).join(" ") || "—";
+            const ime = prikaznoIme(u);
             const vrstica = el("tr", { tabIndex: 0, dataset: { id: u._id } },
               el("td", {}, el("strong", {}, ime)),
               el("td", { className: "admin-email" }, u.email),
@@ -339,7 +341,7 @@
 
   function izpolniOkno(u) {
     izbran = u;
-    $("oknoNaslov").textContent = [u.ime, u.priimek].filter(Boolean).join(" ") || "—";
+    $("oknoNaslov").textContent = prikaznoIme(u);
     $("oknoEmail").textContent = u.email;
     $("oknoOznake").replaceChildren(...oznake(u).map((o) => el("li", {}, o)));
     const dej = u.dejavnost ?? {};
@@ -369,7 +371,7 @@
       );
     }
 
-    for (const k of ["ime", "priimek", "starost", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket"])
+    for (const k of ["uporabniskoIme", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket"])
       form[k].value = u[k] ?? (k === "tipSole" ? "neznano" : k === "paket" ? "brezplacno" : "");
     form.paketVelja.value = u.paketVelja ? new Date(u.paketVelja).toISOString().slice(0, 10) : "";
     $("potrdiEmail").hidden = u.emailPotrjen;
@@ -399,7 +401,7 @@
 
   $("oknoObiski").addEventListener("click", () => {
     okno.close();
-    filtrirajObiske({ uporabnik: izbran._id, opis: [izbran.ime, izbran.priimek].filter(Boolean).join(" ") });
+    filtrirajObiske({ uporabnik: izbran._id, opis: prikaznoIme(izbran) });
   });
 
   okno.addEventListener("click", (e) => {
@@ -409,7 +411,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const telo = {};
-    for (const k of ["ime", "priimek", "starost", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket", "paketVelja"])
+    for (const k of ["uporabniskoIme", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket", "paketVelja"])
       telo[k] = form[k].value.trim();
     try {
       const u = await api("PATCH", `/uporabniki/${izbran._id}`, telo);

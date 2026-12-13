@@ -79,6 +79,10 @@ export async function poveziBazo() {
   razlog = "";
   biloPovezano = true;
   console.log("Povezan z MongoDB.");
+  // obstoječim računom brez uporabniškega imena ga nastavi (ImePriimek)
+  import("./utils/uporabnisko-ime.js")
+    .then((m) => m.dodeliUporabniskaImena())
+    .catch((napaka) => console.error(`Dodeljevanje uporabniških imen ni uspelo: ${napaka.message}`));
   return true;
 }
 

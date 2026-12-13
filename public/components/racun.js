@@ -77,18 +77,19 @@
       letoMature.add(new Option(String(u.letoMature), String(u.letoMature)));
 
     const izrisiSliko = () => {
-      predogled.replaceChildren(window.piflarAvatar({ ...u, ime: form.ime.value, priimek: form.priimek.value, slika }, "avatar--profil"));
+      predogled.replaceChildren(window.piflarAvatar({ ...u, uporabniskoIme: form.uporabniskoIme.value.trim() || u.uporabniskoIme, slika }, "avatar--profil"));
       document.getElementById("slikaOdstrani").hidden = !slika;
     };
 
-    form.ime.value = u.ime ?? "";
-    form.priimek.value = u.priimek ?? "";
-    form.starost.value = u.starost ?? "";
+    form.uporabniskoIme.value = u.uporabniskoIme ?? "";
     form.email.value = u.email;
     form.sola.value = u.sola ?? "";
     form.letnik.value = u.letnik ?? "";
     form.letoMature.value = u.letoMature ?? "";
-    (form.querySelector(`[name="tipSole"][value="${u.tipSole}"]`) ?? form.querySelector('[name="tipSole"][value="neznano"]')).checked = true;
+    // brez izbrane vrste šole = neznano
+    const izbranTip = form.querySelector(`[name="tipSole"][value="${u.tipSole}"]`);
+    if (izbranTip) izbranTip.checked = true;
+    const tipSole = () => form.querySelector('[name="tipSole"]:checked')?.value ?? "neznano";
     // gimnazija s seznama, leto mature iz letnika (components/sola.js)
     window.ucilnicaSola?.vezi(form);
     form.querySelector(`[name="ravenMatematike"][value="${u.ravenMatematike ?? ""}"]`).checked = true;
@@ -101,7 +102,7 @@
     const stevec = document.getElementById("predmetiStevec");
     let vsiPredmeti = [];
     const vidniPredmeti = () => {
-      const tip = form.tipSole.value;
+      const tip = tipSole();
       if (tip === "neznano") return vsiPredmeti;
       return vsiPredmeti.filter((p) => p.slug.startsWith("poklicna_") === (tip === "srednja_strokovna"));
     };
@@ -166,7 +167,7 @@
     // Glava na tabli: ime in oznake (šola, letnik, matura) iz shranjenih podatkov
     const RAVNI = { osnovna: "osnovna", visja: "višja" };
     const izrisiGlavo = () => {
-      const ime = [form.ime.value.trim(), form.priimek.value.trim()].filter(Boolean).join(" ");
+      const ime = form.uporabniskoIme.value.trim();
       document.getElementById("profilIme").textContent = ime || "Uredi podatke";
       const oznake = [
         u.sola,
@@ -179,8 +180,8 @@
       );
     };
 
-    form.ime.addEventListener("input", () => (izrisiSliko(), izrisiGlavo()));
-    form.priimek.addEventListener("input", () => (izrisiSliko(), izrisiGlavo()));
+    form.uporabniskoIme.addEventListener("input", () => (izrisiSliko(), izrisiGlavo()));
+    const preveriIme = window.piflarPreveriIme(form.uporabniskoIme);
     izrisiSliko();
     izrisiGlavo();
     document.getElementById("slikaGumbi").hidden = false;
@@ -207,14 +208,14 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!form.ime.value.trim() || !form.priimek.value.trim())
-        return sporoci(sporocilo, "Vpiši ime in priimek.");
+      const ui = form.uporabniskoIme.value.trim();
+      if (ui.length < 3 || ui.length > 30 || !/^[\p{L}\p{N}._-]+$/u.test(ui))
+        return sporoci(sporocilo, "Uporabniško ime mora imeti 3–30 znakov: črke, številke, pike, vezaje ali podčrtaje (brez presledkov).");
+      if (!(await preveriIme())) return sporoci(sporocilo, "To uporabniško ime je že zasedeno. Izberi drugo.");
       const res = await poslji("PATCH", "/api/jaz", {
-        ime: form.ime.value,
-        priimek: form.priimek.value,
-        starost: form.starost.value,
+        uporabniskoIme: ui,
         sola: form.sola.value,
-        tipSole: form.tipSole.value,
+        tipSole: tipSole(),
         letnik: form.letnik.value,
         letoMature: form.letoMature.value,
         ravenMatematike: form.ravenMatematike.value,

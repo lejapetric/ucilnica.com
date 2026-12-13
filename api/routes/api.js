@@ -24,6 +24,7 @@ const MIN = 60 * 1000;
 const URA = 60 * MIN;
 const prijavaIp = omejitev({ ime: "prijava-ip", najvec: 60, oknoMs: 15 * MIN });
 const prijavaEmail = omejitev({ ime: "prijava-email", najvec: 10, oknoMs: 15 * MIN, kljuc: poEmailu });
+const imeIp = omejitev({ ime: "uporabnisko-ime-ip", najvec: 300, oknoMs: 15 * MIN });
 const registracijaIp = omejitev({ ime: "registracija-ip", najvec: 20, oknoMs: URA });
 const registracijaEmail = omejitev({ ime: "registracija-email", najvec: 10, oknoMs: URA, kljuc: poEmailu });
 const potrdiIp = omejitev({ ime: "potrdi-ip", najvec: 30, oknoMs: 15 * MIN });
@@ -54,6 +55,7 @@ router.post("/obisk/cas", casIp, (req, res) => {
 });
 
 // UPORABNIKI
+router.get("/uporabnisko-ime", imeIp, zahtevajBazo, ctrlAvt.preveriUporabniskoIme);
 router.post("/registracija", registracijaIp, registracijaEmail, zahtevajBazo, ctrlAvt.registracija);
 router.post("/potrdi-email", potrdiIp, zahtevajBazo, ctrlAvt.potrdiEmail);
 router.post("/potrdi-email/ponovno", ponovnoIp, ponovnoEmail, zahtevajBazo, ctrlAvt.ponovnoPotrditev);

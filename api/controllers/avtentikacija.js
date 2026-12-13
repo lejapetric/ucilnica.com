@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import Uporabnik, { TIPI_SOL } from "../models/uporabnik.js";
 import { letoMatureZaLetnik } from "../utils/priprava.js";
+import { napakaUporabniskegaImena, jeZasedeno } from "../utils/uporabnisko-ime.js";
 import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
 import { posljiPotrditev, posljiPonastavitev } from "../utils/eposta.js";
 import { javniNaslov } from "../utils/seo.js";
@@ -45,24 +46,29 @@ async function posljiNovoPotrditev(req, uporabnik) {
   }
 }
 
-// POST /api/registracija  { ime, priimek, starost?, email, geslo, tipSole?, sola?, letnik? }
+// GET /api/uporabnisko-ime?ime=…  → { prosto, napaka? }  (sprotno preverjanje v obrazcu;
+// prijavljenemu uporabniku njegovo ime šteje kot prosto)
+const preveriUporabniskoIme = async (req, res) => {
+  const ime = typeof req.query.ime === "string" ? req.query.ime : "";
+  const napaka = napakaUporabniskegaImena(ime);
+  if (napaka) return res.status(200).json({ prosto: false, napaka });
+  const zasedeno = await jeZasedeno(ime, req.uporabnik?._id);
+  res.status(200).json(zasedeno ? { prosto: false, napaka: "To uporabniško ime je že zasedeno." } : { prosto: true });
+};
+
+// POST /api/registracija  { uporabniskoIme, email, geslo, tipSole?, sola?, letnik? }
 // Vrsta šole, šola in letnik so neobvezni; iz letnika se izračuna leto mature.
 // Račun se ustvari nepotrjen; prijava je mogoča šele po kliku na povezavo v e-pošti.
 // Če nepotrjen račun s tem e-naslovom že obstaja, se podatki in geslo prepišejo in
 // pošlje se nova povezava (npr. ko prva e-pošta ni prišla).
 const registracija = async (req, res) => {
-  const { ime, priimek, starost, email, geslo, tipSole, sola, letnik } = req.body ?? {};
-  if ([ime, priimek, email].some((v) => typeof v !== "string" || !v.trim()))
-    return res.status(400).json({ message: "Izpolni ime, priimek, e-naslov in geslo." });
+  const { uporabniskoIme, email, geslo, tipSole, sola, letnik } = req.body ?? {};
+  const napakaImena = napakaUporabniskegaImena(uporabniskoIme);
+  if (napakaImena) return res.status(400).json({ message: napakaImena });
+  if (typeof email !== "string" || !email.trim()) return res.status(400).json({ message: "Vpiši e-naslov." });
   if (!EMAIL.test(email)) return res.status(400).json({ message: "E-naslov ni veljaven." });
   const napaka = napakaGesla(geslo);
   if (napaka) return res.status(400).json({ message: napaka });
-  let leta;
-  if (starost !== undefined && starost !== null && starost !== "") {
-    leta = Number(starost);
-    if (!Number.isInteger(leta) || leta < 10 || leta > 120)
-      return res.status(400).json({ message: "Starost ni veljavna." });
-  }
   const prazno = (v) => v === undefined || v === null || v === "";
   if (!prazno(tipSole) && !TIPI_SOL.includes(tipSole))
     return res.status(400).json({ message: "Vrsta šole ni veljavna." });
@@ -78,11 +84,11 @@ const registracija = async (req, res) => {
   const obstojec = await Uporabnik.findOne({ email: email.toLowerCase().trim() });
   if (obstojec && obstojec.emailPotrjen !== false)
     return res.status(409).json({ message: "Uporabnik s tem e-naslovom že obstaja." });
+  if (await jeZasedeno(uporabniskoIme, obstojec?._id))
+    return res.status(409).json({ message: "To uporabniško ime je že zasedeno. Izberi drugo.", zasedeno: true });
   const uporabnik = obstojec ?? new Uporabnik({ email, emailPotrjen: false });
   Object.assign(uporabnik, {
-    ime,
-    priimek,
-    starost: leta,
+    uporabniskoIme: uporabniskoIme.trim(),
     tipSole: prazno(tipSole) ? "neznano" : tipSole,
     sola: prazno(sola) ? "" : sola.trim(),
     letnik: razred,
@@ -94,7 +100,11 @@ const registracija = async (req, res) => {
     poslano = await posljiNovoPotrditev(req, uporabnik);
   } catch (err) {
     if (err.code === 11000)
-      return res.status(409).json({ message: "Uporabnik s tem e-naslovom že obstaja." });
+      return res.status(409).json(
+        err.keyPattern?.uporabniskoImeKljuc
+          ? { message: "To uporabniško ime je že zasedeno. Izberi drugo.", zasedeno: true }
+          : { message: "Uporabnik s tem e-naslovom že obstaja." }
+      );
     throw err;
   }
   res.status(201).json({ email: uporabnik.email, potrditev: true, poslano });
@@ -149,15 +159,17 @@ const laznoPreverjanje = async (geslo) => {
 };
 
 // POST /api/prijava  { email, geslo }
+// Polje email sprejme e-naslov ali uporabniško ime (brez @).
+const NAPACNA_PRIJAVA = "Napačen e-naslov, uporabniško ime ali geslo.";
 const prijava = async (req, res) => {
   const { email, geslo } = req.body ?? {};
   if (typeof email !== "string" || typeof geslo !== "string" || !email.trim() || !geslo)
-    return res.status(400).json({ message: "Vpiši e-naslov in geslo." });
-  if (email.length > 254 || geslo.length > 200)
-    return res.status(401).json({ message: "Napačen e-naslov ali geslo." });
-  const uporabnik = await Uporabnik.findOne({ email: email.toLowerCase().trim() }).select("+gesloHash");
+    return res.status(400).json({ message: "Vpiši e-naslov ali uporabniško ime in geslo." });
+  if (email.length > 254 || geslo.length > 200) return res.status(401).json({ message: NAPACNA_PRIJAVA });
+  const kdo = email.trim().toLowerCase();
+  const uporabnik = await Uporabnik.findOne(kdo.includes("@") ? { email: kdo } : { uporabniskoImeKljuc: kdo }).select("+gesloHash");
   const pravilno = uporabnik ? await uporabnik.preveriGeslo(geslo) : await laznoPreverjanje(geslo);
-  if (!pravilno) return res.status(401).json({ message: "Napačen e-naslov ali geslo." });
+  if (!pravilno) return res.status(401).json({ message: NAPACNA_PRIJAVA });
   if (uporabnik.emailPotrjen === false)
     return res.status(403).json({
       message: "E-naslov še ni potrjen. Klikni na povezavo, ki smo ti jo poslali po e-pošti.",
@@ -234,4 +246,4 @@ const jaz = (req, res) => {
   res.status(200).json(u);
 };
 
-export default { registracija, potrdiEmail, ponovnoPotrditev, pozabljenoGeslo, ponastaviGeslo, prijava, odjava, jaz };
+export default { preveriUporabniskoIme, registracija, potrdiEmail, ponovnoPotrditev, pozabljenoGeslo, ponastaviGeslo, prijava, odjava, jaz };

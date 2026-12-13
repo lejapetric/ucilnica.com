@@ -2,6 +2,7 @@
 // Admin stran: statistika obiskov in uporabnikov, seznam uporabnikov, urejanje podatkov,
 // blokiranje, odjava z vseh naprav in izbris računa. Vse spremembe se zapišejo v dnevnik.
 // Dostop: samo e-naslovi v ADMIN_EMAIL (middleware zahtevajAdmina).
+import { napakaUporabniskegaImena, jeZasedeno } from "../utils/uporabnisko-ime.js";
 import mongoose from "mongoose";
 import Uporabnik, { TIPI_SOL, RAVNI } from "../models/uporabnik.js";
 import Obisk from "../models/obisk.js";
@@ -21,7 +22,7 @@ const CASOVNI_PAS = "Europe/Ljubljana";
 
 // Podatki, ki jih admin vidi v seznamu in podrobnostih (brez gesla, žetonov in slike)
 const POLJA =
-  "ime priimek email emailPotrjen starost tipSole letnik letoMature ravenMatematike sola " +
+  "uporabniskoIme ime priimek email emailPotrjen starost tipSole letnik letoMature ravenMatematike sola " +
   "paket paketVelja blokiran blokiranRazlog blokiranOb zadnjiObisk casNaStrani createdAt updatedAt";
 
 const SKRITO = [
@@ -216,7 +217,7 @@ const FILTRI = {
 const RAZVRSTI = {
   novi: { createdAt: -1 },
   aktivni: { zadnjiObisk: -1, createdAt: -1 },
-  ime: { priimek: 1, ime: 1 },
+  ime: { uporabniskoImeKljuc: 1, priimek: 1, ime: 1 },
   cas: { casNaStrani: -1, zadnjiObisk: -1 },
 };
 
@@ -230,7 +231,7 @@ const seznam = async (req, res) => {
   const pogoj = filter();
   if (q) {
     const izraz = new RegExp(ubezi(q), "i");
-    const ali = [{ email: izraz }, { ime: izraz }, { priimek: izraz }, { sola: izraz }];
+    const ali = [{ email: izraz }, { uporabniskoIme: izraz }, { ime: izraz }, { priimek: izraz }, { sola: izraz }];
     if (ID.test(q)) ali.push({ _id: q });
     // "Ana Novak": ime in priimek skupaj
     const [ime, ...ostalo] = q.split(/\s+/);
@@ -324,7 +325,13 @@ const uredi = async (req, res) => {
     u[polje] = vrednost;
   };
   try {
-    if ("ime" in p) nastavi("ime", besedilo(p.ime, "Ime", 100, true));
+    if ("uporabniskoIme" in p) {
+      const napaka = napakaUporabniskegaImena(p.uporabniskoIme);
+      if (napaka) throw new Napaka(napaka);
+      if (await jeZasedeno(p.uporabniskoIme, u._id)) throw new Napaka("To uporabniško ime je že zasedeno.");
+      nastavi("uporabniskoIme", p.uporabniskoIme.trim());
+    }
+    if ("ime" in p) nastavi("ime", besedilo(p.ime, "Ime", 100));
     if ("priimek" in p) nastavi("priimek", besedilo(p.priimek, "Priimek", 100));
     if ("sola" in p) nastavi("sola", besedilo(p.sola, "Šola", 120));
     if ("starost" in p) nastavi("starost", celo(p.starost, "Starost", 10, 120));
@@ -456,7 +463,7 @@ const ogledi = async (req, res) => {
   ]);
   // Imena prijavljenih
   const ids = [...new Set(zapisi.filter((z) => z.uporabnik).map((z) => String(z.uporabnik)))];
-  const uporabniki = ids.length ? await Uporabnik.find({ _id: { $in: ids } }).select("ime priimek email").lean() : [];
+  const uporabniki = ids.length ? await Uporabnik.find({ _id: { $in: ids } }).select("uporabniskoIme ime priimek email").lean() : [];
   const imena = new Map(uporabniki.map((u) => [String(u._id), u]));
   res.status(200).json({
     zapisi: zapisi.map(({ _id, __v, ...z }) => {
@@ -464,7 +471,7 @@ const ogledi = async (req, res) => {
       return {
         ...z,
         id: String(_id),
-        oseba: u ? { id: String(u._id), ime: [u.ime, u.priimek].filter(Boolean).join(" "), email: u.email } : null,
+        oseba: u ? { id: String(u._id), ime: u.uporabniskoIme || [u.ime, u.priimek].filter(Boolean).join(" "), email: u.email } : null,
       };
     }),
     skupaj,

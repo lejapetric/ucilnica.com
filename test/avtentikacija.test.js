@@ -18,10 +18,11 @@ const { default: Obisk } = await import("../api/models/obisk.js");
 const eposta = await import("../api/utils/eposta.js");
 
 const baza = [];
-const zSelect = (v) => ({ select: () => v, then: (ok, err) => Promise.resolve(v).then(ok, err) });
+const zSelect = (v) => ({ select: () => zSelect(v), lean: async () => v, then: (ok, err) => Promise.resolve(v).then(ok, err) });
 Uporabnik.findOne = (q) =>
   zSelect(
     baza.find((u) =>
+      q.uporabniskoImeKljuc ? u.uporabniskoIme?.toLowerCase() === q.uporabniskoImeKljuc :
       q.email ? u.email === q.email : q.ponastavitevHash ? u.ponastavitevHash === q.ponastavitevHash : u.potrditevHash === q.potrditevHash
     ) ?? null
   );
@@ -101,16 +102,18 @@ const piskotekIz = (res) => res.headers.get("set-cookie")?.split(";")[0];
 
 test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava", async () => {
   const geslo = "Skrivnost123";
-  assert.equal((await post("/registracija", { ime: "Ana", priimek: "Novak", email: "ana@primer.si", geslo: "kratko" })).status, 400);
-  assert.equal((await post("/registracija", { ime: "Ana", priimek: "Novak", email: "ana@primer.si", geslo: "skrivnost123" })).status, 400, "brez velike črke");
-  assert.equal((await post("/registracija", { ime: "Ana", priimek: "Novak", email: "ana@primer.si", geslo: "Skrivnost" })).status, 400, "brez številke");
-  assert.equal((await post("/registracija", { ime: "Ana", email: "ana@primer.si", geslo })).status, 400, "brez priimka");
+  assert.equal((await post("/registracija", { uporabniskoIme: "AnaNovak", email: "ana@primer.si", geslo: "kratko" })).status, 400);
+  assert.equal((await post("/registracija", { uporabniskoIme: "AnaNovak", email: "ana@primer.si", geslo: "skrivnost123" })).status, 400, "brez velike črke");
+  assert.equal((await post("/registracija", { uporabniskoIme: "AnaNovak", email: "ana@primer.si", geslo: "Skrivnost" })).status, 400, "brez številke");
+  assert.equal((await post("/registracija", { email: "ana@primer.si", geslo })).status, 400, "brez uporabniškega imena");
+  assert.equal((await post("/registracija", { uporabniskoIme: "Ana Novak", email: "ana@primer.si", geslo })).status, 400, "presledek");
+  assert.equal((await post("/registracija", { uporabniskoIme: "An", email: "ana@primer.si", geslo })).status, 400, "prekratko");
 
-  const reg = await post("/registracija", { ime: "Ana", priimek: "Novak", starost: "18", email: "Ana@Primer.si", geslo });
+  const reg = await post("/registracija", { uporabniskoIme: "AnaNovak", email: "Ana@Primer.si", geslo });
   assert.equal(reg.status, 201);
   assert.equal((await reg.json()).email, "ana@primer.si");
   assert.equal(reg.headers.get("set-cookie"), null, "pred potrditvijo ni prijave");
-  assert.equal(baza[0].starost, 18);
+  assert.equal(baza[0].uporabniskoIme, "AnaNovak");
   assert.equal(baza[0].tipSole, "neznano", "privzeta vrsta šole je neznano");
   assert.equal(baza[0].letnik, undefined);
   assert.equal(eposta.zadnjaEposta.za, "ana@primer.si");
@@ -118,7 +121,7 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
 
   // Ponovna registracija nepotrjenega e-naslova pošlje novo povezavo (stara ne velja več)
   const prvi = zetonIzEposte();
-  const ponovna = await post("/registracija", { ime: "Ana", priimek: "Novak", starost: "18", email: "ana@primer.si", geslo });
+  const ponovna = await post("/registracija", { uporabniskoIme: "AnaNovak", email: "ana@primer.si", geslo });
   assert.equal(ponovna.status, 201);
   assert.equal(baza.length, 1);
   assert.notEqual(zetonIzEposte(), prvi);
@@ -146,15 +149,27 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
   assert.equal(potrjen.gesloHash, undefined);
   assert.equal(potrjen.potrditevHash, undefined);
   assert.match(potrditev.headers.get("set-cookie"), /HttpOnly/i);
-  assert.equal((await (await get("/jaz", piskotekIz(potrditev))).json()).priimek, "Novak");
+  assert.equal((await (await get("/jaz", piskotekIz(potrditev))).json()).uporabniskoIme, "AnaNovak");
 
-  assert.equal((await post("/registracija", { ime: "Ana", priimek: "Novak", email: "ana@primer.si", geslo })).status, 409);
+  assert.equal((await post("/registracija", { uporabniskoIme: "AnaNovak", email: "ana@primer.si", geslo })).status, 409);
   const prijava = await post("/prijava", { email: "ana@primer.si", geslo });
   assert.equal(prijava.status, 200);
   const piskotek = piskotekIz(prijava);
 
+  // prijava z uporabniškim imenom (velike/male črke niso pomembne)
+  assert.equal((await post("/prijava", { email: "ananovak", geslo })).status, 200);
+  assert.equal((await post("/prijava", { email: "ananovak", geslo: "Napacno123" })).status, 401);
+  assert.equal((await post("/prijava", { email: "nekdo", geslo })).status, 401);
+
+  // sprotno preverjanje uporabniškega imena
+  const prosto = async (ime, piskotek) => (await (await get(`/uporabnisko-ime?ime=${encodeURIComponent(ime)}`, piskotek)).json()).prosto;
+  assert.equal(await prosto("anaNOVAK"), false, "zasedeno ne glede na velike črke");
+  assert.equal(await prosto("AnaNovak", piskotek), true, "svoje ime je prosto");
+  assert.equal(await prosto("Nekdo.Drug"), true);
+  assert.equal(await prosto("a b"), false);
+
   assert.equal((await get("/jaz")).status, 401);
-  assert.equal((await (await get("/jaz", piskotek)).json()).ime, "Ana");
+  assert.equal((await (await get("/jaz", piskotek)).json()).uporabniskoIme, "AnaNovak");
 
   const zaklenjena = "/matura/matematika-osnovna-2024-spomladanski-1";
   assert.equal((await (await get(zaklenjena, piskotek)).json()).odklenjena, false);
@@ -229,7 +244,7 @@ test("registracija, potrditev e-naslova, prijava, dostop glede na paket, odjava"
 
 test("urejanje profila, nastavitve, sprememba gesla in izbris računa", async () => {
   const geslo = "Profil1234";
-  await post("/registracija", { ime: "Bor", priimek: "Kos", email: "bor@primer.si", geslo });
+  await post("/registracija", { uporabniskoIme: "BorKos", email: "bor@primer.si", geslo });
   await post("/potrdi-email", { zeton: zetonIzEposte(), geslo });
   const piskotek = piskotekIz(await post("/prijava", { email: "bor@primer.si", geslo }));
   const drugaNaprava = piskotekIz(await post("/prijava", { email: "bor@primer.si", geslo }));
@@ -237,14 +252,15 @@ test("urejanje profila, nastavitve, sprememba gesla in izbris računa", async ()
   assert.equal((await zahteva("PATCH", "/jaz", { ime: "Bor" })).status, 401);
   assert.equal((await zahteva("PATCH", "/jaz", { letnik: 7 }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { tipSole: "fakulteta" }, piskotek)).status, 400);
-  assert.equal((await zahteva("PATCH", "/jaz", { ime: " " }, piskotek)).status, 400);
+  assert.equal((await zahteva("PATCH", "/jaz", { uporabniskoIme: " " }, piskotek)).status, 400);
+  assert.equal((await zahteva("PATCH", "/jaz", { uporabniskoIme: "AnaNovak" }, piskotek)).status, 400, "zasedeno");
   assert.equal((await zahteva("PATCH", "/jaz", { slika: "javascript:alert(1)" }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { predmeti: ["matematika", "../admin"] }, piskotek)).status, 400);
   assert.equal((await zahteva("PATCH", "/jaz", { predmeti: "matematika" }, piskotek)).status, 400);
 
   const slika = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
   const res = await zahteva("PATCH", "/jaz", {
-    ime: "Bor", priimek: "Kos", letnik: "4", tipSole: "srednja_strokovna", letoMature: "2027",
+    uporabniskoIme: "Bor.Kos", letnik: "4", tipSole: "srednja_strokovna", letoMature: "2027",
     ravenMatematike: "visja", sola: "Gimnazija Kranj", starost: "", slika, nastavitve: { novice: true },
     predmeti: ["poklicna_matematika", "poklicna_slovenscina", "poklicna_matematika"],
   }, piskotek);
@@ -294,7 +310,7 @@ test("napaka pri pošiljanju e-pošte ne podre registracije", async () => {
   const izpis = [];
   console.error = (...a) => izpis.push(a.join(" "));
   try {
-    const res = await post("/registracija", { ime: "Eva", priimek: "Zupan", email: "eva@primer.si", geslo: "Geslo1234" });
+    const res = await post("/registracija", { uporabniskoIme: "EvaZupan", email: "eva@primer.si", geslo: "Geslo1234" });
     assert.equal(res.status, 201);
     assert.equal((await res.json()).poslano, false);
     assert.match(izpis.join("\n"), /403[\s\S]*potrdi\.html\?zeton=/);
@@ -341,7 +357,7 @@ test("pozabljeno geslo: e-pošta s povezavo, novo geslo, stara prijava ne velja 
 
 test("registracija z neobvezno šolo in letnikom izračuna leto mature", async () => {
   const geslo = "Sola12345";
-  const osnova = { ime: "Iza", priimek: "Rus", email: "iza@primer.si", geslo };
+  const osnova = { uporabniskoIme: "IzaRus", email: "iza@primer.si", geslo };
   assert.equal((await post("/registracija", { ...osnova, tipSole: "fakulteta" })).status, 400);
   assert.equal((await post("/registracija", { ...osnova, letnik: "5" })).status, 400);
   assert.equal((await post("/registracija", { ...osnova, sola: "x".repeat(121) })).status, 400);

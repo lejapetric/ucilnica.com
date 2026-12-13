@@ -10,7 +10,12 @@ export const RAVNI = ["osnovna", "visja"];
 
 const uporabnikSchema = new mongoose.Schema(
   {
-    ime: { type: String, required: true, trim: true, maxlength: 100 },
+    // Uporabniško ime (prikaz na strani); edinstvenost ne glede na velike/male črke
+    // zagotavlja uporabniskoImeKljuc (nastavi se samodejno).
+    uporabniskoIme: { type: String, trim: true, maxlength: 30 },
+    uporabniskoImeKljuc: { type: String, index: { unique: true, sparse: true } },
+    // Ime, priimek in starost se ob registraciji ne vpisujejo več (ostanejo pri starejših računih).
+    ime: { type: String, trim: true, maxlength: 100, default: "" },
     priimek: { type: String, trim: true, maxlength: 100, default: "" },
     starost: { type: Number, min: 10, max: 120 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
@@ -76,11 +81,19 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.zadnjiObisk;
         delete ret.casNaStrani;
         delete ret.__v;
+        delete ret.uporabniskoImeKljuc;
         return ret;
       },
     },
   }
 );
+
+// ključ za edinstvenost (male črke) sledi uporabniškemu imenu
+uporabnikSchema.path("uporabniskoIme").set(function (v) {
+  const ime = typeof v === "string" ? v.trim() : v;
+  this.uporabniskoImeKljuc = ime ? ime.toLowerCase() : undefined;
+  return ime;
+});
 
 uporabnikSchema.methods.nastaviGeslo = async function (geslo) {
   this.gesloHash = await bcrypt.hash(geslo, 12);

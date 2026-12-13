@@ -27,31 +27,22 @@
               <p id="podnaslov" class="racun-tabla-pod">Nadaljuj s pripravo na maturo.</p>
 
               <form id="obrazec" class="racun-tabla-obrazec" novalidate>
-                <div class="prijava-polja-vrsta prijava-polja-vrsta--starost" data-registracija hidden>
-                  <label class="prijava-polje">
-                    <span>Ime</span>
-                    <input name="ime" type="text" autocomplete="given-name" maxlength="100">
-                  </label>
-                  <label class="prijava-polje">
-                    <span>Priimek</span>
-                    <input name="priimek" type="text" autocomplete="family-name" maxlength="100">
-                  </label>
-                  <label class="prijava-polje prijava-polje--starost">
-                    <span>Starost</span>
-                    <input name="starost" type="number" inputmode="numeric" min="10" max="120" placeholder="neobv." aria-label="Starost (neobvezno)">
-                  </label>
-                </div>
+                <label class="prijava-polje" data-registracija hidden>
+                  <span>Uporabniško ime <span class="prijava-obvezno" aria-hidden="true">*</span></span>
+                  <input name="uporabniskoIme" type="text" autocomplete="username" minlength="3" maxlength="30" required spellcheck="false">
+                  <small data-ime-stanje>Tako te vidijo na strani. 3–30 znakov, brez presledkov.</small>
+                </label>
                 <label class="prijava-polje">
-                  <span>E-naslov</span>
+                  <span><span id="emailOznaka">E-naslov</span> <span class="prijava-obvezno" aria-hidden="true">*</span></span>
                   <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ime@gmail.com">
                 </label>
                 <div class="racun-tabla-gesli">
                   <label class="prijava-polje">
-                    <span>Geslo</span>
+                    <span>Geslo <span class="prijava-obvezno" aria-hidden="true">*</span></span>
                     <input name="geslo" type="password" autocomplete="current-password" required minlength="8" maxlength="200">
                   </label>
                   <label class="prijava-polje" data-registracija hidden>
-                    <span>Potrdi geslo</span>
+                    <span>Potrdi geslo <span class="prijava-obvezno" aria-hidden="true">*</span></span>
                     <input name="geslo2" type="password" autocomplete="new-password" maxlength="200">
                   </label>
                 </div>
@@ -66,16 +57,11 @@
                   <div class="racun-izbira" role="radiogroup" aria-label="Vrsta šole">
                     <label><input type="radio" name="tipSole" value="gimnazija"><span>Gimnazija</span></label>
                     <label><input type="radio" name="tipSole" value="srednja_strokovna"><span>Srednja strokovna šola</span></label>
-                    <label><input type="radio" name="tipSole" value="neznano" checked><span>Neznano</span></label>
                   </div>
                   <div class="prijava-polja-vrsta prijava-polja-vrsta--sola">
-                    <label class="prijava-polje" hidden>
-                      <span>Gimnazija</span>
-                      <select name="solaIzbira"></select>
-                    </label>
                     <label class="prijava-polje">
                       <span>Ime šole</span>
-                      <input name="sola" type="text" maxlength="120" placeholder="npr. Šolski center Kranj">
+                      <input name="sola" type="text" maxlength="120" placeholder="Začni tipkati, npr. Bežigrad">
                     </label>
                     <label class="prijava-polje">
                       <span>Letnik</span>
@@ -140,6 +126,8 @@
       const form = document.getElementById("obrazec");
       // šola: gimnazija s seznama ali vpis imena (components/sola.js)
       window.ucilnicaSola?.vezi(form);
+      // sprotno preverjanje, ali je uporabniško ime prosto (components.js)
+      const preveriIme = window.piflarPreveriIme(form.uporabniskoIme);
       const sporocilo = document.getElementById("sporocilo");
       const ponovno = document.getElementById("ponovno");
       const PRAVILA = {
@@ -160,6 +148,11 @@
         document.querySelectorAll("[data-registracija]").forEach((el) => (el.hidden = !registracija));
         document.querySelectorAll("[data-prijava]").forEach((el) => (el.hidden = registracija));
         form.geslo.autocomplete = registracija ? "new-password" : "current-password";
+        // prijava: e-naslov ali uporabniško ime; registracija: e-naslov
+        document.getElementById("emailOznaka").textContent = registracija ? "E-naslov" : "E-naslov ali uporabniško ime";
+        form.email.type = registracija ? "email" : "text";
+        form.email.autocomplete = registracija ? "email" : "username";
+        form.email.placeholder = registracija ? "ime@gmail.com" : "";
         document.getElementById("preklopBesedilo").textContent = registracija ? "Že imaš račun?" : "Še nimaš računa?";
         document.getElementById("preklop").textContent = registracija ? "Prijavi se" : "Registriraj se";
         sporocilo.textContent = "";
@@ -169,7 +162,7 @@
       // Pozabljeno geslo: e-naslov, ki je že vpisan, se prenese na stran za novo geslo
       document.getElementById("pozabljeno").addEventListener("click", (e) => {
         const email = form.email.value.trim();
-        if (email) e.currentTarget.href = `/ponastavi-geslo.html?email=${encodeURIComponent(email)}`;
+        if (email.includes("@")) e.currentTarget.href = `/ponastavi-geslo.html?email=${encodeURIComponent(email)}`;
       });
 
       function preveriPravila() {
@@ -218,13 +211,12 @@
       });
 
       function napakaObrazca(p) {
-        if (!p.ime.trim() || !p.priimek.trim()) return "Vpiši ime in priimek.";
+        const ui = (p.uporabniskoIme ?? "").trim();
+        if (!ui) return "Vpiši uporabniško ime.";
+        if (ui.length < 3 || ui.length > 30) return "Uporabniško ime mora imeti od 3 do 30 znakov.";
+        if (!/^[\p{L}\p{N}._-]+$/u.test(ui)) return "Uporabniško ime lahko vsebuje le črke, številke, pike, vezaje in podčrtaje (brez presledkov).";
         if (!p.email.trim()) return "Vpiši e-naslov.";
         if (!form.email.checkValidity() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) return "Vpiši veljaven e-naslov (npr. ime@gmail.com).";
-        if (p.starost) {
-          const starost = Number(p.starost);
-          if (!Number.isInteger(starost) || starost < 10 || starost > 120) return "Starost mora biti celo število med 10 in 120.";
-        }
         if (!Object.values(PRAVILA).every((pogoj) => pogoj(p.geslo)))
           return "Geslo mora imeti vsaj 8 znakov, 1 veliko tiskano črko in 1 številko.";
         if (p.geslo !== p.geslo2) return "Gesli se ne ujemata.";
@@ -242,13 +234,17 @@
             sporocilo.textContent = napaka;
             return;
           }
+          if (!(await preveriIme())) {
+            sporocilo.textContent = "To uporabniško ime je že zasedeno ali ni veljavno. Izberi drugo.";
+            return;
+          }
           delete podatki.geslo2;
-          delete podatki.solaIzbira;
-          for (const k of ["starost", "sola", "letnik"]) if (!podatki[k]?.trim()) delete podatki[k];
+          podatki.uporabniskoIme = podatki.uporabniskoIme.trim();
+          for (const k of ["sola", "letnik"]) if (!podatki[k]?.trim()) delete podatki[k];
         } else {
-          for (const k of ["ime", "priimek", "starost", "geslo2", "tipSole", "solaIzbira", "sola", "letnik"]) delete podatki[k];
+          for (const k of ["uporabniskoIme", "geslo2", "tipSole", "sola", "letnik"]) delete podatki[k];
           if (!podatki.email?.trim() || !podatki.geslo) {
-            sporocilo.textContent = "Vpiši e-naslov in geslo.";
+            sporocilo.textContent = "Vpiši e-naslov ali uporabniško ime in geslo.";
             return;
           }
         }
