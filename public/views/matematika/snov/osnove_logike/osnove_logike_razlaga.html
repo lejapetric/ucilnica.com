@@ -221,7 +221,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> naštetih je več povedi, ti pa izbereš tiste, ki so izjave.</p><ul class="kljucne"><li>„katere povedi so izjave“</li><li>„obkrožite izjave“</li><li>„ali je poved izjava“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Katere povedi so izjave?</p><p class="izjave-seznam">(a) \(5\) je sodo število.<br>(b) Reši enačbo!<br>(c) \(x^2 = 4\).<br>(d) Za vsako realno število \(x\) velja \(x^2 = 4\).</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Za vsako poved se vprašaj: ali lahko odgovorim samo s „pravilno“ ali „nepravilno“?</p><div class="na-nalogi"><p>(a) Da, odgovor je „nepravilno“.<br>(b) Ne, na ukaz ne moremo odgovoriti s pravilno ali nepravilno.<br>(c) Ne vemo, dokler ne poznamo \(x\).<br>(d) Da.</p></div></li>
               <li><p class="korak">Vprašanja, ukazi, želje, vzkliki in mnenja (lep, dober, zanimiv) niso izjave.</p><div class="na-nalogi"><p>(b) „Reši enačbo!“ je ukaz, zato ni izjava.</p></div></li>
               <li><p class="korak">Poved s prosto spremenljivko je izjavna forma, ne izjava. S kvantifikatorjem (\(\forall x\), \(\exists x\)) pa postane izjava.</p><div class="na-nalogi"><p>(c) \(x^2 = 4\) ima prosto spremenljivko \(x\), zato je izjavna forma.<br>(d) ima „za vsako“, zato je izjava.</p></div></li>
@@ -239,7 +239,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je izjava (pogosto o številih), ti pa napišeš 1 ali 0.</p><ul class="kljucne"><li>„določite logično vrednost“</li><li>„ali je izjava pravilna“</li><li>„obkrožite P ali N“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite vrednost izjave „Število 91 je praštevilo ali pa je 91 deljivo s 7.“</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Če je izjava sestavljena, jo razstavi na enostavne izjave.</p><div class="na-nalogi"><p>\(A\): „91 je praštevilo.“<br>\(B\): „91 je deljivo s 7.“<br>Izjava je \(A \lor B\).</p></div></li>
               <li><p class="korak">Vsaki enostavni izjavi določi vrednost. Pri „za vsak“ išči protiprimer, pri „obstaja“ en primer.</p><div class="na-nalogi"><p>\(91 = 7 \cdot 13\), zato \(A = 0\) in \(B = 1\).</p></div></li>
               <li><p class="korak">Vrednosti združi s pravilnostno tabelo povezave.</p><div class="na-nalogi"><p>\(A \lor B = 0 \lor 1 = 1\). Izjava je pravilna.</p></div></li>
@@ -256,17 +256,17 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v izjavi nastopa „za vsak“, „vsi“, „obstaja“, „nekateri“, „noben“ ali simbola \(\forall\), \(\exists\).</p><ul class="kljucne"><li>„zapišite negacijo izjave“</li><li>„za vsako naravno število“</li><li>„obstaja realno število“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite negacijo izjave \(\forall n \in \mathbb{N}: n^2 &gt; n\) in določite vrednost obeh.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Določi vrednost: pri \(\forall\) išči protiprimer, pri \(\exists\) en primer.</p><div class="na-nalogi"><p>Za \(n = 1\) je \(1^2 = 1\), kar ni večje od \(1\). Protiprimer obstaja, zato je izjava nepravilna (\(0\)).</p></div></li>
-              <li><p class="korak">Negacija: zamenjaj kvantifikator (\(\forall \leftrightarrow \exists\)) in negiraj izjavno formo za njim.
-              <div class="formula-card">\(\neg(\forall x: P(x)) \equiv \exists x: \neg P(x) \qquad \neg(\exists x: P(x)) \equiv \forall x: \neg P(x)\)</div></p><div class="na-nalogi"><p>\(\forall\) postane \(\exists\), \(n^2 &gt; n\) postane \(n^2 \le n\): \(\exists n \in \mathbb{N}: n^2 \le n\).</p></div></li>
+              <li><div class="korak-s-pravilom"><div class="korak-s-pravilom-besedilo"><p class="korak">Negacija: najprej zamenjaj kvantifikator (\(\forall \leftrightarrow \exists\)), nato negiraj izjavno formo za njim.</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>\(\forall n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 &gt; n\)</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>\(\exists n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 \le n\)</span></p></div></div>
+              <aside class="pravilo-okvir"><p class="pravilo-okvir-naslov">Pravilo</p><p>\(\neg(\forall x: P(x)) \equiv \exists x: \neg P(x)\)</p><p>\(\neg(\exists x: P(x)) \equiv \forall x: \neg P(x)\)</p></aside></div></li>
               <li><p class="korak">Preveri: negacija mora imeti nasprotno vrednost kot prvotna izjava.</p><div class="na-nalogi"><p>Negacija je pravilna (\(1\)), saj zanjo velja primer \(n = 1\). Prvotna je \(0\), negacija \(1\), torej se ujema.</p></div></li>
               </ol>
-              <div class="pazi"><strong>Pazi:</strong> negacija od „vsi dijaki so pisali 5“ ni „noben dijak ni pisal 5“, ampak „vsaj en dijak ni pisal 5“.</div>
+              <div class="pazi"><strong>Pazi:</strong><ul class="pazi-seznam"><li>Pri negiranju izjavne forme se znak obrne: \(&gt;\) postane \(\le\), \(&lt;\) postane \(\ge\), \(=\) postane \(\ne\) (in obratno). Negacija od \(n^2 &gt; n\) je \(n^2 \le n\), ne \(n^2 &lt; n\).</li><li>Negacija od „vsi dijaki so pisali 5“ ni „noben dijak ni pisal 5“, ampak „vsaj en dijak ni pisal 5“.</li></ul></div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Zanikajte izjavo „Obstaja realno število, ki je manjše od svojega kvadrata.“</p><div class="na-nalogi"><p>„Vsako realno število je večje ali enako svojemu kvadratu.“ Prvotna je pravilna (npr. \(2 &lt; 4\)), negacija nepravilna.</p></div></li>
-              <li><p class="korak">Zanikajte \(\exists x \in \mathbb{R}: x^2 + 1 = 0\).</p><div class="na-nalogi"><p>\(\forall x \in \mathbb{R}: x^2 + 1 \ne 0\). Negacija je pravilna, ker je \(x^2 + 1 \ge 1\).</p></div></li>
-              <li><p class="korak">Zanikajte „Vsi trikotniki imajo vsaj en oster kot.“</p><div class="na-nalogi"><p>„Obstaja trikotnik, ki nima nobenega ostrega kota.“ Negacija je nepravilna, saj ima vsak trikotnik vsaj dva ostra kota.</p></div></li>
+              <li><p class="korak">Zanikajte izjavo „Obstaja realno število, ki je manjše od svojega kvadrata.“</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>„Obstaja realno število, ki je manjše od svojega kvadrata.“ <span class="neg-v">\(\longrightarrow\) „Vsako realno število je manjše od svojega kvadrata.“</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>„Vsako realno število je manjše od svojega kvadrata.“ <span class="neg-v">\(\longrightarrow\) „Vsako realno število je večje ali enako svojemu kvadratu.“</span></p><p>Prvotna je pravilna (npr. \(2 &lt; 4\)), negacija nepravilna.</p></div></li>
+              <li><p class="korak">Zanikajte \(\exists x \in \mathbb{R}: x^2 + 1 = 0\).</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>\(\exists x \in \mathbb{R}: x^2 + 1 = 0\) <span class="neg-v">\(\longrightarrow\) \(\forall x \in \mathbb{R}: x^2 + 1 = 0\)</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>\(\forall x \in \mathbb{R}: x^2 + 1 = 0\) <span class="neg-v">\(\longrightarrow\) \(\forall x \in \mathbb{R}: x^2 + 1 \ne 0\)</span></p><p>Negacija je pravilna, ker je \(x^2 + 1 \ge 1\).</p></div></li>
+              <li><p class="korak">Zanikajte „Vsi trikotniki imajo vsaj en oster kot.“</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>„Vsi trikotniki imajo vsaj en oster kot.“ <span class="neg-v">\(\longrightarrow\) „Obstaja trikotnik, ki ima vsaj en oster kot.“</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>„Obstaja trikotnik, ki ima vsaj en oster kot.“ <span class="neg-v">\(\longrightarrow\) „Obstaja trikotnik, ki nima nobenega ostrega kota.“</span></p><p>Negacija je nepravilna, saj ima vsak trikotnik vsaj dva ostra kota.</p></div></li>
               </ol>
             </div>
           </div>
@@ -336,7 +336,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je poved v slovenščini in izjave \(A, B, \dots\), zapisati jo moraš s simboli. Ali obratno: dan je simbolni zapis, prevesti ga moraš v poved.</p><ul class="kljucne"><li>„zapišite s simboli“</li><li>„z logičnimi povezavami“</li><li>„zapišite z besedami“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite s simboli: „Število je deljivo s 6 natanko tedaj, ko je deljivo z 2 in s 3.“ Dane so izjave:</p><p class="izjave-seznam">\(A\): „Število je deljivo z 2.“<br>\(B\): „Število je deljivo s 3.“<br>\(C\): „Število je deljivo s 6.“</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Določi enostavne izjave (pozitivno oblikovane, brez „ne“).</p><div class="na-nalogi"><p>Enostavne izjave so že dane: \(A\), \(B\), \(C\).</p></div></li>
               <li><p class="korak">Poišči glavno povezavo, tisto, ki deli celo poved na dva dela.</p><div class="na-nalogi"><p>„natanko tedaj, ko“ deli poved na „deljivo s 6“ in „deljivo z 2 in s 3“. Glavna povezava je \(\Leftrightarrow\).</p></div></li>
               <li><p class="korak">Vsak del zapiši posebej in ga daj v oklepaj, če je sestavljen.</p><div class="na-nalogi"><p>Levi del: \(C\). Desni del: \((A \land B)\). Skupaj: \(C \Leftrightarrow (A \land B)\).</p></div></li>
@@ -354,7 +354,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podane so vrednosti enostavnih izjav (ali jih določiš sam) in sestavljena izjava.</p><ul class="kljucne"><li>„izjava \(A\) je pravilna, \(B\) nepravilna“</li><li>„določite vrednost izjave“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = 0\), \(B = 1\). Določite vrednost izjave \((\neg A \land B) \Leftrightarrow (A \lor \neg B)\).</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Prepiši izjavo in nad vsako črko napiši njeno vrednost.</p><div class="na-nalogi"><p>\((\neg 0 \land 1) \Leftrightarrow (0 \lor \neg 1)\)</p></div></li>
               <li><p class="korak">Izračunaj negacije.</p><div class="na-nalogi"><p>\(\neg 0 = 1\), \(\neg 1 = 0\): \((1 \land 1) \Leftrightarrow (0 \lor 0)\).</p></div></li>
               <li><p class="korak">Izračunaj oklepaje, nato po vrstnem redu \(\land\), \(\lor\), \(\Rightarrow\), \(\Leftrightarrow\). Vsak vmesni rezultat zapiši.</p><div class="na-nalogi"><p>\(1 \land 1 = 1\), \(0 \lor 0 = 0\), \(1 \Leftrightarrow 0 = 0\). Izjava je nepravilna.</p></div></li>
@@ -371,7 +371,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> znana je vrednost sestavljene izjave, iščeš vrednosti enostavnih.</p><ul class="kljucne"><li>„izjava je nepravilna, kakšna je \(A\)“</li><li>„določite vrednosti \(A\) in \(B\), da bo …“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izjava \((A \land B) \Rightarrow \neg C\) je nepravilna. Določite vrednosti \(A\), \(B\), \(C\).</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Poišči glavno povezavo in njeno „izjemno“ vrstico (\(\land = 1\), \(\lor = 0\), \(\Rightarrow = 0\)), kjer je možnost samo ena.</p><div class="na-nalogi"><p>Glavna povezava je \(\Rightarrow\) in je \(0\). To se zgodi samo kot \(1 \Rightarrow 0\).</p></div></li>
               <li><p class="korak">Iz nje preberi vrednosti obeh delov.</p><div class="na-nalogi"><p>\(A \land B = 1\) in \(\neg C = 0\).</p></div></li>
               <li><p class="korak">Nadaljuj v notranjost, dokler ne dobiš vrednosti vseh enostavnih izjav.</p><div class="na-nalogi"><p>\(A \land B = 1\) pomeni \(A = 1\) in \(B = 1\). \(\neg C = 0\) pomeni \(C = 1\).</p></div></li>
@@ -389,7 +389,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> zapisati moraš izjavo, ki je nasprotna dani, pogosto brez znaka \(\neg\) pred oklepajem.</p><ul class="kljucne"><li>„zapišite negacijo“</li><li>„zanikajte izjavo“</li><li>„ni res, da …“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zanikajte izjavo „Če je število sodo, je deljivo s 4.“</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Izjavo zapiši s simboli, jo daj v oklepaj in pred njo napiši \(\neg\).</p><div class="na-nalogi"><p>\(S\): „Število je sodo.“<br>\(D\): „Število je deljivo s 4.“<br>Negacija: \(\neg(S \Rightarrow D)\).</p></div></li>
               <li><p class="korak">Uporabi pravilo za glavno povezavo: De Morgan ali \(\neg(A \Rightarrow B) \equiv A \land \neg B\).</p><div class="na-nalogi"><p>\(\neg(S \Rightarrow D) \equiv S \land \neg D\).</p></div></li>
               <li><p class="korak">Ponavljaj, dokler negacije ne stojijo samo pred enostavnimi izjavami, nato zapiši z besedami.</p><div class="na-nalogi"><p>„Število je sodo in ni deljivo s 4.“</p></div></li>
@@ -439,7 +439,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izjava je zapisana brez (ali z malo) oklepajev in vsebuje več različnih povezav.</p><ul class="kljucne"><li>„postavite oklepaje“</li><li>„upoštevajte vrstni red“</li><li>dolga izjava kot \(\neg A \lor B \land C \Rightarrow A\)</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = 1\), \(B = 0\), \(C = 0\). Izračunajte vrednost izjave \(\neg A \lor B \land C \Rightarrow A\).</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Najprej obkroži vse negacije skupaj z izjavo za njimi.</p><div class="na-nalogi"><p>\((\neg A) \lor B \land C \Rightarrow A\)</p></div></li>
               <li><p class="korak">Nato v oklepaje zapri vse \(\land\), nato vse \(\lor\).</p><div class="na-nalogi"><p>\(\big((\neg A) \lor (B \land C)\big) \Rightarrow A\)</p></div></li>
               <li><p class="korak">Kar ostane, povezujeta \(\Rightarrow\) in \(\Leftrightarrow\). To sta „najšibkejši“ povezavi in delita izjavo na glavna dela.</p><div class="na-nalogi"><p>Glavna povezava je \(\Rightarrow\): levo je \((\neg A) \lor (B \land C)\), desno \(A\).</p></div></li>
@@ -515,7 +515,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je sestavljena izjava, preveriti moraš vrednosti pri <strong>vseh</strong> kombinacijah.</p><ul class="kljucne"><li>„ali je izjava tavtologija“</li><li>„s pravilnostno tabelo“</li><li>„pri vseh vrednostih“</li><li>„dopolnite tabelo“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali je izjava \(\neg(A \land B) \Rightarrow \neg A\) tavtologija?</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Preštej enostavne izjave \(n\). Tabela ima \(2^n\) vrstic.</p><div class="na-nalogi"><p>Enostavni izjavi sta dve (\(A\), \(B\)), zato ima tabela \(2^2 = 4\) vrstice.</p></div></li>
               <li><p class="korak">Sistematično vpiši vse kombinacije in dodaj stolpec za vsak del izjave (po vrstnem redu operacij).</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela lz-mreza">
               <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \land B\)</th><th>\(\neg(A \land B)\)</th><th>\(\neg A\)</th><th>izjava</th></tr></thead>
@@ -600,7 +600,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta dve izjavi, preveriti moraš, ali imata vedno enako vrednost.</p><ul class="kljucne"><li>„ali sta izjavi enakovredni“</li><li>„dokažite, da je \(X \equiv Y\)“</li><li>„s tabelo pokažite“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali sta izjavi \(A \Rightarrow B\) in \(\neg A \lor B\) enakovredni?</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Naredi <strong>eno</strong> tabelo z \(2^n\) vrsticami za obe izjavi.</p><div class="na-nalogi"><p>Dve enostavni izjavi, torej 4 vrstice.</p></div></li>
               <li><p class="korak">Izračunaj zadnji stolpec za vsako izjavo.</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela lz-mreza">
               <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th><th>\(\neg A\)</th><th>\(\neg A \lor B\)</th></tr></thead>
@@ -624,7 +624,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je implikacija (pogosto matematični izrek), zapisati moraš njen obrat ali kontrapozicijo in določiti vrednosti.</p><ul class="kljucne"><li>„zapišite obrat izreka“</li><li>„zapišite kontrapozicijo“</li><li>„ali velja tudi obratno“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>„Če je število deljivo s 4, je sodo.“ Zapišite obrat in kontrapozicijo ter določite vrednosti vseh treh izjav.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Določi predpostavko \(A\) (del za „če“) in sklep \(B\) (del za „potem“).</p><div class="na-nalogi"><p>\(A\): „Število je deljivo s 4.“<br>\(B\): „Število je sodo.“<br>Prvotna izjava \(A \Rightarrow B\) je pravilna.</p></div></li>
               <li><p class="korak">Obrat: zamenjaj vlogi, \(B \Rightarrow A\).</p><div class="na-nalogi"><p>„Če je število sodo, je deljivo s 4.“</p></div></li>
               <li><p class="korak">Kontrapozicija: zamenjaj in negiraj oba, \(\neg B \Rightarrow \neg A\).</p><div class="na-nalogi"><p>„Če število ni sodo, ni deljivo s 4.“</p></div></li>
@@ -642,7 +642,7 @@
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izjavo moraš zapisati krajše ali brez določene povezave.</p><ul class="kljucne"><li>„poenostavite“</li><li>„zapišite brez implikacije“</li><li>„zapišite enakovredno izjavo“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite izjavo \(\neg(A \Rightarrow \neg B) \lor A\).</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Implikacije zamenjaj z \(\neg A \lor B\) (ali negacijo implikacije z \(A \land \neg B\)), ekvivalence z \((A \Rightarrow B) \land (B \Rightarrow A)\).</p><div class="na-nalogi"><p>\(\neg(A \Rightarrow \neg B) \equiv A \land \neg\neg B\).</p></div></li>
               <li><p class="korak">Negacije potisni do enostavnih izjav z De Morganom, \(\neg\neg A\) zamenjaj z \(A\).</p><div class="na-nalogi"><p>\(A \land \neg\neg B \equiv A \land B\). Izjava je zdaj \((A \land B) \lor A\).</p></div></li>
               <li><p class="korak">Uporabi \(A \lor \neg A = 1\), \(A \land \neg A = 0\), \(A \land 1 = A\), \(A \lor 0 = A\) in absorpcijo \((A \land B) \lor A \equiv A\).</p><div class="na-nalogi"><p>Po absorpciji: \((A \land B) \lor A \equiv A\).</p></div></li>
