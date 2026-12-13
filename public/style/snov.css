@@ -525,6 +525,95 @@ mjx-container[display="true"] {
     color: var(--text-primary);
 }
 
+/* Osnove logike: simboli eden pod drugim, desno resničnostna tabela (R zeleno, N rdeče) */
+.lz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-6);
+    align-items: start;
+}
+.lz-znaki { list-style: none; margin: 0; padding: 0; }
+.lz-znaki li {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    column-gap: var(--space-3);
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+.lz-znaki li:last-child { border-bottom: 0; }
+.lz-simbol {
+    grid-row: span 2;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1.05rem;
+}
+.lz-ime { font-weight: 600; color: var(--text-primary); font-size: 0.95rem; }
+.lz-beri { color: var(--text-secondary); font-size: 0.9rem; }
+.lz-tabela { margin: 0; }
+.lz-tabela figcaption {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-2);
+}
+/* Resničnostna tabela kot mreža: R/1 zeleno, N/0 rdeče, črke na sredini kvadratkov,
+   debelejša črta za vhodnimi stolpci (.lz-meja). Raba: <table class="lz-mreza">. */
+table.lz-mreza {
+    border-collapse: collapse;
+    border: 2px solid var(--text-primary);
+    min-width: 0;
+    font-size: var(--text-sm, 0.9rem);
+}
+table.lz-mreza th, table.lz-mreza td {
+    border: 1px solid var(--text-secondary);
+    min-width: 3.1em;
+    height: 2.3em;
+    padding: 2px 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+table.lz-mreza th {
+    font-weight: 400;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border-bottom: 2px solid var(--text-primary);
+    white-space: nowrap;
+}
+table.lz-mreza .lz-meja { border-right: 2px solid var(--text-primary); }
+table.lz-mreza td.lz-r, table.lz-mreza td.lz-n { font-weight: 700; line-height: 1; }
+table.lz-mreza td.lz-r { background: #DCFCE7; color: #15803D; }
+table.lz-mreza td.lz-n { background: #FEE2E2; color: #B91C1C; }
+[data-theme="dark"] table.lz-mreza td.lz-r { background: rgba(34, 197, 94, 0.22); color: #86EFAC; }
+[data-theme="dark"] table.lz-mreza td.lz-n { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; }
+/* poudarjena celica (npr. zadnji stolpec, edina 0): oranžen okvirček čez barvo */
+table.lz-mreza td.poudarek { box-shadow: inset 0 0 0 3px #F59E0B; }
+table.lz-mreza td.poudarek.lz-r { background: #DCFCE7; }
+table.lz-mreza td.poudarek.lz-n { background: #FEE2E2; }
+[data-theme="dark"] table.lz-mreza td.poudarek.lz-r { background: rgba(34, 197, 94, 0.22); }
+[data-theme="dark"] table.lz-mreza td.poudarek.lz-n { background: rgba(239, 68, 68, 0.22); }
+.lz-legenda { margin: var(--space-2) 0 0; font-size: 0.82rem; color: var(--text-muted); }
+.lz-legenda span {
+    display: inline-grid; place-items: center; width: 1.7em; height: 1.5em; padding: 0; margin: 0 2px 0 8px; border-radius: 4px; font-weight: 700;
+}
+.lz-legenda span:first-child { margin-left: 0; }
+.lz-legenda .lz-r { background: #DCFCE7; color: #15803D; }
+.lz-legenda .lz-n { background: #FEE2E2; color: #B91C1C; }
+[data-theme="dark"] .lz-legenda .lz-r { background: rgba(34, 197, 94, 0.22); color: #86EFAC; }
+[data-theme="dark"] .lz-legenda .lz-n { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; }
+@media (max-width: 860px) {
+    .lz-grid { grid-template-columns: 1fr; }
+    .lz-tabela { overflow-x: auto; }
+}
+@media (max-width: 480px) {
+    table.lz-mreza th, table.lz-mreza td { min-width: 2em; padding: 2px 4px; height: 2.1em; }
+    table.lz-mreza th { font-size: 0.78rem; }
+}
+
 .matura-opomba {
     font-size: 0.88rem;
     color: var(--text-muted);

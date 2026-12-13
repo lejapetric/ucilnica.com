@@ -102,8 +102,15 @@ function stran(predmet, snov) {
     const vrstice = s.vrstice.map(({ f, o, p, tabela }) => {
       if (tabela) {
         const [glava, ...telo] = tabela;
-        const tr = (celice, oznaka) => `<tr>${celice.map((c) => `<${oznaka}>${ubezi(c)}</${oznaka}>`).join("")}</tr>`;
-        return `              <table class="pl-tabela"><thead>${tr(glava, "th")}</thead><tbody>${telo.map((r) => tr(r, "td")).join("")}</tbody></table>`;
+        // resničnostna tabela (mreža iz snov.css): R/1 zeleno, N/0 rdeče, črta za vhodnimi stolpci
+        const vhod = glava.filter((c) => /^\\\([A-Z]\\\)$/.test(c)).length;
+        const razred = (c, i) => [i + 1 === vhod && "lz-meja", /^(R|1)$/.test(c) && "lz-r", /^(N|0)$/.test(c) && "lz-n"]
+          .filter(Boolean).join(" ");
+        const tr = (celice, oznaka) => `<tr>${celice.map((c, i) => {
+          const r = razred(c, i);
+          return `<${oznaka}${r ? ` class="${r}"` : ""}>${ubezi(c)}</${oznaka}>`;
+        }).join("")}</tr>`;
+        return `              <table class="pl-tabela lz-mreza"><thead>${tr(glava, "th")}</thead><tbody>${telo.map((r) => tr(r, "td")).join("")}</tbody></table>`;
       }
       const dolga = dolzina(f) + dolzina(o) > 58 || (f && dolzina(f) > 34);
       const deli = [];
