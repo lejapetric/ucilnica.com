@@ -525,6 +525,40 @@ mjx-container[display="true"] {
     color: var(--text-primary);
 }
 
+/* Osnove logike: kvantifikatorja (znak, ime – opis, v novi vrstici zamaknjen primer) */
+.kv { margin: var(--space-3) 0 var(--space-4); }
+.kv-naslov {
+    margin: 0 0 var(--space-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.kv-seznam { list-style: none; margin: 0; padding: 0; }
+.kv-seznam li { padding: var(--space-2) 0; border-bottom: 1px dashed var(--border-color); }
+.kv-seznam li:last-child { border-bottom: 0; }
+.kv-vrh { margin: 0; line-height: 1.6; color: var(--text-secondary); }
+.kv-vrh strong:first-of-type { color: var(--text-primary); }
+.kv-znak {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2em;
+    margin-right: var(--space-2);
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+.kv-primer {
+    margin: 4px 0 0 calc(2em + 12px + var(--space-2));
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--primary-soft, var(--border-color));
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+}
+
 /* Osnove logike: simboli eden pod drugim, desno resničnostna tabela (R zeleno, N rdeče) */
 .lz-grid {
     display: grid;

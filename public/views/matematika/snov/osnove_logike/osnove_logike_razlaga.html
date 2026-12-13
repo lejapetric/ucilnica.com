@@ -99,12 +99,20 @@
               </div>
             </div>
 
-            <p>Poved s spremenljivko, kot je \(x + 3 = 5\), imenujemo <strong>izjavna forma</strong>. Izjava postane šele, ko spremenljivko zamenjamo s konkretnim številom (\(x = 2\): \(2 + 3 = 5\) je pravilna izjava) ali ko pred formo postavimo <strong>kvantifikator</strong>:</p>
-            <ul>
-              <li>\(\forall x\): „za vsak \(x\)“ (univerzalni kvantifikator). Izjava „\(\forall x \in \mathbb{R}: x^2 \ge 0\)“ je pravilna.</li>
-              <li>\(\exists x\): „obstaja (vsaj en) \(x\)“ (eksistenčni kvantifikator). Izjava „\(\exists x \in \mathbb{N}: x + 3 = 5\)“ je pravilna (\(x = 2\)).</li>
-            </ul>
-            <p>Za izjavo z \(\forall\) zadošča <strong>en protiprimer</strong>, da je nepravilna. Za izjavo z \(\exists\) zadošča <strong>en primer</strong>, da je pravilna.</p>
+            <p>Poved s spremenljivko, kot je \(x + 3 = 5\), imenujemo <strong>izjavna forma</strong>. Njena vrednost je odvisna od spremenljivke, zato ni izjava, razen če spremenljivko zamenjamo s konkretnim številom (\(x = 2\): \(2 + 3 = 5\) je pravilna izjava) ali pred formo postavimo <strong>kvantifikator</strong>.</p>
+            <div class="kv">
+              <h5 class="kv-naslov">Kvantifikatorja</h5>
+              <ul class="kv-seznam">
+                <li>
+                  <p class="kv-vrh"><span class="kv-znak">\(\forall\)</span><strong>Univerzalni kvantifikator</strong> – „za vsak“: izjava je pravilna, če forma velja za <strong>vsak</strong> \(x\). Da je nepravilna, zadošča <strong>en protiprimer</strong>.</p>
+                  <p class="kv-primer">Primer: \(\forall x \in \mathbb{R}: x^2 \ge 0\) je pravilna izjava.</p>
+                </li>
+                <li>
+                  <p class="kv-vrh"><span class="kv-znak">\(\exists\)</span><strong>Eksistenčni kvantifikator</strong> – „obstaja (vsaj en)“: izjava je pravilna, če forma velja za <strong>vsaj en</strong> \(x\). Da je pravilna, zadošča <strong>en primer</strong>.</p>
+                  <p class="kv-primer">Primer: \(\exists x \in \mathbb{N}: x + 3 = 5\) je pravilna izjava (\(x = 2\)).</p>
+                </li>
+              </ul>
+            </div>
 
             <h4>Pet logičnih povezav</h4>
             <p>Iz enostavnih izjav sestavljamo nove izjave z logičnimi povezavami. Vsaka povezava je natančno določena s <strong>pravilnostno (resničnostno) tabelo</strong>: tabela pove, kakšna je vrednost sestavljene izjave pri vsaki kombinaciji vrednosti enostavnih izjav.</p>
