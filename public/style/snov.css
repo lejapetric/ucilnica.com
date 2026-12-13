@@ -543,16 +543,17 @@ mjx-container[display="true"] {
 .kv-znak {
     display: inline-grid;
     place-items: center;
-    min-width: 2em;
-    margin-right: var(--space-2);
-    padding: 1px 6px;
+    min-width: 2.6em;
+    min-height: 2em;
+    margin-right: var(--space-3);
+    padding: 4px 10px;
     border-radius: var(--radius-sm);
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
 }
 .kv-primer {
-    margin: 4px 0 0 calc(2em + 12px + var(--space-2));
+    margin: 4px 0 0 calc(2.6em + 22px + var(--space-3));
     padding-left: var(--space-3);
     border-left: 2px solid var(--primary-soft, var(--border-color));
     color: var(--text-secondary);
@@ -591,6 +592,46 @@ mjx-container[display="true"] {
     .pravila { grid-template-columns: 1fr; }
 }
 
+/* Osnove logike: izjave / niso izjave v isti vrstici, vrednost za puščico */
+.izjave {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-3) 0 var(--space-4);
+}
+.izjave-stolpec {
+    background: var(--bg-primary);
+    border-left: 3px solid var(--success);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3) var(--space-4);
+}
+.izjave--ne { border-left-color: var(--danger); }
+.izjave-stolpec h4 { margin: 0 0 var(--space-2); font-size: 1rem; color: var(--text-primary); }
+.izjave-stolpec ul { list-style: none; margin: 0; padding: 0; }
+.izjave-stolpec li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--space-2);
+    padding: 5px 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    border-bottom: 1px dashed var(--border-color);
+}
+.izjave-stolpec li:last-child { border-bottom: 0; }
+.iz-puscica { color: var(--text-muted); }
+.iz-vr { justify-self: end; font-size: 0.85rem; color: var(--text-muted); font-style: italic; white-space: nowrap; }
+.iz-vr .pv { font-style: normal; }
+/* resničnostna tabela dvakrat: z 1/0 in z R/N */
+.rt-opomba { margin: 0 0 var(--space-3); color: var(--text-secondary); font-size: 0.93rem; }
+.rt-dve { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: start; margin-bottom: var(--space-5); }
+.rt-tabela { margin: 0; max-width: 100%; }
+.rt-tabela figcaption { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.rt-tabela .tabela-wrap { margin: 0; }
+@media (max-width: 640px) {
+    .izjave { grid-template-columns: 1fr; }
+}
+
 /* Osnove logike: simboli eden pod drugim, desno resničnostna tabela (R zeleno, N rdeče) */
 .lz-grid {
     display: grid;
@@ -611,6 +652,10 @@ mjx-container[display="true"] {
 .lz-simbol {
     grid-row: span 2;
     justify-self: start;
+    min-width: 2.6em;
+    min-height: 2em;
+    display: inline-grid;
+    place-items: center;
     padding: 4px 10px;
     border-radius: var(--radius-sm);
     background: var(--bg-primary);
@@ -650,7 +695,18 @@ table.lz-mreza th {
     border-bottom: 2px solid var(--text-primary);
     white-space: nowrap;
 }
-table.lz-mreza .lz-meja { border-right: 2px solid var(--text-primary); }
+/* debela dvojna črta loči vhodni izjavi od rezultatov povezav */
+table.lz-mreza .lz-meja { border-right: 5px double var(--text-primary); }
+table.lz-mreza tr.lz-grupa th {
+    height: auto;
+    padding: 3px 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--text-secondary);
+}
 table.lz-mreza td.lz-r, table.lz-mreza td.lz-n { font-weight: 700; line-height: 1; }
 table.lz-mreza td.lz-r { background: #DCFCE7; color: #15803D; }
 table.lz-mreza td.lz-n { background: #FEE2E2; color: #B91C1C; }
