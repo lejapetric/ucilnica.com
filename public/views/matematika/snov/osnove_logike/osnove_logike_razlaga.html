@@ -258,11 +258,11 @@
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite negacijo izjave \(\forall n \in \mathbb{N}: n^2 &gt; n\) in določite vrednost obeh.</p></div>
               <ol class="postopek">
               <li><p class="korak">Določi vrednost: pri \(\forall\) išči protiprimer, pri \(\exists\) en primer.</p><div class="na-nalogi"><p>Za \(n = 1\) je \(1^2 = 1\), kar ni večje od \(1\). Protiprimer obstaja, zato je izjava nepravilna (\(0\)).</p></div></li>
-              <li><div class="korak-s-pravilom"><div class="korak-s-pravilom-besedilo"><p class="korak">Negacija: najprej zamenjaj kvantifikator (\(\forall \leftrightarrow \exists\)), nato negiraj izjavno formo za njim.</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>\(\forall n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 &gt; n\)</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>\(\exists n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 \le n\)</span></p></div></div>
+              <li><div class="korak-s-pravilom"><div class="korak-s-pravilom-besedilo"><p class="korak">Negacija: najprej zamenjaj kvantifikator (\(\forall \leftrightarrow \exists\)), nato negiraj izjavno formo za njim.</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>\(\forall n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 &gt; n\)</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>\(\exists n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 \le n\)</span></p><p>Pri negiranju izjavne forme se znak obrne: \(&gt;\) postane \(\le\), \(&lt;\) postane \(\ge\), \(=\) postane \(\ne\) (in obratno). Zato \(n^2 &gt; n\) postane \(n^2 \le n\) in ne \(n^2 &lt; n\).</p></div></div>
               <aside class="pravilo-okvir"><p class="pravilo-okvir-naslov">Pravilo</p><p>\(\neg(\forall x: P(x)) \equiv \exists x: \neg P(x)\)</p><p>\(\neg(\exists x: P(x)) \equiv \forall x: \neg P(x)\)</p></aside></div></li>
               <li><p class="korak">Preveri: negacija mora imeti nasprotno vrednost kot prvotna izjava.</p><div class="na-nalogi"><p>Negacija je pravilna (\(1\)), saj zanjo velja primer \(n = 1\). Prvotna je \(0\), negacija \(1\), torej se ujema.</p></div></li>
               </ol>
-              <div class="pazi"><strong>Pazi:</strong><ul class="pazi-seznam"><li>Pri negiranju izjavne forme se znak obrne: \(&gt;\) postane \(\le\), \(&lt;\) postane \(\ge\), \(=\) postane \(\ne\) (in obratno). Negacija od \(n^2 &gt; n\) je \(n^2 \le n\), ne \(n^2 &lt; n\).</li><li>Negacija od „vsi dijaki so pisali 5“ ni „noben dijak ni pisal 5“, ampak „vsaj en dijak ni pisal 5“.</li></ul></div>
+              <div class="pazi"><strong>Pazi:</strong> negacija od „vsi dijaki so pisali 5“ ni „noben dijak ni pisal 5“, ampak „vsaj en dijak ni pisal 5“.</div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
               <li><p class="korak">Zanikajte izjavo „Obstaja realno število, ki je manjše od svojega kvadrata.“</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>„Obstaja realno število, ki je manjše od svojega kvadrata.“ <span class="neg-v">\(\longrightarrow\) „Vsako realno število je manjše od svojega kvadrata.“</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>„Vsako realno število je manjše od svojega kvadrata.“ <span class="neg-v">\(\longrightarrow\) „Vsako realno število je večje ali enako svojemu kvadratu.“</span></p><p>Prvotna je pravilna (npr. \(2 &lt; 4\)), negacija nepravilna.</p></div></li>
               <li><p class="korak">Zanikajte \(\exists x \in \mathbb{R}: x^2 + 1 = 0\).</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>\(\exists x \in \mathbb{R}: x^2 + 1 = 0\) <span class="neg-v">\(\longrightarrow\) \(\forall x \in \mathbb{R}: x^2 + 1 = 0\)</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>\(\forall x \in \mathbb{R}: x^2 + 1 = 0\) <span class="neg-v">\(\longrightarrow\) \(\forall x \in \mathbb{R}: x^2 + 1 \ne 0\)</span></p><p>Negacija je pravilna, ker je \(x^2 + 1 \ge 1\).</p></div></li>
@@ -657,34 +657,6 @@
           </div>
         </section>
 
-        <!-- ============ KLJUČ ZA PREPOZNAVANJE ============ -->
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: katera naloga je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Naloga</th></tr></thead>
-                <tbody>
-                  <tr><td>„katere povedi so izjave“</td><td><a href="#tip-1">Naloga 1</a></td></tr>
-                  <tr><td>„določite logično vrednost“, „ali je pravilna“</td><td><a href="#tip-2">Naloga 2</a>, <a href="#tip-5">Naloga 5</a></td></tr>
-                  <tr><td>„za vsak“, „obstaja“, \(\forall\), \(\exists\)</td><td><a href="#tip-3">Naloga 3</a></td></tr>
-                  <tr><td>„zapišite s simboli“, „zapišite z besedami“</td><td><a href="#tip-4">Naloga 4</a></td></tr>
-                  <tr><td>„izjava je nepravilna, določite \(A\), \(B\)“</td><td><a href="#tip-6">Naloga 6</a></td></tr>
-                  <tr><td>„zapišite negacijo“, „zanikajte“</td><td><a href="#tip-7">Naloga 7</a> (kvantifikatorji: <a href="#tip-3">Naloga 3</a>)</td></tr>
-                  <tr><td>izjava brez oklepajev, „vrstni red“</td><td><a href="#tip-8">Naloga 8</a></td></tr>
-                  <tr><td>„tavtologija“, „pravilnostna tabela“, „pri vseh vrednostih“</td><td><a href="#tip-9">Naloga 9</a></td></tr>
-                  <tr><td>„enakovredni“, „pokažite, da je \(\equiv\)“</td><td><a href="#tip-10">Naloga 10</a></td></tr>
-                  <tr><td>„obrat“, „kontrapozicija“, „ali velja obratno“</td><td><a href="#tip-11">Naloga 11</a></td></tr>
-                  <tr><td>„poenostavite“, „brez implikacije“</td><td><a href="#tip-12">Naloga 12</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
         <!-- ============ POGOSTE NAPAKE ============ -->
         <section class="subsection">
           <div class="subsection-head">
@@ -697,6 +669,7 @@
               <li>Negacija \(A \Rightarrow B\) je \(A \land \neg B\), ne \(\neg A \Rightarrow \neg B\).</li>
               <li>Pri De Morganu pozabiš zamenjati \(\land\) in \(\lor\).</li>
               <li>Pri negaciji kvantifikatorja pozabiš zamenjati \(\forall\) in \(\exists\).</li>
+              <li>Pri negiranju izjavne forme \(&gt;\) zamenjaš z \(&lt;\) namesto z \(\le\) (in \(&lt;\) z \(&gt;\) namesto z \(\ge\)).</li>
               <li>Tabela za 3 izjave ima 8 vrstic, ne 6.</li>
               <li>\(\neg A \land B\) prebereš kot \(\neg(A \land B)\).</li>
               <li>Obrat implikacije zamenjaš s kontrapozicijo.</li>
