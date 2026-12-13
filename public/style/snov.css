@@ -4797,3 +4797,55 @@ details.matura-pola[open] .matura-pola-puscica {
 @media (max-width: 640px) {
     .pravilo { flex-direction: column; }
 }
+
+/* ============================================================
+   Naloge v2 (osnove logike): manj okvirčkov. Vrstni red v nalogi:
+   kako prepoznaš → naloga → univerzalni postopek → še nekaj primerov
+   (primeri zapisani kot postopek: navodilo, pod njim cela rešitev).
+   Ključne besede: .kljucne--kvadrat | --oval | --brez (na .sklop-naloge)
+   ============================================================ */
+html[data-predmet] .naloge-v2 .prepoznaj, .naloge-v2 .prepoznaj {
+    background: none;
+    border-left: 0;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+}
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga {
+    background: none;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 0;
+    padding: 2px 0 2px var(--space-4);
+    margin: 0 0 var(--space-2);
+}
+html[data-predmet] .naloge-v2 .tip-naloge ol.primeri > li::before, .naloge-v2 .tip-naloge ol.primeri > li::before {
+    font-family: inherit;
+    border: 1px solid var(--border-color);
+    content: "P" counter(korak);
+    width: 28px;
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+.naloge-v2 .tip-naloge ol.primeri > li { padding-left: 40px; }
+/* ključne besede: kvadratni okvirčki */
+.kljucne--kvadrat .tip-naloge .kljucne li { border-radius: 3px; }
+/* ključne besede: ovalni okvirčki */
+.kljucne--oval .tip-naloge .kljucne li { border-radius: 999px; }
+/* ključne besede: brez okvirja, ločene s piko */
+.kljucne--brez .tip-naloge .kljucne { gap: 0; }
+.kljucne--brez .tip-naloge .kljucne li {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+.kljucne--brez .tip-naloge .kljucne li + li::before {
+    content: "·";
+    font-style: normal;
+    margin: 0 10px;
+    color: var(--text-muted);
+}
