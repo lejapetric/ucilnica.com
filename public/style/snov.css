@@ -4880,3 +4880,5 @@ html[data-predmet] .naloge-v2 .tip-naloga-oznaka, .naloge-v2 .tip-naloga-oznaka 
 /* manjši presledek med nalogo in univerzalnim postopkom */
 html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga { margin-bottom: 0; }
 .naloge-v2 .tip-naloga + h5 { margin-top: var(--space-2); }
+/* seznam povedi v nalogi: vsaka v svoji vrstici, pod »NALOGA:« */
+.naloge-v2 .tip-naloga > p.izjave-seznam { display: block; margin: 6px 0 0 calc(4.6em); font-size: 1.05rem; color: var(--text-primary); line-height: 1.8; }
