@@ -126,7 +126,57 @@
             <h4>Pet logičnih povezav</h4>
             <p>Iz enostavnih izjav sestavljamo nove izjave z logičnimi povezavami. Vsaka povezava je natančno določena s <strong>pravilnostno (resničnostno) tabelo</strong>: tabela pove, kakšna je vrednost sestavljene izjave pri vsaki kombinaciji vrednosti enostavnih izjav.</p>
 
-            <p class="kv-naslov">Resničnostna tabela</p>
+            <p>Vsako povezavo si najlažje zapomniš z <strong>enim pravilom</strong>; zraven je njena resničnostna tabela.</p>
+            <div class="pravila">
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(\neg A\)</span><strong>Negacija</strong></div>
+                  <p class="pravilo-beri">„ni res, da \(A\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-r">1</span> → <span class="pv lz-n">0</span></li><li><span class="pv lz-n">0</span> → <span class="pv lz-r">1</span></li></ul>
+                  <p class="pravilo-opis">Obrne vrednost.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th class="lz-meja">\(A\)</th><th>\(\neg A\)</th></tr></thead><tbody><tr><td class="lz-meja lz-r">1</td><td class="lz-n">0</td></tr><tr><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \land B\)</span><strong>Konjunkcija</strong></div>
+                  <p class="pravilo-beri">„\(A\) in \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-r">1</span> in <span class="pv lz-r">1</span> → <span class="pv lz-r">1</span></li><li>drugače → <span class="pv lz-n">0</span></li></ul>
+                  <p class="pravilo-opis"><span class="pv lz-r">1</span> <strong>samo</strong>, ko sta <span class="pv lz-r">1</span> <strong>obe</strong> izjavi.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \land B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \lor B\)</span><strong>Disjunkcija</strong></div>
+                  <p class="pravilo-beri">„\(A\) ali \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-n">0</span> ali <span class="pv lz-n">0</span> → <span class="pv lz-n">0</span></li><li>drugače → <span class="pv lz-r">1</span></li></ul>
+                  <p class="pravilo-opis">„Ali“ je vključujoči: tudi <span class="pv lz-r">1</span> ali <span class="pv lz-r">1</span> → <span class="pv lz-r">1</span>.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \lor B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \Rightarrow B\)</span><strong>Implikacija</strong></div>
+                  <p class="pravilo-beri">„če \(A\), potem \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-r">1</span> \(\Rightarrow\) <span class="pv lz-n">0</span> → <span class="pv lz-n">0</span></li><li>drugače → <span class="pv lz-r">1</span></li></ul>
+                  <p class="pravilo-opis">\(A\) je <em>predpostavka</em>, \(B\) <em>sklep</em>.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \Leftrightarrow B\)</span><strong>Ekvivalenca</strong></div>
+                  <p class="pravilo-beri">„\(A\) natanko tedaj, ko \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li>enaki vrednosti → <span class="pv lz-r">1</span></li><li>različni vrednosti → <span class="pv lz-n">0</span></li></ul>
+                  
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Leftrightarrow B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr></tbody></table>
+              </div>
+            </div>
+
+            <p class="kv-naslov">Resničnostna tabela vseh povezav</p>
+            <p class="rt-opomba">Vseh pet povezav zbranih v eni tabeli: v vsaki vrstici je ena kombinacija vrednosti \(A\) in \(B\), v stolpcih pa vrednost vsake povezave.</p>
             <p class="rt-opomba">Vrednosti lahko pišeš z <strong>1 in 0</strong> ali z <strong>R in N</strong> (resnično, neresnično). Oboje je pravilno, le v isti nalogi ostani pri enem zapisu.</p>
             <div class="rt-dve">
               <figure class="rt-tabela"><figcaption>Z 1 in 0</figcaption>
@@ -161,60 +211,6 @@
               </figure>
             </div>
 
-            <p>Tabele si najlažje zapomniš z <strong>enim stavkom za vsako povezavo</strong>:</p>
-            <div class="pravila">
-              <div class="pravilo">
-                <div class="pravilo-vrh"><span class="kv-znak">\(\neg A\)</span><strong>Negacija</strong></div>
-                <p class="pravilo-beri">„ni res, da \(A\)“</p>
-                <p class="pravilo-opis">Obrne vrednost: <span class="pv lz-r">1</span> → <span class="pv lz-n">0</span>, <span class="pv lz-n">0</span> → <span class="pv lz-r">1</span>.</p>
-              </div>
-              <div class="pravilo">
-                <div class="pravilo-vrh"><span class="kv-znak">\(A \land B\)</span><strong>Konjunkcija</strong></div>
-                <p class="pravilo-beri">„\(A\) in \(B\)“</p>
-                <p class="pravilo-opis"><span class="pv lz-r">1</span> <strong>samo</strong>, ko sta <span class="pv lz-r">1</span> <strong>obe</strong> izjavi.</p>
-              </div>
-              <div class="pravilo pravilo--siroko">
-                <div class="pravilo-vrh"><span class="kv-znak">\(A \lor B\)</span><strong>Disjunkcija</strong></div>
-                <p class="pravilo-beri">„\(A\) ali \(B\)“</p>
-                <p class="pravilo-opis"><span class="pv lz-n">0</span> <strong>samo</strong>, ko sta <span class="pv lz-n">0</span> <strong>obe</strong>. „Ali“ je vključujoči: <span class="pv lz-r">1</span> je tudi, ko sta <span class="pv lz-r">1</span> obe.</p>
-              </div>
-              <div class="pravilo">
-                <div class="pravilo-vrh"><span class="kv-znak">\(A \Rightarrow B\)</span><strong>Implikacija</strong></div>
-                <p class="pravilo-beri">„če \(A\), potem \(B\)“</p>
-                <p class="pravilo-opis"><span class="pv lz-n">0</span> <strong>samo</strong> v primeru <span class="pv lz-r">1</span> \(\Rightarrow\) <span class="pv lz-n">0</span>. \(A\) je <em>predpostavka</em>, \(B\) <em>sklep</em>.</p>
-              </div>
-              <div class="pravilo">
-                <div class="pravilo-vrh"><span class="kv-znak">\(A \Leftrightarrow B\)</span><strong>Ekvivalenca</strong></div>
-                <p class="pravilo-beri">„\(A\) natanko tedaj, ko \(B\)“</p>
-                <p class="pravilo-opis"><span class="pv lz-r">1</span>, ko imata izjavi <strong>enako</strong> vrednost.</p>
-              </div>
-            </div>
-
-            <h4>Zakaj je implikacija pravilna, ko je predpostavka nepravilna?</h4>
-            <p>Implikacija je obljuba: „Če bo jutri sončno, gremo na izlet.“ Obljubo prelomimo <strong>samo</strong>, če je sončno (\(A = 1\)) in ne gremo na izlet (\(B = 0\)). Če ni sončno (\(A = 0\)), obljube ne moremo prelomiti, ne glede na to, ali gremo ali ne, zato je implikacija pravilna.</p>
-            <p>Implikacijo si lahko predstaviš tudi z množicami: \(A \Rightarrow B\) je kot „množica \(A\) leži v množici \(B\)“. Kdor je v \(A\), je zagotovo tudi v \(B\); kdor ni v \(A\), je lahko kjer koli.</p>
-            <figure class="slika">
-<svg viewBox="0 0 420 220" role="img" aria-label="Množica A leži v množici B" xmlns="http://www.w3.org/2000/svg">
-<rect x="10" y="10" width="400" height="200" rx="10" fill="none" stroke="#C9CDE0"/>
-<text x="22" y="32" class="s-txt-muted">U</text>
-<ellipse cx="220" cy="112" rx="150" ry="85" class="s-lik-2"/>
-<ellipse cx="185" cy="118" rx="70" ry="45" class="s-lik"/>
-<text x="185" y="123" text-anchor="middle" class="s-txt-k1">A</text>
-<text x="325" y="70" text-anchor="middle" class="s-txt-k3">B</text>
-<circle cx="160" cy="135" r="4" class="s-tocka"/><text x="170" y="140" class="s-txt-muted">(1, 1)</text>
-<circle cx="300" cy="125" r="4" class="s-tocka"/><text x="310" y="130" class="s-txt-muted">(0, 1)</text>
-<circle cx="392" cy="196" r="4" class="s-tocka"/><text x="384" y="200" class="s-txt-muted" text-anchor="end">(0, 0)</text>
-<text x="398" y="32" class="s-txt-muted" text-anchor="end">točke: (A, B)</text>
-</svg>
-<figcaption>Implikacija \(A \Rightarrow B\) kot množici: \(A\) leži v \(B\). Točka v \(A\), ki bi bila zunaj \(B\) (\(A = 1\), \(B = 0\)), ne obstaja, zato je to edina vrstica, kjer je implikacija nepravilna.</figcaption>
-</figure>
-
-            <p>Različni jezikovni zapisi iste implikacije \(A \Rightarrow B\):</p>
-            <ul>
-              <li>„Če \(A\), potem \(B\).“ / „Iz \(A\) sledi \(B\).“</li>
-              <li>„\(A\) je <strong>zadosten</strong> pogoj za \(B\).“ / „\(B\) je <strong>potreben</strong> pogoj za \(A\).“</li>
-              <li>„\(B\), če \(A\).“ / „\(A\) samo, če \(B\).“</li>
-            </ul>
           </div>
 
           <div class="sklop-naloge">
