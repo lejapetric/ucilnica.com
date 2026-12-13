@@ -4493,16 +4493,18 @@ details.matura-pola[open] .matura-pola-puscica {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -1px -5px -2px -4px;
-    background:
-        linear-gradient(90deg, rgba(235, 240, 0, 0.3), transparent 7px, transparent calc(100% - 6px), rgba(235, 240, 0, 0.32)),
-        linear-gradient(178deg, rgba(255, 255, 60, 0.7), rgba(255, 250, 40, 0.8) 55%, rgba(255, 255, 70, 0.68));
-    border-radius: 0.7em 0.25em 0.9em 0.3em / 0.35em 0.8em 0.3em 0.9em;
-    transform: rotate(-0.8deg) skewX(-6deg);
+    inset: -4px -10px -5px -8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M4 7 C40 3 90 6 130 4 S185 2 196 6 L199 12 L195 17 L198 24 L194 31 L197 36 C150 39 100 35 60 38 S15 37 3 35 L6 29 L1 22 L5 15 Z' fill='%23FFFF2E' fill-opacity='.62'/%3E%3Cpath d='M3 9 L9 6 L11 34 L4 33 Z M190 5 L197 7 L196 35 L189 36 Z' fill='%23FFF500' fill-opacity='.35'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: rotate(-1.6deg) skewX(-10deg);
     mix-blend-mode: multiply;
 }
-.lf-oznacen .lf-fz:nth-of-type(2n) .lf-f::before { transform: rotate(0.6deg) skewX(-4deg); inset: -2px -4px -1px -6px; }
-.lf-oznacen strong::before { inset: 3px -4px 0 -3px; transform: rotate(-0.5deg) skewX(-8deg); }
+.lf-oznacen .lf-fz:nth-of-type(2n) .lf-f::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C50 8 110 2 160 5 S192 4 198 8 L195 15 L199 21 L196 28 L198 34 C140 36 90 39 40 36 S8 38 2 37 L5 30 L2 24 L6 17 L1 11 Z' fill='%23FFFF2E' fill-opacity='.62'/%3E%3Cpath d='M2 7 L10 6 L8 37 L2 36 Z M188 4 L198 8 L197 34 L190 35 Z' fill='%23FFF500' fill-opacity='.35'/%3E%3C/svg%3E");
+    transform: rotate(1.3deg) skewX(-6deg);
+    inset: -5px -7px -3px -11px;
+}
+.lf-oznacen .lf-fz:nth-of-type(3n) .lf-f::before { transform: rotate(-0.7deg) skewX(-14deg); inset: -3px -12px -6px -6px; }
+.lf-oznacen strong::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C50 8 110 2 160 5 S192 4 198 8 L195 15 L199 21 L196 28 L198 34 C140 36 90 39 40 36 S8 38 2 37 L5 30 L2 24 L6 17 L1 11 Z' fill='%23FFFF2E' fill-opacity='.62'/%3E%3Cpath d='M2 7 L10 6 L8 37 L2 36 Z M188 4 L198 8 L197 34 L190 35 Z' fill='%23FFF500' fill-opacity='.35'/%3E%3C/svg%3E"); inset: 0 -8px -3px -6px; transform: rotate(-1.2deg) skewX(-12deg); }
 .lf-nw { white-space: nowrap; }
 .lf-fz { display: inline-block; max-width: 100%; text-indent: 0; white-space: nowrap; }
 .lf-f {
