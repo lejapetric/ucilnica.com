@@ -4882,3 +4882,27 @@ html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga { margin-botto
 .naloge-v2 .tip-naloga + h5 { margin-top: var(--space-2); }
 /* seznam povedi v nalogi: vsaka v svoji vrstici, pod »NALOGA:« */
 .naloge-v2 .tip-naloga > p.izjave-seznam { display: block; margin: 6px 0 0 calc(4.6em); font-size: 1.05rem; color: var(--text-primary); line-height: 1.8; }
+
+/* ===== Prejšnje / naslednje poglavje (dno strani z razlago) ===== */
+.poglavja-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-6, 32px);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-color);
+}
+.poglavja-nav .link-item-text small {
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 600;
+}
+.poglavja-nav .link-item-text strong { font-size: 1rem; }
+.poglavja-nav-prej { justify-content: flex-start; }
+.poglavja-nav-naprej { grid-column: 2; text-align: right; }
+.poglavja-nav-prej:hover .arrow { transform: translateX(-4px); }
+@media (max-width: 640px) {
+    .poglavja-nav { grid-template-columns: 1fr; }
+    .poglavja-nav > span:empty { display: none; }
+    .poglavja-nav-naprej { grid-column: auto; }
+}
