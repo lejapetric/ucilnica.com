@@ -4877,3 +4877,6 @@ html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga {
     color: var(--text-primary);
 }
 html[data-predmet] .naloge-v2 .tip-naloga-oznaka, .naloge-v2 .tip-naloga-oznaka { font-size: 1rem; }
+/* manjši presledek med nalogo in univerzalnim postopkom */
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga { margin-bottom: 0; }
+.naloge-v2 .tip-naloga + h5 { margin-top: var(--space-2); }
