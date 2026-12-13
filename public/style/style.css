@@ -3420,6 +3420,12 @@ mjx-container[jax="CHTML"][display="true"] {
     display: none;
 }
 
+/* Oznaka »Predelano …« ob podpoglavjih je zaenkrat skrita; merjenje branja teče naprej
+   (kvadratek »Sprotno učenje«). Za ponovni prikaz izbriši to pravilo. */
+.branje-oznaka {
+    display: none !important;
+}
+
 .branje-oznaka--predelano {
     color: var(--success);
     background: color-mix(in srgb, var(--success) 14%, transparent);
