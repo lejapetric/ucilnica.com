@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Tiskarske tehnike</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Kalkulacija</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,14 +74,15 @@
             </div>
             <p>Papir: <strong>gramatura</strong> [g/m²], premazni/nepremazni, smer vlaken (pregib vzporedno z vlakni). Dodelava: rezanje, zgibanje, vezava (spenjanje, lepljenje, šivanje), plastificiranje, lak, izsekovanje.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izberi tehniko</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Naročnik želi 200 vizitk z imeni različnih zaposlenih. Katera tehnika?</p></div>
+              <h4>Naloga 1: Izberi tehniko</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi tehniko«.</p><ul class="kljucne"><li>„tisk“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Naročnik želi 200 vizitk z imeni različnih zaposlenih. Katera tehnika?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Naklada.</p><div class="na-nalogi"><p>Majhna.</p></div></li>
               <li><p class="korak">Posebnost.</p><div class="na-nalogi"><p>Različna imena (personalizacija).</p></div></li>
               <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>Digitalni tisk.</p></div></li>
@@ -103,14 +103,15 @@
             <div class="pazi"><strong>Cena naklade</strong> = stalni stroški (priprava, plošče, nastavitev) + spremenljivi (papir, barva, tisk na pol) · količina. <strong>Cena na izvod</strong> = cena naklade / naklada.</div>
             <p>Pri ofsetu stalni stroški veliki, spremenljivi majhni → z naklado cena na izvod hitro pada. Pri digitalnem obratno. <strong>Prelomna naklada</strong>: kjer sta skupna stroška enaka.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Prelomna naklada</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ofset: 300 € priprava + 0,05 € na izvod; digitalni: 0,35 € na izvod. Pri kateri nakladi sta enaka?</p></div>
+              <h4>Naloga 2: Prelomna naklada</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »primerjaj«, »naklada«.</p><ul class="kljucne"><li>„kalkulacija“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ofset: 300 € priprava + 0,05 € na izvod; digitalni: 0,35 € na izvod. Pri kateri nakladi sta enaka?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Enačba.</p><div class="na-nalogi"><p>300 + 0,05 n = 0,35 n.</p></div></li>
               <li><p class="korak">Rešitev.</p><div class="na-nalogi"><p>300 = 0,30 n → n = 1000.</p></div></li>
               <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>Nad 1000 izvodov je cenejši ofset.</p></div></li>
@@ -119,23 +120,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izberi tehniko</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Prelomna naklada</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -149,6 +133,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_medijska_tehnologija/snov/med_prelom/med_prelom_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Prelom in priprava za tisk</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_medijska_tehnologija/snov/med_splet_av/med_splet_av_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Splet in avdiovizualna produkcija</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

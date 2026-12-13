@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Pregled in zdravila</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Asistenca pri posegih</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -66,14 +65,15 @@
             <p>Aplikacija: per os (skozi usta), <strong>s.c.</strong> (podkožno – v kožno gubo), <strong>i.m.</strong> (v mišico), <strong>i.v.</strong> (v veno), lokalno (koža, oko, uho).</p>
             <div class="pazi"><strong>Volumen zdravila [mL]</strong> = odmerek [mg/kg] · masa [kg] / koncentracija [mg/mL].</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izračunaj odmerek</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pes 24 kg, zdravilo 5 mg/kg, koncentracija 50 mg/mL. Koliko mL?</p></div>
+              <h4>Naloga 1: Izračunaj odmerek</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »odmerek«, »mL«.</p><ul class="kljucne"><li>„odmerjanje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pes 24 kg, zdravilo 5 mg/kg, koncentracija 50 mg/mL. Koliko mL?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Potrebna količina.</p><div class="na-nalogi"><p>5 · 24 = 120 mg.</p></div></li>
               <li><p class="korak">Volumen.</p><div class="na-nalogi"><p>120/50 = 2,4 mL.</p></div></li>
               <li><p class="korak">Preverba.</p><div class="na-nalogi"><p>Pot aplikacije po navodilu (npr. s.c.).</p></div></li>
@@ -98,14 +98,15 @@
               <li><strong>po operaciji</strong>: ogrevanje, spremljanje prebujanja, nega rane, ovratnik.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Pripravi kastracijo mačke</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Opiši pripravo mačke na kastracijo.</p></div>
+              <h4>Naloga 2: Pripravi kastracijo mačke</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »priprava na operacijo«.</p><ul class="kljucne"><li>„asistenca“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Opiši pripravo mačke na kastracijo.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Pred posegom.</p><div class="na-nalogi"><p>Tešča, pregled, tehtanje.</p></div></li>
               <li><p class="korak">Anestezija in polje.</p><div class="na-nalogi"><p>Premedikacija, kanila, britje in razkuževanje trebuha.</p></div></li>
               <li><p class="korak">Med in po.</p><div class="na-nalogi"><p>Monitoring, ogrevanje, nadzor prebujanja.</p></div></li>
@@ -114,23 +115,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izračunaj odmerek</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Pripravi kastracijo mačke</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -144,6 +128,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_veterinarstvo/snov/vet_parazitologija/vet_parazitologija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Parazitologija</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_veterinarstvo/snov/vet_laboratorij_higiena/vet_laboratorij_higiena_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Laboratorij, higiena živil in zoonoze</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

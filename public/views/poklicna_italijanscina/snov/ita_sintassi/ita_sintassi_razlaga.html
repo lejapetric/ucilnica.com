@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Analisi logica</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Analisi del periodo</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -77,14 +76,15 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Logična analiza</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fai l'analisi logica: »Ieri Marta ha regalato un libro al fratello.«</p></div>
+              <h4>Naloga 1: Logična analiza</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »analisi logica«, »complementi«.</p><ul class="kljucne"><li>„analisi logica“</li><li>„complementi“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fai l'analisi logica: »Ieri Marta ha regalato un libro al fratello.«</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči povedek.</p><div class="na-nalogi"><p>ha regalato – predicato verbale.</p></div></li>
               <li><p class="korak">Poišči osebek (chi?).</p><div class="na-nalogi"><p>Marta.</p></div></li>
               <li><p class="korak">Določi dopolnila z vprašanji.</p><div class="na-nalogi"><p>un libro – oggetto; al fratello – di termine; ieri – di tempo.</p></div></li>
@@ -129,14 +129,15 @@
             </div>
             <p><strong>Odvisni govor:</strong> <em>Disse: »Vengo domani.«</em> → <em>Disse che sarebbe venuto il giorno dopo.</em> Spremeniš osebo, čas in časovne prislove (oggi → quel giorno, domani → il giorno dopo).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Pretvori v periodo ipotetico</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trasforma in periodo ipotetico dell'irrealtà: »Se studi, superi l'esame.«</p></div>
+              <h4>Naloga 2: Pretvori v periodo ipotetico</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »periodo ipotetico«, »trasforma«.</p><ul class="kljucne"><li>„periodo ipotetico“</li><li>„irrealtà“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trasforma in periodo ipotetico dell'irrealtà: »Se studi, superi l'esame.«</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi tip izhodiščne povedi.</p><div class="na-nalogi"><p>della realtà (indicativo).</p></div></li>
               <li><p class="korak">Pogojni stavek: congiuntivo trapassato.</p><div class="na-nalogi"><p>Se avessi studiato,</p></div></li>
               <li><p class="korak">Glavni stavek: condizionale passato.</p><div class="na-nalogi"><p>avresti superato l'esame.</p></div></li>
@@ -145,23 +146,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Logična analiza</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Pretvori v periodo ipotetico</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -175,6 +159,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_italijanscina/snov/ita_morfologia/ita_morfologia_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Besedne vrste</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_italijanscina/snov/ita_lingua_societa/ita_lingua_societa_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Jezik, sporazumevanje in jezikovne zvrsti</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

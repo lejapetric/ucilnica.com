@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>7</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>12</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~35 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>35 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -53,7 +53,6 @@
             <li><a href="#sklop-5"><span class="kazalo-st">5</span> Razstavljanje izrazov</a></li>
             <li><a href="#sklop-6"><span class="kazalo-st">6</span> Vietovi pravili</a></li>
             <li><a href="#sklop-7"><span class="kazalo-st">7</span> Računanje z ulomki</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -89,21 +88,24 @@
             </ul>
             <div class="pazi"><strong>Pazi:</strong> pravila veljajo za produkte, <strong>ne</strong> za vsote: \((a + b)^2 \ne a^2 + b^2\), \(a^2 + a^3 \ne a^5\). Potenc z različnimi osnovami ne moremo združiti, razen če imajo enak eksponent: \(2^3 \cdot 5^3 = 10^3\).</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Poenostavi izraz s potencami</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite \(\dfrac{(2a^3b)^2 \cdot 4ab^3}{8a^5b^4}\).</p></div>
+              <h4>Naloga 1: Poenostavi izraz s potencami</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> ulomki in produkti potenc s črkami ali števili.</p><ul class="kljucne"><li>„poenostavite“</li><li>„zapišite kot eno potenco“</li><li>„izračunajte brez računala“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite \(\dfrac{(2a^3b)^2 \cdot 4ab^3}{8a^5b^4}\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Odpravi oklepaje s potencami: \((a^m b)^n = a^{mn} b^n\).</p><div class="na-nalogi"><p>\((2a^3b)^2 = 4a^6b^2\).</p></div></li>
               <li><p class="korak">Števila razcepi na prafaktorje, da imaš čim manj osnov.</p><div class="na-nalogi"><p>\(4 = 2^2\), \(8 = 2^3\): \(\dfrac{2^2 a^6 b^2 \cdot 2^2 a b^3}{2^3 a^5 b^4}\).</p></div></li>
               <li><p class="korak">Za vsako osnovo posebej seštej eksponente v števcu in odštej eksponente v imenovalcu.</p><div class="na-nalogi"><p>\(2^{2 + 2 - 3} = 2\), \(a^{6 + 1 - 5} = a^2\), \(b^{2 + 3 - 4} = b\).</p></div></li>
               <li><p class="korak">Določi predznak (preštej minuse) in zapiši rezultat.</p><div class="na-nalogi"><p>Minusov ni: \(2a^2b\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Poenostavite \(\dfrac{x^5 \cdot x^3}{x^6}\).</p><p>\(x^{5 + 3 - 6} = x^2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zapišite kot eno potenco \(4^3 \cdot 8^2\).</p><p>\(2^6 \cdot 2^6 = 2^{12}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Poenostavite \((-2x^2y)^3\).</p><p>\(-8x^6y^3\) (lih eksponent ohrani minus).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Poenostavite \(\dfrac{x^5 \cdot x^3}{x^6}\).</p><div class="na-nalogi"><p>\(x^{5 + 3 - 6} = x^2\).</p></div></li>
+              <li><p class="korak">Zapišite kot eno potenco \(4^3 \cdot 8^2\).</p><div class="na-nalogi"><p>\(2^6 \cdot 2^6 = 2^{12}\).</p></div></li>
+              <li><p class="korak">Poenostavite \((-2x^2y)^3\).</p><div class="na-nalogi"><p>\(-8x^6y^3\) (lih eksponent ohrani minus).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -134,33 +136,39 @@
               <li>Množenje: \((3 \cdot 10^4)(4 \cdot 10^{-7}) = 12 \cdot 10^{-3} = 1{,}2 \cdot 10^{-2}\) (na koncu popravi, da je \(1 \le a &lt; 10\)).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Izraz z negativnimi eksponenti</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\left(\frac{2}{3}\right)^{-2} + 4^{-1} \cdot 2^0\).</p></div>
+              <h4>Naloga 2: Izraz z negativnimi eksponenti</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> eksponenti so negativni ali 0; rezultat moraš zapisati brez negativnih eksponentov ali izračunati.</p><ul class="kljucne"><li>\(2^{-3}\)</li><li>„zapišite brez negativnih eksponentov“</li><li>\(\left(\frac{2}{3}\right)^{-2}\)</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\left(\frac{2}{3}\right)^{-2} + 4^{-1} \cdot 2^0\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ničto potenco zamenjaj z 1, ulomek z negativnim eksponentom obrni: \(\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n\).</p><div class="na-nalogi"><p>\(2^0 = 1\), \(\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^2 = \frac{9}{4}\).</p></div></li>
               <li><p class="korak">Negativni eksponent prestavi čez ulomkovo črto: \(a^{-n} = \frac{1}{a^n}\).</p><div class="na-nalogi"><p>\(4^{-1} = \frac{1}{4}\).</p></div></li>
               <li><p class="korak">Izračunaj po vrstnem redu.</p><div class="na-nalogi"><p>\(\frac{9}{4} + \frac{1}{4} \cdot 1 = \frac{10}{4} = \frac{5}{2}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zapišite brez negativnih eksponentov \(\dfrac{a^{-2}b}{c^{-3}}\).</p><p>\(\dfrac{b c^3}{a^2}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Izračunajte \(2^{-3} \cdot 16\).</p><p>\(\frac{16}{8} = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Poenostavite \((x^{-2})^{-3} \cdot x^{-4}\).</p><p>\(x^{6 - 4} = x^2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite brez negativnih eksponentov \(\dfrac{a^{-2}b}{c^{-3}}\).</p><div class="na-nalogi"><p>\(\dfrac{b c^3}{a^2}\).</p></div></li>
+              <li><p class="korak">Izračunajte \(2^{-3} \cdot 16\).</p><div class="na-nalogi"><p>\(\frac{16}{8} = 2\).</p></div></li>
+              <li><p class="korak">Poenostavite \((x^{-2})^{-3} \cdot x^{-4}\).</p><div class="na-nalogi"><p>\(x^{6 - 4} = x^2\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Znanstveni zapis</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Svetloba potuje s hitrostjo \(3 \cdot 10^8\) m/s. Koliko časa potrebuje za razdaljo \(1{,}5 \cdot 10^{11}\) m?</p></div>
+              <h4>Naloga 3: Znanstveni zapis</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> zelo velika ali majhna števila (astronomija, atomi, prebivalstvo), računanje z \(10^n\).</p><ul class="kljucne"><li>„zapišite v obliki \(a \cdot 10^n\)“</li><li>„znanstveni zapis“</li><li>„kolikokrat je … večje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Svetloba potuje s hitrostjo \(3 \cdot 10^8\) m/s. Koliko časa potrebuje za razdaljo \(1{,}5 \cdot 10^{11}\) m?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši račun.</p><div class="na-nalogi"><p>\(t = \dfrac{s}{v} = \dfrac{1{,}5 \cdot 10^{11}}{3 \cdot 10^8}\).</p></div></li>
               <li><p class="korak">Posebej deli (množi) števili \(a\) in posebej potence 10.</p><div class="na-nalogi"><p>\(\dfrac{1{,}5}{3} = 0{,}5\), \(\dfrac{10^{11}}{10^8} = 10^3\).</p></div></li>
               <li><p class="korak">Rezultat popravi na obliko \(1 \le a &lt; 10\): vejica v levo poveča \(n\), v desno ga zmanjša.</p><div class="na-nalogi"><p>\(0{,}5 \cdot 10^3 = 5 \cdot 10^2\) s, torej 500 s.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zapišite \(0{,}000\,72\) v znanstvenem zapisu.</p><p>Vejico premaknemo 4 mesta v desno: \(7{,}2 \cdot 10^{-4}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Izračunajte \((4 \cdot 10^5)(3 \cdot 10^{-2})\).</p><p>\(12 \cdot 10^3 = 1{,}2 \cdot 10^4\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kolikokrat je \(6 \cdot 10^{24}\) večje od \(2 \cdot 10^{22}\)?</p><p>\(3 \cdot 10^2 = 300\)-krat.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite \(0{,}000\,72\) v znanstvenem zapisu.</p><div class="na-nalogi"><p>Vejico premaknemo 4 mesta v desno: \(7{,}2 \cdot 10^{-4}\).</p></div></li>
+              <li><p class="korak">Izračunajte \((4 \cdot 10^5)(3 \cdot 10^{-2})\).</p><div class="na-nalogi"><p>\(12 \cdot 10^3 = 1{,}2 \cdot 10^4\).</p></div></li>
+              <li><p class="korak">Kolikokrat je \(6 \cdot 10^{24}\) večje od \(2 \cdot 10^{22}\)?</p><div class="na-nalogi"><p>\(3 \cdot 10^2 = 300\)-krat.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -198,33 +206,39 @@
               <li><strong>Minus pred oklepajem</strong> spremeni predznak vsem členom v oklepaju: \(-(2x - 3y + 1) = -2x + 3y - 1\).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Poenostavi izraz (seštevanje in množenje)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite izraz \((2x - 1)(x + 3) - 2(x - 1)^2\).</p></div>
+              <h4>Naloga 4: Poenostavi izraz (seštevanje in množenje)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dolg izraz z oklepaji, ki ga moraš zapisati krajše; ni enačaja.</p><ul class="kljucne"><li>„poenostavite izraz“</li><li>„zmnožite in uredite“</li><li>„zapišite kot polinom“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite izraz \((2x - 1)(x + 3) - 2(x - 1)^2\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Najprej izračunaj potence oklepajev (formule iz <a href="#sklop-4">4.2 · 4</a>).</p><div class="na-nalogi"><p>\((x - 1)^2 = x^2 - 2x + 1\).</p></div></li>
               <li><p class="korak">Odpravi oklepaje z množenjem. Pred minusom rezultat množenja najprej zapiši v oklepaj, nato odpravi minus.</p><div class="na-nalogi"><p>\((2x - 1)(x + 3) = 2x^2 + 6x - x - 3 = 2x^2 + 5x - 3\). \(-2(x^2 - 2x + 1) = -2x^2 + 4x - 2\).</p></div></li>
               <li><p class="korak">Seštej podobne člene in jih uredi po padajočih potencah.</p><div class="na-nalogi"><p>\(2x^2 - 2x^2 + 5x + 4x - 3 - 2 = 9x - 5\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Poenostavite \(3(a - 2) - (a + 4)\).</p><p>\(3a - 6 - a - 4 = 2a - 10\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Poenostavite \((x + 2)^2 - (x - 2)(x + 2)\).</p><p>\(x^2 + 4x + 4 - (x^2 - 4) = 4x + 8\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Poenostavite \(2x(x - 3) - (x - 1)(2x + 1)\).</p><p>\(2x^2 - 6x - (2x^2 - x - 1) = -5x + 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Poenostavite \(3(a - 2) - (a + 4)\).</p><div class="na-nalogi"><p>\(3a - 6 - a - 4 = 2a - 10\).</p></div></li>
+              <li><p class="korak">Poenostavite \((x + 2)^2 - (x - 2)(x + 2)\).</p><div class="na-nalogi"><p>\(x^2 + 4x + 4 - (x^2 - 4) = 4x + 8\).</p></div></li>
+              <li><p class="korak">Poenostavite \(2x(x - 3) - (x - 1)(2x + 1)\).</p><div class="na-nalogi"><p>\(2x^2 - 6x - (2x^2 - x - 1) = -5x + 1\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Vrednost izraza</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte vrednost izraza \((2x - 1)(x + 3) - 2(x - 1)^2\) za \(x = -\frac{1}{3}\).</p></div>
+              <h4>Naloga 5: Vrednost izraza</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je izraz in vrednosti spremenljivk.</p><ul class="kljucne"><li>„izračunajte vrednost izraza za \(x = -2\)“</li><li>„če je \(a = \frac{1}{2}\)“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Če je izraz dolg, ga najprej poenostavi (<a href="#tip-4">Tip 4</a>), šele nato vstavi.</p><div class="na-nalogi"><p>Izraz je enak \(9x - 5\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte vrednost izraza \((2x - 1)(x + 3) - 2(x - 1)^2\) za \(x = -\frac{1}{3}\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Če je izraz dolg, ga najprej poenostavi (<a href="#tip-4">Naloga 4</a>), šele nato vstavi.</p><div class="na-nalogi"><p>Izraz je enak \(9x - 5\).</p></div></li>
               <li><p class="korak">Negativna števila in ulomke vstavljaj v oklepajih.</p><div class="na-nalogi"><p>\(9 \cdot \left(-\frac{1}{3}\right) - 5\).</p></div></li>
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(-3 - 5 = -8\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Izračunajte \(x^2 - 3x\) za \(x = -2\).</p><p>\((-2)^2 - 3 \cdot (-2) = 4 + 6 = 10\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Izračunajte \(\dfrac{a + b}{a - b}\) za \(a = \frac{1}{2}\), \(b = -\frac{1}{2}\).</p><p>\(\dfrac{0}{1} = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Izračunajte \(-x^2\) za \(x = -3\).</p><p>\(-(-3)^2 = -9\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte \(x^2 - 3x\) za \(x = -2\).</p><div class="na-nalogi"><p>\((-2)^2 - 3 \cdot (-2) = 4 + 6 = 10\).</p></div></li>
+              <li><p class="korak">Izračunajte \(\dfrac{a + b}{a - b}\) za \(a = \frac{1}{2}\), \(b = -\frac{1}{2}\).</p><div class="na-nalogi"><p>\(\dfrac{0}{1} = 0\).</p></div></li>
+              <li><p class="korak">Izračunajte \(-x^2\) za \(x = -3\).</p><div class="na-nalogi"><p>\(-(-3)^2 = -9\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -274,33 +288,39 @@
             <div class="formula-card">\((a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4\)</div>
             <p>Pri \((a - b)^n\) se predznaki izmenjujejo. Če sta člena sestavljena (npr. \(2x\) in \(-3\)), ju vstavi <strong>z oklepaji</strong>.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Kvadriraj ali kubiraj dvočlenik (tričlenik)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \((2x - 3)^3\).</p></div>
+              <h4>Naloga 6: Kvadriraj ali kubiraj dvočlenik (tričlenik)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> oklepaj na kvadrat ali kub, pogosto znotraj daljšega izraza.</p><ul class="kljucne"><li>\((3x - 2y)^2\)</li><li>„izračunajte“</li><li>„razvijte“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \((2x - 3)^3\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izberi formulo in določi \(a\) in \(b\) (s predznakom in koeficientom).</p><div class="na-nalogi"><p>\((a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3\), \(a = 2x\), \(b = 3\).</p></div></li>
               <li><p class="korak">Vstavi v formulo, vsak del v oklepaju.</p><div class="na-nalogi"><p>\((2x)^3 - 3(2x)^2 \cdot 3 + 3(2x) \cdot 3^2 - 3^3\).</p></div></li>
               <li><p class="korak">Izračunaj potence in produkte.</p><div class="na-nalogi"><p>\(8x^3 - 36x^2 + 54x - 27\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Izračunajte \((3x - 2y)^2\).</p><p>\(9x^2 - 12xy + 4y^2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Izračunajte \((a + 2)^3\).</p><p>\(a^3 + 6a^2 + 12a + 8\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Izračunajte \((x + y - 1)^2\).</p><p>\(x^2 + y^2 + 1 + 2xy - 2x - 2y\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte \((3x - 2y)^2\).</p><div class="na-nalogi"><p>\(9x^2 - 12xy + 4y^2\).</p></div></li>
+              <li><p class="korak">Izračunajte \((a + 2)^3\).</p><div class="na-nalogi"><p>\(a^3 + 6a^2 + 12a + 8\).</p></div></li>
+              <li><p class="korak">Izračunajte \((x + y - 1)^2\).</p><div class="na-nalogi"><p>\(x^2 + y^2 + 1 + 2xy - 2x - 2y\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Višja potenca dvočlenika (Pascalov trikotnik)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite koeficient pri \(x^3\) v razvoju \((x + 2)^5\).</p></div>
+              <h4>Naloga 7: Višja potenca dvočlenika (Pascalov trikotnik)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> potenca 4 ali več, ali vprašanje po enem samem členu razvoja.</p><ul class="kljucne"><li>„s Pascalovim trikotnikom“</li><li>\((x + 2)^5\)</li><li>„koeficient pri \(x^3\)“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite koeficient pri \(x^3\) v razvoju \((x + 2)^5\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Napiši \(n\)-to vrstico Pascalovega trikotnika.</p><div class="na-nalogi"><p>\(n = 5\): \(1, 5, 10, 10, 5, 1\).</p></div></li>
               <li><p class="korak">Člen razvoja je koeficient \(\cdot\, a^{n-k} \cdot b^k\) za \(k = 0, 1, \dots, n\).</p><div class="na-nalogi"><p>\(a = x\), \(b = 2\). Člen z \(x^3\) ima \(n - k = 3\), torej \(k = 2\) in koeficient 10.</p></div></li>
               <li><p class="korak">Izračunaj potence (pazi na predznak, če je \(b\) negativen).</p><div class="na-nalogi"><p>\(10 \cdot x^3 \cdot 2^2 = 40x^3\). Koeficient je 40.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Razvijte \((x - 1)^4\).</p><p>\(x^4 - 4x^3 + 6x^2 - 4x + 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kateri je zadnji člen razvoja \((2x - 1)^6\)?</p><p>\((-1)^6 = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Koeficient pri \(x^4\) v \((x + 3)^6\)?</p><p>\(k = 2\), koeficient \(15\): \(15 \cdot 9 = 135\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Razvijte \((x - 1)^4\).</p><div class="na-nalogi"><p>\(x^4 - 4x^3 + 6x^2 - 4x + 1\).</p></div></li>
+              <li><p class="korak">Kateri je zadnji člen razvoja \((2x - 1)^6\)?</p><div class="na-nalogi"><p>\((-1)^6 = 1\).</p></div></li>
+              <li><p class="korak">Koeficient pri \(x^4\) v \((x + 3)^6\)?</p><div class="na-nalogi"><p>\(k = 2\), koeficient \(15\): \(15 \cdot 9 = 135\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -360,34 +380,40 @@
               <li>Za sode \(n\) najprej uporabi razliko kvadratov: \(a^4 - b^4 = (a^2 - b^2)(a^2 + b^2) = (a - b)(a + b)(a^2 + b^2)\); \(x^6 - 1 = (x^3 - 1)(x^3 + 1)\).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Razstavi izraz</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razstavite \(2x^4 - 32\).</p></div>
+              <h4>Naloga 8: Razstavi izraz</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izraz (brez enačaja), ki ga moraš zapisati kot produkt.</p><ul class="kljucne"><li>„razstavite“</li><li>„zapišite kot produkt“</li><li>„faktorizirajte“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razstavite \(2x^4 - 32\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izpostavi skupni faktor. Če je prvi člen negativen, izpostavi tudi minus.</p><div class="na-nalogi"><p>\(2x^4 - 32 = 2(x^4 - 16)\).</p></div></li>
               <li><p class="korak">Preštej člene v oklepaju. Dva člena: razlika kvadratov ali vsota oziroma razlika kubov. Trije: popolni kvadrat ali Vietovo pravilo. Štirje: grupiranje.</p><div class="na-nalogi"><p>Dva člena, \(x^4 - 16 = (x^2)^2 - 4^2\) je razlika kvadratov: \((x^2 - 4)(x^2 + 4)\).</p></div></li>
               <li><p class="korak">Preveri vsak faktor: ali ga lahko razstaviš še naprej?</p><div class="na-nalogi"><p>\(x^2 - 4 = (x - 2)(x + 2)\). \(x^2 + 4\) se ne da razstaviti. Rezultat: \(2(x - 2)(x + 2)(x^2 + 4)\).</p></div></li>
               <li><p class="korak">Kontrola: vstavi preprosto število (npr. \(x = 1\)) v obe obliki.</p><div class="na-nalogi"><p>\(2 - 32 = -30\) in \(2 \cdot (-1) \cdot 3 \cdot 5 = -30\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Razstavite \(x^2 - 5x + 6\).</p><p>Vieta: \(2 \cdot 3 = 6\), \(2 + 3 = 5\): \((x - 2)(x - 3)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Razstavite \(x^3 - 2x^2 - 9x + 18\).</p><p>Grupiranje: \(x^2(x - 2) - 9(x - 2) = (x - 2)(x - 3)(x + 3)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Razstavite \(x^2 - y^2 + 6y - 9\).</p><p>Grupiranje 1 + 3: \(x^2 - (y - 3)^2 = (x - y + 3)(x + y - 3)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Razstavite \(x^2 - 5x + 6\).</p><div class="na-nalogi"><p>Vieta: \(2 \cdot 3 = 6\), \(2 + 3 = 5\): \((x - 2)(x - 3)\).</p></div></li>
+              <li><p class="korak">Razstavite \(x^3 - 2x^2 - 9x + 18\).</p><div class="na-nalogi"><p>Grupiranje: \(x^2(x - 2) - 9(x - 2) = (x - 2)(x - 3)(x + 3)\).</p></div></li>
+              <li><p class="korak">Razstavite \(x^2 - y^2 + 6y - 9\).</p><div class="na-nalogi"><p>Grupiranje 1 + 3: \(x^2 - (y - 3)^2 = (x - y + 3)(x + y - 3)\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Razstavljanje \(a^n \pm b^n\)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razstavite \(x^6 - 64\).</p></div>
+              <h4>Naloga 9: Razstavljanje \(a^n \pm b^n\)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dvočlenik z eksponentom 4, 5, 6 ali več.</p><ul class="kljucne"><li>\(x^5 - 32\)</li><li>\(x^6 - 64\)</li><li>\(a^4 - 81\)</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razstavite \(x^6 - 64\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Oba člena zapiši kot \(n\)-to potenco.</p><div class="na-nalogi"><p>\(64 = 2^6\): \(x^6 - 2^6\).</p></div></li>
               <li><p class="korak">Pri sodem eksponentu najprej uporabi razliko kvadratov.</p><div class="na-nalogi"><p>\((x^3)^2 - 8^2 = (x^3 - 8)(x^3 + 8)\).</p></div></li>
               <li><p class="korak">Nastale faktorje razstavi s formulami za kube (ali za \(a^n \pm b^n\); \(+\) samo pri lihem \(n\)).</p><div class="na-nalogi"><p>\(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\), \(x^3 + 8 = (x + 2)(x^2 - 2x + 4)\). Skupaj \((x - 2)(x + 2)(x^2 + 2x + 4)(x^2 - 2x + 4)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Razstavite \(x^5 - 32\).</p><p>\((x - 2)(x^4 + 2x^3 + 4x^2 + 8x + 16)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Razstavite \(a^4 - 81\).</p><p>\((a^2 - 9)(a^2 + 9) = (a - 3)(a + 3)(a^2 + 9)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ali lahko razstavimo \(x^4 + 16\) z realnimi linearnimi faktorji?</p><p>Ne, vsota sodih potenc nima realnih ničel.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Razstavite \(x^5 - 32\).</p><div class="na-nalogi"><p>\((x - 2)(x^4 + 2x^3 + 4x^2 + 8x + 16)\).</p></div></li>
+              <li><p class="korak">Razstavite \(a^4 - 81\).</p><div class="na-nalogi"><p>\((a^2 - 9)(a^2 + 9) = (a - 3)(a + 3)(a^2 + 9)\).</p></div></li>
+              <li><p class="korak">Ali lahko razstavimo \(x^4 + 16\) z realnimi linearnimi faktorji?</p><div class="na-nalogi"><p>Ne, vsota sodih potenc nima realnih ničel.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -410,20 +436,23 @@
             <p>Za \(a = 1\): \(x^2 + px + q = 0\) ima \(x_1 + x_2 = -p\), \(x_1 x_2 = q\). Zato enačbo z znanima rešitvama zapišemo kot \(x^2 - (x_1 + x_2)x + x_1 x_2 = 0\).</p>
             <p>Uporabni izrazi: \(x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2\) in \(\dfrac{1}{x_1} + \dfrac{1}{x_2} = \dfrac{x_1 + x_2}{x_1 x_2}\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Uporaba Vietovih pravil</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Brez reševanja enačbe \(x^2 - 5x + 3 = 0\) izračunajte \(x_1^2 + x_2^2\) in \(\dfrac{1}{x_1} + \dfrac{1}{x_2}\).</p></div>
+              <h4>Naloga 10: Uporaba Vietovih pravil</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „brez reševanja“, izraz v \(x_1\) in \(x_2\), ali iskanje enačbe z danima rešitvama.</p><ul class="kljucne"><li>„brez reševanja enačbe“</li><li>„zapišite enačbo z rešitvama“</li><li>„ena rešitev je … poiščite drugo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Brez reševanja enačbe \(x^2 - 5x + 3 = 0\) izračunajte \(x_1^2 + x_2^2\) in \(\dfrac{1}{x_1} + \dfrac{1}{x_2}\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši vsoto in produkt rešitev.</p><div class="na-nalogi"><p>\(x_1 + x_2 = 5\), \(x_1 x_2 = 3\).</p></div></li>
               <li><p class="korak">Iskani izraz preoblikuj tako, da vsebuje le vsoto in produkt.</p><div class="na-nalogi"><p>\(x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2\); \(\frac{1}{x_1} + \frac{1}{x_2} = \frac{x_1 + x_2}{x_1 x_2}\).</p></div></li>
               <li><p class="korak">Vstavi.</p><div class="na-nalogi"><p>\(25 - 6 = 19\); \(\frac{5}{3}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zapišite kvadratno enačbo z rešitvama \(2\) in \(-5\).</p><p>\(x^2 - (-3)x + (-10) = 0\): \(x^2 + 3x - 10 = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Ena rešitev \(x^2 + px + 12 = 0\) je 3. Določite drugo in \(p\).</p><p>\(x_2 = \frac{12}{3} = 4\), \(p = -(3 + 4) = -7\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Za kateri \(k\) je ena rešitev \(x^2 - kx + 8 = 0\) dvakrat večja od druge?</p><p>\(t \cdot 2t = 8\), \(t = \pm 2\); \(k = 3t = \pm 6\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite kvadratno enačbo z rešitvama \(2\) in \(-5\).</p><div class="na-nalogi"><p>\(x^2 - (-3)x + (-10) = 0\): \(x^2 + 3x - 10 = 0\).</p></div></li>
+              <li><p class="korak">Ena rešitev \(x^2 + px + 12 = 0\) je 3. Določite drugo in \(p\).</p><div class="na-nalogi"><p>\(x_2 = \frac{12}{3} = 4\), \(p = -(3 + 4) = -7\).</p></div></li>
+              <li><p class="korak">Za kateri \(k\) je ena rešitev \(x^2 - kx + 8 = 0\) dvakrat večja od druge?</p><div class="na-nalogi"><p>\(t \cdot 2t = 8\), \(t = \pm 2\); \(k = 3t = \pm 6\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -458,65 +487,44 @@
               <li>Dvojni ulomek: števec in imenovalec posebej zapiši kot en ulomek, nato deli.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Okrajšaj algebrski ulomek</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Okrajšajte \(\dfrac{x^3 - 9x}{x^2 - x - 6}\) in zapišite pogoje.</p></div>
+              <h4>Naloga 11: Okrajšaj algebrski ulomek</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> en sam ulomek z izrazi.</p><ul class="kljucne"><li>„okrajšajte“</li><li>„poenostavite ulomek“</li><li>„zapišite pogoje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Razstavi števec in imenovalec (<a href="#tip-8">Tip 8</a>).</p><div class="na-nalogi"><p>Števec \(x(x - 3)(x + 3)\), imenovalec \((x - 3)(x + 2)\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Okrajšajte \(\dfrac{x^3 - 9x}{x^2 - x - 6}\) in zapišite pogoje.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Razstavi števec in imenovalec (<a href="#tip-8">Naloga 8</a>).</p><div class="na-nalogi"><p>Števec \(x(x - 3)(x + 3)\), imenovalec \((x - 3)(x + 2)\).</p></div></li>
               <li><p class="korak">Iz razcepa imenovalca zapiši pogoje.</p><div class="na-nalogi"><p>\(x \ne 3\), \(x \ne -2\).</p></div></li>
               <li><p class="korak">Okrajšaj enake faktorje. Pozor: \(a - b = -(b - a)\).</p><div class="na-nalogi"><p>\(\dfrac{x(x + 3)}{x + 2}\), \(x \ne 3, -2\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Okrajšajte \(\dfrac{2 - x}{x^2 - 4}\).</p><p>\(\dfrac{-(x - 2)}{(x - 2)(x + 2)} = -\dfrac{1}{x + 2}\), \(x \ne \pm 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Okrajšajte \(\dfrac{x^2 + 2x + 1}{x^2 - 1}\).</p><p>\(\dfrac{x + 1}{x - 1}\), \(x \ne \pm 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Okrajšajte \(\dfrac{6a^2b}{9ab^3}\).</p><p>\(\dfrac{2a}{3b^2}\), \(a, b \ne 0\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Okrajšajte \(\dfrac{2 - x}{x^2 - 4}\).</p><div class="na-nalogi"><p>\(\dfrac{-(x - 2)}{(x - 2)(x + 2)} = -\dfrac{1}{x + 2}\), \(x \ne \pm 2\).</p></div></li>
+              <li><p class="korak">Okrajšajte \(\dfrac{x^2 + 2x + 1}{x^2 - 1}\).</p><div class="na-nalogi"><p>\(\dfrac{x + 1}{x - 1}\), \(x \ne \pm 1\).</p></div></li>
+              <li><p class="korak">Okrajšajte \(\dfrac{6a^2b}{9ab^3}\).</p><div class="na-nalogi"><p>\(\dfrac{2a}{3b^2}\), \(a, b \ne 0\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Seštej, odštej, zmnoži ali deli algebrske ulomke</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\dfrac{2}{x - 1} - \dfrac{x + 3}{x^2 - 1}\).</p></div>
+              <h4>Naloga 12: Seštej, odštej, zmnoži ali deli algebrske ulomke</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> več ulomkov z izrazi in računske operacije med njimi.</p><ul class="kljucne"><li>„izračunajte in poenostavite“</li><li>„zapišite z enim ulomkom“</li><li>dvojni ulomek</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\dfrac{2}{x - 1} - \dfrac{x + 3}{x^2 - 1}\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Razstavi vse števce in imenovalce.</p><div class="na-nalogi"><p>\(x^2 - 1 = (x - 1)(x + 1)\).</p></div></li>
               <li><p class="korak">Pri seštevanju poišči skupni imenovalec, razširi in seštej števce. Pri množenju krajšaj navzkriž.</p><div class="na-nalogi"><p>Skupni imenovalec \((x - 1)(x + 1)\): \(\dfrac{2(x + 1) - (x + 3)}{(x - 1)(x + 1)}\).</p></div></li>
               <li><p class="korak">Uredi števec.</p><div class="na-nalogi"><p>\(2x + 2 - x - 3 = x - 1\).</p></div></li>
               <li><p class="korak">Rezultat razstavi in okrajšaj do konca. Pogoje zapiši iz vseh imenovalcev.</p><div class="na-nalogi"><p>\(\dfrac{x - 1}{(x - 1)(x + 1)} = \dfrac{1}{x + 1}\), \(x \ne \pm 1\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Izračunajte \(\dfrac{x}{x + 2} \cdot \dfrac{x^2 - 4}{x^2}\).</p><p>\(\dfrac{x - 2}{x}\), \(x \ne 0, -2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Izračunajte \(\dfrac{1}{a} + \dfrac{1}{b}\).</p><p>\(\dfrac{a + b}{ab}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Izračunajte \(\dfrac{x^2 - 9}{x} : \dfrac{x + 3}{x^2}\).</p><p>\(\dfrac{(x - 3)(x + 3)}{x} \cdot \dfrac{x^2}{x + 3} = x(x - 3)\), \(x \ne 0, -3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte \(\dfrac{x}{x + 2} \cdot \dfrac{x^2 - 4}{x^2}\).</p><div class="na-nalogi"><p>\(\dfrac{x - 2}{x}\), \(x \ne 0, -2\).</p></div></li>
+              <li><p class="korak">Izračunajte \(\dfrac{1}{a} + \dfrac{1}{b}\).</p><div class="na-nalogi"><p>\(\dfrac{a + b}{ab}\).</p></div></li>
+              <li><p class="korak">Izračunajte \(\dfrac{x^2 - 9}{x} : \dfrac{x + 3}{x^2}\).</p><div class="na-nalogi"><p>\(\dfrac{(x - 3)(x + 3)}{x} \cdot \dfrac{x^2}{x + 3} = x(x - 3)\), \(x \ne 0, -3\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„poenostavite“ + potence z naravnimi eksponenti</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>negativni eksponenti, „brez negativnih eksponentov“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„v obliki \(a \cdot 10^n\)“, zelo velika/majhna števila</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„poenostavite“, „zmnožite“ (brez enačaja)</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„izračunajte vrednost izraza za …“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>\((\dots)^2\), \((\dots)^3\)</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„Pascalov trikotnik“, „koeficient pri \(x^k\)“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>„razstavite“, „zapišite kot produkt“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>Razstavljanje \(a^n \pm b^n\)</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„brez reševanja enačbe“, \(x_1 + x_2\), \(x_1 x_2\)</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„okrajšajte ulomek“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>računanje z več algebrskimi ulomki</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -554,6 +562,19 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_matematika/snov/stevila_deljivost/stevila_deljivost_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Naravna in cela števila, deljivost</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_matematika/snov/ulomki_odstotki/ulomki_odstotki_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Ulomki, razmerja in odstotki</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

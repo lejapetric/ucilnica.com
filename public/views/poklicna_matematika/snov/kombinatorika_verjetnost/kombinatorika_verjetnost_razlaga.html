@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>10</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>10</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~50 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>50 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -56,7 +56,6 @@
             <li><a href="#sklop-8"><span class="kazalo-st">8</span> Računanje z dogodki</a></li>
             <li><a href="#sklop-9"><span class="kazalo-st">9</span> Subjektivna, empirična in matematična verjetnost</a></li>
             <li><a href="#sklop-10"><span class="kazalo-st">10</span> Verjetnost nasprotnih dogodkov in vsote dogodkov</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -115,21 +114,24 @@
 <figcaption>Kombinatorično drevo: 2 majici in 3 hlače dajo \(2 \cdot 3 = 6\) oblačil. Vsaka pot od korena do lista je en izid.</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Osnovni izrek kombinatorike</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V restavraciji imajo 3 predjedi, 4 glavne jedi in 2 sladici. Koliko različnih kosil (predjed, glavna jed, sladica) lahko sestavimo?</p></div>
+              <h4>Naloga 1: Osnovni izrek kombinatorike</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izbira poteka v zaporednih neodvisnih korakih.</p><ul class="kljucne"><li>„koliko različnih“ z več koraki</li><li>„koliko števil s števkami“</li><li>„narišite drevo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V restavraciji imajo 3 predjedi, 4 glavne jedi in 2 sladici. Koliko različnih kosil (predjed, glavna jed, sladica) lahko sestavimo?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izbiro razdeli na zaporedne korake.</p><div class="na-nalogi"><p>Predjed, glavna jed, sladica.</p></div></li>
               <li><p class="korak">Za vsak korak preštej možnosti (upoštevaj omejitve, najprej najbolj omejen korak).</p><div class="na-nalogi"><p>3, 4, 2.</p></div></li>
               <li><p class="korak">Zmnoži.</p><div class="na-nalogi"><p>\(3 \cdot 4 \cdot 2\).</p></div></li>
               <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>24 kosil.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Koliko je trimestnih števil s samimi lihimi števkami?</p><p>\(5^3 = 125\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko je trimestnih števil z različnimi števkami?</p><p>Prva ni 0: \(9 \cdot 9 \cdot 8 = 648\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Iz A v B vodijo 3 ceste, iz B v C 4. Koliko je poti iz A v C čez B?</p><p>\(3 \cdot 4 = 12\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koliko je trimestnih števil s samimi lihimi števkami?</p><div class="na-nalogi"><p>\(5^3 = 125\).</p></div></li>
+              <li><p class="korak">Koliko je trimestnih števil z različnimi števkami?</p><div class="na-nalogi"><p>Prva ni 0: \(9 \cdot 9 \cdot 8 = 648\).</p></div></li>
+              <li><p class="korak">Iz A v B vodijo 3 ceste, iz B v C 4. Koliko je poti iz A v C čez B?</p><div class="na-nalogi"><p>\(3 \cdot 4 = 12\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -147,21 +149,24 @@
             <p>Če se možnosti razdelijo na primere, ki se ne prekrivajo, je vseh možnosti toliko, kolikor je <strong>vsota</strong> možnosti v posameznih primerih: \(|A \cup B| = |A| + |B|\) za disjunktni množici.</p>
             <p>Če se primera prekrivata, presek štejemo dvakrat, zato ga odštejemo: \(|A \cup B| = |A| + |B| - |A \cap B|\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Pravilo vsote</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko je naravnih števil, manjših od 1000, ki imajo same različne števke?</p></div>
+              <h4>Naloga 2: Pravilo vsote</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „ali“, „največ“, „vsaj“, različne dolžine ali primeri.</p><ul class="kljucne"><li>„enomestna, dvomestna ali trimestna“</li><li>„deljiva z 2 ali s 5“</li><li>„vsaj“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko je naravnih števil, manjših od 1000, ki imajo same različne števke?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Razdeli na primere, ki se ne prekrivajo.</p><div class="na-nalogi"><p>Enomestna, dvomestna, trimestna.</p></div></li>
               <li><p class="korak">Vsak primer preštej s pravilom produkta.</p><div class="na-nalogi"><p>\(9\); \(9 \cdot 9 = 81\); \(9 \cdot 9 \cdot 8 = 648\).</p></div></li>
               <li><p class="korak">Seštej (pri prekrivanju odštej presek).</p><div class="na-nalogi"><p>\(9 + 81 + 648\).</p></div></li>
               <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>738 števil.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> V razredu je 12 fantov in 15 deklet. Na koliko načinov izberemo enega predstavnika?</p><p>\(12 + 15 = 27\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko dvomestnih števil je deljivih z 2 ali s 5?</p><p>\(45 + 18 - 9 = 54\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Koliko štirimestnih kod (števke 0 do 9) se začne z 1 ali konča z 9?</p><p>\(1000 + 1000 - 100 = 1900\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">V razredu je 12 fantov in 15 deklet. Na koliko načinov izberemo enega predstavnika?</p><div class="na-nalogi"><p>\(12 + 15 = 27\).</p></div></li>
+              <li><p class="korak">Koliko dvomestnih števil je deljivih z 2 ali s 5?</p><div class="na-nalogi"><p>\(45 + 18 - 9 = 54\).</p></div></li>
+              <li><p class="korak">Koliko štirimestnih kod (števke 0 do 9) se začne z 1 ali konča z 9?</p><div class="na-nalogi"><p>\(1000 + 1000 - 100 = 1900\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -183,21 +188,24 @@
               <li>Razvrstitev okoli okrogle mize: \((n - 1)!\), ker zasuk ne da nove razvrstitve.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Permutacije brez ponavljanja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na koliko načinov se lahko 5 oseb postavi v vrsto? Na koliko načinov, če morata Ana in Bor stati skupaj?</p></div>
+              <h4>Naloga 3: Permutacije brez ponavljanja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> razvrščamo vse različne elemente, vrstni red je pomemben.</p><ul class="kljucne"><li>„na koliko načinov se postavijo v vrsto“</li><li>„razporedimo“</li><li>„okoli okrogle mize“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na koliko načinov se lahko 5 oseb postavi v vrsto? Na koliko načinov, če morata Ana in Bor stati skupaj?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preveri, da razvrščamo vse elemente in so različni.</p><div class="na-nalogi"><p>5 različnih oseb, vse v vrsto.</p></div></li>
               <li><p class="korak">Uporabi \(n!\).</p><div class="na-nalogi"><p>\(5! = 120\).</p></div></li>
               <li><p class="korak">Pri pogoju „skupaj“ naredi blok in razvrsti bloke.</p><div class="na-nalogi"><p>Ana in Bor kot en blok: \(4! = 24\) razvrstitev.</p></div></li>
               <li><p class="korak">Pomnoži z razvrstitvami znotraj bloka.</p><div class="na-nalogi"><p>\(24 \cdot 2! = 48\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> 6 oseb za okroglo mizo</p><p>\((6 - 1)! = 120\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko sodih števil sestavimo iz števk 1, 2, 3, 4 (vsaka enkrat)?</p><p>Zadnja 2 ali 4: \(2 \cdot 3! = 12\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\frac{10!}{8!}\)</p><p>\(10 \cdot 9 = 90\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">6 oseb za okroglo mizo</p><div class="na-nalogi"><p>\((6 - 1)! = 120\).</p></div></li>
+              <li><p class="korak">Koliko sodih števil sestavimo iz števk 1, 2, 3, 4 (vsaka enkrat)?</p><div class="na-nalogi"><p>Zadnja 2 ali 4: \(2 \cdot 3! = 12\).</p></div></li>
+              <li><p class="korak">\(\frac{10!}{8!}\)</p><div class="na-nalogi"><p>\(10 \cdot 9 = 90\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -224,21 +232,24 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Variacije brez ponavljanja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tekmi nastopa 10 tekmovalcev. Na koliko načinov lahko podelimo zlato, srebrno in bronasto medaljo?</p></div>
+              <h4>Naloga 4: Variacije brez ponavljanja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izberemo nekaj različnih elementov in jih razvrstimo (vloge, mesta).</p><ul class="kljucne"><li>„prvo, drugo, tretje mesto“</li><li>„predsednik, tajnik, blagajnik“</li><li>„števila z različnimi števkami“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tekmi nastopa 10 tekmovalcev. Na koliko načinov lahko podelimo zlato, srebrno in bronasto medaljo?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preveri: vrstni red pomemben, brez ponavljanja.</p><div class="na-nalogi"><p>Zlato in srebro sta različni vlogi, ena oseba dobi eno medaljo.</p></div></li>
               <li><p class="korak">Določi \(n\) in \(r\).</p><div class="na-nalogi"><p>\(n = 10\), \(r = 3\).</p></div></li>
               <li><p class="korak">Uporabi \(V_n^r = n(n - 1) \cdots\) (\(r\) faktorjev).</p><div class="na-nalogi"><p>\(10 \cdot 9 \cdot 8\).</p></div></li>
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>720.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Predsednik, tajnik in blagajnik izmed 15 članov</p><p>\(15 \cdot 14 \cdot 13 = 2730\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Trimestna števila z različnimi števkami iz \(\{1, \ldots, 7\}\)</p><p>\(7 \cdot 6 \cdot 5 = 210\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Štirimestna koda brez ponavljanja števk</p><p>\(10 \cdot 9 \cdot 8 \cdot 7 = 5040\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Predsednik, tajnik in blagajnik izmed 15 članov</p><div class="na-nalogi"><p>\(15 \cdot 14 \cdot 13 = 2730\).</p></div></li>
+              <li><p class="korak">Trimestna števila z različnimi števkami iz \(\{1, \ldots, 7\}\)</p><div class="na-nalogi"><p>\(7 \cdot 6 \cdot 5 = 210\).</p></div></li>
+              <li><p class="korak">Štirimestna koda brez ponavljanja števk</p><div class="na-nalogi"><p>\(10 \cdot 9 \cdot 8 \cdot 7 = 5040\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -256,21 +267,24 @@
             <p>Če na vsako od \(r\) mest lahko postavimo katerega koli od \(n\) elementov (tudi večkrat), je možnosti</p>
             <p>\[\overline{V}_n^r = n^r.\]</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Variacije s ponavljanjem</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko je štirimestnih PIN kod, sestavljenih iz števk od 0 do 9?</p></div>
+              <h4>Naloga 5: Variacije s ponavljanjem</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> vrstni red je pomemben, elementi se smejo ponavljati.</p><ul class="kljucne"><li>„koda“, „geslo“</li><li>„napoved izidov“</li><li>„koliko podmnožic“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko je štirimestnih PIN kod, sestavljenih iz števk od 0 do 9?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preveri: vrstni red pomemben, ponavljanje dovoljeno.</p><div class="na-nalogi"><p>Koda 1123 je dovoljena in različna od 3211.</p></div></li>
               <li><p class="korak">Določi \(n\) (možnosti na mesto) in \(r\) (število mest).</p><div class="na-nalogi"><p>\(n = 10\), \(r = 4\).</p></div></li>
               <li><p class="korak">Uporabi \(n^r\).</p><div class="na-nalogi"><p>\(10^4\).</p></div></li>
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>10 000 kod.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Napoved 13 tekem z izidi 1, X, 2</p><p>\(3^{13} = 1\,594\,323\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Morsejevi znaki (pika, črta) dolžine 1 do 4</p><p>\(2 + 4 + 8 + 16 = 30\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Število podmnožic 5-elementne množice</p><p>\(2^5 = 32\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Napoved 13 tekem z izidi 1, X, 2</p><div class="na-nalogi"><p>\(3^{13} = 1\,594\,323\).</p></div></li>
+              <li><p class="korak">Morsejevi znaki (pika, črta) dolžine 1 do 4</p><div class="na-nalogi"><p>\(2 + 4 + 8 + 16 = 30\).</p></div></li>
+              <li><p class="korak">Število podmnožic 5-elementne množice</p><div class="na-nalogi"><p>\(2^5 = 32\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -289,22 +303,25 @@
             <p>\[C_n^r = \frac{V_n^r}{r!} = \binom{n}{r} = \frac{n!}{r!\,(n - r)!}.\]</p>
             <p>Število \(\binom{n}{r}\) imenujemo <strong>binomski simbol</strong> (beri „\(n\) nad \(r\)“). Velja \(\binom{n}{r} = \binom{n}{n - r}\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Kombinacije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Iz razreda s 25 dijaki izberemo 3 za tekmovanje. Na koliko načinov?</p></div>
+              <h4>Naloga 6: Kombinacije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izberemo skupino, vloge niso različne.</p><ul class="kljucne"><li>„izberemo“, „komisija“, „ekipa“</li><li>„loto“</li><li>„rokovanje“, „diagonale“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Iz razreda s 25 dijaki izberemo 3 za tekmovanje. Na koliko načinov?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preveri: vrstni red ni pomemben, brez ponavljanja.</p><div class="na-nalogi"><p>Ekipa {Ana, Bor, Cene} je ista ne glede na vrstni red.</p></div></li>
               <li><p class="korak">Določi \(n\) in \(r\).</p><div class="na-nalogi"><p>\(n = 25\), \(r = 3\).</p></div></li>
               <li><p class="korak">Uporabi \(\binom{n}{r}\).</p><div class="na-nalogi"><p>\(\binom{25}{3} = \frac{25 \cdot 24 \cdot 23}{3 \cdot 2 \cdot 1}\).</p></div></li>
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>2300.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Loto: 7 številk izmed 39</p><p>\(\binom{39}{7} = 15\,380\,937\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Komisija iz 2 moških (izmed 6) in 3 žensk (izmed 5)</p><p>\(\binom{6}{2}\binom{5}{3} = 15 \cdot 10 = 150\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Število diagonal desetkotnika</p><p>\(\binom{10}{2} - 10 = 35\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> 8 oseb se rokuje vsak z vsakim</p><p>\(\binom{8}{2} = 28\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Loto: 7 številk izmed 39</p><div class="na-nalogi"><p>\(\binom{39}{7} = 15\,380\,937\).</p></div></li>
+              <li><p class="korak">Komisija iz 2 moških (izmed 6) in 3 žensk (izmed 5)</p><div class="na-nalogi"><p>\(\binom{6}{2}\binom{5}{3} = 15 \cdot 10 = 150\).</p></div></li>
+              <li><p class="korak">Število diagonal desetkotnika</p><div class="na-nalogi"><p>\(\binom{10}{2} - 10 = 35\).</p></div></li>
+              <li><p class="korak">8 oseb se rokuje vsak z vsakim</p><div class="na-nalogi"><p>\(\binom{8}{2} = 28\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -325,21 +342,24 @@
               <li><strong>Dogodek</strong> je podmnožica vzorčnega prostora. \(G\) je gotov dogodek, \(\emptyset\) nemogoč. Poskus z \(n\) izidi ima \(2^n\) dogodkov.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Vzorčni prostor in dogodki</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hkrati vržemo kovanec in kocko. Zapišite vzorčni prostor, število izidov in dogodek \(A\): pade grb in sodo število.</p></div>
+              <h4>Naloga 7: Vzorčni prostor in dogodki</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po vseh možnih izidih ali po izidih, ki ustrezajo dogodku.</p><ul class="kljucne"><li>„zapišite vzorčni prostor“</li><li>„koliko je izidov“</li><li>„zapišite dogodek“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hkrati vržemo kovanec in kocko. Zapišite vzorčni prostor, število izidov in dogodek \(A\): pade grb in sodo število.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši izide posameznih delov poskusa.</p><div class="na-nalogi"><p>Kovanec: G, C. Kocka: 1 do 6.</p></div></li>
               <li><p class="korak">Sestavi vzorčni prostor (pari, osnovni izrek za število).</p><div class="na-nalogi"><p>\(G = \{(G, 1), \ldots, (G, 6), (C, 1), \ldots, (C, 6)\}\), \(2 \cdot 6 = 12\) izidov.</p></div></li>
               <li><p class="korak">Izberi izide, ki ustrezajo dogodku.</p><div class="na-nalogi"><p>\(A = \{(G, 2), (G, 4), (G, 6)\}\).</p></div></li>
               <li><p class="korak">Preštej.</p><div class="na-nalogi"><p>\(|A| = 3\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Met dveh kock: izidi in dogodek „vsota je 7“</p><p>36 izidov; \((1, 6), (2, 5), \ldots, (6, 1)\): 6 izidov.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Met treh kovancev, „vsaj dva grba“</p><p>8 izidov; GGG, GGC, GCG, CGG: 4 izidi.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Koliko dogodkov ima poskus s 4 izidi?</p><p>\(2^4 = 16\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Met dveh kock: izidi in dogodek „vsota je 7“</p><div class="na-nalogi"><p>36 izidov; \((1, 6), (2, 5), \ldots, (6, 1)\): 6 izidov.</p></div></li>
+              <li><p class="korak">Met treh kovancev, „vsaj dva grba“</p><div class="na-nalogi"><p>8 izidov; GGG, GGC, GCG, CGG: 4 izidi.</p></div></li>
+              <li><p class="korak">Koliko dogodkov ima poskus s 4 izidi?</p><div class="na-nalogi"><p>\(2^4 = 16\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -379,21 +399,24 @@
 <figcaption>Met kocke: \(A\) = pade sodo število \(\{2, 4, 6\}\), \(B\) = pade več kot 3 \(\{4, 5, 6\}\). Presek \(AB = \{4, 6\}\), vsota \(A + B = \{2, 4, 5, 6\}\).</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Računanje z dogodki</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo kocko. \(A\): pade sodo število, \(B\): pade več kot 3. Zapišite \(A + B\), \(AB\), \(A'\) in \(A - B\). Ali sta \(A\) in \(B\) nezdružljiva?</p></div>
+              <h4>Naloga 8: Računanje z dogodki</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dogodke povezujejo besede „in“, „ali“, „ne“.</p><ul class="kljucne"><li>„zapišite dogodek \(A + B\)“</li><li>„nezdružljiva“</li><li>„nasprotni dogodek“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo kocko. \(A\): pade sodo število, \(B\): pade več kot 3. Zapišite \(A + B\), \(AB\), \(A'\) in \(A - B\). Ali sta \(A\) in \(B\) nezdružljiva?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši dogodka kot množici izidov.</p><div class="na-nalogi"><p>\(A = \{2, 4, 6\}\), \(B = \{4, 5, 6\}\).</p></div></li>
               <li><p class="korak">Vsota je unija, produkt presek.</p><div class="na-nalogi"><p>\(A + B = \{2, 4, 5, 6\}\), \(AB = \{4, 6\}\).</p></div></li>
               <li><p class="korak">Nasprotni in razlika.</p><div class="na-nalogi"><p>\(A' = \{1, 3, 5\}\), \(A - B = \{2\}\).</p></div></li>
               <li><p class="korak">Preveri nezdružljivost (\(AB = \emptyset\)?).</p><div class="na-nalogi"><p>\(AB \ne \emptyset\): nista nezdružljiva.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(C\): pade 1. Sta \(A\) in \(C\) nezdružljiva?</p><p>Da, \(AC = \emptyset\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \((A + B)'\)</p><p>\(A'B' = \{1, 3\}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(A + A'\)</p><p>Gotov dogodek \(G\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(C\): pade 1. Sta \(A\) in \(C\) nezdružljiva?</p><div class="na-nalogi"><p>Da, \(AC = \emptyset\).</p></div></li>
+              <li><p class="korak">\((A + B)'\)</p><div class="na-nalogi"><p>\(A'B' = \{1, 3\}\).</p></div></li>
+              <li><p class="korak">\(A + A'\)</p><div class="na-nalogi"><p>Gotov dogodek \(G\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -415,21 +438,24 @@
             </ul>
             <p>Pri velikem številu ponovitev se relativna frekvenca ustali okoli matematične verjetnosti. Vedno velja \(0 \le P(A) \le 1\), \(P(G) = 1\), \(P(\emptyset) = 0\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Matematična verjetnost</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo dve kocki. Kolikšna je verjetnost, da je vsota pik 8?</p></div>
+              <h4>Naloga 9: Matematična verjetnost</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enako verjetni izidi, ki jih lahko preštejemo.</p><ul class="kljucne"><li>„kolikšna je verjetnost“</li><li>„naključno izvlečemo“</li><li>„relativna frekvenca“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo dve kocki. Kolikšna je verjetnost, da je vsota pik 8?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preštej vse izide.</p><div class="na-nalogi"><p>\(6 \cdot 6 = 36\).</p></div></li>
               <li><p class="korak">Preštej ugodne izide.</p><div class="na-nalogi"><p>\((2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\): 5.</p></div></li>
               <li><p class="korak">Deli.</p><div class="na-nalogi"><p>\(P = \frac{5}{36}\).</p></div></li>
               <li><p class="korak">Preveri, da je med 0 in 1, in po potrebi zaokroži.</p><div class="na-nalogi"><p>\(\approx 0{,}139\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Iz škatle s 5 rdečimi in 3 modrimi izvlečemo 2. Obe rdeči?</p><p>\(\frac{\binom{5}{2}}{\binom{8}{2}} = \frac{10}{28} = \frac{5}{14}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kartica s številko 1 do 20, deljivo s 3</p><p>\(\frac{6}{20} = \frac{3}{10}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Žebljiček je v 200 metih 130-krat padel na glavo.</p><p>Empirična verjetnost \(\frac{130}{200} = 0{,}65\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Iz škatle s 5 rdečimi in 3 modrimi izvlečemo 2. Obe rdeči?</p><div class="na-nalogi"><p>\(\frac{\binom{5}{2}}{\binom{8}{2}} = \frac{10}{28} = \frac{5}{14}\).</p></div></li>
+              <li><p class="korak">Kartica s številko 1 do 20, deljivo s 3</p><div class="na-nalogi"><p>\(\frac{6}{20} = \frac{3}{10}\).</p></div></li>
+              <li><p class="korak">Žebljiček je v 200 metih 130-krat padel na glavo.</p><div class="na-nalogi"><p>Empirična verjetnost \(\frac{130}{200} = 0{,}65\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -447,50 +473,28 @@
             <p>\[P(A') = 1 - P(A), \qquad P(A + B) = P(A) + P(B) - P(AB).\]</p>
             <p>Pri nezdružljivih dogodkih je \(P(AB) = 0\), zato \(P(A + B) = P(A) + P(B)\). Nasprotni dogodek je najkrajša pot pri nalogah z besedo „vsaj“: \(P(\text{vsaj eden}) = 1 - P(\text{nobeden})\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Nasprotni dogodek in vsota dogodkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo tri kovance. Kolikšna je verjetnost, da pade vsaj en grb?</p></div>
+              <h4>Naloga 10: Nasprotni dogodek in vsota dogodkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „vsaj“, „največ“, „ali“.</p><ul class="kljucne"><li>„vsaj eden“</li><li>„A ali B“</li><li>„ni nobenega“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo tri kovance. Kolikšna je verjetnost, da pade vsaj en grb?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi, ali je nasprotni dogodek preprostejši.</p><div class="na-nalogi"><p>Nasprotno: ne pade noben grb (CCC).</p></div></li>
               <li><p class="korak">Izračunaj verjetnost nasprotnega dogodka.</p><div class="na-nalogi"><p>\(P(CCC) = \frac{1}{8}\).</p></div></li>
               <li><p class="korak">Odštej od 1.</p><div class="na-nalogi"><p>\(1 - \frac{1}{8}\).</p></div></li>
               <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>\(\frac{7}{8}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(P(A) = 0{,}5\), \(P(B) = 0{,}4\), \(P(AB) = 0{,}2\). \(P(A + B)\)?</p><p>\(0{,}7\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kartica 1 do 30, deljivo z 2 ali s 3</p><p>\(\frac{15 + 10 - 5}{30} = \frac{2}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Med 4 osebami sta vsaj dve rojeni na isti dan v tednu</p><p>\(1 - \frac{7 \cdot 6 \cdot 5 \cdot 4}{7^4} = 1 - \frac{840}{2401} \approx 0{,}65\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(P(A) = 0{,}5\), \(P(B) = 0{,}4\), \(P(AB) = 0{,}2\). \(P(A + B)\)?</p><div class="na-nalogi"><p>\(0{,}7\).</p></div></li>
+              <li><p class="korak">Kartica 1 do 30, deljivo z 2 ali s 3</p><div class="na-nalogi"><p>\(\frac{15 + 10 - 5}{30} = \frac{2}{3}\).</p></div></li>
+              <li><p class="korak">Med 4 osebami sta vsaj dve rojeni na isti dan v tednu</p><div class="na-nalogi"><p>\(1 - \frac{7 \cdot 6 \cdot 5 \cdot 4}{7^4} = 1 - \frac{840}{2401} \approx 0{,}65\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>izbira v zaporednih korakih, „drevo“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„ali“, različni primeri, „deljivo z 2 ali 5“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>vsi različni elementi v vrsto, „okrogla miza“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„prvo, drugo, tretje mesto“, različne vloge</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„koda“, „geslo“, ponavljanje dovoljeno</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„izberemo ekipo“, „komisija“, „loto“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„zapišite vzorčni prostor“, „koliko izidov“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>„zapišite dogodek \(A + B\)“, „nezdružljiva“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„kolikšna je verjetnost“, preštevanje izidov</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„vsaj eden“, „A ali B“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -528,6 +532,15 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_matematika/snov/odvod_pm/odvod_pm_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Diferencialni račun</strong></span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

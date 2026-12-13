@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Vrste dejanj</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Kraj dejanja</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -80,14 +79,15 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Opredeli dejanje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Oseba vzame torbico s police in, ko jo varnostnik ustavi, ga odrine in steče. Katero dejanje?</p></div>
+              <h4>Naloga 1: Opredeli dejanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »opredeli«.</p><ul class="kljucne"><li>„roparska tatvina“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Oseba vzame torbico s police in, ko jo varnostnik ustavi, ga odrine in steče. Katero dejanje?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Najprej.</p><div class="na-nalogi"><p>Tatvina.</p></div></li>
               <li><p class="korak">Nato.</p><div class="na-nalogi"><p>Sila, da obdrži stvar.</p></div></li>
               <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>Roparska tatvina.</p></div></li>
@@ -107,14 +107,15 @@
             <h3>Razlaga</h3>
             <p>1. oceni varnost, pomagaj poškodovanim (112), 2. obvesti policijo (113) in nadzornika, 3. <strong>zavaruj kraj</strong>: nikogar ne spuščaj, nič ne premikaj, označi sledi, 4. zapiši priče, opis storilca (spol, starost, višina, oblačila, posebnosti, smer bega, vozilo), 5. ob prihodu policije predaj podatke in zapiši poročilo.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Opis storilca</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako zapišeš opis storilca, ki je pobegnil?</p></div>
+              <h4>Naloga 2: Opis storilca</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »opis osebe«.</p><ul class="kljucne"><li>„opis“</li><li>„storilec“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako zapišeš opis storilca, ki je pobegnil?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Od splošnega.</p><div class="na-nalogi"><p>Spol, starost, višina, postava.</p></div></li>
               <li><p class="korak">K posebnemu.</p><div class="na-nalogi"><p>Oblačila, lasje, posebna znamenja.</p></div></li>
               <li><p class="korak">Beg.</p><div class="na-nalogi"><p>Smer, način, vozilo in registrska tablica.</p></div></li>
@@ -123,23 +124,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Opredeli dejanje</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Opis storilca</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -153,6 +137,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_zasebno_varovanje/snov/zav_pooblastila/zav_pooblastila_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Pooblastila varnostnika</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_zasebno_varovanje/snov/zav_komuniciranje/zav_komuniciranje_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Komuniciranje, etika in evidence</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

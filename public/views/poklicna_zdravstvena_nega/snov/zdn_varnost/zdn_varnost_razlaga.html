@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Higiena rok in izolacija</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Vbod z iglo in ergonomija</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -68,14 +67,15 @@
               <li><strong>posebni ukrepi</strong> glede na prenos: <strong>kontaktna</strong> (MRSA, ESBL), <strong>kapljična</strong> (gripa, covid-19), <strong>aerogena</strong> (tuberkuloza, ošpice – maska FFP2/FFP3).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izberi izolacijo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pri pacientu je potrjena odprta pljučna tuberkuloza. Katero izolacijo in OVO uporabiš?</p></div>
+              <h4>Naloga 1: Izberi izolacijo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izolacija«.</p><ul class="kljucne"><li>„aerogena“</li><li>„FFP“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pri pacientu je potrjena odprta pljučna tuberkuloza. Katero izolacijo in OVO uporabiš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prenos.</p><div class="na-nalogi"><p>Po zraku (aerogeni).</p></div></li>
               <li><p class="korak">Ukrepi.</p><div class="na-nalogi"><p>Enoposteljna soba z zaprtimi vrati, po možnosti podtlak.</p></div></li>
               <li><p class="korak">OVO.</p><div class="na-nalogi"><p>Respirator FFP2/FFP3; pacient ob prevozu kirurško masko.</p></div></li>
@@ -97,14 +97,15 @@
             <p>Preventiva: zabojnik za ostre predmete na mestu uporabe, ne pokrivaj igel, cepljenje proti hepatitisu B.</p>
             <p><strong>Ergonomija</strong>: dvigaj s pokrčenimi koleni, blizu telesa, uporabljaj pripomočke (drsna rjuha, dvigalo), višina postelje v višini bokov.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Ukrepaj ob vbodu</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Med odvzemom krvi se zbodeš z rabljeno iglo. Kaj narediš?</p></div>
+              <h4>Naloga 2: Ukrepaj ob vbodu</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »vbod«.</p><ul class="kljucne"><li>„vbod“</li><li>„ukrep“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Med odvzemom krvi se zbodeš z rabljeno iglo. Kaj narediš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Takoj.</p><div class="na-nalogi"><p>Spodbudi krvavitev, izperi, razkuži.</p></div></li>
               <li><p class="korak">Prijava.</p><div class="na-nalogi"><p>Obvesti nadrejenega, izpolni obrazec.</p></div></li>
               <li><p class="korak">Obravnava.</p><div class="na-nalogi"><p>Ambulanta za testiranje in morebitno zaščito.</p></div></li>
@@ -113,23 +114,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izberi izolacijo</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Ukrepaj ob vbodu</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -143,6 +127,16 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <span></span>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_zdravstvena_nega/snov/zdn_zivljenjske/zdn_zivljenjske_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Zdravstvena nega pri življenjskih aktivnostih</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Napetosti</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Gradiva</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -65,14 +64,15 @@
             <p>Pogoj: σ ≤ σ_dop (ali f_d po Evrokodu). Les C24: f_m ≈ 24 MPa (karakteristična); jeklo S235: f_y = 235 MPa.</p>
             <p><strong>Uklon</strong>: vitek tlačen steber se ukloni pred dosegom trdnosti; nevarnost raste z dolžino in podajnostjo podpor (uklonska dolžina).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Dimenzioniraj leseni tram</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tram M = 12 kNm, dopustna napetost 10 MPa, širina b = 12 cm. Potrebna višina?</p></div>
+              <h4>Naloga 1: Dimenzioniraj leseni tram</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »dimenzioniraj«, »odpornostni moment«.</p><ul class="kljucne"><li>„upogib“</li><li>„W“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tram M = 12 kNm, dopustna napetost 10 MPa, širina b = 12 cm. Potrebna višina?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Potreben W.</p><div class="na-nalogi"><p>W = M/σ = 12·10⁶ Nmm / 10 = 1,2·10⁶ mm³.</p></div></li>
               <li><p class="korak">Višina.</p><div class="na-nalogi"><p>h = √(6W/b) = √(6 · 1,2·10⁶/120) ≈ 245 mm.</p></div></li>
               <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>12/26 cm.</p></div></li>
@@ -102,14 +102,15 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Izberi gradivo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za streho hale razpona 30 m izberi nosilno gradivo.</p></div>
+              <h4>Naloga 2: Izberi gradivo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi gradivo«.</p><ul class="kljucne"><li>„gradiva“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za streho hale razpona 30 m izberi nosilno gradivo.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zahteve.</p><div class="na-nalogi"><p>Velik razpon, majhna teža.</p></div></li>
               <li><p class="korak">Možnosti.</p><div class="na-nalogi"><p>Jeklena paličja ali lepljen lameliran les.</p></div></li>
               <li><p class="korak">Utemelji.</p><div class="na-nalogi"><p>Velika nosilnost glede na težo, hitra montaža.</p></div></li>
@@ -118,23 +119,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Dimenzioniraj leseni tram</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Izberi gradivo</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -148,6 +132,15 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_graditev_objektov/snov/gra_statika/gra_statika_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Statika</strong></span>
+            </a>
+        </nav>
+
 
 
       </div>

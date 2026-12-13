@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Škodljivi organizmi</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> FFS in odmerjanje</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -74,14 +73,15 @@
             </div>
             <p><strong>Integrirano varstvo</strong>: preventiva (kolobar, sorte), spremljanje (prag škodljivosti, prognoza), nekemični ukrepi najprej, kemični le, ko je potrebno.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Svetuj ukrep</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kmet opazi koloradske hrošče na krompirju. Kaj svetuješ?</p></div>
+              <h4>Naloga 1: Svetuj ukrep</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »svetovanje«, »škodljivec«.</p><ul class="kljucne"><li>„varstvo rastlin“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kmet opazi koloradske hrošče na krompirju. Kaj svetuješ?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Spremljanje.</p><div class="na-nalogi"><p>Preveri prag (ličinke na rastlinah).</p></div></li>
               <li><p class="korak">Ukrep.</p><div class="na-nalogi"><p>Insekticid, registriran za krompir, menjava aktivnih snovi (odpornost).</p></div></li>
               <li><p class="korak">Opozorila.</p><div class="na-nalogi"><p>Karenca, zaščitna oprema, ne v vetru.</p></div></li>
@@ -103,14 +103,15 @@
             <div class="pazi"><strong>Odmerek v rezervoar</strong> = odmerek na ha · površina, ki jo poškropimo z enim rezervoarjem (= prostornina rezervoarja / poraba vode na ha).</div>
             <p><strong>Karenca</strong>: dnevi od zadnje uporabe do spravila. Varstvo čebel: ne škropi cvetočih rastlin z nevarnimi sredstvi, škropi zvečer. Prazna embalaža trikrat sprana, v zbiranje.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Odmerek v rezervoar</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Odmerek 1,5 L/ha, poraba vode 300 L/ha, rezervoar 600 L. Koliko sredstva na rezervoar?</p></div>
+              <h4>Naloga 2: Odmerek v rezervoar</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »odmerek«, »rezervoar«.</p><ul class="kljucne"><li>„odmerjanje FFS“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Odmerek 1,5 L/ha, poraba vode 300 L/ha, rezervoar 600 L. Koliko sredstva na rezervoar?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Površina na rezervoar.</p><div class="na-nalogi"><p>600/300 = 2 ha.</p></div></li>
               <li><p class="korak">Sredstvo.</p><div class="na-nalogi"><p>1,5 · 2 = 3 L.</p></div></li>
               <li><p class="korak">Priprava.</p><div class="na-nalogi"><p>Polovica vode, sredstvo, mešanje, dolij do 600 L.</p></div></li>
@@ -119,23 +120,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Svetuj ukrep</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Odmerek v rezervoar</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -149,6 +133,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_kmetijstvo/snov/kme_zivinoreja/kme_zivinoreja_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Živinoreja</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_kmetijstvo/snov/kme_trajnostni_razvoj/kme_trajnostni_razvoj_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Trajnostni razvoj in ekološko kmetovanje</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

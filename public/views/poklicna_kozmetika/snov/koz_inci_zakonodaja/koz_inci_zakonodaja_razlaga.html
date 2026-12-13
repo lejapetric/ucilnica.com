@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Zakonodaja</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Označevanje in INCI</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -70,14 +69,15 @@
               <li>resni neželeni učinki se prijavijo pristojnemu organu.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Kozmetika ali zdravilo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Je krema s trditvijo »zdravi luskavico« kozmetični izdelek?</p></div>
+              <h4>Naloga 1: Kozmetika ali zdravilo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »razmejitev«.</p><ul class="kljucne"><li>„kozmetika“</li><li>„zdravilo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Je krema s trditvijo »zdravi luskavico« kozmetični izdelek?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Namen.</p><div class="na-nalogi"><p>Zdravljenje bolezni.</p></div></li>
               <li><p class="korak">Uredba.</p><div class="na-nalogi"><p>Kozmetični izdelek ne sme zdraviti.</p></div></li>
               <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>Ne, to bi bilo zdravilo; trditev ni dovoljena.</p></div></li>
@@ -111,14 +111,15 @@
             </div>
             <p><strong>Alergeni dišav</strong> (npr. limonene, linalool) se navedejo, če presežejo 0,001 % v izdelkih, ki ostanejo na koži, oz. 0,01 % pri izpiralnih.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Preberi INCI</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kaj iz INCI »Aqua, Glycerin, …, Linalool, CI 77891« izveš?</p></div>
+              <h4>Naloga 2: Preberi INCI</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »INCI«, »preberi«.</p><ul class="kljucne"><li>„INCI“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kaj iz INCI »Aqua, Glycerin, …, Linalool, CI 77891« izveš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vrstni red.</p><div class="na-nalogi"><p>Voda je glavna sestavina.</p></div></li>
               <li><p class="korak">Alergen.</p><div class="na-nalogi"><p>Linalool – pomembno za alergike.</p></div></li>
               <li><p class="korak">Barvilo.</p><div class="na-nalogi"><p>CI 77891 = titanov dioksid (bel pigment).</p></div></li>
@@ -127,23 +128,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Kozmetika ali zdravilo</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Preberi INCI</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -157,6 +141,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_kozmetika/snov/koz_izdelki_sestava/koz_izdelki_sestava_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Sestava in oblike kozmetičnih izdelkov</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_kozmetika/snov/koz_vrste_izdelkov/koz_vrste_izdelkov_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Vrste kozmetičnih izdelkov</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

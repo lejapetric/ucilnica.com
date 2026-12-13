@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Zgradba računalnika</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Predstavitev podatkov</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -76,14 +75,15 @@
             </div>
             <p>Matična plošča: podnožje CPU, čipovje, reže RAM, PCIe, M.2, SATA, USB. Napajalnik (W, izkoristek 80 PLUS).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izberi komponente</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za grafično delo izberi pomnilnik in disk ter utemelji.</p></div>
+              <h4>Naloga 1: Izberi komponente</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi«, »konfiguracija«.</p><ul class="kljucne"><li>„strojna oprema“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za grafično delo izberi pomnilnik in disk ter utemelji.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zahteve.</p><div class="na-nalogi"><p>Veliki projekti, hitro nalaganje.</p></div></li>
               <li><p class="korak">RAM.</p><div class="na-nalogi"><p>32 GB DDR5 (velike datoteke v delovnem pomnilniku).</p></div></li>
               <li><p class="korak">Disk.</p><div class="na-nalogi"><p>NVMe SSD za sistem in projekte, HDD za arhiv.</p></div></li>
@@ -117,14 +117,15 @@
               <li>negativna cela števila: dvojiški komplement.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Velikost slike</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nestisnjena slika 1920 × 1080 s 24-bitno barvo. Velikost v MiB?</p></div>
+              <h4>Naloga 2: Velikost slike</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »velikost datoteke«.</p><ul class="kljucne"><li>„podatki“</li><li>„velikost“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nestisnjena slika 1920 × 1080 s 24-bitno barvo. Velikost v MiB?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Število pikslov.</p><div class="na-nalogi"><p>1920 · 1080 = 2 073 600.</p></div></li>
               <li><p class="korak">Bajti.</p><div class="na-nalogi"><p>× 3 B = 6 220 800 B.</p></div></li>
               <li><p class="korak">MiB.</p><div class="na-nalogi"><p>6 220 800 / 1 048 576 ≈ 5,93 MiB.</p></div></li>
@@ -133,23 +134,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izberi komponente</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Velikost slike</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -163,6 +147,16 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <span></span>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_racunalnistvo/snov/rac_omrezja_osnove/rac_omrezja_osnove_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Omrežni modeli in naprave</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> ABCDE in oživljanje</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Nujna stanja</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,14 +74,15 @@
             </div>
             <p><strong>TPO odrasel</strong>: 30 : 2, globina 5–6 cm, 100–120/min, AED čim prej. <strong>Otrok</strong>: 5 začetnih vpihov, nato 15 : 2, globina tretjina prsnega koša.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Oživljaj otroka</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pri 4-letnem otroku ugotoviš, da ne diha. Si sam, s telefonom. Postopek?</p></div>
+              <h4>Naloga 1: Oživljaj otroka</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »otrok«, »oživljanje«.</p><ul class="kljucne"><li>„TPO“</li><li>„otrok“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pri 4-letnem otroku ugotoviš, da ne diha. Si sam, s telefonom. Postopek?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Začetek.</p><div class="na-nalogi"><p>5 začetnih vpihov.</p></div></li>
               <li><p class="korak">Klic.</p><div class="na-nalogi"><p>112 na zvočniku.</p></div></li>
               <li><p class="korak">Nadaljevanje.</p><div class="na-nalogi"><p>15 stisov : 2 vpiha.</p></div></li>
@@ -107,14 +107,15 @@
               <li><strong>zastrupitev</strong>: 112, Center za zastrupitve, ne izzivaj bruhanja pri jedkovinah.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Prepoznaj stanje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pacient z diabetesom se poti, trese in je zmeden, glukoza 2,8 mmol/l, požira. Kaj narediš?</p></div>
+              <h4>Naloga 2: Prepoznaj stanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »glukoza«.</p><ul class="kljucne"><li>„hipoglikemija“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pacient z diabetesom se poti, trese in je zmeden, glukoza 2,8 mmol/l, požira. Kaj narediš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Stanje.</p><div class="na-nalogi"><p>Hipoglikemija.</p></div></li>
               <li><p class="korak">Ukrep.</p><div class="na-nalogi"><p>15–20 g glukoze per os (sok, glukozne tablete).</p></div></li>
               <li><p class="korak">Kontrola.</p><div class="na-nalogi"><p>Glukoza čez 15 minut, obvesti zdravnika.</p></div></li>
@@ -123,23 +124,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Oživljaj otroka</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Prepoznaj stanje</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -153,6 +137,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_zdravstvena_nega/snov/zdn_postopki/zdn_postopki_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Diagnostično-terapevtski postopki in zdravila</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_zdravstvena_nega/snov/zdn_internisticna/zdn_internisticna_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Internistična in onkološka zdravstvena nega</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

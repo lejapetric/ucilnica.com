@@ -24,11 +24,11 @@
 <header class="page-header">
           <span class="page-eyebrow">Fizika · Snov · 4.11</span>
           <h1>Električni tok</h1>
-          <p>Električni tok teče po sklenjenem krogu od vira skozi porabnike in nazaj. Tu so pravila, po katerih se tok in napetost razdelita v vezju, Ohmov zakon, električna moč in izmenična napetost iz omrežja. Pod razlago so vsi tipi nalog, ki se pojavijo pri tem sklopu. Vsebine, označene s <span class="badge-vr">PZ</span>, so posebna znanja iz kataloga.</p>
+          <p>Električni tok teče po sklenjenem krogu od vira skozi porabnike in nazaj. Tu so pravila, po katerih se tok in napetost razdelita v vezju, Ohmov zakon, električna moč in izmenična napetost iz omrežja. Pod razlago so vse vrste nalog, ki se pojavijo pri tem sklopu. Vsebine, označene s <span class="badge-vr">PZ</span>, so posebna znanja iz kataloga.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>5</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>7</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~40 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>40 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -68,7 +68,6 @@
             <li><a href="#sklop-3"><span class="kazalo-st">3</span> Električno delo in moč</a></li>
             <li><a href="#sklop-4"><span class="kazalo-st">4</span> Izmenična napetost</a></li>
             <li><a href="#sklop-5"><span class="kazalo-st">5</span> Gonilna napetost in notranji upor vira</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -109,38 +108,42 @@
             <h4>Sestavljena vezja <span class="badge-vr">PZ</span></h4>
             <p>Vezje z več elementi rešujemo po korakih: najprej najdemo dele, ki so vezani čisto zaporedno ali čisto vzporedno, jih nadomestimo z enim upornikom in nadaljujemo, dokler ne ostane en sam nadomestni upor. Nato gremo v obratni smeri in iz skupnega toka izračunamo tokove in napetosti v posameznih vejah, pri tem uporabljamo oba Kirchhoffova izreka.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Tokovi in napetosti po Kirchhoffovih izrekih</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Baterija z napetostjo \(9{,}0\ \text{V}\) poganja tok \(0{,}50\ \text{A}\) skozi zaporedno vezani žarnico in upornik. Voltmeter na žarnici kaže \(6{,}0\ \text{V}\). Kolikšna je napetost na uporniku in kolikšen tok teče skozenj? Vzporedno k žarnici nato vežemo še eno vejo, ki ima tok \(0{,}20\ \text{A}\), skupni tok pa se poveča na \(0{,}60\ \text{A}\). Kolikšen tok zdaj teče skozi žarnico?</p></div>
+              <h4>Naloga 1: Tokovi in napetosti po Kirchhoffovih izrekih</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podani so nekateri tokovi in napetosti v vezju (ali kazanja merilnikov), sprašujejo po manjkajočih, brez računanja z upori.</p><ul class="kljucne"><li>„ampermeter kaže“</li><li>„voltmeter kaže“</li><li>„razvejišče“</li><li>„kolikšen tok teče v veji“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Baterija z napetostjo \(9{,}0\ \text{V}\) poganja tok \(0{,}50\ \text{A}\) skozi zaporedno vezani žarnico in upornik. Voltmeter na žarnici kaže \(6{,}0\ \text{V}\). Kolikšna je napetost na uporniku in kolikšen tok teče skozenj? Vzporedno k žarnici nato vežemo še eno vejo, ki ima tok \(0{,}20\ \text{A}\), skupni tok pa se poveča na \(0{,}60\ \text{A}\). Kolikšen tok zdaj teče skozi žarnico?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi, kateri elementi so zaporedno (isti tok) in kateri vzporedno (ista napetost).</p><div class="na-nalogi"><p>Žarnica in upornik sta zaporedno, skozi oba teče \(0{,}50\ \text{A}\).</p></div></li>
               <li><p class="korak">Za zanko zapiši: napetost vira je vsota napetosti na elementih.</p><div class="na-nalogi"><p>\(U_R = 9{,}0 - 6{,}0 = 3{,}0\ \text{V}\), tok \(0{,}50\ \text{A}\).</p></div></li>
               <li><p class="korak">Za razvejišče zapiši: dotok je enak odtoku.</p><div class="na-nalogi"><p>\(0{,}60 = I_{\check z} + 0{,}20\): \(I_{\check z} = 0{,}40\ \text{A}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> V razvejišče pritekata 2 A in 3 A, odtekata dve enaki veji. Tok v vsaki?</p><p>2,5 A.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Tri enake žarnice so zaporedno na 12 V. Napetost na eni?</p><p>4 V.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kaj pokaže voltmeter, vezan na sklenjeno stikalo?</p><p>Nič (ni napetosti na vodniku brez upora).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">V razvejišče pritekata 2 A in 3 A, odtekata dve enaki veji. Tok v vsaki?</p><div class="na-nalogi"><p>2,5 A.</p></div></li>
+              <li><p class="korak">Tri enake žarnice so zaporedno na 12 V. Napetost na eni?</p><div class="na-nalogi"><p>4 V.</p></div></li>
+              <li><p class="korak">Kaj pokaže voltmeter, vezan na sklenjeno stikalo?</p><div class="na-nalogi"><p>Nič (ni napetosti na vodniku brez upora).</p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Sestavljeno vezje <span class="badge-vr">PZ</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Upornika \(R_2 = 30\ \Omega\) in \(R_3 = 60\ \Omega\) sta vezana vzporedno, zaporedno k njima pa je \(R_1 = 10\ \Omega\). Vezje priključimo na \(12\ \text{V}\). Kolikšni so tokovi skozi vse upornike?</p></div>
+              <h4>Naloga 2: Sestavljeno vezje <span class="badge-vr">PZ</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> vezje ima zaporedne in vzporedne dele hkrati, sprašujejo po tokovih ali napetostih na posameznih elementih.</p><ul class="kljucne"><li>„k njima zaporedno“</li><li>„skozi vsak upornik“</li><li>„nadomestni upor vezja“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Upornika \(R_2 = 30\ \Omega\) in \(R_3 = 60\ \Omega\) sta vezana vzporedno, zaporedno k njima pa je \(R_1 = 10\ \Omega\). Vezje priključimo na \(12\ \text{V}\). Kolikšni so tokovi skozi vse upornike?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči najbolj notranjo čisto zaporedno ali vzporedno skupino in jo nadomesti.</p><div class="na-nalogi"><p>\(\dfrac1{R_{23}} = \dfrac1{30} + \dfrac1{60}\): \(R_{23} = 20\ \Omega\).</p></div></li>
               <li><p class="korak">Nadaljuj do skupnega nadomestnega upora.</p><div class="na-nalogi"><p>\(R = 10 + 20 = 30\ \Omega\).</p></div></li>
               <li><p class="korak">Izračunaj skupni tok \(I = U/R\).</p><div class="na-nalogi"><p>\(I = 12/30 = 0{,}40\ \text{A}\); to je tok skozi \(R_1\).</p></div></li>
               <li><p class="korak">Vrni se nazaj: napetost na vsaki skupini in nato tokovi v vejah.</p><div class="na-nalogi"><p>\(U_{23} = 0{,}40 \cdot 20 = 8{,}0\ \text{V}\); \(I_2 = 8/30 = 0{,}27\ \text{A}\), \(I_3 = 8/60 = 0{,}13\ \text{A}\). Preizkus: \(0{,}27 + 0{,}13 = 0{,}40\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj se zgodi s tokom skozi \(R_1\), če \(R_3\) odstranimo?</p><p>\(R = 40\ \Omega\), tok pade na \(0{,}30\ \text{A}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Vzporedno vezana enaka upora \(R\), k njima zaporedno še \(R\). Nadomestni upor?</p><p>\(1{,}5R\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Žarnico v vzporedni veji kratko sklenemo z žico. Kaj se zgodi z drugimi vejami?</p><p>Vsa vzporedna skupina ima napetost 0, žarnice v njej ugasnejo.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kaj se zgodi s tokom skozi \(R_1\), če \(R_3\) odstranimo?</p><div class="na-nalogi"><p>\(R = 40\ \Omega\), tok pade na \(0{,}30\ \text{A}\).</p></div></li>
+              <li><p class="korak">Vzporedno vezana enaka upora \(R\), k njima zaporedno še \(R\). Nadomestni upor?</p><div class="na-nalogi"><p>\(1{,}5R\).</p></div></li>
+              <li><p class="korak">Žarnico v vzporedni veji kratko sklenemo z žico. Kaj se zgodi z drugimi vejami?</p><div class="na-nalogi"><p>Vsa vzporedna skupina ima napetost 0, žarnice v njej ugasnejo.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -183,37 +186,41 @@
             <p><strong>Zaporedno</strong>: isti tok, napetosti se seštejejo, zato se upori seštejejo: \(R = R_1 + R_2\). Nadomestni upor je večji od vsakega posebej. Napetost se razdeli v razmerju uporov: \(U_1 : U_2 = R_1 : R_2\).</p>
             <p><strong>Vzporedno</strong>: ista napetost, tokovi se seštejejo, zato \(\dfrac1R = \dfrac1{R_1} + \dfrac1{R_2}\). Nadomestni upor je manjši od najmanjšega. Tok se razdeli v obratnem razmerju uporov: več toka teče skozi manjši upor. Za dva upornika je \(R = \dfrac{R_1 R_2}{R_1 + R_2}\), za \(n\) enakih pa \(R/n\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Ohmov zakon in upor žice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Bakrena žica je dolga \(50\ \text{m}\) in ima premer \(0{,}50\ \text{mm}\) (\(\zeta = 1{,}7 \cdot 10^{-8}\ \Omega\text{m}\)). Kolikšen je njen upor? Kolikšen tok steče, če jo priključimo na \(1{,}5\ \text{V}\)?</p></div>
+              <h4>Naloga 3: Ohmov zakon in upor žice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> povezava med napetostjo, tokom in uporom ali med dimenzijami žice in uporom; tudi branje upora iz grafa \(I(U)\).</p><ul class="kljucne"><li>„dolžina in presek žice“</li><li>„specifični upor“</li><li>„kolikšen tok steče“</li><li>„graf I(U)“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Bakrena žica je dolga \(50\ \text{m}\) in ima premer \(0{,}50\ \text{mm}\) (\(\zeta = 1{,}7 \cdot 10^{-8}\ \Omega\text{m}\)). Kolikšen je njen upor? Kolikšen tok steče, če jo priključimo na \(1{,}5\ \text{V}\)?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izračunaj presek v \(\text{m}^2\) (pazi: premer ali polmer).</p><div class="na-nalogi"><p>\(S = \pi (0{,}50 \cdot 10^{-3})^2 / 4 = 1{,}96 \cdot 10^{-7}\ \text{m}^2\).</p></div></li>
               <li><p class="korak">Izračunaj upor \(R = \zeta l / S\).</p><div class="na-nalogi"><p>\(R = \dfrac{1{,}7 \cdot 10^{-8} \cdot 50}{1{,}96 \cdot 10^{-7}}\ \Omega = 4{,}3\ \Omega\).</p></div></li>
               <li><p class="korak">Uporabi Ohmov zakon za manjkajočo količino.</p><div class="na-nalogi"><p>\(I = U/R = 1{,}5/4{,}3 = 0{,}35\ \text{A}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Žico raztegnemo na dvojno dolžino (prostornina ostane). Kolikokrat se poveča upor?</p><p>Dolžina 2-krat, presek 1/2: upor 4-krat.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Iz grafa: pri 4 V teče 0,2 A. Upor?</p><p>\(20\ \Omega\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Zakaj ima žarnica, ko je hladna, manjši upor kot med svetenjem?</p><p>Upor kovine narašča s temperaturo.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Žico raztegnemo na dvojno dolžino (prostornina ostane). Kolikokrat se poveča upor?</p><div class="na-nalogi"><p>Dolžina 2-krat, presek 1/2: upor 4-krat.</p></div></li>
+              <li><p class="korak">Iz grafa: pri 4 V teče 0,2 A. Upor?</p><div class="na-nalogi"><p>\(20\ \Omega\).</p></div></li>
+              <li><p class="korak">Zakaj ima žarnica, ko je hladna, manjši upor kot med svetenjem?</p><div class="na-nalogi"><p>Upor kovine narašča s temperaturo.</p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Zaporedna in vzporedna vezava upornikov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Upornika \(R_1 = 20\ \Omega\) in \(R_2 = 30\ \Omega\) vežemo najprej zaporedno, nato vzporedno na \(12\ \text{V}\). Kolikšen je v obeh primerih nadomestni upor, skupni tok in napetost na \(R_1\)?</p></div>
+              <h4>Naloga 4: Zaporedna in vzporedna vezava upornikov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dva ali več upornikov, vezanih le zaporedno ali le vzporedno, sprašujejo po nadomestnem uporu, tokovih ali razdelitvi napetosti.</p><ul class="kljucne"><li>„zaporedno“</li><li>„vzporedno“</li><li>„nadomestni upor“</li><li>„delilnik napetosti“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Upornika \(R_1 = 20\ \Omega\) in \(R_2 = 30\ \Omega\) vežemo najprej zaporedno, nato vzporedno na \(12\ \text{V}\). Kolikšen je v obeh primerih nadomestni upor, skupni tok in napetost na \(R_1\)?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izračunaj nadomestni upor po pravilu za vezavo.</p><div class="na-nalogi"><p>Zaporedno: \(50\ \Omega\). Vzporedno: \(\dfrac{20 \cdot 30}{50} = 12\ \Omega\).</p></div></li>
               <li><p class="korak">Skupni tok \(I = U/R\).</p><div class="na-nalogi"><p>Zaporedno: \(0{,}24\ \text{A}\). Vzporedno: \(1{,}0\ \text{A}\).</p></div></li>
               <li><p class="korak">Zaporedno: \(U_1 = R_1 I\). Vzporedno: \(U_1 = U\) in \(I_1 = U/R_1\).</p><div class="na-nalogi"><p>Zaporedno: \(U_1 = 4{,}8\ \text{V}\). Vzporedno: \(U_1 = 12\ \text{V}\), \(I_1 = 0{,}60\ \text{A}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Štirje upori po \(100\ \Omega\) vzporedno?</p><p>\(25\ \Omega\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kateri od dveh vzporednih upornikov ima večji tok?</p><p>Tisti z manjšim uporom.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kolikšen upor moramo vezati zaporedno z LED (2 V, 20 mA), da jo priključimo na 5 V?</p><p>\(3\ \text{V}/0{,}020\ \text{A} = 150\ \Omega\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Štirje upori po \(100\ \Omega\) vzporedno?</p><div class="na-nalogi"><p>\(25\ \Omega\).</p></div></li>
+              <li><p class="korak">Kateri od dveh vzporednih upornikov ima večji tok?</p><div class="na-nalogi"><p>Tisti z manjšim uporom.</p></div></li>
+              <li><p class="korak">Kolikšen upor moramo vezati zaporedno z LED (2 V, 20 mA), da jo priključimo na 5 V?</p><div class="na-nalogi"><p>\(3\ \text{V}/0{,}020\ \text{A} = 150\ \Omega\).</p></div></li>
+              </ol>
             </div>
 
           </div>
@@ -240,22 +247,24 @@
               <li>Izkoristek naprave je \(\eta = P_{\text{koristna}}/P_{\text{električna}}\).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Moč porabnika in porabljena energija</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Grelnik z napisom „230 V, 2000 W“ deluje 45 minut na dan. Kolikšen tok teče skozenj in kolikšen je njegov upor? Koliko energije porabi v 30 dneh in koliko to stane pri ceni \(0{,}20\ \text{€/kWh}\)?</p></div>
+              <h4>Naloga 5: Moč porabnika in porabljena energija</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> nastopa moč (W, kW) ali napis porabnika, sprašujejo po toku, uporu, energiji, ceni ali segrevanju vode.</p><ul class="kljucne"><li>„napis 230 V, 60 W“</li><li>„kWh“</li><li>„koliko stane“</li><li>„kolikšna moč se troši“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Grelnik z napisom „230 V, 2000 W“ deluje 45 minut na dan. Kolikšen tok teče skozenj in kolikšen je njegov upor? Koliko energije porabi v 30 dneh in koliko to stane pri ceni \(0{,}20\ \text{€/kWh}\)?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Iz napisa izračunaj tok \(I = P/U\) in upor \(R = U^2/P\).</p><div class="na-nalogi"><p>\(I = 2000/230 = 8{,}7\ \text{A}\), \(R = 230^2/2000 = 26\ \Omega\).</p></div></li>
               <li><p class="korak">Energijo izračunaj z \(A = Pt\); za ceno uporabi kW in ure.</p><div class="na-nalogi"><p>\(t = 30 \cdot 0{,}75\ \text{h} = 22{,}5\ \text{h}\); \(A = 2{,}0\ \text{kW} \cdot 22{,}5\ \text{h} = 45\ \text{kWh}\).</p></div></li>
               <li><p class="korak">Pomnoži s ceno (ali pretvori v J, če potrebuješ toploto).</p><div class="na-nalogi"><p>\(45 \cdot 0{,}20 = 9{,}0\ \text{€}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Žarnico „230 V, 60 W“ priključimo na 115 V. Kolikšna je moč (pri stalnem uporu)?</p><p>Četrtina: 15 W.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Grelnik z 2,0 kW segreva 1,0 kg vode od 20 °C do 100 °C. Koliko časa, če gre vsa energija v vodo?</p><p>\(t = mc\Delta T/P = 168\ \text{s}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Dve žarnici, 40 W in 100 W (za 230 V), vežemo zaporedno. Katera sveti močneje?</p><p>Tista s 40 W, ker ima večji upor in gre skozi obe isti tok.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Žarnico „230 V, 60 W“ priključimo na 115 V. Kolikšna je moč (pri stalnem uporu)?</p><div class="na-nalogi"><p>Četrtina: 15 W.</p></div></li>
+              <li><p class="korak">Grelnik z 2,0 kW segreva 1,0 kg vode od 20 °C do 100 °C. Koliko časa, če gre vsa energija v vodo?</p><div class="na-nalogi"><p>\(t = mc\Delta T/P = 168\ \text{s}\).</p></div></li>
+              <li><p class="korak">Dve žarnici, 40 W in 100 W (za 230 V), vežemo zaporedno. Katera sveti močneje?</p><div class="na-nalogi"><p>Tista s 40 W, ker ima večji upor in gre skozi obe isti tok.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -295,22 +304,24 @@
             <p>\[U_{ef} = \frac{U_0}{\sqrt2}, \qquad I_{ef} = \frac{I_0}{\sqrt2}, \qquad \bar P = U_{ef} I_{ef}.\]</p>
             <p>Merilniki in napisi na napravah navajajo efektivne vrednosti: „230 V“ v vtičnici je efektivna napetost, amplituda je \(230 \cdot \sqrt2 = 325\ \text{V}\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Amplituda, efektivna vrednost in povprečna moč <span class="badge-vr">PZ</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Grelnik z uporom \(46\ \Omega\) priključimo na omrežno napetost \(230\ \text{V}\), \(50\ \text{Hz}\). Kolikšna je amplituda napetosti in toka? Kolikšna je povprečna moč in kolikšna največja trenutna moč?</p></div>
+              <h4>Naloga 6: Amplituda, efektivna vrednost in povprečna moč <span class="badge-vr">PZ</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izmenična ali omrežna napetost, sprašujejo po amplitudi, efektivni vrednosti, povprečni moči ali trenutni vrednosti; lahko je podan graf \(U(t)\).</p><ul class="kljucne"><li>„izmenična napetost“</li><li>„efektivna vrednost“</li><li>„amplituda“</li><li>„50 Hz“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Grelnik z uporom \(46\ \Omega\) priključimo na omrežno napetost \(230\ \text{V}\), \(50\ \text{Hz}\). Kolikšna je amplituda napetosti in toka? Kolikšna je povprečna moč in kolikšna največja trenutna moč?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi, ali je podana efektivna vrednost ali amplituda (napisi in merilniki so efektivni).</p><div class="na-nalogi"><p>\(U_{ef} = 230\ \text{V}\), \(U_0 = 230\sqrt2 = 325\ \text{V}\).</p></div></li>
               <li><p class="korak">Tok izračunaj z Ohmovim zakonom za iste vrste vrednosti.</p><div class="na-nalogi"><p>\(I_{ef} = 230/46 = 5{,}0\ \text{A}\), \(I_0 = 7{,}1\ \text{A}\).</p></div></li>
               <li><p class="korak">Povprečna moč je \(U_{ef} I_{ef}\), največja trenutna \(U_0 I_0 = 2\bar P\).</p><div class="na-nalogi"><p>\(\bar P = 1150\ \text{W}\), \(P_{max} = 2300\ \text{W}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Iz grafa: amplituda 12 V, en nihaj traja 4 ms. Efektivna napetost in frekvenca?</p><p>\(8{,}5\ \text{V}\), \(250\ \text{Hz}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolikokrat v sekundi pri 50 Hz napetost doseže največjo absolutno vrednost?</p><p>100-krat.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kolikšna je trenutna napetost 2,5 ms po prehodu skozi nič navzgor (230 V, 50 Hz)?</p><p>\(325 \sin(\pi/4) = 230\ \text{V}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Iz grafa: amplituda 12 V, en nihaj traja 4 ms. Efektivna napetost in frekvenca?</p><div class="na-nalogi"><p>\(8{,}5\ \text{V}\), \(250\ \text{Hz}\).</p></div></li>
+              <li><p class="korak">Kolikokrat v sekundi pri 50 Hz napetost doseže največjo absolutno vrednost?</p><div class="na-nalogi"><p>100-krat.</p></div></li>
+              <li><p class="korak">Kolikšna je trenutna napetost 2,5 ms po prehodu skozi nič navzgor (230 V, 50 Hz)?</p><div class="na-nalogi"><p>\(325 \sin(\pi/4) = 230\ \text{V}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -330,47 +341,27 @@
             <p>\[I = \frac{U_g}{R + R_n}, \qquad U_s = U_g - I R_n = I R.\]</p>
             <p>\(U_s\) je <strong>napetost na sponkah</strong>; čim večji je tok, tem manjša je, ker se del napetosti „porabi“ na notranjem uporu (baterija se pri velikem toku tudi greje). Pri <strong>kratkem stiku</strong> (\(R = 0\)) teče največji tok \(I_k = U_g/R_n\). Moč na zunanjem uporniku je \(P = I^2 R\); moč, ki se sprosti v viru, je \(I^2 R_n\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Tok in napetost pri viru z notranjim uporom</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Baterija ima gonilno napetost \(9{,}0\ \text{V}\) in notranji upor \(1{,}0\ \Omega\). Nanjo priključimo upornik \(8{,}0\ \Omega\). Kolikšen tok teče in kolikšna je napetost na sponkah?</p></div>
+              <h4>Naloga 7: Tok in napetost pri viru z notranjim uporom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v nalogi sta podana gonilna napetost in notranji upor ali pa se napetost vira ob obremenitvi zmanjša.</p><ul class="kljucne"><li>„notranji upor“</li><li>„gonilna napetost“</li><li>„napetost na sponkah“</li><li>„kratek stik“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Baterija ima gonilno napetost \(9{,}0\ \text{V}\) in notranji upor \(1{,}0\ \Omega\). Nanjo priključimo upornik \(8{,}0\ \Omega\). Kolikšen tok teče in kolikšna je napetost na sponkah?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Notranji in zunanji upor seštej (vezana sta zaporedno).</p><div class="na-nalogi"><p>\(R + R_n = 9{,}0\ \Omega\).</p></div></li>
               <li><p class="korak">Tok izračunaj iz gonilne napetosti.</p><div class="na-nalogi"><p>\(I = 9{,}0\ \text{V}/9{,}0\ \Omega = 1{,}0\ \text{A}\).</p></div></li>
               <li><p class="korak">Napetost na sponkah je padec napetosti na zunanjem uporniku.</p><div class="na-nalogi"><p>\(U_s = IR = 8{,}0\ \text{V}\) (\(1{,}0\ \text{V}\) je na notranjem uporu).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kolikšen je tok kratkega stika te baterije?</p><p>\(I_k = 9{,}0\ \text{V}/1{,}0\ \Omega = 9{,}0\ \text{A}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Brez obremenitve kaže voltmeter \(4{,}5\ \text{V}\), pri toku \(0{,}50\ \text{A}\) pa \(4{,}0\ \text{V}\). Kolikšen je notranji upor?</p><p>\(R_n = (4{,}5 - 4{,}0)\ \text{V}/0{,}50\ \text{A} = 1{,}0\ \Omega\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kolikšen je tok kratkega stika te baterije?</p><div class="na-nalogi"><p>\(I_k = 9{,}0\ \text{V}/1{,}0\ \Omega = 9{,}0\ \text{A}\).</p></div></li>
+              <li><p class="korak">Brez obremenitve kaže voltmeter \(4{,}5\ \text{V}\), pri toku \(0{,}50\ \text{A}\) pa \(4{,}0\ \text{V}\). Kolikšen je notranji upor?</p><div class="na-nalogi"><p>\(R_n = (4{,}5 - 4{,}0)\ \text{V}/0{,}50\ \text{A} = 1{,}0\ \Omega\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„ampermeter kaže“, „voltmeter kaže“, „razvejišče“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„k vzporedni vezavi zaporedno“, „tok skozi vsak upornik“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„dolžina in presek žice“, „specifični upor“, graf \(I(U)\)</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„zaporedno“ ali „vzporedno“, „nadomestni upor“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                                    <tr><td>„napis 230 V, 60 W“, „kWh“, „koliko stane“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„izmenična napetost“, „efektivna vrednost“, „amplituda“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                <tr><td>„notranji upor“, „gonilna napetost“, „napetost na sponkah“, „kratek stik“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -388,17 +379,19 @@
           </div>
         </section>
 
-        <section class="subsection">
-          <div class="subsection-head">
-            <h2>Naslednje poglavje</h2>
-          </div>
-          <div class="link-list">
-            <a class="link-item" href="/views/fizika/snov/magnetno_polje/magnetno_polje_razlaga.html">
-              <span class="link-item-text"><strong>4.12 Magnetno polje</strong><small>Magneti, polje toka, sila na vodnik in naboj, pretok</small></span>
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/fizika/snov/elektricni_naboj_polje/elektricni_naboj_polje_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Električni naboj in električno polje</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/fizika/snov/magnetno_polje/magnetno_polje_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Magnetno polje</strong></span>
               <span class="arrow">→</span>
             </a>
-          </div>
-        </section>
+        </nav>
+
+
 
       </div>
     </div>

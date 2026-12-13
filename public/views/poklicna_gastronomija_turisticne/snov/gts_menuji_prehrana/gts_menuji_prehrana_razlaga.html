@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Sestava menija</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Zdrava prehrana in diete</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -65,14 +64,15 @@
             <p>Pravila: ne ponavljaj živila, barve, načina priprave ali omake; od lažjega k težjemu; upoštevaj letni čas, priložnost, gosta in ceno; jasni nazivi jedi.</p>
             <p><strong>Jedilni list</strong> (stalna ponudba, à la carte) in <strong>dnevni meni</strong>.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Sestavi meni</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Sestavi štirihodni jesenski meni za poslovno kosilo.</p></div>
+              <h4>Naloga 1: Sestavi meni</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »sestavi meni«.</p><ul class="kljucne"><li>„meni“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Sestavi štirihodni jesenski meni za poslovno kosilo.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Predjed in juha.</p><div class="na-nalogi"><p>Carpaccio iz pečene buče; gobova kremna juha.</p></div></li>
               <li><p class="korak">Glavna jed.</p><div class="na-nalogi"><p>Pečena svinjska ribica, ajdova kaša, glazirano korenje.</p></div></li>
               <li><p class="korak">Sladica in preverba.</p><div class="na-nalogi"><p>Jabolčni zavitek; ni ponavljanja živil in priprav.</p></div></li>
@@ -94,14 +94,15 @@
             <p>Diete: vegetarijanska, veganska, brezglutenska (celiakija), brez laktoze, diabetična, lahka dieta.</p>
             <p><strong>14 alergenov</strong> (uredba EU): žita z glutenom, raki, jajca, ribe, arašidi, soja, mleko, oreščki, listna zelena, gorčično seme, sezam, žveplov dioksid in sulfiti, volčji bob, mehkužci.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Prilagodi meni</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gost ima celiakijo. Kako prilagodiš meni s pšenično juho z rezanci in panirano ribo?</p></div>
+              <h4>Naloga 2: Prilagodi meni</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »celiakija«, »prilagodi«.</p><ul class="kljucne"><li>„dieta“</li><li>„alergeni“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gost ima celiakijo. Kako prilagodiš meni s pšenično juho z rezanci in panirano ribo?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prepoznaj.</p><div class="na-nalogi"><p>Brez glutena (pšenica, ječmen, rž, oves).</p></div></li>
               <li><p class="korak">Zamenjave.</p><div class="na-nalogi"><p>Juha z rižem ali brez vložka; riba na žaru ali v brezglutenski panadi.</p></div></li>
               <li><p class="korak">Kuhinja.</p><div class="na-nalogi"><p>Ločena oprema in olje (navzkrižna kontaminacija).</p></div></li>
@@ -110,23 +111,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Sestavi meni</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Prilagodi meni</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -140,6 +124,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_gastronomija_turisticne/snov/gts_recepcija/gts_recepcija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Receptorska dela</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_gastronomija_turisticne/snov/gts_zivila_pijace/gts_zivila_pijace_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Živila in pijače</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

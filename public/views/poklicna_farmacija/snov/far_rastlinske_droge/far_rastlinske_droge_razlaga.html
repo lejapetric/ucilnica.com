@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Droge in priprava</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Vitamini in minerali</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -77,14 +76,15 @@
             </div>
             <p>Priprava čaja: <strong>infuz</strong> (prelijemo z vrelo vodo, 5–10 min; listi, cvetovi), <strong>dekokt</strong> (kuhamo; lubje, korenine), <strong>macerat</strong> (hladna voda; sluzi).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Svetuj čaj</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pacient ima napenjanje po obroku. Kateri čaj in kako ga pripravi?</p></div>
+              <h4>Naloga 1: Svetuj čaj</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »čaj«, »priprava«.</p><ul class="kljucne"><li>„droga“</li><li>„čaj“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pacient ima napenjanje po obroku. Kateri čaj in kako ga pripravi?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>Komarček, kumina, meta (karminativi).</p></div></li>
               <li><p class="korak">Priprava.</p><div class="na-nalogi"><p>Plodove zdrobi, 1 čajna žlička na skodelico, infuz 10 min pokrito.</p></div></li>
               <li><p class="korak">Uporaba.</p><div class="na-nalogi"><p>2–3 skodelice na dan po obroku.</p></div></li>
@@ -119,14 +119,15 @@
             </div>
             <p>V maščobah topni (A, D, E, K) se kopičijo – nevarnost prevelikega odmerjanja. Železo jemlji ločeno od mleka in antacidov.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Svetuj ob pomanjkanju železa</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako svetuješ jemanje železovih tablet?</p></div>
+              <h4>Naloga 2: Svetuj ob pomanjkanju železa</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »železo«, »svetuj«.</p><ul class="kljucne"><li>„minerali“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako svetuješ jemanje železovih tablet?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Kdaj.</p><div class="na-nalogi"><p>Na prazen želodec, z vitaminom C (sok) za boljšo absorpcijo.</p></div></li>
               <li><p class="korak">Česa ne.</p><div class="na-nalogi"><p>Ne s kavo, čajem, mlekom, antacidi (2 uri razmika).</p></div></li>
               <li><p class="korak">Neželeno.</p><div class="na-nalogi"><p>Temno blato, zaprtje, slabost.</p></div></li>
@@ -135,23 +136,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Svetuj čaj</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Svetuj ob pomanjkanju železa</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -165,6 +149,15 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_farmacija/snov/far_otc_koza_drugo/far_otc_koza_drugo_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Zdravila brez recepta: koža, oči, sečila in drugo</strong></span>
+            </a>
+        </nav>
+
 
 
       </div>

@@ -57,7 +57,6 @@
             <li><a href="#sklop-3"><span class="kazalo-st">10.3</span> Intervala in testa za \(a\) in \(b\)</a></li>
             <li><a href="#sklop-4"><span class="kazalo-st">10.4</span> Napoved in interval za \(y(x_0)\)</a></li>
             <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -77,13 +76,14 @@
             </ul>
             <p><strong>Neodvisna</strong> spremenljivka \(X\) je tista, s katero napovedujemo (vzrok, čas učenja); <strong>odvisna</strong> \(Y\) je tista, ki jo napovedujemo (posledica, uspeh).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Enačba regresijske premice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Čas učenja \(x\) (h): 4, 9, 10, 14, 4, 7, 12, 22, 1, 17; uspeh \(y\) (%): 31, 58, 65, 73, 37, 44, 60, 91, 21, 84. Zapiši regresijsko premico.</p></div>
+              <h4>Naloga 1: Enačba regresijske premice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „enačba regresijske premice“, „odvisnost“, „napovejte“.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Čas učenja \(x\) (h): 4, 9, 10, 14, 4, 7, 12, 22, 1, 17; uspeh \(y\) (%): 31, 58, 65, 73, 37, 44, 60, 91, 21, 84. Zapiši regresijsko premico.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vsote in povprečja.</p><div class="na-nalogi"><p>\(n = 10\), \(\sum x = 100\), \(\sum y = 564\), \(\sum xy = 6945\), \(\sum x^2 = 1376\), \(\sum y^2 = 36562\); \(\bar x = 10\), \(\bar y = 56{,}4\).</p></div></li>
               <li><p class="korak">\(S_{xy}\), \(S_{xx}\) (in \(S_{yy}\) za nadaljevanje).</p><div class="na-nalogi"><p>\(S_{xy} = 6945 - 10 \cdot 10 \cdot 56{,}4 = 1305\); \(S_{xx} = 1376 - 1000 = 376\); \(S_{yy} = 36562 - 10 \cdot 56{,}4^2 = 4752{,}4\).</p></div></li>
               <li><p class="korak">\(\hat b\), nato \(\hat a\).</p><div class="na-nalogi"><p>\(\hat b = \frac{1305}{376} = 3{,}471\); \(\hat a = 56{,}4 - 3{,}471 \cdot 10 = 21{,}69\).</p></div></li>
@@ -127,18 +127,21 @@
             <p>Skupna varianca \(s_y^2\) meri, koliko se \(y\) razlikujejo med sabo. Del razlik pojasni premica (različni \(x\)), del ostane nepojasnjen (odstopanja točk od premice, \(s_\varepsilon^2\)). <strong>Koeficient določenosti</strong> \(D = 1 - \frac{s_\varepsilon^2}{s_y^2}\) je delež variance \(Y\), ki je pojasnjen z linearno zvezo z \(X\). \(s_\varepsilon\) je <strong>standardna napaka regresije</strong> (tipično odstopanje točke od premice).</p>
             <p>SPSS izpiše R Square (\(= r^2\)) in Adjusted R Square; formula s tega predmeta (z \(n - 1\) in \(n - 2\)) da prilagojeno vrednost.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Koeficient določenosti \(D\)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za čas učenja in uspeh izračunaj \(D\) in ga razloži.</p></div>
+              <h4>Naloga 2: Koeficient določenosti \(D\)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „koeficient (linearne) določenosti“, „determinacijski koeficient“, „kolikšen delež pojasni“.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za čas učenja in uspeh izračunaj \(D\) in ga razloži.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Skupna varianca \(s_y^2 = \frac{S_{yy}}{n-1}\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{4752{,}4}{9} = 528{,}04\).</p></div></li>
               <li><p class="korak">Nepojasnjena varianca \(s_\varepsilon^2 = \frac{S_{yy} - \hat b S_{xy}}{n-2}\).</p><div class="na-nalogi"><p>\(s_\varepsilon^2 = \frac{4752{,}4 - 3{,}4707 \cdot 1305}{8} = \frac{223{,}1}{8} = 27{,}88\), \(s_\varepsilon = 5{,}28\).</p></div></li>
               <li><p class="korak">\(D\) in razlaga.</p><div class="na-nalogi"><p>\(D = 1 - \frac{27{,}88}{528{,}04} = 0{,}947\): 94,7 % razlik v uspehu pojasni čas učenja, 5,3 % drugi dejavniki.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer (kolokvij, SPSS):</strong> Življenjska doba naprave (h) in temperatura (°C): R Square 0,919; Coefficients: (Constant) 18811,982, temperatura −292,125. (a) Enačba, odvisna in neodvisna spremenljivka. (b) Napoved pri 23 °C. (c) \(D\).</p><p>(a) \(y = 18811{,}98 - 292{,}125x\); \(X\) temperatura (neodvisna), \(Y\) življenjska doba (odvisna). Na vsako stopinjo višjo temperaturo naprava v povprečju živi 292 ur manj. (b) \(y(23) = 18811{,}98 - 292{,}125 \cdot 23 = 12093\) ur. (c) \(D = 0{,}919\): 91,9 % variabilnosti življenjske dobe pojasni temperatura.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Življenjska doba naprave (h) in temperatura (°C): R Square 0,919; Coefficients: (Constant) 18811,982, temperatura −292,125. (a) Enačba, odvisna in neodvisna spremenljivka. (b) Napoved pri 23 °C. (c) \(D\). <span class="primer-vir">(kolokvij, SPSS)</span></p><div class="na-nalogi"><p>(a) \(y = 18811{,}98 - 292{,}125x\); \(X\) temperatura (neodvisna), \(Y\) življenjska doba (odvisna). Na vsako stopinjo višjo temperaturo naprava v povprečju živi 292 ur manj. (b) \(y(23) = 18811{,}98 - 292{,}125 \cdot 23 = 12093\) ur. (c) \(D = 0{,}919\): 91,9 % variabilnosti življenjske dobe pojasni temperatura.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -153,23 +156,25 @@
             <h3>Razlaga</h3>
             <p>\(\hat a\) in \(\hat b\) sta oceni; z intervalom zaupanja ocenimo, kje sta populacijska \(a\) in \(b\). Vsi intervali in testi v regresiji uporabljajo \(t\) z \(n - 2\) prostostnimi stopnjami. Test \(H_0: b = 0\) je ključen: če \(b = 0\), \(X\) ne vpliva linearno na \(Y\). (Pri enostavni regresiji je enakovreden testu \(\rho = 0\).)</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Intervala zaupanja za \(a\) in \(b\)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Čas učenja: 95 % intervala za \(a\) in \(b\).</p></div>
+              <h4>Naloga 3: Intervala zaupanja za \(a\) in \(b\)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „interval zaupanja za regresijska koeficienta“.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Čas učenja: 95 % intervala za \(a\) in \(b\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">\(t_{\alpha/2;\,n-2}\) in \(s_\varepsilon\).</p><div class="na-nalogi"><p>\(t_{0{,}025;8} = 2{,}306\), \(s_\varepsilon = 5{,}281\).</p></div></li>
               <li><p class="korak">Za \(a\): \(TS = t \cdot s_\varepsilon\sqrt{\frac1n + \frac{\bar x^2}{S_{xx}}}\).</p><div class="na-nalogi"><p>\(\sqrt{0{,}1 + \frac{100}{376}} = 0{,}605\); \(TS = 2{,}306 \cdot 5{,}281 \cdot 0{,}605 = 7{,}37\); \(a \in [14{,}33;\ 29{,}06]\).</p></div></li>
               <li><p class="korak">Za \(b\): \(TS = t \cdot \frac{s_\varepsilon}{\sqrt{S_{xx}}}\).</p><div class="na-nalogi"><p>\(TS = 2{,}306 \cdot \frac{5{,}281}{19{,}39} = 0{,}628\); \(b \in [2{,}84;\ 4{,}10]\). Interval ne vsebuje 0: vpliv časa učenja je statistično značilen.</p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Testa \(a = 0\) in \(b = 0\)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Starost \(x\): 40, 28, 34, 27, 21, 38, 19, 55, 31, 35; dni odsotnosti \(y\): 1, 6, 6, 9, 12, 4, 13, 2, 5, 3. Testiraj, da sta \(a\) in \(b\) različna od 0 (\(\alpha = 0{,}05\)).</p></div>
+              <h4>Naloga 4: Testa \(a = 0\) in \(b = 0\)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „testirajte hipotezi o regresijskih koeficientih“, „ali je naklon značilen“.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Starost \(x\): 40, 28, 34, 27, 21, 38, 19, 55, 31, 35; dni odsotnosti \(y\): 1, 6, 6, 9, 12, 4, 13, 2, 5, 3. Testiraj, da sta \(a\) in \(b\) različna od 0 (\(\alpha = 0{,}05\)).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Premica in \(s_\varepsilon\).</p><div class="na-nalogi"><p>\(\bar x = 32{,}8\), \(\bar y = 6{,}1\), \(S_{xy} = -324{,}8\), \(S_{xx} = 967{,}6\), \(S_{yy} = 148{,}9\). \(\hat b = -0{,}3357\), \(\hat a = 17{,}11\). \(s_\varepsilon^2 = \frac{148{,}9 - 0{,}3357 \cdot 324{,}8}{8} = 4{,}984\), \(s_\varepsilon = 2{,}233\).</p></div></li>
               <li><p class="korak">Test za \(b\).</p><div class="na-nalogi"><p>\(H_0: b = 0\), \(H_1: b \ne 0\). \(t = \frac{-0{,}3357}{2{,}233}\sqrt{967{,}6} = -4{,}68\); \(|t| \ge 2{,}306\): \(H_0\) zavrnemo, starost značilno vpliva na odsotnost.</p></div></li>
               <li><p class="korak">Test za \(a\).</p><div class="na-nalogi"><p>\(H_0: a = 0\), \(H_1: a \ne 0\). \(t = \frac{17{,}11\sqrt{10 \cdot 967{,}6}}{2{,}233\sqrt{967{,}6 + 10 \cdot 32{,}8^2}} = \frac{1683{,}1}{241{,}8} = 6{,}96 \ge 2{,}306\): \(H_0\) zavrnemo, konstanta je različna od 0.</p></div></li>
@@ -188,13 +193,14 @@
             <h3>Razlaga</h3>
             <p>Točkasta napoved za izbrani \(x_0\) je \(y_0 = \hat a + \hat b x_0\). Interval zaupanja za vrednost \(y\) pri \(x_0\) je najožji pri \(x_0 = \bar x\) in se širi, ko se \(x_0\) oddaljuje od povprečja. Napovedi daleč izven območja podatkov (ekstrapolacija) so nezanesljive.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Napoved z intervalom zaupanja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>IQ \(x\): 95, 85, 80, 70, 60; izpit \(y\): 85, 95, 70, 65, 70. (a) Regresijska premica. (b) \(D\). (c) 99 % interval za rezultat izpita študenta z IQ 80 %.</p></div>
+              <h4>Naloga 5: Napoved z intervalom zaupanja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „ocenite / napovejte \(y\) za \(x = \dots\)“ s stopnjo zaupanja ali tveganja.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>IQ \(x\): 95, 85, 80, 70, 60; izpit \(y\): 85, 95, 70, 65, 70. (a) Regresijska premica. (b) \(D\). (c) 99 % interval za rezultat izpita študenta z IQ 80 %.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Premica.</p><div class="na-nalogi"><p>\(\bar x = 78\), \(\bar y = 77\); \(S_{xy} = 30500 - 5 \cdot 78 \cdot 77 = 470\), \(S_{xx} = 31150 - 30420 = 730\), \(S_{yy} = 30275 - 29645 = 630\). \(\hat b = 0{,}644\), \(\hat a = 77 - 0{,}644 \cdot 78 = 26{,}78\). (a) \(y = 26{,}78 + 0{,}644x\).</p></div></li>
               <li><p class="korak">\(D\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{630}{4} = 157{,}5\); \(s_\varepsilon^2 = \frac{630 - 0{,}644 \cdot 470}{3} = 109{,}13\), \(s_\varepsilon = 10{,}45\). (b) \(D = 1 - \frac{109{,}13}{157{,}5} = 0{,}307\): IQ pojasni le 30,7 % razlik v rezultatu izpita.</p></div></li>
               <li><p class="korak">Točkasta napoved \(y_0\).</p><div class="na-nalogi"><p>\(y_0 = 26{,}78 + 0{,}644 \cdot 80 = 78{,}3\,\%\).</p></div></li>
@@ -211,10 +217,10 @@
             <p>Vse naloge 9. poglavja zbirke (Regresija).</p>
           </div>
           <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
-            <p>Čas učenja in uspeh (podatki v tipu 1). (a) Razsevni diagram. (b) Regresijska premica. (c) \(D\). (d) 95 % intervala za \(a\) in \(b\). (e) Koliko točk doseže študent, ki se uči 18 ur (\(\alpha = 0{,}05\))?</p>
-            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a), (b) <a href="#tip-1">Tip 1</a>: \(y = 21{,}69 + 3{,}471x\). (c) <a href="#tip-2">Tip 2</a>: \(D = 0{,}947\). (d) <a href="#tip-3">Tip 3</a>: \(a \in [14{,}33;\ 29{,}06]\), \(b \in [2{,}84;\ 4{,}10]\).</p><p>(e) \(y_0 = 21{,}69 + 3{,}471 \cdot 18 = 84{,}2\,\%\). \(TS = 2{,}306 \cdot 5{,}281 \cdot \sqrt{1{,}1 + \frac{64}{376}} = 2{,}306 \cdot 5{,}281 \cdot 1{,}127 = 13{,}72\). \(y(18) \in [70{,}4;\ 97{,}9]\,\%\).</p></details></article>
+            <p>Čas učenja in uspeh (podatki v nalogi 1). (a) Razsevni diagram. (b) Regresijska premica. (c) \(D\). (d) 95 % intervala za \(a\) in \(b\). (e) Koliko točk doseže študent, ki se uči 18 ur (\(\alpha = 0{,}05\))?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a), (b) <a href="#tip-1">Naloga 1</a>: \(y = 21{,}69 + 3{,}471x\). (c) <a href="#tip-2">Naloga 2</a>: \(D = 0{,}947\). (d) <a href="#tip-3">Naloga 3</a>: \(a \in [14{,}33;\ 29{,}06]\), \(b \in [2{,}84;\ 4{,}10]\).</p><p>(e) \(y_0 = 21{,}69 + 3{,}471 \cdot 18 = 84{,}2\,\%\). \(TS = 2{,}306 \cdot 5{,}281 \cdot \sqrt{1{,}1 + \frac{64}{376}} = 2{,}306 \cdot 5{,}281 \cdot 1{,}127 = 13{,}72\). \(y(18) \in [70{,}4;\ 97{,}9]\,\%\).</p></details></article>
           <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
-            <p>Starost in absentizem (podatki v tipu 4). (a) Razsevni diagram. (b) Premica. (c) \(D\). (d) Testa za \(a\) in \(b\) (\(\alpha = 0{,}05\)). (e) 95 % interval za število dni odsotnosti 42-letnega delavca.</p>
+            <p>Starost in absentizem (podatki v nalogi 4). (a) Razsevni diagram. (b) Premica. (c) \(D\). (d) Testa za \(a\) in \(b\) (\(\alpha = 0{,}05\)). (e) 95 % interval za število dni odsotnosti 42-letnega delavca.</p>
             <details class="st-resitev"><summary>Rešitev po korakih</summary><figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Starost in dnevi odsotnosti z regresijsko premico" xmlns="http://www.w3.org/2000/svg">
 <line x1="52" y1="213.2" x2="444" y2="213.2" class="s-mreza"/><text x="46" y="217.2" text-anchor="end" class="s-os-txt">0</text>
 <line x1="52" y1="178.5" x2="444" y2="178.5" class="s-mreza"/><text x="46" y="182.5" text-anchor="end" class="s-os-txt">2,5</text>
@@ -239,7 +245,7 @@
 <circle cx="191.7" cy="143.8" r="4" class="s-tocka"/>
 <circle cx="229.2" cy="171.6" r="4" class="s-tocka"/>
 <text x="444" y="250" text-anchor="end" class="s-txt-muted">starost (let)</text><text x="56" y="26" class="s-txt-muted">dni odsotnosti</text>
-</svg><figcaption>(a) Padajoč oblak točk.</figcaption></figure><p>(b) \(y = 17{,}11 - 0{,}336x\): vsako leto starosti v povprečju pomeni 0,34 dneva manj odsotnosti. (c) \(s_y^2 = \frac{148{,}9}{9} = 16{,}54\), \(s_\varepsilon^2 = 4{,}984\): \(D = 1 - \frac{4{,}984}{16{,}54} = 0{,}699\); starost pojasni 69,9 % razlik v odsotnosti. (d) <a href="#tip-4">Tip 4</a>: oba koeficienta sta značilno različna od 0.</p><p>(e) \(y_0 = 17{,}11 - 0{,}3357 \cdot 42 = 3{,}0\) dni. \(TS = 2{,}306 \cdot 2{,}233 \cdot \sqrt{1{,}1 + \frac{(42 - 32{,}8)^2}{967{,}6}} = 2{,}306 \cdot 2{,}233 \cdot 1{,}090 = 5{,}61\). \([-2{,}6;\ 8{,}6]\); ker odsotnost ne more biti negativna: \([0;\ 8{,}6]\) dni.</p></details></article>
+</svg><figcaption>(a) Padajoč oblak točk.</figcaption></figure><p>(b) \(y = 17{,}11 - 0{,}336x\): vsako leto starosti v povprečju pomeni 0,34 dneva manj odsotnosti. (c) \(s_y^2 = \frac{148{,}9}{9} = 16{,}54\), \(s_\varepsilon^2 = 4{,}984\): \(D = 1 - \frac{4{,}984}{16{,}54} = 0{,}699\); starost pojasni 69,9 % razlik v odsotnosti. (d) <a href="#tip-4">Naloga 4</a>: oba koeficienta sta značilno različna od 0.</p><p>(e) \(y_0 = 17{,}11 - 0{,}3357 \cdot 42 = 3{,}0\) dni. \(TS = 2{,}306 \cdot 2{,}233 \cdot \sqrt{1{,}1 + \frac{(42 - 32{,}8)^2}{967{,}6}} = 2{,}306 \cdot 2{,}233 \cdot 1{,}090 = 5{,}61\). \([-2{,}6;\ 8{,}6]\); ker odsotnost ne more biti negativna: \([0;\ 8{,}6]\) dni.</p></details></article>
           <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
             <p>Letni prihodek \(x\) (1000 €): 14, 18, 22, 28, 35, 39, 42; delež za hrano \(y\) (%): 35, 33, 32, 29, 23, 19, 17. (a) Razsevni diagram. (b) Premica. (c) \(D\). (d) Napoved, koliko denarja porabi družina s 20 000 € prihodka za hrano, in 95 % interval.</p>
             <details class="st-resitev"><summary>Rešitev po korakih</summary><figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Prihodek in delež za hrano z regresijsko premico" xmlns="http://www.w3.org/2000/svg">
@@ -266,19 +272,6 @@
 </svg><figcaption>(a) Točke skoraj na padajoči premici.</figcaption></figure><p>(b) \(n = 7\), \(\sum x = 198\), \(\sum y = 188\), \(\sum xy = 4860\), \(\sum x^2 = 6298\), \(\sum y^2 = 5358\); \(\bar x = 28{,}286\), \(\bar y = 26{,}857\). \(S_{xy} = -457{,}71\), \(S_{xx} = 697{,}43\), \(S_{yy} = 308{,}86\). \(\hat b = -0{,}656\), \(\hat a = 45{,}42\): \(y = 45{,}42 - 0{,}656x\). Vsakih 1000 € višji prihodek pomeni v povprečju 0,66 odstotne točke manjši delež za hrano.</p><p>(c) \(s_y^2 = 51{,}48\), \(s_\varepsilon^2 = \frac{308{,}86 - 0{,}6563 \cdot 457{,}71}{5} = 1{,}693\): \(D = 0{,}967\).</p><p>(d) \(y_0 = 45{,}42 - 0{,}656 \cdot 20 = 32{,}3\,\%\), torej \(0{,}323 \cdot 20000 = 6459\) €. \(TS = 2{,}571 \cdot 1{,}301 \cdot \sqrt{\frac87 + \frac{(20 - 28{,}29)^2}{697{,}43}} = 3{,}73\): \([28{,}6;\ 36{,}0]\,\%\), v evrih \([5714;\ 7204]\) €.</p></details></article>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head"><h2>Ključ: kateri tip naloge je to?</h2></div>
-          <div class="info-card"><div class="tabela-wrap"><table class="tabela">
-            <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-            <tbody>
-              <tr><td>„enačba regresijske premice“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-              <tr><td>„koeficient določenosti“, „delež pojasnjene variance“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-              <tr><td>„interval zaupanja za \(a\) in \(b\)“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-              <tr><td>„testirajte, da sta \(a\) in \(b\) različna od 0“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-              <tr><td>„napovejte / ocenite \(y\) za \(x = \dots\)“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-            </tbody>
-          </table></div></div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head"><h2>Pogoste napake</h2></div>
@@ -294,11 +287,21 @@
         <section class="subsection">
           <div class="subsection-head"><h2>Vadi naprej</h2></div>
           <div class="link-list">
-            <a class="link-item" href="/views/statistika/snov/casovne_vrste/casovne_vrste_razlaga.html">
-              <span class="link-item-text"><strong>Naslednje poglavje: Časovne vrste</strong><small>Indeksi in linearni trend</small></span><span class="arrow">→</span>
-            </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/statistika/snov/korelacija/korelacija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Korelacija</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/statistika/snov/casovne_vrste/casovne_vrste_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Časovne vrste</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

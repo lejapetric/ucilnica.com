@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Plinski zakoni</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Krožni procesi</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,14 +74,15 @@
             </div>
             <p><strong>Prvi zakon</strong>: Q = ΔU + W. Specifična toplota: Q = m c ΔT.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izohorno segrevanje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Jeklenka 20 L, zrak 150 bar pri 20 °C se segreje na 50 °C. Tlak?</p></div>
+              <h4>Naloga 1: Izohorno segrevanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »tlak po segrevanju«, »zaprta posoda«.</p><ul class="kljucne"><li>„izohora“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Jeklenka 20 L, zrak 150 bar pri 20 °C se segreje na 50 °C. Tlak?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Sprememba.</p><div class="na-nalogi"><p>V = konst. → p/T = konst.</p></div></li>
               <li><p class="korak">Temperature v K.</p><div class="na-nalogi"><p>293 K → 323 K.</p></div></li>
               <li><p class="korak">Tlak.</p><div class="na-nalogi"><p>p₂ = 150 · 323/293 ≈ 165 bar.</p></div></li>
@@ -108,14 +108,15 @@
               <li><strong>hladilni proces / toplotna črpalka</strong>: kompresor, kondenzator, ekspanzijski ventil, uparjalnik; grelno število COP = Q_v/W.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Carnotov izkoristek</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Toplotni stroj dela med 500 °C in 30 °C. Največji izkoristek?</p></div>
+              <h4>Naloga 2: Carnotov izkoristek</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izkoristek«, »Carnot«.</p><ul class="kljucne"><li>„Carnot“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Toplotni stroj dela med 500 °C in 30 °C. Največji izkoristek?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Temperature v K.</p><div class="na-nalogi"><p>773 K in 303 K.</p></div></li>
               <li><p class="korak">Izkoristek.</p><div class="na-nalogi"><p>η = 1 − 303/773 ≈ 0,61.</p></div></li>
               <li><p class="korak">Razlaga.</p><div class="na-nalogi"><p>Realni stroji imajo manj zaradi izgub.</p></div></li>
@@ -124,23 +125,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izohorno segrevanje</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Carnotov izkoristek</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -154,6 +138,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_strojnistvo/snov/str_strojni_elementi/str_strojni_elementi_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Strojni elementi</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_strojnistvo/snov/str_prenos_toplote_energija/str_prenos_toplote_energija_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Prenos toplote in energijski viri</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>
