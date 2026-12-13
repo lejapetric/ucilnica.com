@@ -4865,3 +4865,15 @@ html[data-predmet] .naloge-v2 .tip-naloga-oznaka, .naloge-v2 .tip-naloga-oznaka 
 }
 .naloge-v2 .tip-naloga-oznaka::after { content: ":"; }
 .naloge-v2 .tip-naloga > p:first-of-type { display: inline; }
+/* naloga ločena od »Kako prepoznaš« s črto in večjo pisavo */
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--space-3);
+    margin-top: var(--space-3);
+}
+.naloge-v2 .tip-naloge .tip-naloga > p:first-of-type {
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+html[data-predmet] .naloge-v2 .tip-naloga-oznaka, .naloge-v2 .tip-naloga-oznaka { font-size: 1rem; }
