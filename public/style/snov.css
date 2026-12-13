@@ -4495,8 +4495,8 @@ details.matura-pola[open] .matura-pola-puscica {
     z-index: -1;
     inset: -1px -5px -2px -4px;
     background:
-        linear-gradient(90deg, rgba(240, 200, 0, 0.35), transparent 7px, transparent calc(100% - 6px), rgba(240, 200, 0, 0.4)),
-        linear-gradient(178deg, rgba(255, 232, 40, 0.62), rgba(255, 222, 30, 0.72) 55%, rgba(255, 228, 50, 0.58));
+        linear-gradient(90deg, rgba(235, 240, 0, 0.3), transparent 7px, transparent calc(100% - 6px), rgba(235, 240, 0, 0.32)),
+        linear-gradient(178deg, rgba(255, 255, 60, 0.7), rgba(255, 250, 40, 0.8) 55%, rgba(255, 255, 70, 0.68));
     border-radius: 0.7em 0.25em 0.9em 0.3em / 0.35em 0.8em 0.3em 0.9em;
     transform: rotate(-0.8deg) skewX(-6deg);
     mix-blend-mode: multiply;
