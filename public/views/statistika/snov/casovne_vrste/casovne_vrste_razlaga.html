@@ -53,7 +53,6 @@
             <li><a href="#sklop-1"><span class="kazalo-st">11.1</span> Elementarni kazalci dinamike</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">11.2</span> Tehnični čas in linearni trend</a></li>
             <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -74,13 +73,14 @@
             </ul>
             <p>Verižni indeks, tempo rasti in koeficient dinamike so definirani od drugega obdobja naprej (\(k = 2, \dots, n\)); \(T_2\) je torej sprememba iz 1. v 2. obdobje.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Kazalci dinamike</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Povprečna cena parcele (€/m²) v 7 letih: 23, 27, 25, 32, 33, 28, 35. Izračunaj (i) četrti bazni indeks, če je \(y_b = \bar y\), (ii) drugi tempo rasti, (iii) prvi koeficient dinamike, (iv) tretji verižni indeks.</p></div>
+              <h4>Naloga 1: Kazalci dinamike</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „indeks“, „tempo rasti“, „koeficient dinamike“.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Povprečna cena parcele (€/m²) v 7 letih: 23, 27, 25, 32, 33, 28, 35. Izračunaj (i) četrti bazni indeks, če je \(y_b = \bar y\), (ii) drugi tempo rasti, (iii) prvi koeficient dinamike, (iv) tretji verižni indeks.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi bazo.</p><div class="na-nalogi"><p>\(\bar y = \frac{203}{7} = 29\).</p></div></li>
               <li><p class="korak">Bazni indeks: \(\frac{y_k}{y_b} \cdot 100\).</p><div class="na-nalogi"><p>(i) \(I_{4/b} = \frac{32}{29} \cdot 100 = 110{,}3\): v 4. letu je bila cena 10,3 % nad povprečjem obdobja.</p></div></li>
               <li><p class="korak">Tempo rasti in koeficient dinamike iz zaporednih vrednosti.</p><div class="na-nalogi"><p>(ii) \(T_2 = \frac{27 - 23}{23} \cdot 100 = 17{,}4\,\%\): v 2. letu je cena zrasla za 17,4 %. (iii) Prvi koeficient dinamike je \(K_2 = \frac{27}{23} = 1{,}174\).</p></div></li>
@@ -107,13 +107,14 @@
             <p>Ker je \(\sum T = 0\), se formuli za regresijo poenostavita: \(\hat a = \bar y\) in \(\hat b = \frac{\sum Ty}{\sum T^2}\). \(\hat b\) je sprememba na <strong>en korak \(T\)</strong>: pri lihem \(n\) na leto, pri sodem \(n\) na pol leta (ker je med zaporednima letoma korak 2, je letna sprememba \(2\hat b\)).</p>
             <p><strong>Napoved:</strong> nadaljuj tehnični čas z istim korakom (lih \(n = 7\): 8. leto ima \(T = 4\); sod \(n = 6\): 7. obdobje ima \(T = 7\)) in vstavi v \(y(T)\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Linearni trend, \(n\) lih</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Cena parcele: 23, 27, 25, 32, 33, 28, 35. (a) Enačba linearnega trenda. (b) Ali lahko v 9. letu pričakujemo ceno nad 37 €?</p></div>
+              <h4>Naloga 2: Linearni trend, \(n\) lih</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „linearni trend“, „napovejte za naslednje leto“.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Cena parcele: 23, 27, 25, 32, 33, 28, 35. (a) Enačba linearnega trenda. (b) Ali lahko v 9. letu pričakujemo ceno nad 37 €?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Tehnični čas.</p><div class="na-nalogi"><p>\(n = 7\): \(T = -3, -2, -1, 0, 1, 2, 3\); \(\sum T^2 = 28\).</p></div></li>
               <li><p class="korak">\(\sum y\), \(\sum Ty\).</p><div class="na-nalogi"><p>\(\sum y = 203\); \(\sum Ty = -69 - 54 - 25 + 0 + 33 + 56 + 105 = 46\).</p></div></li>
               <li><p class="korak">\(\hat a\), \(\hat b\) in enačba.</p><div class="na-nalogi"><p>\(\hat a = 29\), \(\hat b = \frac{46}{28} = 1{,}643\). (a) \(y(T) = 29 + 1{,}643T\) (\(T = 0\) v 4. letu): cena v povprečju raste za 1,64 € na leto.</p></div></li>
@@ -121,10 +122,11 @@
               </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Linearni trend, \(n\) sod</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>Število nočitev v hotelu jan–jun: 297, 280, 315, 291, 322, 329. (a) Katero metodo uporabimo za napoved za jul–sep? (b) Tehnični čas. Dodatno: napoved.</p></div>
+              <h4>Naloga 3: Linearni trend, \(n\) sod</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sodo število obdobij.</p></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>Število nočitev v hotelu jan–jun: 297, 280, 315, 291, 322, 329. (a) Katero metodo uporabimo za napoved za jul–sep? (b) Tehnični čas. Dodatno: napoved.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Metoda in tehnični čas.</p><div class="na-nalogi"><p>(a) Linearni trend (časovna vrsta, napoved z ekstrapolacijo trenda). (b) \(n = 6\): \(T = -5, -3, -1, 1, 3, 5\); \(\sum T^2 = 70\).</p></div></li>
               <li><p class="korak">\(\hat a\), \(\hat b\).</p><div class="na-nalogi"><p>\(\sum y = 1834\), \(\hat a = 305{,}67\). \(\sum Ty = -1485 - 840 - 315 + 291 + 966 + 1645 = 262\), \(\hat b = \frac{262}{70} = 3{,}743\). \(y(T) = 305{,}67 + 3{,}743T\) (mesečno povečanje \(2\hat b = 7{,}5\) nočitve).</p></div></li>
               <li><p class="korak">Napoved (korak 2).</p><div class="na-nalogi"><p>Julij \(T = 7\): 332; avgust \(T = 9\): 339; september \(T = 11\): 347 nočitev.</p></div></li>
@@ -228,17 +230,6 @@
             <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(n = 8\): \(T = -7, -5, -3, -1, 1, 3, 5, 7\), \(\sum T^2 = 168\); \(\hat a = \frac{872}{8} = 109\); \(\sum Ty = -692\), \(\hat b = -4{,}119\). \(y(T) = 109 - 4{,}119T\); letno manj \(8{,}24\) novorojenčka. (b) Padajoča premica. (c) 9. leto \(T = 9\): 71,9 ≈ 72; 10. leto \(T = 11\): 63,7 ≈ 64 novorojenčkov.</p></details></article>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head"><h2>Ključ: kateri tip naloge je to?</h2></div>
-          <div class="info-card"><div class="tabela-wrap"><table class="tabela">
-            <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-            <tbody>
-              <tr><td>„bazni / verižni indeks“, „tempo rasti“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-              <tr><td>„linearni trend“, liho število obdobij</td><td><a href="#tip-2">Tip 2</a></td></tr>
-              <tr><td>„linearni trend“, sodo število obdobij</td><td><a href="#tip-3">Tip 3</a></td></tr>
-            </tbody>
-          </table></div></div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head"><h2>Pogoste napake</h2></div>
@@ -258,6 +249,15 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/statistika/snov/regresija/regresija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Linearna regresija</strong></span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Zgradba lasu</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Analiza las</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -74,14 +73,15 @@
             <p><strong>Keratin</strong> je beljakovina z veliko cisteina. Vezi: <strong>disulfidne (cistinske)</strong> – najmočnejše, spremenimo jih s trajno; <strong>vodikove</strong> – pretrga jih voda (fen frizura); <strong>solne</strong> – odvisne od pH.</p>
             <p>Lasni mešiček, lasna čebulica s papilo (prehrana), lojnica, mišica dvigalka. <strong>Rastne faze</strong>: anagen (rast, 2–6 let), katagen (prehod), telogen (mirovanje, izpad).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Pojasni postopek z vezmi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zakaj fen frizura po pranju izgine, trajna pa ne?</p></div>
+              <h4>Naloga 1: Pojasni postopek z vezmi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »vezi«, »trajno«.</p><ul class="kljucne"><li>„keratin“</li><li>„vezi“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zakaj fen frizura po pranju izgine, trajna pa ne?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Fen frizura.</p><div class="na-nalogi"><p>Spremeni le vodikove vezi.</p></div></li>
               <li><p class="korak">Voda.</p><div class="na-nalogi"><p>Vodikove vezi se ob vlaženju vrnejo.</p></div></li>
               <li><p class="korak">Trajna.</p><div class="na-nalogi"><p>Spremeni disulfidne vezi, ki jih voda ne pretrga.</p></div></li>
@@ -114,14 +114,15 @@
             </div>
             <p>Test na trak (prameni) in test občutljivosti kože 48 ur pred barvanjem.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Izvedi analizo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Stranka želi trajno. Lasje so razbarvani, pri vlaženju se raztegnejo in ne vrnejo. Kaj ugotoviš?</p></div>
+              <h4>Naloga 2: Izvedi analizo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »analiza«, »elastičnost«.</p><ul class="kljucne"><li>„analiza las“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Stranka želi trajno. Lasje so razbarvani, pri vlaženju se raztegnejo in ne vrnejo. Kaj ugotoviš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Elastičnost.</p><div class="na-nalogi"><p>Slaba – poškodovana skorja.</p></div></li>
               <li><p class="korak">Poroznost.</p><div class="na-nalogi"><p>Velika (razbarvani).</p></div></li>
               <li><p class="korak">Odločitev.</p><div class="na-nalogi"><p>Trajne ne priporočiš ali le blag preparat za poškodovane lase po testu pramena; najprej nega.</p></div></li>
@@ -130,23 +131,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Pojasni postopek z vezmi</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Izvedi analizo</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -160,6 +144,16 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <span></span>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_frizerstvo/snov/fri_lasisce/fri_lasisce_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Koža lasišča in spremembe</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

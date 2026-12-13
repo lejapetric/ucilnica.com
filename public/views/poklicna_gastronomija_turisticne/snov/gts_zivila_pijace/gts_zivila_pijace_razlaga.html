@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Živila</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Pijače</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -76,14 +75,15 @@
             </div>
             <p>Shranjevanje: hladilnik 0–5 °C, zamrzovalnik −18 °C, FIFO, ločeno surovo in toplotno obdelano.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Pravilno shranjevanje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prevzameš svežo ribo in mleto meso. Kako ju shraniš?</p></div>
+              <h4>Naloga 1: Pravilno shranjevanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »shranjevanje«, »prevzem«.</p><ul class="kljucne"><li>„hladna veriga“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prevzameš svežo ribo in mleto meso. Kako ju shraniš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Kontrola ob prevzemu.</p><div class="na-nalogi"><p>Temperatura, vonj, embalaža, rok.</p></div></li>
               <li><p class="korak">Shranjevanje.</p><div class="na-nalogi"><p>Riba na ledu v hladilnici 0–2 °C, mleto meso do 2 °C.</p></div></li>
               <li><p class="korak">Poraba.</p><div class="na-nalogi"><p>Isti ali naslednji dan, FIFO.</p></div></li>
@@ -114,14 +114,15 @@
             </div>
             <p>Vino: belo k ribam in belemu mesu, rdeče k rdečemu mesu in divjačini, sladko k sladicam; regija k regiji. Kava: espresso (25–30 mL, 25 s), kapučino, makiato. Čaj: črni (vrela voda, 3–5 min), zeleni (70–80 °C). Žgane pijače: sadjevec, brinjevec, viljamovka, konjak, viski.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Priporoči vino</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gost naroči postrv na žaru. Katero slovensko vino priporočiš in kako ga postrežeš?</p></div>
+              <h4>Naloga 2: Priporoči vino</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »priporoči vino«.</p><ul class="kljucne"><li>„vino“</li><li>„jed“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gost naroči postrv na žaru. Katero slovensko vino priporočiš in kako ga postrežeš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Uskladitev.</p><div class="na-nalogi"><p>Lahka riba → suho belo vino.</p></div></li>
               <li><p class="korak">Predlog.</p><div class="na-nalogi"><p>Sauvignon ali rebula.</p></div></li>
               <li><p class="korak">Postrežba.</p><div class="na-nalogi"><p>10 °C, pokažeš etiketo, poskus gostitelju, nato natočiš.</p></div></li>
@@ -130,23 +131,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Pravilno shranjevanje</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Priporoči vino</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -160,6 +144,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_gastronomija_turisticne/snov/gts_menuji_prehrana/gts_menuji_prehrana_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Menuji in prehrana</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_gastronomija_turisticne/snov/gts_poslovanje/gts_poslovanje_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Uspešnost poslovanja in kalkulacije</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

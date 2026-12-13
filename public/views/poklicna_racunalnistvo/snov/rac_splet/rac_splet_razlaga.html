@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> HTML</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> CSS in odzivnost</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -76,14 +75,15 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Napiši obrazec</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši obrazec za prijavo na novice z e-naslovom in gumbom.</p></div>
+              <h4>Naloga 1: Napiši obrazec</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »obrazec«, »input«.</p><ul class="kljucne"><li>„HTML“</li><li>„obrazec“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši obrazec za prijavo na novice z e-naslovom in gumbom.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Element form.</p><div class="na-nalogi"><p>&lt;form action="/prijava" method="post"&gt;</p></div></li>
               <li><p class="korak">Polje z oznako.</p><div class="na-nalogi"><p>&lt;label for="mail"&gt;E-naslov&lt;/label&gt; &lt;input type="email" id="mail" name="mail" required&gt;</p></div></li>
               <li><p class="korak">Gumb.</p><div class="na-nalogi"><p>&lt;button type="submit"&gt;Prijavi se&lt;/button&gt;&lt;/form&gt;</p></div></li>
@@ -116,14 +116,15 @@
             <p><strong>Škatlasti model</strong>: vsebina + padding (notranji rob) + border + margin (zunanji rob); box-sizing: border-box vključi padding in rob v širino.</p>
             <p><strong>Flexbox</strong>: display: flex; justify-content (glavna os), align-items (prečna), flex-wrap. <strong>Odzivnost</strong>: meta viewport, relativne enote (%, rem, vw), @media (max-width: 600px) { … }.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Postavi menijske povezave v vrsto</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Povezave v nav naj bodo v eni vrsti z razmikom, na telefonu ena pod drugo.</p></div>
+              <h4>Naloga 2: Postavi menijske povezave v vrsto</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »flex«, »media«.</p><ul class="kljucne"><li>„CSS“</li><li>„flexbox“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Povezave v nav naj bodo v eni vrsti z razmikom, na telefonu ena pod drugo.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vrsta.</p><div class="na-nalogi"><p>nav { display: flex; gap: 1rem; }</p></div></li>
               <li><p class="korak">Poravnava.</p><div class="na-nalogi"><p>justify-content: center;</p></div></li>
               <li><p class="korak">Telefon.</p><div class="na-nalogi"><p>@media (max-width: 600px) { nav { flex-direction: column; } }</p></div></li>
@@ -132,23 +133,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Napiši obrazec</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Postavi menijske povezave v vrsto</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -162,6 +146,15 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_racunalnistvo/snov/rac_algoritmi_programiranje/rac_algoritmi_programiranje_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Algoritmi in programiranje</strong></span>
+            </a>
+        </nav>
+
 
 
       </div>

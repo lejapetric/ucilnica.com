@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Uradni dopis in poslovno pismo</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Poročila in ocene</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -84,14 +83,15 @@
             </div>
             <div class="pazi">Uporabljaj <strong>Lei / Voi</strong> z veliko začetnico, pogojnik vljudnosti (<em>vorrei, sarei grato</em>) in brez okrajšav.</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Napiši reklamacijo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kupil si prenosnik, ki se po tednu dni ne prižge. Napiši reklamacijo trgovini (100–150 besed).</p></div>
+              <h4>Naloga 1: Napiši reklamacijo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »scrivi un reclamo«, »lettera formale«.</p><ul class="kljucne"><li>„reclamo“</li><li>„lettera formale“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kupil si prenosnik, ki se po tednu dni ne prižge. Napiši reklamacijo trgovini (100–150 besed).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Glava: pošiljatelj, naslovnik, kraj, datum, oggetto.</p><div class="na-nalogi"><p>Oggetto: Reclamo per computer portatile difettoso.</p></div></li>
               <li><p class="korak">Uvod: kaj, kdaj, kje si kupil (številka računa).</p><div class="na-nalogi"><p>Il 2 maggio ho acquistato presso il Vostro negozio …</p></div></li>
               <li><p class="korak">Jedro: opis napake in posledic.</p><div class="na-nalogi"><p>Dopo una settimana il computer non si accende più.</p></div></li>
@@ -125,14 +125,15 @@
             </div>
             <p><strong>Ločila:</strong> vejica loči naštevanje in vrinjene stavke, ne loči pa osebka od povedka; podpičje loči daljše dele naštevanja; dvopičje uvaja naštevanje ali premi govor.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Napiši zapisnik sestanka</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši zapisnik sestanka razrednega sveta dijakov.</p></div>
+              <h4>Naloga 2: Napiši zapisnik sestanka</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »verbale«, »resoconto della riunione«.</p><ul class="kljucne"><li>„verbale“</li><li>„riunione“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši zapisnik sestanka razrednega sveta dijakov.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Uvodni podatki.</p><div class="na-nalogi"><p>Il giorno 12 marzo 2027, alle ore 13, nell'aula 5 si è riunito il consiglio …</p></div></li>
               <li><p class="korak">Prisotni in dnevni red.</p><div class="na-nalogi"><p>Presenti: … Ordine del giorno: 1. gita scolastica, 2. varie.</p></div></li>
               <li><p class="korak">Potek po točkah, brezosebno.</p><div class="na-nalogi"><p>Si è discusso …, si è deciso …</p></div></li>
@@ -142,23 +143,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Napiši reklamacijo</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Napiši zapisnik sestanka</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -172,6 +156,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_italijanscina/snov/ita_analisi_testo/ita_analisi_testo_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Razumevanje neumetnostnega besedila</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_italijanscina/snov/ita_lessico/ita_lessico_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Besedišče in pomen besed</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

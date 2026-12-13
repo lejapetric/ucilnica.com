@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Diode in napajalniki</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Tranzistor in operacijski ojačevalnik</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -74,14 +73,15 @@
             </div>
             <div class="pazi"><strong>Predupor LED:</strong> R = (U − U_LED)/I_LED. <strong>Zenerjev stabilizator:</strong> R = (U_vh − U_Z)/(I_Z + I_b).</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Predupor za LED</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>LED (2 V, 20 mA) na 12 V. Izračunaj predupor in njegovo moč.</p></div>
+              <h4>Naloga 1: Predupor za LED</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »predupor«, »LED«.</p><ul class="kljucne"><li>„dioda“</li><li>„upor“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>LED (2 V, 20 mA) na 12 V. Izračunaj predupor in njegovo moč.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Napetost na uporu.</p><div class="na-nalogi"><p>12 − 2 = 10 V.</p></div></li>
               <li><p class="korak">Upornost.</p><div class="na-nalogi"><p>R = 10/0,02 = 500 Ω (izberi 510 Ω).</p></div></li>
               <li><p class="korak">Moč.</p><div class="na-nalogi"><p>P = 10 · 0,02 = 0,2 W → upor 0,25 W.</p></div></li>
@@ -112,14 +112,15 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Ojačenje OP</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Invertirajoči ojačevalnik: R₁ = 10 kΩ, R_f = 47 kΩ, U_vh = 0,2 V. U_izh?</p></div>
+              <h4>Naloga 2: Ojačenje OP</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »operacijski ojačevalnik«, »ojačenje«.</p><ul class="kljucne"><li>„OP“</li><li>„ojačenje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Invertirajoči ojačevalnik: R₁ = 10 kΩ, R_f = 47 kΩ, U_vh = 0,2 V. U_izh?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vezava.</p><div class="na-nalogi"><p>Invertirajoča.</p></div></li>
               <li><p class="korak">Ojačenje.</p><div class="na-nalogi"><p>A = −47/10 = −4,7.</p></div></li>
               <li><p class="korak">Izhod.</p><div class="na-nalogi"><p>U_izh = −4,7 · 0,2 = −0,94 V.</p></div></li>
@@ -128,23 +129,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Predupor za LED</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Ojačenje OP</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -158,6 +142,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_elektrotehnika/snov/elt_sekvencna_plk/elt_sekvencna_plk_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Sekvenčna vezja in krmilniki</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_elektrotehnika/snov/elt_instalacije_zascita/elt_instalacije_zascita_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Električne inštalacije in zaščita</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

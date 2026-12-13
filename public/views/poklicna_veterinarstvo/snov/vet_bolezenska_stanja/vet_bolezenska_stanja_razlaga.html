@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Splošna stanja in bolezni</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Kužne bolezni in cepljenje</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,14 +74,15 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Prepoznaj nujno stanje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Doga po obroku slini, poskuša bruhati, trebuh je napet. Kaj sumiš?</p></div>
+              <h4>Naloga 1: Prepoznaj nujno stanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »nujno stanje«.</p><ul class="kljucne"><li>„zasuk želodca“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Doga po obroku slini, poskuša bruhati, trebuh je napet. Kaj sumiš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Znaki.</p><div class="na-nalogi"><p>Neuspešno bruhanje, napet trebuh, velik pes po obroku.</p></div></li>
               <li><p class="korak">Sum.</p><div class="na-nalogi"><p>Dilatacija in zasuk želodca.</p></div></li>
               <li><p class="korak">Ukrep.</p><div class="na-nalogi"><p>Takoj veterinar, operacija; pripravi kirurško sobo.</p></div></li>
@@ -115,14 +115,15 @@
             </div>
             <p>Cepljenje mladičev psov: 6–8 tednov, ponovitve na 3–4 tedne do 16 tednov, nato letno; steklina po predpisih (Slovenija od 12. tedna, nato po shemi).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Cepilna shema</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Lastnik ima 8 tednov starega mladiča. Kakšno cepljenje mu svetuješ?</p></div>
+              <h4>Naloga 2: Cepilna shema</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »cepljenje«.</p><ul class="kljucne"><li>„cepljenje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Lastnik ima 8 tednov starega mladiča. Kakšno cepljenje mu svetuješ?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prvo cepljenje.</p><div class="na-nalogi"><p>Kombinirano (kuga, parvoviroza, hepatitis).</p></div></li>
               <li><p class="korak">Ponovitve.</p><div class="na-nalogi"><p>Na 3–4 tedne do 16. tedna.</p></div></li>
               <li><p class="korak">Steklina in čip.</p><div class="na-nalogi"><p>Po predpisu od 12 tednov; mikročip in vpis v register.</p></div></li>
@@ -131,23 +132,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Prepoznaj nujno stanje</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Cepilna shema</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -161,6 +145,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_veterinarstvo/snov/vet_anatomija/vet_anatomija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Anatomija in fiziologija živali</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_veterinarstvo/snov/vet_parazitologija/vet_parazitologija_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Parazitologija</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

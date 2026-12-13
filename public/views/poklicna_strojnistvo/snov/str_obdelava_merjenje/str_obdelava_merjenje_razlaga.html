@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Postopki in rezalni parametri</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Merjenje in kontrola</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -64,14 +63,15 @@
             <div class="pazi"><strong>Vrtljaji:</strong> n = 1000 · v_c / (π · d); <strong>hitrost podajanja:</strong> v_f = f · n (struženje) ali v_f = f_z · z · n (frezanje); <strong>strojni čas:</strong> t = L / v_f.</div>
             <p>Orodja: hitrorezno jeklo (HSS), karbidne trdine (HM), keramika, CBN, diamant. Rezalna tekočina hladi in maže. Obdelovalnost odvisna od materiala (aluminij velike v_c, nerjavno jeklo manjše).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Strojni čas struženja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vzdolžno struženje Ø60 mm, L = 120 mm, v_c = 150 m/min, f = 0,25 mm/vrt. Čas enega prehoda?</p></div>
+              <h4>Naloga 1: Strojni čas struženja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »strojni čas«.</p><ul class="kljucne"><li>„rezalni parametri“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vzdolžno struženje Ø60 mm, L = 120 mm, v_c = 150 m/min, f = 0,25 mm/vrt. Čas enega prehoda?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vrtljaji.</p><div class="na-nalogi"><p>n = 1000 · 150/(π · 60) ≈ 796 min⁻¹.</p></div></li>
               <li><p class="korak">Podajanje.</p><div class="na-nalogi"><p>v_f = 0,25 · 796 ≈ 199 mm/min.</p></div></li>
               <li><p class="korak">Čas.</p><div class="na-nalogi"><p>t = 120/199 ≈ 0,6 min.</p></div></li>
@@ -103,14 +103,15 @@
             </div>
             <p>Napake merjenja: sistematične (nepravilna ničla, temperatura – merimo pri 20 °C) in naključne (paralaksa, sila merjenja). Odčitek mikrometra: skala na tulcu + bobnič × 0,01 mm.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Odčitaj mikrometer</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tulcu je vidno 12,5 mm, bobnič kaže 23. Mera?</p></div>
+              <h4>Naloga 2: Odčitaj mikrometer</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »odčitaj«, »mikrometer«.</p><ul class="kljucne"><li>„mikrometer“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tulcu je vidno 12,5 mm, bobnič kaže 23. Mera?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Tulec.</p><div class="na-nalogi"><p>12,5 mm (vidna je polovična črtica).</p></div></li>
               <li><p class="korak">Bobnič.</p><div class="na-nalogi"><p>23 · 0,01 = 0,23 mm.</p></div></li>
               <li><p class="korak">Skupaj.</p><div class="na-nalogi"><p>12,73 mm.</p></div></li>
@@ -119,23 +120,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Strojni čas struženja</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Odčitaj mikrometer</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -149,6 +133,15 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_strojnistvo/snov/str_prenos_toplote_energija/str_prenos_toplote_energija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Prenos toplote in energijski viri</strong></span>
+            </a>
+        </nav>
+
 
 
       </div>

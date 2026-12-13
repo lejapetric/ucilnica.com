@@ -4948,3 +4948,14 @@ html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga { margin-botto
 .pazi-seznam { margin: var(--space-1) 0 0; padding-left: 1.2em; }
 .pazi-seznam li { margin-bottom: var(--space-1); }
 .pazi-seznam li:last-child { margin-bottom: 0; }
+.primeri .primer-vir { font-weight: 400; font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap; }
+/* NALOGA: enako pri vseh predmetih (predmetni slogi oznake ne spreminjajo) */
+html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka {
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-family: inherit;
+}
+html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka::before { content: none; }
+html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka::after { content: ":"; }

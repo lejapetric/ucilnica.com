@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Pogledi in prerezi</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Kotiranje, tolerance, hrapavost</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,14 +74,15 @@
             </div>
             <p>V vzdolžnem prerezu <strong>ne šrafiramo</strong> gredi, vijakov, zatičev, kroglic, reber.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Določi manjkajoči pogled</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dana sta naris in tloris prizme z izvrtino. Nariši stranski ris.</p></div>
+              <h4>Naloga 1: Določi manjkajoči pogled</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »nariši manjkajoči pogled«.</p><ul class="kljucne"><li>„projekcija“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dana sta naris in tloris prizme z izvrtino. Nariši stranski ris.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prenesi višine iz narisa.</p><div class="na-nalogi"><p>Vodoravne pomožne črte.</p></div></li>
               <li><p class="korak">Prenesi globine iz tlorisa.</p><div class="na-nalogi"><p>S pomočjo črte pod 45°.</p></div></li>
               <li><p class="korak">Nariši vidne in skrite robove.</p><div class="na-nalogi"><p>Izvrtina kot črtkana, os kot črta-pika.</p></div></li>
@@ -104,14 +104,15 @@
             <p><strong>Toleranca</strong> T = ES − EI (izvrtina) ali es − ei (gred). Sistem enotne izvrtine: H (EI = 0). Ujemi: ohlapni (H7/f7), prehodni (H7/k6), tesni (H7/p6).</p>
             <p><strong>Hrapavost</strong> Ra: 0,8 µm brušeno, 3,2 µm fino struženo, 12,5 µm grobo. <strong>Geometrijske tolerance</strong>: ravnost, okroglost, vzporednost, pravokotnost, soosnost.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Mejne mere ujema</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ø40 H7 (+0,025/0) in gred Ø40 f7 (−0,025/−0,050). Zračnosti?</p></div>
+              <h4>Naloga 2: Mejne mere ujema</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »zračnost«, »ujem«.</p><ul class="kljucne"><li>„toleranca“</li><li>„ujem“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ø40 H7 (+0,025/0) in gred Ø40 f7 (−0,025/−0,050). Zračnosti?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Mejne mere.</p><div class="na-nalogi"><p>Izvrtina 40,000–40,025; gred 39,950–39,975.</p></div></li>
               <li><p class="korak">Z_max.</p><div class="na-nalogi"><p>40,025 − 39,950 = 0,075 mm.</p></div></li>
               <li><p class="korak">Z_min.</p><div class="na-nalogi"><p>40,000 − 39,975 = 0,025 mm → ohlapni.</p></div></li>
@@ -120,23 +121,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Določi manjkajoči pogled</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Mejne mere ujema</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -150,6 +134,16 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <span></span>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_strojnistvo/snov/str_statika_trdnost/str_statika_trdnost_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Statika in trdnost</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

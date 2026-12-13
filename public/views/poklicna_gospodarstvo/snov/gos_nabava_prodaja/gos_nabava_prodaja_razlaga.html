@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Nabava in zaloge</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Kalkulacija prodajne cene</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -65,14 +64,15 @@
             <div class="pazi"><strong>Optimalna količina naročila</strong> (Wilson): Q = √(2 · L · S_n / S_z), L = letna poraba, S_n = stroški enega naročila, S_z = stroški skladiščenja na enoto.</div>
             <p>Zaloge: minimalna (varnostna), maksimalna, naročilna točka. Vrednotenje porabe: FIFO, drseče povprečne cene.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Optimalno naročilo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Letna poraba 4000 kosov, stroški naročila 50 €, skladiščenje 1 € na kos letno. Optimalna količina?</p></div>
+              <h4>Naloga 1: Optimalno naročilo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »optimalna količina«.</p><ul class="kljucne"><li>„Wilson“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Letna poraba 4000 kosov, stroški naročila 50 €, skladiščenje 1 € na kos letno. Optimalna količina?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Formula.</p><div class="na-nalogi"><p>Q = √(2 · 4000 · 50 / 1).</p></div></li>
               <li><p class="korak">Izračun.</p><div class="na-nalogi"><p>Q = √400 000 ≈ 632 kosov.</p></div></li>
               <li><p class="korak">Število naročil.</p><div class="na-nalogi"><p>4000/632 ≈ 6 naročil na leto.</p></div></li>
@@ -94,14 +94,15 @@
             <p>Pri proizvodnji: <strong>lastna cena</strong> = neposredni material + neposredno delo + splošni stroški; prodajna cena = lastna cena + dobiček.</p>
             <p>Prodajne poti: neposredna (proizvajalec → kupec, splet), posredna (prek trgovine na debelo in drobno).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Maloprodajna cena</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nabavna cena 40 €, marža 25 %, DDV 22 %. Maloprodajna cena?</p></div>
+              <h4>Naloga 2: Maloprodajna cena</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »kalkulacija«, »marža«.</p><ul class="kljucne"><li>„kalkulacija“</li><li>„marža“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nabavna cena 40 €, marža 25 %, DDV 22 %. Maloprodajna cena?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Marža.</p><div class="na-nalogi"><p>40 · 0,25 = 10 €.</p></div></li>
               <li><p class="korak">Prodajna cena brez DDV.</p><div class="na-nalogi"><p>50 €.</p></div></li>
               <li><p class="korak">Z DDV.</p><div class="na-nalogi"><p>50 · 1,22 = 61 €.</p></div></li>
@@ -110,23 +111,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Optimalno naročilo</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Maloprodajna cena</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -140,6 +124,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_gospodarstvo/snov/gos_pogodbe_placila/gos_pogodbe_placila_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Prodajna pogodba in plačilni promet</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_gospodarstvo/snov/gos_trzenje/gos_trzenje_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Trženje</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

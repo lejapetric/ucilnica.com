@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Bolečina, vročina, dihala</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Prebavila</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,14 +74,15 @@
             </div>
             <p><strong>Napotitev k zdravniku</strong>: visoka vročina več kot 3 dni, težko dihanje, bolečina v prsih, dojenčki, kronični bolniki.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Svetovanje ob kašlju</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pacient ima suh, dražeč kašelj ponoči, 3 dni. Kaj svetuješ?</p></div>
+              <h4>Naloga 1: Svetovanje ob kašlju</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »svetuj«, »kašelj«.</p><ul class="kljucne"><li>„kašelj“</li><li>„svetovanje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pacient ima suh, dražeč kašelj ponoči, 3 dni. Kaj svetuješ?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vprašanja.</p><div class="na-nalogi"><p>Trajanje, vročina, kajenje, druga zdravila, nosečnost.</p></div></li>
               <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>Antitusik zvečer (dekstrometorfan), pastile, topli napitki.</p></div></li>
               <li><p class="korak">Opozorilo.</p><div class="na-nalogi"><p>Če traja več kot 2 tedna ali je kri – k zdravniku.</p></div></li>
@@ -113,14 +113,15 @@
             </div>
             <p>Interakcije: antacidi zmanjšajo absorpcijo drugih zdravil – presledek 2 uri.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Driska pri otroku</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Mama prosi za zdravilo proti driski za 3-letnika. Kako ravnaš?</p></div>
+              <h4>Naloga 2: Driska pri otroku</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »driska«, »otrok«.</p><ul class="kljucne"><li>„driska“</li><li>„otrok“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Mama prosi za zdravilo proti driski za 3-letnika. Kako ravnaš?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ocena.</p><div class="na-nalogi"><p>Trajanje, vročina, kri v blatu, pitje, mokre plenice.</p></div></li>
               <li><p class="korak">Svetovanje.</p><div class="na-nalogi"><p>Oralna rehidracijska raztopina, probiotik; loperamid ne pri majhnih otrocih.</p></div></li>
               <li><p class="korak">Napotitev.</p><div class="na-nalogi"><p>Znaki dehidracije, kri, visoka vročina → zdravnik.</p></div></li>
@@ -129,23 +130,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Svetovanje ob kašlju</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Driska pri otroku</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -159,6 +143,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_farmacija/snov/far_analiza/far_analiza_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Analiza zdravil</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_farmacija/snov/far_otc_koza_drugo/far_otc_koza_drugo_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Zdravila brez recepta: koža, oči, sečila in drugo</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

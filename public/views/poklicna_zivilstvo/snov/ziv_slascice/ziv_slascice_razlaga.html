@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Slaščičarska testa</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Testenine</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -76,14 +75,15 @@
             </div>
             <div class="pazi">Krhko testo 1 : 2 : 3 = sladkor : maščoba : moka.</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izračunaj krhko testo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za krhko testo imaš 600 g moke. Koliko sladkorja in maščobe?</p></div>
+              <h4>Naloga 1: Izračunaj krhko testo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »razmerje«.</p><ul class="kljucne"><li>„krhko testo“</li><li>„razmerje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za krhko testo imaš 600 g moke. Koliko sladkorja in maščobe?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Razmerje.</p><div class="na-nalogi"><p>1 : 2 : 3; 600 g = 3 deli, 1 del = 200 g.</p></div></li>
               <li><p class="korak">Rezultat.</p><div class="na-nalogi"><p>200 g sladkorja, 400 g maščobe.</p></div></li>
               </ol>
@@ -103,14 +103,15 @@
             <p>Surovina: <strong>pšenični zdrob trde pšenice</strong> (<em>Triticum durum</em>) – rumena barva, močan gluten, testenine ne razpadejo. Lahko z jajci (jajčne testenine).</p>
             <p>Postopek: mešanje zdroba in vode (≈ 30 % vlage) → <strong>ekstrudiranje</strong> skozi matrice ali valjanje → rezanje → <strong>sušenje</strong> (do ≈ 12 % vlage) → hlajenje → pakiranje. Sveže testenine: pasterizacija, pakiranje v zaščitni atmosferi.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Pojasni surovino</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zakaj so testenine iz trde pšenice bolj obstojne pri kuhanju?</p></div>
+              <h4>Naloga 2: Pojasni surovino</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »trda pšenica«.</p><ul class="kljucne"><li>„testenine“</li><li>„durum“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zakaj so testenine iz trde pšenice bolj obstojne pri kuhanju?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Gluten.</p><div class="na-nalogi"><p>Močan in čvrst.</p></div></li>
               <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>Testenine ohranijo obliko in ne lepijo.</p></div></li>
               </ol>
@@ -118,23 +119,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izračunaj krhko testo</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Pojasni surovino</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -148,6 +132,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_zivilstvo/snov/ziv_zita/ziv_zita_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Žita, mlinarstvo in pekarstvo</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_zivilstvo/snov/ziv_sadje/ziv_sadje_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Sadje, zelenjava in pijače</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

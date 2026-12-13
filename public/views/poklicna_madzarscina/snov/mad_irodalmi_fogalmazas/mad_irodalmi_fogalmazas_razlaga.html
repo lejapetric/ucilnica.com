@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Zgradba spisa</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Jezik in slog spisa</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -74,14 +73,15 @@
             <p><strong>Irányított</strong> fogalmazás: merila so dana (npr. jellemezd a főszereplőt, mutasd be a konfliktust, értelmezd a címet). <strong>Kevésbé irányított</strong>: dobiš širšo temo, sam izbereš vidike.</p>
             <div class="pazi">Uporabljaj <strong>jelen idő</strong> za vsebino dela in strokovne pojme: elbeszélő, nézőpont, motívum, jellem, szerkezet, műfaj.</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Načrtuj vodeni spis</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Mutasd be Tímár Mihály vívódását Jókai Az arany ember című regényében a megadott szempontok szerint!</p></div>
+              <h4>Naloga 1: Načrtuj vodeni spis</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »szempontok szerint«, »mutasd be«.</p><ul class="kljucne"><li>„fogalmazás“</li><li>„szempontok“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Mutasd be Tímár Mihály vívódását Jókai Az arany ember című regényében a megadott szempontok szerint!</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preberi merila in jih oštevilči.</p><div class="na-nalogi"><p>1. kettős élet, 2. Tímea és Noémi, 3. a cím jelentése.</p></div></li>
               <li><p class="korak">Za vsako merilo zapiši dokaz iz dela.</p><div class="na-nalogi"><p>Senki szigete ↔ Komárom.</p></div></li>
               <li><p class="korak">Napiši uvod in sklep.</p><div class="na-nalogi"><p>Romantikus és realista vonások; vívódó hős.</p></div></li>
@@ -106,14 +106,15 @@
               <li>preveri obseg (400–600 besed) in pravopis (ly/j, dolgi samoglasniki, egybeírás).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Vključi citat</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Használj idézetet az érvelésedben!</p></div>
+              <h4>Naloga 2: Vključi citat</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »idézz«, »támaszd alá«.</p><ul class="kljucne"><li>„idézet“</li><li>„érv“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Használj idézetet az érvelésedben!</p></div>
+              <ol class="postopek">
               <li><p class="korak">Napoved.</p><div class="na-nalogi"><p>A költő maga így vall erről:</p></div></li>
               <li><p class="korak">Citat.</p><div class="na-nalogi"><p>„Szabadság, szerelem! / E kettő kell nekem.”</p></div></li>
               <li><p class="korak">Razlaga.</p><div class="na-nalogi"><p>Az idézet mutatja Petőfi értékrendjét.</p></div></li>
@@ -122,23 +123,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Načrtuj vodeni spis</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Vključi citat</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -152,6 +136,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_madzarscina/snov/mad_nyelv_tarsadalom/mad_nyelv_tarsadalom_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Jezik, sporazumevanje in zgodovina jezika</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_madzarscina/snov/mad_irodalom_okor_barokk/mad_irodalom_okor_barokk_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Od Biblije do baroka</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Sistemi in zaščitni ukrepi</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Dimenzioniranje in razsvetljava</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,14 +74,15 @@
             <p><strong>Zaščita pred električnim udarom</strong>: osnovna (izolacija, ohišja, pregrade) in ob okvari (samodejni odklop napajanja, dvojna izolacija, mala napetost SELV/PELV, ločilni transformator). <strong>RCD</strong> (zaščitno stikalo na diferenčni tok) izklopi pri uhajavem toku, npr. 30 mA za dodatno zaščito.</p>
             <p>Barve: L rjava/črna/siva, N modra, PE rumeno-zelena.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izberi zaščitni ukrep</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V kopalnici bo vtičnica. Katera zaščita je obvezna in zakaj?</p></div>
+              <h4>Naloga 1: Izberi zaščitni ukrep</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »zaščita pred udarom«, »RCD«.</p><ul class="kljucne"><li>„zaščita“</li><li>„RCD“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V kopalnici bo vtičnica. Katera zaščita je obvezna in zakaj?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prostor s povečano nevarnostjo.</p><div class="na-nalogi"><p>Vlaga, stik z vodo.</p></div></li>
               <li><p class="korak">Ukrep.</p><div class="na-nalogi"><p>RCD z I_Δn ≤ 30 mA, zaščitni vodnik, izenačitev potencialov.</p></div></li>
               <li><p class="korak">Utemelji.</p><div class="na-nalogi"><p>Ob okvari izklopi, preden tok ogrozi življenje.</p></div></li>
@@ -105,14 +105,15 @@
             <p>Zaščitna naprava: I_b ≤ I_n ≤ I_z (tok bremena ≤ nazivni tok varovalke ≤ dovoljeni tok vodnika).</p>
             <p><strong>Razsvetljava</strong>: svetlobni tok Φ [lm], osvetljenost E = Φ/A [lx], svetilnost [cd]; LED ima visok svetlobni izkoristek (lm/W).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Padec napetosti</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Enofazni porabnik 16 A, cos φ = 1, vod 30 m, Cu 2,5 mm². Padec napetosti v %?</p></div>
+              <h4>Naloga 2: Padec napetosti</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »padec napetosti«, »prerez«.</p><ul class="kljucne"><li>„padec napetosti“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Enofazni porabnik 16 A, cos φ = 1, vod 30 m, Cu 2,5 mm². Padec napetosti v %?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Formula.</p><div class="na-nalogi"><p>ΔU = 2 · 30 · 16 / (56 · 2,5).</p></div></li>
               <li><p class="korak">Izračun.</p><div class="na-nalogi"><p>ΔU ≈ 6,86 V.</p></div></li>
               <li><p class="korak">V odstotkih.</p><div class="na-nalogi"><p>6,86/230 ≈ 3 %: na meji, za daljši vod izberi 4 mm².</p></div></li>
@@ -121,23 +122,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izberi zaščitni ukrep</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Padec napetosti</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -151,6 +135,15 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_elektrotehnika/snov/elt_elektronska_vezja/elt_elektronska_vezja_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Elektronska vezja</strong></span>
+            </a>
+        </nav>
+
 
 
       </div>

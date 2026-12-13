@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> PLK in programiranje</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Senzorji in HMI</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -69,14 +68,15 @@
               <li><strong>GRAFCET</strong>: koraki in prehodi za zaporedna krmiljenja.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Zaporedje dveh valjev</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Valj A gre ven, nato B ven, nato oba nazaj (A+ B+ A− B−). Opiši GRAFCET.</p></div>
+              <h4>Naloga 1: Zaporedje dveh valjev</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »zaporedje«, »GRAFCET«.</p><ul class="kljucne"><li>„GRAFCET“</li><li>„zaporedje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Valj A gre ven, nato B ven, nato oba nazaj (A+ B+ A− B−). Opiši GRAFCET.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Koraki.</p><div class="na-nalogi"><p>0 začetek, 1 A+, 2 B+, 3 A−, 4 B−.</p></div></li>
               <li><p class="korak">Prehodi.</p><div class="na-nalogi"><p>START, a1 (A zunaj), b1, a0, b0.</p></div></li>
               <li><p class="korak">Izhodi.</p><div class="na-nalogi"><p>Y1 v koraku 1–2, Y2 v koraku 2–3 (glede na ventile).</p></div></li>
@@ -108,14 +108,15 @@
             </div>
             <p>Analogni signali: <strong>4–20 mA</strong> (odporen na motnje, zazna prekinitev), 0–10 V. Izhodi senzorjev PNP (preklopi na +) ali NPN. <strong>HMI</strong>: zaslon na dotik za upravljanje in prikaz procesa; industrijska omrežja: Profinet, Profibus, Modbus, IO-Link.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Izberi senzor</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tekočem traku je treba šteti plastične steklenice. Kateri senzor?</p></div>
+              <h4>Naloga 2: Izberi senzor</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izberi senzor«.</p><ul class="kljucne"><li>„senzor“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tekočem traku je treba šteti plastične steklenice. Kateri senzor?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Material.</p><div class="na-nalogi"><p>Plastika → induktivni ne.</p></div></li>
               <li><p class="korak">Možnosti.</p><div class="na-nalogi"><p>Optični enosmerni ali kapacitivni.</p></div></li>
               <li><p class="korak">Izbira.</p><div class="na-nalogi"><p>Optični (prozornost: odbojni s polarizacijskim filtrom).</p></div></li>
@@ -124,23 +125,6 @@
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Zaporedje dveh valjev</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Izberi senzor</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -154,6 +138,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_mehatronika/snov/meh_pnevmatika_hidravlika/meh_pnevmatika_hidravlika_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Pnevmatika in hidravlika</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_mehatronika/snov/meh_regulacije_robotika/meh_regulacije_robotika_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Regulacije, robotika in vzdrževanje</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>
