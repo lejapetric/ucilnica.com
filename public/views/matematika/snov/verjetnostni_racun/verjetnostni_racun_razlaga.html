@@ -24,7 +24,7 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.16</span>
           <h1>Verjetnostni račun</h1>
-          <p>Verjetnost meri, kako pričakovan je izid poskusa, katerega rezultata ne moremo napovedati. Pri večini nalog najprej preštejemo izide (kombinatorika), nato pa uporabimo pravila za nasprotni dogodek, vsoto in produkt. Pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Verjetnost meri, kako pričakovan je izid poskusa, katerega rezultata ne moremo napovedati. Pri večini nalog najprej preštejemo izide (kombinatorika), nato pa uporabimo pravila za nasprotni dogodek, vsoto in produkt. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>8</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>8</strong><span>Tipov nalog</span></div>
@@ -96,21 +96,24 @@
               <li><strong>Dogodek</strong> je podmnožica vzorčnega prostora. \(G\) je gotov dogodek, \(\emptyset\) nemogoč. Poskus z \(n\) izidi ima \(2^n\) dogodkov.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Vzorčni prostor in dogodki</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hkrati vržemo kovanec in kocko. Zapišite vzorčni prostor, število izidov in dogodek \(A\): pade grb in sodo število.</p></div>
+              <h4>Naloga 1: Vzorčni prostor in dogodki</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po vseh možnih izidih ali po izidih, ki ustrezajo dogodku.</p><ul class="kljucne"><li>„zapišite vzorčni prostor“</li><li>„koliko je izidov“</li><li>„zapišite dogodek“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hkrati vržemo kovanec in kocko. Zapišite vzorčni prostor, število izidov in dogodek \(A\): pade grb in sodo število.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši izide posameznih delov poskusa.</p><div class="na-nalogi"><p>Kovanec: G, C. Kocka: 1 do 6.</p></div></li>
               <li><p class="korak">Sestavi vzorčni prostor (pari, osnovni izrek za število).</p><div class="na-nalogi"><p>\(G = \{(G, 1), \ldots, (G, 6), (C, 1), \ldots, (C, 6)\}\), \(2 \cdot 6 = 12\) izidov.</p></div></li>
               <li><p class="korak">Izberi izide, ki ustrezajo dogodku.</p><div class="na-nalogi"><p>\(A = \{(G, 2), (G, 4), (G, 6)\}\).</p></div></li>
               <li><p class="korak">Preštej.</p><div class="na-nalogi"><p>\(|A| = 3\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Met dveh kock: izidi in dogodek „vsota je 7“</p><p>36 izidov; \((1, 6), (2, 5), \ldots, (6, 1)\): 6 izidov.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Met treh kovancev, „vsaj dva grba“</p><p>8 izidov; GGG, GGC, GCG, CGG: 4 izidi.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Koliko dogodkov ima poskus s 4 izidi?</p><p>\(2^4 = 16\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Met dveh kock: izidi in dogodek „vsota je 7“</p><div class="na-nalogi"><p>36 izidov; \((1, 6), (2, 5), \ldots, (6, 1)\): 6 izidov.</p></div></li>
+              <li><p class="korak">Met treh kovancev, „vsaj dva grba“</p><div class="na-nalogi"><p>8 izidov; GGG, GGC, GCG, CGG: 4 izidi.</p></div></li>
+              <li><p class="korak">Koliko dogodkov ima poskus s 4 izidi?</p><div class="na-nalogi"><p>\(2^4 = 16\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -150,21 +153,24 @@
 <figcaption>Met kocke: \(A\) = pade sodo število \(\{2, 4, 6\}\), \(B\) = pade več kot 3 \(\{4, 5, 6\}\). Presek \(AB = \{4, 6\}\), vsota \(A + B = \{2, 4, 5, 6\}\).</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Računanje z dogodki</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo kocko. \(A\): pade sodo število, \(B\): pade več kot 3. Zapišite \(A + B\), \(AB\), \(A'\) in \(A - B\). Ali sta \(A\) in \(B\) nezdružljiva?</p></div>
+              <h4>Naloga 2: Računanje z dogodki</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dogodke povezujejo besede „in“, „ali“, „ne“.</p><ul class="kljucne"><li>„zapišite dogodek \(A + B\)“</li><li>„nezdružljiva“</li><li>„nasprotni dogodek“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo kocko. \(A\): pade sodo število, \(B\): pade več kot 3. Zapišite \(A + B\), \(AB\), \(A'\) in \(A - B\). Ali sta \(A\) in \(B\) nezdružljiva?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši dogodka kot množici izidov.</p><div class="na-nalogi"><p>\(A = \{2, 4, 6\}\), \(B = \{4, 5, 6\}\).</p></div></li>
               <li><p class="korak">Vsota je unija, produkt presek.</p><div class="na-nalogi"><p>\(A + B = \{2, 4, 5, 6\}\), \(AB = \{4, 6\}\).</p></div></li>
               <li><p class="korak">Nasprotni in razlika.</p><div class="na-nalogi"><p>\(A' = \{1, 3, 5\}\), \(A - B = \{2\}\).</p></div></li>
               <li><p class="korak">Preveri nezdružljivost (\(AB = \emptyset\)?).</p><div class="na-nalogi"><p>\(AB \ne \emptyset\): nista nezdružljiva.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(C\): pade 1. Sta \(A\) in \(C\) nezdružljiva?</p><p>Da, \(AC = \emptyset\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \((A + B)'\)</p><p>\(A'B' = \{1, 3\}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(A + A'\)</p><p>Gotov dogodek \(G\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(C\): pade 1. Sta \(A\) in \(C\) nezdružljiva?</p><div class="na-nalogi"><p>Da, \(AC = \emptyset\).</p></div></li>
+              <li><p class="korak">\((A + B)'\)</p><div class="na-nalogi"><p>\(A'B' = \{1, 3\}\).</p></div></li>
+              <li><p class="korak">\(A + A'\)</p><div class="na-nalogi"><p>Gotov dogodek \(G\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -186,21 +192,24 @@
             </ul>
             <p>Pri velikem številu ponovitev se relativna frekvenca ustali okoli matematične verjetnosti. Vedno velja \(0 \le P(A) \le 1\), \(P(G) = 1\), \(P(\emptyset) = 0\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Matematična verjetnost</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo dve kocki. Kolikšna je verjetnost, da je vsota pik 8?</p></div>
+              <h4>Naloga 3: Matematična verjetnost</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enako verjetni izidi, ki jih lahko preštejemo.</p><ul class="kljucne"><li>„kolikšna je verjetnost“</li><li>„naključno izvlečemo“</li><li>„relativna frekvenca“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo dve kocki. Kolikšna je verjetnost, da je vsota pik 8?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Preštej vse izide.</p><div class="na-nalogi"><p>\(6 \cdot 6 = 36\).</p></div></li>
               <li><p class="korak">Preštej ugodne izide.</p><div class="na-nalogi"><p>\((2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\): 5.</p></div></li>
               <li><p class="korak">Deli.</p><div class="na-nalogi"><p>\(P = \frac{5}{36}\).</p></div></li>
               <li><p class="korak">Preveri, da je med 0 in 1, in po potrebi zaokroži.</p><div class="na-nalogi"><p>\(\approx 0{,}139\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Iz škatle s 5 rdečimi in 3 modrimi izvlečemo 2. Obe rdeči?</p><p>\(\frac{\binom{5}{2}}{\binom{8}{2}} = \frac{10}{28} = \frac{5}{14}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kartica s številko 1 do 20, deljivo s 3</p><p>\(\frac{6}{20} = \frac{3}{10}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Žebljiček je v 200 metih 130-krat padel na glavo.</p><p>Empirična verjetnost \(\frac{130}{200} = 0{,}65\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Iz škatle s 5 rdečimi in 3 modrimi izvlečemo 2. Obe rdeči?</p><div class="na-nalogi"><p>\(\frac{\binom{5}{2}}{\binom{8}{2}} = \frac{10}{28} = \frac{5}{14}\).</p></div></li>
+              <li><p class="korak">Kartica s številko 1 do 20, deljivo s 3</p><div class="na-nalogi"><p>\(\frac{6}{20} = \frac{3}{10}\).</p></div></li>
+              <li><p class="korak">Žebljiček je v 200 metih 130-krat padel na glavo.</p><div class="na-nalogi"><p>Empirična verjetnost \(\frac{130}{200} = 0{,}65\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -218,21 +227,24 @@
             <p>\[P(A') = 1 - P(A), \qquad P(A + B) = P(A) + P(B) - P(AB).\]</p>
             <p>Pri nezdružljivih dogodkih je \(P(AB) = 0\), zato \(P(A + B) = P(A) + P(B)\). Nasprotni dogodek je najkrajša pot pri nalogah z besedo „vsaj“: \(P(\text{vsaj eden}) = 1 - P(\text{nobeden})\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Nasprotni dogodek in vsota dogodkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo tri kovance. Kolikšna je verjetnost, da pade vsaj en grb?</p></div>
+              <h4>Naloga 4: Nasprotni dogodek in vsota dogodkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „vsaj“, „največ“, „ali“.</p><ul class="kljucne"><li>„vsaj eden“</li><li>„A ali B“</li><li>„ni nobenega“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo tri kovance. Kolikšna je verjetnost, da pade vsaj en grb?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Ugotovi, ali je nasprotni dogodek preprostejši.</p><div class="na-nalogi"><p>Nasprotno: ne pade noben grb (CCC).</p></div></li>
               <li><p class="korak">Izračunaj verjetnost nasprotnega dogodka.</p><div class="na-nalogi"><p>\(P(CCC) = \frac{1}{8}\).</p></div></li>
               <li><p class="korak">Odštej od 1.</p><div class="na-nalogi"><p>\(1 - \frac{1}{8}\).</p></div></li>
               <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>\(\frac{7}{8}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(P(A) = 0{,}5\), \(P(B) = 0{,}4\), \(P(AB) = 0{,}2\). \(P(A + B)\)?</p><p>\(0{,}7\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kartica 1 do 30, deljivo z 2 ali s 3</p><p>\(\frac{15 + 10 - 5}{30} = \frac{2}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Med 4 osebami sta vsaj dve rojeni na isti dan v tednu</p><p>\(1 - \frac{7 \cdot 6 \cdot 5 \cdot 4}{7^4} = 1 - \frac{840}{2401} \approx 0{,}65\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(P(A) = 0{,}5\), \(P(B) = 0{,}4\), \(P(AB) = 0{,}2\). \(P(A + B)\)?</p><div class="na-nalogi"><p>\(0{,}7\).</p></div></li>
+              <li><p class="korak">Kartica 1 do 30, deljivo z 2 ali s 3</p><div class="na-nalogi"><p>\(\frac{15 + 10 - 5}{30} = \frac{2}{3}\).</p></div></li>
+              <li><p class="korak">Med 4 osebami sta vsaj dve rojeni na isti dan v tednu</p><div class="na-nalogi"><p>\(1 - \frac{7 \cdot 6 \cdot 5 \cdot 4}{7^4} = 1 - \frac{840}{2401} \approx 0{,}65\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -251,20 +263,23 @@
             <p>\[P(A \mid B) = \frac{P(AB)}{P(B)}, \quad P(B) &gt; 0.\]</p>
             <p>Vzorčni prostor se zoži na \(B\): pri enako verjetnih izidih je \(P(A \mid B) = \frac{|AB|}{|B|}\). Pri podatkih v tabeli delimo z vsoto ustrezne vrstice ali stolpca.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Pogojna verjetnost <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo dve kocki. Kolikšna je verjetnost, da je vsota 8, če vemo, da je na prvi kocki padlo sodo število?</p></div>
+              <h4>Naloga 5: Pogojna verjetnost <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „če vemo, da“, „pod pogojem“, „med tistimi, ki“.</p><ul class="kljucne"><li>„če vemo, da“</li><li>„pogojna verjetnost“</li><li>„med dekleti jih je“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vržemo dve kocki. Kolikšna je verjetnost, da je vsota 8, če vemo, da je na prvi kocki padlo sodo število?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Določi pogoj \(B\) in preštej njegove izide.</p><div class="na-nalogi"><p>Prva kocka soda: \(3 \cdot 6 = 18\) izidov.</p></div></li>
               <li><p class="korak">Določi \(AB\) (izidi iz \(B\), ki ustrezajo \(A\)).</p><div class="na-nalogi"><p>\((2, 6), (4, 4), (6, 2)\): 3 izidi.</p></div></li>
               <li><p class="korak">Deli \(|AB|\) z \(|B|\) (ali \(P(AB)\) s \(P(B)\)).</p><div class="na-nalogi"><p>\(\frac{3}{18}\).</p></div></li>
               <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>\(P(A \mid B) = \frac{1}{6}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> 60 % dijakov je deklet, 30 % vseh dijakov so dekleta, ki igrajo inštrument. Verjetnost, da dekle igra inštrument?</p><p>\(\frac{0{,}3}{0{,}6} = 0{,}5\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Družina ima dva otroka, vsaj eden je fant. Verjetnost, da sta oba fanta?</p><p>\(B = \{FF, FD, DF\}\): \(\frac{1}{3}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">60 % dijakov je deklet, 30 % vseh dijakov so dekleta, ki igrajo inštrument. Verjetnost, da dekle igra inštrument?</p><div class="na-nalogi"><p>\(\frac{0{,}3}{0{,}6} = 0{,}5\).</p></div></li>
+              <li><p class="korak">Družina ima dva otroka, vsaj eden je fant. Verjetnost, da sta oba fanta?</p><div class="na-nalogi"><p>\(B = \{FF, FD, DF\}\): \(\frac{1}{3}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -319,22 +334,25 @@
 </figure>
             <p><strong>Igra do prvega uspeha.</strong> Igralca izmenično ponavljata poskus z verjetnostjo uspeha \(p\) (neuspeh \(q = 1 - p\)); zmaga, kdor prvi uspe. Prvi igralec zmaga v 1., 3., 5. … poskusu: \(P = p + q^2p + q^4p + \ldots = \frac{p}{1 - q^2}\) (vsota geometrijske vrste s kvocientom \(q^2\)). Drugi zmaga z verjetnostjo \(\frac{qp}{1 - q^2}\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Verjetnost produkta in neodvisnost <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V škatli so 4 bele in 6 črnih kroglic. Zaporedoma brez vračanja izvlečemo dve. Kolikšna je verjetnost, da sta obe beli? Kolikšna, če prvo vrnemo?</p></div>
+              <h4>Naloga 6: Verjetnost produkta in neodvisnost <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dva ali več zaporednih poskusov, „in“, „z vračanjem“, „brez vračanja“.</p><ul class="kljucne"><li>„brez vračanja“</li><li>„neodvisno“</li><li>„ali sta dogodka neodvisna“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V škatli so 4 bele in 6 črnih kroglic. Zaporedoma brez vračanja izvlečemo dve. Kolikšna je verjetnost, da sta obe beli? Kolikšna, če prvo vrnemo?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Verjetnost prvega dogodka.</p><div class="na-nalogi"><p>\(P(B_1) = \frac{4}{10}\).</p></div></li>
               <li><p class="korak">Pogojna verjetnost drugega (brez vračanja se škatla spremeni).</p><div class="na-nalogi"><p>\(P(B_2 \mid B_1) = \frac{3}{9}\).</p></div></li>
               <li><p class="korak">Zmnoži.</p><div class="na-nalogi"><p>\(\frac{4}{10} \cdot \frac{3}{9} = \frac{2}{15}\).</p></div></li>
               <li><p class="korak">Z vračanjem sta dogodka neodvisna.</p><div class="na-nalogi"><p>\(\frac{4}{10} \cdot \frac{4}{10} = 0{,}16\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Strelca neodvisno zadeneta z verjetnostma 0,8 in 0,6. Vsaj eden zadene?</p><p>\(1 - 0{,}2 \cdot 0{,}4 = 0{,}92\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kocka: \(A\) sodo, \(B = \{1, 2\}\). Ali sta neodvisna?</p><p>\(P(AB) = \frac{1}{6} = \frac{1}{2} \cdot \frac{1}{3}\): sta.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Verjetnost, da sta kroglici različnih barv (brez vračanja)</p><p>\(\frac{24}{90} + \frac{24}{90} = \frac{8}{15}\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> (višja raven) Ana in Bine izmenično mečeta kocko, začne Ana. Zmaga, kdor prvi vrže šestico. Kolikšna je verjetnost, da zmaga Ana?</p><p>\(p = \frac{1}{6}\), \(q = \frac{5}{6}\). Ana zmaga v svojem 1., 2., 3. … metu z verjetnostmi \(p\), \(q^2p\), \(q^4p\) …</p><p>\(P = \frac{p}{1 - q^2} = \frac{\frac{1}{6}}{1 - \frac{25}{36}} = \frac{6}{11}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Strelca neodvisno zadeneta z verjetnostma 0,8 in 0,6. Vsaj eden zadene?</p><div class="na-nalogi"><p>\(1 - 0{,}2 \cdot 0{,}4 = 0{,}92\).</p></div></li>
+              <li><p class="korak">Kocka: \(A\) sodo, \(B = \{1, 2\}\). Ali sta neodvisna?</p><div class="na-nalogi"><p>\(P(AB) = \frac{1}{6} = \frac{1}{2} \cdot \frac{1}{3}\): sta.</p></div></li>
+              <li><p class="korak">Verjetnost, da sta kroglici različnih barv (brez vračanja)</p><div class="na-nalogi"><p>\(\frac{24}{90} + \frac{24}{90} = \frac{8}{15}\).</p></div></li>
+              <li><p class="korak">(višja raven) Ana in Bine izmenično mečeta kocko, začne Ana. Zmaga, kdor prvi vrže šestico. Kolikšna je verjetnost, da zmaga Ana?</p><div class="na-nalogi"><p>\(p = \frac{1}{6}\), \(q = \frac{5}{6}\). Ana zmaga v svojem 1., 2., 3. … metu z verjetnostmi \(p\), \(q^2p\), \(q^4p\) …</p><p>\(P = \frac{p}{1 - q^2} = \frac{\frac{1}{6}}{1 - \frac{25}{36}} = \frac{6}{11}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -353,21 +371,24 @@
             <p>\[P_n(k) = \binom{n}{k}p^k(1 - p)^{n - k}.\]</p>
             <p>\(\binom{n}{k}\) pove, na koliko mestih v zaporedju so uspehi, \(p^k(1 - p)^{n - k}\) pa verjetnost enega takega zaporedja.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Bernoullijevo zaporedje poskusov <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kocko vržemo petkrat. Kolikšna je verjetnost, da šestica pade natanko dvakrat?</p></div>
+              <h4>Naloga 7: Bernoullijevo zaporedje poskusov <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> isti poskus se ponovi \(n\)-krat, iščemo verjetnost \(k\) uspehov.</p><ul class="kljucne"><li>„natanko \(k\)-krat“</li><li>„vsaj enkrat v \(n\) poskusih“</li><li>„test z ugibanjem“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kocko vržemo petkrat. Kolikšna je verjetnost, da šestica pade natanko dvakrat?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Določi \(n\), \(k\) in \(p\).</p><div class="na-nalogi"><p>\(n = 5\), \(k = 2\), \(p = \frac{1}{6}\).</p></div></li>
               <li><p class="korak">Zapiši Bernoullijevo formulo.</p><div class="na-nalogi"><p>\(\binom{5}{2}\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^3\).</p></div></li>
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(10 \cdot \frac{1}{36} \cdot \frac{125}{216} = \frac{1250}{7776}\).</p></div></li>
               <li><p class="korak">Zaokroži.</p><div class="na-nalogi"><p>\(\approx 0{,}161\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Kovanec 10-krat, natanko 5 grbov</p><p>\(\binom{10}{5}\frac{1}{2^{10}} = \frac{252}{1024} \approx 0{,}246\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Vsaj ena šestica v 4 metih</p><p>\(1 - \left(\frac{5}{6}\right)^4 \approx 0{,}518\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Test s 5 vprašanji, vsako s 4 odgovori, ugibamo. Vsaj 4 pravilni?</p><p>\(5 \cdot \frac{3}{4^5} + \frac{1}{4^5} = \frac{16}{1024} = \frac{1}{64}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kovanec 10-krat, natanko 5 grbov</p><div class="na-nalogi"><p>\(\binom{10}{5}\frac{1}{2^{10}} = \frac{252}{1024} \approx 0{,}246\).</p></div></li>
+              <li><p class="korak">Vsaj ena šestica v 4 metih</p><div class="na-nalogi"><p>\(1 - \left(\frac{5}{6}\right)^4 \approx 0{,}518\).</p></div></li>
+              <li><p class="korak">Test s 5 vprašanji, vsako s 4 odgovori, ugibamo. Vsaj 4 pravilni?</p><div class="na-nalogi"><p>\(5 \cdot \frac{3}{4^5} + \frac{1}{4^5} = \frac{16}{1024} = \frac{1}{64}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -412,21 +433,24 @@
 </figure>
             <p>Za izračun deleža vrednost <strong>standardiziramo</strong>: \(z = \frac{x - \mu}{\sigma}\) in delež preberemo iz tabele standardne normalne porazdelitve ali ocenimo s pravilom 68 %, 95 %, 99,7 %.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Delež pri normalni porazdelitvi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Višina 18-letnih fantov je normalno porazdeljena z \(\mu = 178\) cm in \(\sigma = 7\) cm. Približno kolikšen delež fantov je višjih od 192 cm?</p></div>
+              <h4>Naloga 8: Delež pri normalni porazdelitvi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „normalno porazdeljena“, dana \(\mu\) in \(\sigma\), iščemo delež.</p><ul class="kljucne"><li>„normalna porazdelitev“</li><li>„kolikšen delež“</li><li>„standardni odklon“ in „povprečje“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Višina 18-letnih fantov je normalno porazdeljena z \(\mu = 178\) cm in \(\sigma = 7\) cm. Približno kolikšen delež fantov je višjih od 192 cm?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši \(\mu\) in \(\sigma\).</p><div class="na-nalogi"><p>\(\mu = 178\), \(\sigma = 7\).</p></div></li>
               <li><p class="korak">Standardiziraj mejo.</p><div class="na-nalogi"><p>\(z = \frac{192 - 178}{7} = 2\).</p></div></li>
               <li><p class="korak">Uporabi pravilo (ali tabelo).</p><div class="na-nalogi"><p>Med \(\mu \pm 2\sigma\) je 95 %, zunaj 5 %, nad \(\mu + 2\sigma\) polovica: 2,5 % (tabela da 2,3 %).</p></div></li>
               <li><p class="korak">Odgovori.</p><div class="na-nalogi"><p>Približno 2,5 % fantov.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Delež med 171 in 185 cm</p><p>\(z = \pm 1\): približno 68 %.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Delež nižjih od 164 cm</p><p>\(z = -2\): približno 2,5 %.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Rezultati testa \(N(60, 10)\). Delež nad 70 točk?</p><p>\(z = 1\): \(\frac{100 - 68}{2} = 16\) %.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Delež med 171 in 185 cm</p><div class="na-nalogi"><p>\(z = \pm 1\): približno 68 %.</p></div></li>
+              <li><p class="korak">Delež nižjih od 164 cm</p><div class="na-nalogi"><p>\(z = -2\): približno 2,5 %.</p></div></li>
+              <li><p class="korak">Rezultati testa \(N(60, 10)\). Delež nad 70 točk?</p><div class="na-nalogi"><p>\(z = 1\): \(\frac{100 - 68}{2} = 16\) %.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -441,14 +465,14 @@
               <table class="tabela">
                 <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
                 <tbody>
-                  <tr><td>„zapišite vzorčni prostor“, „koliko izidov“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„zapišite dogodek \(A + B\)“, „nezdružljiva“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„kolikšna je verjetnost“, preštevanje izidov</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„vsaj eden“, „A ali B“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„če vemo, da“, „pod pogojem“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„brez vračanja“, „neodvisno“, drevo</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„natanko \(k\)-krat v \(n\) poskusih“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>„normalno porazdeljena“, \(\mu\), \(\sigma\)</td><td><a href="#tip-8">Tip 8</a></td></tr>
+                  <tr><td>„zapišite vzorčni prostor“, „koliko izidov“</td><td><a href="#tip-1">Naloga 1</a></td></tr>
+                  <tr><td>„zapišite dogodek \(A + B\)“, „nezdružljiva“</td><td><a href="#tip-2">Naloga 2</a></td></tr>
+                  <tr><td>„kolikšna je verjetnost“, preštevanje izidov</td><td><a href="#tip-3">Naloga 3</a></td></tr>
+                  <tr><td>„vsaj eden“, „A ali B“</td><td><a href="#tip-4">Naloga 4</a></td></tr>
+                  <tr><td>„če vemo, da“, „pod pogojem“</td><td><a href="#tip-5">Naloga 5</a></td></tr>
+                  <tr><td>„brez vračanja“, „neodvisno“, drevo</td><td><a href="#tip-6">Naloga 6</a></td></tr>
+                  <tr><td>„natanko \(k\)-krat v \(n\) poskusih“</td><td><a href="#tip-7">Naloga 7</a></td></tr>
+                  <tr><td>„normalno porazdeljena“, \(\mu\), \(\sigma\)</td><td><a href="#tip-8">Naloga 8</a></td></tr>
                 </tbody>
               </table>
             </div>

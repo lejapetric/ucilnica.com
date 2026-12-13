@@ -24,7 +24,7 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.10.4</span>
           <h1>Kvadratna funkcija</h1>
-          <p>Funkcija \(f(x) = ax^2 + bx + c\), katere graf je parabola. Iz nje izhajajo kvadratne enačbe, neenačbe in ekstremalni problemi. Pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu. Splošne lastnosti funkcij so na strani <a href="/views/matematika/snov/funkcije/funkcije_razlaga.html">4.10 Funkcije</a>.</p>
+          <p>Funkcija \(f(x) = ax^2 + bx + c\), katere graf je parabola. Iz nje izhajajo kvadratne enačbe, neenačbe in ekstremalni problemi. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu. Splošne lastnosti funkcij so na strani <a href="/views/matematika/snov/funkcije/funkcije_razlaga.html">4.10 Funkcije</a>.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>10</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>14</strong><span>Tipov nalog</span></div>
@@ -177,34 +177,40 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Nariši parabolo in zapiši lastnosti</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = x^2 - 2x - 3\). Zapišite teme, ničle, začetno vrednost, zalogo vrednosti in intervale monotonosti.</p></div>
+              <h4>Naloga 1: Nariši parabolo in zapiši lastnosti</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je predpis \(ax^2 + bx + c\), zahtevajo graf ali lastnosti (teme, ničle, ekstrem, zaloga vrednosti).</p><ul class="kljucne"><li>„narišite graf kvadratne funkcije“</li><li>„določite teme“</li><li>„zaloga vrednosti“</li><li>„najmanjša vrednost“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = x^2 - 2x - 3\). Zapišite teme, ničle, začetno vrednost, zalogo vrednosti in intervale monotonosti.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Odčitaj \(a, b, c\) in smer odprtosti.</p><div class="na-nalogi"><p>\(a = 1\), \(b = -2\), \(c = -3\); \(a &gt; 0\): odprta navzgor.</p></div></li>
               <li><p class="korak">Izračunaj teme \(p = -\frac{b}{2a}\), \(q = f(p)\).</p><div class="na-nalogi"><p>\(p = 1\), \(q = 1 - 2 - 3 = -4\): \(T(1, -4)\).</p></div></li>
               <li><p class="korak">Izračunaj ničle (razcep ali formula) in začetno vrednost \(c\).</p><div class="na-nalogi"><p>\((x + 1)(x - 3) = 0\): \(x_1 = -1\), \(x_2 = 3\); \(f(0) = -3\).</p></div></li>
               <li><p class="korak">Nariši točke in parabolo; zapiši lastnosti.</p><div class="na-nalogi"><p>\(Z_f = [-4, \infty)\); pada na \((-\infty, 1]\), narašča na \([1, \infty)\). Graf je na sliki zgoraj.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = -x^2 + 4x\).</p><p>Teme \((2, 4)\), ničli \(0\) in \(4\), \(Z_f = (-\infty, 4]\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = 2x^2 + 4x + 5\).</p><p>\(p = -1\), \(q = 3\); \(D = -24 &lt; 0\), ni ničel; \(Z_f = [3, \infty)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = x^2 - 6x + 9\).</p><p>\((x - 3)^2\): teme \((3, 0)\) je hkrati dvojna ničla.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(f(x) = -x^2 + 4x\).</p><div class="na-nalogi"><p>Teme \((2, 4)\), ničli \(0\) in \(4\), \(Z_f = (-\infty, 4]\).</p></div></li>
+              <li><p class="korak">\(f(x) = 2x^2 + 4x + 5\).</p><div class="na-nalogi"><p>\(p = -1\), \(q = 3\); \(D = -24 &lt; 0\), ni ničel; \(Z_f = [3, \infty)\).</p></div></li>
+              <li><p class="korak">\(f(x) = x^2 - 6x + 9\).</p><div class="na-nalogi"><p>\((x - 3)^2\): teme \((3, 0)\) je hkrati dvojna ničla.</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Število ničel in parameter</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za katere vrednosti \(m\) graf funkcije \(f(x) = x^2 + 4x + m\) ne seka osi \(x\)?</p></div>
+              <h4>Naloga 2: Število ničel in parameter</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v predpisu je parameter, sprašujejo po številu ničel, dotikanju osi ali predznaku funkcije za vse \(x\).</p><ul class="kljucne"><li>„ne seka osi \(x\)“</li><li>„ima eno ničlo“</li><li>„se dotika osi \(x\)“</li><li>„je pozitivna za vse \(x\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za katere vrednosti \(m\) graf funkcije \(f(x) = x^2 + 4x + m\) ne seka osi \(x\)?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izračunaj diskriminanto s parametrom.</p><div class="na-nalogi"><p>\(D = 16 - 4m\).</p></div></li>
               <li><p class="korak">Pogoj prevedi: dve ničli \(D &gt; 0\), ena \(D = 0\), nobene \(D &lt; 0\).</p><div class="na-nalogi"><p>Ne seka osi: \(16 - 4m &lt; 0\).</p></div></li>
               <li><p class="korak">Reši in preveri, da je \(a \ne 0\) (če je \(a\) odvisen od parametra).</p><div class="na-nalogi"><p>\(m &gt; 4\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Za kateri \(k\) ima \(f(x) = kx^2 - 6x + 3\) natanko eno ničlo?</p><p>\(D = 36 - 12k = 0\) da \(k = 3\). Tudi pri \(k = 0\) je ničla ena sama (\(-6x + 3\) ima ničlo \(\frac{1}{2}\)): \(k \in \{0, 3\}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Za kateri \(m\) leži teme \(f(x) = x^2 - 2mx + 5\) na osi \(y\)?</p><p>\(p = m = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ali je \(f(x) = -2x^2 + 3x - 5\) kdaj pozitivna?</p><p>\(a &lt; 0\), \(D = 9 - 40 &lt; 0\): vedno negativna.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za kateri \(k\) ima \(f(x) = kx^2 - 6x + 3\) natanko eno ničlo?</p><div class="na-nalogi"><p>\(D = 36 - 12k = 0\) da \(k = 3\). Tudi pri \(k = 0\) je ničla ena sama (\(-6x + 3\) ima ničlo \(\frac{1}{2}\)): \(k \in \{0, 3\}\).</p></div></li>
+              <li><p class="korak">Za kateri \(m\) leži teme \(f(x) = x^2 - 2mx + 5\) na osi \(y\)?</p><div class="na-nalogi"><p>\(p = m = 0\).</p></div></li>
+              <li><p class="korak">Ali je \(f(x) = -2x^2 + 3x - 5\) kdaj pozitivna?</p><div class="na-nalogi"><p>\(a &lt; 0\), \(D = 9 - 40 &lt; 0\): vedno negativna.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -232,33 +238,39 @@
             <p>Iz splošne v temensko obliko pridemo z izračunom \(p\) in \(q\) ali z <strong>dopolnjevanjem do popolnega kvadrata</strong>: \(x^2 - 4x + 3 = (x - 2)^2 - 4 + 3 = (x - 2)^2 - 1\). Iz splošne v ničelno pridemo z izračunom ničel.</p>
             <p>Za določitev predpisa potrebujemo tri neodvisne podatke: tri točke, ali teme in točko, ali dve ničli in točko.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Predpis iz danih podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Parabola ima teme \(T(2, -1)\) in gre skozi točko \((0, 3)\). Zapišite predpis v splošni obliki.</p></div>
+              <h4>Naloga 3: Predpis iz danih podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano je teme, ničle, točke ali graf; iščeš predpis.</p><ul class="kljucne"><li>„zapišite predpis kvadratne funkcije“</li><li>„teme je … in gre skozi“</li><li>„ničli sta … in“</li><li>„skozi točke“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Parabola ima teme \(T(2, -1)\) in gre skozi točko \((0, 3)\). Zapišite predpis v splošni obliki.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izberi obliko glede na podatke: teme → temenska, ničle → ničelna, tri točke → splošna.</p><div class="na-nalogi"><p>Znano je teme: \(f(x) = a(x - 2)^2 - 1\).</p></div></li>
               <li><p class="korak">Vstavi preostalo točko in izračunaj \(a\).</p><div class="na-nalogi"><p>\(3 = a \cdot 4 - 1\), \(a = 1\).</p></div></li>
               <li><p class="korak">Po potrebi pretvori v splošno obliko.</p><div class="na-nalogi"><p>\(f(x) = (x - 2)^2 - 1 = x^2 - 4x + 3\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Ničli \(-1\) in \(3\), gre skozi \((0, 6)\).</p><p>\(a(x + 1)(x - 3)\); \(-3a = 6\), \(a = -2\): \(f(x) = -2x^2 + 4x + 6\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Skozi \((0, 1)\), \((1, 0)\), \((2, 3)\).</p><p>\(c = 1\); \(a + b = -1\), \(4a + 2b = 2\): \(a = 2\), \(b = -3\). \(f(x) = 2x^2 - 3x + 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Parabola, odprta navzdol, ima teme \((-1, 2)\) in seka os \(y\) v \(1\).</p><p>\(a \cdot 1 + 2 = 1\), \(a = -1\): \(f(x) = -(x + 1)^2 + 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ničli \(-1\) in \(3\), gre skozi \((0, 6)\).</p><div class="na-nalogi"><p>\(a(x + 1)(x - 3)\); \(-3a = 6\), \(a = -2\): \(f(x) = -2x^2 + 4x + 6\).</p></div></li>
+              <li><p class="korak">Skozi \((0, 1)\), \((1, 0)\), \((2, 3)\).</p><div class="na-nalogi"><p>\(c = 1\); \(a + b = -1\), \(4a + 2b = 2\): \(a = 2\), \(b = -3\). \(f(x) = 2x^2 - 3x + 1\).</p></div></li>
+              <li><p class="korak">Parabola, odprta navzdol, ima teme \((-1, 2)\) in seka os \(y\) v \(1\).</p><div class="na-nalogi"><p>\(a \cdot 1 + 2 = 1\), \(a = -1\): \(f(x) = -(x + 1)^2 + 2\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Pretvarjanje oblik predpisa</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Funkcijo \(f(x) = 2x^2 - 8x + 6\) zapišite v temenski in ničelni obliki.</p></div>
+              <h4>Naloga 4: Pretvarjanje oblik predpisa</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> zahtevana je določena oblika predpisa ali „dopolnite do popolnega kvadrata“.</p><ul class="kljucne"><li>„temenska oblika“</li><li>„ničelna oblika“</li><li>„dopolnite do popolnega kvadrata“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Funkcijo \(f(x) = 2x^2 - 8x + 6\) zapišite v temenski in ničelni obliki.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Temenska: izpostavi \(a\) iz členov z \(x\) in dopolni do kvadrata (ali izračunaj \(p\) in \(q\)).</p><div class="na-nalogi"><p>\(2(x^2 - 4x) + 6 = 2\left[(x - 2)^2 - 4\right] + 6 = 2(x - 2)^2 - 2\).</p></div></li>
               <li><p class="korak">Ničelna: izračunaj ničli.</p><div class="na-nalogi"><p>\(2x^2 - 8x + 6 = 0\), \(x^2 - 4x + 3 = 0\): \(x_1 = 1\), \(x_2 = 3\).</p></div></li>
               <li><p class="korak">Zapiši \(a(x - x_1)(x - x_2)\) in preveri z razmnoževanjem.</p><div class="na-nalogi"><p>\(f(x) = 2(x - 1)(x - 3) = 2x^2 - 8x + 6\). Drži.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = x^2 + 6x + 5\).</p><p>\((x + 3)^2 - 4\); \((x + 1)(x + 5)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = -x^2 + 2x + 3\).</p><p>\(-(x - 1)^2 + 4\); \(-(x + 1)(x - 3)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = x^2 + 2x + 5\).</p><p>\((x + 1)^2 + 4\); \(D &lt; 0\), ničelna oblika ne obstaja.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(f(x) = x^2 + 6x + 5\).</p><div class="na-nalogi"><p>\((x + 3)^2 - 4\); \((x + 1)(x + 5)\).</p></div></li>
+              <li><p class="korak">\(f(x) = -x^2 + 2x + 3\).</p><div class="na-nalogi"><p>\(-(x - 1)^2 + 4\); \(-(x + 1)(x - 3)\).</p></div></li>
+              <li><p class="korak">\(f(x) = x^2 + 2x + 5\).</p><div class="na-nalogi"><p>\((x + 1)^2 + 4\); \(D &lt; 0\), ničelna oblika ne obstaja.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -294,21 +306,24 @@
             <p>Primer na sliki: s 40 m ograje ogradimo pravokoten vrt ob zidu (ograja na treh straneh). Če je \(x\) stranica, pravokotna na zid, je druga stranica \(40 - 2x\) in ploščina \(P(x) = x(40 - 2x) = -2x^2 + 40x\). Teme: \(p = 10\), \(P(10) = 200\,\mathrm{m^2}\).</p>
             <div class="pazi"><strong>Pazi:</strong> upoštevaj smiselno območje spremenljivke (dolžine so pozitivne). Če teme ne leži v tem območju, je ekstrem v krajišču.</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Ekstremalni problem s kvadratno funkcijo <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>S 40 m ograje želimo ob ravnem zidu ograditi pravokoten vrt (zid je četrta stranica). Kolikšni naj bosta stranici, da bo ploščina največja?</p></div>
+              <h4>Naloga 5: Ekstremalni problem s kvadratno funkcijo <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo z „največji“, „najmanjši“, „optimalen“ in eno omejitvijo (obseg, vsota, dolžina ograje).</p><ul class="kljucne"><li>„največja ploščina“</li><li>„najmanjši produkt“</li><li>„največji dobiček“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>S 40 m ograje želimo ob ravnem zidu ograditi pravokoten vrt (zid je četrta stranica). Kolikšni naj bosta stranici, da bo ploščina največja?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izberi spremenljivko in z njo izrazi vse količine (uporabi omejitev).</p><div class="na-nalogi"><p>\(x\) pravokotno na zid, vzporedna stranica \(40 - 2x\).</p></div></li>
               <li><p class="korak">Zapiši količino, ki jo optimiziraš, kot kvadratno funkcijo.</p><div class="na-nalogi"><p>\(P(x) = x(40 - 2x) = -2x^2 + 40x\).</p></div></li>
               <li><p class="korak">Izračunaj teme.</p><div class="na-nalogi"><p>\(p = -\frac{40}{-4} = 10\), \(P(10) = 200\).</p></div></li>
               <li><p class="korak">Preveri smiselnost in odgovori.</p><div class="na-nalogi"><p>\(0 &lt; 10 &lt; 20\). Stranici 10 m in 20 m, največja ploščina \(200\,\mathrm{m^2}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Vsota dveh števil je 12. Kdaj je produkt največji?</p><p>\(x(12 - x)\), teme pri \(x = 6\): števili 6 in 6, produkt 36.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Razlika dveh števil je 8. Kdaj je produkt najmanjši?</p><p>\(x(x - 8)\), teme pri \(x = 4\): števili 4 in \(-4\), produkt \(-16\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kateri pravokotnik z obsegom 20 cm ima največjo ploščino?</p><p>\(x(10 - x)\), \(x = 5\): kvadrat \(5 \times 5\), \(25\,\mathrm{cm^2}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Vsota dveh števil je 12. Kdaj je produkt največji?</p><div class="na-nalogi"><p>\(x(12 - x)\), teme pri \(x = 6\): števili 6 in 6, produkt 36.</p></div></li>
+              <li><p class="korak">Razlika dveh števil je 8. Kdaj je produkt najmanjši?</p><div class="na-nalogi"><p>\(x(x - 8)\), teme pri \(x = 4\): števili 4 in \(-4\), produkt \(-16\).</p></div></li>
+              <li><p class="korak">Kateri pravokotnik z obsegom 20 cm ima največjo ploščino?</p><div class="na-nalogi"><p>\(x(10 - x)\), \(x = 5\): kvadrat \(5 \times 5\), \(25\,\mathrm{cm^2}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -332,21 +347,24 @@
             <p>Uporabni izrazi: \(x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2\) in \(\dfrac{1}{x_1} + \dfrac{1}{x_2} = \dfrac{x_1 + x_2}{x_1 x_2}\).</p>
             <p><strong>Predznak rešitev brez reševanja.</strong> Obe rešitvi sta realni in negativni, ko je \(D \ge 0\), \(x_1 + x_2 = -\frac{b}{a} &lt; 0\) in \(x_1 x_2 = \frac{c}{a} &gt; 0\). Obe pozitivni: \(D \ge 0\), vsota \(&gt; 0\), produkt \(&gt; 0\). Različnih predznakov sta, ko je \(x_1x_2 = \frac{c}{a} &lt; 0\) (takrat je \(D\) samodejno pozitivna).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Uporaba Vietovih pravil</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Brez reševanja enačbe \(x^2 - 5x + 3 = 0\) izračunajte \(x_1^2 + x_2^2\) in \(\dfrac{1}{x_1} + \dfrac{1}{x_2}\).</p></div>
+              <h4>Naloga 6: Uporaba Vietovih pravil</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „brez reševanja“, izraz v \(x_1\) in \(x_2\), ali iskanje enačbe z danima rešitvama.</p><ul class="kljucne"><li>„brez reševanja enačbe“</li><li>„zapišite enačbo z rešitvama“</li><li>„ena rešitev je … poiščite drugo“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Brez reševanja enačbe \(x^2 - 5x + 3 = 0\) izračunajte \(x_1^2 + x_2^2\) in \(\dfrac{1}{x_1} + \dfrac{1}{x_2}\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši vsoto in produkt rešitev.</p><div class="na-nalogi"><p>\(x_1 + x_2 = 5\), \(x_1 x_2 = 3\).</p></div></li>
               <li><p class="korak">Iskani izraz preoblikuj tako, da vsebuje le vsoto in produkt.</p><div class="na-nalogi"><p>\(x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2\); \(\frac{1}{x_1} + \frac{1}{x_2} = \frac{x_1 + x_2}{x_1 x_2}\).</p></div></li>
               <li><p class="korak">Vstavi.</p><div class="na-nalogi"><p>\(25 - 6 = 19\); \(\frac{5}{3}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zapišite kvadratno enačbo z rešitvama \(2\) in \(-5\).</p><p>\(x^2 - (-3)x + (-10) = 0\): \(x^2 + 3x - 10 = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Ena rešitev \(x^2 + px + 12 = 0\) je 3. Določite drugo in \(p\).</p><p>\(x_2 = \frac{12}{3} = 4\), \(p = -(3 + 4) = -7\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Za kateri \(k\) je ena rešitev \(x^2 - kx + 8 = 0\) dvakrat večja od druge?</p><p>\(t \cdot 2t = 8\), \(t = \pm 2\); \(k = 3t = \pm 6\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> Za katere \(m\) sta obe rešitvi enačbe \(x^2 + 2x + m = 0\) negativni?</p><p>\(D = 4 - 4m \ge 0\), torej \(m \le 1\).</p><p>\(x_1 + x_2 = -2 &lt; 0\) velja vedno, \(x_1 x_2 = m &gt; 0\).</p><p>Rešitev: \(0 &lt; m \le 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite kvadratno enačbo z rešitvama \(2\) in \(-5\).</p><div class="na-nalogi"><p>\(x^2 - (-3)x + (-10) = 0\): \(x^2 + 3x - 10 = 0\).</p></div></li>
+              <li><p class="korak">Ena rešitev \(x^2 + px + 12 = 0\) je 3. Določite drugo in \(p\).</p><div class="na-nalogi"><p>\(x_2 = \frac{12}{3} = 4\), \(p = -(3 + 4) = -7\).</p></div></li>
+              <li><p class="korak">Za kateri \(k\) je ena rešitev \(x^2 - kx + 8 = 0\) dvakrat večja od druge?</p><div class="na-nalogi"><p>\(t \cdot 2t = 8\), \(t = \pm 2\); \(k = 3t = \pm 6\).</p></div></li>
+              <li><p class="korak">Za katere \(m\) sta obe rešitvi enačbe \(x^2 + 2x + m = 0\) negativni?</p><div class="na-nalogi"><p>\(D = 4 - 4m \ge 0\), torej \(m \le 1\).</p><p>\(x_1 + x_2 = -2 &lt; 0\) velja vedno, \(x_1 x_2 = m &gt; 0\).</p><p>Rešitev: \(0 &lt; m \le 1\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -369,47 +387,56 @@
             </ul>
             <p><strong>Enačbe, ki se prevedejo na kvadratno</strong>: bikvadratna \(ax^4 + bx^2 + c = 0\) (uvedemo \(t = x^2\)), enačbe z istim izrazom, ki se ponavlja (\(t = x^2 - x\), \(t = \sqrt{x}\)), in racionalne enačbe (pomnožimo z imenovalcem in preverimo, da rešitev ni ničla imenovalca).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Reši kvadratno enačbo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(2x^2 - 3x - 2 = 0\).</p></div>
+              <h4>Naloga 7: Reši kvadratno enačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enačba, v kateri je najvišja potenca neznanke 2 (po ureditvi).</p><ul class="kljucne"><li>„rešite enačbo“ z \(x^2\)</li><li>„ničle kvadratne funkcije“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(2x^2 - 3x - 2 = 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Enačbo uredi na \(ax^2 + bx + c = 0\). Če manjka \(b\) ali \(c\), reši brez formule.</p><div class="na-nalogi"><p>Že urejena, popolna: \(a = 2\), \(b = -3\), \(c = -2\).</p></div></li>
               <li><p class="korak">Izračunaj diskriminanto.</p><div class="na-nalogi"><p>\(D = 9 + 16 = 25\).</p></div></li>
               <li><p class="korak">Uporabi formulo.</p><div class="na-nalogi"><p>\(x_{1,2} = \dfrac{3 \pm 5}{4}\): \(x_1 = 2\), \(x_2 = -\frac{1}{2}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 - 9 = 0\).</p><p>\(x = \pm 3\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(3x^2 - 6x = 0\).</p><p>\(3x(x - 2) = 0\): \(x = 0\), \(x = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x^2 + x + 1 = 0\).</p><p>\(D = -3 &lt; 0\): ni realnih rešitev.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 - 9 = 0\).</p><div class="na-nalogi"><p>\(x = \pm 3\).</p></div></li>
+              <li><p class="korak">\(3x^2 - 6x = 0\).</p><div class="na-nalogi"><p>\(3x(x - 2) = 0\): \(x = 0\), \(x = 2\).</p></div></li>
+              <li><p class="korak">\(x^2 + x + 1 = 0\).</p><div class="na-nalogi"><p>\(D = -3 &lt; 0\): ni realnih rešitev.</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Enačbe, ki se prevedejo na kvadratno</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(x^4 - 5x^2 + 4 = 0\).</p></div>
+              <h4>Naloga 8: Enačbe, ki se prevedejo na kvadratno</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enačba četrte stopnje le s sodimi potencami, ali enačba, v kateri se isti izraz ponovi (\(x^2 - x\), \(\sqrt{x}\)), ali enačba z neznanko v imenovalcu.</p><ul class="kljucne"><li>„bikvadratna enačba“</li><li>„z uvedbo nove neznanke“</li><li>\(x - 5\sqrt{x} + 6 = 0\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(x^4 - 5x^2 + 4 = 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Uvedi novo neznanko za izraz, ki se ponavlja.</p><div class="na-nalogi"><p>\(t = x^2\): \(t^2 - 5t + 4 = 0\).</p></div></li>
               <li><p class="korak">Reši kvadratno enačbo za \(t\).</p><div class="na-nalogi"><p>\((t - 1)(t - 4) = 0\): \(t = 1\), \(t = 4\).</p></div></li>
               <li><p class="korak">Vrni se k \(x\) in reši za vsak \(t\) posebej (pazi na pogoje, npr. \(x^2 \ge 0\), \(\sqrt{x} \ge 0\)).</p><div class="na-nalogi"><p>\(x^2 = 1\): \(x = \pm 1\); \(x^2 = 4\): \(x = \pm 2\). Rešitve \(-2, -1, 1, 2\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \((x^2 - x)^2 - 8(x^2 - x) + 12 = 0\).</p><p>\(t = 2\) ali \(t = 6\): \(x^2 - x - 2 = 0\) da \(2, -1\); \(x^2 - x - 6 = 0\) da \(3, -2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x - 5\sqrt{x} + 6 = 0\).</p><p>\(t = \sqrt{x}\): \(t = 2, 3\), torej \(x = 4\), \(x = 9\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\dfrac{x}{x - 1} + \dfrac{2}{x} = 3\).</p><p>Množimo z \(x(x - 1)\): \(2x^2 - 5x + 2 = 0\), \(x = 2\) ali \(x = \frac{1}{2}\) (obe sta dovoljeni).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\((x^2 - x)^2 - 8(x^2 - x) + 12 = 0\).</p><div class="na-nalogi"><p>\(t = 2\) ali \(t = 6\): \(x^2 - x - 2 = 0\) da \(2, -1\); \(x^2 - x - 6 = 0\) da \(3, -2\).</p></div></li>
+              <li><p class="korak">\(x - 5\sqrt{x} + 6 = 0\).</p><div class="na-nalogi"><p>\(t = \sqrt{x}\): \(t = 2, 3\), torej \(x = 4\), \(x = 9\).</p></div></li>
+              <li><p class="korak">\(\dfrac{x}{x - 1} + \dfrac{2}{x} = 3\).</p><div class="na-nalogi"><p>Množimo z \(x(x - 1)\): \(2x^2 - 5x + 2 = 0\), \(x = 2\) ali \(x = \frac{1}{2}\) (obe sta dovoljeni).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Besedilna naloga s kvadratno enačbo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pravokotnik ima ploščino \(24\,\mathrm{cm^2}\), ena stranica je za 2 cm daljša od druge. Kolikšni sta stranici?</p></div>
+              <h4>Naloga 9: Besedilna naloga s kvadratno enačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo, kjer se neznanka pomnoži sama s sabo (ploščina, produkt, hitrost in čas).</p><ul class="kljucne"><li>„ploščina je … ena stranica je za … daljša“</li><li>„produkt dveh zaporednih števil“</li><li>„če bi vozil hitreje, bi porabil manj“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pravokotnik ima ploščino \(24\,\mathrm{cm^2}\), ena stranica je za 2 cm daljša od druge. Kolikšni sta stranici?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Neznanko označi in z njo izrazi ostale količine.</p><div class="na-nalogi"><p>Krajša stranica \(x\), daljša \(x + 2\).</p></div></li>
               <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(x(x + 2) = 24\).</p></div></li>
               <li><p class="korak">Reši kvadratno enačbo.</p><div class="na-nalogi"><p>\(x^2 + 2x - 24 = 0\), \((x + 6)(x - 4) = 0\): \(x = 4\) ali \(x = -6\).</p></div></li>
               <li><p class="korak">Zavrzi nesmiselne rešitve in odgovori.</p><div class="na-nalogi"><p>Dolžina ni negativna: stranici sta 4 cm in 6 cm.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Produkt dveh zaporednih naravnih števil je 132.</p><p>\(n(n + 1) = 132\): 11 in 12.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolesar prevozi 60 km. Če bi vozil 5 km/h hitreje, bi porabil uro manj. Kolikšna je hitrost?</p><p>\(\frac{60}{v} - \frac{60}{v + 5} = 1\), \(v^2 + 5v - 300 = 0\): \(v = 15\) km/h.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Žoga ima višino \(h(t) = 20t - 5t^2\). Kdaj je na višini 15 m?</p><p>\(t^2 - 4t + 3 = 0\): po 1 s (gor) in po 3 s (dol).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Produkt dveh zaporednih naravnih števil je 132.</p><div class="na-nalogi"><p>\(n(n + 1) = 132\): 11 in 12.</p></div></li>
+              <li><p class="korak">Kolesar prevozi 60 km. Če bi vozil 5 km/h hitreje, bi porabil uro manj. Kolikšna je hitrost?</p><div class="na-nalogi"><p>\(\frac{60}{v} - \frac{60}{v + 5} = 1\), \(v^2 + 5v - 300 = 0\): \(v = 15\) km/h.</p></div></li>
+              <li><p class="korak">Žoga ima višino \(h(t) = 20t - 5t^2\). Kdaj je na višini 15 m?</p><div class="na-nalogi"><p>\(t^2 - 4t + 3 = 0\): po 1 s (gor) in po 3 s (dol).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -451,20 +478,23 @@
 <figcaption>Parabola in premica se sekata v \((0, -3)\) in \((3, 0)\).</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Presečišča parabole in premice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišči parabole \(y = x^2 - 2x - 3\) in premice \(y = x - 3\).</p></div>
+              <h4>Naloga 10: Presečišča parabole in premice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta parabola in premica, iščejo skupne točke ali pogoj za dotikanje.</p><ul class="kljucne"><li>„presečišča parabole in premice“</li><li>„tangenta na parabolo“</li><li>„za kateri \(n\) se premica dotika parabole“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišči parabole \(y = x^2 - 2x - 3\) in premice \(y = x - 3\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izenači desni strani.</p><div class="na-nalogi"><p>\(x^2 - 2x - 3 = x - 3\).</p></div></li>
               <li><p class="korak">Uredi na \(ax^2 + bx + c = 0\) in reši (ali obravnavaj \(D\)).</p><div class="na-nalogi"><p>\(x^2 - 3x = 0\), \(x(x - 3) = 0\): \(x = 0\), \(x = 3\).</p></div></li>
               <li><p class="korak">Izračunaj \(y\) (raje iz enačbe premice) in zapiši točke.</p><div class="na-nalogi"><p>\(y = -3\) in \(y = 0\): \((0, -3)\), \((3, 0)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y = x^2\) in \(y = 2x - 1\).</p><p>\(x^2 - 2x + 1 = 0\), \(D = 0\): premica je tangenta v \((1, 1)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(y = x^2 + 1\) in \(y = x\).</p><p>\(x^2 - x + 1 = 0\), \(D &lt; 0\): ni presečišč.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Za kateri \(n\) je \(y = 2x + n\) tangenta na \(y = x^2\)?</p><p>\(x^2 - 2x - n = 0\), \(D = 4 + 4n = 0\): \(n = -1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y = x^2\) in \(y = 2x - 1\).</p><div class="na-nalogi"><p>\(x^2 - 2x + 1 = 0\), \(D = 0\): premica je tangenta v \((1, 1)\).</p></div></li>
+              <li><p class="korak">\(y = x^2 + 1\) in \(y = x\).</p><div class="na-nalogi"><p>\(x^2 - x + 1 = 0\), \(D &lt; 0\): ni presečišč.</p></div></li>
+              <li><p class="korak">Za kateri \(n\) je \(y = 2x + n\) tangenta na \(y = x^2\)?</p><div class="na-nalogi"><p>\(x^2 - 2x - n = 0\), \(D = 4 + 4n = 0\): \(n = -1\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -501,20 +531,23 @@
 <figcaption>Paraboli \(y = x^2 - 4\) in \(y = -x^2 + 2x\) se sekata v \((2, 0)\) in \((-1, -3)\).</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Presečišča dveh parabol</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča parabol \(y = x^2 - 4\) in \(y = -x^2 + 2x\).</p></div>
+              <h4>Naloga 11: Presečišča dveh parabol</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana sta dva kvadratna predpisa, iščejo skupne točke grafov.</p><ul class="kljucne"><li>„presečišča parabol“</li><li>„kje se grafa sekata“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča parabol \(y = x^2 - 4\) in \(y = -x^2 + 2x\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izenači predpisa in vse prestavi na eno stran.</p><div class="na-nalogi"><p>\(x^2 - 4 = -x^2 + 2x\), \(2x^2 - 2x - 4 = 0\).</p></div></li>
               <li><p class="korak">Reši enačbo.</p><div class="na-nalogi"><p>\(x^2 - x - 2 = 0\), \((x - 2)(x + 1) = 0\): \(x = 2\), \(x = -1\).</p></div></li>
               <li><p class="korak">Izračunaj \(y\) v enem od predpisov in zapiši točke.</p><div class="na-nalogi"><p>\(y(2) = 0\), \(y(-1) = -3\): \((2, 0)\), \((-1, -3)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y = x^2\) in \(y = 2x^2 - 4\).</p><p>\(x^2 = 4\): \((-2, 4)\), \((2, 4)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(y = x^2 + 1\) in \(y = x^2 - 3\).</p><p>\(1 = -3\) ne drži: paraboli se ne sekata (premaknjeni sta navpično).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(y = x^2 - 2x\) in \(y = 2x^2 - 3x\).</p><p>\(x^2 - x = 0\): \((0, 0)\), \((1, -1)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y = x^2\) in \(y = 2x^2 - 4\).</p><div class="na-nalogi"><p>\(x^2 = 4\): \((-2, 4)\), \((2, 4)\).</p></div></li>
+              <li><p class="korak">\(y = x^2 + 1\) in \(y = x^2 - 3\).</p><div class="na-nalogi"><p>\(1 = -3\) ne drži: paraboli se ne sekata (premaknjeni sta navpično).</p></div></li>
+              <li><p class="korak">\(y = x^2 - 2x\) in \(y = 2x^2 - 3x\).</p><div class="na-nalogi"><p>\(x^2 - x = 0\): \((0, 0)\), \((1, -1)\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -561,21 +594,24 @@
 </figure>
             <p>Pri \(a &gt; 0\) in dveh ničlah je funkcija negativna <strong>med</strong> ničlama in pozitivna <strong>zunaj</strong>. Če ničel ni (\(D &lt; 0\)), je predznak povsod enak predznaku \(a\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Reši kvadratno neenačbo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(x^2 - 2x - 3 \le 0\).</p></div>
+              <h4>Naloga 12: Reši kvadratno neenačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neenačba z \(x^2\) ali vprašanje, kje je kvadratna funkcija pozitivna ali negativna; tudi definicijsko območje korena s kvadratnim izrazom.</p><ul class="kljucne"><li>„rešite neenačbo“ z \(x^2\)</li><li>„kje je funkcija negativna“</li><li>\(D_f\) za \(\sqrt{x^2 - 4}\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(x^2 - 2x - 3 \le 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Neenačbo uredi tako, da je na desni 0.</p><div class="na-nalogi"><p>Že urejena.</p></div></li>
               <li><p class="korak">Poišči ničle leve strani.</p><div class="na-nalogi"><p>\((x + 1)(x - 3) = 0\): \(-1\) in \(3\).</p></div></li>
               <li><p class="korak">Skiciraj parabolo glede na predznak \(a\) in označi predznak na intervalih.</p><div class="na-nalogi"><p>\(a &gt; 0\): pozitivna zunaj \([-1, 3]\), negativna med ničlama.</p></div></li>
               <li><p class="korak">Izberi intervale, ki ustrezajo znaku (ničle vključi pri \(\le, \ge\)).</p><div class="na-nalogi"><p>\(x \in [-1, 3]\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(-x^2 + 4x &gt; 0\).</p><p>Ničli \(0, 4\), \(a &lt; 0\): pozitivna med njima, \(x \in (0, 4)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 + x + 1 &gt; 0\).</p><p>\(D &lt; 0\), \(a &gt; 0\): velja za vse \(x \in \mathbb{R}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x^2 \ge 9\).</p><p>\(x \in (-\infty, -3] \cup [3, \infty)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(-x^2 + 4x &gt; 0\).</p><div class="na-nalogi"><p>Ničli \(0, 4\), \(a &lt; 0\): pozitivna med njima, \(x \in (0, 4)\).</p></div></li>
+              <li><p class="korak">\(x^2 + x + 1 &gt; 0\).</p><div class="na-nalogi"><p>\(D &lt; 0\), \(a &gt; 0\): velja za vse \(x \in \mathbb{R}\).</p></div></li>
+              <li><p class="korak">\(x^2 \ge 9\).</p><div class="na-nalogi"><p>\(x \in (-\infty, -3] \cup [3, \infty)\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -596,20 +632,23 @@
 <figcaption>Rešitev sistema je presek: \((2, 5]\).</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-13">
-              <h4>Tip 13: Sistem kvadratnih neenačb <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem neenačb \(x^2 - 4 &gt; 0\) in \(x^2 - 5x \le 0\).</p></div>
+              <h4>Naloga 13: Sistem kvadratnih neenačb <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve (ali več) neenačb, ki morata veljati hkrati, vsaj ena je kvadratna; tudi definicijsko območje z več koreni.</p><ul class="kljucne"><li>„rešite sistem neenačb“</li><li>„hkrati“</li><li>\(1 &lt; x^2 \le 4\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem neenačb \(x^2 - 4 &gt; 0\) in \(x^2 - 5x \le 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Reši prvo neenačbo.</p><div class="na-nalogi"><p>Ničli \(\pm 2\), \(a &gt; 0\): \(x \in (-\infty, -2) \cup (2, \infty)\).</p></div></li>
               <li><p class="korak">Reši drugo neenačbo.</p><div class="na-nalogi"><p>\(x(x - 5) \le 0\): \(x \in [0, 5]\).</p></div></li>
               <li><p class="korak">Obe rešitvi nariši na isto premico in vzemi presek.</p><div class="na-nalogi"><p>\(x \in (2, 5]\) (slika zgoraj).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 &lt; 9\) in \(x^2 \ge 4\).</p><p>\((-3, 3)\) in \((-\infty, -2] \cup [2, \infty)\): \((-3, -2] \cup [2, 3)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 - x - 2 \le 0\) in \(x &gt; 0\).</p><p>\([-1, 2]\) in \((0, \infty)\): \((0, 2]\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Definicijsko območje \(f(x) = \sqrt{x^2 - 1} + \sqrt{4 - x^2}\).</p><p>\(|x| \ge 1\) in \(|x| \le 2\): \([-2, -1] \cup [1, 2]\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 &lt; 9\) in \(x^2 \ge 4\).</p><div class="na-nalogi"><p>\((-3, 3)\) in \((-\infty, -2] \cup [2, \infty)\): \((-3, -2] \cup [2, 3)\).</p></div></li>
+              <li><p class="korak">\(x^2 - x - 2 \le 0\) in \(x &gt; 0\).</p><div class="na-nalogi"><p>\([-1, 2]\) in \((0, \infty)\): \((0, 2]\).</p></div></li>
+              <li><p class="korak">Definicijsko območje \(f(x) = \sqrt{x^2 - 1} + \sqrt{4 - x^2}\).</p><div class="na-nalogi"><p>\(|x| \ge 1\) in \(|x| \le 2\): \([-2, -1] \cup [1, 2]\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -651,20 +690,23 @@
               <li>Začetna vrednost \(c\) je stanje ob \(t = 0\).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-14">
-              <h4>Tip 14: Modeliranje s kvadratno funkcijo <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Žogo vržemo navpično navzgor; njena višina je \(h(t) = -5t^2 + 20t + 1{,}5\) (v metrih, \(t\) v sekundah). Kdaj doseže največjo višino in kolikšna je? Kdaj pade na tla?</p></div>
+              <h4>Naloga 14: Modeliranje s kvadratno funkcijo <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo z modelom \(at^2 + bt + c\) ali s podatki, iz katerih ga sestaviš; sprašujejo po največji vrednosti, času ali presečišču.</p><ul class="kljucne"><li>„največja višina“</li><li>„kdaj pade na tla“</li><li>„pri kateri ceni je prihodek največji“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Žogo vržemo navpično navzgor; njena višina je \(h(t) = -5t^2 + 20t + 1{,}5\) (v metrih, \(t\) v sekundah). Kdaj doseže največjo višino in kolikšna je? Kdaj pade na tla?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Prepoznaj pomen koeficientov in spremenljivk.</p><div class="na-nalogi"><p>\(t\) čas, \(h\) višina; \(c = 1{,}5\) m je začetna višina.</p></div></li>
               <li><p class="korak">Za največjo (najmanjšo) vrednost izračunaj teme.</p><div class="na-nalogi"><p>\(p = -\frac{20}{-10} = 2\) s, \(h(2) = -20 + 40 + 1{,}5 = 21{,}5\) m.</p></div></li>
               <li><p class="korak">Za trenutek, ko je količina 0 (ali dana vrednost), reši enačbo in izberi smiselno rešitev.</p><div class="na-nalogi"><p>\(-5t^2 + 20t + 1{,}5 = 0\): \(t = \frac{20 + \sqrt{430}}{10} \approx 4{,}07\) s (negativna rešitev ni smiselna).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Prodaja izdelka pri ceni \(p\) evrov je \(100 - 2p\) kosov. Pri kateri ceni je prihodek največji?</p><p>\(R(p) = p(100 - 2p)\), teme \(p = 25\) €, \(R = 1250\) €.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zavorna pot je \(s = 0{,}006v^2 + 0{,}2v\) (m, \(v\) v km/h). Kolikšna je pri 50 km/h?</p><p>\(15 + 10 = 25\) m.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Lok mostu je parabola z razponom 40 m in višino 10 m. Kako visok je lok 10 m od sredine?</p><p>\(y = -\frac{1}{40}x^2 + 10\); \(y(10) = 7{,}5\) m.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Prodaja izdelka pri ceni \(p\) evrov je \(100 - 2p\) kosov. Pri kateri ceni je prihodek največji?</p><div class="na-nalogi"><p>\(R(p) = p(100 - 2p)\), teme \(p = 25\) €, \(R = 1250\) €.</p></div></li>
+              <li><p class="korak">Zavorna pot je \(s = 0{,}006v^2 + 0{,}2v\) (m, \(v\) v km/h). Kolikšna je pri 50 km/h?</p><div class="na-nalogi"><p>\(15 + 10 = 25\) m.</p></div></li>
+              <li><p class="korak">Lok mostu je parabola z razponom 40 m in višino 10 m. Kako visok je lok 10 m od sredine?</p><div class="na-nalogi"><p>\(y = -\frac{1}{40}x^2 + 10\); \(y(10) = 7{,}5\) m.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -679,20 +721,20 @@
               <table class="tabela">
                 <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
                 <tbody>
-                  <tr><td>„narišite graf“, „teme“, „zaloga vrednosti“ parabole</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„ne seka osi“, „ima eno ničlo“, parameter v \(ax^2 + bx + c\)</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„zapišite predpis“: teme, ničle ali tri točke</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„temenska / ničelna oblika“, „dopolnite do kvadrata“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„največja ploščina“, „največji produkt“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„brez reševanja enačbe“, \(x_1 + x_2\), \(x_1 x_2\)</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>kvadratna enačba</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>\(x^4\) in \(x^2\), ponovljen izraz, neznanka v imenovalcu</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>besedilo, ki vodi do \(x^2\)</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>parabola in premica, „tangenta“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>dve paraboli</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>kvadratna neenačba</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                  <tr><td>sistem kvadratnih neenačb</td><td><a href="#tip-13">Tip 13</a></td></tr>
-                  <tr><td>met, prihodek, lok mostu</td><td><a href="#tip-14">Tip 14</a></td></tr>
+                  <tr><td>„narišite graf“, „teme“, „zaloga vrednosti“ parabole</td><td><a href="#tip-1">Naloga 1</a></td></tr>
+                  <tr><td>„ne seka osi“, „ima eno ničlo“, parameter v \(ax^2 + bx + c\)</td><td><a href="#tip-2">Naloga 2</a></td></tr>
+                  <tr><td>„zapišite predpis“: teme, ničle ali tri točke</td><td><a href="#tip-3">Naloga 3</a></td></tr>
+                  <tr><td>„temenska / ničelna oblika“, „dopolnite do kvadrata“</td><td><a href="#tip-4">Naloga 4</a></td></tr>
+                  <tr><td>„največja ploščina“, „največji produkt“</td><td><a href="#tip-5">Naloga 5</a></td></tr>
+                  <tr><td>„brez reševanja enačbe“, \(x_1 + x_2\), \(x_1 x_2\)</td><td><a href="#tip-6">Naloga 6</a></td></tr>
+                  <tr><td>kvadratna enačba</td><td><a href="#tip-7">Naloga 7</a></td></tr>
+                  <tr><td>\(x^4\) in \(x^2\), ponovljen izraz, neznanka v imenovalcu</td><td><a href="#tip-8">Naloga 8</a></td></tr>
+                  <tr><td>besedilo, ki vodi do \(x^2\)</td><td><a href="#tip-9">Naloga 9</a></td></tr>
+                  <tr><td>parabola in premica, „tangenta“</td><td><a href="#tip-10">Naloga 10</a></td></tr>
+                  <tr><td>dve paraboli</td><td><a href="#tip-11">Naloga 11</a></td></tr>
+                  <tr><td>kvadratna neenačba</td><td><a href="#tip-12">Naloga 12</a></td></tr>
+                  <tr><td>sistem kvadratnih neenačb</td><td><a href="#tip-13">Naloga 13</a></td></tr>
+                  <tr><td>met, prihodek, lok mostu</td><td><a href="#tip-14">Naloga 14</a></td></tr>
                 </tbody>
               </table>
             </div>

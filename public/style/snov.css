@@ -4797,3 +4797,88 @@ details.matura-pola[open] .matura-pola-puscica {
 @media (max-width: 640px) {
     .pravilo { flex-direction: column; }
 }
+
+/* ============================================================
+   Naloge v2 (osnove logike): manj okvirčkov. Vrstni red v nalogi:
+   kako prepoznaš → naloga → univerzalni postopek → še nekaj primerov
+   (primeri zapisani kot postopek: navodilo, pod njim cela rešitev).
+   Ključne besede: .kljucne--kvadrat | --oval | --brez (na .sklop-naloge)
+   ============================================================ */
+html[data-predmet] .naloge-v2 .prepoznaj, .naloge-v2 .prepoznaj {
+    background: none;
+    border-left: 0;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+}
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga {
+    background: none;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 0;
+    padding: 2px 0 2px var(--space-4);
+    margin: 0 0 var(--space-2);
+}
+html[data-predmet] .naloge-v2 .tip-naloge ol.primeri > li::before, .naloge-v2 .tip-naloge ol.primeri > li::before {
+    font-family: inherit;
+    border: 1px solid var(--border-color);
+    content: "P" counter(korak);
+    width: 28px;
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+.naloge-v2 .tip-naloge ol.primeri > li { padding-left: 40px; }
+/* ključne besede: kvadratni okvirčki */
+.kljucne--kvadrat .tip-naloge .kljucne li { border-radius: 3px; }
+/* ključne besede: ovalni okvirčki */
+.kljucne--oval .tip-naloge .kljucne li { border-radius: 999px; }
+/* ključne besede: brez okvirja, ločene s piko */
+.kljucne--brez .tip-naloge .kljucne { gap: 0; }
+.kljucne--brez .tip-naloge .kljucne li {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+.kljucne--brez .tip-naloge .kljucne li + li::before {
+    content: "·";
+    font-style: normal;
+    margin: 0 10px;
+    color: var(--text-muted);
+}
+/* naloga v isti obliki kot »Kako prepoznaš«: NALOGA: besedilo, brez rdeče črte */
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga {
+    border: 0;
+    padding: 0;
+    margin: 0 0 var(--space-2);
+    background: none;
+}
+html[data-predmet] .naloge-v2 .tip-naloga-oznaka, .naloge-v2 .tip-naloga-oznaka {
+    display: inline;
+    margin: 0 4px 0 0;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+}
+.naloge-v2 .tip-naloga-oznaka::after { content: ":"; }
+.naloge-v2 .tip-naloga > p:first-of-type { display: inline; }
+/* naloga ločena od »Kako prepoznaš« s črto in večjo pisavo */
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--space-3);
+    margin-top: var(--space-3);
+}
+.naloge-v2 .tip-naloge .tip-naloga > p:first-of-type {
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+html[data-predmet] .naloge-v2 .tip-naloga-oznaka, .naloge-v2 .tip-naloga-oznaka { font-size: 1rem; }
+/* manjši presledek med nalogo in univerzalnim postopkom */
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga { margin-bottom: 0; }
+.naloge-v2 .tip-naloga + h5 { margin-top: var(--space-2); }
+/* seznam povedi v nalogi: vsaka v svoji vrstici, pod »NALOGA:« */
+.naloge-v2 .tip-naloga > p.izjave-seznam { display: block; margin: 6px 0 0 calc(4.6em); font-size: 1.05rem; color: var(--text-primary); line-height: 1.8; }
