@@ -4945,3 +4945,6 @@ html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga { margin-botto
 @media (max-width: 640px) {
     .neg-koraki .neg-v { display: block; }
 }
+.pazi-seznam { margin: var(--space-1) 0 0; padding-left: 1.2em; }
+.pazi-seznam li { margin-bottom: var(--space-1); }
+.pazi-seznam li:last-child { margin-bottom: 0; }
