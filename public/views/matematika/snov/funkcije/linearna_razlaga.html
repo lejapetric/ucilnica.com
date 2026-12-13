@@ -24,7 +24,7 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.10.1</span>
           <h1>Linearna funkcija</h1>
-          <p>Funkcija, katere graf je premica. Iz nje zrastejo enačbe premice, linearne enačbe in neenačbe ter sistemi. Pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu. Splošne lastnosti funkcij so na strani <a href="/views/matematika/snov/funkcije/funkcije_razlaga.html">4.10 Funkcije</a>.</p>
+          <p>Funkcija, katere graf je premica. Iz nje zrastejo enačbe premice, linearne enačbe in neenačbe ter sistemi. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu. Splošne lastnosti funkcij so na strani <a href="/views/matematika/snov/funkcije/funkcije_razlaga.html">4.10 Funkcije</a>.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>9</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>16</strong><span>Tipov nalog</span></div>
@@ -178,47 +178,56 @@
 </figure>
             <p>Najhitreje: točka \((0, n)\) in <strong>smerni trikotnik</strong> (pri \(k = \frac{a}{b}\) pojdi \(b\) enot desno in \(a\) enot gor; pri negativnem \(a\) dol). Lahko pa izračunaš dve poljubni točki, npr. začetno vrednost in ničlo.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Nariši graf linearne funkcije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = \frac{2}{3}x - 1\) in določite njeno ničlo.</p></div>
+              <h4>Naloga 1: Nariši graf linearne funkcije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je predpis oblike \(kx + n\) (lahko tudi v drugi obliki, npr. \(2x - 3y = 3\)), treba je narisati premico.</p><ul class="kljucne"><li>„narišite graf“</li><li>„v koordinatni sistem narišite premico“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = \frac{2}{3}x - 1\) in določite njeno ničlo.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Če predpis ni v obliki \(y = kx + n\), izrazi \(y\). Odčitaj \(k\) in \(n\).</p><div class="na-nalogi"><p>\(k = \frac{2}{3}\), \(n = -1\).</p></div></li>
               <li><p class="korak">Nariši točko \((0, n)\) na osi \(y\).</p><div class="na-nalogi"><p>Točka \((0, -1)\).</p></div></li>
               <li><p class="korak">Iz nje nariši smerni trikotnik: pri \(k = \frac{a}{b}\) pojdi \(b\) desno in \(a\) gor (ali dol, če je \(a &lt; 0\)).</p><div class="na-nalogi"><p>3 desno, 2 gor: točka \((3, 1)\).</p></div></li>
               <li><p class="korak">Skozi obe točki potegni premico in preveri ničlo z računom \(x_0 = -\frac{n}{k}\).</p><div class="na-nalogi"><p>\(\frac{2}{3}x - 1 = 0\), \(x_0 = \frac{3}{2} = 1{,}5\). Na grafu (slika zgoraj) premica res seka os \(x\) pri \(1{,}5\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Narišite \(f(x) = -2x + 3\).</p><p>Točki \((0, 3)\) in \((1, 1)\); ničla \(x_0 = 1{,}5\); premica pada.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Narišite \(f(x) = 4\).</p><p>\(k = 0\): vodoravna premica skozi \((0, 4)\), brez ničle.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Narišite \(f(x) = -\frac{1}{2}x\).</p><p>Premo sorazmerje: skozi \((0, 0)\) in \((2, -1)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Narišite \(f(x) = -2x + 3\).</p><div class="na-nalogi"><p>Točki \((0, 3)\) in \((1, 1)\); ničla \(x_0 = 1{,}5\); premica pada.</p></div></li>
+              <li><p class="korak">Narišite \(f(x) = 4\).</p><div class="na-nalogi"><p>\(k = 0\): vodoravna premica skozi \((0, 4)\), brez ničle.</p></div></li>
+              <li><p class="korak">Narišite \(f(x) = -\frac{1}{2}x\).</p><div class="na-nalogi"><p>Premo sorazmerje: skozi \((0, 0)\) in \((2, -1)\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Predpis iz dveh točk ali iz grafa</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf linearne funkcije gre skozi točki \(A(-1, 5)\) in \(B(3, -3)\). Zapišite njen predpis.</p></div>
+              <h4>Naloga 2: Predpis iz dveh točk ali iz grafa</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta dve točki, dve vrednosti funkcije (\(f(1) = 4\), \(f(3) = 10\)) ali narisana premica; iščeš \(k\) in \(n\).</p><ul class="kljucne"><li>„zapišite predpis linearne funkcije“</li><li>„graf gre skozi točki“</li><li>„velja \(f(1) = \ldots\) in \(f(3) = \ldots\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf linearne funkcije gre skozi točki \(A(-1, 5)\) in \(B(3, -3)\). Zapišite njen predpis.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izračunaj smerni koeficient \(k = \frac{y_2 - y_1}{x_2 - x_1}\).</p><div class="na-nalogi"><p>\(k = \dfrac{-3 - 5}{3 - (-1)} = \dfrac{-8}{4} = -2\).</p></div></li>
               <li><p class="korak">Vstavi eno točko v \(y = kx + n\) in izračunaj \(n\).</p><div class="na-nalogi"><p>\(5 = -2 \cdot (-1) + n\), \(n = 3\).</p></div></li>
               <li><p class="korak">Zapiši predpis in ga preveri z drugo točko.</p><div class="na-nalogi"><p>\(f(x) = -2x + 3\); \(f(3) = -6 + 3 = -3\). Drži.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Premica gre skozi \((0, 2)\) in \((4, 0)\).</p><p>\(k = -\frac{1}{2}\), \(n = 2\): \(f(x) = -\frac{1}{2}x + 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Za linearno funkcijo velja \(f(1) = 4\) in \(f(3) = 10\).</p><p>\(k = \frac{10 - 4}{3 - 1} = 3\), \(4 = 3 + n\), \(n = 1\): \(f(x) = 3x + 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Narisana premica seka os \(y\) v \(-2\) in gre skozi \((1, 1)\).</p><p>\(n = -2\), \(k = \frac{1 - (-2)}{1 - 0} = 3\): \(f(x) = 3x - 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Premica gre skozi \((0, 2)\) in \((4, 0)\).</p><div class="na-nalogi"><p>\(k = -\frac{1}{2}\), \(n = 2\): \(f(x) = -\frac{1}{2}x + 2\).</p></div></li>
+              <li><p class="korak">Za linearno funkcijo velja \(f(1) = 4\) in \(f(3) = 10\).</p><div class="na-nalogi"><p>\(k = \frac{10 - 4}{3 - 1} = 3\), \(4 = 3 + n\), \(n = 1\): \(f(x) = 3x + 1\).</p></div></li>
+              <li><p class="korak">Narisana premica seka os \(y\) v \(-2\) in gre skozi \((1, 1)\).</p><div class="na-nalogi"><p>\(n = -2\), \(k = \frac{1 - (-2)}{1 - 0} = 3\): \(f(x) = 3x - 2\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Lastnosti in parameter v predpisu</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dana je funkcija \(f(x) = (2m - 4)x + m + 1\). Za katere \(m\) je padajoča? Za kateri \(m\) gre njen graf skozi točko \((1, 3)\)?</p></div>
+              <h4>Naloga 3: Lastnosti in parameter v predpisu</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v predpisu je parameter, sprašujejo po naraščanju, padanju, ničli ali točki na grafu; ali pa iščejo presečišča z osema.</p><ul class="kljucne"><li>„za katere vrednosti parametra je funkcija padajoča“</li><li>„graf gre skozi točko“</li><li>„presečišči z osema“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dana je funkcija \(f(x) = (2m - 4)x + m + 1\). Za katere \(m\) je padajoča? Za kateri \(m\) gre njen graf skozi točko \((1, 3)\)?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Odčitaj \(k\) in \(n\) kot izraza s parametrom.</p><div class="na-nalogi"><p>\(k = 2m - 4\), \(n = m + 1\).</p></div></li>
               <li><p class="korak">Pogoj prevedi v enačbo ali neenačbo: narašča \(k &gt; 0\), pada \(k &lt; 0\), konstantna \(k = 0\); točka \((x_0, y_0)\) na grafu: \(f(x_0) = y_0\).</p><div class="na-nalogi"><p>Pada: \(2m - 4 &lt; 0\). Skozi \((1, 3)\): \((2m - 4) \cdot 1 + m + 1 = 3\).</p></div></li>
               <li><p class="korak">Reši in odgovori.</p><div class="na-nalogi"><p>\(m &lt; 2\). \(3m - 3 = 3\), \(m = 2\) (takrat je \(f(x) = 3\) konstantna).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Določite ničlo, začetno vrednost in presečišči z osema za \(f(x) = -3x + 6\).</p><p>Ničla \(2\), \(n = 6\); presečišči \((2, 0)\) in \((0, 6)\); funkcija pada.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Za kateri \(a\) je \(f(x) = (a + 1)x - 2\) konstantna?</p><p>\(a + 1 = 0\), \(a = -1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Za kateri \(m\) ima \(f(x) = mx + 4\) ničlo pri \(x = 2\)?</p><p>\(2m + 4 = 0\), \(m = -2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite ničlo, začetno vrednost in presečišči z osema za \(f(x) = -3x + 6\).</p><div class="na-nalogi"><p>Ničla \(2\), \(n = 6\); presečišči \((2, 0)\) in \((0, 6)\); funkcija pada.</p></div></li>
+              <li><p class="korak">Za kateri \(a\) je \(f(x) = (a + 1)x - 2\) konstantna?</p><div class="na-nalogi"><p>\(a + 1 = 0\), \(a = -1\).</p></div></li>
+              <li><p class="korak">Za kateri \(m\) ima \(f(x) = mx + 4\) ničlo pri \(x = 2\)?</p><div class="na-nalogi"><p>\(2m + 4 = 0\), \(m = -2\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -271,34 +280,40 @@
               <li>Točka leži na premici, če njeni koordinati zadoščata enačbi. Presečišče dveh premic dobiš kot rešitev sistema obeh enačb (podpoglavje 6).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Premica skozi točko, vzporedna ali pravokotna na dano premico</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo premice, ki gre skozi točko \(T(2, -1)\) in je pravokotna na premico \(2x - 3y + 6 = 0\).</p></div>
+              <h4>Naloga 4: Premica skozi točko, vzporedna ali pravokotna na dano premico</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je točka in podatek o smeri (smerni koeficient, vzporednost ali pravokotnost na drugo premico).</p><ul class="kljucne"><li>„skozi točko“</li><li>„vzporedna s premico“</li><li>„pravokotna na premico“</li><li>„s smernim koeficientom“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo premice, ki gre skozi točko \(T(2, -1)\) in je pravokotna na premico \(2x - 3y + 6 = 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Določi smerni koeficient dane premice (izrazi \(y\)).</p><div class="na-nalogi"><p>\(3y = 2x + 6\), \(y = \frac{2}{3}x + 2\): \(k_1 = \frac{2}{3}\).</p></div></li>
               <li><p class="korak">Določi \(k\) iskane premice: vzporedna \(k = k_1\), pravokotna \(k = -\frac{1}{k_1}\).</p><div class="na-nalogi"><p>\(k = -\frac{3}{2}\).</p></div></li>
               <li><p class="korak">Vstavi v \(y - y_1 = k(x - x_1)\) in poenostavi.</p><div class="na-nalogi"><p>\(y + 1 = -\frac{3}{2}(x - 2)\), \(y = -\frac{3}{2}x + 2\).</p></div></li>
               <li><p class="korak">Preveri, da točka leži na premici.</p><div class="na-nalogi"><p>\(-\frac{3}{2} \cdot 2 + 2 = -1\). Drži.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Premica skozi \((1, 2)\), vzporedna z \(y = 4x - 1\).</p><p>\(k = 4\): \(y - 2 = 4(x - 1)\), \(y = 4x - 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Premica skozi \((-2, 3)\) s smernim koeficientom \(\frac{1}{2}\).</p><p>\(y - 3 = \frac{1}{2}(x + 2)\), \(y = \frac{1}{2}x + 4\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Premica skozi \((1, 5)\), pravokotna na premico \(x = 3\).</p><p>\(x = 3\) je navpična, pravokotnica je vodoravna: \(y = 5\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Premica skozi \((1, 2)\), vzporedna z \(y = 4x - 1\).</p><div class="na-nalogi"><p>\(k = 4\): \(y - 2 = 4(x - 1)\), \(y = 4x - 2\).</p></div></li>
+              <li><p class="korak">Premica skozi \((-2, 3)\) s smernim koeficientom \(\frac{1}{2}\).</p><div class="na-nalogi"><p>\(y - 3 = \frac{1}{2}(x + 2)\), \(y = \frac{1}{2}x + 4\).</p></div></li>
+              <li><p class="korak">Premica skozi \((1, 5)\), pravokotna na premico \(x = 3\).</p><div class="na-nalogi"><p>\(x = 3\) je navpična, pravokotnica je vodoravna: \(y = 5\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Pretvarjanje oblik in segmentna oblika</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Premico \(2x + 3y - 6 = 0\) zapišite v eksplicitni in v segmentni obliki ter jo narišite.</p></div>
+              <h4>Naloga 5: Pretvarjanje oblik in segmentna oblika</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> zahtevajo določeno obliko enačbe, presečišča z osema ali ploščino trikotnika, ki ga premica oklepa z osema.</p><ul class="kljucne"><li>„eksplicitna / implicitna / segmentna oblika“</li><li>„odseka na oseh“</li><li>„trikotnik, ki ga premica oklepa s koordinatnima osema“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Premico \(2x + 3y - 6 = 0\) zapišite v eksplicitni in v segmentni obliki ter jo narišite.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Eksplicitna: izrazi \(y\).</p><div class="na-nalogi"><p>\(3y = -2x + 6\), \(y = -\frac{2}{3}x + 2\).</p></div></li>
               <li><p class="korak">Segmentna: prosti člen prestavi na desno in deli z njim.</p><div class="na-nalogi"><p>\(2x + 3y = 6\), deljeno s 6: \(\dfrac{x}{3} + \dfrac{y}{2} = 1\).</p></div></li>
               <li><p class="korak">Odčitaj odseka \(m\), \(n\) in skozi \((m, 0)\), \((0, n)\) nariši premico.</p><div class="na-nalogi"><p>\(m = 3\), \(n = 2\): premica skozi \((3, 0)\) in \((0, 2)\) (slika zgoraj).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y = 2x - 4\) zapišite v implicitni in segmentni obliki.</p><p>\(2x - y - 4 = 0\); \(\frac{x}{2} + \frac{y}{-4} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Premica ima odseka \(m = -2\) in \(n = 5\). Zapišite implicitno obliko.</p><p>\(\frac{x}{-2} + \frac{y}{5} = 1\), pomnoženo z 10: \(5x - 2y + 10 = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ploščina trikotnika, ki ga \(3x + 4y = 12\) oklepa z osema?</p><p>\(\frac{x}{4} + \frac{y}{3} = 1\): \(S = \frac{4 \cdot 3}{2} = 6\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y = 2x - 4\) zapišite v implicitni in segmentni obliki.</p><div class="na-nalogi"><p>\(2x - y - 4 = 0\); \(\frac{x}{2} + \frac{y}{-4} = 1\).</p></div></li>
+              <li><p class="korak">Premica ima odseka \(m = -2\) in \(n = 5\). Zapišite implicitno obliko.</p><div class="na-nalogi"><p>\(\frac{x}{-2} + \frac{y}{5} = 1\), pomnoženo z 10: \(5x - 2y + 10 = 0\).</p></div></li>
+              <li><p class="korak">Ploščina trikotnika, ki ga \(3x + 4y = 12\) oklepa z osema?</p><div class="na-nalogi"><p>\(\frac{x}{4} + \frac{y}{3} = 1\): \(S = \frac{4 \cdot 3}{2} = 6\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -340,21 +355,24 @@
 </figure>
             <p>Če je \(1 + k_1 k_2 = 0\), sta premici pravokotni (\(\varphi = 90^\circ\)). Če je \(k_1 = k_2\), sta vzporedni (\(\varphi = 0^\circ\)). Če je ena premica navpična, izračunaj naklonski kot druge in odštej od \(90^\circ\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Kot med premicama in naklonski kot</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte kot med premicama \(y = 3x - 2\) in \(x - 2y + 1 = 0\).</p></div>
+              <h4>Naloga 6: Kot med premicama in naklonski kot</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po kotu med premicama, kotu premice z osjo ali naklonskem kotu.</p><ul class="kljucne"><li>„kot med premicama“</li><li>„naklonski kot“</li><li>„pod kakšnim kotom se sekata“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte kot med premicama \(y = 3x - 2\) in \(x - 2y + 1 = 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Obe premici zapiši v eksplicitni obliki in odčitaj \(k_1\), \(k_2\).</p><div class="na-nalogi"><p>\(k_1 = 3\); \(2y = x + 1\), \(y = \frac{1}{2}x + \frac{1}{2}\): \(k_2 = \frac{1}{2}\).</p></div></li>
               <li><p class="korak">Preveri posebna primera: \(k_1 = k_2\) (vzporedni), \(k_1 k_2 = -1\) (pravokotni).</p><div class="na-nalogi"><p>Ni posebnega primera.</p></div></li>
               <li><p class="korak">Vstavi v \(\tan \varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|\).</p><div class="na-nalogi"><p>\(\tan \varphi = \left|\dfrac{\frac{1}{2} - 3}{1 + \frac{3}{2}}\right| = \left|\dfrac{-\frac{5}{2}}{\frac{5}{2}}\right| = 1\).</p></div></li>
               <li><p class="korak">Izračunaj kot (računalo v stopinjah).</p><div class="na-nalogi"><p>\(\varphi = 45^\circ\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Naklonski kot premice \(y = -x + 2\).</p><p>\(\tan \alpha = -1\), \(\alpha = 135^\circ\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kot med \(y = 2x + 1\) in \(y = -\frac{1}{2}x\).</p><p>\(k_1 k_2 = -1\): \(\varphi = 90^\circ\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kot med \(y = 2x\) in \(y = -x + 1\).</p><p>\(\tan \varphi = \left|\frac{-1 - 2}{1 - 2}\right| = 3\), \(\varphi \approx 71{,}57^\circ\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Naklonski kot premice \(y = -x + 2\).</p><div class="na-nalogi"><p>\(\tan \alpha = -1\), \(\alpha = 135^\circ\).</p></div></li>
+              <li><p class="korak">Kot med \(y = 2x + 1\) in \(y = -\frac{1}{2}x\).</p><div class="na-nalogi"><p>\(k_1 k_2 = -1\): \(\varphi = 90^\circ\).</p></div></li>
+              <li><p class="korak">Kot med \(y = 2x\) in \(y = -x + 1\).</p><div class="na-nalogi"><p>\(\tan \varphi = \left|\frac{-1 - 2}{1 - 2}\right| = 3\), \(\varphi \approx 71{,}57^\circ\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -383,35 +401,41 @@
             <p>Rešitev enačbe \(f(x) = 0\) za linearno \(f\) je njena <strong>ničla</strong>. Enačba \(f(x) = g(x)\) pa pomeni presečišče dveh premic.</p>
             <p><strong>Linearen odnos v besedilu</strong> prepoznaš po stalni spremembi: „vsako uro“, „za vsak kilometer“, „vsak mesec za 20 €“. Količina, ki se enakomerno spreminja, je linearna funkcija časa (ali poti, količine).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Linearna enačba s parametrom (diskusija)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(a(x - 1) = 2x + 3\) v odvisnosti od parametra \(a\).</p></div>
+              <h4>Naloga 7: Linearna enačba s parametrom (diskusija)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v enačbi je poleg \(x\) še črka (parameter), zahtevajo rešitev „glede na“ ali „v odvisnosti od“ parametra.</p><ul class="kljucne"><li>„v odvisnosti od parametra“</li><li>„za katere vrednosti \(a\) enačba nima rešitve“</li><li>„obravnavajte“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(a(x - 1) = 2x + 3\) v odvisnosti od parametra \(a\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Odpravi oklepaje; vse člene z \(x\) daj na levo, ostalo na desno.</p><div class="na-nalogi"><p>\(ax - a = 2x + 3\), \(ax - 2x = a + 3\).</p></div></li>
               <li><p class="korak">Izpostavi \(x\): dobiš \((\ldots)x = \ldots\).</p><div class="na-nalogi"><p>\((a - 2)x = a + 3\).</p></div></li>
               <li><p class="korak">Primer, ko je koeficient pri \(x\) različen od 0: deli.</p><div class="na-nalogi"><p>\(a \ne 2\): \(x = \dfrac{a + 3}{a - 2}\).</p></div></li>
               <li><p class="korak">Primer, ko je koeficient 0: vstavi to vrednost in preveri desno stran.</p><div class="na-nalogi"><p>\(a = 2\): \(0 \cdot x = 5\), rešitve ni.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Rešite \(5x - 7 = 2x + 8\).</p><p>\(3x = 15\), \(x = 5\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Rešite \(3(x - 2) - 2(x + 1) = x - 8\).</p><p>\(x - 8 = x - 8\): rešitev je vsako realno število.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Rešite \((m - 1)x = m^2 - 1\).</p><p>\(m \ne 1\): \(x = m + 1\). \(m = 1\): \(0 = 0\), vsak \(x\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite \(5x - 7 = 2x + 8\).</p><div class="na-nalogi"><p>\(3x = 15\), \(x = 5\).</p></div></li>
+              <li><p class="korak">Rešite \(3(x - 2) - 2(x + 1) = x - 8\).</p><div class="na-nalogi"><p>\(x - 8 = x - 8\): rešitev je vsako realno število.</p></div></li>
+              <li><p class="korak">Rešite \((m - 1)x = m^2 - 1\).</p><div class="na-nalogi"><p>\(m \ne 1\): \(x = m + 1\). \(m = 1\): \(0 = 0\), vsak \(x\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Besedilna naloga z linearno enačbo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Oče je trikrat starejši od sina. Čez 12 let bo le še dvakrat starejši. Koliko sta stara zdaj?</p></div>
+              <h4>Naloga 8: Besedilna naloga z linearno enačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo z eno neznano količino in zvezo med podatki (starost, delo, mešanice, zaporedna števila).</p><ul class="kljucne"><li>„koliko je“</li><li>„čez … let“</li><li>„skupaj“</li><li>„za … več / manj“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Oče je trikrat starejši od sina. Čez 12 let bo le še dvakrat starejši. Koliko sta stara zdaj?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Neznanko označi s črko in z njo izrazi vse količine.</p><div class="na-nalogi"><p>Sin \(s\), oče \(3s\). Čez 12 let: \(s + 12\) in \(3s + 12\).</p></div></li>
               <li><p class="korak">Iz besedila zapiši enačbo.</p><div class="na-nalogi"><p>\(3s + 12 = 2(s + 12)\).</p></div></li>
               <li><p class="korak">Reši enačbo.</p><div class="na-nalogi"><p>\(3s + 12 = 2s + 24\), \(s = 12\).</p></div></li>
               <li><p class="korak">Preveri v besedilu in odgovori s celim stavkom.</p><div class="na-nalogi"><p>Sin je star 12 let, oče 36. Čez 12 let: 24 in 48, res dvakrat.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Vsota treh zaporednih naravnih števil je 72. Katera so?</p><p>\(n + (n + 1) + (n + 2) = 72\), \(n = 23\): 23, 24, 25.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko litrov vode dolijemo 2 l 40-odstotne raztopine, da dobimo 25-odstotno?</p><p>\(0{,}4 \cdot 2 = 0{,}25(2 + x)\), \(x = 1{,}2\) l.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ena cev napolni bazen v 6 urah, druga v 3. V kolikšnem času ga napolnita skupaj?</p><p>\(\frac{t}{6} + \frac{t}{3} = 1\), \(t = 2\) uri.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Vsota treh zaporednih naravnih števil je 72. Katera so?</p><div class="na-nalogi"><p>\(n + (n + 1) + (n + 2) = 72\), \(n = 23\): 23, 24, 25.</p></div></li>
+              <li><p class="korak">Koliko litrov vode dolijemo 2 l 40-odstotne raztopine, da dobimo 25-odstotno?</p><div class="na-nalogi"><p>\(0{,}4 \cdot 2 = 0{,}25(2 + x)\), \(x = 1{,}2\) l.</p></div></li>
+              <li><p class="korak">Ena cev napolni bazen v 6 urah, druga v 3. V kolikšnem času ga napolnita skupaj?</p><div class="na-nalogi"><p>\(\frac{t}{6} + \frac{t}{3} = 1\), \(t = 2\) uri.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -452,21 +476,24 @@
 </figure>
             <p>Grafično: \(f(x) &gt; 0\) velja tam, kjer je graf nad osjo \(x\). Neenačba \(f(x) &gt; g(x)\) velja tam, kjer je graf \(f\) nad grafom \(g\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Reši linearno neenačbo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(\dfrac{x - 3}{2} - \dfrac{2x + 1}{3} \ge 1\) in rešitev zapišite z intervalom.</p></div>
+              <h4>Naloga 9: Reši linearno neenačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neenačba, v kateri je \(x\) le na prvo potenco; ali vprašanje „kje je ena funkcija večja od druge“ za dve linearni funkciji.</p><ul class="kljucne"><li>„rešite neenačbo“</li><li>„za katere \(x\) je \(f(x) &gt; g(x)\)“</li><li>„zapišite z intervalom“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(\dfrac{x - 3}{2} - \dfrac{2x + 1}{3} \ge 1\) in rešitev zapišite z intervalom.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Odpravi ulomke: pomnoži z najmanjšim skupnim imenovalcem (pozitivno število, znak ostane).</p><div class="na-nalogi"><p>Pomnožimo s 6: \(3(x - 3) - 2(2x + 1) \ge 6\).</p></div></li>
               <li><p class="korak">Odpravi oklepaje in uredi na obliko \(ax \ge b\).</p><div class="na-nalogi"><p>\(3x - 9 - 4x - 2 \ge 6\), \(-x \ge 17\).</p></div></li>
               <li><p class="korak">Deli s koeficientom; če je negativen, obrni znak.</p><div class="na-nalogi"><p>Delimo z \(-1\): \(x \le -17\).</p></div></li>
               <li><p class="korak">Zapiši z intervalom.</p><div class="na-nalogi"><p>\(x \in (-\infty, -17]\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Rešite \(3 - 2x &lt; 7\).</p><p>\(-2x &lt; 4\), \(x &gt; -2\): \((-2, \infty)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kje je \(f(x) = 2x - 4\) pozitivna?</p><p>\(2x - 4 &gt; 0\), \(x &gt; 2\) (slika zgoraj).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Za katere \(x\) je \(-x + 5 &gt; 2x - 1\)?</p><p>\(6 &gt; 3x\), \(x &lt; 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite \(3 - 2x &lt; 7\).</p><div class="na-nalogi"><p>\(-2x &lt; 4\), \(x &gt; -2\): \((-2, \infty)\).</p></div></li>
+              <li><p class="korak">Kje je \(f(x) = 2x - 4\) pozitivna?</p><div class="na-nalogi"><p>\(2x - 4 &gt; 0\), \(x &gt; 2\) (slika zgoraj).</p></div></li>
+              <li><p class="korak">Za katere \(x\) je \(-x + 5 &gt; 2x - 1\)?</p><div class="na-nalogi"><p>\(6 &gt; 3x\), \(x &lt; 2\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -532,48 +559,57 @@
             </ul>
             <p>Število rešitev: če po odpravi ene neznanke dobiš \(0 = c\), \(c \ne 0\), rešitve <strong>ni</strong>; če dobiš \(0 = 0\), je rešitev <strong>neskončno</strong> (vse točke premice). Za sistem \(a_1 x + b_1 y = c_1\), \(a_2 x + b_2 y = c_2\) velja: ena rešitev natanko takrat, ko \(a_1 b_2 - a_2 b_1 \ne 0\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Reši sistem dveh linearnih enačb</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem \(3x + 2y = 7\), \(5x - 3y = 37\).</p></div>
+              <h4>Naloga 10: Reši sistem dveh linearnih enačb</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve enačbi z dvema neznankama ali vprašanje po presečišču dveh premic.</p><ul class="kljucne"><li>„rešite sistem“</li><li>„presečišče premic“</li><li>„v kateri točki se sekata“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem \(3x + 2y = 7\), \(5x - 3y = 37\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izberi metodo: ima kakšna neznanka koeficient \(\pm 1\)? Če ne, uporabi nasprotne koeficiente.</p><div class="na-nalogi"><p>Ni koeficienta \(\pm 1\): nasprotni koeficienti pri \(y\) (2 in \(-3\)).</p></div></li>
               <li><p class="korak">Enačbi pomnoži, da ima izbrana neznanka nasprotna koeficienta, in ju seštej.</p><div class="na-nalogi"><p>Prvo s 3, drugo z 2: \(9x + 6y = 21\), \(10x - 6y = 74\). Vsota: \(19x = 95\), \(x = 5\).</p></div></li>
               <li><p class="korak">Dobljeno vrednost vstavi v eno od prvotnih enačb.</p><div class="na-nalogi"><p>\(15 + 2y = 7\), \(y = -4\).</p></div></li>
               <li><p class="korak">Preveri v drugi enačbi in zapiši par.</p><div class="na-nalogi"><p>\(25 + 12 = 37\). Drži. Rešitev \((5, -4)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y = x + 1\), \(2x + y = 4\).</p><p>Substitucija: \(3x + 1 = 4\), \(x = 1\), \(y = 2\) (prva slika zgoraj).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(2x - y = 3\), \(4x - 2y = 5\).</p><p>Prva krat 2 minus druga: \(0 = 1\). Ni rešitve (vzporedni premici).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x + 2y = 4\), \(3x + 6y = 12\).</p><p>Druga je trikratnik prve: neskončno rešitev \((4 - 2t, t)\), \(t \in \mathbb{R}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y = x + 1\), \(2x + y = 4\).</p><div class="na-nalogi"><p>Substitucija: \(3x + 1 = 4\), \(x = 1\), \(y = 2\) (prva slika zgoraj).</p></div></li>
+              <li><p class="korak">\(2x - y = 3\), \(4x - 2y = 5\).</p><div class="na-nalogi"><p>Prva krat 2 minus druga: \(0 = 1\). Ni rešitve (vzporedni premici).</p></div></li>
+              <li><p class="korak">\(x + 2y = 4\), \(3x + 6y = 12\).</p><div class="na-nalogi"><p>Druga je trikratnik prve: neskončno rešitev \((4 - 2t, t)\), \(t \in \mathbb{R}\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Število rešitev sistema s parametrom</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za katero vrednost \(a\) sistem \(ax + 2y = 4\), \(3x + y = 1\) nima rešitve?</p></div>
+              <h4>Naloga 11: Število rešitev sistema s parametrom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sistem s parametrom, sprašujejo, kdaj ima eno, nobene ali neskončno rešitev; ali kdaj sta premici vzporedni.</p><ul class="kljucne"><li>„za katero vrednost parametra sistem nima rešitve“</li><li>„ima neskončno rešitev“</li><li>„premici sta vzporedni“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za katero vrednost \(a\) sistem \(ax + 2y = 4\), \(3x + y = 1\) nima rešitve?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Odpravi eno neznanko (substitucija ali nasprotni koeficienti).</p><div class="na-nalogi"><p>Iz druge: \(y = 1 - 3x\). V prvo: \(ax + 2 - 6x = 4\).</p></div></li>
               <li><p class="korak">Uredi na obliko \((\ldots)x = \ldots\).</p><div class="na-nalogi"><p>\((a - 6)x = 2\).</p></div></li>
               <li><p class="korak">Koeficient 0 in desna stran \(\ne 0\): ni rešitve. Oboje 0: neskončno. Koeficient \(\ne 0\): ena rešitev.</p><div class="na-nalogi"><p>\(a = 6\): \(0 = 2\), sistem nima rešitve. Za \(a \ne 6\) je rešitev ena.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Za kateri \(b\) ima sistem \(x + 2y = 3\), \(2x + 4y = b\) neskončno rešitev?</p><p>Druga mora biti dvakratnik prve: \(b = 6\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko rešitev ima \(kx - y = 1\), \(2x - y = 3\)?</p><p>Odštejemo: \((k - 2)x = -2\). \(k \ne 2\): ena; \(k = 2\): nobene.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Za kateri \(m\) sta premici \(y = (m + 1)x + 2\) in \(y = 3x - 1\) vzporedni?</p><p>\(m + 1 = 3\), \(m = 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za kateri \(b\) ima sistem \(x + 2y = 3\), \(2x + 4y = b\) neskončno rešitev?</p><div class="na-nalogi"><p>Druga mora biti dvakratnik prve: \(b = 6\).</p></div></li>
+              <li><p class="korak">Koliko rešitev ima \(kx - y = 1\), \(2x - y = 3\)?</p><div class="na-nalogi"><p>Odštejemo: \((k - 2)x = -2\). \(k \ne 2\): ena; \(k = 2\): nobene.</p></div></li>
+              <li><p class="korak">Za kateri \(m\) sta premici \(y = (m + 1)x + 2\) in \(y = 3x - 1\) vzporedni?</p><div class="na-nalogi"><p>\(m + 1 = 3\), \(m = 2\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Besedilna naloga s sistemom enačb</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kino je obiskalo 120 ljudi. Odrasli so plačali 8 €, otroci 5 €, skupaj so plačali 795 €. Koliko je bilo otrok?</p></div>
+              <h4>Naloga 12: Besedilna naloga s sistemom enačb</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v besedilu sta dve neznani količini in dve zvezi med njimi (skupno število in skupna vrednost, vsota in razlika).</p><ul class="kljucne"><li>„skupaj … in skupno plačali“</li><li>„vsota … razlika“</li><li>„mešanica“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kino je obiskalo 120 ljudi. Odrasli so plačali 8 €, otroci 5 €, skupaj so plačali 795 €. Koliko je bilo otrok?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Označi obe neznanki.</p><div class="na-nalogi"><p>\(a\) odraslih, \(o\) otrok.</p></div></li>
               <li><p class="korak">Iz vsakega podatka zapiši eno enačbo.</p><div class="na-nalogi"><p>\(a + o = 120\), \(8a + 5o = 795\).</p></div></li>
               <li><p class="korak">Reši sistem.</p><div class="na-nalogi"><p>\(a = 120 - o\): \(960 - 8o + 5o = 795\), \(3o = 165\), \(o = 55\), \(a = 65\).</p></div></li>
               <li><p class="korak">Preveri in odgovori.</p><div class="na-nalogi"><p>\(65 \cdot 8 + 55 \cdot 5 = 520 + 275 = 795\). Otrok je bilo 55.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Vsota dveh števil je 50, razlika 14. Kateri sta?</p><p>\(x + y = 50\), \(x - y = 14\): 32 in 18.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Vsota števk dvomestnega števila je 9. Če števki zamenjamo, je novo število za 27 manjše. Katero je število?</p><p>\(a + b = 9\), \((10a + b) - (10b + a) = 27\), torej \(a - b = 3\): \(a = 6\), \(b = 3\), število 63.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Zmešamo kavo po 12 €/kg in po 18 €/kg v 10 kg mešanice po 15,60 €/kg. Koliko vsake?</p><p>\(x + y = 10\), \(12x + 18y = 156\): \(x = 4\) kg, \(y = 6\) kg.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Vsota dveh števil je 50, razlika 14. Kateri sta?</p><div class="na-nalogi"><p>\(x + y = 50\), \(x - y = 14\): 32 in 18.</p></div></li>
+              <li><p class="korak">Vsota števk dvomestnega števila je 9. Če števki zamenjamo, je novo število za 27 manjše. Katero je število?</p><div class="na-nalogi"><p>\(a + b = 9\), \((10a + b) - (10b + a) = 27\), torej \(a - b = 3\): \(a = 6\), \(b = 3\), število 63.</p></div></li>
+              <li><p class="korak">Zmešamo kavo po 12 €/kg in po 18 €/kg v 10 kg mešanice po 15,60 €/kg. Koliko vsake?</p><div class="na-nalogi"><p>\(x + y = 10\), \(12x + 18y = 156\): \(x = 4\) kg, \(y = 6\) kg.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -601,21 +637,24 @@
             </div>
             <p>Če v postopku dobiš enačbo \(0 = c\), \(c \ne 0\), sistem nima rešitve. Če se ena enačba spremeni v \(0 = 0\), je rešitev neskončno: eno neznanko vzameš za parameter \(t\) in ostali izraziš z njo.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-13">
-              <h4>Tip 13: Sistem treh linearnih enačb <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem \(x + y + z = 6\), \(2x - y + z = 3\), \(x + 2y - z = 2\).</p></div>
+              <h4>Naloga 13: Sistem treh linearnih enačb <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> tri enačbe s tremi neznankami; ali naloga, ki vodi do treh pogojev (npr. parabola skozi tri točke).</p><ul class="kljucne"><li>„rešite sistem“ s tremi neznankami</li><li>„Gaussova metoda“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem \(x + y + z = 6\), \(2x - y + z = 3\), \(x + 2y - z = 2\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Za prvo enačbo izberi tisto s koeficientom 1 pri \(x\). Z njo odpravi \(x\) iz ostalih dveh.</p><div class="na-nalogi"><p>(2) \(- 2 \cdot\) (1): \(-3y - z = -9\). (3) \(-\) (1): \(y - 2z = -4\).</p></div></li>
               <li><p class="korak">Z novo drugo enačbo odpravi \(y\) iz tretje.</p><div class="na-nalogi"><p>Iz \(y - 2z = -4\): \(y = 2z - 4\). V \(-3y - z = -9\): \(-6z + 12 - z = -9\), \(-7z = -21\).</p></div></li>
               <li><p class="korak">Reši zadnjo enačbo in vstavljaj navzgor.</p><div class="na-nalogi"><p>\(z = 3\), \(y = 2\), \(x = 6 - 2 - 3 = 1\).</p></div></li>
               <li><p class="korak">Preveri v vseh prvotnih enačbah.</p><div class="na-nalogi"><p>\(2 - 2 + 3 = 3\), \(1 + 4 - 3 = 2\). Drži. Rešitev \((1, 2, 3)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x + y = 3\), \(y + z = 5\), \(x + z = 4\).</p><p>Seštejemo: \(x + y + z = 6\); \(z = 3\), \(x = 1\), \(y = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x + y + z = 1\), \(x + 2y + 3z = 2\), \(2x + 3y + 4z = 4\).</p><p>(2) \(-\) (1): \(y + 2z = 1\); (3) \(- 2 \cdot\) (1): \(y + 2z = 2\). Protislovje: ni rešitve.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x + y + z = 3\), \(x - y + z = 1\), \(2x + 2z = 4\).</p><p>\(y = 1\), \(x + z = 2\) (tretja je enaka): neskončno rešitev \((2 - t, 1, t)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x + y = 3\), \(y + z = 5\), \(x + z = 4\).</p><div class="na-nalogi"><p>Seštejemo: \(x + y + z = 6\); \(z = 3\), \(x = 1\), \(y = 2\).</p></div></li>
+              <li><p class="korak">\(x + y + z = 1\), \(x + 2y + 3z = 2\), \(2x + 3y + 4z = 4\).</p><div class="na-nalogi"><p>(2) \(-\) (1): \(y + 2z = 1\); (3) \(- 2 \cdot\) (1): \(y + 2z = 2\). Protislovje: ni rešitve.</p></div></li>
+              <li><p class="korak">\(x + y + z = 3\), \(x - y + z = 1\), \(2x + 2z = 4\).</p><div class="na-nalogi"><p>\(y = 1\), \(x + z = 2\) (tretja je enaka): neskončno rešitev \((2 - t, 1, t)\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -659,34 +698,40 @@
 </figure>
             <p>Linearni izraz \(ax + by\) doseže na takem mnogokotniku največjo in najmanjšo vrednost v enem od <strong>oglišč</strong>.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-14">
-              <h4>Tip 14: Sistem linearnih neenačb z eno neznanko <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem neenačb \(2x - 1 &lt; 5\) in \(3 - x \le 2x + 9\).</p></div>
+              <h4>Naloga 14: Sistem linearnih neenačb z eno neznanko <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve ali več neenačb z isto neznanko, ki morata veljati hkrati, ali dvojna neenačba.</p><ul class="kljucne"><li>„rešite sistem neenačb“</li><li>„hkrati“</li><li>\(1 \le 2x + 3 &lt; 9\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite sistem neenačb \(2x - 1 &lt; 5\) in \(3 - x \le 2x + 9\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Reši vsako neenačbo posebej.</p><div class="na-nalogi"><p>\(2x &lt; 6\): \(x &lt; 3\). \(-6 \le 3x\): \(x \ge -2\).</p></div></li>
               <li><p class="korak">Rešitvi nariši na isto številsko premico.</p><div class="na-nalogi"><p>\([-2, \infty)\) in \((-\infty, 3)\).</p></div></li>
               <li><p class="korak">Rešitev sistema je presek.</p><div class="na-nalogi"><p>\(x \in [-2, 3)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x + 1 &gt; 0\) in \(2x &gt; 6\).</p><p>\(x &gt; -1\) in \(x &gt; 3\): \(x &gt; 3\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(1 \le 2x + 3 &lt; 9\).</p><p>\(-2 \le 2x &lt; 6\): \(-1 \le x &lt; 3\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x &gt; 4\) in \(x &lt; 1\).</p><p>Presek je prazen: ni rešitve.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x + 1 &gt; 0\) in \(2x &gt; 6\).</p><div class="na-nalogi"><p>\(x &gt; -1\) in \(x &gt; 3\): \(x &gt; 3\).</p></div></li>
+              <li><p class="korak">\(1 \le 2x + 3 &lt; 9\).</p><div class="na-nalogi"><p>\(-2 \le 2x &lt; 6\): \(-1 \le x &lt; 3\).</p></div></li>
+              <li><p class="korak">\(x &gt; 4\) in \(x &lt; 1\).</p><div class="na-nalogi"><p>Presek je prazen: ni rešitve.</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-15">
-              <h4>Tip 15: Območje rešitev v ravnini <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite množico rešitev sistema \(x \ge 0\), \(y \ge 0\), \(x + y \le 4\), \(y \le x + 2\) in določite oglišča.</p></div>
+              <h4>Naloga 15: Območje rešitev v ravnini <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neenačbe z dvema neznankama \(x\) in \(y\); iščejo območje, oglišča ali največjo vrednost izraza na območju.</p><ul class="kljucne"><li>„narišite množico rešitev sistema“</li><li>„oglišča območja“</li><li>„največja vrednost izraza \(x + 2y\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite množico rešitev sistema \(x \ge 0\), \(y \ge 0\), \(x + y \le 4\), \(y \le x + 2\) in določite oglišča.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Vsako neenačbo spremeni v enačbo premice in premico nariši.</p><div class="na-nalogi"><p>Osi, premica \(x + y = 4\) in premica \(y = x + 2\).</p></div></li>
               <li><p class="korak">S poskusno točko določi pravo polravnino za vsako neenačbo.</p><div class="na-nalogi"><p>\(O(0, 0)\): \(0 \le 4\) in \(0 \le 2\) držita, torej obe polravnini vsebujeta izhodišče.</p></div></li>
               <li><p class="korak">Osenči presek vseh polravnin.</p><div class="na-nalogi"><p>Štirikotnik na sliki zgoraj.</p></div></li>
               <li><p class="korak">Oglišča so presečišča mejnih premic (reši sisteme po dve).</p><div class="na-nalogi"><p>\((0, 0)\), \((4, 0)\), \((0, 2)\) in iz \(x + y = 4\), \(y = x + 2\): \((1, 3)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Ali točka \((2, 1)\) leži v tem območju?</p><p>\(2 \ge 0\), \(1 \ge 0\), \(3 \le 4\), \(1 \le 4\): da.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Največja vrednost \(x + 2y\) na tem območju?</p><p>V ogliščih: \(0, 4, 7, 4\). Največja je 7 v \((1, 3)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Zapišite sistem za trikotnik z oglišči \((0, 0)\), \((3, 0)\), \((0, 3)\).</p><p>\(x \ge 0\), \(y \ge 0\), \(x + y \le 3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ali točka \((2, 1)\) leži v tem območju?</p><div class="na-nalogi"><p>\(2 \ge 0\), \(1 \ge 0\), \(3 \le 4\), \(1 \le 4\): da.</p></div></li>
+              <li><p class="korak">Največja vrednost \(x + 2y\) na tem območju?</p><div class="na-nalogi"><p>V ogliščih: \(0, 4, 7, 4\). Največja je 7 v \((1, 3)\).</p></div></li>
+              <li><p class="korak">Zapišite sistem za trikotnik z oglišči \((0, 0)\), \((3, 0)\), \((0, 3)\).</p><div class="na-nalogi"><p>\(x \ge 0\), \(y \ge 0\), \(x + y \le 3\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -728,21 +773,24 @@
 </figure>
             <p>Model velja le na smiselnem območju (npr. \(x \ge 0\), sveča gori le do višine 0). Pri primerjavi dveh ponudb iščeš presečišče premic: levo od njega je ugodnejša ena, desno druga.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-16">
-              <h4>Tip 16: Zapiši in uporabi linearni model</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vožnja s taksijem stane 3 € startnine in 0,80 € za vsak prevožen kilometer. Zapišite ceno \(c(x)\) v odvisnosti od poti, izračunajte ceno 12 km dolge vožnje in koliko kilometrov se lahko peljemo za 15 €.</p></div>
+              <h4>Naloga 16: Zapiši in uporabi linearni model</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo z začetno vrednostjo in stalno spremembo na enoto (na uro, na kilometer, na kos).</p><ul class="kljucne"><li>„za vsak“</li><li>„na uro / na kilometer“</li><li>„zapišite funkcijo, ki opisuje“</li><li>„kdaj sta ponudbi enaki“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vožnja s taksijem stane 3 € startnine in 0,80 € za vsak prevožen kilometer. Zapišite ceno \(c(x)\) v odvisnosti od poti, izračunajte ceno 12 km dolge vožnje in koliko kilometrov se lahko peljemo za 15 €.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Določi neodvisno spremenljivko in enote.</p><div class="na-nalogi"><p>\(x\) je pot v km, \(c\) cena v €.</p></div></li>
               <li><p class="korak">Iz besedila preberi \(n\) (začetek) in \(k\) (sprememba na enoto). Zapiši model.</p><div class="na-nalogi"><p>\(n = 3\), \(k = 0{,}8\): \(c(x) = 0{,}8x + 3\).</p></div></li>
               <li><p class="korak">Za vrednost pri danem \(x\) vstavi; za \(x\) pri dani vrednosti reši enačbo.</p><div class="na-nalogi"><p>\(c(12) = 9{,}6 + 3 = 12{,}60\) €. \(0{,}8x + 3 = 15\), \(x = 15\) km.</p></div></li>
               <li><p class="korak">Odgovor preveri glede na smisel (enote, območje veljavnosti).</p><div class="na-nalogi"><p>Vožnja 12 km stane 12,60 €; za 15 € se peljemo 15 km.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Sveča je dolga 20 cm in v eni uri pogori 1,5 cm. Zapišite višino \(h(t)\) in kdaj pogori.</p><p>\(h(t) = 20 - 1{,}5t\); \(h = 0\) pri \(t = \frac{40}{3}\) h, to je 13 h 20 min.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Paket A: 10 € na mesec in 0,05 € na minuto; paket B: 0,15 € na minuto. Kdaj sta enako draga?</p><p>\(10 + 0{,}05t = 0{,}15t\), \(t = 100\) minut; pri več minutah je ugodnejši A.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Temperatura v °F je \(F = 1{,}8C + 32\). Koliko je \(25\,^\circ\mathrm{C}\)? Kaj pomeni \(1{,}8\)?</p><p>\(77\,^\circ\mathrm{F}\). Za vsako stopinjo Celzija se temperatura v °F poveča za 1,8.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Sveča je dolga 20 cm in v eni uri pogori 1,5 cm. Zapišite višino \(h(t)\) in kdaj pogori.</p><div class="na-nalogi"><p>\(h(t) = 20 - 1{,}5t\); \(h = 0\) pri \(t = \frac{40}{3}\) h, to je 13 h 20 min.</p></div></li>
+              <li><p class="korak">Paket A: 10 € na mesec in 0,05 € na minuto; paket B: 0,15 € na minuto. Kdaj sta enako draga?</p><div class="na-nalogi"><p>\(10 + 0{,}05t = 0{,}15t\), \(t = 100\) minut; pri več minutah je ugodnejši A.</p></div></li>
+              <li><p class="korak">Temperatura v °F je \(F = 1{,}8C + 32\). Koliko je \(25\,^\circ\mathrm{C}\)? Kaj pomeni \(1{,}8\)?</p><div class="na-nalogi"><p>\(77\,^\circ\mathrm{F}\). Za vsako stopinjo Celzija se temperatura v °F poveča za 1,8.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -757,22 +805,22 @@
               <table class="tabela">
                 <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
                 <tbody>
-                  <tr><td>„narišite graf“ funkcije \(kx + n\)</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„graf gre skozi točki“, „\(f(1) = \ldots\), \(f(3) = \ldots\)“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„za katere \(m\) je padajoča“, „presečišči z osema“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„skozi točko“, „vzporedna“, „pravokotna“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„segmentna oblika“, „trikotnik z osema“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„kot med premicama“, „naklonski kot“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>enačba s parametrom, „v odvisnosti od“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>besedilo z eno neznanko</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„rešite neenačbo“, „kje je \(f(x) &gt; g(x)\)“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„rešite sistem“, „presečišče premic“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„za kateri parameter sistem nima rešitve“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>besedilo z dvema neznankama</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                  <tr><td>tri enačbe s tremi neznankami</td><td><a href="#tip-13">Tip 13</a></td></tr>
-                  <tr><td>„sistem neenačb“ z eno neznanko, dvojna neenačba</td><td><a href="#tip-14">Tip 14</a></td></tr>
-                  <tr><td>„narišite množico rešitev“ neenačb z \(x\) in \(y\)</td><td><a href="#tip-15">Tip 15</a></td></tr>
-                  <tr><td>„za vsak kilometer“, „na uro“, „zapišite funkcijo“</td><td><a href="#tip-16">Tip 16</a></td></tr>
+                  <tr><td>„narišite graf“ funkcije \(kx + n\)</td><td><a href="#tip-1">Naloga 1</a></td></tr>
+                  <tr><td>„graf gre skozi točki“, „\(f(1) = \ldots\), \(f(3) = \ldots\)“</td><td><a href="#tip-2">Naloga 2</a></td></tr>
+                  <tr><td>„za katere \(m\) je padajoča“, „presečišči z osema“</td><td><a href="#tip-3">Naloga 3</a></td></tr>
+                  <tr><td>„skozi točko“, „vzporedna“, „pravokotna“</td><td><a href="#tip-4">Naloga 4</a></td></tr>
+                  <tr><td>„segmentna oblika“, „trikotnik z osema“</td><td><a href="#tip-5">Naloga 5</a></td></tr>
+                  <tr><td>„kot med premicama“, „naklonski kot“</td><td><a href="#tip-6">Naloga 6</a></td></tr>
+                  <tr><td>enačba s parametrom, „v odvisnosti od“</td><td><a href="#tip-7">Naloga 7</a></td></tr>
+                  <tr><td>besedilo z eno neznanko</td><td><a href="#tip-8">Naloga 8</a></td></tr>
+                  <tr><td>„rešite neenačbo“, „kje je \(f(x) &gt; g(x)\)“</td><td><a href="#tip-9">Naloga 9</a></td></tr>
+                  <tr><td>„rešite sistem“, „presečišče premic“</td><td><a href="#tip-10">Naloga 10</a></td></tr>
+                  <tr><td>„za kateri parameter sistem nima rešitve“</td><td><a href="#tip-11">Naloga 11</a></td></tr>
+                  <tr><td>besedilo z dvema neznankama</td><td><a href="#tip-12">Naloga 12</a></td></tr>
+                  <tr><td>tri enačbe s tremi neznankami</td><td><a href="#tip-13">Naloga 13</a></td></tr>
+                  <tr><td>„sistem neenačb“ z eno neznanko, dvojna neenačba</td><td><a href="#tip-14">Naloga 14</a></td></tr>
+                  <tr><td>„narišite množico rešitev“ neenačb z \(x\) in \(y\)</td><td><a href="#tip-15">Naloga 15</a></td></tr>
+                  <tr><td>„za vsak kilometer“, „na uro“, „zapišite funkcijo“</td><td><a href="#tip-16">Naloga 16</a></td></tr>
                 </tbody>
               </table>
             </div>

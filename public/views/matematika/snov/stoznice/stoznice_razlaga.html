@@ -24,7 +24,7 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.11</span>
           <h1>Stožnice</h1>
-          <p>Stožnice so krivulje, ki nastanejo, ko stožec presekamo z ravnino: krožnica, elipsa, hiperbola in parabola. V koordinatnem sistemu jih opišemo z enačbami drugega reda. Pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Stožnice so krivulje, ki nastanejo, ko stožec presekamo z ravnino: krožnica, elipsa, hiperbola in parabola. V koordinatnem sistemu jih opišemo z enačbami drugega reda. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>7</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>18</strong><span>Tipov nalog</span></div>
@@ -165,36 +165,42 @@
             </ul>
             <p>Natančne podatke (središče, polosi) dobimo z <strong>dopolnjevanjem do popolnega kvadrata</strong>: \(x^2 - 6x = (x - 3)^2 - 9\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Prepoznaj stožnico iz enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ugotovite, katero krivuljo predstavlja enačba \(4x^2 + 9y^2 - 16x + 18y - 11 = 0\), in določite njene podatke.</p></div>
+              <h4>Naloga 1: Prepoznaj stožnico iz enačbe</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je enačba z \(x^2\) in \(y^2\), sprašujejo, kaj predstavlja.</p><ul class="kljucne"><li>„katero krivuljo predstavlja“</li><li>„določite središče in polosi“</li><li>„zapišite v osnovni obliki“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ugotovite, katero krivuljo predstavlja enačba \(4x^2 + 9y^2 - 16x + 18y - 11 = 0\), in določite njene podatke.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Po koeficientih pri \(x^2\) in \(y^2\) določi vrsto stožnice.</p><div class="na-nalogi"><p>4 in 9 sta istega predznaka in različna, zato je elipsa.</p></div></li>
               <li><p class="korak">Združi člene z \(x\) in z \(y\) ter izpostavi koeficient pri kvadratu.</p><div class="na-nalogi"><p>\(4(x^2 - 4x) + 9(y^2 + 2y) = 11\).</p></div></li>
               <li><p class="korak">Dopolni do popolnih kvadratov in dodatke prenesi na desno.</p><div class="na-nalogi"><p>\(4(x - 2)^2 - 16 + 9(y + 1)^2 - 9 = 11\), torej \(4(x - 2)^2 + 9(y + 1)^2 = 36\).</p></div></li>
               <li><p class="korak">Deli z desno stranjo, da dobiš osnovno obliko, in preberi podatke.</p><div class="na-nalogi"><p>\(\dfrac{(x - 2)^2}{9} + \dfrac{(y + 1)^2}{4} = 1\): središče \(S(2, -1)\), \(a = 3\), \(b = 2\), \(e = \sqrt{5}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 - 6x + 4y - 3 = 0\)</p><p>\((x - 3)^2 + (y + 2)^2 = 16\): krožnica, \(S(3, -2)\), \(r = 4\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 - 4y^2 = 16\)</p><p>\(\frac{x^2}{16} - \frac{y^2}{4} = 1\): hiperbola, \(a = 4\), \(b = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(y^2 - 6x = 0\)</p><p>\(y^2 = 6x\): parabola s \(p = 3\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> \(x^2 + y^2 + 2x + 5 = 0\)</p><p>\((x + 1)^2 + y^2 = -4\): ni nobene točke (prazna množica).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 + y^2 - 6x + 4y - 3 = 0\)</p><div class="na-nalogi"><p>\((x - 3)^2 + (y + 2)^2 = 16\): krožnica, \(S(3, -2)\), \(r = 4\).</p></div></li>
+              <li><p class="korak">\(x^2 - 4y^2 = 16\)</p><div class="na-nalogi"><p>\(\frac{x^2}{16} - \frac{y^2}{4} = 1\): hiperbola, \(a = 4\), \(b = 2\).</p></div></li>
+              <li><p class="korak">\(y^2 - 6x = 0\)</p><div class="na-nalogi"><p>\(y^2 = 6x\): parabola s \(p = 3\).</p></div></li>
+              <li><p class="korak">\(x^2 + y^2 + 2x + 5 = 0\)</p><div class="na-nalogi"><p>\((x + 1)^2 + y^2 = -4\): ni nobene točke (prazna množica).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Enačba množice točk iz geometrijske definicije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(0, 2)\) in od premice \(y = -2\).</p></div>
+              <h4>Naloga 2: Enačba množice točk iz geometrijske definicije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je pogoj z razdaljami, iščemo enačbo.</p><ul class="kljucne"><li>„množica točk“</li><li>„enako oddaljene od“</li><li>„vsota razdalj“, „razlika razdalj“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(0, 2)\) in od premice \(y = -2\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Vzemi poljubno točko \(T(x, y)\) in pogoj zapiši z razdaljami.</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{x^2 + (y - 2)^2}\), razdalja do premice je \(|y + 2|\): \(\sqrt{x^2 + (y - 2)^2} = |y + 2|\).</p></div></li>
               <li><p class="korak">Kvadriraj, da se znebiš korena in absolutne vrednosti.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4y + 4 = y^2 + 4y + 4\).</p></div></li>
               <li><p class="korak">Poenostavi.</p><div class="na-nalogi"><p>\(x^2 = 8y\).</p></div></li>
               <li><p class="korak">Prepoznaj krivuljo.</p><div class="na-nalogi"><p>Parabola s temenom v izhodišču, odprta navzgor, \(p = 4\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Točke, ki so od \(A(1, 1)\) oddaljene 3.</p><p>Krožnica \((x - 1)^2 + (y - 1)^2 = 9\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Točke, katerih vsota razdalj do \((-3, 0)\) in \((3, 0)\) je 10.</p><p>Elipsa: \(a = 5\), \(e = 3\), \(b = 4\): \(\frac{x^2}{25} + \frac{y^2}{16} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Točke, katerih absolutna razlika razdalj do \((\pm 5, 0)\) je 6.</p><p>Hiperbola: \(a = 3\), \(e = 5\), \(b = 4\): \(\frac{x^2}{9} - \frac{y^2}{16} = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Točke, ki so od \(A(1, 1)\) oddaljene 3.</p><div class="na-nalogi"><p>Krožnica \((x - 1)^2 + (y - 1)^2 = 9\).</p></div></li>
+              <li><p class="korak">Točke, katerih vsota razdalj do \((-3, 0)\) in \((3, 0)\) je 10.</p><div class="na-nalogi"><p>Elipsa: \(a = 5\), \(e = 3\), \(b = 4\): \(\frac{x^2}{25} + \frac{y^2}{16} = 1\).</p></div></li>
+              <li><p class="korak">Točke, katerih absolutna razlika razdalj do \((\pm 5, 0)\) je 6.</p><div class="na-nalogi"><p>Hiperbola: \(a = 3\), \(e = 5\), \(b = 4\): \(\frac{x^2}{9} - \frac{y^2}{16} = 1\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -263,62 +269,74 @@
             <p>Če v enačbi stožnice znak \(=\) zamenjamo z neenačajem, dobimo <strong>območje</strong>. Pri krožnici in elipsi je \(&lt;\) notranjost, \(&gt;\) zunanjost; robno krivuljo narišemo polno, če je v neenačbi tudi enačaj, sicer črtkano. Kateri del velja, najhitreje preverimo z eno testno točko (npr. središčem). Presek več neenačb je presek območij.</p>
             <p>Iz enačbe stožnice lahko izrazimo \(y\) in dobimo funkcijo, ki opisuje le del krivulje: \(y = \sqrt{r^2 - x^2}\) je zgornja polkrožnica z \(D_f = [-r, r]\), \(y = -\sqrt{r^2 - x^2}\) spodnja. Definicijsko območje dobimo iz pogoja, da je izraz pod korenom nenegativen.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Enačba krožnice iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo krožnice s središčem \(S(2, -1)\), ki gre skozi točko \(A(5, 3)\).</p></div>
+              <h4>Naloga 3: Enačba krožnice iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> poznamo središče ali točke na krožnici, iščemo enačbo.</p><ul class="kljucne"><li>„zapišite enačbo krožnice“</li><li>„krožnica s premerom AB“</li><li>„se dotika osi“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo krožnice s središčem \(S(2, -1)\), ki gre skozi točko \(A(5, 3)\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Določi središče \(S(p, q)\).</p><div class="na-nalogi"><p>\(S(2, -1)\).</p></div></li>
               <li><p class="korak">Določi polmer (razdalja od središča do točke na krožnici).</p><div class="na-nalogi"><p>\(r = d(S, A) = \sqrt{3^2 + 4^2} = 5\).</p></div></li>
               <li><p class="korak">Vstavi v \((x - p)^2 + (y - q)^2 = r^2\).</p><div class="na-nalogi"><p>\((x - 2)^2 + (y + 1)^2 = 25\).</p></div></li>
               <li><p class="korak">Če zahtevajo, enačbo razvij.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4x + 2y - 20 = 0\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Premer \(AB\), \(A(-1, 2)\), \(B(5, 10)\).</p><p>\(S(2, 6)\), \(r = \frac{1}{2}\sqrt{36 + 64} = 5\): \((x - 2)^2 + (y - 6)^2 = 25\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Središče \((3, 4)\), krožnica se dotika osi \(x\).</p><p>\(r = 4\): \((x - 3)^2 + (y - 4)^2 = 16\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Krožnica skozi \(O(0, 0)\), \(A(4, 0)\) in \(B(0, 6)\).</p><p>V \(x^2 + y^2 + Dx + Ey + F = 0\) vstavimo točke: \(F = 0\), \(D = -4\), \(E = -6\). Torej \((x - 2)^2 + (y - 3)^2 = 13\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Premer \(AB\), \(A(-1, 2)\), \(B(5, 10)\).</p><div class="na-nalogi"><p>\(S(2, 6)\), \(r = \frac{1}{2}\sqrt{36 + 64} = 5\): \((x - 2)^2 + (y - 6)^2 = 25\).</p></div></li>
+              <li><p class="korak">Središče \((3, 4)\), krožnica se dotika osi \(x\).</p><div class="na-nalogi"><p>\(r = 4\): \((x - 3)^2 + (y - 4)^2 = 16\).</p></div></li>
+              <li><p class="korak">Krožnica skozi \(O(0, 0)\), \(A(4, 0)\) in \(B(0, 6)\).</p><div class="na-nalogi"><p>V \(x^2 + y^2 + Dx + Ey + F = 0\) vstavimo točke: \(F = 0\), \(D = -4\), \(E = -6\). Torej \((x - 2)^2 + (y - 3)^2 = 13\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Središče in polmer iz razvite enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče in polmer krožnice \(x^2 + y^2 + 6x - 8y + 9 = 0\).</p></div>
+              <h4>Naloga 4: Središče in polmer iz razvite enačbe</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enačba je razvita, koeficienta pri \(x^2\) in \(y^2\) sta enaka.</p><ul class="kljucne"><li>„določite središče in polmer“</li><li>„ali enačba predstavlja krožnico“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče in polmer krožnice \(x^2 + y^2 + 6x - 8y + 9 = 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Če koeficient pri \(x^2\) ni 1, enačbo deli z njim. Združi člene.</p><div class="na-nalogi"><p>\((x^2 + 6x) + (y^2 - 8y) = -9\).</p></div></li>
               <li><p class="korak">Dopolni do popolnih kvadratov.</p><div class="na-nalogi"><p>\((x + 3)^2 - 9 + (y - 4)^2 - 16 = -9\).</p></div></li>
               <li><p class="korak">Dodatke prenesi na desno.</p><div class="na-nalogi"><p>\((x + 3)^2 + (y - 4)^2 = 16\).</p></div></li>
               <li><p class="korak">Preberi središče in polmer (desna stran mora biti pozitivna).</p><div class="na-nalogi"><p>\(S(-3, 4)\), \(r = 4\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 - 2x - 3 = 0\)</p><p>\((x - 1)^2 + y^2 = 4\): \(S(1, 0)\), \(r = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 + y^2 + 4y = 0\)</p><p>\(x^2 + (y + 2)^2 = 4\): \(S(0, -2)\), \(r = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(2x^2 + 2y^2 - 8x + 12y + 8 = 0\)</p><p>Delimo z 2: \((x - 2)^2 + (y + 3)^2 = 9\), \(S(2, -3)\), \(r = 3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 + y^2 - 2x - 3 = 0\)</p><div class="na-nalogi"><p>\((x - 1)^2 + y^2 = 4\): \(S(1, 0)\), \(r = 2\).</p></div></li>
+              <li><p class="korak">\(x^2 + y^2 + 4y = 0\)</p><div class="na-nalogi"><p>\(x^2 + (y + 2)^2 = 4\): \(S(0, -2)\), \(r = 2\).</p></div></li>
+              <li><p class="korak">\(2x^2 + 2y^2 - 8x + 12y + 8 = 0\)</p><div class="na-nalogi"><p>Delimo z 2: \((x - 2)^2 + (y + 3)^2 = 9\), \(S(2, -3)\), \(r = 3\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Presečišča krožnice in premice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča krožnice \(x^2 + y^2 = 25\) in premice \(y = x + 1\).</p></div>
+              <h4>Naloga 5: Presečišča krožnice in premice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta krožnica in premica, sprašujejo po skupnih točkah ali po legi.</p><ul class="kljucne"><li>„presečišča“</li><li>„lega premice glede na krožnico“</li><li>„sekanta, tangenta, mimobežnica“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča krožnice \(x^2 + y^2 = 25\) in premice \(y = x + 1\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Iz enačbe premice izrazi eno spremenljivko.</p><div class="na-nalogi"><p>\(y = x + 1\).</p></div></li>
               <li><p class="korak">Vstavi v enačbo krožnice in uredi v kvadratno enačbo.</p><div class="na-nalogi"><p>\(x^2 + (x + 1)^2 = 25\), \(2x^2 + 2x - 24 = 0\), \(x^2 + x - 12 = 0\).</p></div></li>
               <li><p class="korak">Reši kvadratno enačbo (število rešitev pove lego).</p><div class="na-nalogi"><p>\((x + 4)(x - 3) = 0\): \(x_1 = 3\), \(x_2 = -4\). Dve rešitvi, premica je sekanta.</p></div></li>
               <li><p class="korak">Izračunaj drugo koordinato.</p><div class="na-nalogi"><p>\(T_1(3, 4)\), \(T_2(-4, -3)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 = 10\), \(y = 3x - 10\)</p><p>\(10x^2 - 60x + 90 = 0\), \(x = 3\) dvojna: tangenta v \((3, -1)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 + y^2 = 4\), \(y = x + 5\)</p><p>\(2x^2 + 10x + 21 = 0\), \(D = -68 &lt; 0\): mimobežnica.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x^2 + y^2 - 4x = 0\), \(y = x\)</p><p>\(2x^2 - 4x = 0\): \((0, 0)\) in \((2, 2)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 + y^2 = 10\), \(y = 3x - 10\)</p><div class="na-nalogi"><p>\(10x^2 - 60x + 90 = 0\), \(x = 3\) dvojna: tangenta v \((3, -1)\).</p></div></li>
+              <li><p class="korak">\(x^2 + y^2 = 4\), \(y = x + 5\)</p><div class="na-nalogi"><p>\(2x^2 + 10x + 21 = 0\), \(D = -68 &lt; 0\): mimobežnica.</p></div></li>
+              <li><p class="korak">\(x^2 + y^2 - 4x = 0\), \(y = x\)</p><div class="na-nalogi"><p>\(2x^2 - 4x = 0\): \((0, 0)\) in \((2, 2)\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Območje, podano z neenačbo s stožnico</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite množico točk \(\{(x, y);\ x^2 + y^2 \le 9,\ y \ge x^2 - 3\}\).</p></div>
+              <h4>Naloga 6: Območje, podano z neenačbo s stožnico</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v nalogi je enačba stožnice z neenačajem, pogosto več pogojev hkrati, ali funkcija s korenom iz kvadratnega izraza.</p><ul class="kljucne"><li>„narišite množico točk“ z \(\le\), \(\ge\)</li><li>„notranjost krožnice“, „kolobar“</li><li>\(y = \sqrt{9 - x^2}\), „definicijsko območje“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite množico točk \(\{(x, y);\ x^2 + y^2 \le 9,\ y \ge x^2 - 3\}\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Vsako neenačbo spremeni v enačbo in nariši robno krivuljo (polno pri \(\le\), \(\ge\)).</p><div class="na-nalogi"><p>Krožnica \(x^2 + y^2 = 9\) (središče \(O\), \(r = 3\)) in parabola \(y = x^2 - 3\) (teme \((0, -3)\)).</p></div></li>
               <li><p class="korak">S testno točko ugotovi, katera stran krivulje ustreza neenačbi.</p><div class="na-nalogi"><p>\(O(0, 0)\): \(0 \le 9\) drži (notranjost krožnice); \(0 \ge -3\) drži (nad parabolo).</p></div></li>
               <li><p class="korak">Pobarvaj presek območij in označi presečišča robov.</p><div class="na-nalogi"><p>Del kroga nad parabolo. Presečišča: \(y + 3 + y^2 = 9\), \(y = 2\) (\(x = \pm\sqrt{5}\)) in \(y = -3\) (\(x = 0\)).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(1 &lt; x^2 + y^2 &lt; 4\).</p><p>Kolobar med koncentričnima krožnicama s polmeroma 1 in 2, oba roba črtkana.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(D_f\) za \(f(x) = \sqrt{16 - x^2}\).</p><p>\(16 - x^2 \ge 0\): \(D_f = [-4, 4]\). Graf je zgornja polkrožnica s polmerom 4.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Dolžina tetive, ki jo premica \(y = 3\) odreže na krožnici \(x^2 + y^2 = 25\).</p><p>\(d = 3\): \(2\sqrt{25 - 9} = 8\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(1 &lt; x^2 + y^2 &lt; 4\).</p><div class="na-nalogi"><p>Kolobar med koncentričnima krožnicama s polmeroma 1 in 2, oba roba črtkana.</p></div></li>
+              <li><p class="korak">\(D_f\) za \(f(x) = \sqrt{16 - x^2}\).</p><div class="na-nalogi"><p>\(16 - x^2 \ge 0\): \(D_f = [-4, 4]\). Graf je zgornja polkrožnica s polmerom 4.</p></div></li>
+              <li><p class="korak">Dolžina tetive, ki jo premica \(y = 3\) odreže na krožnici \(x^2 + y^2 = 25\).</p><div class="na-nalogi"><p>\(d = 3\): \(2\sqrt{25 - 9} = 8\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -395,35 +413,41 @@
             <h4>Premaknjena lega</h4>
             <p>Elipsa s središčem \(S(p, q)\): \(\dfrac{(x - p)^2}{a^2} + \dfrac{(y - q)^2}{b^2} = 1\). Temena in gorišči dobimo tako, da podatke iz središčne lege premaknemo za \((p, q)\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Podatki elipse iz enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za elipso \(9x^2 + 25y^2 = 225\) določite polosi, gorišči, temena in numerično ekscentričnost.</p></div>
+              <h4>Naloga 7: Podatki elipse iz enačbe</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je enačba elipse, sprašujejo po podatkih ali skici.</p><ul class="kljucne"><li>„polosi“</li><li>„gorišči“</li><li>„ekscentričnost“</li><li>„narišite elipso“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za elipso \(9x^2 + 25y^2 = 225\) določite polosi, gorišči, temena in numerično ekscentričnost.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Deli z desno stranjo, da dobiš osnovno obliko.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1\).</p></div></li>
               <li><p class="korak">Preberi polosi. Večji imenovalec pove, na kateri osi sta gorišči.</p><div class="na-nalogi"><p>\(a = 5\), \(b = 3\), gorišči na osi \(x\).</p></div></li>
               <li><p class="korak">Izračunaj \(e\) in gorišči.</p><div class="na-nalogi"><p>\(e = \sqrt{25 - 9} = 4\): \(F_1(-4, 0)\), \(F_2(4, 0)\).</p></div></li>
               <li><p class="korak">Zapiši temena in \(\varepsilon\).</p><div class="na-nalogi"><p>\(A_{1,2}(\pm 5, 0)\), \(B_{1,2}(0, \pm 3)\), \(\varepsilon = \frac{4}{5}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(4x^2 + y^2 = 16\)</p><p>\(\frac{x^2}{4} + \frac{y^2}{16} = 1\): \(a = 2\), \(b = 4\), gorišči na osi \(y\): \(e = 2\sqrt{3}\), \(F(0, \pm 2\sqrt{3})\), \(\varepsilon = \frac{\sqrt{3}}{2}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\frac{x^2}{169} + \frac{y^2}{144} = 1\)</p><p>\(e = 5\), \(F(\pm 5, 0)\), \(\varepsilon = \frac{5}{13}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\frac{(x - 1)^2}{25} + \frac{(y + 2)^2}{9} = 1\)</p><p>\(S(1, -2)\), \(e = 4\): \(F_1(-3, -2)\), \(F_2(5, -2)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(4x^2 + y^2 = 16\)</p><div class="na-nalogi"><p>\(\frac{x^2}{4} + \frac{y^2}{16} = 1\): \(a = 2\), \(b = 4\), gorišči na osi \(y\): \(e = 2\sqrt{3}\), \(F(0, \pm 2\sqrt{3})\), \(\varepsilon = \frac{\sqrt{3}}{2}\).</p></div></li>
+              <li><p class="korak">\(\frac{x^2}{169} + \frac{y^2}{144} = 1\)</p><div class="na-nalogi"><p>\(e = 5\), \(F(\pm 5, 0)\), \(\varepsilon = \frac{5}{13}\).</p></div></li>
+              <li><p class="korak">\(\frac{(x - 1)^2}{25} + \frac{(y + 2)^2}{9} = 1\)</p><div class="na-nalogi"><p>\(S(1, -2)\), \(e = 4\): \(F_1(-3, -2)\), \(F_2(5, -2)\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Enačba elipse iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Elipsa v središčni legi ima gorišči \(F(\pm 3, 0)\) in gre skozi točko \(T(0, 4)\). Zapišite njeno enačbo.</p></div>
+              <h4>Naloga 8: Enačba elipse iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> poznamo nekaj podatkov (gorišča, temena, točke, \(\varepsilon\)), iščemo enačbo.</p><ul class="kljucne"><li>„zapišite enačbo elipse“</li><li>„gre skozi točko“</li><li>„numerična ekscentričnost je“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Elipsa v središčni legi ima gorišči \(F(\pm 3, 0)\) in gre skozi točko \(T(0, 4)\). Zapišite njeno enačbo.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši obliko enačbe (kje ležita gorišči).</p><div class="na-nalogi"><p>Gorišči na osi \(x\): \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\), \(a &gt; b\).</p></div></li>
               <li><p class="korak">Iz podatkov preberi, kar lahko neposredno.</p><div class="na-nalogi"><p>\(e = 3\). Točka \(T(0, 4)\) je teme na osi \(y\), zato \(b = 4\).</p></div></li>
               <li><p class="korak">Manjkajočo polos izračunaj iz \(e^2 = a^2 - b^2\) (ali vstavi točko v enačbo).</p><div class="na-nalogi"><p>\(a^2 = e^2 + b^2 = 9 + 16 = 25\).</p></div></li>
               <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(a = 10\), \(\varepsilon = 0{,}6\), gorišči na osi \(x\).</p><p>\(e = 6\), \(b^2 = 64\): \(\frac{x^2}{100} + \frac{y^2}{64} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Teme \((4, 0)\), elipsa gre skozi \((2, 3)\).</p><p>\(\frac{4}{16} + \frac{9}{b^2} = 1\), \(b^2 = 12\): \(\frac{x^2}{16} + \frac{y^2}{12} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Središče \((2, 1)\), \(a = 4\) vodoravno, \(b = 2\).</p><p>\(\frac{(x - 2)^2}{16} + \frac{(y - 1)^2}{4} = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(a = 10\), \(\varepsilon = 0{,}6\), gorišči na osi \(x\).</p><div class="na-nalogi"><p>\(e = 6\), \(b^2 = 64\): \(\frac{x^2}{100} + \frac{y^2}{64} = 1\).</p></div></li>
+              <li><p class="korak">Teme \((4, 0)\), elipsa gre skozi \((2, 3)\).</p><div class="na-nalogi"><p>\(\frac{4}{16} + \frac{9}{b^2} = 1\), \(b^2 = 12\): \(\frac{x^2}{16} + \frac{y^2}{12} = 1\).</p></div></li>
+              <li><p class="korak">Središče \((2, 1)\), \(a = 4\) vodoravno, \(b = 2\).</p><div class="na-nalogi"><p>\(\frac{(x - 2)^2}{16} + \frac{(y - 1)^2}{4} = 1\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -500,50 +524,59 @@
 </figure>
             <p><strong>Zrcaljenje stožnice.</strong> Pri zrcaljenju čez simetralo lihih kvadrantov \(y = x\) v enačbi zamenjamo \(x\) in \(y\). Pri zrcaljenju čez \(y = -x\) zamenjamo \(x \to -y\), \(y \to -x\); pri stožnicah v središčni legi dobimo isto kot pri \(y = x\). Čez os \(x\) zamenjamo \(y \to -y\), čez os \(y\) pa \(x \to -x\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Podatki hiperbole iz enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za hiperbolo \(9x^2 - 16y^2 = 144\) določite polosi, temeni, gorišči, ekscentričnost in asimptoti.</p></div>
+              <h4>Naloga 9: Podatki hiperbole iz enačbe</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je enačba z razliko kvadratov.</p><ul class="kljucne"><li>„asimptoti hiperbole“</li><li>„gorišči“, „temeni“</li><li>„narišite hiperbolo“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za hiperbolo \(9x^2 - 16y^2 = 144\) določite polosi, temeni, gorišči, ekscentričnost in asimptoti.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Deli z desno stranjo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{16} - \dfrac{y^2}{9} = 1\).</p></div></li>
               <li><p class="korak">Preberi polosi in ugotovi realno os (kje je plus).</p><div class="na-nalogi"><p>\(a = 4\), \(b = 3\), realna os je os \(x\): temeni \((\pm 4, 0)\).</p></div></li>
               <li><p class="korak">Izračunaj \(e\), gorišči in \(\varepsilon\).</p><div class="na-nalogi"><p>\(e = \sqrt{16 + 9} = 5\): \(F(\pm 5, 0)\), \(\varepsilon = \frac{5}{4}\).</p></div></li>
               <li><p class="korak">Zapiši asimptoti (za skico pravokotnik \(2a \times 2b\)).</p><div class="na-nalogi"><p>\(y = \pm\frac{3}{4}x\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 - y^2 = 9\)</p><p>Enakoosna, \(a = b = 3\), \(e = 3\sqrt{2}\), asimptoti \(y = \pm x\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(4y^2 - x^2 = 36\)</p><p>\(-\frac{x^2}{36} + \frac{y^2}{9} = 1\): realna os \(y\), temeni \((0, \pm 3)\), \(e = 3\sqrt{5}\), \(F(0, \pm 3\sqrt{5})\), asimptoti \(y = \pm\frac{1}{2}x\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\frac{x^2}{25} - \frac{y^2}{144} = 1\)</p><p>\(e = 13\), \(\varepsilon = \frac{13}{5}\), asimptoti \(y = \pm\frac{12}{5}x\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 - y^2 = 9\)</p><div class="na-nalogi"><p>Enakoosna, \(a = b = 3\), \(e = 3\sqrt{2}\), asimptoti \(y = \pm x\).</p></div></li>
+              <li><p class="korak">\(4y^2 - x^2 = 36\)</p><div class="na-nalogi"><p>\(-\frac{x^2}{36} + \frac{y^2}{9} = 1\): realna os \(y\), temeni \((0, \pm 3)\), \(e = 3\sqrt{5}\), \(F(0, \pm 3\sqrt{5})\), asimptoti \(y = \pm\frac{1}{2}x\).</p></div></li>
+              <li><p class="korak">\(\frac{x^2}{25} - \frac{y^2}{144} = 1\)</p><div class="na-nalogi"><p>\(e = 13\), \(\varepsilon = \frac{13}{5}\), asimptoti \(y = \pm\frac{12}{5}x\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Enačba hiperbole iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hiperbola v središčni legi ima gorišči \(F(\pm 5, 0)\) in asimptoti \(y = \pm\frac{4}{3}x\). Zapišite njeno enačbo.</p></div>
+              <h4>Naloga 10: Enačba hiperbole iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani so gorišči, temeni, asimptoti ali točka, iščemo enačbo.</p><ul class="kljucne"><li>„zapišite enačbo hiperbole“</li><li>„asimptoti sta“</li><li>„enakoosna hiperbola“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hiperbola v središčni legi ima gorišči \(F(\pm 5, 0)\) in asimptoti \(y = \pm\frac{4}{3}x\). Zapišite njeno enačbo.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši obliko enačbe.</p><div class="na-nalogi"><p>Gorišči na osi \(x\): \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1\).</p></div></li>
               <li><p class="korak">Podatke prevedi v enačbe za \(a\) in \(b\).</p><div class="na-nalogi"><p>\(\frac{b}{a} = \frac{4}{3}\), torej \(b = \frac{4}{3}a\), in \(e = 5\).</p></div></li>
               <li><p class="korak">Uporabi \(e^2 = a^2 + b^2\).</p><div class="na-nalogi"><p>\(25 = a^2 + \frac{16}{9}a^2 = \frac{25}{9}a^2\), \(a^2 = 9\), \(b^2 = 16\).</p></div></li>
               <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{16} = 1\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Temeni \((\pm 2, 0)\), skozi \(T(4, 3)\).</p><p>\(\frac{16}{4} - \frac{9}{b^2} = 1\), \(b^2 = 3\): \(\frac{x^2}{4} - \frac{y^2}{3} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(a = 3\), \(\varepsilon = \frac{5}{3}\), realna os \(x\).</p><p>\(e = 5\), \(b = 4\): \(\frac{x^2}{9} - \frac{y^2}{16} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Enakoosna, realna os \(x\), skozi \((5, 4)\).</p><p>\(x^2 - y^2 = a^2 = 9\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> Hiperbolo \(\frac{x^2}{9} - \frac{y^2}{4} = 1\) prezrcalimo čez simetralo lihih kvadrantov. Zapišite enačbo prezrcaljene hiperbole in njeni gorišči.</p><p>Zamenjamo \(x\) in \(y\): \(\frac{y^2}{9} - \frac{x^2}{4} = 1\).</p><p>\(e^2 = 9 + 4 = 13\). Prvotni gorišči \((\pm\sqrt{13}, 0)\) preideta v \(F(0, \pm\sqrt{13})\) na osi \(y\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Temeni \((\pm 2, 0)\), skozi \(T(4, 3)\).</p><div class="na-nalogi"><p>\(\frac{16}{4} - \frac{9}{b^2} = 1\), \(b^2 = 3\): \(\frac{x^2}{4} - \frac{y^2}{3} = 1\).</p></div></li>
+              <li><p class="korak">\(a = 3\), \(\varepsilon = \frac{5}{3}\), realna os \(x\).</p><div class="na-nalogi"><p>\(e = 5\), \(b = 4\): \(\frac{x^2}{9} - \frac{y^2}{16} = 1\).</p></div></li>
+              <li><p class="korak">Enakoosna, realna os \(x\), skozi \((5, 4)\).</p><div class="na-nalogi"><p>\(x^2 - y^2 = a^2 = 9\).</p></div></li>
+              <li><p class="korak">Hiperbolo \(\frac{x^2}{9} - \frac{y^2}{4} = 1\) prezrcalimo čez simetralo lihih kvadrantov. Zapišite enačbo prezrcaljene hiperbole in njeni gorišči.</p><div class="na-nalogi"><p>Zamenjamo \(x\) in \(y\): \(\frac{y^2}{9} - \frac{x^2}{4} = 1\).</p><p>\(e^2 = 9 + 4 = 13\). Prvotni gorišči \((\pm\sqrt{13}, 0)\) preideta v \(F(0, \pm\sqrt{13})\) na osi \(y\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Presečišča dveh stožnic v središčni legi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča elipse \(x^2 + 4y^2 = 20\) in hiperbole \(x^2 - y^2 = 5\).</p></div>
+              <h4>Naloga 11: Presečišča dveh stožnic v središčni legi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta dve stožnici, iščemo skupne točke.</p><ul class="kljucne"><li>„presečišča stožnic“</li><li>„skupne točke krožnice in parabole“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča elipse \(x^2 + 4y^2 = 20\) in hiperbole \(x^2 - y^2 = 5\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Ugotovi, katera kombinacija enačb odpravi eno neznanko.</p><div class="na-nalogi"><p>Obe enačbi imata le \(x^2\) in \(y^2\). Odštejemo drugo od prve.</p></div></li>
               <li><p class="korak">Izračunaj eno neznanko.</p><div class="na-nalogi"><p>\(5y^2 = 15\), \(y^2 = 3\).</p></div></li>
               <li><p class="korak">Vstavi nazaj in preveri smiselnost (kvadrat ne sme biti negativen).</p><div class="na-nalogi"><p>\(x^2 = 5 + 3 = 8 &gt; 0\).</p></div></li>
               <li><p class="korak">Zapiši vsa presečišča (vse kombinacije predznakov).</p><div class="na-nalogi"><p>\((\pm 2\sqrt{2}, \pm\sqrt{3})\), štiri točke.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 = 9\), \(x^2 - y^2 = 1\)</p><p>\(x^2 = 5\), \(y^2 = 4\): \((\pm\sqrt{5}, \pm 2)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 + y^2 = 20\), \(y^2 = 8x\)</p><p>\(x^2 + 8x - 20 = 0\): \(x = 2\) ali \(x = -10\). Pri \(x = -10\) bi bil \(y^2 = -80\), kar ni smiselno. Presečišči \((2, \pm 4)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x^2 + y^2 = 4\), \(x^2 - y^2 = 9\)</p><p>\(x^2 = 6{,}5\), \(y^2 = -2{,}5 &lt; 0\): stožnici se ne sekata.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 + y^2 = 9\), \(x^2 - y^2 = 1\)</p><div class="na-nalogi"><p>\(x^2 = 5\), \(y^2 = 4\): \((\pm\sqrt{5}, \pm 2)\).</p></div></li>
+              <li><p class="korak">\(x^2 + y^2 = 20\), \(y^2 = 8x\)</p><div class="na-nalogi"><p>\(x^2 + 8x - 20 = 0\): \(x = 2\) ali \(x = -10\). Pri \(x = -10\) bi bil \(y^2 = -80\), kar ni smiselno. Presečišči \((2, \pm 4)\).</p></div></li>
+              <li><p class="korak">\(x^2 + y^2 = 4\), \(x^2 - y^2 = 9\)</p><div class="na-nalogi"><p>\(x^2 = 6{,}5\), \(y^2 = -2{,}5 &lt; 0\): stožnici se ne sekata.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -587,48 +620,57 @@
 </figure>
             <p>Če je os parabole os \(y\), zamenjamo vlogi spremenljivk: \(x^2 = 2py\), gorišče \(G\left(0, \frac{p}{2}\right)\), vodnica \(y = -\frac{p}{2}\). Graf kvadratne funkcije \(y = ax^2\) je taka parabola z \(2p = \frac{1}{a}\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Gorišče in vodnica parabole</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za parabolo \(y^2 = 12x\) določite gorišče in vodnico ter jo narišite.</p></div>
+              <h4>Naloga 12: Gorišče in vodnica parabole</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> samo ena spremenljivka je na kvadrat.</p><ul class="kljucne"><li>„gorišče parabole“</li><li>„vodnica“</li><li>„parameter p“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za parabolo \(y^2 = 12x\) določite gorišče in vodnico ter jo narišite.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Primerjaj z \(y^2 = 2px\) (ali \(x^2 = 2py\)) in izračunaj \(p\).</p><div class="na-nalogi"><p>\(2p = 12\), \(p = 6\).</p></div></li>
               <li><p class="korak">Gorišče.</p><div class="na-nalogi"><p>\(G\left(\frac{p}{2}, 0\right) = G(3, 0)\).</p></div></li>
               <li><p class="korak">Vodnica.</p><div class="na-nalogi"><p>\(x = -3\).</p></div></li>
               <li><p class="korak">Za skico izračunaj točki nad in pod goriščem.</p><div class="na-nalogi"><p>Pri \(x = 3\): \(y^2 = 36\), točki \((3, \pm 6)\). Odprta v desno.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y^2 = -8x\)</p><p>\(p = -4\), \(G(-2, 0)\), vodnica \(x = 2\), odprta v levo.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 = 4y\)</p><p>\(p = 2\), \(G(0, 1)\), vodnica \(y = -1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(y = \frac{1}{8}x^2\)</p><p>\(x^2 = 8y\): \(G(0, 2)\), vodnica \(y = -2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y^2 = -8x\)</p><div class="na-nalogi"><p>\(p = -4\), \(G(-2, 0)\), vodnica \(x = 2\), odprta v levo.</p></div></li>
+              <li><p class="korak">\(x^2 = 4y\)</p><div class="na-nalogi"><p>\(p = 2\), \(G(0, 1)\), vodnica \(y = -1\).</p></div></li>
+              <li><p class="korak">\(y = \frac{1}{8}x^2\)</p><div class="na-nalogi"><p>\(x^2 = 8y\): \(G(0, 2)\), vodnica \(y = -2\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-13">
-              <h4>Tip 13: Enačba parabole iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Parabola v temenski legi ima za os simetrije os \(x\) in gre skozi točko \(T(2, -4)\). Zapišite njeno enačbo, gorišče in vodnico.</p></div>
+              <h4>Naloga 13: Enačba parabole iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano je gorišče, vodnica ali točka parabole s temenom v izhodišču.</p><ul class="kljucne"><li>„zapišite enačbo parabole“</li><li>„gorišče je v“</li><li>„vodnica je“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Parabola v temenski legi ima za os simetrije os \(x\) in gre skozi točko \(T(2, -4)\). Zapišite njeno enačbo, gorišče in vodnico.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izberi obliko po osi simetrije.</p><div class="na-nalogi"><p>Os \(x\): \(y^2 = 2px\).</p></div></li>
               <li><p class="korak">Iz podatka izračunaj \(p\).</p><div class="na-nalogi"><p>\((-4)^2 = 2p \cdot 2\), \(p = 4\).</p></div></li>
               <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(y^2 = 8x\).</p></div></li>
               <li><p class="korak">Zapiši gorišče in vodnico.</p><div class="na-nalogi"><p>\(G(2, 0)\), vodnica \(x = -2\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Gorišče \(G(-3, 0)\).</p><p>\(\frac{p}{2} = -3\), \(p = -6\): \(y^2 = -12x\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Vodnica \(y = 5\).</p><p>\(x^2 = 2py\), \(-\frac{p}{2} = 5\), \(p = -10\): \(x^2 = -20y\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Os \(x\), skozi \((3, 3)\).</p><p>\(9 = 6p\), \(p = \frac{3}{2}\): \(y^2 = 3x\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Gorišče \(G(-3, 0)\).</p><div class="na-nalogi"><p>\(\frac{p}{2} = -3\), \(p = -6\): \(y^2 = -12x\).</p></div></li>
+              <li><p class="korak">Vodnica \(y = 5\).</p><div class="na-nalogi"><p>\(x^2 = 2py\), \(-\frac{p}{2} = 5\), \(p = -10\): \(x^2 = -20y\).</p></div></li>
+              <li><p class="korak">Os \(x\), skozi \((3, 3)\).</p><div class="na-nalogi"><p>\(9 = 6p\), \(p = \frac{3}{2}\): \(y^2 = 3x\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-14">
-              <h4>Tip 14: Problemska naloga s stožnico <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Satelitska antena ima obliko paraboloida s premerom 80 cm in globino 10 cm. Kako daleč od temena mora biti sprejemnik, da bo v gorišču?</p></div>
+              <h4>Naloga 14: Problemska naloga s stožnico <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je predmet iz vsakdanjega življenja v obliki stožnice.</p><ul class="kljucne"><li>„antena“, „žaromet“, „lok mostu“</li><li>„obok“, „tir planeta“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Satelitska antena ima obliko paraboloida s premerom 80 cm in globino 10 cm. Kako daleč od temena mora biti sprejemnik, da bo v gorišču?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Postavi koordinatni sistem tako, da je stožnica v temenski ali središčni legi.</p><div class="na-nalogi"><p>Teme v izhodišču, os antene je os \(x\): \(y^2 = 2px\).</p></div></li>
               <li><p class="korak">Podatke iz besedila zapiši kot točke na krivulji.</p><div class="na-nalogi"><p>Rob antene: \(x = 10\), \(y = 40\), točka \((10, 40)\).</p></div></li>
               <li><p class="korak">Vstavi in izračunaj neznani parameter.</p><div class="na-nalogi"><p>\(1600 = 20p\), \(p = 80\).</p></div></li>
               <li><p class="korak">Odgovori na vprašanje z enotami.</p><div class="na-nalogi"><p>Gorišče \(\frac{p}{2} = 40\), sprejemnik je 40 cm od temena.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Lok mostu je parabola, širok 40 m in visok 10 m. Kako visok je 10 m od sredine?</p><p>Teme v izhodišču: \(x^2 = 2py\), točka \((20, -10)\): \(p = -20\), \(x^2 = -40y\). Pri \(x = 10\) je \(y = -2{,}5\), višina \(10 - 2{,}5 = 7{,}5\) m.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Obok je polovica elipse, širok 10 m in visok 3 m. Kako visok je 4 m od sredine?</p><p>\(\frac{x^2}{25} + \frac{y^2}{9} = 1\), pri \(x = 4\): \(y = 3 \cdot \frac{3}{5} = 1{,}8\) m.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Lok mostu je parabola, širok 40 m in visok 10 m. Kako visok je 10 m od sredine?</p><div class="na-nalogi"><p>Teme v izhodišču: \(x^2 = 2py\), točka \((20, -10)\): \(p = -20\), \(x^2 = -40y\). Pri \(x = 10\) je \(y = -2{,}5\), višina \(10 - 2{,}5 = 7{,}5\) m.</p></div></li>
+              <li><p class="korak">Obok je polovica elipse, širok 10 m in visok 3 m. Kako visok je 4 m od sredine?</p><div class="na-nalogi"><p>\(\frac{x^2}{25} + \frac{y^2}{9} = 1\), pri \(x = 4\): \(y = 3 \cdot \frac{3}{5} = 1{,}8\) m.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -688,35 +730,41 @@
 </figure></div>
             <p>Iz razvite enačbe pridemo do teh oblik z dopolnjevanjem do popolnega kvadrata, enako kot pri krožnici in elipsi.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-15">
-              <h4>Tip 15: Premaknjena hiperbola <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče, temeni, gorišči in asimptoti hiperbole \(9x^2 - 4y^2 - 18x - 16y - 43 = 0\).</p></div>
+              <h4>Naloga 15: Premaknjena hiperbola <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> koeficienta pri \(x^2\) in \(y^2\) imata nasprotna predznaka, v enačbi so tudi linearni členi.</p><ul class="kljucne"><li>„središče hiperbole“</li><li>„asimptoti“ pri razviti enačbi</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče, temeni, gorišči in asimptoti hiperbole \(9x^2 - 4y^2 - 18x - 16y - 43 = 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Združi člene in izpostavi koeficienta pri kvadratih.</p><div class="na-nalogi"><p>\(9(x^2 - 2x) - 4(y^2 + 4y) = 43\).</p></div></li>
               <li><p class="korak">Dopolni do popolnih kvadratov.</p><div class="na-nalogi"><p>\(9(x - 1)^2 - 9 - 4(y + 2)^2 + 16 = 43\), torej \(9(x - 1)^2 - 4(y + 2)^2 = 36\).</p></div></li>
               <li><p class="korak">Deli z desno stranjo in preberi \(S\), \(a\), \(b\).</p><div class="na-nalogi"><p>\(\dfrac{(x - 1)^2}{4} - \dfrac{(y + 2)^2}{9} = 1\): \(S(1, -2)\), \(a = 2\), \(b = 3\), \(e = \sqrt{13}\).</p></div></li>
               <li><p class="korak">Podatke iz središčne lege premakni za \((1, -2)\).</p><div class="na-nalogi"><p>Temeni \((-1, -2)\), \((3, -2)\); gorišči \((1 \pm \sqrt{13}, -2)\); asimptoti \(y + 2 = \pm\frac{3}{2}(x - 1)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\frac{(x + 2)^2}{9} - \frac{(y - 1)^2}{16} = 1\)</p><p>\(S(-2, 1)\), \(e = 5\), gorišči \((-7, 1)\), \((3, 1)\), asimptoti \(y - 1 = \pm\frac{4}{3}(x + 2)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 - 4x - y^2 = 0\)</p><p>\((x - 2)^2 - y^2 = 4\): \(S(2, 0)\), \(a = b = 2\), asimptoti \(y = \pm(x - 2)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(-\frac{(x - 1)^2}{9} + \frac{(y - 2)^2}{16} = 1\)</p><p>Realna os navpična: temeni \((1, 6)\), \((1, -2)\), \(e = 5\), gorišči \((1, 7)\), \((1, -3)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\frac{(x + 2)^2}{9} - \frac{(y - 1)^2}{16} = 1\)</p><div class="na-nalogi"><p>\(S(-2, 1)\), \(e = 5\), gorišči \((-7, 1)\), \((3, 1)\), asimptoti \(y - 1 = \pm\frac{4}{3}(x + 2)\).</p></div></li>
+              <li><p class="korak">\(x^2 - 4x - y^2 = 0\)</p><div class="na-nalogi"><p>\((x - 2)^2 - y^2 = 4\): \(S(2, 0)\), \(a = b = 2\), asimptoti \(y = \pm(x - 2)\).</p></div></li>
+              <li><p class="korak">\(-\frac{(x - 1)^2}{9} + \frac{(y - 2)^2}{16} = 1\)</p><div class="na-nalogi"><p>Realna os navpična: temeni \((1, 6)\), \((1, -2)\), \(e = 5\), gorišči \((1, 7)\), \((1, -3)\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-16">
-              <h4>Tip 16: Premaknjena parabola <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite teme, gorišče in vodnico parabole \(y^2 - 2y - 4x - 7 = 0\).</p></div>
+              <h4>Naloga 16: Premaknjena parabola <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> le ena spremenljivka je na kvadrat, v enačbi so tudi linearni členi.</p><ul class="kljucne"><li>„teme parabole“</li><li>„gorišče in vodnica“ pri razviti enačbi</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite teme, gorišče in vodnico parabole \(y^2 - 2y - 4x - 7 = 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Člene s kvadrirano spremenljivko pusti na levi, ostalo prenesi na desno.</p><div class="na-nalogi"><p>\(y^2 - 2y = 4x + 7\).</p></div></li>
               <li><p class="korak">Dopolni do popolnega kvadrata in desno stran izpostavi.</p><div class="na-nalogi"><p>\((y - 1)^2 - 1 = 4x + 7\), \((y - 1)^2 = 4(x + 2)\).</p></div></li>
               <li><p class="korak">Preberi teme in \(p\).</p><div class="na-nalogi"><p>Teme \(T(-2, 1)\), \(2p = 4\), \(p = 2\).</p></div></li>
               <li><p class="korak">Gorišče in vodnica: premakni podatke iz temenske lege.</p><div class="na-nalogi"><p>\(G(-2 + 1, 1) = G(-1, 1)\), vodnica \(x = -3\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + 4x - 8y + 12 = 0\)</p><p>\((x + 2)^2 = 8(y - 1)\): teme \((-2, 1)\), \(p = 4\), \(G(-2, 3)\), vodnica \(y = -1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(y = x^2 - 4x + 3\)</p><p>\((x - 2)^2 = y + 1\): teme \((2, -1)\), \(p = \frac{1}{2}\), \(G\left(2, -\frac{3}{4}\right)\), vodnica \(y = -\frac{5}{4}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Teme \((1, 2)\), gorišče \((4, 2)\).</p><p>\(\frac{p}{2} = 3\), \(p = 6\): \((y - 2)^2 = 12(x - 1)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^2 + 4x - 8y + 12 = 0\)</p><div class="na-nalogi"><p>\((x + 2)^2 = 8(y - 1)\): teme \((-2, 1)\), \(p = 4\), \(G(-2, 3)\), vodnica \(y = -1\).</p></div></li>
+              <li><p class="korak">\(y = x^2 - 4x + 3\)</p><div class="na-nalogi"><p>\((x - 2)^2 = y + 1\): teme \((2, -1)\), \(p = \frac{1}{2}\), \(G\left(2, -\frac{3}{4}\right)\), vodnica \(y = -\frac{5}{4}\).</p></div></li>
+              <li><p class="korak">Teme \((1, 2)\), gorišče \((4, 2)\).</p><div class="na-nalogi"><p>\(\frac{p}{2} = 3\), \(p = 6\): \((y - 2)^2 = 12(x - 1)\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -776,35 +824,41 @@
               <li>parabola \(y^2 = 2px\): \(p = 2kn\).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-17">
-              <h4>Tip 17: Tangenta v dani točki stožnice <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo tangente na elipso \(x^2 + 4y^2 = 8\) v točki \(T(2, y_0)\), \(y_0 &gt; 0\).</p></div>
+              <h4>Naloga 17: Tangenta v dani točki stožnice <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je točka, ki leži na stožnici.</p><ul class="kljucne"><li>„tangenta v točki“</li><li>„dotikališče je“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo tangente na elipso \(x^2 + 4y^2 = 8\) v točki \(T(2, y_0)\), \(y_0 &gt; 0\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izračunaj manjkajočo koordinato točke (in preveri, da leži na stožnici).</p><div class="na-nalogi"><p>\(4 + 4y_0^2 = 8\), \(y_0 = 1\): \(T(2, 1)\).</p></div></li>
               <li><p class="korak">Stožnico zapiši v osnovni obliki in preberi parametre.</p><div class="na-nalogi"><p>\(\frac{x^2}{8} + \frac{y^2}{2} = 1\): \(a^2 = 8\), \(b^2 = 2\).</p></div></li>
               <li><p class="korak">Vstavi v formulo za tangento.</p><div class="na-nalogi"><p>\(\frac{2x}{8} + \frac{1 \cdot y}{2} = 1\).</p></div></li>
               <li><p class="korak">Poenostavi in preveri, da gre skozi \(T\).</p><div class="na-nalogi"><p>\(x + 2y = 4\); \(2 + 2 = 4\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Krožnica \(x^2 + y^2 = 25\), \(T(3, 4)\)</p><p>\(3x + 4y = 25\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Parabola \(y^2 = 8x\), \(T(2, 4)\)</p><p>\(p = 4\): \(4y = 4(x + 2)\), \(y = x + 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Hiperbola \(\frac{x^2}{4} - \frac{y^2}{3} = 1\), \(T(4, 3)\)</p><p>\(\frac{4x}{4} - \frac{3y}{3} = 1\): \(x - y = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Krožnica \(x^2 + y^2 = 25\), \(T(3, 4)\)</p><div class="na-nalogi"><p>\(3x + 4y = 25\).</p></div></li>
+              <li><p class="korak">Parabola \(y^2 = 8x\), \(T(2, 4)\)</p><div class="na-nalogi"><p>\(p = 4\): \(4y = 4(x + 2)\), \(y = x + 2\).</p></div></li>
+              <li><p class="korak">Hiperbola \(\frac{x^2}{4} - \frac{y^2}{3} = 1\), \(T(4, 3)\)</p><div class="na-nalogi"><p>\(\frac{4x}{4} - \frac{3y}{3} = 1\): \(x - y = 1\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-18">
-              <h4>Tip 18: Tangenta z dano smerjo ali iz dane točke <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite tangenti na krožnico \(x^2 + y^2 = 20\), ki sta vzporedni premici \(y = 2x\).</p></div>
+              <h4>Naloga 18: Tangenta z dano smerjo ali iz dane točke <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> poznamo smerni koeficient tangente ali točko zunaj stožnice.</p><ul class="kljucne"><li>„tangenta, vzporedna premici“</li><li>„tangenti iz točke“</li><li>„pravokotna na premico“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite tangenti na krožnico \(x^2 + y^2 = 20\), ki sta vzporedni premici \(y = 2x\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši tangento z neznanim parametrom.</p><div class="na-nalogi"><p>Vzporedna z \(y = 2x\): \(y = 2x + n\).</p></div></li>
               <li><p class="korak">Vstavi v enačbo stožnice.</p><div class="na-nalogi"><p>\(x^2 + (2x + n)^2 = 20\), \(5x^2 + 4nx + n^2 - 20 = 0\).</p></div></li>
               <li><p class="korak">Postavi \(D = 0\) (ali uporabi pogoj dotikališča) in reši.</p><div class="na-nalogi"><p>\(16n^2 - 20(n^2 - 20) = 0\), \(n^2 = 100\), \(n = \pm 10\).</p></div></li>
               <li><p class="korak">Zapiši tangenti (po želji še dotikališči).</p><div class="na-nalogi"><p>\(y = 2x + 10\) z dotikališčem \((-4, 2)\) in \(y = 2x - 10\) z dotikališčem \((4, -2)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Tangenta na \(y^2 = 4x\) s smernim koeficientom 1.</p><p>\(p = 2 = 2 \cdot 1 \cdot n\), \(n = 1\): \(y = x + 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Tangenti na \(\frac{x^2}{9} + \frac{y^2}{4} = 1\) skozi \(T(0, 3)\).</p><p>\(y = kx + 3\): \(9 = 9k^2 + 4\), \(k = \pm\frac{\sqrt{5}}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Tangenti na \(x^2 - y^2 = 3\) s \(k = 2\).</p><p>\(n^2 = 3 \cdot 4 - 3 = 9\): \(y = 2x \pm 3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Tangenta na \(y^2 = 4x\) s smernim koeficientom 1.</p><div class="na-nalogi"><p>\(p = 2 = 2 \cdot 1 \cdot n\), \(n = 1\): \(y = x + 1\).</p></div></li>
+              <li><p class="korak">Tangenti na \(\frac{x^2}{9} + \frac{y^2}{4} = 1\) skozi \(T(0, 3)\).</p><div class="na-nalogi"><p>\(y = kx + 3\): \(9 = 9k^2 + 4\), \(k = \pm\frac{\sqrt{5}}{3}\).</p></div></li>
+              <li><p class="korak">Tangenti na \(x^2 - y^2 = 3\) s \(k = 2\).</p><div class="na-nalogi"><p>\(n^2 = 3 \cdot 4 - 3 = 9\): \(y = 2x \pm 3\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -819,24 +873,24 @@
               <table class="tabela">
                 <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
                 <tbody>
-                  <tr><td>„katero krivuljo predstavlja enačba“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„množica točk“, „enako oddaljene od“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„zapišite enačbo krožnice“, „premer AB“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„središče in polmer“ pri razviti enačbi</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>krožnica in premica: „presečišča“, „lega“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„narišite množico točk“ z neenačbo, polkrožnica, tetiva</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„polosi“, „gorišči elipse“, „ekscentričnost“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>„zapišite enačbo elipse“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„asimptoti“, „gorišči hiperbole“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„zapišite enačbo hiperbole“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„presečišča stožnic“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>„gorišče in vodnica parabole“</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                  <tr><td>„zapišite enačbo parabole“</td><td><a href="#tip-13">Tip 13</a></td></tr>
-                  <tr><td>antena, lok mostu, obok</td><td><a href="#tip-14">Tip 14</a></td></tr>
-                  <tr><td>hiperbola z linearnimi členi, „središče hiperbole“</td><td><a href="#tip-15">Tip 15</a></td></tr>
-                  <tr><td>parabola z linearnimi členi, „teme parabole“</td><td><a href="#tip-16">Tip 16</a></td></tr>
-                  <tr><td>„tangenta v točki“</td><td><a href="#tip-17">Tip 17</a></td></tr>
-                  <tr><td>„tangenta, vzporedna premici“, „tangenti iz točke“</td><td><a href="#tip-18">Tip 18</a></td></tr>
+                  <tr><td>„katero krivuljo predstavlja enačba“</td><td><a href="#tip-1">Naloga 1</a></td></tr>
+                  <tr><td>„množica točk“, „enako oddaljene od“</td><td><a href="#tip-2">Naloga 2</a></td></tr>
+                  <tr><td>„zapišite enačbo krožnice“, „premer AB“</td><td><a href="#tip-3">Naloga 3</a></td></tr>
+                  <tr><td>„središče in polmer“ pri razviti enačbi</td><td><a href="#tip-4">Naloga 4</a></td></tr>
+                  <tr><td>krožnica in premica: „presečišča“, „lega“</td><td><a href="#tip-5">Naloga 5</a></td></tr>
+                  <tr><td>„narišite množico točk“ z neenačbo, polkrožnica, tetiva</td><td><a href="#tip-6">Naloga 6</a></td></tr>
+                  <tr><td>„polosi“, „gorišči elipse“, „ekscentričnost“</td><td><a href="#tip-7">Naloga 7</a></td></tr>
+                  <tr><td>„zapišite enačbo elipse“</td><td><a href="#tip-8">Naloga 8</a></td></tr>
+                  <tr><td>„asimptoti“, „gorišči hiperbole“</td><td><a href="#tip-9">Naloga 9</a></td></tr>
+                  <tr><td>„zapišite enačbo hiperbole“</td><td><a href="#tip-10">Naloga 10</a></td></tr>
+                  <tr><td>„presečišča stožnic“</td><td><a href="#tip-11">Naloga 11</a></td></tr>
+                  <tr><td>„gorišče in vodnica parabole“</td><td><a href="#tip-12">Naloga 12</a></td></tr>
+                  <tr><td>„zapišite enačbo parabole“</td><td><a href="#tip-13">Naloga 13</a></td></tr>
+                  <tr><td>antena, lok mostu, obok</td><td><a href="#tip-14">Naloga 14</a></td></tr>
+                  <tr><td>hiperbola z linearnimi členi, „središče hiperbole“</td><td><a href="#tip-15">Naloga 15</a></td></tr>
+                  <tr><td>parabola z linearnimi členi, „teme parabole“</td><td><a href="#tip-16">Naloga 16</a></td></tr>
+                  <tr><td>„tangenta v točki“</td><td><a href="#tip-17">Naloga 17</a></td></tr>
+                  <tr><td>„tangenta, vzporedna premici“, „tangenti iz točke“</td><td><a href="#tip-18">Naloga 18</a></td></tr>
                 </tbody>
               </table>
             </div>

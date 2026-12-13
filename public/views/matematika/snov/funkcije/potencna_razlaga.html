@@ -24,7 +24,7 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.10.2</span>
           <h1>Potenčna funkcija</h1>
-          <p>Funkcije \(f(x) = x^n\) za celo število \(n\). Oblika grafa je odvisna od tega, ali je eksponent sod ali lih ter pozitiven ali negativen. Pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu. Splošne lastnosti funkcij so na strani <a href="/views/matematika/snov/funkcije/funkcije_razlaga.html">4.10 Funkcije</a>.</p>
+          <p>Funkcije \(f(x) = x^n\) za celo število \(n\). Oblika grafa je odvisna od tega, ali je eksponent sod ali lih ter pozitiven ali negativen. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu. Splošne lastnosti funkcij so na strani <a href="/views/matematika/snov/funkcije/funkcije_razlaga.html">4.10 Funkcije</a>.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>3</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>5</strong><span>Tipov nalog</span></div>
@@ -124,34 +124,40 @@
             <p>Za \(|x| &lt; 1\) je višja potenca manjša (\(0{,}5^4 &lt; 0{,}5^2\)), za \(|x| &gt; 1\) pa večja. Zato so grafi višjih potenc ob izhodišču bolj „ploski“, dlje stran pa strmejši.</p>
             <p>Enačba \(x^n = a\): pri <strong>lihem</strong> \(n\) ima natanko eno rešitev \(x = \sqrt[n]{a}\). Pri <strong>sodem</strong> \(n\) ima za \(a &gt; 0\) dve rešitvi \(x = \pm\sqrt[n]{a}\), za \(a = 0\) eno, za \(a &lt; 0\) nobene.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Lastnosti potenčne funkcije iz eksponenta</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za funkcijo \(f(x) = x^{-3}\) zapišite definicijsko območje, zalogo vrednosti, sodost ali lihost, monotonost in asimptote.</p></div>
+              <h4>Naloga 1: Lastnosti potenčne funkcije iz eksponenta</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je funkcija oblike \(x^n\) (lahko z negativnim eksponentom ali kot ulomek \(\frac{1}{x^n}\)), sprašujejo po lastnostih.</p><ul class="kljucne"><li>„zapišite lastnosti“</li><li>„ali je soda ali liha“</li><li>„definicijsko območje in zaloga vrednosti“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za funkcijo \(f(x) = x^{-3}\) zapišite definicijsko območje, zalogo vrednosti, sodost ali lihost, monotonost in asimptote.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Ugotovi, ali je eksponent pozitiven ali negativen. Pri negativnem je \(x = 0\) izključen.</p><div class="na-nalogi"><p>\(n = -3 &lt; 0\): \(f(x) = \frac{1}{x^3}\), \(D_f = \mathbb{R} \setminus \{0\}\).</p></div></li>
               <li><p class="korak">Ugotovi, ali je eksponent sod ali lih: sod pomeni soda funkcija, lih pomeni liha.</p><div class="na-nalogi"><p>\(-3\) je lih: funkcija je liha, graf je simetričen glede na izhodišče.</p></div></li>
               <li><p class="korak">Iz oblike grafa (tabeli zgoraj in spodaj) odčitaj zalogo vrednosti in monotonost.</p><div class="na-nalogi"><p>\(Z_f = \mathbb{R} \setminus \{0\}\). Pada na \((-\infty, 0)\) in na \((0, \infty)\).</p></div></li>
               <li><p class="korak">Pri negativnem eksponentu zapiši še asimptoti.</p><div class="na-nalogi"><p>Navpična \(x = 0\), vodoravna \(y = 0\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = x^6\).</p><p>\(D_f = \mathbb{R}\), \(Z_f = [0, \infty)\), soda, pada na \((-\infty, 0]\), narašča na \([0, \infty)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = \frac{1}{x^2}\).</p><p>\(D_f = \mathbb{R} \setminus \{0\}\), \(Z_f = (0, \infty)\), soda, narašča na \((-\infty, 0)\), pada na \((0, \infty)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = x^7\).</p><p>\(D_f = Z_f = \mathbb{R}\), liha, narašča povsod.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(f(x) = x^6\).</p><div class="na-nalogi"><p>\(D_f = \mathbb{R}\), \(Z_f = [0, \infty)\), soda, pada na \((-\infty, 0]\), narašča na \([0, \infty)\).</p></div></li>
+              <li><p class="korak">\(f(x) = \frac{1}{x^2}\).</p><div class="na-nalogi"><p>\(D_f = \mathbb{R} \setminus \{0\}\), \(Z_f = (0, \infty)\), soda, narašča na \((-\infty, 0)\), pada na \((0, \infty)\).</p></div></li>
+              <li><p class="korak">\(f(x) = x^7\).</p><div class="na-nalogi"><p>\(D_f = Z_f = \mathbb{R}\), liha, narašča povsod.</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Potenčna enačba in neenačba</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(x^4 = 16\) in neenačbo \(x^4 &lt; 16\).</p></div>
+              <h4>Naloga 2: Potenčna enačba in neenačba</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neznanka je le v potenci \(x^n = a\) ali \(x^n &lt; a\) (po možnosti po preureditvi).</p><ul class="kljucne"><li>„rešite enačbo \(x^5 = -32\)“</li><li>„za katere \(x\) je \(x^3 &gt; 8\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(x^4 = 16\) in neenačbo \(x^4 &lt; 16\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Enačbo preoblikuj na \(x^n = a\).</p><div class="na-nalogi"><p>Že je: \(n = 4\), \(a = 16\).</p></div></li>
               <li><p class="korak">Lihi \(n\): ena rešitev \(\sqrt[n]{a}\). Sodi \(n\): pri \(a &gt; 0\) dve rešitvi \(\pm \sqrt[n]{a}\), pri \(a &lt; 0\) nobene.</p><div class="na-nalogi"><p>\(n\) je sod, \(a &gt; 0\): \(x = \pm 2\).</p></div></li>
               <li><p class="korak">Za neenačbo pomagaj z grafom: kje je graf \(x^n\) pod (ali nad) premico \(y = a\)?</p><div class="na-nalogi"><p>Graf \(x^4\) je pod \(y = 16\) med obema rešitvama: \(x \in (-2, 2)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^3 = -8\).</p><p>\(x = -2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^6 = -1\).</p><p>Ni rešitve (soda potenca ni negativna).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x^3 &gt; 8\).</p><p>\(x^3\) narašča: \(x &gt; 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x^3 = -8\).</p><div class="na-nalogi"><p>\(x = -2\).</p></div></li>
+              <li><p class="korak">\(x^6 = -1\).</p><div class="na-nalogi"><p>Ni rešitve (soda potenca ni negativna).</p></div></li>
+              <li><p class="korak">\(x^3 &gt; 8\).</p><div class="na-nalogi"><p>\(x^3\) narašča: \(x &gt; 2\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -245,34 +251,40 @@
 </figure>
             <p>Za \(f(x) = a(x - c)^{-n} + d\) se navpična asimptota premakne v \(x = c\), vodoravna v \(y = d\). Najprej nariši asimptoti, nato premaknjeni osnovni graf.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Graf premaknjene potenčne funkcije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = \dfrac{1}{(x + 2)^2} - 1\). Zapišite asimptoti, ničli in začetno vrednost.</p></div>
+              <h4>Naloga 3: Graf premaknjene potenčne funkcije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> predpis je osnovna potenčna funkcija s premiki ali raztegi, npr. \((x - 1)^3 + 2\), \(\frac{2}{x + 1}\), \(-x^4 + 1\).</p><ul class="kljucne"><li>„narišite graf“</li><li>„zapišite asimptote“</li><li>„s premiki grafa“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = \dfrac{1}{(x + 2)^2} - 1\). Zapišite asimptoti, ničli in začetno vrednost.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Prepoznaj osnovno funkcijo in premike: \(x - c\) pomeni desno za \(c\), \(+d\) gor za \(d\).</p><div class="na-nalogi"><p>Osnovna \(y = x^{-2}\); \(x + 2\): levo za 2; \(-1\): dol za 1.</p></div></li>
               <li><p class="korak">Pri negativnem eksponentu nariši asimptoti \(x = c\) in \(y = d\).</p><div class="na-nalogi"><p>\(x = -2\), \(y = -1\).</p></div></li>
               <li><p class="korak">Premakni značilne točke osnovnega grafa \((\pm 1, 1)\).</p><div class="na-nalogi"><p>\((-1, 1) \to (-3, 0)\), \((1, 1) \to (-1, 0)\).</p></div></li>
               <li><p class="korak">Izračunaj ničle (\(f(x) = 0\)) in začetno vrednost \(f(0)\) ter nariši.</p><div class="na-nalogi"><p>\((x + 2)^2 = 1\): \(x = -1\), \(x = -3\). \(f(0) = \frac{1}{4} - 1 = -\frac{3}{4}\). Graf je na sliki zgoraj.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = (x - 1)^3 + 2\).</p><p>Graf \(x^3\), premaknjen desno za 1 in gor za 2; središče simetrije \((1, 2)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = -x^4 + 1\).</p><p>\(x^4\) prezrcaljen čez os \(x\), gor za 1; maksimum \((0, 1)\), ničli \(\pm 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = \frac{2}{x - 3}\).</p><p>Hiperbola, raztegnjena s faktorjem 2; asimptoti \(x = 3\), \(y = 0\); gre skozi \((4, 2)\) in \((2, -2)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(f(x) = (x - 1)^3 + 2\).</p><div class="na-nalogi"><p>Graf \(x^3\), premaknjen desno za 1 in gor za 2; središče simetrije \((1, 2)\).</p></div></li>
+              <li><p class="korak">\(f(x) = -x^4 + 1\).</p><div class="na-nalogi"><p>\(x^4\) prezrcaljen čez os \(x\), gor za 1; maksimum \((0, 1)\), ničli \(\pm 1\).</p></div></li>
+              <li><p class="korak">\(f(x) = \frac{2}{x - 3}\).</p><div class="na-nalogi"><p>Hiperbola, raztegnjena s faktorjem 2; asimptoti \(x = 3\), \(y = 0\); gre skozi \((4, 2)\) in \((2, -2)\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Predpis \(y = a x^n\) iz točk</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf funkcije \(f(x) = a x^{-2}\) gre skozi točko \((2, 3)\). Določite \(a\) in izračunajte \(f(-1)\).</p></div>
+              <h4>Naloga 4: Predpis \(y = a x^n\) iz točk</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> znana je oblika \(a x^n\) (ali je treba \(n\) šele uganiti) in ena ali dve točki grafa.</p><ul class="kljucne"><li>„graf gre skozi točko“</li><li>„določite koeficient“</li><li>„katera potenčna funkcija“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf funkcije \(f(x) = a x^{-2}\) gre skozi točko \((2, 3)\). Določite \(a\) in izračunajte \(f(-1)\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Vstavi koordinate točke v predpis.</p><div class="na-nalogi"><p>\(3 = a \cdot 2^{-2} = \frac{a}{4}\).</p></div></li>
               <li><p class="korak">Reši enačbo za neznani koeficient.</p><div class="na-nalogi"><p>\(a = 12\), \(f(x) = \frac{12}{x^2}\).</p></div></li>
               <li><p class="korak">Uporabi predpis za iskano vrednost.</p><div class="na-nalogi"><p>\(f(-1) = \frac{12}{1} = 12\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = a x^3\) gre skozi \((-1, 4)\).</p><p>\(4 = -a\), \(a = -4\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Graf \(f(x) = x^n\) gre skozi \((2, 8)\) in \((-2, -8)\). Kateri je \(n\)?</p><p>\(2^n = 8\), \(n = 3\) (lih, kar potrdi druga točka).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = \frac{a}{x}\) gre skozi \((3, -2)\).</p><p>\(a = -6\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(f(x) = a x^3\) gre skozi \((-1, 4)\).</p><div class="na-nalogi"><p>\(4 = -a\), \(a = -4\).</p></div></li>
+              <li><p class="korak">Graf \(f(x) = x^n\) gre skozi \((2, 8)\) in \((-2, -8)\). Kateri je \(n\)?</p><div class="na-nalogi"><p>\(2^n = 8\), \(n = 3\) (lih, kar potrdi druga točka).</p></div></li>
+              <li><p class="korak">\(f(x) = \frac{a}{x}\) gre skozi \((3, -2)\).</p><div class="na-nalogi"><p>\(a = -6\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -302,20 +314,23 @@
             </div>
             <p><strong>Kako jo prepoznaš:</strong> če \(x\) pomnožiš s \(c\), se \(y\) pomnoži s \(c^n\). Pri premem sorazmerju je stalen količnik \(\frac{y}{x}\), pri obratnem stalen produkt \(xy\). Pri linearni funkciji \(y = kx + n\) z \(n \ne 0\) pa ni nobenega od tega: tam je stalna razlika.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Modeliranje s potenčno odvisnostjo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Moč vetrne elektrarne je sorazmerna s tretjo potenco hitrosti vetra. Pri hitrosti \(5\,\mathrm{m/s}\) je moč \(200\,\mathrm{kW}\). Kolikšna je moč pri \(10\,\mathrm{m/s}\)?</p></div>
+              <h4>Naloga 5: Modeliranje s potenčno odvisnostjo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo z besedami „sorazmerna s kvadratom / tretjo potenco“, „obratno sorazmerna“, ali vprašanje, kolikokrat se količina spremeni.</p><ul class="kljucne"><li>„sorazmerna s kvadratom“</li><li>„obratno sorazmerna“</li><li>„kolikokrat se poveča“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Moč vetrne elektrarne je sorazmerna s tretjo potenco hitrosti vetra. Pri hitrosti \(5\,\mathrm{m/s}\) je moč \(200\,\mathrm{kW}\). Kolikšna je moč pri \(10\,\mathrm{m/s}\)?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Zapiši model \(y = a x^n\) z ustreznim \(n\).</p><div class="na-nalogi"><p>\(P = a v^3\).</p></div></li>
               <li><p class="korak">Iz podatka izračunaj \(a\) ali uporabi razmerje \(\frac{y_2}{y_1} = \left(\frac{x_2}{x_1}\right)^n\).</p><div class="na-nalogi"><p>\(\frac{P_2}{200} = \left(\frac{10}{5}\right)^3 = 8\).</p></div></li>
               <li><p class="korak">Izračunaj in odgovori z enoto.</p><div class="na-nalogi"><p>\(P_2 = 1600\,\mathrm{kW}\): pri dvakrat večji hitrosti je moč osemkrat večja.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Jakost svetlobe je obratno sorazmerna s kvadratom razdalje. Kaj se zgodi, ko se oddaljimo na trikratno razdaljo?</p><p>\(\left(\frac{1}{3}\right)^2 = \frac{1}{9}\): jakost je devetkrat manjša.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolikokrat se poveča prostornina kocke, če rob podvojimo?</p><p>\(2^3 = 8\)-krat.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> 4 delavci opravijo delo v 6 dneh. V koliko dneh ga opravijo 3?</p><p>Obratno sorazmerje: \(t \cdot n = 24\), \(t = 8\) dni.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Jakost svetlobe je obratno sorazmerna s kvadratom razdalje. Kaj se zgodi, ko se oddaljimo na trikratno razdaljo?</p><div class="na-nalogi"><p>\(\left(\frac{1}{3}\right)^2 = \frac{1}{9}\): jakost je devetkrat manjša.</p></div></li>
+              <li><p class="korak">Kolikokrat se poveča prostornina kocke, če rob podvojimo?</p><div class="na-nalogi"><p>\(2^3 = 8\)-krat.</p></div></li>
+              <li><p class="korak">4 delavci opravijo delo v 6 dneh. V koliko dneh ga opravijo 3?</p><div class="na-nalogi"><p>Obratno sorazmerje: \(t \cdot n = 24\), \(t = 8\) dni.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -330,11 +345,11 @@
               <table class="tabela">
                 <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
                 <tbody>
-                  <tr><td>„zapišite lastnosti“, „soda ali liha“ za \(x^n\)</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>\(x^n = a\), \(x^n &lt; a\)</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„narišite graf“ premaknjene potence, asimptote</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„graf gre skozi točko“, \(y = a x^n\)</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„sorazmerna s kvadratom“, „obratno sorazmerna“</td><td><a href="#tip-5">Tip 5</a></td></tr>
+                  <tr><td>„zapišite lastnosti“, „soda ali liha“ za \(x^n\)</td><td><a href="#tip-1">Naloga 1</a></td></tr>
+                  <tr><td>\(x^n = a\), \(x^n &lt; a\)</td><td><a href="#tip-2">Naloga 2</a></td></tr>
+                  <tr><td>„narišite graf“ premaknjene potence, asimptote</td><td><a href="#tip-3">Naloga 3</a></td></tr>
+                  <tr><td>„graf gre skozi točko“, \(y = a x^n\)</td><td><a href="#tip-4">Naloga 4</a></td></tr>
+                  <tr><td>„sorazmerna s kvadratom“, „obratno sorazmerna“</td><td><a href="#tip-5">Naloga 5</a></td></tr>
                 </tbody>
               </table>
             </div>

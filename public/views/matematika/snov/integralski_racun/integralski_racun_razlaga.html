@@ -24,7 +24,7 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.14</span>
           <h1>Integralski račun</h1>
-          <p>Integriranje je obratna operacija odvajanja. Z določenim integralom izračunamo ploščine likov z ukrivljenimi robovi, prostornine vrtenin in skupno spremembo količine, ko poznamo njeno hitrost. Pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Integriranje je obratna operacija odvajanja. Z določenim integralom izračunamo ploščine likov z ukrivljenimi robovi, prostornine vrtenin in skupno spremembo količine, ko poznamo njeno hitrost. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>9</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>13</strong><span>Tipov nalog</span></div>
@@ -115,22 +115,25 @@
 </figure>
             <p><strong>Primitivna funkcija zlepka.</strong> Če je \(f\) podana po delih, poiščemo primitivno funkcijo na vsakem delu posebej in vsak del dobi svojo konstanto (\(C_1\), \(C_2\)). Konstanti določimo iz danega pogoja (npr. \(F(0) = 0\)) in iz zahteve, da je \(F\) v stičišču zvezna (oba dela dasta v stičišču enako vrednost), ker je odvedljiva funkcija vedno zvezna.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Primitivna funkcija skozi dano točko</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poiščite primitivno funkcijo funkcije \(f(x) = 6x^2 - 4x + 3\), katere graf gre skozi točko \(T(1, 5)\).</p></div>
+              <h4>Naloga 1: Primitivna funkcija skozi dano točko</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> iščemo \(F\) z \(F' = f\), pogosto z začetnim pogojem.</p><ul class="kljucne"><li>„primitivna funkcija“</li><li>„graf gre skozi točko“</li><li>„ali je \(F\) primitivna funkcija od \(f\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poiščite primitivno funkcijo funkcije \(f(x) = 6x^2 - 4x + 3\), katere graf gre skozi točko \(T(1, 5)\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Integriraj vsak člen posebej.</p><div class="na-nalogi"><p>\(F(x) = 2x^3 - 2x^2 + 3x + C\).</p></div></li>
               <li><p class="korak">Vstavi koordinati dane točke.</p><div class="na-nalogi"><p>\(2 - 2 + 3 + C = 5\).</p></div></li>
               <li><p class="korak">Izračunaj \(C\) in zapiši \(F\).</p><div class="na-nalogi"><p>\(C = 2\): \(F(x) = 2x^3 - 2x^2 + 3x + 2\).</p></div></li>
               <li><p class="korak">Preveri z odvajanjem.</p><div class="na-nalogi"><p>\(F'(x) = 6x^2 - 4x + 3 = f(x)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Ali je \(F(x) = x\ln x - x\) primitivna funkcija od \(\ln x\)?</p><p>\(F'(x) = \ln x + 1 - 1 = \ln x\): je.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = \cos x\), \(F(0) = 3\)</p><p>\(F(x) = \sin x + 3\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Hitrost \(v(t) = 3t^2\), \(s(0) = 2\). Pot \(s(t)\)?</p><p>\(s(t) = t^3 + 2\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> Dana je funkcija \(f(x) = \begin{cases} \cos x, &amp; x \ge 0 \\ -\cos x, &amp; x &lt; 0 \end{cases}\). Zapišite predpis funkcije \(F\), za katero je \(F^{\prime} = f\) in \(F(0) = 2\).</p><p>Na vsakem delu integriramo posebej: \(F(x) = \sin x + C_1\) za \(x \ge 0\) in \(F(x) = -\sin x + C_2\) za \(x &lt; 0\).</p><p>Iz \(F(0) = 2\): \(\sin 0 + C_1 = 2\), torej \(C_1 = 2\).</p><p>Zveznost v \(x = 0\): \(-\sin 0 + C_2 = 2\), torej \(C_2 = 2\).</p><p>\(F(x) = \begin{cases} \sin x + 2, &amp; x \ge 0 \\ -\sin x + 2, &amp; x &lt; 0 \end{cases}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ali je \(F(x) = x\ln x - x\) primitivna funkcija od \(\ln x\)?</p><div class="na-nalogi"><p>\(F'(x) = \ln x + 1 - 1 = \ln x\): je.</p></div></li>
+              <li><p class="korak">\(f(x) = \cos x\), \(F(0) = 3\)</p><div class="na-nalogi"><p>\(F(x) = \sin x + 3\).</p></div></li>
+              <li><p class="korak">Hitrost \(v(t) = 3t^2\), \(s(0) = 2\). Pot \(s(t)\)?</p><div class="na-nalogi"><p>\(s(t) = t^3 + 2\).</p></div></li>
+              <li><p class="korak">Dana je funkcija \(f(x) = \begin{cases} \cos x, &amp; x \ge 0 \\ -\cos x, &amp; x &lt; 0 \end{cases}\). Zapišite predpis funkcije \(F\), za katero je \(F^{\prime} = f\) in \(F(0) = 2\).</p><div class="na-nalogi"><p>Na vsakem delu integriramo posebej: \(F(x) = \sin x + C_1\) za \(x \ge 0\) in \(F(x) = -\sin x + C_2\) za \(x &lt; 0\).</p><p>Iz \(F(0) = 2\): \(\sin 0 + C_1 = 2\), torej \(C_1 = 2\).</p><p>Zveznost v \(x = 0\): \(-\sin 0 + C_2 = 2\), torej \(C_2 = 2\).</p><p>\(F(x) = \begin{cases} \sin x + 2, &amp; x \ge 0 \\ -\sin x + 2, &amp; x &lt; 0 \end{cases}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -165,25 +168,28 @@
             <p>Tabela je tabela odvodov, prebrana v obratni smeri. Integrala produkta ali kvocienta ne dobimo kot produkt ali kvocient integralov.</p>
             <p><strong>Integrali s kotnimi funkcijami.</strong> Kadar integranda ni v tabeli, ga najprej preoblikujemo s trigonometrijskimi zvezami: \(\sin^2 x = \frac{1 - \cos 2x}{2}\), \(\cos^2 x = \frac{1 + \cos 2x}{2}\), \(1 = \sin^2 x + \cos^2 x\), \(1 + \cos x = 2\cos^2\frac{x}{2}\), \(1 - \cos^2 x = \sin^2 x\). Uporabimo še \(\int \frac{dx}{\sin^2 x} = -\cot x + C\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Integriranje s tabelo in lastnostmi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int \left(3x^2 - \frac{2}{x} + \sqrt{x} + e^x\right)dx\).</p></div>
+              <h4>Naloga 2: Integriranje s tabelo in lastnostmi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> vsota osnovnih funkcij ali izraz, ki ga lahko preoblikujemo v vsoto.</p><ul class="kljucne"><li>„izračunajte nedoločeni integral“</li><li>\(\int\) brez mej</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int \left(3x^2 - \frac{2}{x} + \sqrt{x} + e^x\right)dx\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Integral razdeli na člene, konstante izpostavi.</p><div class="na-nalogi"><p>\(3\int x^2\,dx - 2\int \frac{dx}{x} + \int x^{1/2}\,dx + \int e^x\,dx\).</p></div></li>
               <li><p class="korak">Korene in ulomke s potencami zapiši kot potence (produkte najprej zmnoži).</p><div class="na-nalogi"><p>\(\sqrt{x} = x^{1/2}\).</p></div></li>
               <li><p class="korak">Uporabi tabelo.</p><div class="na-nalogi"><p>\(x^3 - 2\ln|x| + \frac{2}{3}x^{3/2} + e^x\).</p></div></li>
               <li><p class="korak">Dodaj konstanto.</p><div class="na-nalogi"><p>\(x^3 - 2\ln|x| + \frac{2}{3}x\sqrt{x} + e^x + C\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\int (x + 1)^2\,dx\)</p><p>\(\int (x^2 + 2x + 1)\,dx = \frac{x^3}{3} + x^2 + x + C\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\int \frac{x^2 - 1}{x}\,dx\)</p><p>\(\frac{x^2}{2} - \ln|x| + C\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\int (2\sin x - 3\cos x)\,dx\)</p><p>\(-2\cos x - 3\sin x + C\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> \(\int \frac{dx}{x^3}\)</p><p>\(-\frac{1}{2x^2} + C\).</p></div>
-              <div class="primer"><p><strong>Primer 5:</strong> \(\int \sin^2 x\,dx\)</p><p>\(\int \frac{1 - \cos 2x}{2}\,dx = \frac{x}{2} - \frac{\sin 2x}{4} + C\).</p></div>
-              <div class="primer"><p><strong>Primer 6:</strong> \(\int \frac{dx}{\sin^2 x \cos^2 x}\)</p><p>V števec zapišemo \(1 = \sin^2 x + \cos^2 x\) in ulomek razdelimo: \(\frac{1}{\cos^2 x} + \frac{1}{\sin^2 x}\).</p><p>\(\int\left(\frac{1}{\cos^2 x} + \frac{1}{\sin^2 x}\right)dx = \tan x - \cot x + C\).</p></div>
-              <div class="primer"><p><strong>Primer 7:</strong> (višja raven) \(\int \frac{1 - \cos x}{\sin^2 x}\,dx\)</p><p>\(\sin^2 x = 1 - \cos^2 x = (1 - \cos x)(1 + \cos x)\), zato je integrand \(\frac{1}{1 + \cos x} = \frac{1}{2\cos^2\frac{x}{2}}\).</p><p>Ker je \(\left(\tan\frac{x}{2}\right)^{\prime} = \frac{1}{2\cos^2\frac{x}{2}}\), je integral \(\tan\frac{x}{2} + C\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\int (x + 1)^2\,dx\)</p><div class="na-nalogi"><p>\(\int (x^2 + 2x + 1)\,dx = \frac{x^3}{3} + x^2 + x + C\).</p></div></li>
+              <li><p class="korak">\(\int \frac{x^2 - 1}{x}\,dx\)</p><div class="na-nalogi"><p>\(\frac{x^2}{2} - \ln|x| + C\).</p></div></li>
+              <li><p class="korak">\(\int (2\sin x - 3\cos x)\,dx\)</p><div class="na-nalogi"><p>\(-2\cos x - 3\sin x + C\).</p></div></li>
+              <li><p class="korak">\(\int \frac{dx}{x^3}\)</p><div class="na-nalogi"><p>\(-\frac{1}{2x^2} + C\).</p></div></li>
+              <li><p class="korak">\(\int \sin^2 x\,dx\)</p><div class="na-nalogi"><p>\(\int \frac{1 - \cos 2x}{2}\,dx = \frac{x}{2} - \frac{\sin 2x}{4} + C\).</p></div></li>
+              <li><p class="korak">\(\int \frac{dx}{\sin^2 x \cos^2 x}\)</p><div class="na-nalogi"><p>V števec zapišemo \(1 = \sin^2 x + \cos^2 x\) in ulomek razdelimo: \(\frac{1}{\cos^2 x} + \frac{1}{\sin^2 x}\).</p><p>\(\int\left(\frac{1}{\cos^2 x} + \frac{1}{\sin^2 x}\right)dx = \tan x - \cot x + C\).</p></div></li>
+              <li><p class="korak">(višja raven) \(\int \frac{1 - \cos x}{\sin^2 x}\,dx\)</p><div class="na-nalogi"><p>\(\sin^2 x = 1 - \cos^2 x = (1 - \cos x)(1 + \cos x)\), zato je integrand \(\frac{1}{1 + \cos x} = \frac{1}{2\cos^2\frac{x}{2}}\).</p><p>Ker je \(\left(\tan\frac{x}{2}\right)^{\prime} = \frac{1}{2\cos^2\frac{x}{2}}\), je integral \(\tan\frac{x}{2} + C\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -202,22 +208,25 @@
             <p>\[\int f(g(x))\,g'(x)\,dx = \int f(t)\,dt.\]</p>
             <p>To je verižno pravilo za odvajanje, prebrano v obratni smeri. Na koncu \(t\) vrnemo v \(x\). Pri določenem integralu lahko namesto tega preračunamo meje.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Integracija z uvedbo nove spremenljivke <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int x(x^2 + 1)^4\,dx\).</p></div>
+              <h4>Naloga 3: Integracija z uvedbo nove spremenljivke <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v integralu je notranja funkcija in (do konstante) njen odvod.</p><ul class="kljucne"><li>\(\int g'(x) f(g(x))\,dx\)</li><li>„z ustrezno substitucijo“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int x(x^2 + 1)^4\,dx\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izberi \(t\) kot notranjo funkcijo, katere odvod je v integralu.</p><div class="na-nalogi"><p>\(t = x^2 + 1\).</p></div></li>
               <li><p class="korak">Izračunaj \(dt\) in izrazi \(dx\) ali del integranda.</p><div class="na-nalogi"><p>\(dt = 2x\,dx\), \(x\,dx = \frac{dt}{2}\).</p></div></li>
               <li><p class="korak">Integriraj po \(t\).</p><div class="na-nalogi"><p>\(\int t^4\frac{dt}{2} = \frac{t^5}{10} + C\).</p></div></li>
               <li><p class="korak">Vrni se k \(x\).</p><div class="na-nalogi"><p>\(\frac{(x^2 + 1)^5}{10} + C\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\int \cos x\, e^{\sin x}\,dx\)</p><p>\(t = \sin x\): \(e^{\sin x} + C\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\int \frac{2x}{x^2 + 5}\,dx\)</p><p>\(\ln(x^2 + 5) + C\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\int \tan x\,dx\)</p><p>\(t = \cos x\): \(-\ln|\cos x| + C\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> \(\int \frac{\ln x}{x}\,dx\)</p><p>\(t = \ln x\): \(\frac{(\ln x)^2}{2} + C\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\int \cos x\, e^{\sin x}\,dx\)</p><div class="na-nalogi"><p>\(t = \sin x\): \(e^{\sin x} + C\).</p></div></li>
+              <li><p class="korak">\(\int \frac{2x}{x^2 + 5}\,dx\)</p><div class="na-nalogi"><p>\(\ln(x^2 + 5) + C\).</p></div></li>
+              <li><p class="korak">\(\int \tan x\,dx\)</p><div class="na-nalogi"><p>\(t = \cos x\): \(-\ln|\cos x| + C\).</p></div></li>
+              <li><p class="korak">\(\int \frac{\ln x}{x}\,dx\)</p><div class="na-nalogi"><p>\(t = \ln x\): \(\frac{(\ln x)^2}{2} + C\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -236,22 +245,25 @@
             <p>\[\int u\,dv = uv - \int v\,du.\]</p>
             <p>Za \(u\) izberemo tisti del, ki se z odvajanjem poenostavi (polinom, \(\ln x\)), za \(dv\) del, ki ga znamo integrirati (\(e^x\), \(\sin x\), \(\cos x\)). Pri \(\ln x\) vzamemo \(u = \ln x\), \(dv = dx\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Integracija po delih <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int x e^x\,dx\).</p></div>
+              <h4>Naloga 4: Integracija po delih <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> produkt polinoma in \(e^x\), \(\sin x\), \(\cos x\), ali integral z \(\ln x\).</p><ul class="kljucne"><li>„per partes“</li><li>\(\int x\cos x\,dx\), \(\int \ln x\,dx\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int x e^x\,dx\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izberi \(u\) in \(dv\).</p><div class="na-nalogi"><p>\(u = x\), \(dv = e^x\,dx\).</p></div></li>
               <li><p class="korak">Izračunaj \(du\) in \(v\).</p><div class="na-nalogi"><p>\(du = dx\), \(v = e^x\).</p></div></li>
               <li><p class="korak">Vstavi v \(uv - \int v\,du\).</p><div class="na-nalogi"><p>\(xe^x - \int e^x\,dx\).</p></div></li>
               <li><p class="korak">Izračunaj preostali integral in uredi.</p><div class="na-nalogi"><p>\(xe^x - e^x + C = (x - 1)e^x + C\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\int x\cos x\,dx\)</p><p>\(x\sin x + \cos x + C\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\int \ln x\,dx\)</p><p>\(x\ln x - x + C\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\int x^2 e^x\,dx\)</p><p>Dvakrat po delih: \((x^2 - 2x + 2)e^x + C\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> \(\int x\ln x\,dx\)</p><p>\(\frac{x^2}{2}\ln x - \frac{x^2}{4} + C\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\int x\cos x\,dx\)</p><div class="na-nalogi"><p>\(x\sin x + \cos x + C\).</p></div></li>
+              <li><p class="korak">\(\int \ln x\,dx\)</p><div class="na-nalogi"><p>\(x\ln x - x + C\).</p></div></li>
+              <li><p class="korak">\(\int x^2 e^x\,dx\)</p><div class="na-nalogi"><p>Dvakrat po delih: \((x^2 - 2x + 2)e^x + C\).</p></div></li>
+              <li><p class="korak">\(\int x\ln x\,dx\)</p><div class="na-nalogi"><p>\(\frac{x^2}{2}\ln x - \frac{x^2}{4} + C\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -273,21 +285,24 @@
               <li>Integriramo: \(\int \frac{A}{x - a}\,dx = A\ln|x - a| + C\). Nerazcepni imenovalec \(x^2 + a^2\) da \(\arctan\).</li>
             </ol>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Integracija racionalne funkcije <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int \frac{x + 5}{x^2 + x - 2}\,dx\).</p></div>
+              <h4>Naloga 5: Integracija racionalne funkcije <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> integrand je ulomek dveh polinomov.</p><ul class="kljucne"><li>„parcialni ulomki“</li><li>\(\int \frac{p(x)}{q(x)}\,dx\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int \frac{x + 5}{x^2 + x - 2}\,dx\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Preveri stopnji in razcepi imenovalec.</p><div class="na-nalogi"><p>Stopnja števca je manjša. \(x^2 + x - 2 = (x + 2)(x - 1)\).</p></div></li>
               <li><p class="korak">Zapiši nastavek s parcialnimi ulomki.</p><div class="na-nalogi"><p>\(\frac{x + 5}{(x + 2)(x - 1)} = \frac{A}{x + 2} + \frac{B}{x - 1}\), \(x + 5 = A(x - 1) + B(x + 2)\).</p></div></li>
               <li><p class="korak">Določi konstante (vstavi ničle imenovalca).</p><div class="na-nalogi"><p>\(x = 1\): \(6 = 3B\), \(B = 2\); \(x = -2\): \(3 = -3A\), \(A = -1\).</p></div></li>
               <li><p class="korak">Integriraj.</p><div class="na-nalogi"><p>\(-\ln|x + 2| + 2\ln|x - 1| + C\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\int \frac{dx}{x^2 - 1}\)</p><p>\(\frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right| + C\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\int \frac{x^2}{x + 1}\,dx\)</p><p>Deljenje: \(x - 1 + \frac{1}{x + 1}\), integral \(\frac{x^2}{2} - x + \ln|x + 1| + C\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\int \frac{dx}{x^2 + 4}\)</p><p>\(\frac{1}{2}\arctan\frac{x}{2} + C\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\int \frac{dx}{x^2 - 1}\)</p><div class="na-nalogi"><p>\(\frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right| + C\).</p></div></li>
+              <li><p class="korak">\(\int \frac{x^2}{x + 1}\,dx\)</p><div class="na-nalogi"><p>Deljenje: \(x - 1 + \frac{1}{x + 1}\), integral \(\frac{x^2}{2} - x + \ln|x + 1| + C\).</p></div></li>
+              <li><p class="korak">\(\int \frac{dx}{x^2 + 4}\)</p><div class="na-nalogi"><p>\(\frac{1}{2}\arctan\frac{x}{2} + C\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -342,21 +357,24 @@
 <figcaption>Kjer je graf pod osjo \(x\), integral šteje ploščino negativno: \(\int_0^{2\pi} \sin x\,dx = 2 - 2 = 0\), ploščina pa je 4.</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Določeni integral iz geometrijskega pomena</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Brez računanja primitivne funkcije izračunajte \(\displaystyle\int_{-2}^{2} \sqrt{4 - x^2}\,dx\).</p></div>
+              <h4>Naloga 6: Določeni integral iz geometrijskega pomena</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> graf integranda je znan lik (premica, krožnica) ali je dan narisan.</p><ul class="kljucne"><li>„s pomočjo geometrijskega pomena“</li><li>„iz grafa izračunajte integral“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Brez računanja primitivne funkcije izračunajte \(\displaystyle\int_{-2}^{2} \sqrt{4 - x^2}\,dx\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Nariši graf integranda na intervalu.</p><div class="na-nalogi"><p>\(y = \sqrt{4 - x^2}\) je zgornja polovica krožnice s polmerom 2.</p></div></li>
               <li><p class="korak">Prepoznaj like med grafom in osjo \(x\).</p><div class="na-nalogi"><p>Polkrog s polmerom 2.</p></div></li>
               <li><p class="korak">Izračunaj ploščine.</p><div class="na-nalogi"><p>\(\frac{1}{2}\pi \cdot 2^2 = 2\pi\).</p></div></li>
               <li><p class="korak">Upoštevaj predznak (deli pod osjo štejejo negativno).</p><div class="na-nalogi"><p>Lik je nad osjo: \(\int_{-2}^{2}\sqrt{4 - x^2}\,dx = 2\pi\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\int_0^4 (x - 1)\,dx\)</p><p>Trikotnika: \(-\frac{1}{2} + \frac{9}{2} = 4\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\int_{-\pi}^{\pi} \sin x\,dx\)</p><p>0 (liha funkcija, ploskvi se izničita).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\int_0^3 2\,dx\)</p><p>Pravokotnik: 6.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\int_0^4 (x - 1)\,dx\)</p><div class="na-nalogi"><p>Trikotnika: \(-\frac{1}{2} + \frac{9}{2} = 4\).</p></div></li>
+              <li><p class="korak">\(\int_{-\pi}^{\pi} \sin x\,dx\)</p><div class="na-nalogi"><p>0 (liha funkcija, ploskvi se izničita).</p></div></li>
+              <li><p class="korak">\(\int_0^3 2\,dx\)</p><div class="na-nalogi"><p>Pravokotnik: 6.</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -380,23 +398,26 @@
             <p><strong>Premik mej.</strong> Pri \(\int_a^b f(x - c)\,dx\) uvedemo \(t = x - c\) (\(dt = dx\)) in premaknemo meje: \(\int_a^b f(x - c)\,dx = \int_{a - c}^{b - c} f(t)\,dt\). Graf se le premakne za \(c\) v desno, ploščina se ne spremeni.</p>
             <p><strong>Periodična funkcija.</strong> Če ima \(g\) periodo \(T\), je integral čez vsak interval dolžine \(T\) enak, ne glede na začetek: \(\int_a^{a + T} g = \int_0^T g\). Na intervalu dolžine \(kT\) je zato integral \(k\int_0^T g\). Periodična funkcija je soda, če je njen graf na eni periodi, postavljeni simetrično okoli 0, simetričen glede na os \(y\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Računanje z lastnostmi določenega integrala</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Znano je \(\int_0^3 f(x)\,dx = 5\), \(\int_0^1 f(x)\,dx = 2\) in \(\int_0^3 g(x)\,dx = -1\). Izračunajte \(\int_1^3 f(x)\,dx\), \(\int_0^3 (2f(x) - 3g(x))\,dx\) in \(\int_3^0 f(x)\,dx\).</p></div>
+              <h4>Naloga 7: Računanje z lastnostmi določenega integrala</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dane so vrednosti integralov, predpis funkcije pa ne.</p><ul class="kljucne"><li>„znano je, da je \(\int\)“</li><li>„izračunajte brez predpisa“</li><li>soda, liha funkcija na simetričnem intervalu</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Znano je \(\int_0^3 f(x)\,dx = 5\), \(\int_0^1 f(x)\,dx = 2\) in \(\int_0^3 g(x)\,dx = -1\). Izračunajte \(\int_1^3 f(x)\,dx\), \(\int_0^3 (2f(x) - 3g(x))\,dx\) in \(\int_3^0 f(x)\,dx\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Z aditivnostjo razdeli interval.</p><div class="na-nalogi"><p>\(\int_1^3 f = \int_0^3 f - \int_0^1 f = 5 - 2 = 3\).</p></div></li>
               <li><p class="korak">Z linearnostjo razbij vsoto.</p><div class="na-nalogi"><p>\(2 \cdot 5 - 3 \cdot (-1) = 13\).</p></div></li>
               <li><p class="korak">Zamenjava mej spremeni predznak.</p><div class="na-nalogi"><p>\(\int_3^0 f = -5\).</p></div></li>
               <li><p class="korak">Zapiši rezultate.</p><div class="na-nalogi"><p>3, 13 in \(-5\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\int_{-2}^{2} x^3\,dx\)</p><p>0, ker je liha.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\int_{-1}^{1} x^2\,dx\)</p><p>\(2\int_0^1 x^2\,dx = \frac{2}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\int_2^2 e^x\,dx\)</p><p>0.</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> Znano je \(\int_0^3 f(x)\,dx = 5\). Izračunajte \(\int_1^4 f(x - 1)\,dx\).</p><p>\(t = x - 1\): meji \(1 \to 0\), \(4 \to 3\).</p><p>\(\int_1^4 f(x - 1)\,dx = \int_0^3 f(t)\,dt = 5\).</p></div>
-              <div class="primer"><p><strong>Primer 5:</strong> (višja raven) Funkcija \(g\) ima periodo \(4\) in \(\int_0^4 g(x)\,dx = 3\). Izračunajte \(\int_{-100}^{100} g(x)\,dx\).</p><p>Interval \([-100, 100]\) je dolg \(200 = 50 \cdot 4\), torej obsega 50 celih period.</p><p>\(\int_{-100}^{100} g(x)\,dx = 50 \cdot 3 = 150\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\int_{-2}^{2} x^3\,dx\)</p><div class="na-nalogi"><p>0, ker je liha.</p></div></li>
+              <li><p class="korak">\(\int_{-1}^{1} x^2\,dx\)</p><div class="na-nalogi"><p>\(2\int_0^1 x^2\,dx = \frac{2}{3}\).</p></div></li>
+              <li><p class="korak">\(\int_2^2 e^x\,dx\)</p><div class="na-nalogi"><p>0.</p></div></li>
+              <li><p class="korak">Znano je \(\int_0^3 f(x)\,dx = 5\). Izračunajte \(\int_1^4 f(x - 1)\,dx\).</p><div class="na-nalogi"><p>\(t = x - 1\): meji \(1 \to 0\), \(4 \to 3\).</p><p>\(\int_1^4 f(x - 1)\,dx = \int_0^3 f(t)\,dt = 5\).</p></div></li>
+              <li><p class="korak">(višja raven) Funkcija \(g\) ima periodo \(4\) in \(\int_0^4 g(x)\,dx = 3\). Izračunajte \(\int_{-100}^{100} g(x)\,dx\).</p><div class="na-nalogi"><p>Interval \([-100, 100]\) je dolg \(200 = 50 \cdot 4\), torej obsega 50 celih period.</p><p>\(\int_{-100}^{100} g(x)\,dx = 50 \cdot 3 = 150\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -415,22 +436,25 @@
             <p>\[\int_a^b f(x)\,dx = F(x)\Big|_a^b = F(b) - F(a).\]</p>
             <p>Konstanta \(C\) se pri tem odšteje, zato je ne pišemo. Določeni integral je število, nedoločeni pa družina funkcij.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Izračun določenega integrala</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int_1^2 (3x^2 - 2x)\,dx\).</p></div>
+              <h4>Naloga 8: Izračun določenega integrala</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> integral z mejami.</p><ul class="kljucne"><li>„izračunajte določeni integral“</li><li>\(\int_a^b\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\displaystyle\int_1^2 (3x^2 - 2x)\,dx\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Poišči primitivno funkcijo.</p><div class="na-nalogi"><p>\(F(x) = x^3 - x^2\).</p></div></li>
               <li><p class="korak">Izračunaj \(F(b)\).</p><div class="na-nalogi"><p>\(F(2) = 8 - 4 = 4\).</p></div></li>
               <li><p class="korak">Izračunaj \(F(a)\).</p><div class="na-nalogi"><p>\(F(1) = 1 - 1 = 0\).</p></div></li>
               <li><p class="korak">Odštej.</p><div class="na-nalogi"><p>\(4 - 0 = 4\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\int_0^{\pi} \sin x\,dx\)</p><p>\(-\cos\pi + \cos 0 = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\int_1^e \frac{dx}{x}\)</p><p>\(\ln e - \ln 1 = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\int_0^1 e^{2x}\,dx\)</p><p>\(\frac{e^2 - 1}{2}\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> \(\int_0^4 \sqrt{x}\,dx\)</p><p>\(\frac{2}{3} \cdot 8 = \frac{16}{3}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\int_0^{\pi} \sin x\,dx\)</p><div class="na-nalogi"><p>\(-\cos\pi + \cos 0 = 2\).</p></div></li>
+              <li><p class="korak">\(\int_1^e \frac{dx}{x}\)</p><div class="na-nalogi"><p>\(\ln e - \ln 1 = 1\).</p></div></li>
+              <li><p class="korak">\(\int_0^1 e^{2x}\,dx\)</p><div class="na-nalogi"><p>\(\frac{e^2 - 1}{2}\).</p></div></li>
+              <li><p class="korak">\(\int_0^4 \sqrt{x}\,dx\)</p><div class="na-nalogi"><p>\(\frac{2}{3} \cdot 8 = \frac{16}{3}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -502,75 +526,90 @@
             <p>\[ \int_a^b f(x)\,\mathrm{d}x \approx \frac{h}{2}\big(f(x_0) + 2f(x_1) + 2f(x_2) + \ldots + 2f(x_{n-1}) + f(x_n)\big). \]</p>
             <p>Krajišči štejemo enkrat, notranje točke dvakrat, ker pripadajo dvema sosednjima trapezoma. Večji \(n\) da boljši približek. Pri konveksni funkciji je ocena prevelika, pri konkavni premajhna.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Ploščina lika med grafom in osjo x</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte ploščino lika, ki ga graf \(f(x) = x^2 - 2x\) oklepa z osjo \(x\) na intervalu \([0, 3]\).</p></div>
+              <h4>Naloga 9: Ploščina lika med grafom in osjo x</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „ploščina lika med grafom in abscisno osjo“.</p><ul class="kljucne"><li>„ploščina lika“</li><li>„graf oklepa z osjo x“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte ploščino lika, ki ga graf \(f(x) = x^2 - 2x\) oklepa z osjo \(x\) na intervalu \([0, 3]\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Poišči ničle na intervalu.</p><div class="na-nalogi"><p>\(x(x - 2) = 0\): \(0\) in \(2\).</p></div></li>
               <li><p class="korak">Razdeli interval in ugotovi, kje je graf pod osjo.</p><div class="na-nalogi"><p>Na \((0, 2)\) pod osjo, na \((2, 3)\) nad osjo.</p></div></li>
               <li><p class="korak">Izračunaj integrala po delih.</p><div class="na-nalogi"><p>\(F(x) = \frac{x^3}{3} - x^2\): \(\int_0^2 f = -\frac{4}{3}\), \(\int_2^3 f = 0 - \left(-\frac{4}{3}\right) = \frac{4}{3}\).</p></div></li>
               <li><p class="korak">Seštej absolutne vrednosti.</p><div class="na-nalogi"><p>\(S = \frac{4}{3} + \frac{4}{3} = \frac{8}{3}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y = 4 - x^2\) in os \(x\)</p><p>\(\int_{-2}^{2}(4 - x^2)\,dx = \frac{32}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(y = \sin x\) na \([0, 2\pi]\)</p><p>\(2 + 2 = 4\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(y = \frac{1}{x}\) na \([1, e^2]\)</p><p>\(\ln e^2 = 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y = 4 - x^2\) in os \(x\)</p><div class="na-nalogi"><p>\(\int_{-2}^{2}(4 - x^2)\,dx = \frac{32}{3}\).</p></div></li>
+              <li><p class="korak">\(y = \sin x\) na \([0, 2\pi]\)</p><div class="na-nalogi"><p>\(2 + 2 = 4\).</p></div></li>
+              <li><p class="korak">\(y = \frac{1}{x}\) na \([1, e^2]\)</p><div class="na-nalogi"><p>\(\ln e^2 = 2\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Ploščina lika med krivuljama</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte ploščino lika med parabolo \(y = x^2\) in premico \(y = x + 2\).</p></div>
+              <h4>Naloga 10: Ploščina lika med krivuljama</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> lik omejujeta dva grafa.</p><ul class="kljucne"><li>„ploščina lika, ki ga omejujeta“</li><li>„med krivuljama“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte ploščino lika med parabolo \(y = x^2\) in premico \(y = x + 2\).</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izračunaj presečišči (meji).</p><div class="na-nalogi"><p>\(x^2 = x + 2\): \(x = -1\), \(x = 2\).</p></div></li>
               <li><p class="korak">Ugotovi, katera krivulja je zgoraj.</p><div class="na-nalogi"><p>Pri \(x = 0\): premica 2, parabola 0, zgoraj je premica.</p></div></li>
               <li><p class="korak">Zapiši integral razlike.</p><div class="na-nalogi"><p>\(S = \int_{-1}^{2}(x + 2 - x^2)\,dx\).</p></div></li>
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(\left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_{-1}^{2} = \frac{10}{3} + \frac{7}{6} = \frac{9}{2}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y = \sqrt{x}\) in \(y = x^2\)</p><p>\(\int_0^1(\sqrt{x} - x^2)\,dx = \frac{1}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(y = 6 - x^2\) in \(y = 2\)</p><p>\(\int_{-2}^{2}(4 - x^2)\,dx = \frac{32}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(y = x\) in \(y = x^3\) (oba dela)</p><p>\(2\int_0^1(x - x^3)\,dx = \frac{1}{2}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y = \sqrt{x}\) in \(y = x^2\)</p><div class="na-nalogi"><p>\(\int_0^1(\sqrt{x} - x^2)\,dx = \frac{1}{3}\).</p></div></li>
+              <li><p class="korak">\(y = 6 - x^2\) in \(y = 2\)</p><div class="na-nalogi"><p>\(\int_{-2}^{2}(4 - x^2)\,dx = \frac{32}{3}\).</p></div></li>
+              <li><p class="korak">\(y = x\) in \(y = x^3\) (oba dela)</p><div class="na-nalogi"><p>\(2\int_0^1(x - x^3)\,dx = \frac{1}{2}\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Prostornina vrtenine <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Lik med grafom \(f(x) = \sqrt{x}\), osjo \(x\) in premico \(x = 4\) zavrtimo okoli osi \(x\). Izračunajte prostornino nastale vrtenine.</p></div>
+              <h4>Naloga 11: Prostornina vrtenine <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> lik se vrti okoli osi.</p><ul class="kljucne"><li>„zavrtimo okoli osi x“</li><li>„prostornina vrtenine“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Lik med grafom \(f(x) = \sqrt{x}\), osjo \(x\) in premico \(x = 4\) zavrtimo okoli osi \(x\). Izračunajte prostornino nastale vrtenine.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Določi meji.</p><div class="na-nalogi"><p>\(a = 0\), \(b = 4\).</p></div></li>
               <li><p class="korak">Kvadriraj funkcijo.</p><div class="na-nalogi"><p>\(f(x)^2 = x\).</p></div></li>
               <li><p class="korak">Integriraj.</p><div class="na-nalogi"><p>\(\int_0^4 x\,dx = 8\).</p></div></li>
               <li><p class="korak">Pomnoži s \(\pi\).</p><div class="na-nalogi"><p>\(V = 8\pi\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Krogla: \(f(x) = \sqrt{r^2 - x^2}\) na \([-r, r]\)</p><p>\(\pi\int_{-r}^{r}(r^2 - x^2)\,dx = \frac{4}{3}\pi r^3\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(y = x^2\) na \([0, 1]\)</p><p>\(\pi\int_0^1 x^4\,dx = \frac{\pi}{5}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Stožec: \(y = \frac{r}{h}x\) na \([0, h]\)</p><p>\(\frac{\pi r^2 h}{3}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Krogla: \(f(x) = \sqrt{r^2 - x^2}\) na \([-r, r]\)</p><div class="na-nalogi"><p>\(\pi\int_{-r}^{r}(r^2 - x^2)\,dx = \frac{4}{3}\pi r^3\).</p></div></li>
+              <li><p class="korak">\(y = x^2\) na \([0, 1]\)</p><div class="na-nalogi"><p>\(\pi\int_0^1 x^4\,dx = \frac{\pi}{5}\).</p></div></li>
+              <li><p class="korak">Stožec: \(y = \frac{r}{h}x\) na \([0, h]\)</p><div class="na-nalogi"><p>\(\frac{\pi r^2 h}{3}\).</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Realni problem z določenim integralom</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hitrost telesa je \(v(t) = 6 - 2t\) (v m/s). Kolikšno pot opravi v prvih treh sekundah?</p></div>
+              <h4>Naloga 12: Realni problem z določenim integralom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je hitrost spreminjanja, iščemo skupno spremembo ali povprečje.</p><ul class="kljucne"><li>„hitrost je \(v(t)\), kolikšna pot“</li><li>„pretok“</li><li>„povprečna vrednost“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hitrost telesa je \(v(t) = 6 - 2t\) (v m/s). Kolikšno pot opravi v prvih treh sekundah?</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Prepoznaj, katero količino integriramo.</p><div class="na-nalogi"><p>Pot je integral hitrosti.</p></div></li>
               <li><p class="korak">Določi meji.</p><div class="na-nalogi"><p>\(t \in [0, 3]\) (hitrost je tu nenegativna).</p></div></li>
               <li><p class="korak">Izračunaj integral.</p><div class="na-nalogi"><p>\(\int_0^3(6 - 2t)\,dt = [6t - t^2]_0^3 = 9\).</p></div></li>
               <li><p class="korak">Odgovori z enoto.</p><div class="na-nalogi"><p>9 m.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Pretok \(q(t) = 2t + 1\) L/min. Koliko vode priteče v 5 minutah?</p><p>\(\int_0^5(2t + 1)\,dt = 30\) L.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Povprečna temperatura \(T(t) = 10 + 6\sin\frac{\pi t}{12}\) na \([0, 12]\)</p><p>\(\frac{1}{12}\int_0^{12} T\,dt = 10 + \frac{12}{\pi} \approx 13{,}8\) °C.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pretok \(q(t) = 2t + 1\) L/min. Koliko vode priteče v 5 minutah?</p><div class="na-nalogi"><p>\(\int_0^5(2t + 1)\,dt = 30\) L.</p></div></li>
+              <li><p class="korak">Povprečna temperatura \(T(t) = 10 + 6\sin\frac{\pi t}{12}\) na \([0, 12]\)</p><div class="na-nalogi"><p>\(\frac{1}{12}\int_0^{12} T\,dt = 10 + \frac{12}{\pi} \approx 13{,}8\) °C.</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-13">
-              <h4>Tip 13: Trapezna metoda</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>S trapezno metodo pri \(n = 4\) ocenite \(\int_0^2 x^2\,\mathrm{d}x\) in rezultat primerjajte s točno vrednostjo.</p></div>
+              <h4>Naloga 13: Trapezna metoda</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> naloga zahteva približek integrala z danim številom delov ali so podatki podani v tabeli.</p><ul class="kljucne"><li>„s trapezno metodo“</li><li>„razdelite interval na \(n\) delov“</li><li>tabela meritev in „ocenite ploščino / pot“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>S trapezno metodo pri \(n = 4\) ocenite \(\int_0^2 x^2\,\mathrm{d}x\) in rezultat primerjajte s točno vrednostjo.</p></div>
               <h5>Univerzalni postopek</h5><ol class="postopek">
               <li><p class="korak">Izračunaj širino \(h = \frac{b - a}{n}\) in delilne točke.</p><div class="na-nalogi"><p>\(h = \frac{2}{4} = 0{,}5\): \(x = 0;\ 0{,}5;\ 1;\ 1{,}5;\ 2\).</p></div></li>
               <li><p class="korak">Izračunaj vrednosti funkcije v delilnih točkah.</p><div class="na-nalogi"><p>\(0;\ 0{,}25;\ 1;\ 2{,}25;\ 4\).</p></div></li>
               <li><p class="korak">Vstavi v formulo (krajišči enkrat, notranje točke dvakrat).</p><div class="na-nalogi"><p>\(\frac{0{,}5}{2}(0 + 2\cdot 0{,}25 + 2\cdot 1 + 2\cdot 2{,}25 + 4) = 0{,}25\cdot 11 = 2{,}75\). Točno: \(\frac{8}{3} \approx 2{,}67\); ocena je prevelika, ker je \(x^2\) konveksna.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Avto ima ob \(t = 0, 10, 20\) s hitrost \(0, 12, 20\ \mathrm{m/s}\). Ocenite prevoženo pot.</p><p>\(h = 10\): \(5(0 + 24 + 20) = 220\ \mathrm{m}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Delo pri raztegu vzmeti s \(k = 200\ \mathrm{N/m}\) za 0,1 m.</p><p>\(A = \int_0^{0{,}1} 200x\,\mathrm{d}x = 100\cdot 0{,}01 = 1\ \mathrm{J}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(v(t) = 3t^2\ \mathrm{m/s}\). Pot v prvih 2 s.</p><p>\(\int_0^2 3t^2\,\mathrm{d}t = 8\ \mathrm{m}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Avto ima ob \(t = 0, 10, 20\) s hitrost \(0, 12, 20\ \mathrm{m/s}\). Ocenite prevoženo pot.</p><div class="na-nalogi"><p>\(h = 10\): \(5(0 + 24 + 20) = 220\ \mathrm{m}\).</p></div></li>
+              <li><p class="korak">Delo pri raztegu vzmeti s \(k = 200\ \mathrm{N/m}\) za 0,1 m.</p><div class="na-nalogi"><p>\(A = \int_0^{0{,}1} 200x\,\mathrm{d}x = 100\cdot 0{,}01 = 1\ \mathrm{J}\).</p></div></li>
+              <li><p class="korak">\(v(t) = 3t^2\ \mathrm{m/s}\). Pot v prvih 2 s.</p><div class="na-nalogi"><p>\(\int_0^2 3t^2\,\mathrm{d}t = 8\ \mathrm{m}\).</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -585,19 +624,19 @@
               <table class="tabela">
                 <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
                 <tbody>
-                  <tr><td>„primitivna funkcija“, „graf gre skozi točko“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„nedoločeni integral“ vsote osnovnih funkcij</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>notranja funkcija in njen odvod v integralu</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>\(\int x e^x\,dx\), \(\int \ln x\,dx\)</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>ulomek polinomov, „parcialni ulomki“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„iz grafa“, polkrog, trikotnik</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„znano je, da je \(\int\)“, soda in liha funkcija</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>\(\int_a^b\) z znano primitivno funkcijo</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„ploščina lika med grafom in osjo“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„ploščina lika med krivuljama“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„zavrtimo okoli osi“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>hitrost, pretok, povprečna vrednost</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                  <tr><td>„s trapezno metodo“, tabela meritev, „ocenite“</td><td><a href="#tip-13">Tip 13</a></td></tr>
+                  <tr><td>„primitivna funkcija“, „graf gre skozi točko“</td><td><a href="#tip-1">Naloga 1</a></td></tr>
+                  <tr><td>„nedoločeni integral“ vsote osnovnih funkcij</td><td><a href="#tip-2">Naloga 2</a></td></tr>
+                  <tr><td>notranja funkcija in njen odvod v integralu</td><td><a href="#tip-3">Naloga 3</a></td></tr>
+                  <tr><td>\(\int x e^x\,dx\), \(\int \ln x\,dx\)</td><td><a href="#tip-4">Naloga 4</a></td></tr>
+                  <tr><td>ulomek polinomov, „parcialni ulomki“</td><td><a href="#tip-5">Naloga 5</a></td></tr>
+                  <tr><td>„iz grafa“, polkrog, trikotnik</td><td><a href="#tip-6">Naloga 6</a></td></tr>
+                  <tr><td>„znano je, da je \(\int\)“, soda in liha funkcija</td><td><a href="#tip-7">Naloga 7</a></td></tr>
+                  <tr><td>\(\int_a^b\) z znano primitivno funkcijo</td><td><a href="#tip-8">Naloga 8</a></td></tr>
+                  <tr><td>„ploščina lika med grafom in osjo“</td><td><a href="#tip-9">Naloga 9</a></td></tr>
+                  <tr><td>„ploščina lika med krivuljama“</td><td><a href="#tip-10">Naloga 10</a></td></tr>
+                  <tr><td>„zavrtimo okoli osi“</td><td><a href="#tip-11">Naloga 11</a></td></tr>
+                  <tr><td>hitrost, pretok, povprečna vrednost</td><td><a href="#tip-12">Naloga 12</a></td></tr>
+                  <tr><td>„s trapezno metodo“, tabela meritev, „ocenite“</td><td><a href="#tip-13">Naloga 13</a></td></tr>
                 </tbody>
               </table>
             </div>
