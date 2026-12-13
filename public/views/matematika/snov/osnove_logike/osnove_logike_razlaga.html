@@ -117,6 +117,7 @@
             <h4>Pet logičnih povezav</h4>
             <p>Iz enostavnih izjav sestavljamo nove izjave z logičnimi povezavami. Vsaka povezava je natančno določena s <strong>pravilnostno (resničnostno) tabelo</strong>: tabela pove, kakšna je vrednost sestavljene izjave pri vsaki kombinaciji vrednosti enostavnih izjav.</p>
 
+            <p class="kv-naslov">Resničnostna tabela</p>
             <div class="tabela-wrap">
               <table class="tabela lz-mreza">
                 <thead>
@@ -132,26 +133,31 @@
             </div>
 
             <p>Tabele si najlažje zapomniš z <strong>enim stavkom za vsako povezavo</strong>:</p>
-            <div class="concept-list two-col">
-              <div class="concept">
-                <h4>Negacija \(\neg A\) — „ni res, da \(A\)“</h4>
-                <p class="concept-desc">Obrne vrednost: \(1 \to 0\), \(0 \to 1\).</p>
+            <div class="pravila">
+              <div class="pravilo">
+                <div class="pravilo-vrh"><span class="kv-znak">\(\neg A\)</span><strong>Negacija</strong></div>
+                <p class="pravilo-beri">„ni res, da \(A\)“</p>
+                <p class="pravilo-opis">Obrne vrednost: <span class="pv lz-r">1</span> → <span class="pv lz-n">0</span>, <span class="pv lz-n">0</span> → <span class="pv lz-r">1</span>.</p>
               </div>
-              <div class="concept">
-                <h4>Konjunkcija \(A \land B\) — „\(A\) in \(B\)“</h4>
-                <p class="concept-desc">Pravilna <strong>samo</strong>, ko sta pravilni <strong>obe</strong> izjavi.</p>
+              <div class="pravilo">
+                <div class="pravilo-vrh"><span class="kv-znak">\(A \land B\)</span><strong>Konjunkcija</strong></div>
+                <p class="pravilo-beri">„\(A\) in \(B\)“</p>
+                <p class="pravilo-opis"><span class="pv lz-r">1</span> <strong>samo</strong>, ko sta <span class="pv lz-r">1</span> <strong>obe</strong> izjavi.</p>
               </div>
-              <div class="concept">
-                <h4>Disjunkcija \(A \lor B\) — „\(A\) ali \(B\)“</h4>
-                <p class="concept-desc">Nepravilna <strong>samo</strong>, ko sta nepravilni <strong>obe</strong>. „Ali“ je vključujoči: pravilna je tudi, ko sta pravilni obe.</p>
+              <div class="pravilo pravilo--siroko">
+                <div class="pravilo-vrh"><span class="kv-znak">\(A \lor B\)</span><strong>Disjunkcija</strong></div>
+                <p class="pravilo-beri">„\(A\) ali \(B\)“</p>
+                <p class="pravilo-opis"><span class="pv lz-n">0</span> <strong>samo</strong>, ko sta <span class="pv lz-n">0</span> <strong>obe</strong>. „Ali“ je vključujoči: <span class="pv lz-r">1</span> je tudi, ko sta <span class="pv lz-r">1</span> obe.</p>
               </div>
-              <div class="concept">
-                <h4>Implikacija \(A \Rightarrow B\) — „če \(A\), potem \(B\)“</h4>
-                <p class="concept-desc">Nepravilna <strong>samo</strong> v primeru \(1 \Rightarrow 0\). \(A\) je <em>predpostavka</em>, \(B\) <em>sklep</em>.</p>
+              <div class="pravilo">
+                <div class="pravilo-vrh"><span class="kv-znak">\(A \Rightarrow B\)</span><strong>Implikacija</strong></div>
+                <p class="pravilo-beri">„če \(A\), potem \(B\)“</p>
+                <p class="pravilo-opis"><span class="pv lz-n">0</span> <strong>samo</strong> v primeru <span class="pv lz-r">1</span> \(\Rightarrow\) <span class="pv lz-n">0</span>. \(A\) je <em>predpostavka</em>, \(B\) <em>sklep</em>.</p>
               </div>
-              <div class="concept">
-                <h4>Ekvivalenca \(A \Leftrightarrow B\) — „\(A\) natanko tedaj, ko \(B\)“</h4>
-                <p class="concept-desc">Pravilna, ko imata izjavi <strong>enako</strong> vrednost.</p>
+              <div class="pravilo">
+                <div class="pravilo-vrh"><span class="kv-znak">\(A \Leftrightarrow B\)</span><strong>Ekvivalenca</strong></div>
+                <p class="pravilo-beri">„\(A\) natanko tedaj, ko \(B\)“</p>
+                <p class="pravilo-opis"><span class="pv lz-r">1</span>, ko imata izjavi <strong>enako</strong> vrednost.</p>
               </div>
             </div>
 

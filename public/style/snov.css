@@ -528,7 +528,7 @@ mjx-container[display="true"] {
 /* Osnove logike: kvantifikatorja (znak, ime – opis, v novi vrstici zamaknjen primer) */
 .kv { margin: var(--space-3) 0 var(--space-4); }
 .kv-naslov {
-    margin: 0 0 var(--space-2);
+    margin: var(--space-4) 0 var(--space-2);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -557,6 +557,38 @@ mjx-container[display="true"] {
     border-left: 2px solid var(--primary-soft, var(--border-color));
     color: var(--text-secondary);
     font-size: 0.93rem;
+}
+
+/* Osnove logike: pravila za povezave v mreži; kratka drug ob drugem, dolga čez celo širino */
+.pravila {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-3) 0 var(--space-5);
+}
+.pravilo {
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+.pravilo--siroko { grid-column: 1 / -1; }
+.pravilo-vrh { display: flex; align-items: center; color: var(--text-primary); font-size: 1rem; }
+.pravilo-beri { margin: 4px 0 0; color: var(--text-muted); font-size: 0.88rem; }
+.pravilo-opis { margin: 6px 0 0; color: var(--text-secondary); line-height: 1.7; }
+.pravilo-opis strong { color: var(--text-primary); }
+/* vrednost 1 / 0 v besedilu kot kvadratek iz tabele */
+.pv {
+    display: inline-grid; place-items: center;
+    min-width: 1.5em; height: 1.4em; padding: 0 3px;
+    border-radius: 4px; font-weight: 700; font-size: 0.9em; line-height: 1;
+}
+.pv.lz-r { background: #DCFCE7; color: #15803D; }
+.pv.lz-n { background: #FEE2E2; color: #B91C1C; }
+[data-theme="dark"] .pv.lz-r { background: rgba(34, 197, 94, 0.22); color: #86EFAC; }
+[data-theme="dark"] .pv.lz-n { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; }
+@media (max-width: 640px) {
+    .pravila { grid-template-columns: 1fr; }
 }
 
 /* Osnove logike: simboli eden pod drugim, desno resničnostna tabela (R zeleno, N rdeče) */
