@@ -4849,3 +4849,19 @@ html[data-predmet] .naloge-v2 .tip-naloge ol.primeri > li::before, .naloge-v2 .t
     margin: 0 10px;
     color: var(--text-muted);
 }
+/* naloga v isti obliki kot »Kako prepoznaš«: NALOGA: besedilo, brez rdeče črte */
+html[data-predmet] .naloge-v2 .tip-naloga, .naloge-v2 .tip-naloga {
+    border: 0;
+    padding: 0;
+    margin: 0 0 var(--space-2);
+    background: none;
+}
+html[data-predmet] .naloge-v2 .tip-naloga-oznaka, .naloge-v2 .tip-naloga-oznaka {
+    display: inline;
+    margin: 0 4px 0 0;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+}
+.naloge-v2 .tip-naloga-oznaka::after { content: ":"; }
+.naloge-v2 .tip-naloga > p:first-of-type { display: inline; }
