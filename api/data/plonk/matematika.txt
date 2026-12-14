@@ -131,6 +131,7 @@ simetrale kotov :: središče včrtane krožnice :: vedno v notranjosti
 težiščnice :: težišče, deli jih v razmerju \(2 : 1\) :: od oglišča do \(T\) sta \(\frac23\) težiščnice
 višine :: višinska točka :: pri topokotnem zunaj trikotnika
 ## Krožnica
+@ geometrija_kroznica :: tangenta je pravokotna na polmer, obodni kot je pol središčnega
 obodni kot = \(\frac12\) središčnega :: nad istim lokom :: središčni \(80^\circ\): obodni \(40^\circ\)
 kot v polkrogu je \(90^\circ\) :: Talesov izrek :: premer je hipotenuza
 ## Pravokotni trikotnik
@@ -406,18 +407,22 @@ pomnoži z imenovalcem, preveri pogoj :: racionalna enačba :: \(\frac{2}{x - 1}
 
 === stoznice
 ## Krožnica
+@ stoznice_kroznica :: vse točke T so od S oddaljene za r
 \((x - p)^2 + (y - q)^2 = r^2\) :: središče \(S(p, q)\), polmer \(r\) :: \(x^2 + y^2 - 4x + 2y = 4\): \(S(2, -1), r = 3\)
 dopolni do popolnega kvadrata :: iz splošne oblike :: \(x^2 - 4x = (x - 2)^2 - 4\)
 ## Elipsa
+@ stoznice_elipsa :: r₁ + r₂ = 2a za vsako točko T
 \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\) :: polosi \(a, b\) :: \(\frac{x^2}{25} + \frac{y^2}{9} = 1\): \(a = 5, b = 3\)
 \(e^2 = a^2 - b^2\) :: gorišči \(F(\pm e, 0)\) za \(a > b\) :: \(e = 4\): \(F(\pm 4, 0)\)
 \(\varepsilon = \frac{e}{a}\) :: numerična ekscentričnost (\(< 1\)) :: \(\varepsilon = 0{,}8\)
 \(\frac{(x - p)^2}{a^2} + \frac{(y - q)^2}{b^2} = 1\) :: premaknjena :: središče \((p, q)\)
 ## Hiperbola
+@ stoznice_hiperbola :: |r₁ − r₂| = 2a; asimptoti po diagonalah pravokotnika 2a × 2b
 \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1\) :: realna os na \(x\) :: \(\frac{x^2}{16} - \frac{y^2}{9} = 1\)
 \(e^2 = a^2 + b^2\) :: gorišči :: \(e = 5\): \(F(\pm 5, 0)\)
 \(y = \pm\frac{b}{a} x\) :: asimptoti :: \(y = \pm\frac34 x\)
 ## Parabola
+@ stoznice_parabola :: vsaka točka T je enako daleč od F in od vodnice
 \(y^2 = 2px\) :: gorišče \(F\left(\frac{p}{2}, 0\right)\), vodnica \(x = -\frac{p}{2}\) :: \(y^2 = 8x\): \(F(2, 0)\)
 \(x^2 = 2py\) :: odprta navzgor :: \(x^2 = 4y\): \(F(0, 1)\)
 ## Presečišča

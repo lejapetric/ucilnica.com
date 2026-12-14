@@ -4959,3 +4959,47 @@ html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka {
 }
 html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka::before { content: none; }
 html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka::after { content: ":"; }
+
+/* Stožnice: »Zapomni si« (enačbe v kartah, novi pojmi) in imena nad slikami */
+.zs-enacbe {
+    list-style: none; margin: 0 0 var(--space-3); padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3);
+}
+.zs-enacbe li {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    padding: var(--space-3); background: var(--bg-primary);
+    border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+}
+.zs-ime { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary); }
+.zs-f { font-size: 1.1rem; color: var(--text-primary); }
+.zs-opis { font-size: 0.85rem; color: var(--text-secondary); }
+.matura-formule .zs-opomba { margin: 0 0 var(--space-4); font-size: 0.92rem; color: var(--text-secondary); }
+.matura-formule h4 { margin: 0 0 var(--space-2); font-size: 1rem; color: var(--text-primary); }
+.zs-pojmi {
+    margin: 0; display: grid; grid-template-columns: minmax(10em, max-content) minmax(0, 1fr);
+    column-gap: var(--space-4);
+}
+.zs-pojmi dt, .zs-pojmi dd { padding: 7px 0; border-bottom: 1px dashed var(--border-color); }
+.zs-pojmi dt { font-weight: 600; color: var(--text-primary); }
+.zs-pojmi dd { margin: 0; color: var(--text-secondary); font-size: 0.93rem; }
+.zs-pojmi dt:last-of-type, .zs-pojmi dd:last-of-type { border-bottom: 0; }
+@media (max-width: 640px) {
+    .zs-pojmi { grid-template-columns: 1fr; }
+    .zs-pojmi dt { border-bottom: 0; padding-bottom: 0; }
+}
+.slika-ime {
+    margin-bottom: var(--space-2); font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-primary); text-align: center;
+}
+.slike-stoznice .slika figcaption { text-align: center; font-size: 1rem; color: var(--text-primary); }
+.slike-stoznice { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+/* Operacija na obeh straneh enačbe ob vrstici (»/ +16 + 9«); rezultat je v naslednji vrstici */
+.na-nalogi .nn-op { margin-left: var(--space-3); color: var(--text-muted); font-size: 0.92em; white-space: nowrap; }
+/* Še nekaj primerov: drug ob drugem, kjer je prostor (na telefonu eden pod drugim) */
+.naloge-v2 .tip-naloge ol.primeri {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    column-gap: var(--space-5);
+    align-items: start;
+}
+.naloge-v2 .tip-naloge ol.primeri > li { min-width: 0; }

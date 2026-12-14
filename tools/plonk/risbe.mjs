@@ -1,0 +1,188 @@
+// Ustvari risbe za plonk listke: api/data/plonk/risbe/<ime>.svg.
+// Zagon: node tools/plonk/risbe.mjs  (nato node tools/plonk/plonk.mjs)
+// V viru plonk listka risbo vstaviš z vrstico »@ <ime> :: napis«.
+// Barve in temno temo da snov.css (razredi .s-*), zato SVG nima lastnih barv.
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const izhod = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "api", "data", "plonk", "risbe");
+mkdirSync(izhod, { recursive: true });
+const r1 = (n) => Math.round(n * 10) / 10;
+
+// Koordinatni sistem: svet [x0, x1] × [y0, y1], u px na enoto, rob okoli.
+function platno(id, { x0, x1, y0, y1, u, rob = 14, osi = true }) {
+  const w = r1((x1 - x0) * u + 2 * rob), h = r1((y1 - y0) * u + 2 * rob);
+  const X = (x) => r1(rob + (x - x0) * u), Y = (y) => r1(rob + (y1 - y) * u);
+  const deli = [];
+  const d = (s) => deli.push(s);
+  if (osi) {
+    d(`<line class="s-os" x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1) + 6}" y2="${Y(0)}" marker-end="url(#${id}-p)"/>`);
+    d(`<line class="s-os" x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1) - 6}" marker-end="url(#${id}-p)"/>`);
+    d(`<text class="s-os-txt" x="${X(x1) + 2}" y="${Y(0) - 7}" text-anchor="end">x</text>`);
+    d(`<text class="s-os-txt" x="${X(0) + 7}" y="${Y(y1) + 4}">y</text>`);
+  }
+  const api = {
+    X, Y, d,
+    krivulja(t0, t1, f, cls = "s-k1", n = 160) {
+      const t = [];
+      for (let i = 0; i <= n; i++) {
+        const [x, y] = f(t0 + ((t1 - t0) * i) / n);
+        t.push(`${X(x)},${Y(y)}`);
+      }
+      d(`<path class="${cls}" d="M${t.join("L")}"/>`);
+    },
+    crta(a, b, cls = "s-pom") { d(`<line class="${cls}" x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}"/>`); },
+    tocka(p, cls = "s-tocka") { d(`<circle class="${cls}" cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6"/>`); },
+    // napis ob točki p, zamik v px (dx, dy), sidro start/middle/end
+    napis(p, besedilo, cls = "s-txt-b", dx = 0, dy = 0, sidro = "middle") {
+      d(`<text class="${cls}" x="${r1(X(p[0]) + dx)}" y="${r1(Y(p[1]) + dy)}" text-anchor="${sidro}">${besedilo}</text>`);
+    },
+    // oznaka pravega kota v točki p med smerema s1 in s2 (enotska vektorja v svetu)
+    pravi(p, s1, s2, vel = 9) {
+      const a = [X(p[0]) + s1[0] * vel, Y(p[1]) - s1[1] * vel];
+      const c = [X(p[0]) + s2[0] * vel, Y(p[1]) - s2[1] * vel];
+      const b = [a[0] + s2[0] * vel, a[1] - s2[1] * vel];
+      d(`<path class="s-pom" style="stroke-dasharray:none" d="M${r1(a[0])},${r1(a[1])}L${r1(b[0])},${r1(b[1])}L${r1(c[0])},${r1(c[1])}"/>`);
+    },
+    svg(oznaka) {
+      return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${oznaka}" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="${id}-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+${deli.join("\n")}
+</svg>
+`;
+    },
+  };
+  return api;
+}
+
+const risbe = {};
+
+// Krožnica (x − p)² + (y − q)² = r²: središče S(p, q), polmer r
+risbe.stoznice_kroznica = () => {
+  const p = 3, q = 2, r = 2;
+  const c = platno("pr-kr", { x0: -0.8, x1: 5.8, y0: -0.55, y1: 4.6, u: 32 });
+  c.crta([p, q], [p, 0]); c.crta([p, q], [0, q]);
+  c.krivulja(0, 2 * Math.PI, (t) => [p + r * Math.cos(t), q + r * Math.sin(t)]);
+  const T = [p + r * Math.cos(0.8), q + r * Math.sin(0.8)];
+  c.crta([p, q], T, "s-k2");
+  c.tocka([p, q]); c.tocka(T);
+  c.napis([p, q], "S(p, q)", "s-txt-b", 0, 16);
+  c.napis(T, "T(x, y)", "s-txt-b", 8, -6, "start");
+  c.napis([(p + T[0]) / 2, (q + T[1]) / 2], "r", "s-txt-k2", -8, -4);
+  c.napis([p, 0], "p", "s-txt-k1", 0, 15);
+  c.napis([0, q], "q", "s-txt-k1", -8, 4, "end");
+  return c.svg("Krožnica s središčem S(p, q) in polmerom r");
+};
+
+// Elipsa x²/a² + y²/b² = 1, a = 5, b = 3, e = 4
+risbe.stoznice_elipsa = () => {
+  const a = 5, b = 3, e = 4;
+  const c = platno("pr-el", { x0: -6, x1: 6.2, y0: -3.6, y1: 3.8, u: 23 });
+  c.krivulja(0, 2 * Math.PI, (t) => [a * Math.cos(t), b * Math.sin(t)]);
+  const t = -2.1, T = [a * Math.cos(t), b * Math.sin(t)];
+  c.crta([-e, 0], T, "s-k3"); c.crta([e, 0], T, "s-k3");
+  c.crta([0, 0], [0, b], "s-k4"); c.crta([e, 0], [0, b], "s-k1");
+  c.pravi([0, 0], [1, 0], [0, 1]);
+  for (const P of [[-a, 0], [a, 0], [0, b], [0, -b], T]) c.tocka(P);
+  c.tocka([-e, 0], "s-tocka-2"); c.tocka([e, 0], "s-tocka-2");
+  c.napis([-a, 0], "A₁", "s-txt-b", -6, -6, "end");
+  c.napis([a, 0], "A₂", "s-txt-b", 6, -6, "start");
+  c.napis([0, b], "B₂", "s-txt-b", -6, -6, "end");
+  c.napis([0, -b], "B₁", "s-txt-b", 6, 14, "start");
+  c.napis([-e, 0], "F₁", "s-txt-k2", 0, -8);
+  c.napis([e, 0], "F₂", "s-txt-k2", 0, 16);
+  c.napis(T, "T", "s-txt-b", -8, 10, "end");
+  c.napis([2.8, 0], "e", "s-txt-k2", 0, -5);
+  c.napis([0, b / 2], "b", "s-txt-k4", 7, 4, "start");
+  c.napis([e / 2, b / 2], "a", "s-txt-k1", 6, -4, "start");
+  c.napis([(T[0] - e) / 2, T[1] / 2], "r₁", "s-txt-k3", -10, 4, "end");
+  c.napis([(T[0] + e) / 2, T[1] / 2], "r₂", "s-txt-k3", 6, 14, "start");
+  return c.svg("Elipsa s temeni, goriščema in polosema");
+};
+
+// Hiperbola x²/a² − y²/b² = 1, a = 4, b = 3, e = 5
+risbe.stoznice_hiperbola = () => {
+  const a = 4, b = 3, e = 5;
+  const c = platno("pr-hi", { x0: -7.2, x1: 7.4, y0: -5.4, y1: 5.4, u: 19 });
+  c.d(`<polygon class="s-pom" points="${c.X(-a)},${c.Y(b)} ${c.X(a)},${c.Y(b)} ${c.X(a)},${c.Y(-b)} ${c.X(-a)},${c.Y(-b)}"/>`);
+  c.crta([-7.2, -7.2 * b / a], [7.2, 7.2 * b / a], "s-asim");
+  c.crta([-7.2, 7.2 * b / a], [7.2, -7.2 * b / a], "s-asim");
+  const v = 1.45;
+  c.krivulja(-v, v, (t) => [a * Math.cosh(t), b * Math.sinh(t)]);
+  c.krivulja(-v, v, (t) => [-a * Math.cosh(t), b * Math.sinh(t)]);
+  c.crta([0, 0], [a, 0], "s-k1"); c.crta([a, 0], [a, b], "s-k4");
+  for (const P of [[-a, 0], [a, 0]]) c.tocka(P);
+  c.tocka([-e, 0], "s-tocka-2"); c.tocka([e, 0], "s-tocka-2");
+  c.napis([-a, 0], "A₁", "s-txt-b", 7, -6, "start");
+  c.napis([a, 0], "A₂", "s-txt-b", -7, -6, "end");
+  c.napis([-e, 0], "F₁", "s-txt-k2", 0, 16);
+  c.napis([e, 0], "F₂", "s-txt-k2", 0, 16);
+  c.napis([a / 2, 0], "a", "s-txt-k1", 0, 15);
+  c.napis([a, b / 2], "b", "s-txt-k4", -6, 4, "end");
+  c.napis([a / 2, b / 2], "e", "s-txt-k2", -4, -6, "end");
+  c.napis([5.6, 5.6 * b / a], "y = (b/a)·x", "s-txt-k2", -4, -4, "end");
+  return c.svg("Hiperbola s temenoma, goriščema in asimptotama");
+};
+
+// Parabola y² = 2px, p = 4: gorišče F(p/2, 0), vodnica x = −p/2, d(T, F) = d(T, v)
+risbe.stoznice_parabola = () => {
+  const p = 4, f = p / 2;
+  const c = platno("pr-pa", { x0: -5.5, x1: 6.8, y0: -5.2, y1: 5.6, u: 19 });
+  c.crta([-f, -5.2], [-f, 5.6], "s-k2");
+  c.krivulja(-5.1, 5.1, (y) => [(y * y) / (2 * p), y]);
+  const T = [3.6 * 3.6 / (2 * p), 3.6], V = [-f, T[1]];
+  c.crta([f, 0], T, "s-k3"); c.crta(V, T, "s-k3");
+  c.pravi(V, [1, 0], [0, -1], 7);
+  c.tocka([0, 0]); c.tocka(T); c.tocka([f, 0], "s-tocka-2");
+  c.napis([0, 0], "O", "s-txt-b", -6, 15, "end");
+  c.napis(T, "T", "s-txt-b", -4, -8, "end");
+  c.napis([f, 0], "F(p/2, 0)", "s-txt-k2", 4, 16, "start");
+  c.napis([-f, -4.4], "vodnica", "s-txt-k2", -5, 0, "end");
+  c.napis([-f, -4.4], "x = −p/2", "s-txt-k2", -5, 14, "end");
+  c.napis([(V[0] + T[0]) / 2, T[1]], "d", "s-txt-k3", 0, -6);
+  c.napis([(f + T[0]) / 2, T[1] / 2], "d", "s-txt-k3", 8, 4, "start");
+  c.napis([f / 2, 0], "p/2", "s-txt-muted", 0, -6);
+  return c.svg("Parabola s temenom, goriščem in vodnico");
+};
+
+// Krožnica (geometrija): središče, polmer, tetiva, središčni in obodni kot, tangenta ⊥ polmer
+risbe.geometrija_kroznica = () => {
+  const r = 3;
+  const c = platno("pr-kg", { x0: -3.8, x1: 5.6, y0: -3.8, y1: 3.8, u: 26, osi: false });
+  const P = (k) => [r * Math.cos((k * Math.PI) / 180), r * Math.sin((k * Math.PI) / 180)];
+  const A = P(220), B = P(320), C = P(110), D = P(20), S = [0, 0];
+  c.krivulja(0, 2 * Math.PI, (t) => [r * Math.cos(t), r * Math.sin(t)]);
+  c.crta(A, B, "s-k4");
+  c.crta(S, A, "s-pom"); c.crta(S, B, "s-pom");
+  c.crta(C, A, "s-k3"); c.crta(C, B, "s-k3");
+  // tangenta v D
+  const sm = [-Math.sin(Math.PI / 9), Math.cos(Math.PI / 9)];
+  c.crta([D[0] - 2.6 * sm[0], D[1] - 2.6 * sm[1]], [D[0] + 2.2 * sm[0], D[1] + 2.2 * sm[1]], "s-k2");
+  c.crta(S, D, "s-crta");
+  c.pravi(D, [-Math.cos(Math.PI / 9), -Math.sin(Math.PI / 9)], sm, 8);
+  // loka kotov
+  const lok = (V, a0, a1, rr, cls) => {
+    const t = (k) => [c.X(V[0]) + rr * Math.cos((k * Math.PI) / 180), c.Y(V[1]) - rr * Math.sin((k * Math.PI) / 180)];
+    const [x0, y0] = t(a0), [x1, y1] = t(a1);
+    c.d(`<path class="${cls}" d="M${c.X(V[0])},${c.Y(V[1])}L${r1(x0)},${r1(y0)}A${rr},${rr} 0 0 1 ${r1(x1)},${r1(y1)}Z"/>`);
+  };
+  const smer = (V, W) => (Math.atan2(W[1] - V[1], W[0] - V[0]) * 180) / Math.PI;
+  lok(S, smer(S, A), smer(S, B) - 360, 16, "s-kot");
+  lok(C, smer(C, A), smer(C, B), 24, "s-kot-2");
+  for (const T of [A, B, C, D, S]) c.tocka(T);
+  c.napis(S, "S", "s-txt-b", -8, -4, "end");
+  c.napis(A, "A", "s-txt-b", -6, 12, "end");
+  c.napis(B, "B", "s-txt-b", 6, 12, "start");
+  c.napis(C, "C", "s-txt-b", -4, -8, "end");
+  c.napis(D, "D", "s-txt-b", 8, 14, "start");
+  c.napis([D[0] / 2, D[1] / 2], "r", "s-txt-b", 0, -6);
+  c.napis(S, "2α", "s-txt-k4", 0, 30);
+  c.napis(C, "α", "s-txt-k3", 2, 36);
+  c.napis([(A[0] + B[0]) / 2, A[1]], "tetiva", "s-txt-k4", 0, 15);
+  c.napis([D[0] + 2.2 * sm[0], D[1] + 2.2 * sm[1]], "tangenta", "s-txt-k2", 8, 4, "start");
+  return c.svg("Krožnica s središčem, polmerom, tetivo, središčnim in obodnim kotom ter tangento");
+};
+
+for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
+console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

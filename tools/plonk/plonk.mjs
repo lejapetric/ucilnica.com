@@ -6,6 +6,7 @@
 //   ## Naslov sklopa              nov sklop (oštevilči se sam)
 //   formula :: pomen :: primer    vrstica; pomen in primer sta neobvezna
 //   ! past                        opozorilo v okvirčku »Pazi« na koncu
+//   @ <ime> :: napis              risba api/data/plonk/risbe/<ime>.svg (ustvari tools/plonk/risbe.mjs)
 //   | a | b | c                   vrstica tabele (prva zaporedna je glava), npr. resničnostna
 //   + <predmet>:<snov>[#1,3]      prevzame sklope (vse ali le naštete, od 1) in pasti
 //                                 druge snovi, npr. + matematika:funkcije/kvadratna#1,2
@@ -47,6 +48,12 @@ function preberi(predmet) {
       sklop = null;
     } else if (v.startsWith("! ")) {
       snov.pasti.push(v.slice(2).trim());
+    } else if (v.startsWith("@ ")) {
+      if (!sklop) throw new Error(`${predmet}.txt:${i + 1}: risba brez sklopa`);
+      const [ime, napis = ""] = v.slice(2).split(" :: ").map((x) => x.trim());
+      const pot = join(virDir, "risbe", `${ime}.svg`);
+      if (!existsSync(pot)) throw new Error(`${predmet}.txt:${i + 1}: ni risbe ${ime}.svg`);
+      sklop.vrstice.push({ risba: readFileSync(pot, "utf8").trim(), napis });
     } else if (v.startsWith("| ")) {
       if (!sklop) throw new Error(`${predmet}.txt:${i + 1}: tabela brez sklopa`);
       const celice = v.slice(2).split(" | ").map((x) => x.trim());
@@ -99,7 +106,10 @@ function stran(predmet, snov) {
   const vrh = `Plonk listek · ${[imePredmeta, stevilka].filter(Boolean).join(" ")}`;
 
   const sklopi = snov.sklopi.map((s, i) => {
-    const vrstice = s.vrstice.map(({ f, o, p, tabela }) => {
+    const vrstice = s.vrstice.map(({ f, o, p, tabela, risba, napis }) => {
+      if (risba) {
+        return `              <figure class="slika pl-risba">\n${risba}\n${napis ? `<figcaption>${ubezi(napis)}</figcaption>` : ""}</figure>`;
+      }
       if (tabela) {
         const [glava, ...telo] = tabela;
         // resničnostna tabela (mreža iz snov.css): R/1 zeleno, N/0 rdeče, črta za vhodnimi stolpci
