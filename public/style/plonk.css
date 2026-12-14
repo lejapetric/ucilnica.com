@@ -163,6 +163,22 @@ html[data-theme="dark"] .plonk-kartica { filter: brightness(.9) saturate(.9); }
     .pl-noga { margin-top: 6px; font-size: 7.5pt; }
 }
 
+/* Risba na plonk listku (vrstica »@ ime :: napis« v viru, SVG iz api/data/plonk/risbe/).
+   Barve črt in napisov da .slika iz snov.css (tudi v temni temi). */
+.plonk .pl-risba {
+    break-inside: avoid; margin: 6px 0 8px; padding: 4px 6px 6px;
+    background: var(--pl-bg); border: 1px solid var(--pl-line); border-radius: 6px;
+}
+.plonk .pl-risba figcaption {
+    margin-top: 2px; font-family: var(--pl-roka); font-size: 15px; color: var(--pl-soft); text-align: center;
+}
+html[data-theme="dark"] .plonk .pl-risba { background: #13172A; }
+@media print {
+    .plonk .pl-risba { margin: 3px 0 4px; padding: 2px 4px 3px; border-color: #ccc; background: #fff !important; }
+    .plonk .pl-risba svg { max-width: 50mm !important; }
+    .plonk .pl-risba figcaption { font-size: 9pt; }
+}
+
 /* Tabela na plonk listku (npr. resničnostna tabela): vrstica »| a | b« v viru.
    Mrežo in barve (R zeleno, N rdeče) da razred .lz-mreza iz snov.css. */
 .pl-tabela { break-inside: avoid; margin: 6px 0 4px; max-width: 100%; }
