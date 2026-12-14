@@ -434,8 +434,12 @@
         return slug && new RegExp("^/views/" + slug + "/" + slug + "\\.html$").test(a.getAttribute("href"));
       }
       var predmetna = karte.some(jePredmet);
+      // karte z data-skupina (poklicna matura: 1., 2., 3. predmet kot na ric.si)
+      // ostanejo v vrstnem redu iz HTML, skupina je oznaka na hrbtu knjige,
+      // med skupinami je razmik
+      var poSkupinah = karte.some(function (a) { return a.dataset.skupina; });
       var obvezni = [];
-      OBVEZNI.forEach(function (slug) {
+      if (!poSkupinah) OBVEZNI.forEach(function (slug) {
         karte.forEach(function (a) {
           if (jePredmet(a) && predmetIz(a.getAttribute("href")) === slug) obvezni.push(a);
         });
@@ -445,8 +449,10 @@
       vse.forEach(function (a, i) {
         var slug = predmetIz(a.getAttribute("href"));
         var naslov = besedilo(a, "h3");
+        var skupina = a.dataset.skupina || "";
+        if (poSkupinah && i > 0 && skupina !== vse[i - 1].dataset.skupina) predmeti.push(el("span", "polica-razmik"));
         predmeti.push(vKnjigo(a, {
-          oznaka: obvezni.indexOf(a) >= 0 ? "Obvezni" : "",
+          oznaka: skupina || (obvezni.indexOf(a) >= 0 ? "Obvezni" : ""),
           naslov: naslov,
           znak: osnova(slug),
           opis: besedilo(a, "p"),

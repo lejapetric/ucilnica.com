@@ -501,6 +501,7 @@ html[data-videz="tabla"] .knjiga-oznaka {
     text-transform: uppercase;
     opacity: 0.85;
     min-height: 11px;
+    text-align: center; /* daljša oznaka (npr. »1. predmet«) gre v dve vrsti */
 }
 html[data-videz="tabla"] .knjiga-naslov {
     writing-mode: vertical-rl;
