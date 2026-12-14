@@ -5003,3 +5003,4 @@ html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka::after { content: 
     align-items: start;
 }
 .naloge-v2 .tip-naloge ol.primeri > li { min-width: 0; }
+.tip-naloge .nn-opomba { margin: 0 0 var(--space-3); font-size: 0.92rem; color: var(--text-secondary); }
