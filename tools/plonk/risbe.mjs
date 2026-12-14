@@ -61,7 +61,7 @@ const risbe = {};
 // Krožnica (x − p)² + (y − q)² = r²: središče S(p, q), polmer r
 risbe.stoznice_kroznica = () => {
   const p = 3, q = 2, r = 2;
-  const c = platno("pr-kr", { x0: -0.8, x1: 5.8, y0: -0.8, y1: 4.6, u: 32 });
+  const c = platno("pr-kr", { x0: -0.8, x1: 5.8, y0: -0.55, y1: 4.6, u: 32 });
   c.crta([p, q], [p, 0]); c.crta([p, q], [0, q]);
   c.krivulja(0, 2 * Math.PI, (t) => [p + r * Math.cos(t), q + r * Math.sin(t)]);
   const T = [p + r * Math.cos(0.8), q + r * Math.sin(0.8)];
@@ -128,7 +128,7 @@ risbe.stoznice_hiperbola = () => {
 // Parabola y² = 2px, p = 4: gorišče F(p/2, 0), vodnica x = −p/2, d(T, F) = d(T, v)
 risbe.stoznice_parabola = () => {
   const p = 4, f = p / 2;
-  const c = platno("pr-pa", { x0: -6.6, x1: 6.8, y0: -5.2, y1: 5.6, u: 19 });
+  const c = platno("pr-pa", { x0: -5.5, x1: 6.8, y0: -5.2, y1: 5.6, u: 19 });
   c.crta([-f, -5.2], [-f, 5.6], "s-k2");
   c.krivulja(-5.1, 5.1, (y) => [(y * y) / (2 * p), y]);
   const T = [3.6 * 3.6 / (2 * p), 3.6], V = [-f, T[1]];
