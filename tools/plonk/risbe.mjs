@@ -46,7 +46,7 @@ function platno(id, { x0, x1, y0, y1, u, rob = 14, osi = true }) {
       d(`<path class="s-pom" style="stroke-dasharray:none" d="M${r1(a[0])},${r1(a[1])}L${r1(b[0])},${r1(b[1])}L${r1(c[0])},${r1(c[1])}"/>`);
     },
     svg(oznaka) {
-      return `<svg viewBox="0 0 ${w} ${h}" style="max-width:${w}px" role="img" aria-label="${oznaka}" xmlns="http://www.w3.org/2000/svg">
+      return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${oznaka}" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="${id}-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
 ${deli.join("\n")}
 </svg>
