@@ -5004,3 +5004,11 @@ html[data-predmet] .sklop-naloge.naloge-v2 .tip-naloga-oznaka::after { content: 
 }
 .naloge-v2 .tip-naloge ol.primeri > li { min-width: 0; }
 .tip-naloge .nn-opomba { margin: 0 0 var(--space-3); font-size: 0.92rem; color: var(--text-secondary); }
+/* Formula v okvirju desno ob računu (na ozkem zaslonu pod njim) */
+.na-nalogi.nn-z-formulo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) var(--space-5); }
+.na-nalogi.nn-z-formulo .nn-racun { flex: 1 1 260px; min-width: 0; }
+.na-nalogi .nn-formula {
+    flex: 0 0 auto; margin-left: auto; padding: var(--space-2) var(--space-3);
+    border: 1.5px solid var(--primary-soft); border-radius: var(--radius-sm);
+}
+.na-nalogi .nn-formula-ime { display: block; margin-bottom: var(--space-1); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
