@@ -167,6 +167,13 @@
                 </tbody>
               </table>
             </div>
+            <h4>Od definicije do enačbe</h4>
+            <p>Iz geometrijske definicije dobimo enačbo tako, da vzamemo poljubno točko \(T(x, y)\) in pogoj zapišemo z razdaljami. Potrebujemo dve formuli:</p>
+            <ul>
+              <li>razdalja med točkama: \(d(T, A) = \sqrt{(x - x_A)^2 + (y - y_A)^2}\),</li>
+              <li>razdalja do vodoravne premice \(y = k\) je \(|y - k|\), do navpične premice \(x = k\) pa \(|x - k|\).</li>
+            </ul>
+            <p>Enačbo nato kvadriramo, da se znebimo korena in absolutne vrednosti, in poenostavimo. Na primer: točke, ki so od \(S(0, 0)\) oddaljene 2, so \(\sqrt{x^2 + y^2} = 2\), po kvadriranju \(x^2 + y^2 = 4\).</p>
             <h4>Algebrski zapis</h4>
             <p>Vse stožnice z osmi, vzporednimi koordinatnima osema, lahko zapišemo z enačbo drugega reda</p>
             <p>\[Ax^2 + Cy^2 + Dx + Ey + F = 0.\]</p>
@@ -216,19 +223,19 @@
             </div>
             <div class="tip-naloge" id="tip-2">
               <h4>Naloga 2: Enačba množice točk iz geometrijske definicije</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je pogoj z razdaljami, iščemo enačbo.</p><ul class="kljucne"><li>„množica točk“</li><li>„enako oddaljene od“</li><li>„vsota razdalj“, „razlika razdalj“</li></ul></div>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je pogoj z razdaljami, iščemo enačbo.</p><ul class="kljucne"><li>„množica točk“</li><li>„enako oddaljene od“</li><li>„oddaljene za“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(0, 2)\) in od premice \(y = -2\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Vzemi poljubno točko \(T(x, y)\) in pogoj zapiši z razdaljami.</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{x^2 + (y - 2)^2}\), razdalja do premice je \(|y + 2|\): \(\sqrt{x^2 + (y - 2)^2} = |y + 2|\).</p></div></li>
-              <li><p class="korak">Kvadriraj, da se znebiš korena in absolutne vrednosti.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4y + 4 = y^2 + 4y + 4\).</p></div></li>
-              <li><p class="korak">Poenostavi.</p><div class="na-nalogi"><p>\(x^2 = 8y\).</p></div></li>
-              <li><p class="korak">Prepoznaj krivuljo.</p><div class="na-nalogi"><p>Parabola s temenom v izhodišču, odprta navzgor, \(p = 4\).</p></div></li>
+              <li><p class="korak">Vzemi poljubno točko \(T(x, y)\) in pogoj zapiši z razdaljami.</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{x^2 + (y - 2)^2}\)</p><p>razdalja do premice \(y = -2\): \(|y + 2|\)</p><p>\(\sqrt{x^2 + (y - 2)^2} = |y + 2|\)</p></div></li>
+              <li><p class="korak">Kvadriraj, da se znebiš korena in absolutne vrednosti.</p><div class="na-nalogi"><p>\(\sqrt{x^2 + (y - 2)^2} = |y + 2|\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + y^2 - 4y + 4 = y^2 + 4y + 4\)</p></div></li>
+              <li><p class="korak">Poenostavi.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4y + 4 = y^2 + 4y + 4\) <span class="nn-op">/ \(- y^2 - 4\)</span></p><p>\(x^2 - 4y = 4y\) <span class="nn-op">/ \(+4y\)</span></p><p>\(x^2 = 8y\)</p></div></li>
+              <li><p class="korak">Prepoznaj krivuljo.</p><div class="na-nalogi"><p>na kvadrat je le \(x\) (\(C = 0\))</p><p>parabola</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Točke, ki so od \(A(1, 1)\) oddaljene 3.</p><div class="na-nalogi"><p>\(d(T, A) = 3\)</p><p>\(\sqrt{(x - 1)^2 + (y - 1)^2} = 3\) <span class="nn-op">/ \(^2\)</span></p><p>\((x - 1)^2 + (y - 1)^2 = 9\)</p><p>krožnica, \(S(1, 1)\), \(r = 3\)</p></div></li>
-              <li><p class="korak">Točke, katerih vsota razdalj do \((-3, 0)\) in \((3, 0)\) je 10.</p><div class="na-nalogi"><p>\(r_1 + r_2 = 10 = 2a \Rightarrow a = 5\)</p><p>gorišči \((\pm 3, 0) \Rightarrow e = 3\)</p><p>\(b^2 = a^2 - e^2 = 25 - 9 = 16\)</p><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1\)</p><p>elipsa</p></div></li>
-              <li><p class="korak">Točke, katerih absolutna razlika razdalj do \((\pm 5, 0)\) je 6.</p><div class="na-nalogi"><p>\(|r_1 - r_2| = 6 = 2a \Rightarrow a = 3\)</p><p>gorišči \((\pm 5, 0) \Rightarrow e = 5\)</p><p>\(b^2 = e^2 - a^2 = 25 - 9 = 16\)</p><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{16} = 1\)</p><p>hiperbola</p></div></li>
+              <li><p class="korak">Točke, ki so od \(A(1, 1)\) oddaljene 3.</p><div class="na-nalogi"><p>\(d(T, A) = 3\)</p><p>\(\sqrt{(x - 1)^2 + (y - 1)^2} = 3\) <span class="nn-op">/ \(^2\)</span></p><p>\((x - 1)^2 + (y - 1)^2 = 9\)</p><p>krožnica</p></div></li>
+              <li><p class="korak">Točke, ki so enako oddaljene od \(G(0, -1)\) in od premice \(y = 1\).</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{x^2 + (y + 1)^2}\)</p><p>razdalja do premice: \(|y - 1|\)</p><p>\(\sqrt{x^2 + (y + 1)^2} = |y - 1|\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + y^2 + 2y + 1 = y^2 - 2y + 1\) <span class="nn-op">/ \(- y^2 - 1\)</span></p><p>\(x^2 + 2y = -2y\) <span class="nn-op">/ \(-2y\)</span></p><p>\(x^2 = -4y\)</p><p>parabola</p></div></li>
+              <li><p class="korak">Točke, ki so enako oddaljene od \(G(3, 0)\) in od premice \(x = -3\).</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{(x - 3)^2 + y^2}\)</p><p>razdalja do premice: \(|x + 3|\)</p><p>\(\sqrt{(x - 3)^2 + y^2} = |x + 3|\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 - 6x + 9 + y^2 = x^2 + 6x + 9\) <span class="nn-op">/ \(- x^2 - 9\)</span></p><p>\(-6x + y^2 = 6x\) <span class="nn-op">/ \(+6x\)</span></p><p>\(y^2 = 12x\)</p><p>parabola</p></div></li>
               </ol>
             </div>
           </div>
