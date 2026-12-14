@@ -422,12 +422,13 @@ dopolni do popolnega kvadrata :: iz splošne oblike :: \(x^2 - 4x = (x - 2)^2 - 
 \(e^2 = a^2 + b^2\) :: gorišči :: \(e = 5\): \(F(\pm 5, 0)\)
 \(y = \pm\frac{b}{a} x\) :: asimptoti :: \(y = \pm\frac34 x\)
 ## Parabola
-@ stoznice_parabola :: vsaka točka T je enako daleč od F in od vodnice
-\(y^2 = 2px\) :: gorišče \(F\left(\frac{p}{2}, 0\right)\), vodnica \(x = -\frac{p}{2}\) :: \(y^2 = 8x\): \(F(2, 0)\)
-\(x^2 = 2py\) :: odprta navzgor :: \(x^2 = 4y\): \(F(0, 1)\)
+@ stoznice_parabola :: vsaka točka T je enako daleč od G in od vodnice
+\(y^2 = 2px\) :: gorišče \(G\left(\frac{p}{2}, 0\right)\), vodnica \(x = -\frac{p}{2}\) :: \(y^2 = 8x\): \(G(2, 0)\)
+\(x^2 = 2py\) :: odprta navzgor :: \(x^2 = 4y\): \(G(0, 1)\)
 ## Presečišča
 vstavi premico v stožnico :: \(D\) kvadratne enačbe: 2, 1 (tangenta), 0 :: \(x^2 + y^2 = 2,\ y = x\): \((1, 1)\), \((-1, -1)\)
 ! Elipsa: \(e^2 = a^2 - b^2\); hiperbola: \(e^2 = a^2 + b^2\).
+! Gorišči elipse in hiperbole sta \(F_1, F_2\), gorišče parabole pa \(G\) (tako kot na listu s formulami).
 
 === diferencialni_racun
 ## Odvod

@@ -125,7 +125,7 @@ risbe.stoznice_hiperbola = () => {
   return c.svg("Hiperbola s temenoma, goriščema in asimptotama");
 };
 
-// Parabola y² = 2px, p = 4: gorišče F(p/2, 0), vodnica x = −p/2, d(T, F) = d(T, v)
+// Parabola y² = 2px, p = 4: gorišče G(p/2, 0), vodnica x = −p/2, d(T, G) = d(T, v)
 risbe.stoznice_parabola = () => {
   const p = 4, f = p / 2;
   const c = platno("pr-pa", { x0: -5.5, x1: 6.8, y0: -5.2, y1: 5.6, u: 19 });
@@ -137,7 +137,7 @@ risbe.stoznice_parabola = () => {
   c.tocka([0, 0]); c.tocka(T); c.tocka([f, 0], "s-tocka-2");
   c.napis([0, 0], "O", "s-txt-b", -6, 15, "end");
   c.napis(T, "T", "s-txt-b", -4, -8, "end");
-  c.napis([f, 0], "F(p/2, 0)", "s-txt-k2", 4, 16, "start");
+  c.napis([f, 0], "G(p/2, 0)", "s-txt-k2", 4, 16, "start");
   c.napis([-f, -4.4], "vodnica", "s-txt-k2", -5, 0, "end");
   c.napis([-f, -4.4], "x = −p/2", "s-txt-k2", -5, 14, "end");
   c.napis([(V[0] + T[0]) / 2, T[1]], "d", "s-txt-k3", 0, -6);
