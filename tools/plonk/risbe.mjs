@@ -567,5 +567,22 @@ risbe.kvadrat_dvoclenika = () => {
   return c.svg("(a + b)² = a² + 2ab + b²: kvadrat s stranico a + b razpade na štiri dele");
 };
 
+risbe.kombinatorika_drevo = () => {
+  const c = platno("pr-kdr", { x0: -0.6, x1: 9.4, y0: -0.4, y1: 6.4, u: 24, osi: false });
+  const O = [0, 3];
+  const P = [[3, 4.6], [3, 1.4]];
+  c.tocka(O);
+  P.forEach((p, i) => {
+    c.crta(O, p, "s-k1"); c.tocka(p, "s-k1"); c.napis(p, ["P₁", "P₂"][i], "s-txt-k1", 0, -8, "middle");
+    [1, 0, -1].forEach((d, j) => {
+      const q = [6, p[1] + d * 0.8];
+      c.crta(p, q, "s-k2"); c.tocka(q, "s-k2");
+      c.napis(q, `G${j + 1}`, "s-txt-k2", 6, 4, "start");
+    });
+  });
+  c.napis([4.5, 6.2], "2 · 3 = 6 poti", "s-txt-b", 0, 4, "middle");
+  return c.svg("Drevo možnosti: 2 predjedi in 3 glavne jedi dajo 2 · 3 = 6 kosil");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
