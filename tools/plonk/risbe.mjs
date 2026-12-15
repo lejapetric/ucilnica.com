@@ -2389,5 +2389,23 @@ risbe.sistemi_slojevitosti = () => {
   return c.svg("Sistemi slojevitosti od zaprtih do odprtih");
 };
 
+risbe.oblike_druzin = () => {
+  const c = platno("pr-odr", { x0: 0, x1: 20, y0: -1.8, y1: 3.6, u: 24, osi: false });
+  const oseba = (x, y, f) => c.d(`<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="7" fill="${f}" stroke="#5B6178" stroke-width="1"/>`);
+  const M = "#BFDBFE", Z = "#FBCFE8", O = "#FEF3C7", P = "#BBF7D0";
+  const par = (x, y, a, b) => { c.crta([x - 0.6, y], [x + 0.6, y], "s-pom"); oseba(x - 0.6, y, a); oseba(x + 0.6, y, b); };
+  par(2.5, 2.4, M, Z); c.crta([2.5, 2.4], [2.5, 1.5], "s-pom"); oseba(1.9, 1.1, O); oseba(3.1, 1.1, O);
+  c.napis([2.5, 0.1], "jedrna", "s-txt-b", 0, 5, "middle");
+  par(7.5, 3.0, M, Z); c.crta([7.5, 3.0], [7.5, 2.4], "s-pom"); par(7.5, 2.0, M, Z); c.crta([7.5, 2.0], [7.5, 1.4], "s-pom"); oseba(7.5, 1.0, O);
+  c.napis([7.5, 0.1], "razširjena", "s-txt-b", 0, 5, "middle");
+  oseba(12.5, 2.4, Z); c.crta([12.5, 2.4], [12.5, 1.5], "s-pom"); oseba(11.9, 1.1, O); oseba(13.1, 1.1, O);
+  c.napis([12.5, 0.1], "enostarševska", "s-txt-b", 0, 5, "middle");
+  par(17.5, 2.4, M, Z); c.crta([17.5, 2.4], [17.5, 1.5], "s-pom"); oseba(16.9, 1.1, P); oseba(18.1, 1.1, O);
+  c.napis([17.5, 0.1], "reorganizirana", "s-txt-b", 0, 5, "middle");
+  oseba(5.2, -1.1, P); c.napis([5.6, -1.1], "otrok iz prejšnje zveze", "s-txt-k3", 0, 5, "start");
+  oseba(13.0, -1.1, O); c.napis([13.4, -1.1], "skupni otrok", "s-txt-b", 0, 5, "start");
+  return c.svg("Oblike družin");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
