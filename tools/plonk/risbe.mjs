@@ -4398,5 +4398,22 @@ risbe.faze_sporocanja = () => {
   return c.svg("Faze sporočanja pri tvorbi besedila");
 };
 
+risbe.delezi_izpita_ang_pm = () => {
+  const c = platno("pr-dap", { x0: 0, x1: 20, y0: 0, y1: 4.4, u: 24, osi: false });
+  const U = 24, k = 19.4 / 100;
+  const d = [[25, "#E0E7FF", "pola 1", "branje"], [15, "#DCFCE7", "pola 2", "slušno"], [10, "#FEF3C7", "3A", "krajši"], [20, "#FDE68A", "3B", "daljši"], [30, "#FEE2E2", "ustni", "izpit"]];
+  let x = 0.3;
+  d.forEach(([p, f, t, o]) => {
+    const w = p * k;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.8)}" width="${w * U}" height="${1.8 * U}" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, 3.2], t, "s-txt-b", 0, 5, "middle");
+    c.napis([x + w / 2, 2.45], p + " t.", "s-txt-k1", 0, 5, "middle");
+    c.napis([x + w / 2, 1.3], o, "s-txt-muted", 0, 5, "middle");
+    x += w;
+  });
+  c.napis([10, 0.35], "100 točk: pisno 70 · ustno 30 · slovar dovoljen", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Točke delov poklicne mature iz angleščine");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
