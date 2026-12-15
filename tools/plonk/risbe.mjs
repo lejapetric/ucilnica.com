@@ -3167,5 +3167,26 @@ risbe.vrzel_povezave = () => {
   return c.svg("Gapped text: povezava nazaj in naprej");
 };
 
+risbe.besedni_red_vprasanj = () => {
+  const c = platno("pr-brv", { x0: 0, x1: 20, y0: 0, y1: 6.0, u: 24, osi: false });
+  const U = 24;
+  const barve = { W: "#FEE2E2", A: "#FEF3C7", S: "#E0E7FF", V: "#DCFCE7", O: "#F1F5F9" };
+  const r = [[5.4, "vprašanje", [["W", "Where"], ["A", "do"], ["S", "you"], ["V", "live?"]]], [3.8, "po osebku", [["W", "Who"], ["V", "called"], ["O", "you?"]]], [2.2, "posredno", [["O", "Tell me"], ["W", "where"], ["S", "you"], ["V", "live."]]]];
+  r.forEach(([y, t, d]) => {
+    c.napis([0.3, y - 0.6], t, "s-txt-b", 0, 5, "start");
+    let x = 4.4;
+    d.forEach(([k, w]) => {
+      const sir = Math.max(2.2, w.length * 0.42 + 0.6);
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${sir * U}" height="${1.2 * U}" rx="5" fill="${barve[k]}" stroke="#5B6178"/>`);
+      c.napis([x + sir / 2, y - 0.6], w, "s-txt-k1", 0, 5, "middle");
+      x += sir + 0.2;
+    });
+  });
+  c.napis([16.0, 5.1], "pomožnik", "s-txt-k4", 0, 5, "start"); c.napis([16.0, 4.4], "pred osebkom", "s-txt-k4", 0, 5, "start");
+  c.napis([16.0, 2.9], "brez do,", "s-txt-k2", 0, 5, "start"); c.napis([16.0, 2.2], "trdilni red", "s-txt-k2", 0, 5, "start");
+  c.napis([10, 0.25], "W = vprašalnica · pomožnik · osebek · glagol", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Besedni red v vprašanjih");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
