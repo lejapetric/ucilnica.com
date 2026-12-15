@@ -3996,5 +3996,20 @@ risbe.zvrsti_lestvica = () => {
   return c.svg("Zvrsti od uradnega do domačega");
 };
 
+risbe.tri_enote = () => {
+  const c = platno("pr-te", { x0: 0, x1: 20, y0: 0, y1: 5.4, u: 24, osi: false });
+  const U = 24;
+  const r = [[3.4, "#E0E7FF", "KRAJ", "en prostor", "Trojzen (Fedra)", "s-txt-k1"], [10, "#FEF3C7", "ČAS", "največ en dan", "24 ur", "s-txt-k4"], [16.6, "#DCFCE7", "DEJANJE", "ena zgodba", "brez stranskih", "s-txt-k3"]];
+  r.forEach(([x, f, a, b, d, k]) => {
+    c.d(`<rect x="${c.X(x - 3.0)}" y="${c.Y(5.1)}" width="${6.0 * U}" height="${3.2 * U}" rx="8" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, 4.3], a, "s-txt-b", 0, 5, "middle");
+    c.napis([x, 3.4], b, k, 0, 5, "middle");
+    c.napis([x, 2.6], d, "s-txt-muted", 0, 5, "middle");
+  });
+  c.napis([10, 1.2], "klasicistična drama: 5 dejanj, verz, razum nad strastjo", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.4], "vzor: Aristotel in antična tragedija", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Pravilo treh enot");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
