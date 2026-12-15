@@ -1685,5 +1685,23 @@ risbe.osmoza_krompir = () => {
   return c.svg("Koščki krompirja v raztopinah saharoze: presečišče z osjo x je koncentracija celic");
 };
 
+risbe.dna_cikel = () => {
+  const c = platno("pr-dc", { x0: -1.4, x1: 16.6, y0: -1.6, y1: 5.4, u: 26, osi: false });
+  c.crta([0, 0], [16.2, 0], "s-os"); c.crta([0, 0], [0, 5], "s-os");
+  for (const y of [1, 2, 4]) { c.crta([-0.12, y], [0.12, y], "s-os"); c.napis([0, y], ["", "c", "2c", "", "4c"][y], "s-txt-b", -6, 4, "end"); }
+  const m = [[0, 2], [1.5, 2], [2.8, 4], [5.6, 4], [5.6, 2], [7.4, 2]];
+  c.d(`<path d="M${m.map(([x, y]) => c.X(x) + "," + c.Y(y)).join("L")}" fill="none" class="s-k1"/>`);
+  const z = [[8.6, 2], [10, 2], [11.3, 4], [13.2, 4], [13.2, 2], [14.6, 2], [14.6, 1], [16, 1]];
+  c.d(`<path d="M${z.map(([x, y]) => c.X(x) + "," + c.Y(y)).join("L")}" fill="none" class="s-k2"/>`);
+  c.crta([8, 0], [8, 4.8], "s-pom");
+  c.napis([0.75, 2], "G1", "s-txt-b", 0, -6, "middle"); c.napis([2.15, 3], "S", "s-txt-b", -8, 0, "end");
+  c.napis([4.2, 4], "G2 + mitoza", "s-txt-b", 0, -6, "middle"); c.napis([6.5, 2], "hčeri", "s-txt-b", 0, -6, "middle");
+  c.napis([12.25, 4], "mejoza I", "s-txt-b", 0, -6, "middle"); c.napis([13.9, 2], "II", "s-txt-b", 0, -6, "middle");
+  c.napis([15.3, 1], "gamete", "s-txt-b", 0, 16, "middle");
+  c.napis([3.7, 0], "MITOZA", "s-txt-k1", 0, 18, "middle"); c.napis([12.3, 0], "MEJOZA", "s-txt-k2", 0, 18, "middle");
+  c.napis([0, 5], "DNA", "s-txt-b", 6, 4, "start");
+  return c.svg("Količina DNA: mitoza 2c → 4c → 2c, mejoza 2c → 4c → 2c → c");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
