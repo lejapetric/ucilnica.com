@@ -1423,5 +1423,21 @@ risbe.fazni_diagram_vode = () => {
   return c.svg("Črta taljenja vode je nagnjena v levo: pod tlakom se led tali");
 };
 
+risbe.krizno_pravilo = () => {
+  const c = platno("pr-kp", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 18, osi: false });
+  c.d(`<defs><marker id="pr-kp-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/></marker></defs>`);
+  const pus = (a, b) => c.d(`<line class="s-k3" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-kp-q)"/>`);
+  c.d(`<text class="s-txt-b" x="${c.X(1.6)}" y="${c.Y(4.4)}" style="font-size:20px">Al</text><text class="s-txt-k2" x="${c.X(3.2)}" y="${c.Y(5.0)}" style="font-size:14px">3+</text>`);
+  c.d(`<text class="s-txt-b" x="${c.X(6.0)}" y="${c.Y(4.4)}" style="font-size:20px">O</text><text class="s-txt-k2" x="${c.X(7.2)}" y="${c.Y(5.0)}" style="font-size:14px">2−</text>`);
+  pus([3.7, 4.5], [7.45, 1.15]); pus([7.5, 4.5], [3.45, 1.15]);
+  c.d(`<text class="s-txt-b" x="${c.X(1.6)}" y="${c.Y(1.0)}" style="font-size:20px">Al</text><text class="s-txt-k2" x="${c.X(3.2)}" y="${c.Y(0.6)}" style="font-size:14px">2</text>`);
+  c.d(`<text class="s-txt-b" x="${c.X(6.0)}" y="${c.Y(1.0)}" style="font-size:20px">O</text><text class="s-txt-k2" x="${c.X(7.2)}" y="${c.Y(0.6)}" style="font-size:14px">3</text>`);
+  c.napis([10, 4.4], "naboj enega iona", "s-txt-b", 0, 0, "start");
+  c.napis([10, 3.4], "postane indeks drugega", "s-txt-b", 0, 0, "start");
+  c.napis([10, 1.6], "2·(+3) + 3·(−2) = 0", "s-txt-k3", 0, 0, "start");
+  c.napis([10, 0.6], "okrajšaj: Ca²⁺ O²⁻ → CaO", "s-txt-k3", 0, 0, "start");
+  return c.svg("Formula ionske spojine: vsota nabojev je 0");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
