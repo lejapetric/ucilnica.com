@@ -128,6 +128,7 @@ odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
 \(\frac{pV}{T} = \text{konst.}\) :: stalna množina plina :: \(T\) podvojimo pri stalnem \(V\): \(p\) se podvoji
 izoterma, izobara, izohora :: \(T\), \(p\), \(V\) stalni :: Boyle: \(p_1V_1 = p_2V_2\)
 \(\bar W_k = \frac32 kT\) :: povprečna kinetična energija molekule :: \(k = 1{,}38 \cdot 10^{-23}\ \text{J/K}\)
+@ pv_diagram :: \(T_B = T_A \frac{V_B}{V_A}\), \(T_C = T_B \frac{p_C}{p_B}\)
 ! V plinsko enačbo vedno vstavi kelvine.
 
 === notranja_energija_toplota
