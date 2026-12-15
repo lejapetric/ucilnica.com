@@ -437,5 +437,18 @@ risbe.logika_implikacija = () => {
   return c.svg("Implikacija A ⇒ B: kjer velja A, velja tudi B (A leži v B)");
 };
 
+risbe.iracionalna_enacba = () => {
+  const c = platno("pr-ie", { x0: -2.6, x1: 4.4, y0: -2.6, y1: 3.0, u: 26 });
+  c.krivulja(-2.2, 2.6, (x) => [x, x], "s-k2");
+  c.krivulja(0, 1, (t) => [-2 + 6 * t * t, Math.sqrt(6) * t], "s-k1");
+  c.krivulja(0, 1, (t) => [-2 + 6 * t * t, -Math.sqrt(6) * t], "s-pom");
+  c.tocka([2, 2], "s-k3"); c.tocka([-1, -1]);
+  c.napis([4.2, 2.5], "√(x+2)", "s-txt-k1", 0, -6, "end");
+  c.napis([2.6, 2.6], "y = x", "s-txt-k2", -6, 0, "end");
+  c.napis([2, 2], "x = 2", "s-txt-k3", 6, 14, "start");
+  c.napis([0.25, -0.9], "x = −1 odpade", "s-txt-b", 0, 4, "start");
+  return c.svg("√(x+2) = x: kvadriranje doda presečišče s −√(x+2), zato preizkus");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
