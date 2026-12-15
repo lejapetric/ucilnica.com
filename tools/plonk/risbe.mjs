@@ -4426,5 +4426,20 @@ risbe.kratko_sporocilo = () => {
   return c.svg("Zgradba krajšega sestavka");
 };
 
+risbe.opis_naprave = () => {
+  const c = platno("pr-opn", { x0: 0, x1: 20, y0: 0, y1: 5.0, u: 24, osi: false });
+  const U = 24;
+  const st = [["1 namen", "This is a …", "It is used for …", "#E0E7FF"], ["2 deli", "It consists of …", "It is made of …", "#FEF3C7"], ["3 postopek", "First … Then …", "Finally …", "#DCFCE7"]];
+  st.forEach(([a, b, d, f], i) => {
+    const x = 0.3 + i * 6.6;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(4.7)}" width="${6.0 * U}" height="${2.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 3.0, 4.05], a, "s-txt-b", 0, 5, "middle"); c.napis([x + 3.0, 3.3], b, "s-txt-k1", 0, 5, "middle"); c.napis([x + 3.0, 2.6], d, "s-txt-k1", 0, 5, "middle");
+    if (i < 2) c.d(`<line class="s-pom" x1="${c.X(x + 6.05)}" y1="${c.Y(3.4)}" x2="${c.X(x + 6.55)}" y2="${c.Y(3.4)}" marker-end="url(#pr-opn-p)"/>`);
+  });
+  c.napis([10, 1.2], "postopek v trpniku: The parts are cleaned and dried.", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.4], "pravila: must / mustn't / should", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Opis naprave ali postopka");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
