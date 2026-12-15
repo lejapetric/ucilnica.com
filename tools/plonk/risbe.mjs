@@ -3043,5 +3043,22 @@ risbe.deli_slike = () => {
   return c.svg("Deli slike in vrstni red opisa");
 };
 
+risbe.vrste_esejev = () => {
+  const c = platno("pr-ve", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24, Z = "#DCFCE7", P = "#FEE2E2", N = "#E0E7FF";
+  const r = [[5.3, "enostranski", [[N, "uvod"], [Z, "za"], [Z, "za"], [Z, "za"], [N, "zaklj."]], "I fully agree"], [3.8, "uravnotežen", [[N, "uvod"], [Z, "za"], [P, "proti"], [Z, "mnenje"], [N, "zaklj."]], "On balance"], [2.3, "nestrinjanje", [[N, "uvod"], [P, "proti"], [P, "proti"], [Z, "priznanje"], [N, "zaklj."]], "I disagree"]];
+  r.forEach(([y, t, d, f]) => {
+    c.napis([0.3, y - 0.6], t, "s-txt-b", 0, 5, "start");
+    d.forEach(([b, o], i) => {
+      const x = 3.9 + i * 2.5;
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${2.4 * U}" height="${1.2 * U}" rx="4" fill="${b}" stroke="#5B6178"/>`);
+      c.napis([x + 1.2, y - 0.6], o, "s-txt-k3", 0, 5, "middle");
+    });
+    c.napis([16.6, y - 0.6], f, "s-txt-k1", 0, 5, "start");
+  });
+  c.napis([10, 0.25], "vsak odstavek: argument + razlaga + primer", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Tri vrste esejev po odstavkih");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
