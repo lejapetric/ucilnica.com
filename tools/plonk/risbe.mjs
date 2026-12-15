@@ -2450,5 +2450,20 @@ risbe.moralna_panika = () => {
   return c.svg("Moralna panika (Cohen): odziv se sam krepi");
 };
 
+risbe.merton = () => {
+  const c = platno("pr-mer", { x0: 0, x1: 20, y0: -0.4, y1: 7.0, u: 24, osi: false });
+  const U = 24;
+  const vr = [["prilagoditev", "cilji", "sredstva", "#F3F4F6"], ["konformnost", "+", "+", "#fff"], ["inovacija", "+", "−", "#fff"], ["ritualizem", "−", "+", "#fff"], ["umik", "−", "−", "#fff"], ["upor", "± nova", "± nova", "#fff"]];
+  vr.forEach(([a, b, d, f], i) => {
+    const y = 5.6 - i * 1.1;
+    c.d(`<rect x="${c.X(2)}" y="${c.Y(y + 1.1)}" width="${16 * U}" height="${1.1 * U}" fill="${f}" stroke="#E5E7EB"/>`);
+    const cls = i === 0 ? "s-txt-k2" : "s-txt-b";
+    c.napis([2.4, y + 0.55], a, cls, 0, 5, "start");
+    c.napis([11, y + 0.55], b, i === 0 ? cls : b.startsWith("+") ? "s-txt-k3" : "s-txt-k2", 0, 5, "middle");
+    c.napis([15.5, y + 0.55], d, i === 0 ? cls : d.startsWith("+") ? "s-txt-k3" : "s-txt-k2", 0, 5, "middle");
+  });
+  return c.svg("Merton: odklonskost iz neskladja med cilji in sredstvi");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
