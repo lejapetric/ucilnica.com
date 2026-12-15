@@ -2407,5 +2407,19 @@ risbe.oblike_druzin = () => {
   return c.svg("Oblike družin");
 };
 
+risbe.agensi_socializacije = () => {
+  const c = platno("pr-ags", { x0: -10, x1: 10, y0: -4.6, y1: 4.6, u: 24, osi: false });
+  const U = 24;
+  const kr = (r, f) => c.d(`<circle cx="${c.X(0)}" cy="${c.Y(0)}" r="${r * U}" fill="${f}" stroke="#5B6178" stroke-width="1"/>`);
+  kr(4.3, "#F3F4F6"); kr(3.1, "#FEF9C3"); kr(1.9, "#DCFCE7"); kr(0.8, "#E0E7FF");
+  c.napis([0, 0], "jaz", "s-txt-b", 0, 5, "middle");
+  c.napis([0, 1.35], "družina", "s-txt-b", 0, 5, "middle");
+  c.napis([0, 2.5], "šola, vrstniki", "s-txt-b", 0, 5, "middle");
+  c.napis([0, 3.7], "mediji, delo", "s-txt-b", 0, 5, "middle");
+  c.napis([4.6, -2.2], "primarna", "s-txt-k1", 0, 5, "start"); c.crta([1.5, -1.1], [4.4, -2.2], "s-pom");
+  c.napis([4.6, -3.4], "sekundarna", "s-txt-k2", 0, 5, "start"); c.crta([2.6, -2.2], [4.4, -3.4], "s-pom");
+  return c.svg("Agensi socializacije: od primarne (družina) do sekundarne");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
