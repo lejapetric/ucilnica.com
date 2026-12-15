@@ -4096,5 +4096,21 @@ risbe.premi_govor = () => {
   return c.svg("Zapis premega govora");
 };
 
+risbe.sonetni_venec = () => {
+  const c = platno("pr-sv", { x0: 0, x1: 20, y0: 0, y1: 7.0, u: 24, osi: false });
+  const cx = 5.2, cy = 3.5, R = 2.9;
+  c.d(`<circle cx="${c.X(cx)}" cy="${c.Y(cy)}" r="${R * 24}" fill="none" stroke="#C9CCD6" stroke-dasharray="4 4"/>`);
+  for (let i = 0; i < 14; i++) {
+    const a = Math.PI / 2 - i * 2 * Math.PI / 14, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    c.d(`<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="11" fill="#E0E7FF" stroke="#5B6178"/>`);
+    c.napis([x, y], String(i + 1), "s-txt-k1", 0, 4, "middle");
+  }
+  c.d(`<circle cx="${c.X(cx)}" cy="${c.Y(cy)}" r="36" fill="#FEF3C7" stroke="#5B6178"/>`);
+  c.napis([cx, cy], "15", "s-txt-b", 0, -2, "middle"); c.napis([cx, cy], "magistrale", "s-txt-k4", 0, 11, "middle");
+  const L = [["14 sonetov v krogu:", "s-txt-b"], ["zadnji verz soneta = prvi verz", "s-txt-muted"], ["naslednjega (14. → 1.)", "s-txt-muted"], ["magistrale: prvi verzi 1.–14.", "s-txt-k4"], ["akrostih: PRIMICOVI JULJI", "s-txt-k2"], ["teme: ljubezen, domovina, poezija", "s-txt-k1"]];
+  L.forEach(([t, k], i) => c.napis([9.6, 6.2 - i * 0.95], t, k, 0, 5, "start"));
+  return c.svg("Zgradba Sonetnega venca");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
