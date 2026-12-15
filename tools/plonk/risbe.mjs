@@ -2880,5 +2880,22 @@ risbe.miselni_vzorec_env = () => {
   return c.svg("Miselni vzorec besedišča: okolje");
 };
 
+risbe.zgradba_besede = () => {
+  const c = platno("pr-zb", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const d = [[1.6, 3.0, "#FEE2E2", "un", "predpona", "pomen (ne-)", "s-txt-k2"], [5.4, 4.8, "#E0E7FF", "comfort", "koren", "osnovni pomen", "s-txt-k1"], [11.4, 3.4, "#FEF3C7", "able", "pripona", "besedna vrsta", "s-txt-k4"]];
+  d.forEach(([x, w, f, t, a, b, k]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(5.8)}" width="${w * U}" height="${1.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, 5.0], t, "s-txt-b", 0, 5, "middle");
+    c.napis([x + w / 2, 3.6], a, k, 0, 5, "middle");
+    c.napis([x + w / 2, 2.9], b, "s-txt-muted", 0, 5, "middle");
+  });
+  c.napis([5.0, 5.0], "+", "s-txt-b", 0, 5, "middle"); c.napis([10.8, 5.0], "+", "s-txt-b", 0, 5, "middle");
+  c.napis([15.2, 5.0], "= uncomfortable", "s-txt-b", 0, 5, "start");
+  c.napis([10, 1.4], "comfort (sam.) · comfortable (prid.) · comfortably (prisl.) · discomfort (sam.)", "s-txt-k3", 0, 5, "middle");
+  c.napis([10, 0.5], "besedna družina: isti koren, različne pripone", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Zgradba besede: predpona, koren, pripona");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
