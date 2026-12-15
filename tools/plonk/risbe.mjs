@@ -3854,5 +3854,17 @@ risbe.antigona_spor = () => {
   return c.svg("Spor v Sofoklejevi Antigoni");
 };
 
+risbe.uradni_dopis = () => {
+  const c = platno("pr-ud", { x0: 0, x1: 20, y0: 0, y1: 7.4, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.4)}" y="${c.Y(7.2)}" width="${10.2 * U}" height="${7.0 * U}" rx="3" fill="#FFFFFF" stroke="#5B6178" stroke-width="1.5"/>`);
+  const v = [[0.9, 6.6, "start", "Ana Kos, Gubčeva 3, Celje", 1], [10.1, 5.9, "end", "Celje, 4. 3. 2027", 2], [0.9, 5.2, "start", "Gimnazija Celje, ravnatelj", 3], [0.9, 4.4, "start", "Zadeva: Prošnja za …", 4], [0.9, 3.7, "start", "Spoštovani!", 5], [0.9, 3.0, "start", "kaj, zakaj, kaj prosim …", 6], [0.9, 1.6, "start", "Lep pozdrav,", 7], [10.1, 1.0, "end", "Ana Kos (podpis)", 8], [0.9, 0.5, "start", "Priloga: …", 9]];
+  v.forEach(([x, y, a, t, n]) => c.napis([x, y], t, n === 4 || n === 6 ? "s-txt-b" : "s-txt-k1", 0, 5, a));
+  c.d(`<line class="s-pom" x1="${c.X(0.9)}" y1="${c.Y(2.4)}" x2="${c.X(9.6)}" y2="${c.Y(2.4)}"/>`);
+  const o = ["1 sporočevalec", "2 kraj in datum (desno)", "3 naslovnik", "4 zadeva", "5 nagovor", "6 jedro: dejstva, prošnja", "7 pozdrav", "8 podpis", "9 priloge"];
+  o.forEach((t, i) => c.napis([11.2, 6.7 - i * 0.74], t, i === 3 || i === 5 ? "s-txt-k2" : "s-txt-muted", 0, 5, "start"));
+  return c.svg("Zgradba uradnega dopisa");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
