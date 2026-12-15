@@ -2671,5 +2671,21 @@ risbe.dve_morali = () => {
   return c.svg("Dve morali (1. razprava)");
 };
 
+risbe.daljica = () => {
+  const c = platno("pr-dl", { x0: 0, x1: 20, y0: 0, y1: 6, u: 24, osi: false });
+  const U = 24;
+  const seg = [[0.6, 3.0, "eikasia", "sence", "#FEE2E2"], [3.0, 7.8, "pistis", "stvari", "#FEF3C7"], [7.8, 12.6, "dianoia", "matematika", "#DCFCE7"], [12.6, 19.4, "noesis", "ideje, Dobro", "#E0E7FF"]];
+  seg.forEach(([a, b, t, d, f]) => {
+    c.d(`<rect x="${c.X(a)}" y="${c.Y(3.4)}" width="${(b - a) * U}" height="${0.6 * U}" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([(a + b) / 2, 3.4], t, "s-txt-b", 0, -8, "middle");
+    c.napis([(a + b) / 2, 2.8], d, "s-txt-k3", 0, 14, "middle");
+  });
+  c.crta([7.8, 4.5], [7.8, 1.6], "s-k2");
+  c.napis([4.2, 5.3], "čutni svet: mnenje (doxa)", "s-txt-k2", 0, 5, "middle");
+  c.napis([13.6, 5.3], "umni svet: védenje (episteme)", "s-txt-k1", 0, 5, "middle");
+  c.napis([10, 0.6], "vsak višji del je jasnejši in bolj resničen", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Prispodoba o daljici (VI. knjiga)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
