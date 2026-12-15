@@ -2794,5 +2794,18 @@ risbe.casovni_trak_19 = () => {
   return c.svg("Časovni trak 1776–1914");
 };
 
+risbe.bloki_hladna_vojna = () => {
+  const c = platno("pr-bhv", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const b = [[0.3, "#E0E7FF", "zahodni blok", ["ZDA", "NATO 1949", "Marshallov načrt", "kapitalizem"]], [7.0, "#FEF3C7", "neuvrščeni", ["Jugoslavija, Indija,", "Egipt", "Beograd 1961", "ne bloki"]], [13.7, "#FEE2E2", "vzhodni blok", ["ZSSR", "Varšavski pakt 1955", "SEV 1949", "komunizem"]]];
+  b.forEach(([x, f, t, v]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(6.0)}" width="${6.0 * U}" height="${4.8 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 3, 5.4], t, "s-txt-b", 0, 5, "middle");
+    v.forEach((r, i) => c.napis([x + 3, 4.4 - i * 0.8], r, "s-txt-k3", 0, 5, "middle"));
+  });
+  c.napis([10, 0.55], "železna zavesa · berlinski zid 1961–1989 · kubanska kriza 1962", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Blokovska delitev v hladni vojni");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
