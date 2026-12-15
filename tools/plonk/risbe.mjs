@@ -2041,5 +2041,24 @@ risbe.raster_vektor = () => {
   return c.svg("Rastrska in vektorska slika");
 };
 
+risbe.klimogram = () => {
+  const c = platno("pr-klim", { x0: -2.2, x1: 14.6, y0: -2.0, y1: 8.6, u: 28, osi: false });
+  const T = [-0.3, 1.4, 5.8, 10.6, 15.3, 19.1, 21.1, 20.6, 15.6, 11.0, 5.6, 0.9];
+  const P = [70, 70, 80, 100, 110, 140, 115, 130, 145, 140, 135, 105];
+  const M = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  const ty = (t) => t / 4, py = (p) => p / 20;
+  c.crta([0, 0], [12, 0], "s-os"); c.crta([0, ty(-4)], [0, 8], "s-os"); c.crta([12, ty(-4)], [12, 8], "s-os");
+  for (const t of [0, 10, 20, 30]) { c.crta([-0.15, ty(t)], [0, ty(t)], "s-os"); c.napis([0, ty(t)], `${t}`, "s-txt-k2", -5, 4, "end"); }
+  for (const p of [0, 50, 100, 150]) { c.crta([12, py(p)], [12.15, py(p)], "s-os"); c.napis([12, py(p)], `${p}`, "s-txt-k1", 5, 4, "start"); }
+  c.napis([0, 8], "°C", "s-txt-k2", -5, 4, "end"); c.napis([12, 8], "mm", "s-txt-k1", 5, 4, "start");
+  P.forEach((p, i) => c.d(`<rect x="${c.X(i + 0.15)}" y="${c.Y(py(p))}" width="${0.7 * 28}" height="${py(p) * 28}" fill="#C7D2FE" stroke="#4F46E5" stroke-width="0.8"/>`));
+  M.forEach((m, i) => c.napis([i + 0.5, ty(-4)], m, "s-txt-b", 0, 14, "middle"));
+  for (let i = 0; i < 11; i++) c.crta([i + 0.5, ty(T[i])], [i + 1.5, ty(T[i + 1])], "s-k2");
+  T.forEach((t, i) => c.tocka([i + 0.5, ty(t)], "s-tocka-2"));
+  c.napis([6.5, ty(21.1)], "jul 21 °C", "s-txt-k2", 0, -10, "middle");
+  c.napis([0.5, ty(-0.3)], "jan ≈ 0 °C", "s-txt-k2", 4, 16, "start");
+  return c.svg("Klimogram (Ljubljana, okvirno): stolpci padavine, črta temperatura; zmernocelinsko podnebje");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
