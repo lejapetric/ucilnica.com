@@ -1093,5 +1093,20 @@ risbe.kisline_postopki = () => {
   return c.svg("Kontaktni (zgoraj) in Ostwaldov postopek (spodaj): 1 atom S → 1 H₂SO₄, 1 atom N → 1 HNO₃");
 };
 
+risbe.halogenoalkan_reakcije = () => {
+  const c = platno("pr-hr", { x0: -0.4, x1: 17.0, y0: -4.0, y1: 4.0, u: 18, osi: false });
+  c.d(`<defs><marker id="pr-hr-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-hr-q)"/>`);
+  c.napis([2.6, 0], "CH₃CH₂Br", "s-txt-b", 0, 5, "middle");
+  vek([5.0, 0.4], [10.4, 2.8], "s-k1"); vek([5.0, 0], [10.4, 0], "s-k3"); vek([5.0, -0.4], [10.4, -2.8], "s-k2");
+  c.napis([13.8, 2.8], "CH₃CH₂OH", "s-txt-k1", 0, 5, "middle");
+  c.napis([13.8, 0], "CH₃CH₂NH₂", "s-txt-k3", 0, 5, "middle");
+  c.napis([13.8, -2.8], "CH₂=CH₂", "s-txt-k2", 0, 5, "middle");
+  c.napis([7.0, 2.2], "NaOH (aq)", "s-txt-k1", -4, -2, "end");
+  c.napis([7.7, 0], "NH₃", "s-txt-k3", 0, -6, "middle");
+  c.napis([7.0, -2.2], "KOH v etanolu, Δ", "s-txt-k2", -4, 12, "end");
+  return c.svg("Halogenoalkan: v vodni raztopini baze substitucija (alkohol), z amoniakom amin, z bazo v etanolu eliminacija (alken)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
