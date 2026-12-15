@@ -769,5 +769,19 @@ risbe.razpadni_zakon = () => {
   return c.svg("Razpadni zakon: v vsakem razpolovnem času ostane polovica jeder (in polovična aktivnost)");
 };
 
+risbe.delo_ploscina = () => {
+  const c = platno("pr-dp", { x0: -1.2, x1: 9.4, y0: -1.2, y1: 5.2, u: 24, osi: false });
+  c.crta([0, 0], [8.8, 0], "s-os"); c.crta([0, 0], [0, 4.9], "s-os");
+  c.napis([8.8, 0], "raztezek", "s-txt-b", 0, 15, "end"); c.napis([0, 4.9], "F", "s-txt-b", -6, 6, "end");
+  c.d(`<path class="s-k2" d="M${c.X(0)},${c.Y(0)} L${c.X(6)},${c.Y(0)} L${c.X(6)},${c.Y(4)} Z" fill-opacity="0.15"/>`);
+  c.crta([0, 0], [7.5, 5], "s-k1");
+  c.crta([0, 4], [6, 4], "s-pom");
+  c.napis([6, 0], "x", "s-txt-b", 0, 15, "middle");
+  c.napis([0, 4], "kx", "s-txt-b", -5, 4, "end");
+  c.napis([4.2, 1.1], "A = kx²/2", "s-txt-k2", 0, 4, "middle");
+  c.napis([7.5, 5], "F = kx", "s-txt-k1", -6, 0, "end");
+  return c.svg("Delo spremenljive sile je ploščina pod grafom F(x); pri vzmeti je to trikotnik");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

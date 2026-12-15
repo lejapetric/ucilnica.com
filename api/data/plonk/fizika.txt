@@ -82,6 +82,8 @@ odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
 \(A = F s \cos\varphi\) :: delo sile :: \(F = 10\ \text{N}, s = 5\ \text{m}\): \(A = 50\ \text{J}\)
 \(P = \frac{A}{t} = F v\) :: moč :: \(500\ \text{J}\) v \(10\ \text{s}\): \(50\ \text{W}\)
 \(\eta = \frac{P_{kor}}{P_{vlož}}\) :: izkoristek :: 80 W od 100 W: 80 %
+@ delo_ploscina :: \(A = \frac12 kx^2\); pri stalni sili je ploščina pravokotnik \(Fs\)
+
 ## Energija
 \(W_k = \frac{mv^2}{2}\) :: kinetična :: \(m = 2, v = 3\): \(9\ \text{J}\)
 \(W_p = mgh\) :: potencialna :: \(m = 1, h = 10\): \(\approx 98\ \text{J}\)

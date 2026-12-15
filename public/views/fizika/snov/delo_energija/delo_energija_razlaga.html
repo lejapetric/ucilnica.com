@@ -27,7 +27,7 @@
           <p>Energija je količina, ki se ohranja: lahko se le pretvarja iz ene oblike v drugo ali prenaša z delom. Z energijskim zakonom rešiš veliko nalog, ki bi bile z Newtonovimi zakoni dolge, saj ne potrebuješ časa niti smeri gibanja. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu. Vsebine, označene s <span class="badge-vr">PZ</span>, so posebna znanja iz kataloga.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>3</strong><span>Podpoglavja</span></div>
-            <div class="page-meta-item"><strong>7</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>14</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>45 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -128,48 +128,87 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Sani vlečemo \(50\ \text{m}\) daleč z vrvjo, ki oklepa z vodoravnico kot \(30^\circ\), s silo \(80\ \text{N}\). Koliko dela opravi sila vrvi in koliko teža sani?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Določi silo, pot njenega prijemališča in kot med njima.</p><div class="na-nalogi"><p>\(F = 80\ \text{N}\), \(s = 50\ \text{m}\), \(\varphi = 30^\circ\).</p></div></li>
-              <li><p class="korak">Izračunaj \(A = Fs\cos\varphi\) (pri spremenljivi sili ploščino pod grafom).</p><div class="na-nalogi"><p>\(A = 80 \cdot 50 \cdot \cos 30^\circ\ \text{J} = 3{,}5\ \text{kJ}\).</p></div></li>
-              <li><p class="korak">Za sile, pravokotne na premik, je delo nič; za nasprotne premiku negativno.</p><div class="na-nalogi"><p>Teža je pravokotna na vodoravni premik: \(A_g = 0\).</p></div></li>
+              <li><p class="korak">Določi silo, pot njenega prijemališča in kot med njima.</p><div class="na-nalogi"><p>\(F = 80\ \text{N}\), \(s = 50\ \text{m}\), \(\varphi = 30^\circ\)</p></div></li>
+              <li><p class="korak">Izračunaj \(A = Fs\cos\varphi\).</p><div class="na-nalogi"><p>\(A = 80\ \text{N} \cdot 50\ \text{m} \cdot \cos 30^\circ\)</p><p>\(A = 3{,}5 \cdot 10^3\ \text{J} = 3{,}5\ \text{kJ}\)</p></div></li>
+              <li><p class="korak">Za sile, pravokotne na premik, je delo nič; za nasprotne premiku negativno.</p><div class="na-nalogi"><p>teža je pravokotna na vodoraven premik: \(A_g = 0\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Vzmet s \(k = 200\ \text{N/m}\) raztegnemo za 20 cm. Delo?</p><div class="na-nalogi"><p>Ploščina trikotnika: \(\tfrac{1}{2} \cdot 200 \cdot 0{,}2^2 = 4{,}0\ \text{J}\).</p></div></li>
-              <li><p class="korak">Koliko dela opravi trenje 30 N na poti 10 m?</p><div class="na-nalogi"><p>\(-300\ \text{J}\).</p></div></li>
-              <li><p class="korak">Koliko dela opravimo, ko 12 kg kovček nesemo vodoravno 20 m?</p><div class="na-nalogi"><p>Na kovček nič (sila je navpična, premik vodoraven).</p></div></li>
+              <li><p class="korak">Kovček vlečemo 30 m daleč s silo 120 N pod kotom \(40^\circ\) glede na tla. Koliko dela opravi sila in koliko teža?</p><div class="na-nalogi"><p>\(A = 120\ \text{N} \cdot 30\ \text{m} \cdot \cos 40^\circ\)</p><p>\(A = 2{,}8\ \text{kJ}\)</p><p>\(A_g = 0\) (teža je pravokotna na premik)</p></div></li>
+              <li><p class="korak">Voziček potiskamo 15 m daleč s silo 200 N, ki kaže \(25^\circ\) navzdol od vodoravnice. Koliko dela opravi sila in koliko teža?</p><div class="na-nalogi"><p>\(A = 200\ \text{N} \cdot 15\ \text{m} \cdot \cos 25^\circ\)</p><p>\(A = 2{,}7\ \text{kJ}\)</p><p>\(A_g = 0\)</p></div></li>
               </ol>
             </div>
-
             <div class="tip-naloge" id="tip-2">
-              <h4>Naloga 2: Moč in izkoristek</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo, kako hitro se opravi delo, ali po moči motorja pri dani hitrosti.</p><ul class="kljucne"><li>„moč“</li><li>„v kolikšnem času“</li><li>„izkoristek“</li><li>„vozi s stalno hitrostjo, upor je …“</li></ul></div>
+              <h4>Naloga 2: Delo vzmeti ali spremenljive sile</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Sila se med premikom spreminja (vzmet, graf \(F(s)\)); delo je ploščina pod grafom.</p><ul class="kljucne"><li>raztegnemo vzmet</li><li>graf \(F(s)\)</li><li>ploščina</li></ul></div>
 
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dvigalo dvigne tovor z maso \(500\ \text{kg}\) za \(30\ \text{m}\) v \(20\ \text{s}\). Kolikšna je koristna moč? Kolikšen je izkoristek, če motor porabi \(10\ \text{kW}\)?</p></div>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vzmet s koeficientom \(200\ \text{N/m}\) raztegnemo za 20 cm. Koliko dela opravimo?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izračunaj opravljeno (koristno) delo.</p><div class="na-nalogi"><p>\(A = mgh = 500 \cdot 9{,}81 \cdot 30\ \text{J} = 147\ \text{kJ}\).</p></div></li>
-              <li><p class="korak">Moč je delo, deljeno s časom (ali \(P = Fv\) pri stalni hitrosti).</p><div class="na-nalogi"><p>\(P = 147\,000/20\ \text{W} = 7{,}4\ \text{kW}\).</p></div></li>
-              <li><p class="korak">Izkoristek je koristna moč, deljena z vloženo.</p><div class="na-nalogi"><p>\(\eta = 7{,}4/10 = 0{,}74 = 74\ \%\).</p></div></li>
+              <li><p class="korak">Nariši graf \(F(x) = kx\): premica skozi izhodišče.</p><div class="na-nalogi"><p>\(F(0{,}20\ \text{m}) = 200 \cdot 0{,}20\ \text{N} = 40\ \text{N}\)</p></div></li>
+              <li><p class="korak">Delo je ploščina trikotnika pod grafom.</p><div class="na-nalogi"><p>\(A = \dfrac{1}{2} \cdot 0{,}20\ \text{m} \cdot 40\ \text{N} = \dfrac{1}{2}kx^2\)</p><p>\(A = 4{,}0\ \text{J}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Avto vozi enakomerno z 72 km/h, upor je 600 N. Moč motorja?</p><div class="na-nalogi"><p>\(P = Fv = 600 \cdot 20 = 12\ \text{kW}\).</p></div></li>
-              <li><p class="korak">Koliko stane 2 kW grelec, ki dela 3 h, pri 0,15 € za kWh?</p><div class="na-nalogi"><p>\(6\ \text{kWh} \cdot 0{,}15 = 0{,}90\ \text{€}\).</p></div></li>
-              <li><p class="korak">Dijak 60 kg preteče 3 m visoko stopnišče v 4 s. Moč?</p><div class="na-nalogi"><p>\(60 \cdot 9{,}81 \cdot 3/4 = 440\ \text{W}\).</p></div></li>
+              <li><p class="korak">Vzmet s \(k = 800\ \text{N/m}\) raztegnemo za 15 cm. Koliko dela opravimo?</p><div class="na-nalogi"><p>\(F = 800 \cdot 0{,}15\ \text{N} = 120\ \text{N}\)</p><p>\(A = \dfrac{1}{2} \cdot 0{,}15 \cdot 120\ \text{J} = 9{,}0\ \text{J}\)</p></div></li>
+              <li><p class="korak">Vzmet s \(k = 50\ \text{N/m}\) stisnemo za 30 cm. Koliko dela opravimo?</p><div class="na-nalogi"><p>\(F = 50 \cdot 0{,}30\ \text{N} = 15\ \text{N}\)</p><p>\(A = \dfrac{1}{2} \cdot 0{,}30 \cdot 15\ \text{J} = 2{,}3\ \text{J}\)</p></div></li>
               </ol>
             </div>
 
             <div class="tip-naloge" id="tip-3">
-              <h4>Naloga 3: Kinetična, potencialna in prožnostna energija</h4>
+              <h4>Naloga 3: Moč in izkoristek</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo, kako hitro se opravi delo, ali po moči motorja pri dani hitrosti.</p><ul class="kljucne"><li>„moč“</li><li>„v kolikšnem času“</li><li>„izkoristek“</li><li>„vozi s stalno hitrostjo, upor je …“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dvigalo dvigne tovor z maso \(500\ \text{kg}\) za \(30\ \text{m}\) v \(20\ \text{s}\). Kolikšna je koristna moč? Kolikšen je izkoristek, če motor porabi \(10\ \text{kW}\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izračunaj opravljeno (koristno) delo.</p><div class="na-nalogi"><p>\(A = mgh = 500\ \text{kg} \cdot 9{,}81\ \text{m/s}^2 \cdot 30\ \text{m}\)</p><p>\(A = 1{,}47 \cdot 10^5\ \text{J}\)</p></div></li>
+              <li><p class="korak">Moč je delo, deljeno s časom.</p><div class="na-nalogi"><p>\(P = \dfrac{A}{t} = \dfrac{1{,}47 \cdot 10^5\ \text{J}}{20\ \text{s}}\)</p><p>\(P = 7{,}4\ \text{kW}\)</p></div></li>
+              <li><p class="korak">Izkoristek je koristna moč, deljena z vloženo.</p><div class="na-nalogi"><p>\(\eta = \dfrac{7{,}4\ \text{kW}}{10\ \text{kW}}\)</p><p>\(\eta = 0{,}74 = 74\ \%\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Žerjav dvigne 800 kg tovora za 25 m v 40 s. Kolikšna je koristna moč in izkoristek, če motor porabi 6,0 kW?</p><div class="na-nalogi"><p>\(A = 800 \cdot 9{,}81 \cdot 25\ \text{J} = 1{,}96 \cdot 10^5\ \text{J}\)</p><p>\(P = \dfrac{1{,}96 \cdot 10^5}{40}\ \text{W} = 4{,}9\ \text{kW}\)</p><p>\(\eta = \dfrac{4{,}9}{6{,}0} = 0{,}82 = 82\ \%\)</p></div></li>
+              <li><p class="korak">Črpalka dvigne 300 kg vode za 12 m v 15 s. Kolikšna je koristna moč in izkoristek, če porabi 3,0 kW?</p><div class="na-nalogi"><p>\(A = 300 \cdot 9{,}81 \cdot 12\ \text{J} = 3{,}53 \cdot 10^4\ \text{J}\)</p><p>\(P = \dfrac{3{,}53 \cdot 10^4}{15}\ \text{W} = 2{,}4\ \text{kW}\)</p><p>\(\eta = \dfrac{2{,}4}{3{,}0} = 0{,}78 = 78\ \%\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Moč pri enakomernem gibanju \(P = Fv\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Telo se giblje s stalno hitrostjo, sila motorja premaguje upor; iščeš moč.</p><ul class="kljucne"><li>enakomerno</li><li>upor</li><li>stalna hitrost</li><li>moč motorja</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Avto vozi enakomerno s hitrostjo 72 km/h, sila upora je 600 N. Kolikšna je moč motorja?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Pri stalni hitrosti je sila motorja enaka sili upora.</p><div class="na-nalogi"><p>\(F = F_u = 600\ \text{N}\)</p></div></li>
+              <li><p class="korak">Hitrost pretvori v m/s in izračunaj \(P = Fv\).</p><div class="na-nalogi"><p>\(v = 72\ \text{km/h} = 20\ \text{m/s}\)</p><p>\(P = 600\ \text{N} \cdot 20\ \text{m/s} = 12\ \text{kW}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kolesar vozi enakomerno s 36 km/h, sila upora je 25 N. Kolikšna je njegova moč?</p><div class="na-nalogi"><p>\(v = 10\ \text{m/s}\)</p><p>\(P = 25 \cdot 10\ \text{W} = 250\ \text{W}\)</p></div></li>
+              <li><p class="korak">Tovornjak vozi enakomerno z 90 km/h, sila upora je 450 N. Kolikšna je moč motorja?</p><div class="na-nalogi"><p>\(v = 25\ \text{m/s}\)</p><p>\(P = 450 \cdot 25\ \text{W} = 11\ \text{kW}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Poraba in cena električne energije</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dana je moč naprave in čas delovanja; iščeš energijo v kWh ali ceno.</p><ul class="kljucne"><li>kWh</li><li>cena</li><li>koliko stane</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko stane delovanje grelca z močjo 2,0 kW, ki dela 3,0 h, pri ceni 0,15 € za kWh?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Energija je moč krat čas (kW krat h da kWh).</p><div class="na-nalogi"><p>\(W = 2{,}0\ \text{kW} \cdot 3{,}0\ \text{h} = 6{,}0\ \text{kWh}\)</p></div></li>
+              <li><p class="korak">Pomnoži s ceno za kWh.</p><div class="na-nalogi"><p>\(6{,}0\ \text{kWh} \cdot 0{,}15\ \text{€/kWh} = 0{,}90\ \text{€}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koliko stane delovanje sušilnika z močjo 1,2 kW, ki dela 25 minut, pri 0,20 € za kWh?</p><div class="na-nalogi"><p>\(W = 1{,}2\ \text{kW} \cdot \dfrac{25}{60}\ \text{h} = 0{,}50\ \text{kWh}\)</p><p>\(0{,}50 \cdot 0{,}20\ \text{€} = 0{,}10\ \text{€}\)</p></div></li>
+              <li><p class="korak">Koliko stane delovanje 60 W žarnice 8 h na dan 30 dni, pri 0,15 € za kWh?</p><div class="na-nalogi"><p>\(W = 0{,}060\ \text{kW} \cdot 240\ \text{h} = 14{,}4\ \text{kWh}\)</p><p>\(14{,}4 \cdot 0{,}15\ \text{€} = 2{,}16\ \text{€}\)</p></div></li>
+              </ol>
+            </div>
+
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Kinetična, potencialna in prožnostna energija</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po energiji telesa ali primerjajo energije pri različnih hitrostih, višinah ali raztezkih.</p><ul class="kljucne"><li>„kinetična energija“</li><li>„potencialna energija“</li><li>„kolikokrat se poveča“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Avto z maso \(1200\ \text{kg}\) vozi s hitrostjo \(72\ \text{km/h}\). Kolikšna je njegova kinetična energija? Na kolikšno višino bi ga dvignili s toliko energije? Kolikokrat se poveča kinetična energija, če se hitrost podvoji?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Pretvori v enote SI in izberi pravo enačbo.</p><div class="na-nalogi"><p>\(v = 20\ \text{m/s}\), \(W_k = \tfrac{1}{2}mv^2\).</p></div></li>
-              <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(W_k = \tfrac{1}{2} \cdot 1200 \cdot 20^2\ \text{J} = 240\ \text{kJ}\).</p></div></li>
-              <li><p class="korak">Pri primerjavi izenači energije ali zapiši razmerje (\(W_k \propto v^2\), \(W_{pr} \propto x^2\)).</p><div class="na-nalogi"><p>\(mgh = 240\ \text{kJ}\): \(h = v^2/2g = 20{,}4\ \text{m}\). Pri dvakratni hitrosti je \(W_k\) štirikrat večja.</p></div></li>
+              <li><p class="korak">Pretvori v enote SI in izberi pravo enačbo.</p><div class="na-nalogi"><p>\(v = 72\ \text{km/h} = 20\ \text{m/s}\)</p><p>\(W_k = \dfrac{1}{2}mv^2\)</p></div></li>
+              <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(W_k = \dfrac{1}{2} \cdot 1200\ \text{kg} \cdot (20\ \text{m/s})^2 = 2{,}4 \cdot 10^5\ \text{J}\)</p></div></li>
+              <li><p class="korak">Pri primerjavi izenači energije ali zapiši razmerje (\(W_k \propto v^2\)).</p><div class="na-nalogi"><p>\(mgh = \dfrac{1}{2}mv^2\) <span class="nn-op">/ \(: mg\)</span></p><p>\(h = \dfrac{v^2}{2g} = \dfrac{20^2}{2 \cdot 9{,}81}\ \text{m} = 20{,}4\ \text{m}\)</p><p>\(v \to 2v\): \(W_k \to 4W_k\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Za koliko se poveča potencialna energija 50 kg dijaka, ki se povzpne 3 nadstropja (9 m)?</p><div class="na-nalogi"><p>\(4{,}4\ \text{kJ}\).</p></div></li>
-              <li><p class="korak">Vzmet (\(k = 500\ \text{N/m}\)) stisnemo za 4 cm. Prožnostna energija?</p><div class="na-nalogi"><p>\(0{,}40\ \text{J}\).</p></div></li>
-              <li><p class="korak">Pri kolikšni hitrosti ima 0,5 kg žoga \(W_k = 25\ \text{J}\)?</p><div class="na-nalogi"><p>\(v = \sqrt{2 \cdot 25/0{,}5} = 10\ \text{m/s}\).</p></div></li>
+              <li><p class="korak">Avto z maso 1500 kg vozi s 108 km/h. Kolikšna je njegova kinetična energija in na kolikšno višino bi ga dvignili s to energijo?</p><div class="na-nalogi"><p>\(v = 30\ \text{m/s}\)</p><p>\(W_k = \dfrac{1}{2} \cdot 1500 \cdot 30^2\ \text{J} = 6{,}75 \cdot 10^5\ \text{J}\)</p><p>\(h = \dfrac{30^2}{2 \cdot 9{,}81}\ \text{m} = 46\ \text{m}\)</p></div></li>
+              <li><p class="korak">Žoga z maso 0,15 kg leti s 40 m/s. Kolikšna je njena kinetična energija in na kolikšno višino bi se dvignila?</p><div class="na-nalogi"><p>\(W_k = \dfrac{1}{2} \cdot 0{,}15 \cdot 40^2\ \text{J} = 120\ \text{J}\)</p><p>\(h = \dfrac{40^2}{2 \cdot 9{,}81}\ \text{m} = 82\ \text{m}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -201,54 +240,93 @@
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
 
-            <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Ohranitev mehanske energije (brez trenja)</h4>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Ohranitev mehanske energije (brez trenja)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> telo spreminja višino ali hitrost, trenje in upor zanemarimo, sprašujejo po hitrosti ali višini.</p><ul class="kljucne"><li>„brez trenja“</li><li>„zanemarimo upor“</li><li>„s kolikšno hitrostjo pride do …“</li><li>„kako visoko se dvigne“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kamen vržemo z višine \(15\ \text{m}\) s hitrostjo \(10\ \text{m/s}\). S kolikšno hitrostjo pade na tla? Ali je hitrost odvisna od smeri meta? Zračni upor zanemarimo.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izberi ničelni nivo potencialne energije (navadno najnižja točka).</p><div class="na-nalogi"><p>Tla: \(h = 0\).</p></div></li>
-              <li><p class="korak">Zapiši vsoto energij v začetni in končni legi.</p><div class="na-nalogi"><p>Začetek: \(\tfrac{1}{2}mv_0^2 + mgh\). Konec: \(\tfrac{1}{2}mv^2\).</p></div></li>
-              <li><p class="korak">Izenači in izrazi neznanko (masa se pokrajša).</p><div class="na-nalogi"><p>\(v = \sqrt{v_0^2 + 2gh} = \sqrt{100 + 294}\ \text{m/s} = 19{,}9\ \text{m/s}\). Smer meta ne vpliva na velikost hitrosti ob tleh.</p></div></li>
+              <li><p class="korak">Izberi ničelni nivo potencialne energije (navadno najnižja točka).</p><div class="na-nalogi"><p>tla: \(h = 0\)</p></div></li>
+              <li><p class="korak">Zapiši vsoto energij v začetni in končni legi.</p><div class="na-nalogi"><p>začetek: \(\dfrac{1}{2}mv_0^2 + mgh\)</p><p>konec: \(\dfrac{1}{2}mv^2\)</p></div></li>
+              <li><p class="korak">Izenači in izrazi neznanko (masa se pokrajša).</p><div class="na-nalogi"><p>\(\dfrac{1}{2}mv_0^2 + mgh = \dfrac{1}{2}mv^2\) <span class="nn-op">/ \(\cdot \dfrac{2}{m}\)</span></p><p>\(v = \sqrt{v_0^2 + 2gh} = \sqrt{10^2 + 2 \cdot 9{,}81 \cdot 15}\ \text{m/s}\)</p><p>\(v = 19{,}9\ \text{m/s}\) (neodvisno od smeri meta)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Voziček se brez trenja spusti z višine 5,0 m po toboganu. Hitrost spodaj?</p><div class="na-nalogi"><p>\(v = \sqrt{2gh} = 9{,}9\ \text{m/s}\).</p></div></li>
-              <li><p class="korak">Kako visoko se dvigne nitno nihalo, ki gre skozi ravnovesno lego z 2,0 m/s?</p><div class="na-nalogi"><p>\(h = v^2/2g = 0{,}20\ \text{m}\).</p></div></li>
-              <li><p class="korak">Kolikšna je hitrost vozička iz primera 1 na višini 3,0 m?</p><div class="na-nalogi"><p>\(v = \sqrt{2g \cdot 2{,}0} = 6{,}3\ \text{m/s}\).</p></div></li>
+              <li><p class="korak">Kamen vržemo z višine 20 m s hitrostjo 8,0 m/s. S kolikšno hitrostjo pade na tla?</p><div class="na-nalogi"><p>\(v = \sqrt{v_0^2 + 2gh} = \sqrt{8{,}0^2 + 2 \cdot 9{,}81 \cdot 20}\ \text{m/s}\)</p><p>\(v = 21{,}4\ \text{m/s}\)</p></div></li>
+              <li><p class="korak">Žogo vržemo z višine 8,0 m s hitrostjo 5,0 m/s. S kolikšno hitrostjo pade na tla?</p><div class="na-nalogi"><p>\(v = \sqrt{5{,}0^2 + 2 \cdot 9{,}81 \cdot 8{,}0}\ \text{m/s}\)</p><p>\(v = 13{,}5\ \text{m/s}\)</p></div></li>
               </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Izrek o mehanski energiji z delom trenja ali motorja</h4>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Izrek o mehanski energiji z delom trenja ali motorja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> mehanska energija se ne ohrani (trenje, upor, motor), sprašujejo po delu teh sil ali po končni hitrosti.</p><ul class="kljucne"><li>„koliko energije se pretvori v notranjo“</li><li>„delo sile trenja“</li><li>„s trenjem“</li><li>„motor poganja“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Smučar z maso \(70\ \text{kg}\) se iz mirovanja spusti s klanca, visokega \(20\ \text{m}\). Ob vznožju ima hitrost \(15\ \text{m/s}\). Koliko dela sta opravila trenje in upor?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izračunaj vse oblike mehanske energije na začetku.</p><div class="na-nalogi"><p>\(W_p = 70 \cdot 9{,}81 \cdot 20\ \text{J} = 13{,}7\ \text{kJ}\), \(W_k = 0\).</p></div></li>
-              <li><p class="korak">Izračunaj vse oblike na koncu.</p><div class="na-nalogi"><p>\(W_k = \tfrac{1}{2} \cdot 70 \cdot 15^2\ \text{J} = 7{,}9\ \text{kJ}\), \(W_p = 0\).</p></div></li>
-              <li><p class="korak">Delo drugih sil je razlika: \(A = W_{\text{konec}} - W_{\text{začetek}}\).</p><div class="na-nalogi"><p>\(A = 7{,}9 - 13{,}7 = -5{,}9\ \text{kJ}\). Toliko energije se je pretvorilo v notranjo.</p></div></li>
+              <li><p class="korak">Izračunaj vse oblike mehanske energije na začetku.</p><div class="na-nalogi"><p>\(W_p = 70\ \text{kg} \cdot 9{,}81\ \text{m/s}^2 \cdot 20\ \text{m} = 13{,}7\ \text{kJ}\)</p><p>\(W_k = 0\)</p></div></li>
+              <li><p class="korak">Izračunaj vse oblike na koncu.</p><div class="na-nalogi"><p>\(W_k = \dfrac{1}{2} \cdot 70\ \text{kg} \cdot (15\ \text{m/s})^2 = 7{,}9\ \text{kJ}\)</p><p>\(W_p = 0\)</p></div></li>
+              <li><p class="korak">Delo drugih sil je razlika: \(A = W_{\text{konec}} - W_{\text{začetek}}\).</p><div class="na-nalogi"><p>\(A = 7{,}9\ \text{kJ} - 13{,}7\ \text{kJ}\)</p><p>\(A = -5{,}9\ \text{kJ}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Klada 2 kg drsi s 4 m/s po vodoravni podlagi, \(k_{tr} = 0{,}2\). Kako daleč pride?</p><div class="na-nalogi"><p>\(k_{tr}mgs = \tfrac{1}{2}mv^2\), \(s = v^2/(2k_{tr}g) = 4{,}1\ \text{m}\).</p></div></li>
-              <li><p class="korak">Koliko dela opravi motor, da 1000 kg avto pospeši od 0 do 20 m/s po klancu navzgor za 10 m (brez izgub)?</p><div class="na-nalogi"><p>\(200\ \text{kJ} + 98\ \text{kJ} = 298\ \text{kJ}\).</p></div></li>
-              <li><p class="korak">Žoga pade z 2,0 m in se odbije na 1,5 m. Kolikšen delež energije se izgubi?</p><div class="na-nalogi"><p>25 %.</p></div></li>
+              <li><p class="korak">Kolesar z maso 80 kg (s kolesom) se iz mirovanja spusti s 30 m visokega klanca in ima spodaj 18 m/s. Koliko dela opravita trenje in upor?</p><div class="na-nalogi"><p>\(W_p = 80 \cdot 9{,}81 \cdot 30\ \text{J} = 23{,}5\ \text{kJ}\)</p><p>\(W_k = \dfrac{1}{2} \cdot 80 \cdot 18^2\ \text{J} = 13{,}0\ \text{kJ}\)</p><p>\(A = 13{,}0 - 23{,}5 = -10{,}6\ \text{kJ}\)</p></div></li>
+              <li><p class="korak">Otrok z maso 60 kg se spusti s 12 m visokega tobogana in ima spodaj 10 m/s. Koliko dela opravi trenje?</p><div class="na-nalogi"><p>\(W_p = 60 \cdot 9{,}81 \cdot 12\ \text{J} = 7{,}06\ \text{kJ}\)</p><p>\(W_k = \dfrac{1}{2} \cdot 60 \cdot 10^2\ \text{J} = 3{,}00\ \text{kJ}\)</p><p>\(A = 3{,}00 - 7{,}06 = -4{,}1\ \text{kJ}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Zavorna pot s trenjem</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Telo drsi po vodoravni podlagi s koeficientom trenja in se ustavi; iščeš pot.</p><ul class="kljucne"><li>drsi</li><li>koeficient trenja</li><li>kako daleč</li><li>zavorna pot</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Klada z maso 2,0 kg drsi s hitrostjo 4,0 m/s po vodoravni podlagi s koeficientom trenja 0,20. Kako daleč pride?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Delo trenja porabi vso kinetično energijo.</p><div class="na-nalogi"><p>\(k_{tr} m g s = \dfrac{1}{2}mv^2\) <span class="nn-op">/ \(: k_{tr} m g\)</span></p></div></li>
+              <li><p class="korak">Izrazi pot (masa se pokrajša) in izračunaj.</p><div class="na-nalogi"><p>\(s = \dfrac{v^2}{2 k_{tr} g} = \dfrac{4{,}0^2}{2 \cdot 0{,}20 \cdot 9{,}81}\ \text{m}\)</p><p>\(s = 4{,}1\ \text{m}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Avto zavira s 72 km/h na cesti s koeficientom trenja 0,60. Kolikšna je zavorna pot?</p><div class="na-nalogi"><p>\(v = 20\ \text{m/s}\)</p><p>\(s = \dfrac{20^2}{2 \cdot 0{,}60 \cdot 9{,}81}\ \text{m} = 34\ \text{m}\)</p></div></li>
+              <li><p class="korak">Hokejski plošček drsi z 10 m/s, koeficient trenja je 0,50. Kako daleč pride?</p><div class="na-nalogi"><p>\(s = \dfrac{10^2}{2 \cdot 0{,}50 \cdot 9{,}81}\ \text{m} = 10\ \text{m}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Izguba energije pri odboju</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Telo pade z ene višine in se odbije na manjšo; iščeš delež izgubljene energije.</p><ul class="kljucne"><li>odbije</li><li>delež energije</li><li>izgubi</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Žoga pade z višine 2,0 m in se odbije na 1,5 m. Kolikšen delež mehanske energije se izgubi?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Mehanska energija v najvišji točki je \(mgh\).</p><div class="na-nalogi"><p>pred: \(mg \cdot 2{,}0\ \text{m}\), po: \(mg \cdot 1{,}5\ \text{m}\)</p></div></li>
+              <li><p class="korak">Delež izgube je razlika, deljena z začetno energijo.</p><div class="na-nalogi"><p>\(\dfrac{mg(2{,}0 - 1{,}5)}{mg \cdot 2{,}0} = 0{,}25 = 25\ \%\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Žoga pade z 1,5 m in se odbije na 0,90 m. Kolikšen delež energije se izgubi?</p><div class="na-nalogi"><p>\(\dfrac{1{,}5 - 0{,}90}{1{,}5} = 0{,}40 = 40\ \%\)</p></div></li>
+              <li><p class="korak">Žoga pade s 4,0 m in se odbije na 2,4 m. Kolikšen delež energije se izgubi?</p><div class="na-nalogi"><p>\(\dfrac{4{,}0 - 2{,}4}{4{,}0} = 0{,}40 = 40\ \%\)</p></div></li>
               </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Vzmet in energija (izstrelitev, stiskanje)</h4>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Vzmet in energija (izstrelitev, stiskanje)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> vzmet pospeši ali ustavi telo.</p><ul class="kljucne"><li>„stisnjena vzmet izstreli“</li><li>„zadene vzmet in jo stisne“</li><li>„odbijač“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vzmet s koeficientom \(400\ \text{N/m}\) stisnemo za \(10\ \text{cm}\) in z njo navpično izstrelimo kroglico z maso \(20\ \text{g}\). S kolikšno hitrostjo zapusti vzmet in kako visoko se dvigne? (Višino med stiskanjem zanemarimo.)</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izračunaj prožnostno energijo stisnjene vzmeti.</p><div class="na-nalogi"><p>\(W_{pr} = \tfrac{1}{2} \cdot 400 \cdot 0{,}10^2\ \text{J} = 2{,}0\ \text{J}\).</p></div></li>
-              <li><p class="korak">Izenači z energijo v drugi legi (kinetična ob izstrelitvi, potencialna na vrhu).</p><div class="na-nalogi"><p>\(\tfrac{1}{2}mv^2 = 2{,}0\ \text{J}\); \(mgh = 2{,}0\ \text{J}\).</p></div></li>
-              <li><p class="korak">Izračunaj neznanke.</p><div class="na-nalogi"><p>\(v = \sqrt{2 \cdot 2{,}0/0{,}020} = 14\ \text{m/s}\), \(h = \dfrac{2{,}0}{0{,}020 \cdot 9{,}81} = 10\ \text{m}\).</p></div></li>
+              <li><p class="korak">Izračunaj prožnostno energijo stisnjene vzmeti.</p><div class="na-nalogi"><p>\(W_{pr} = \dfrac{1}{2} \cdot 400\ \text{N/m} \cdot (0{,}10\ \text{m})^2 = 2{,}0\ \text{J}\)</p></div></li>
+              <li><p class="korak">Izenači z energijo v drugi legi (kinetična ob izstrelitvi, potencialna na vrhu).</p><div class="na-nalogi"><p>\(\dfrac{1}{2}mv^2 = 2{,}0\ \text{J}\)</p><p>\(mgh = 2{,}0\ \text{J}\)</p></div></li>
+              <li><p class="korak">Izračunaj neznanke.</p><div class="na-nalogi"><p>\(v = \sqrt{\dfrac{2 \cdot 2{,}0}{0{,}020}}\ \text{m/s} = 14\ \text{m/s}\)</p><p>\(h = \dfrac{2{,}0}{0{,}020 \cdot 9{,}81}\ \text{m} = 10\ \text{m}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Voziček 0,5 kg z 2 m/s zadene vzmet s \(k = 200\ \text{N/m}\). Največji skrček?</p><div class="na-nalogi"><p>\(x = v\sqrt{m/k} = 0{,}10\ \text{m}\).</p></div></li>
-              <li><p class="korak">Kolikokrat višje leti kroglica, če vzmet stisnemo dvakrat bolj?</p><div class="na-nalogi"><p>Štirikrat (\(W_{pr} \propto x^2\)).</p></div></li>
-              <li><p class="korak">Utež 1 kg spustimo na vzmet s \(k = 1000\ \text{N/m}\) z višine 0,5 m nad njo. Približen skrček?</p><div class="na-nalogi"><p>\(mg(0{,}5 + x) = \tfrac{1}{2}kx^2\): \(x \approx 0{,}11\ \text{m}\).</p></div></li>
+              <li><p class="korak">Vzmet s \(k = 250\ \text{N/m}\) stisnemo za 8,0 cm in z njo navpično izstrelimo kroglico z maso 10 g. S kolikšno hitrostjo jo zapusti in kako visoko se dvigne?</p><div class="na-nalogi"><p>\(W_{pr} = \dfrac{1}{2} \cdot 250 \cdot 0{,}080^2\ \text{J} = 0{,}80\ \text{J}\)</p><p>\(v = \sqrt{\dfrac{2 \cdot 0{,}80}{0{,}010}}\ \text{m/s} = 13\ \text{m/s}\)</p><p>\(h = \dfrac{0{,}80}{0{,}010 \cdot 9{,}81}\ \text{m} = 8{,}2\ \text{m}\)</p></div></li>
+              <li><p class="korak">Vzmet s \(k = 600\ \text{N/m}\) stisnemo za 5,0 cm in izstrelimo kroglico z maso 30 g. S kolikšno hitrostjo jo zapusti in kako visoko se dvigne?</p><div class="na-nalogi"><p>\(W_{pr} = \dfrac{1}{2} \cdot 600 \cdot 0{,}050^2\ \text{J} = 0{,}75\ \text{J}\)</p><p>\(v = \sqrt{\dfrac{2 \cdot 0{,}75}{0{,}030}}\ \text{m/s} = 7{,}1\ \text{m/s}\)</p><p>\(h = \dfrac{0{,}75}{0{,}030 \cdot 9{,}81}\ \text{m} = 2{,}5\ \text{m}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Največji skrček vzmeti</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Telo z dano hitrostjo zadene vzmet in jo stisne; iščeš največji skrček.</p><ul class="kljucne"><li>zadene vzmet</li><li>največji skrček</li><li>stisne</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Voziček z maso 0,50 kg zadene s hitrostjo 2,0 m/s vzmet s \(k = 200\ \text{N/m}\). Za koliko se vzmet največ skrči?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Ob največjem skrčku voziček miruje: vsa kinetična energija je prožnostna.</p><div class="na-nalogi"><p>\(\dfrac{1}{2}mv^2 = \dfrac{1}{2}kx^2\) <span class="nn-op">/ \(\cdot \dfrac{2}{k}\)</span></p></div></li>
+              <li><p class="korak">Izrazi skrček in izračunaj.</p><div class="na-nalogi"><p>\(x = v\sqrt{\dfrac{m}{k}} = 2{,}0 \cdot \sqrt{\dfrac{0{,}50}{200}}\ \text{m}\)</p><p>\(x = 0{,}10\ \text{m}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Voziček z maso 1,2 kg zadene s 3,0 m/s vzmet s \(k = 300\ \text{N/m}\). Kolikšen je največji skrček?</p><div class="na-nalogi"><p>\(x = 3{,}0 \cdot \sqrt{\dfrac{1{,}2}{300}}\ \text{m}\)</p><p>\(x = 0{,}19\ \text{m}\)</p></div></li>
+              <li><p class="korak">Klada z maso 0,80 kg zadene z 1,5 m/s vzmet s \(k = 500\ \text{N/m}\). Kolikšen je največji skrček?</p><div class="na-nalogi"><p>\(x = 1{,}5 \cdot \sqrt{\dfrac{0{,}80}{500}}\ \text{m}\)</p><p>\(x = 0{,}060\ \text{m}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -293,20 +371,33 @@
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
 
-            <div class="tip-naloge" id="tip-7">
-              <h4>Naloga 7: Delo tlaka <span class="badge-vr">PZ</span></h4>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Delo tlaka <span class="badge-vr">PZ</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> plin spremeni prostornino, podan je tlak ali diagram \(p(V)\).</p><ul class="kljucne"><li>„razširi se pri stalnem tlaku“</li><li>„stisnemo plin“</li><li>diagram \(p\)–\(V\)</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Plin se pri stalnem tlaku \(2{,}0 \cdot 10^{5}\ \text{Pa}\) razširi s \(3{,}0\ \text{l}\) na \(5{,}0\ \text{l}\). Koliko dela opravi plin in koliko dela prejme?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Pretvori prostornino v \(\text{m}^3\) in izračunaj \(\Delta V\).</p><div class="na-nalogi"><p>\(\Delta V = 2{,}0\ \text{l} = 2{,}0 \cdot 10^{-3}\ \text{m}^3\).</p></div></li>
-              <li><p class="korak">Pri stalnem tlaku je delo plina \(p\Delta V\), sicer ploščina pod grafom.</p><div class="na-nalogi"><p>\(p\Delta V = 2{,}0 \cdot 10^{5} \cdot 2{,}0 \cdot 10^{-3}\ \text{J} = 400\ \text{J}\).</p></div></li>
-              <li><p class="korak">Določi predznak: prejeto delo je \(A = -p\Delta V\).</p><div class="na-nalogi"><p>Plin opravi 400 J dela, prejme \(A = -400\ \text{J}\).</p></div></li>
+              <li><p class="korak">Pretvori prostornino v \(\text{m}^3\) in izračunaj \(\Delta V\).</p><div class="na-nalogi"><p>\(\Delta V = 5{,}0\ \text{l} - 3{,}0\ \text{l} = 2{,}0\ \text{l}\)</p><p>\(\Delta V = 2{,}0 \cdot 10^{-3}\ \text{m}^3\)</p></div></li>
+              <li><p class="korak">Pri stalnem tlaku je delo plina \(p\Delta V\).</p><div class="na-nalogi"><p>\(p\Delta V = 2{,}0 \cdot 10^{5}\ \text{Pa} \cdot 2{,}0 \cdot 10^{-3}\ \text{m}^3 = 400\ \text{J}\)</p></div></li>
+              <li><p class="korak">Določi predznak: prejeto delo je \(A = -p\Delta V\).</p><div class="na-nalogi"><p>plin opravi 400 J dela</p><p>plin prejme \(A = -400\ \text{J}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko dela prejme plin pri stalni prostornini?</p><div class="na-nalogi"><p>0.</p></div></li>
-              <li><p class="korak">V diagramu \(p(V)\) tlak linearno pade s 3 bar na 1 bar, prostornina naraste z 1 l na 3 l. Delo plina?</p><div class="na-nalogi"><p>Trapez: \(\tfrac{1}{2}(3 + 1) \cdot 10^{5} \cdot 2 \cdot 10^{-3} = 400\ \text{J}\).</p></div></li>
-              <li><p class="korak">Plin stisnemo pri 1 bar z 10 l na 6 l. Prejeto delo?</p><div class="na-nalogi"><p>\(A = +400\ \text{J}\).</p></div></li>
+              <li><p class="korak">Plin se pri stalnem tlaku \(1{,}5 \cdot 10^5\ \text{Pa}\) razširi z 2,0 l na 6,0 l. Koliko dela opravi in koliko ga prejme?</p><div class="na-nalogi"><p>\(\Delta V = 4{,}0 \cdot 10^{-3}\ \text{m}^3\)</p><p>\(p\Delta V = 1{,}5 \cdot 10^5 \cdot 4{,}0 \cdot 10^{-3}\ \text{J} = 600\ \text{J}\)</p><p>prejme \(A = -600\ \text{J}\)</p></div></li>
+              <li><p class="korak">Plin pri stalnem tlaku \(3{,}0 \cdot 10^5\ \text{Pa}\) stisnemo s 4,0 l na 2,5 l. Koliko dela prejme?</p><div class="na-nalogi"><p>\(\Delta V = -1{,}5 \cdot 10^{-3}\ \text{m}^3\)</p><p>\(A = -p\Delta V = -3{,}0 \cdot 10^5 \cdot (-1{,}5 \cdot 10^{-3})\ \text{J}\)</p><p>\(A = +450\ \text{J}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Delo plina iz diagrama \(p(V)\) <span class="badge-vr">PZ</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Tlak se med spremembo spreminja; dan je graf \(p(V)\). Delo je ploščina pod grafom.</p><ul class="kljucne"><li>diagram \(p(V)\)</li><li>linearno</li><li>ploščina</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V diagramu \(p(V)\) tlak linearno pade s 3,0 bar na 1,0 bar, prostornina pa naraste z 1,0 l na 3,0 l. Koliko dela opravi plin?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Ploščina pod premico je trapez.</p><div class="na-nalogi"><p>\(A' = \dfrac{p_1 + p_2}{2} \cdot \Delta V\)</p></div></li>
+              <li><p class="korak">Vstavi v enotah SI.</p><div class="na-nalogi"><p>\(A' = \dfrac{(3{,}0 + 1{,}0) \cdot 10^5\ \text{Pa}}{2} \cdot 2{,}0 \cdot 10^{-3}\ \text{m}^3\)</p><p>\(A' = 400\ \text{J}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Tlak linearno pade s 4,0 bar na 2,0 bar, prostornina naraste z 2,0 l na 5,0 l. Koliko dela opravi plin?</p><div class="na-nalogi"><p>\(A' = \dfrac{(4{,}0 + 2{,}0) \cdot 10^5}{2} \cdot 3{,}0 \cdot 10^{-3}\ \text{J}\)</p><p>\(A' = 900\ \text{J}\)</p></div></li>
+              <li><p class="korak">Tlak linearno pade s 5,0 bar na 1,0 bar, prostornina naraste z 1,0 l na 2,0 l. Koliko dela opravi plin?</p><div class="na-nalogi"><p>\(A' = \dfrac{(5{,}0 + 1{,}0) \cdot 10^5}{2} \cdot 1{,}0 \cdot 10^{-3}\ \text{J}\)</p><p>\(A' = 300\ \text{J}\)</p></div></li>
               </ol>
             </div>
           </div>
