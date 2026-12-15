@@ -413,6 +413,7 @@ asimptote, ničle, \(f(0)\), predznaki :: iz tega nariši graf :: \(\frac{x + 1}
 \(180^\circ = \pi\) :: stopinje v radiane :: \(60^\circ = \frac{\pi}{3}\)
 ## Enačbe
 \(\sin x = a\): \(x = x_0 + 2k\pi,\ \pi - x_0 + 2k\pi\) :: dve družini rešitev :: \(\sin x = \frac12\): \(\frac{\pi}{6}, \frac{5\pi}{6}\)
+@ kotne_enotska :: \(\sin x = \frac12\): premica \(y = \frac12\) seka krožnico v dveh točkah
 \(\cos x = a\): \(x = \pm x_0 + 2k\pi\) :: simetrično :: \(\cos x = 0\): \(\frac{\pi}{2} + k\pi\)
 \(\tan x = a\): \(x = x_0 + k\pi\) :: ena družina :: \(\tan x = 1\): \(\frac{\pi}{4} + k\pi\)
 ! Ne pozabi \(+ 2k\pi\) (pri tangensu \(+ k\pi\)).

@@ -332,5 +332,20 @@ risbe.racionalna_graf = () => {
   return c.svg("Graf (x + 1)/(x − 2): ničla −1, pol 2, vodoravna asimptota y = 1");
 };
 
+risbe.kotne_enotska = () => {
+  const c = platno("pr-ke", { x0: -1.9, x1: 1.9, y0: -1.35, y1: 1.45, u: 70 });
+  const r = Math.sqrt(3) / 2;
+  c.krivulja(0, 2 * Math.PI, (t) => [Math.cos(t), Math.sin(t)], "s-k1");
+  c.crta([-1.5, 0.5], [1.5, 0.5], "s-asim");
+  c.crta([0, 0], [r, 0.5], "s-k3");
+  c.crta([0, 0], [-r, 0.5], "s-k3");
+  c.tocka([r, 0.5]); c.tocka([-r, 0.5]);
+  c.napis([r, 0.5], "π/6", "s-txt-k3", 6, -6, "start");
+  c.napis([-r, 0.5], "5π/6", "s-txt-k3", -6, -6, "end");
+  c.napis([1.5, 0.5], "y = ½", "s-txt-k2", 0, 14, "end");
+  c.napis([1, 0], "1", "s-txt-b", 4, 14, "start");
+  return c.svg("Enotska krožnica: sin x = 1/2 ima v eni periodi rešitvi π/6 in 5π/6");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
