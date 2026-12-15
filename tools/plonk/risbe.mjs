@@ -3709,5 +3709,24 @@ risbe.por_para = () => {
   return c.svg("Por in para");
 };
 
+risbe.verbos_bota = () => {
+  const c = platno("pr-vb", { x0: 0, x1: 20, y0: 0, y1: 5.2, u: 24, osi: false });
+  const U = 24, w = 4.2, h = 1.3;
+  const t = [[["yo", "puedo"], ["nosotros", "podemos"]], [["tú", "puedes"], ["vosotros", "podéis"]], [["él/ella", "puede"], ["ellos", "pueden"]]];
+  c.d(`<path d="M${c.X(0.6)},${c.Y(4.9)} L${c.X(0.6 + w)},${c.Y(4.9)} L${c.X(0.6 + w)},${c.Y(4.9 - 2 * h)} L${c.X(0.6 + 2 * w)},${c.Y(4.9 - 2 * h)} L${c.X(0.6 + 2 * w)},${c.Y(4.9 - 3 * h)} L${c.X(0.6)},${c.Y(4.9 - 3 * h)} Z" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>`);
+  t.forEach((r, j) => r.forEach(([o, f], i) => {
+    const x = 0.6 + i * w, y = 4.9 - j * h;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" fill="none" stroke="#C9CCD6"/>`);
+    c.napis([x + w / 2, y - 0.45], o, "s-txt-muted", 0, 5, "middle");
+    c.napis([x + w / 2, y - 0.95], f, (j === 2 || i === 0) ? "s-txt-k4" : "s-txt-k1", 0, 5, "middle");
+  }));
+  c.napis([10.0, 4.4], "»čevelj«: menjava samoglasnika", "s-txt-k4", 0, 5, "start");
+  c.napis([10.0, 3.6], "o → ue: poder, dormir, jugar (u)", "s-txt-b", 0, 5, "start");
+  c.napis([10.0, 2.9], "e → ie: querer, preferir", "s-txt-b", 0, 5, "start");
+  c.napis([10.0, 2.2], "e → i: pedir, repetir", "s-txt-b", 0, 5, "start");
+  c.napis([10.0, 1.2], "nosotros, vosotros: brez menjave", "s-txt-k1", 0, 5, "start");
+  return c.svg("Glagoli z menjavo samoglasnika");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
