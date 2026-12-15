@@ -3091,5 +3091,18 @@ risbe.osascomp = () => {
   return c.svg("Vrstni red pridevnikov");
 };
 
+risbe.inverzija = () => {
+  const c = platno("pr-inv", { x0: 0, x1: 20, y0: 0, y1: 5.4, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, t, k) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${1.2 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`); c.napis([x + w / 2, y - 0.6], t, k, 0, 5, "middle"); };
+  c.napis([0.3, 4.4], "navadno:", "s-txt-muted", 0, 5, "start");
+  box(3.6, 5.0, 2.0, "#E0E7FF", "I", "s-txt-b"); box(5.8, 5.0, 2.4, "#FEF3C7", "had", "s-txt-k4"); box(8.4, 5.0, 6.6, "#F1F5F9", "never seen such a place.", "s-txt-b");
+  c.napis([0.3, 2.2], "inverzija:", "s-txt-muted", 0, 5, "start");
+  box(3.6, 2.8, 2.6, "#FEE2E2", "Never", "s-txt-k2"); box(6.4, 2.8, 2.4, "#FEF3C7", "had", "s-txt-k4"); box(9.0, 2.8, 2.0, "#E0E7FF", "I", "s-txt-b"); box(11.2, 2.8, 5.6, "#F1F5F9", "seen such a place.", "s-txt-b");
+  c.d(`<path class="s-k4" d="M${c.X(7.0)},${c.Y(3.8)} L${c.X(7.6)},${c.Y(2.8)}" fill="none" marker-end="url(#pr-inv-p)"/>`);
+  c.napis([10, 0.6], "Never / Rarely / Not only / Hardly … + pomožni glagol + osebek", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Inverzija po nikalnem prislovu");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
