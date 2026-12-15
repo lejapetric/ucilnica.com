@@ -3319,5 +3319,27 @@ risbe.wechselpraepositionen = () => {
   return c.svg("Dvojni predlogi");
 };
 
+risbe.sibka_sklanjatev = () => {
+  const c = platno("pr-ssk", { x0: 0, x1: 20, y0: 0, y1: 5.8, u: 24, osi: false });
+  const U = 24, w = 2.6, h = 0.95;
+  const st = ["", "m.", "ž.", "s.", "mn."];
+  const vr = [["Nom.", "-e", "-e", "-e", "-en"], ["Akk.", "-en", "-e", "-e", "-en"], ["Dat.", "-en", "-en", "-en", "-en"], ["Gen.", "-en", "-en", "-en", "-en"]];
+  st.forEach((t, i) => c.napis([0.3 + i * w + w / 2, 5.3], t, "s-txt-b", 0, 5, "middle"));
+  vr.forEach((r, j) => {
+    const y = 4.9 - j * h;
+    r.forEach((t, i) => {
+      const x = 0.3 + i * w, e = t === "-e";
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" fill="${i === 0 ? "#F1F5F9" : e ? "#FEF3C7" : "#FFFFFF"}" stroke="#C9CCD6"/>`);
+      c.napis([x + w / 2, y - h / 2], t, i === 0 ? "s-txt-b" : e ? "s-txt-k4" : "s-txt-k1", 0, 5, "middle");
+    });
+  });
+  c.napis([13.6, 4.4], "za der / die / das:", "s-txt-b", 0, 5, "start");
+  c.napis([13.6, 3.6], "5 × -e (rumeno),", "s-txt-k4", 0, 5, "start");
+  c.napis([13.6, 2.9], "vse drugo -en", "s-txt-k1", 0, 5, "start");
+  c.napis([13.6, 1.8], "ein: m. -er, s. -es", "s-txt-k3", 0, 5, "start");
+  c.napis([13.6, 1.1], "brez člena: kot člen", "s-txt-k3", 0, 5, "start");
+  return c.svg("Šibka pridevniška sklanjatev");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
