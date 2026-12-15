@@ -692,5 +692,19 @@ risbe.pravokotni_trikotnik = () => {
   return c.svg("Pravokotni trikotnik: sin α = a/c, cos α = b/c, tan α = a/b; a² = c·p, b² = c·q, v² = p·q");
 };
 
+risbe.odstotki_trak = () => {
+  const c = platno("pr-ot", { x0: -0.6, x1: 10.8, y0: -1.6, y1: 2.6, u: 26, osi: false });
+  const W = 10, h = 1, d = 0.15 * W;
+  c.d(`<rect class="s-k1" x="${c.X(0)}" y="${c.Y(h)}" width="${c.X(W) - c.X(0)}" height="${c.Y(0) - c.Y(h)}" fill="none"/>`);
+  c.d(`<rect class="s-k2" x="${c.X(0)}" y="${c.Y(h)}" width="${c.X(d) - c.X(0)}" height="${c.Y(0) - c.Y(h)}" fill="none"/>`);
+  for (let k = 1; k < 10; k++) c.crta([k, 0], [k, h], "s-pom");
+  c.napis([d / 2, h], "d = 12", "s-txt-k2", 0, -6, "middle");
+  c.napis([W / 2 + 1, h], "osnova c = 80", "s-txt-k1", 0, -6, "middle");
+  c.napis([d / 2, 0], "15 %", "s-txt-k2", 0, 15, "middle");
+  c.napis([W, 0], "100 %", "s-txt-k1", 0, 15, "end");
+  c.napis([5, 0], "vsak razdelek 10 %", "s-txt-b", 0, 34, "middle");
+  return c.svg("Delež d je p % osnove c: d = p/100 · c, p = d/c · 100 %");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
