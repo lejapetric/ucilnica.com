@@ -754,5 +754,20 @@ risbe.atom_nivoji = () => {
   return c.svg("Energijski nivoji vodika: navzdol atom izseva foton, navzgor ga absorbira; hν = W<sub>n</sub> − W<sub>m</sub>");
 };
 
+risbe.razpadni_zakon = () => {
+  const c = platno("pr-rz", { x0: -1.4, x1: 9.2, y0: -1.2, y1: 5.0, u: 26, osi: false });
+  c.crta([0, 0], [8.6, 0], "s-os"); c.crta([0, 0], [0, 4.7], "s-os");
+  c.napis([8.6, 0], "t", "s-txt-b", 0, 15, "end"); c.napis([0, 4.7], "N", "s-txt-b", -6, 6, "end");
+  const N0 = 4, T = 2;
+  c.krivulja(0, 8.4, (t) => [t, N0 * Math.pow(2, -t / T)]);
+  const lab = ["N₀", "N₀/2", "N₀/4", "N₀/8"];
+  for (let k = 0; k <= 3; k++) {
+    const t = k * T, y = N0 / Math.pow(2, k);
+    if (k > 0) { c.crta([t, 0], [t, y], "s-pom"); c.crta([0, y], [t, y], "s-pom"); c.napis([t, 0], (k > 1 ? k : "") + "t½", "s-txt-k2", 0, 15, "middle"); }
+    c.tocka([t, y]); c.napis([0, y], lab[k], "s-txt-b", -5, 4, "end");
+  }
+  return c.svg("Razpadni zakon: v vsakem razpolovnem času ostane polovica jeder (in polovična aktivnost)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
