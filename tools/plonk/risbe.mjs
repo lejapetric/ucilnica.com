@@ -2947,5 +2947,27 @@ risbe.zgradba_eseja_en = () => {
   return c.svg("Zgradba eseja v angleščini");
 };
 
+risbe.casovni_trak_casi = () => {
+  const c = platno("pr-ctc", { x0: 0, x1: 20, y0: 0, y1: 7.2, u: 24, osi: false });
+  const N = 12;
+  c.d(`<line class="s-os" x1="${c.X(0.4)}" y1="${c.Y(1.6)}" x2="${c.X(19.6)}" y2="${c.Y(1.6)}" marker-end="url(#pr-ctc-p)"/>`);
+  c.crta([N, 1.2], [N, 7.0], "s-pom");
+  c.napis([N, 1.6], "NOW", "s-txt-b", 0, 18, "middle");
+  c.napis([1.4, 1.6], "past", "s-txt-muted", 0, 18, "middle"); c.napis([18.0, 1.6], "future", "s-txt-muted", 0, 18, "middle");
+  c.tocka([3.4, 1.6], "s-tocka"); c.tocka([7.0, 1.6], "s-tocka");
+  c.crta([3.4, 1.6], [3.4, 4.7], "s-k4"); c.napis([3.4, 5.6], "past perfect", "s-txt-k4", 0, -6, "middle");
+  c.napis([3.4, 5.6], "had left", "s-txt-muted", 0, 12, "middle");
+  c.crta([7.0, 1.6], [7.0, 3.1], "s-k2"); c.napis([7.0, 4.0], "past simple", "s-txt-k2", 0, -6, "middle");
+  c.napis([7.0, 4.0], "arrived", "s-txt-muted", 0, 12, "middle");
+  c.d(`<path class="s-k1" d="M${c.X(8.6)},${c.Y(1.6)} Q${c.X(10.3)},${c.Y(3.4)} ${c.X(N)},${c.Y(1.6)}" fill="none"/>`);
+  c.napis([10.0, 3.2], "present perfect", "s-txt-k1", 0, -4, "middle");
+  c.napis([10.0, 3.2], "have lived (since)", "s-txt-muted", 0, 12, "middle");
+  c.tocka([16.6, 1.6], "s-tocka");
+  c.d(`<path class="s-k3" d="M${c.X(13.0)},${c.Y(1.6)} Q${c.X(14.8)},${c.Y(3.2)} ${c.X(16.6)},${c.Y(1.6)}" fill="none"/>`);
+  c.napis([16.6, 4.4], "future perfect", "s-txt-k3", 0, -6, "middle");
+  c.napis([16.6, 4.4], "by 2030 will have …", "s-txt-muted", 0, 12, "middle");
+  return c.svg("Glagolski časi na časovnem traku");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
