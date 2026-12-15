@@ -1490,5 +1490,22 @@ risbe.linearni_trend = () => {
   return c.svg("Trend gre skozi (0, ȳ); naklon b̂ je sprememba na eno obdobje");
 };
 
+risbe.binomska_stolpci = () => {
+  const c = platno("pr-bs", { x0: -1.4, x1: 12.2, y0: -1.3, y1: 7.6, u: 22, osi: false });
+  const p = [0.028, 0.121, 0.233, 0.267, 0.2, 0.103, 0.037, 0.009, 0.001, 0, 0];
+  const v = (y) => y * 24;
+  c.crta([-0.6, 0], [11.8, 0], "s-os"); c.crta([-0.6, 0], [-0.6, 7.2], "s-os");
+  for (const y of [0.1, 0.2]) { c.crta([-0.75, v(y)], [-0.6, v(y)], "s-os"); c.napis([-0.6, v(y)], String(y).replace(".", ","), "s-txt-b", -5, 4, "end"); }
+  p.forEach((q, k) => {
+    if (q > 0) c.d(`<rect x="${c.X(k - 0.35)}" y="${c.Y(v(q))}" width="${0.7 * 22}" height="${c.Y(0) - c.Y(v(q))}" fill="${k <= 2 ? "#DC2626" : "#4F46E5"}" fill-opacity="0.35" stroke="${k <= 2 ? "#DC2626" : "#4F46E5"}"/>`);
+    c.napis([k, 0], String(k), "s-txt-b", 0, 14, "middle");
+  });
+  c.crta([3, 0], [3, 7.2], "s-pom");
+  c.napis([3, 7.2], "M = np = 3", "s-txt-k1", 6, 6, "start");
+  c.napis([1, v(0.233)], "P(X ≤ 2)", "s-txt-k2", 0, -24, "middle");
+  c.napis([11.8, 0], "k", "s-txt-b", 0, 14, "end");
+  return c.svg("B(10; 0,3): višina stolpca je P(X = k), vsota vseh je 1");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
