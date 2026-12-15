@@ -2986,5 +2986,19 @@ risbe.delezi_izpita_ang = () => {
   return c.svg("Deleži delov izpita iz angleščine");
 };
 
+risbe.register_pisma = () => {
+  const c = platno("pr-rp", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.3)}" y="${c.Y(6.3)}" width="${11.2 * U}" height="${6.0 * U}" rx="6" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.d(`<rect x="${c.X(11.9)}" y="${c.Y(6.3)}" width="${7.8 * U}" height="${6.0 * U}" rx="6" fill="#FEF3C7" stroke="#5B6178"/>`);
+  c.napis([5.9, 5.6], "formalno", "s-txt-b", 0, 5, "middle"); c.napis([15.8, 5.6], "neformalno", "s-txt-b", 0, 5, "middle");
+  const L = [["Dear Sir or Madam, / Dear Mr Lee,", "Hi Tom, / Dear Kate,"], ["I am writing to …", "Thanks for your email!"], ["do not, I would like", "don't, I'd love to"], ["I look forward to hearing from you.", "Can't wait to see you!"], ["Yours faithfully / sincerely,", "Best wishes, / Love,"]];
+  L.forEach(([a, b], i) => {
+    c.napis([0.8, 4.6 - i * 0.9], a, "s-txt-k1", 0, 5, "start");
+    c.napis([12.4, 4.6 - i * 0.9], b, "s-txt-k4", 0, 5, "start");
+  });
+  return c.svg("Formalno in neformalno pismo");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
