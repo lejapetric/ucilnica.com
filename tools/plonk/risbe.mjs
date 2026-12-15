@@ -1996,5 +1996,32 @@ risbe.topologije = () => {
   return c.svg("Topologije: zvezda (okvara stikala ustavi vse), vodilo (malo kabla), obroč");
 };
 
+risbe.model_komuniciranja = () => {
+  const c = platno("pr-mk", { x0: 0, x1: 20, y0: -0.8, y1: 3.8, u: 24, osi: false });
+  const U = 24;
+  const sk = (x, t, f) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(2.4)}" width="${4.2 * U}" height="${1.4 * U}" rx="4" fill="${f}" stroke="#5B6178" stroke-width="1.3"/>`); c.napis([x + 2.1, 1.7], t, "s-txt-b", 0, 5, "middle"); };
+  sk(0.2, "pošiljatelj", "#EEF2FF"); sk(7.9, "kanal", "#FFFBEB"); sk(15.6, "prejemnik", "#F0FDF4");
+  c.crta([4.4, 1.7], [7.9, 1.7], "s-k1"); c.crta([12.1, 1.7], [15.6, 1.7], "s-k1");
+  c.napis([6.15, 1.7], "sporočilo", "s-txt-k1", 0, -8, "middle");
+  c.napis([10, 3.2], "šum ↓", "s-txt-k2", 0, 0, "middle");
+  c.d(`<path d="M${c.X(17.7)},${c.Y(1.0)} L${c.X(17.7)},${c.Y(0)} L${c.X(2.3)},${c.Y(0)} L${c.X(2.3)},${c.Y(1.0)}" fill="none" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="5 3"/>`);
+  c.napis([10, 0], "povratna zveza (dvosmerno)", "s-txt-b", 0, 16, "middle");
+  return c.svg("Model komuniciranja: šum moti prenos, povratna zveza pove, ali je sporočilo prišlo");
+};
+
+risbe.drevo_kode = () => {
+  const c = platno("pr-dk", { x0: 0, x1: 20, y0: -0.4, y1: 5.4, u: 24, osi: false });
+  const voz = (p) => c.tocka(p);
+  const list = (p, t) => { c.tocka(p, "s-tocka-2"); c.napis(p, t, "s-txt-k2", 0, 18, "middle"); };
+  const R = [3, 5], n1 = [6, 3.8], n2 = [9, 2.6], n3 = [12, 1.4];
+  c.crta(R, [1.5, 3.8], "s-k1"); c.crta(R, n1, "s-k1"); c.crta(n1, [4.5, 2.6], "s-k1"); c.crta(n1, n2, "s-k1");
+  c.crta(n2, [7.5, 1.4], "s-k1"); c.crta(n2, n3, "s-k1"); c.crta(n3, [10.5, 0.2], "s-k1"); c.crta(n3, [13.5, 0.2], "s-k1");
+  [R, n1, n2, n3].forEach(voz);
+  list([1.5, 3.8], "A = 0"); list([4.5, 2.6], "B = 10"); list([7.5, 1.4], "C = 110"); list([10.5, 0.2], "D = 1110"); list([13.5, 0.2], "E = 1111");
+  c.napis([2.2, 4.4], "0", "s-txt-b", -6, 0, "end"); c.napis([4.5, 4.4], "1", "s-txt-b", 6, 0, "start");
+  c.napis([14.5, 4.2], "znaki so le v listih", "s-txt-k1", 0, 0, "start"); c.napis([14.5, 4.2], "→ nobena koda ni", "s-txt-k1", 0, 18, "start"); c.napis([14.5, 4.2], "predpona druge", "s-txt-k1", 0, 36, "start");
+  return c.svg("Koda s predpono kot drevo: levo 0, desno 1; najpogostejši znak ima najkrajšo kodo");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

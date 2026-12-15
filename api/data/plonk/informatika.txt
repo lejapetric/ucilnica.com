@@ -9,11 +9,13 @@ avtorske pravice, licence :: intelektualna lastnina :: Creative Commons
 varstvo osebnih podatkov :: GDPR :: privolitev
 ## Komuniciranje
 pošiljatelj, kanal, prejemnik, šum :: model komuniciranja :: Shannon
+@ model_komuniciranja :: Model komuniciranja
 ## Kode in kodiranje
 \(n\) bitov da \(2^n\) kombinacij :: koliko stanj :: 8 bitov = 256 znakov
 ASCII (7 bitov), Unicode (UTF-8) :: kodiranje znakov :: »A« = 65
 paritetni bit :: zaznava napake :: sodo število enic
 \(I = \log_2 N\) :: količina informacije (bit) :: 8 enako verjetnih izidov: 3 biti
+@ drevo_kode :: Koda s predpono
 ! 1 B = 8 bitov; 1 KiB = 1024 B.
 
 === informacijska_tehnologija
