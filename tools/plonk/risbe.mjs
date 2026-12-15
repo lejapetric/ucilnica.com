@@ -859,5 +859,23 @@ risbe.indukcija_palica = () => {
   return c.svg("Palica drsi po tirnicah v polju B: Uᵢ = Blv, Iᵢ = Uᵢ/R; smer toka po Lenzu nasprotuje spremembi pretoka");
 };
 
+risbe.krozenje_naboja = () => {
+  const c = platno("pr-kn", { x0: -4.4, x1: 6.0, y0: -3.6, y1: 3.6, u: 24, osi: false });
+  c.d(`<defs><marker id="pr-kn-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-kn-q)"/>`);
+  for (const [x, y] of [[-3.6, 2.8], [-3.6, -2.8], [3.6, 2.8], [3.6, -2.8], [-3.6, 0], [0, 3.2], [0, -3.2]]) c.napis([x, y], "×", "s-txt-b", 0, 4, "middle");
+  c.krivulja(0, 2 * Math.PI, (t) => [2.5 * Math.cos(t), 2.5 * Math.sin(t)]);
+  c.tocka([0, 0], "s-tocka-2");
+  c.crta([0, 0], [-1.77, -1.77], "s-k1");
+  c.napis([-0.88, -0.88], "r", "s-txt-k1", -6, -4, "end");
+  c.tocka([2.5, 0], "s-tocka");
+  vek([2.5, 0], [2.5, 2.2], "s-k3");
+  c.napis([2.5, 2.2], "v", "s-txt-k3", 8, 4, "start");
+  vek([2.5, 0], [1.0, 0], "s-k2");
+  c.napis([2.5, 0], "F = evB", "s-txt-k2", 10, 18, "start");
+  c.napis([5.8, 3.2], "B (v list)", "s-txt-b", 0, 4, "end");
+  return c.svg("Pozitiven delec kroži v polju B: magnetna sila je centripetalna, evB = mv²/r, zato r = mv/(eB)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
