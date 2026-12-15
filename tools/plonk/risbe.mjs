@@ -1403,5 +1403,25 @@ risbe.titracija_pribor = () => {
   return c.svg("Titracija: n(titrant) = c · V");
 };
 
+risbe.fazni_diagram_vode = () => {
+  const c = platno("pr-fd", { x0: -2.6, x1: 15.4, y0: -1.8, y1: 9.4, u: 18, osi: false });
+  c.crta([0, 0], [14, 0], "s-os"); c.crta([0, 0], [0, 9], "s-os");
+  c.napis([0, 9], "p", "s-txt-b", 6, 4, "start"); c.napis([14, 0], "T", "s-txt-b", 0, 15, "end");
+  const TT = [4.0, 1.6], KT = [12.5, 7.6];
+  c.krivulja(0, 1, (t) => [0.6 + (TT[0] - 0.6) * t, 0.2 + (TT[1] - 0.2) * t ** 1.6], "s-k1");
+  c.krivulja(0, 1, (t) => [TT[0] - 0.5 * t, TT[1] + 7.0 * t], "s-k1");
+  c.krivulja(0, 1, (t) => [TT[0] + (KT[0] - TT[0]) * t, TT[1] + (KT[1] - TT[1]) * t ** 1.7], "s-k1");
+  c.tocka(TT, "s-tocka-2"); c.tocka(KT, "s-tocka-2");
+  c.napis(TT, "trojna točka", "s-txt-k2", 8, 14, "start");
+  c.napis(KT, "kritična točka", "s-txt-k2", -6, -8, "end");
+  c.napis([1.8, 3.4], "led", "s-txt-b", 0, 4, "middle");
+  c.napis([6.6, 6.0], "voda", "s-txt-b", 0, 4, "middle");
+  c.napis([11.0, 2.0], "para", "s-txt-b", 0, 4, "middle");
+  c.crta([0, 5.0], [14, 5.0], "s-pom"); c.napis([0, 5.0], "101 kPa", "s-txt-k3", -4, 4, "end");
+  c.napis([3.76, 0], "0 °C", "s-txt-k3", 0, 15, "middle"); c.napis([10.1, 0], "100 °C", "s-txt-k3", 0, 15, "middle");
+  c.crta([3.76, 0], [3.76, 5.0], "s-pom"); c.crta([10.1, 0], [10.1, 5.0], "s-pom");
+  return c.svg("Črta taljenja vode je nagnjena v levo: pod tlakom se led tali");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
