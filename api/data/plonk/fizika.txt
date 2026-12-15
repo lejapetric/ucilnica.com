@@ -244,6 +244,8 @@ transverzalno / longitudinalno :: odmik pravokoten / vzporeden s smerjo :: vrv /
 \(l = k\frac{\lambda}{2}\) :: stoječe valovanje (struna) :: osnovna: \(\lambda = 2l\)
 \(l = (2k - 1)\frac{\lambda}{4}\) :: cev, odprta na enem koncu :: osnovna: \(\lambda = 4l\)
 \(\nu_u = |\nu_1 - \nu_2|\) :: utripanje :: 440 Hz in 444 Hz: 4 Hz
+@ stojece_valovanje :: \(\nu_n = n\frac{c}{2l}\), \(c = \sqrt{F/\mu}\)
+
 ## Lom in uklon
 \(\frac{\sin\alpha}{\sin\beta} = \frac{c_1}{c_2}\) :: lomni zakon :: frekvenca se ne spremeni
 ## Doppler in zvok

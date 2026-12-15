@@ -995,5 +995,21 @@ risbe.pv_diagram = () => {
   return c.svg("Diagram p–V: izobara vodoravna, izohora navpična, izoterma hiperbola pV = konst.; A in C na isti izotermi");
 };
 
+risbe.stojece_valovanje = () => {
+  const c = platno("pr-sv2", { x0: -2.6, x1: 10.0, y0: -3.2, y1: 3.4, u: 22, osi: false });
+  c.d(`<defs><marker id="pr-sv2-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const l = 9;
+  c.crta([0, -1.8], [0, 1.8], "s-os"); c.crta([l, -1.8], [l, 1.8], "s-os");
+  c.krivulja(0, l, (x) => [x, 1.5 * Math.sin((3 * Math.PI * x) / l)]);
+  c.krivulja(0, l, (x) => [x, -1.5 * Math.sin((3 * Math.PI * x) / l)], "s-k2");
+  for (let k = 0; k <= 3; k++) c.tocka([(k * l) / 3, 0], "s-tocka-2");
+  c.napis([0, 0], "vozel", "s-txt-b", -8, 4, "end");
+  c.napis([l / 6, 1.5], "hrbet", "s-txt-b", 0, -6, "middle");
+  c.d(`<line class="s-k3" x1="${c.X(l / 3)}" y1="${c.Y(-2.4)}" x2="${c.X((2 * l) / 3)}" y2="${c.Y(-2.4)}" marker-start="url(#pr-sv2-q)" marker-end="url(#pr-sv2-q)"/>`);
+  c.napis([l / 2, -2.4], "λ/2", "s-txt-k3", 0, 16, "middle");
+  c.napis([l / 2, 2.6], "l = 3 · λ/2", "s-txt-b", 0, 0, "middle");
+  return c.svg("Stoječe valovanje na struni (3. lastno nihanje): vozla λ/2 narazen, na krajiščih vozla");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
