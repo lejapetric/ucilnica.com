@@ -363,5 +363,22 @@ risbe.geometrija_kocka = () => {
   return c.svg("Kocka: prostorska diagonala AG oklepa z osnovno ploskvijo kot φ, projekcija je AC");
 };
 
+risbe.liki_vrtenina = () => {
+  const c = platno("pr-lv", { x0: -4.2, x1: 5.2, y0: -1.6, y1: 5.0, u: 26, osi: false });
+  c.crta([0, -1.2], [0, 4.8], "s-pom");
+  c.krivulja(0, Math.PI, (t) => [3 * Math.cos(t), 0.6 * Math.sin(t)], "s-pom");
+  c.krivulja(Math.PI, 2 * Math.PI, (t) => [3 * Math.cos(t), 0.6 * Math.sin(t)], "s-k1");
+  c.crta([-3, 0], [0, 4], "s-k1");
+  c.crta([0, 0], [3, 0], "s-k2");
+  c.crta([3, 0], [0, 4], "s-k2");
+  c.crta([0, 0], [0, 4], "s-k2");
+  c.pravi([0, 0], [1, 0], [0, 1]);
+  c.napis([1.5, 0], "r", "s-txt-k2", 0, 16, "middle");
+  c.napis([0, 2], "v", "s-txt-k2", -8, 4, "end");
+  c.napis([1.5, 2], "s", "s-txt-k2", 8, 0, "start");
+  c.napis([0, 4.8], "os", "s-txt-b", 6, 6, "start");
+  return c.svg("Pravokotni trikotnik, zavrten okoli katete v, da stožec s polmerom r in stranico s");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
