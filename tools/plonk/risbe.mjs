@@ -3645,5 +3645,21 @@ risbe.maison_etre = () => {
   return c.svg("Glagoli z être");
 };
 
+risbe.oraciones_si = () => {
+  const c = platno("pr-osi", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24;
+  c.napis([7.6, 5.2], "si + …", "s-txt-b", 0, 5, "middle"); c.napis([15.0, 5.2], "posledica", "s-txt-b", 0, 5, "middle");
+  const r = [["1 realno", "presente", "futuro / presente", "#DCFCE7"], ["2 možno", "imperfecto subj.", "condicional", "#FEF3C7"], ["3 nemogoče", "pluscuamp. subj.", "condicional compuesto", "#FEE2E2"]];
+  r.forEach(([a, b, d, f], i) => {
+    const y = 4.6 - i * 1.4;
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${19.4 * U}" height="${1.15 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.7, y - 0.58], a, "s-txt-b", 0, 5, "start");
+    c.napis([7.6, y - 0.58], b, "s-txt-k1", 0, 5, "middle");
+    c.napis([15.0, y - 0.58], d, "s-txt-k2", 0, 5, "middle");
+  });
+  c.napis([10, 0.25], "Si tuviera dinero, viajaría. · po »si« ni futuro ne condicional", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Pogojni stavki s si");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
