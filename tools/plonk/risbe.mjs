@@ -1843,5 +1843,19 @@ risbe.prepis_prevod = () => {
   return c.svg("Prepis in prevod: mRNA je komplementarna matrični verigi, enaka kodirajoči (U namesto T)");
 };
 
+risbe.plenilec_plen = () => {
+  const c = platno("pr-plp", { x0: -1.4, x1: 21.0, y0: -1.2, y1: 6.4, u: 26, osi: false });
+  c.crta([0, 0], [16.2, 0], "s-os"); c.crta([0, 0], [0, 5.6], "s-os");
+  c.krivulja(0, 16, (x) => [x, 2.9 + 2.0 * Math.sin(x * 0.85)], "s-k1");
+  c.krivulja(0, 16, (x) => [x, 1.6 + 0.9 * Math.sin(x * 0.85 - 1.3)], "s-k2");
+  const v1 = Math.PI / 2 / 0.85, v2 = (Math.PI / 2 + 1.3) / 0.85;
+  c.crta([v1, 4.9], [v1, 0], "s-pom"); c.crta([v2, 2.5], [v2, 0], "s-pom");
+  c.napis([(v1 + v2) / 2, 0], "zamik", "s-txt-b", 0, 16, "middle");
+  c.napis([16, 2.9 + 2.0 * Math.sin(16 * 0.85)], "plen (zajci)", "s-txt-k1", 6, 5, "start");
+  c.napis([16, 1.6 + 0.9 * Math.sin(16 * 0.85 - 1.3)], "plenilci (risi)", "s-txt-k2", 6, 5, "start");
+  c.napis([0, 5.6], "število", "s-txt-b", 6, 4, "start"); c.napis([16.2, 0], "čas", "s-txt-b", 0, 16, "end");
+  return c.svg("Plenilec in plen: vrh plenilcev zaostaja za vrhom plena, plena je več");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
