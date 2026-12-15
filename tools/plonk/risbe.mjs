@@ -2120,5 +2120,23 @@ risbe.oceansko_celinsko = () => {
   return c.svg("Proti vzhodu se amplituda veča: oceansko → celinsko podnebje");
 };
 
+risbe.monsun = () => {
+  const c = platno("pr-mon", { x0: 0, x1: 20, y0: -0.8, y1: 4.6, u: 24, osi: false });
+  const U = 24;
+  const panel = (x, naslov, kopno, morje, levo) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(1.2)}" width="${4.6 * U}" height="${1.2 * U}" fill="#D9F99D" stroke="#65A30D" stroke-width="1"/>`);
+    c.d(`<rect x="${c.X(x + 4.6)}" y="${c.Y(1.2)}" width="${4.6 * U}" height="${1.2 * U}" fill="#BFDBFE" stroke="#2563EB" stroke-width="1"/>`);
+    c.napis([x + 2.3, 0.6], "kopno", "s-txt-b", 0, 5, "middle"); c.napis([x + 6.9, 0.6], "morje", "s-txt-b", 0, 5, "middle");
+    c.napis([x + 2.3, 1.9], kopno, "s-txt-k2", 0, 5, "middle"); c.napis([x + 6.9, 1.9], morje, "s-txt-k1", 0, 5, "middle");
+    const y = 3.0;
+    if (levo) { c.crta([x + 7.6, y], [x + 1.6, y], "s-k2"); c.d(`<path d="M${c.X(x + 1.6)},${c.Y(y)} l9,-5 l0,10 Z" fill="#DC2626"/>`); }
+    else { c.crta([x + 1.6, y], [x + 7.6, y], "s-k1"); c.d(`<path d="M${c.X(x + 7.6)},${c.Y(y)} l-9,-5 l0,10 Z" fill="#2563EB"/>`); }
+    c.napis([x + 4.6, 3.9], naslov, "s-txt-b", 0, 5, "middle");
+  };
+  panel(0.4, "poletje: vlažen veter, dež", "N (toplo)", "V", true);
+  panel(10.4, "zima: suh veter, suša", "V (mrzlo)", "N", false);
+  return c.svg("Monsun: veter piha od visokega (V) k nizkemu (N) tlaku");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
