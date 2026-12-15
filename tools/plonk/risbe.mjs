@@ -2865,5 +2865,20 @@ risbe.trzno_ravnovesje = () => {
   return c.svg("Tržno ravnovesje in najvišja cena");
 };
 
+risbe.miselni_vzorec_env = () => {
+  const c = platno("pr-mve", { x0: 0, x1: 20, y0: 0, y1: 7.6, u: 24, osi: false });
+  const U = 24, S = [10, 3.9];
+  const v = [[3.2, 6.6, "reduce waste", "s-txt-k1"], [16.8, 6.6, "renewable energy", "s-txt-k2"], [2.6, 3.9, "recycle", "s-txt-k3"], [17.4, 3.9, "climate change", "s-txt-k4"], [3.2, 1.2, "carbon footprint", "s-txt-k2"], [16.8, 1.2, "sustainable", "s-txt-k1"], [10, 7.1, "pollution", "s-txt-k3"], [10, 0.6, "endangered species", "s-txt-k4"]];
+  v.forEach(([x, y]) => c.crta(S, [x, y]));
+  v.forEach(([x, y, t, k]) => {
+    const w = t.length * 0.36 + 0.8;
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.42)}" width="${w * U}" height="${0.84 * U}" rx="9" fill="#FFFFFF" stroke="#C9CCD6"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  });
+  c.d(`<rect x="${c.X(7.6)}" y="${c.Y(4.5)}" width="${4.8 * U}" height="${1.2 * U}" rx="12" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.napis(S, "environment", "s-txt-b", 0, 5, "middle");
+  return c.svg("Miselni vzorec besedišča: okolje");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
