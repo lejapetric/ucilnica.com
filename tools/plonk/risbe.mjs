@@ -1776,5 +1776,23 @@ risbe.encim_temperatura = () => {
   return c.svg("Vpliv temperature na encim: do optimuma hitrost narašča, nad njim encim denaturira");
 };
 
+risbe.tipi_izbora = () => {
+  const c = platno("pr-ti", { x0: -0.4, x1: 18.4, y0: -1.6, y1: 5.0, u: 26, osi: false });
+  const g = (m, s, a) => (x) => a * Math.exp(-Math.pow((x - m) / s, 2) / 2);
+  const panel = (x0, ime, nov) => {
+    c.crta([x0, 0], [x0 + 5.4, 0], "s-os");
+    c.krivulja(x0 + 0.1, x0 + 5.3, (x) => [x, g(x0 + 2.7, 0.9, 2.6)(x)], "s-pom");
+    c.krivulja(x0 + 0.1, x0 + 5.3, (x) => [x, nov(x - x0)], "s-k1");
+    c.napis([x0 + 2.7, 0], ime, "s-txt-k2", 0, 18, "middle");
+  };
+  panel(0, "stabilizacijski", (x) => g(2.7, 0.55, 3.6)(x));
+  panel(6.3, "usmerjevalni", (x) => g(3.5, 0.85, 2.6)(x));
+  panel(12.6, "razcepni", (x) => g(1.4, 0.55, 2.2)(x) + g(4.0, 0.55, 2.2)(x));
+  c.napis([2.7, 4.3], "prednost: povprečni", "s-txt-b", 0, -8, "middle");
+  c.napis([9, 4.3], "prednost: ena skrajnost", "s-txt-b", 0, -8, "middle");
+  c.napis([15.3, 4.3], "prednost: obe skrajnosti", "s-txt-b", 0, -8, "middle");
+  return c.svg("Tipi naravnega izbora: siva krivulja pred izborom, modra po njem");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
