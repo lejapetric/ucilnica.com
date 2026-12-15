@@ -1922,5 +1922,20 @@ risbe.kladogram = () => {
 };
 
 
+risbe.povrsina_prostornina = () => {
+  const c = platno("pr-pv", { x0: -0.4, x1: 17.6, y0: -2.2, y1: 4.6, u: 26, osi: false });
+  const kocka = (x, a, pv) => {
+    const d = a * 0.35;
+    c.d(`<path d="M${c.X(x)},${c.Y(a)} L${c.X(x + d)},${c.Y(a + d)} L${c.X(x + a + d)},${c.Y(a + d)} L${c.X(x + a)},${c.Y(a)} Z" fill="#E0E7FF" stroke="#5B6178" stroke-width="1.2"/>`);
+    c.d(`<path d="M${c.X(x + a)},${c.Y(0)} L${c.X(x + a + d)},${c.Y(d)} L${c.X(x + a + d)},${c.Y(a + d)} L${c.X(x + a)},${c.Y(a)} Z" fill="#C7D2FE" stroke="#5B6178" stroke-width="1.2"/>`);
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(a)}" width="${a * 26}" height="${a * 26}" fill="#EEF2FF" stroke="#5B6178" stroke-width="1.2"/>`);
+    c.napis([x + a / 2, 0], `a = ${a} cm`, "s-txt-b", 0, 16, "middle");
+    c.napis([x + a / 2, 0], `P/V = ${pv} cm⁻¹`, "s-txt-k2", 0, 34, "middle");
+  };
+  kocka(1.2, 1, 6); kocka(5.2, 2, 3); kocka(10, 3, 2);
+  c.napis([15.4, 2.4], "P = 6a²", "s-txt-k1", 0, 0, "start"); c.napis([15.4, 2.4], "V = a³", "s-txt-k1", 0, 18, "start");
+  return c.svg("Večji organizem ali celica ima manjše razmerje površina : prostornina");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
