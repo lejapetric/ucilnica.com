@@ -1,0 +1,18 @@
+<svg viewBox="0 0 508 186.4" width="508" height="186.4" role="img" aria-label="True, false ali not given" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-tfng-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="146" y="20" width="216" height="26.400000000000002" rx="6" fill="#F1F5F9" stroke="#5B6178"/>
+<text class="s-txt-b" x="254" y="38.2" text-anchor="middle">trditev: podčrtaj ključne besede</text>
+<rect x="146" y="65.6" width="216" height="26.400000000000002" rx="6" fill="#F1F5F9" stroke="#5B6178"/>
+<text class="s-txt-b" x="254" y="83.8" text-anchor="middle">poišči mesto v besedilu</text>
+<line class="s-pom" x1="254" y1="47.6" x2="254" y2="64.4" marker-end="url(#pr-tfng-p)"/>
+<line class="s-pom" x1="254" y1="93.2" x2="95.6" y2="119.6" marker-end="url(#pr-tfng-p)"/>
+<rect x="30.8" y="120.8" width="129.60000000000002" height="26.400000000000002" rx="6" fill="#DCFCE7" stroke="#5B6178"/>
+<text class="s-txt-k3" x="95.6" y="139" text-anchor="middle">isto (parafraza) → T</text>
+<line class="s-pom" x1="254" y1="93.2" x2="254" y2="119.6" marker-end="url(#pr-tfng-p)"/>
+<rect x="189.2" y="120.8" width="129.60000000000002" height="26.400000000000002" rx="6" fill="#FEE2E2" stroke="#5B6178"/>
+<text class="s-txt-k2" x="254" y="139" text-anchor="middle">nasprotno → F</text>
+<line class="s-pom" x1="254" y1="93.2" x2="412.4" y2="119.6" marker-end="url(#pr-tfng-p)"/>
+<rect x="347.6" y="120.8" width="129.60000000000002" height="26.400000000000002" rx="6" fill="#FEF3C7" stroke="#5B6178"/>
+<text class="s-txt-k4" x="412.4" y="139" text-anchor="middle">ni podatka → NG</text>
+<text class="s-txt-muted" x="254" y="169" text-anchor="middle">NG: ne sklepaj iz lastnega znanja</text>
+</svg>
