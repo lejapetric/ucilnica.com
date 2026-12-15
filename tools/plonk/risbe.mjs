@@ -4384,5 +4384,19 @@ risbe.delezi_izpita_slo_pm = () => {
   return c.svg("Deleži delov poklicne mature iz slovenščine");
 };
 
+risbe.faze_sporocanja = () => {
+  const c = platno("pr-fsp", { x0: 0, x1: 20, y0: 0, y1: 4.6, u: 24, osi: false });
+  const U = 24;
+  const st = [["1 načrtuj", "komu, zakaj", "obkroži točke", "#E0E7FF"], ["2 uredi", "ključne besede", "uvod, jedro, sklep", "#FEF3C7"], ["3 ubesedi", "knjižni jezik", "vikanje, izrazi", "#DCFCE7"], ["4 preveri", "vse točke", "obseg, pravopis", "#FEE2E2"]];
+  st.forEach(([a, b, d, f], i) => {
+    const x = 0.3 + i * 4.95;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(4.3)}" width="${4.4 * U}" height="${2.4 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 2.2, 3.65], a, "s-txt-b", 0, 5, "middle"); c.napis([x + 2.2, 2.95], b, "s-txt-k1", 0, 5, "middle"); c.napis([x + 2.2, 2.35], d, "s-txt-muted", 0, 5, "middle");
+    if (i < 3) c.d(`<line class="s-pom" x1="${c.X(x + 4.45)}" y1="${c.Y(3.1)}" x2="${c.X(x + 4.9)}" y2="${c.Y(3.1)}" marker-end="url(#pr-fsp-p)"/>`);
+  });
+  c.napis([10, 0.9], "največ točk izgubiš z manjkajočo vsebinsko točko", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Faze sporočanja pri tvorbi besedila");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
