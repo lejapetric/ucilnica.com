@@ -1060,5 +1060,24 @@ risbe.ps_trendi = () => {
   return c.svg("Trendi v periodnem sistemu: polmer narašča levo in navzdol, ionizacijska energija in elektronegativnost desno in navzgor (F)");
 };
 
+risbe.peptidna_vez = () => {
+  const c = platno("pr-pv2", { x0: -0.4, x1: 16.4, y0: -2.2, y1: 3.0, u: 20, osi: false });
+  const t = (x, y, s, cls = "s-txt-b") => c.napis([x, y], s, cls, 0, 5, "middle");
+  t(0.6, 0, "H₂N"); c.crta([1.3, 0], [1.9, 0], "s-k1");
+  t(2.4, 0, "CH"); c.crta([2.4, -0.4], [2.4, -1.1], "s-k1"); t(2.4, -1.5, "R₁");
+  c.crta([2.9, 0], [3.5, 0], "s-k1");
+  t(4.0, 0, "C", "s-txt-k2"); c.crta([3.9, 0.4], [3.9, 1.3], "s-k2"); c.crta([4.1, 0.4], [4.1, 1.3], "s-k2"); t(4.0, 1.7, "O", "s-txt-k2");
+  c.crta([4.4, 0], [5.0, 0], "s-k2");
+  t(5.5, 0, "N", "s-txt-k2"); c.crta([5.5, -0.4], [5.5, -1.1], "s-k2"); t(5.5, -1.5, "H", "s-txt-k2");
+  c.crta([5.9, 0], [6.5, 0], "s-k1");
+  t(7.0, 0, "CH"); c.crta([7.0, -0.4], [7.0, -1.1], "s-k1"); t(7.0, -1.5, "R₂");
+  c.crta([7.5, 0], [8.1, 0], "s-k1"); t(9.0, 0, "COOH");
+  c.d(`<rect fill="none" stroke="#C2410C" stroke-dasharray="4 3" x="${c.X(3.5)}" y="${c.Y(2.3)}" width="${2.6 * 20}" height="${4.3 * 20}" rx="6"/>`);
+  t(4.8, 2.6, "peptidna vez", "s-txt-k2");
+  t(13.4, 0.6, "N-konec levo,");
+  t(13.4, -0.6, "C-konec desno");
+  return c.svg("Dipeptid: peptidna vez –CO–NH– nastane iz COOH prve in NH₂ druge aminokisline, izstopi voda");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
