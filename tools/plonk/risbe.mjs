@@ -280,5 +280,19 @@ risbe.korenska_grafi = () => {
   return c.svg("Graf √x je zrcalna slika x² (x ≥ 0) čez premico y = x; ∛x je definiran za vse x");
 };
 
+risbe.eksponentna_grafi = () => {
+  const c = platno("pr-eg", { x0: -3.4, x1: 3.6, y0: -1.0, y1: 4.6, u: 26 });
+  c.crta([-3.2, 0], [3.4, 0], "s-asim");
+  c.krivulja(-3.2, 2.1, (x) => [x, 2 ** x], "s-k1");
+  c.krivulja(-2.1, 3.2, (x) => [x, 0.5 ** x], "s-k2");
+  c.tocka([0, 1]); c.tocka([1, 2]); c.tocka([-1, 2]);
+  c.napis([2.05, 4.1], "2ˣ", "s-txt-k1", 6, 4, "start");
+  c.napis([-2.05, 4.1], "(½)ˣ", "s-txt-k2", -6, 4, "end");
+  c.napis([0, 1], "(0, 1)", "s-txt-b", 16, 4, "start");
+  c.napis([1, 2], "(1, a)", "s-txt-b", 8, 4, "start");
+  c.napis([3.4, 0], "y = 0", "s-txt-k2", -2, 14, "end");
+  return c.svg("Grafa 2^x (narašča) in (1/2)^x (pada) gresta skozi (0, 1), asimptota y = 0");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
