@@ -2060,5 +2060,27 @@ risbe.klimogram = () => {
   return c.svg("Klimogram (Ljubljana, okvirno): stolpci padavine, črta temperatura; zmernocelinsko podnebje");
 };
 
+risbe.starostne_piramide = () => {
+  const c = platno("pr-pir", { x0: 0, x1: 20, y0: -1.6, y1: 6.2, u: 24, osi: false });
+  const U = 24;
+  const pir = (cx, sirine, ime, opis) => {
+    const h = 5.4 / sirine.length;
+    sirine.forEach((w, i) => {
+      const y = i * h;
+      c.d(`<rect x="${c.X(cx - w)}" y="${c.Y(y + h)}" width="${w * U}" height="${h * U - 1}" fill="#C7D2FE" stroke="#4F46E5" stroke-width="0.6"/>`);
+      c.d(`<rect x="${c.X(cx)}" y="${c.Y(y + h)}" width="${w * U}" height="${h * U - 1}" fill="#FECACA" stroke="#DC2626" stroke-width="0.6"/>`);
+    });
+    c.crta([cx, 0], [cx, 5.5], "s-os");
+    c.napis([cx, 0], ime, "s-txt-b", 0, 16, "middle");
+    c.napis([cx, 0], opis, "s-txt-k1", 0, 32, "middle");
+  };
+  pir(3.2, [2.9, 2.5, 2.1, 1.7, 1.35, 1.0, 0.7, 0.45, 0.25], "piramida", "mlado, rast");
+  pir(10, [2.0, 2.0, 1.95, 1.9, 1.85, 1.75, 1.5, 1.1, 0.6], "zvon", "ustaljeno");
+  pir(16.8, [1.3, 1.45, 1.6, 1.8, 2.0, 2.1, 1.9, 1.5, 0.9], "žara", "staro, upad");
+  c.napis([0.2, 5.5], "starost", "s-txt-k2", 0, -4, "start");
+  c.napis([18.8, 5.5], "M | Ž", "s-txt-k2", 0, -4, "end");
+  return c.svg("Starostne piramide: osnova = rodnost, vrh = življenjska doba");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
