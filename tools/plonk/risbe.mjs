@@ -4352,5 +4352,20 @@ risbe.dramski_trikotnik = () => {
   return c.svg("Dramski trikotnik");
 };
 
+risbe.obrnjena_piramida = () => {
+  const c = platno("pr-obp", { x0: 0, x1: 20, y0: 0, y1: 5.4, u: 24, osi: false });
+  const P = [[0.4, 5.1], [11.6, 5.1], [6.0, 0.3]];
+  c.d(`<polygon points="${P.map(([x, y]) => c.X(x) + "," + c.Y(y)).join(" ")}" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.crta([1.95, 3.8], [10.05, 3.8], "s-pom"); c.crta([3.5, 2.4], [8.5, 2.4], "s-pom");
+  c.napis([6.0, 4.45], "naslov + bistvo", "s-txt-b", 0, 5, "middle");
+  c.napis([6.0, 3.1], "podrobnosti", "s-txt-k1", 0, 5, "middle");
+  c.napis([6.0, 1.7], "ozadje", "s-txt-muted", 0, 5, "middle");
+  c.napis([12.4, 4.45], "kdo? kaj? kje? kdaj?", "s-txt-k2", 0, 5, "start");
+  c.napis([12.4, 3.1], "kako? zakaj? navedek", "s-txt-k1", 0, 5, "start");
+  c.napis([12.4, 1.7], "manj pomembno", "s-txt-muted", 0, 5, "start");
+  c.napis([12.4, 0.6], "vest: brez mnenja", "s-txt-k4", 0, 5, "start");
+  return c.svg("Obrnjena piramida novice");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
