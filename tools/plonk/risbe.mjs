@@ -2256,5 +2256,19 @@ risbe.smeri_psihologije = () => {
   return c.svg("Razvoj psihologije: od introspekcije do kognitivne smeri");
 };
 
+risbe.likertova_lestvica = () => {
+  const c = platno("pr-lik", { x0: 0, x1: 20, y0: -1.4, y1: 2.6, u: 24, osi: false });
+  const U = 24;
+  c.napis([0.2, 2.1], "»Rad hodim v šolo.«", "s-txt-b", 0, 5, "start");
+  const opisi = ["sploh ne", "ne", "niti niti", "da", "popolnoma"];
+  for (let i = 0; i < 5; i++) {
+    const x = 2 + i * 4;
+    c.d(`<circle cx="${c.X(x)}" cy="${c.Y(0.8)}" r="10" fill="${i === 3 ? "#C7D2FE" : "#fff"}" stroke="#4F46E5" stroke-width="1.5"/>`);
+    c.napis([x, 0.8], `${i + 1}`, i === 3 ? "s-txt-b" : "s-txt-k1", 0, 5, "middle");
+    c.napis([x, 0], opisi[i], "s-txt-b", 0, 8, "middle");
+  }
+  return c.svg("Ocenjevalna (Likertova) lestvica: stopnja strinjanja 1–5");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
