@@ -656,5 +656,20 @@ risbe.statistika_histogram = () => {
   return c.svg("Histogram: razredi na osi x, frekvence kot višine stolpcev; stolpci se dotikajo");
 };
 
+risbe.razcep_drevo = () => {
+  const c = platno("pr-rd", { x0: -1.2, x1: 7.6, y0: -0.6, y1: 6.6, u: 26, osi: false });
+  const vr = [[360, 2], [180, 2], [90, 2], [45, 3], [15, 3], [5, null]];
+  vr.forEach(([n, p], i) => {
+    const x = i * 1.1 + 1, y = 6 - i * 1.15;
+    c.napis([x, y], String(n), p ? "s-txt-k1" : "s-txt-k2", 0, 5, "middle");
+    if (p) {
+      c.crta([x - 0.15, y - 0.25], [x - 0.75, y - 0.85], "s-pom");
+      c.crta([x + 0.15, y - 0.25], [x + 0.95, y - 0.85], "s-pom");
+      c.napis([x - 0.9, y - 1.15], String(p), "s-txt-k2", 0, 5, "middle");
+    }
+  });
+  return c.svg("Drevo razcepa: 360 = 2³ · 3² · 5 (vedno deli z najmanjšim prafaktorjem)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
