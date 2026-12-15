@@ -2310,5 +2310,17 @@ risbe.kohlberg = () => {
   return c.svg("Kohlberg: zakaj je prav, ne kaj je prav, določa raven");
 };
 
+risbe.eysenck_temperament = () => {
+  const c = platno("pr-ey", { x0: -10, x1: 10, y0: -5.6, y1: 5.6, u: 22, osi: false });
+  c.crta([-7, 0], [7, 0], "s-os"); c.crta([0, -4.6], [0, 4.6], "s-os");
+  c.d(`<circle cx="${c.X(0)}" cy="${c.Y(0)}" r="${4.2 * 22}" fill="none" stroke="#9CA3AF" stroke-dasharray="4 3"/>`);
+  c.napis([0, 4.6], "čustveno nestabilen", "s-txt-k2", 0, -6, "middle");
+  c.napis([0, -4.6], "stabilen", "s-txt-k2", 0, 16, "middle");
+  c.napis([-7, 0], "introvert", "s-txt-k1", -4, 4, "end"); c.napis([7, 0], "ekstravert", "s-txt-k1", 4, 4, "start");
+  c.napis([-2.4, 2.2], "melanholik", "s-txt-b", 0, 5, "middle"); c.napis([2.4, 2.2], "kolerik", "s-txt-b", 0, 5, "middle");
+  c.napis([-2.4, -2.2], "flegmatik", "s-txt-b", 0, 5, "middle"); c.napis([2.4, -2.2], "sangvinik", "s-txt-b", 0, 5, "middle");
+  return c.svg("Hipokratovi tipi na Eysenckovih dimenzijah");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
