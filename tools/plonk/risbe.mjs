@@ -2421,5 +2421,18 @@ risbe.agensi_socializacije = () => {
   return c.svg("Agensi socializacije: od primarne (družina) do sekundarne");
 };
 
+risbe.rodnost_slovenija = () => {
+  const c = platno("pr-rod", { x0: 1972, x1: 2030, y0: -3, y1: 19, u: 8.4, osi: false });
+  const pts = [[1980, 2.1], [1990, 1.46], [2000, 1.26], [2003, 1.2], [2008, 1.53], [2010, 1.57], [2016, 1.58], [2022, 1.55]];
+  const sy = (v) => (v - 0.9) * 12;
+  c.crta([1976, 0], [2026, 0], "s-os"); c.crta([1976, 0], [1976, 17], "s-os");
+  c.crta([1976, sy(2.1)], [2026, sy(2.1)], "s-pom"); c.napis([2026, sy(2.1)], "2,1 obnavljanje", "s-txt-k2", 0, -6, "end");
+  for (let i = 0; i < pts.length - 1; i++) c.crta([pts[i][0], sy(pts[i][1])], [pts[i + 1][0], sy(pts[i + 1][1])], "s-k1");
+  pts.forEach((p) => c.tocka([p[0], sy(p[1])], "s-tocka"));
+  for (const l of [1980, 2000, 2020]) c.napis([l, 0], `${l}`, "s-txt-b", 0, 16, "middle");
+  c.napis([2003, sy(1.2)], "1,2", "s-txt-k1", 0, 18, "middle"); c.napis([2022, sy(1.55)], "≈ 1,5", "s-txt-k1", 0, -10, "middle");
+  return c.svg("Celotna stopnja rodnosti v Sloveniji (okvirno): ves čas pod ravnjo obnavljanja");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
