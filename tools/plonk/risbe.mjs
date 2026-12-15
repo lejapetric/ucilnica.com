@@ -4235,5 +4235,26 @@ risbe.kacur_pot = () => {
   return c.svg("Kačurjeva pot navzdol");
 };
 
+risbe.alamut_prevara = () => {
+  const c = platno("pr-ala", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, a, b, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.8)}" width="${w * U}" height="${1.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y + 0.25], a, "s-txt-b", 0, 5, "middle"); c.napis([x, y - 0.4], b, k, 0, 5, "middle");
+  };
+  const pus = (a, b, k) => c.d(`<line class="${k}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ala-p)"/>`);
+  box(3.4, 5.0, 6.4, "#FEE2E2", "Hasan ibn Saba", "vodja, manipulator", "s-txt-k2");
+  box(10.0, 5.0, 5.6, "#FEF3C7", "»raj«", "vrtovi, Halima", "s-txt-k4");
+  box(16.6, 5.0, 6.2, "#E0E7FF", "fedajini", "Ibn Tahir", "s-txt-k1");
+  pus([6.6, 5.0], [7.2, 5.0], "s-pom"); pus([12.8, 5.0], [13.5, 5.0], "s-pom");
+  c.napis([6.9, 6.15], "mamilo", "s-txt-muted", 0, 5, "middle");
+  box(16.6, 2.0, 6.2, "#DCFCE7", "spoznanje", "vezir razkrije prevaro", "s-txt-k3");
+  pus([16.6, 4.2], [16.6, 2.8], "s-pom");
+  c.d(`<path class="s-k2" d="M${c.X(13.5)},${c.Y(2.0)} Q${c.X(8.0)},${c.Y(1.0)} ${c.X(3.4)},${c.Y(4.2)}" fill="none" stroke-dasharray="5 4" marker-end="url(#pr-ala-p)"/>`);
+  c.napis([9.0, 1.1], "vrne se, da bi ga ubil", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.3], "»Nič ni resnično, vse je dovoljeno.« · oblast nad verujočimi", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Hasanova prevara v Alamutu");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
