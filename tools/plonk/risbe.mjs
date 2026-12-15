@@ -4476,5 +4476,29 @@ risbe.klaviatura_intervali = () => {
   return c.svg("Klaviatura z intervali in trozvoki");
 };
 
+risbe.lok_romanika_gotika = () => {
+  const c = platno("pr-lok", { x0: 0, x1: 20, y0: 0, y1: 9, u: 24, osi: false });
+  const U = 24;
+  // romanski: debel zid, polkrožni lok, majhno okno
+  c.d(`<rect x="${c.X(1)}" y="${c.Y(6.6)}" width="${7.4 * U}" height="${5.6 * U}" fill="#FEF3C7" stroke="#5B6178"/>`);
+  c.d(`<path fill="#FFFFFF" stroke="#5B6178" d="M${c.X(3)},${c.Y(1)} L${c.X(3)},${c.Y(3.6)} A${1.7 * U},${1.7 * U} 0 0 1 ${c.X(6.4)},${c.Y(3.6)} L${c.X(6.4)},${c.Y(1)} Z"/>`);
+  c.d(`<rect x="${c.X(4.4)}" y="${c.Y(6.3)}" width="${0.6 * U}" height="${0.6 * U}" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.napis([4.7, 7.5], "romanika", "s-txt-b", 0, 0, "middle");
+  c.napis([4.7, 2.4], "polkrožni lok", "s-txt-k1", 0, 0, "middle");
+  c.napis([4.7, 0.25], "debel zid, majhno okno", "s-txt-muted", 0, 0, "middle");
+  // gotski: šilasti lok, oporniki, veliko okno
+  const m = 14.7;
+  c.d(`<path fill="#E0E7FF" stroke="#5B6178" d="M${c.X(m - 2)},${c.Y(1)} L${c.X(m - 2)},${c.Y(4)} Q${c.X(m - 1.6)},${c.Y(6.2)} ${c.X(m)},${c.Y(7)} Q${c.X(m + 1.6)},${c.Y(6.2)} ${c.X(m + 2)},${c.Y(4)} L${c.X(m + 2)},${c.Y(1)} Z"/>`);
+  c.d(`<circle cx="${c.X(m)}" cy="${c.Y(5.1)}" r="${0.7 * U}" fill="#FFFFFF" stroke="#5B6178"/>`);
+  c.crta([m, 1], [m, 4.4], "s-pom");
+  [-1, 1].forEach((sg) => c.d(`<path fill="#FEF3C7" stroke="#5B6178" d="M${c.X(m + sg * 2)},${c.Y(1)} L${c.X(m + sg * 2)},${c.Y(5.6)} L${c.X(m + sg * 3.3)},${c.Y(1)} Z"/>`));
+  c.napis([m, 7.5], "gotika", "s-txt-b", 0, 0, "middle");
+  c.napis([m, 5.1], "rozeta", "s-txt-muted", 0, 4, "middle");
+  c.napis([m + 0.5, 6.4], "šilasti lok", "s-txt-k2", 0, 0, "start");
+  c.napis([m + 3.4, 2.0], "opornik", "s-txt-k1", 0, 0, "start");
+  c.napis([m, 0.25], "visoko, svetlo, velika okna", "s-txt-muted", 0, 0, "middle");
+  return c.svg("Romanski in gotski lok");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
