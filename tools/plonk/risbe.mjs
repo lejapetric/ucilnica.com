@@ -3961,5 +3961,24 @@ risbe.glasovi_drevo = () => {
   return c.svg("Razvrstitev glasov");
 };
 
+risbe.sporazumevalni_model = () => {
+  const c = platno("pr-spm", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.2)}" y="${c.Y(5.4)}" width="${19.6 * U}" height="${5.2 * U}" rx="8" fill="#F8FAFC" stroke="#C9CCD6" stroke-dasharray="5 4"/>`);
+  c.napis([0.6, 4.9], "okoliščine: kraj, čas, odnos, namen", "s-txt-muted", 0, 5, "start");
+  const box = (x, y, w, f, a, b, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.8)}" width="${w * U}" height="${1.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y + 0.25], a, "s-txt-b", 0, 5, "middle"); c.napis([x, y - 0.4], b, k, 0, 5, "middle");
+  };
+  box(3.4, 3.0, 5.4, "#E0E7FF", "sporočevalec", "tvori", "s-txt-k1");
+  box(10, 3.0, 5.4, "#FEF3C7", "besedilo", "prenosnik", "s-txt-k4");
+  box(16.6, 3.0, 5.4, "#DCFCE7", "naslovnik", "sprejme", "s-txt-k3");
+  const pus = (a, b, k) => c.d(`<line class="${k}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-spm-p)"/>`);
+  pus([6.1, 3.0], [7.3, 3.0], "s-pom"); pus([12.7, 3.0], [13.9, 3.0], "s-pom");
+  c.d(`<path class="s-k2" d="M${c.X(16.6)},${c.Y(2.2)} Q${c.X(10)},${c.Y(0.2)} ${c.X(3.4)},${c.Y(2.2)}" fill="none" stroke-dasharray="5 4" marker-end="url(#pr-spm-p)"/>`);
+  c.napis([10, 0.45], "dvogovorno: vlogi se zamenjata", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Sporazumevalni dejavniki");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
