@@ -3188,5 +3188,24 @@ risbe.besedni_red_vprasanj = () => {
   return c.svg("Besedni red v vprašanjih");
 };
 
+risbe.satzklammer = () => {
+  const c = platno("pr-skl", { x0: 0, x1: 20, y0: -0.5, y1: 6.0, u: 24, osi: false });
+  const U = 24;
+  const st = [[0.3, 3.6, "#F1F5F9", "1. mesto"], [4.0, 2.8, "#FEE2E2", "2. mesto"], [6.9, 8.4, "#E0E7FF", "srednje polje"], [15.4, 4.3, "#FEF3C7", "konec"]];
+  st.forEach(([x, w, f, t]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(5.6)}" width="${w * U}" height="${4.6 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, 5.0], t, "s-txt-b", 0, 5, "middle");
+  });
+  const r = [["Heute", "gehe", "ich ins Kino.", ""], ["Ich", "habe", "das Buch", "gelesen."], ["Morgen", "muss", "ich früh", "aufstehen."], ["", "…, weil", "ich krank", "bin."]];
+  r.forEach(([a, b, m, k], i) => {
+    const y = 4.0 - i * 0.85;
+    c.napis([2.1, y], a, "s-txt-k3", 0, 5, "middle"); c.napis([5.4, y], b, "s-txt-k2", 0, 5, "middle");
+    c.napis([11.1, y], m, "s-txt-k1", 0, 5, "middle"); c.napis([17.55, y], k, "s-txt-k4", 0, 5, "middle");
+  });
+  c.d(`<path class="s-k2" d="M${c.X(5.4)},${c.Y(1.0)} Q${c.X(11.4)},${c.Y(0.3)} ${c.X(17.4)},${c.Y(1.0)}" fill="none"/>`);
+  c.napis([11.4, -0.15], "stavčni okvir", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Stavčni okvir v nemščini");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
