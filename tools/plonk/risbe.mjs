@@ -1011,5 +1011,23 @@ risbe.stojece_valovanje = () => {
   return c.svg("Stoječe valovanje na struni (3. lastno nihanje): vozla λ/2 narazen, na krajiščih vozla");
 };
 
+risbe.leca_slika = () => {
+  const c = platno("pr-ls", { x0: -7.4, x1: 9.4, y0: -3.6, y1: 3.4, u: 20, osi: false });
+  c.d(`<defs><marker id="pr-ls-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ls-q)"/>`);
+  const f = 2.5, a = 4.5, P = 1.6, b = (a * f) / (a - f), S = (-P * b) / a;
+  c.crta([-7.2, 0], [9.2, 0], "s-os");
+  c.d(`<line class="s-k1" x1="${c.X(0)}" y1="${c.Y(-3.2)}" x2="${c.X(0)}" y2="${c.Y(3.2)}" marker-start="url(#pr-ls-q)" marker-end="url(#pr-ls-q)"/>`);
+  c.tocka([-f, 0], "s-tocka-2"); c.tocka([f, 0], "s-tocka-2");
+  c.napis([-f, 0], "F", "s-txt-b", 0, 16, "middle"); c.napis([f, 0], "F′", "s-txt-b", 0, 16, "middle");
+  vek([-a, 0], [-a, P], "s-k2"); c.napis([-a, P], "P", "s-txt-k2", -6, 0, "end");
+  vek([b, 0], [b, S], "s-k2"); c.napis([b, S], "S", "s-txt-k2", 6, 8, "start");
+  c.crta([-a, P], [0, P], "s-k3"); c.crta([0, P], [b, S], "s-k3");
+  c.crta([-a, P], [b, S], "s-k3");
+  c.napis([-3.6, 0], "a", "s-txt-b", 0, 16, "middle");
+  c.napis([4.4, 0], "b", "s-txt-b", 0, -6, "middle");
+  return c.svg("Zbiralna leča: vzporedni žarek gre skozi F′, žarek skozi središče naravnost; 1/f = 1/a + 1/b");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
