@@ -2164,5 +2164,21 @@ risbe.porazdelitev_iq = () => {
   return c.svg("IQ: M = 100, SD = 15; 68 % med 85 in 115, 95 % med 70 in 130");
 };
 
+risbe.asertivnost = () => {
+  const c = platno("pr-as", { x0: 0, x1: 20, y0: -1.2, y1: 3.8, u: 24, osi: false });
+  const U = 24;
+  const sk = (x, t, pr, f, cls) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.2)}" width="${6 * U}" height="${1.3 * U}" rx="5" fill="${f}" stroke="#5B6178" stroke-width="1.2"/>`);
+    c.napis([x + 3, 2.55], t, "s-txt-b", 0, 5, "middle");
+    c.napis([x + 3, 1.3], pr, cls, 0, 5, "middle");
+  };
+  sk(0.2, "pasivno", "jaz izgubim", "#F3F4F6", "s-txt-b");
+  sk(7, "asertivno", "oba dobiva", "#DCFCE7", "s-txt-k1");
+  sk(13.8, "agresivno", "ti izgubiš", "#FEE2E2", "s-txt-k2");
+  c.crta([0.2, 0.4], [19.8, 0.4], "s-pom");
+  c.napis([10, 0.4], "»Jezi me, ko … Prosim, …« (jaz-sporočilo)", "s-txt-b", 0, 20, "middle");
+  return c.svg("Asertivnost: jasno in spoštljivo zagovarjam sebe, ne napadam drugega");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
