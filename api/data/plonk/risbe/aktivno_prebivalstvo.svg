@@ -1,0 +1,18 @@
+<svg viewBox="0 0 508 157.6" width="508" height="157.6" role="img" aria-label="Stopnja brezposelnosti se računa od aktivnih, ne od vseh prebivalcev" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-akt-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="134" y="21.2" width="240" height="26.400000000000002" rx="4" fill="#F3F4F6" stroke="#5B6178" stroke-width="1.1"/>
+<text class="s-txt-b" x="254" y="39.4" text-anchor="middle">delovno sposobno prebivalstvo</text>
+<rect x="38" y="64.4" width="192" height="26.400000000000002" rx="4" fill="#E0E7FF" stroke="#5B6178" stroke-width="1.1"/>
+<text class="s-txt-b" x="134" y="82.6" text-anchor="middle">aktivni</text>
+<rect x="278" y="64.4" width="192" height="26.400000000000002" rx="4" fill="#fff" stroke="#5B6178" stroke-width="1.1"/>
+<text class="s-txt-b" x="374" y="82.6" text-anchor="middle">neaktivni (dijaki, upokojenci)</text>
+<rect x="18.8" y="107.6" width="110.39999999999999" height="26.400000000000002" rx="4" fill="#DCFCE7" stroke="#5B6178" stroke-width="1.1"/>
+<text class="s-txt-b" x="74" y="125.8" text-anchor="middle">delovno aktivni</text>
+<rect x="138.8" y="107.6" width="110.39999999999999" height="26.400000000000002" rx="4" fill="#FEE2E2" stroke="#5B6178" stroke-width="1.1"/>
+<text class="s-txt-b" x="194" y="125.8" text-anchor="middle">brezposelni</text>
+<line class="s-pom" x1="254" y1="47.6" x2="134" y2="64.4"/>
+<line class="s-pom" x1="254" y1="47.6" x2="374" y2="64.4"/>
+<line class="s-pom" x1="134" y1="90.8" x2="74" y2="107.6"/>
+<line class="s-pom" x1="134" y1="90.8" x2="194" y2="107.6"/>
+<text class="s-txt-k2" x="374" y="125.8" text-anchor="middle">stopnja = brezposelni : aktivni · 100</text>
+</svg>
