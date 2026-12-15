@@ -318,5 +318,19 @@ risbe.polinomska_nicle = () => {
   return c.svg("Graf (x + 1)²(x − 2)/2: v dvojni ničli se dotakne osi, v enojni jo seka");
 };
 
+risbe.racionalna_graf = () => {
+  const c = platno("pr-rg", { x0: -4.6, x1: 6.4, y0: -3.2, y1: 4.6, u: 22 });
+  c.crta([2, -3.0], [2, 4.4], "s-asim");
+  c.crta([-4.4, 1], [6.2, 1], "s-asim");
+  c.krivulja(-4.4, 1.62, (x) => [x, (x + 1) / (x - 2)], "s-k1");
+  c.krivulja(2.43, 6.2, (x) => [x, (x + 1) / (x - 2)], "s-k1");
+  c.tocka([-1, 0]); c.tocka([0, -0.5]);
+  c.napis([-1, 0], "ničla", "s-txt-k1", -6, 16, "end");
+  c.napis([0, -0.5], "f(0)", "s-txt-k1", 10, 4, "start");
+  c.napis([2, 4.4], "pol x = 2", "s-txt-k2", 6, 10, "start");
+  c.napis([6.2, 1], "y = 1", "s-txt-k2", -14, 14, "end");
+  return c.svg("Graf (x + 1)/(x − 2): ničla −1, pol 2, vodoravna asimptota y = 1");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
