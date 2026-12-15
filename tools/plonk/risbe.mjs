@@ -925,5 +925,23 @@ risbe.segrevanje_led = () => {
   return c.svg("Segrevanje ledu do pare: na vodoravnih delih se T ne spreminja, toplota gre v fazni prehod");
 };
 
+risbe.vodoravni_met = () => {
+  const c = platno("pr-vm", { x0: -1.6, x1: 10.8, y0: -1.4, y1: 6.4, u: 22, osi: false });
+  c.d(`<defs><marker id="pr-vm-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-vm-q)"/>`);
+  c.crta([-1.2, 5], [0, 5], "s-os"); c.crta([0, 5], [0, 0], "s-os"); c.crta([-1.2, 0], [10.4, 0], "s-os");
+  c.krivulja(0, 7, (x) => [x, 5 - (5 * x * x) / 49]);
+  c.tocka([0, 5], "s-tocka");
+  vek([0, 5], [2.0, 5], "s-k3"); c.napis([2.0, 5], "v₀", "s-txt-k3", 4, -6, "start");
+  const P = [4.2, 5 - (5 * 4.2 * 4.2) / 49];
+  c.tocka(P, "s-tocka-2");
+  vek(P, [P[0] + 2.0, P[1]], "s-k3"); c.napis([P[0] + 2.0, P[1]], "vₓ = v₀", "s-txt-k3", 6, 5, "start");
+  vek(P, [P[0], P[1] - 2.4], "s-k2"); c.napis([P[0], P[1] - 2.4], "vᵧ = gt", "s-txt-k2", -6, 10, "end");
+  vek(P, [P[0] + 2.0, P[1] - 2.4], "s-k1"); c.napis([P[0] + 2.0, P[1] - 2.4], "v", "s-txt-k1", 12, 2, "start");
+  c.napis([0, 2.5], "h", "s-txt-b", -6, 4, "end");
+  c.napis([3.5, 0], "D = v₀t", "s-txt-b", 0, 16, "middle");
+  return c.svg("Vodoravni met: vodoravno enakomerno, navpično prosti pad; t = √(2h/g)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
