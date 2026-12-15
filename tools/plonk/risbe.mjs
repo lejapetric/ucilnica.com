@@ -640,5 +640,21 @@ risbe.piramida_trikotniki = () => {
   return c.svg("Pravilna piramida: Pitagora v trikotnikih (v, a/2, v<sub>s</sub>) in (v, d/2, s)");
 };
 
+risbe.statistika_histogram = () => {
+  const c = platno("pr-sh", { x0: -2.6, x1: 23.5, y0: -2.6, y1: 14.2, u: 13, osi: false });
+  const f = [3, 7, 12, 6, 2], sx = 0.4;
+  c.crta([0, 0], [21.5, 0], "s-os"); c.crta([0, 0], [0, 13.5], "s-os");
+  f.forEach((fi, i) => {
+    const a = i * 10 * sx, b = (i + 1) * 10 * sx;
+    c.d(`<rect class="${i === 2 ? "s-k2" : "s-k1"}" x="${c.X(a)}" y="${c.Y(fi)}" width="${c.X(b) - c.X(a)}" height="${c.Y(0) - c.Y(fi)}" fill-opacity="0.18"/>`);
+    c.napis([(a + b) / 2, fi], String(fi), "s-txt-b", 0, -4, "middle");
+  });
+  for (let k = 0; k <= 5; k++) c.napis([k * 10 * sx, 0], String(k * 10), "s-txt-b", 0, 13, "middle");
+  c.napis([21.5, 0], "točke", "s-txt-b", 0, 26, "end");
+  c.napis([0, 13.5], "f", "s-txt-b", -6, 4, "end");
+  c.napis([10, 12], "modalni razred [20, 30)", "s-txt-k2", 0, -18, "middle");
+  return c.svg("Histogram: razredi na osi x, frekvence kot višine stolpcev; stolpci se dotikajo");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

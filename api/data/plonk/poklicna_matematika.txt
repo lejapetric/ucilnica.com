@@ -126,3 +126,8 @@ trapez :: en par vzporednih stranic :: srednjica \(m = \frac{a + c}{2}\)
 
 === statistika_pm
 + matematika:statistika#1,2,3
+
+## Histogram
+@ statistika_histogram :: \(N = 3 + 7 + 12 + 6 + 2 = 30\); mediana je med 15. in 16. podatkom, torej v razredu \([20, 30)\)
+- Sredina razreda je \(\frac{a + b}{2}\); pri sredini iz tabele množi sredino razreda s frekvenco.
+- Relativna frekvenca: \(f_i : N\), v odstotkih krat 100 %.
