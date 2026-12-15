@@ -3397,5 +3397,21 @@ risbe.passiv_casi = () => {
   return c.svg("Trpnik po časih");
 };
 
+risbe.bild_teile = () => {
+  const c = platno("pr-bt", { x0: 0, x1: 20, y0: 0, y1: 7.0, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.5)}" y="${c.Y(6.8)}" width="${10.4 * U}" height="${6.6 * U}" rx="4" fill="#F8FAFC" stroke="#5B6178" stroke-width="2"/>`);
+  c.crta([4.0, 6.8], [4.0, 0.2]); c.crta([7.4, 6.8], [7.4, 0.2]);
+  c.crta([0.5, 4.6], [10.9, 4.6]); c.crta([0.5, 2.4], [10.9, 2.4]);
+  c.napis([5.7, 5.7], "im Hintergrund", "s-txt-k1", 0, 5, "middle");
+  c.napis([5.7, 3.5], "in der Mitte", "s-txt-k3", 0, 5, "middle");
+  c.napis([5.7, 1.3], "im Vordergrund", "s-txt-k2", 0, 5, "middle");
+  c.napis([2.25, 3.5], "links", "s-txt-k4", 0, 5, "middle");
+  c.napis([9.15, 3.5], "rechts", "s-txt-k4", 0, 5, "middle");
+  const v = ["1 kraj", "Auf dem Bild sieht man …", "2 ljudje, dejanja", "Die Leute …", "3 ugibanje", "Vielleicht …, Es scheint …", "4 tema in mnenje", "Meiner Meinung nach …"];
+  v.forEach((t, i) => c.napis([11.5, 6.4 - i * 0.8], t, i % 2 ? "s-txt-muted" : "s-txt-b", 0, 5, "start"));
+  return c.svg("Deli slike in vrstni red opisa v nemščini");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
