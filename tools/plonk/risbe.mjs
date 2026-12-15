@@ -2748,5 +2748,19 @@ risbe.tri_etike = () => {
   return c.svg("Kaj presojajo tri etike");
 };
 
+risbe.vednost_jtb = () => {
+  const c = platno("pr-jtb", { x0: 0, x1: 20, y0: 0, y1: 8.2, u: 24, osi: false });
+  const U = 24, r = 2.6;
+  const k = [[8.4, 5.0, "#2563EB", "prepričanje", 5.6, 7.3], [11.6, 5.0, "#22C55E", "resnično", 14.4, 7.3], [10, 2.5, "#F59E0B", "upravičeno", 10, 0.6]];
+  k.forEach(([x, y, f]) => c.d(`<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="${r * U}" fill="${f}" fill-opacity="0.18" stroke="${f}" stroke-width="1.5"/>`));
+  k.forEach(([x, y, f, t, lx, ly]) => c.napis([lx, ly], t, "s-txt-b", 0, 5, "middle"));
+  c.napis([10, 4.2], "vednost", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 5.9], "srečno ugibanje", "s-txt-k3", 0, 5, "middle");
+  c.napis([17.2, 3.4], "Platon, Theaitetos", "s-txt-k1", 0, 0, "middle");
+  c.napis([17.2, 3.4], "Gettier: vsi trije", "s-txt-k1", 0, 15, "middle");
+  c.napis([17.2, 3.4], "pogoji ne zadoščajo", "s-txt-k1", 0, 30, "middle");
+  return c.svg("Vednost kot upravičeno resnično prepričanje");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
