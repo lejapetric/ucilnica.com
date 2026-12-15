@@ -1029,5 +1029,22 @@ risbe.leca_slika = () => {
   return c.svg("Zbiralna leča: vzporedni žarek gre skozi F′, žarek skozi središče naravnost; 1/f = 1/a + 1/b");
 };
 
+risbe.alkalijske_talisca = () => {
+  const c = platno("pr-at", { x0: -1.6, x1: 11.6, y0: -1.4, y1: 7.0, u: 20, osi: false });
+  c.d(`<defs><marker id="pr-at-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-at-q)"/>`);
+  const el = [["Li", 181], ["Na", 98], ["K", 64], ["Rb", 39], ["Cs", 28]];
+  c.crta([0, 0], [10.2, 0], "s-os");
+  el.forEach(([z, t], i) => {
+    const x = 0.8 + i * 1.9, h = t / 32;
+    c.d(`<rect class="s-k1" fill="#3B5BDB" fill-opacity="0.18" x="${c.X(x)}" y="${c.Y(h)}" width="${1.2 * 20}" height="${h * 20}"/>`);
+    c.napis([x + 0.6, 0], z, "s-txt-b", 0, 16, "middle");
+    c.napis([x + 0.6, h], `${t} °C`, "s-txt-k1", 0, -5, "middle");
+  });
+  vek([1.4, 6.4], [9.8, 6.4], "s-k2");
+  c.napis([5.6, 6.4], "reaktivnost narašča", "s-txt-k2", 0, -6, "middle");
+  return c.svg("Alkalijske kovine: navzdol po skupini atom raste, tališče pada, reaktivnost z vodo narašča");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
