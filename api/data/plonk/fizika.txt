@@ -130,6 +130,8 @@ izoterma, izobara, izohora :: \(T\), \(p\), \(V\) stalni :: Boyle: \(p_1V_1 = p_
 \(Q = mc\Delta T\) :: segrevanje :: 1 kg vode za 10 K: \(42\ \text{kJ}\)
 \(Q = m q_t\) :: taljenje (izparevanje: \(q_i\)) :: led \(q_t = 336\ \text{kJ/kg}\)
 \(A = -p\Delta V\) :: delo pri stalnem tlaku :: širjenje: plin oddaja delo
+@ segrevanje_led :: \(Q = Q_1 + Q_2 + Q_3 + \dots\): vsak del posebej
+
 ## Prevajanje toplote
 \(P = \lambda \frac{S\Delta T}{d}\) :: toplotni tok skozi steno :: dvakrat debelejša: pol manj
 sevanje \(j = \sigma T^4\) :: Stefanov zakon :: dvakratna \(T\): 16-krat več

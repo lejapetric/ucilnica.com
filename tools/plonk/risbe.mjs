@@ -910,5 +910,20 @@ risbe.nihanje_graf = () => {
   return c.svg("x = x₀ sin ωt: amplituda x₀ od ravnovesne lege, nihajni čas t₀ od vrha do vrha");
 };
 
+risbe.segrevanje_led = () => {
+  const c = platno("pr-sl", { x0: -1.6, x1: 11.6, y0: -2.2, y1: 6.2, u: 22, osi: false });
+  c.crta([0, 0], [11, 0], "s-os"); c.crta([0, -1.8], [0, 5.8], "s-os");
+  c.napis([11, 0], "Q", "s-txt-b", 0, 15, "end"); c.napis([0, 5.8], "T", "s-txt-b", 6, 4, "start");
+  const p = [[0, -1.2], [0.8, 0], [4.2, 0], [5.6, 3.6], [10.2, 3.6], [10.8, 4.6]];
+  for (let i = 0; i < p.length - 1; i++) c.crta(p[i], p[i + 1], i % 2 ? "s-k2" : "s-k1");
+  c.napis([0, 0], "0 °C", "s-txt-b", -4, 4, "end"); c.napis([0, 3.6], "100 °C", "s-txt-b", -4, 4, "end");
+  c.crta([0, 3.6], [5.6, 3.6], "s-os");
+  c.napis([0.4, -0.6], "c(led) m ΔT", "s-txt-k1", 8, 10, "start");
+  c.napis([2.5, 0], "taljenje qₜm", "s-txt-k2", 0, -6, "middle");
+  c.napis([4.9, 1.8], "cm ΔT", "s-txt-k1", 8, 4, "start");
+  c.napis([7.9, 3.6], "izparevanje qᵢm", "s-txt-k2", 0, -6, "middle");
+  return c.svg("Segrevanje ledu do pare: na vodoravnih delih se T ne spreminja, toplota gre v fazni prehod");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
