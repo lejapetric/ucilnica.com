@@ -1667,5 +1667,23 @@ risbe.rastna_krivulja = () => {
   return c.svg("Rastna krivulja bakterij v zaprti posodi: štiri faze");
 };
 
+risbe.osmoza_krompir = () => {
+  const c = platno("pr-ok", { x0: -1.6, x1: 7.4, y0: -5.4, y1: 5.2, u: 30, osi: false });
+  c.crta([0, 0], [7, 0], "s-os"); c.crta([0, -5], [0, 4.8], "s-os");
+  const d = [[0, 8], [2, 2], [4, -4], [6, -9]].map(([x, y]) => [x, y / 2]);
+  for (let i = 0; i < 3; i++) c.crta(d[i], d[i + 1], "s-k1");
+  d.forEach((p) => c.tocka(p));
+  [0, 2, 4, 6].forEach((x) => { c.crta([x, -0.12], [x, 0.12], "s-os"); });
+  c.napis([2, 0], "0,2", "s-txt-b", 0, 18, "middle"); c.napis([4, 0], "0,4", "s-txt-b", 0, 18, "middle"); c.napis([6, 0], "0,6", "s-txt-b", 0, -8, "middle");
+  c.tocka([2.7, 0], "s-tocka-2");
+  c.crta([2.7, 0], [2.7, -2.4], "s-pom");
+  c.napis([2.7, -2.4], "izotonična ≈ 0,27 mol/L", "s-txt-k2", 0, 16, "middle");
+  c.napis([0.3, 4.4], "Δm / %", "s-txt-b", 4, 0, "start");
+  c.napis([7, 0], "c", "s-txt-b", 0, -8, "end");
+  c.napis([1.5, 3.4], "voda vstopa", "s-txt-k1", 0, 0, "start");
+  c.napis([4.6, -1.0], "voda izstopa", "s-txt-k1", 0, 0, "start");
+  return c.svg("Koščki krompirja v raztopinah saharoze: presečišče z osjo x je koncentracija celic");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
