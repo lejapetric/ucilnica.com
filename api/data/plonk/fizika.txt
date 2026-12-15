@@ -111,6 +111,8 @@ odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
 \(p = \rho g h\) :: hidrostatični tlak :: 10 m vode: \(\approx 10^5\ \text{Pa}\)
 \(p = p_0 + \rho g h\) :: skupni tlak :: \(p_0 \approx 1{,}0 \cdot 10^5\ \text{Pa}\)
 \(\frac{F_1}{S_1} = \frac{F_2}{S_2}\) :: Pascalov zakon (hidravlična stiskalnica) :: \(S_2 = 10 S_1\): 10-krat večja sila
+@ u_cev :: \(\rho_1 g h_1 = \rho_2 g h_2\)
+
 ## Vzgon
 \(F_{vz} = \rho_{tek} g V_{pot}\) :: Arhimedov zakon :: \(1\ \text{dm}^3\) v vodi: \(\approx 9{,}8\ \text{N}\)
 \(\rho_{telo} < \rho_{tek}\) :: telo plava :: \(\frac{V_{pot}}{V} = \frac{\rho_{telo}}{\rho_{tek}}\): led 90 %
