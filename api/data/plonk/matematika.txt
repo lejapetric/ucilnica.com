@@ -330,6 +330,7 @@ inverz \(x^2\) na \([0, \infty)\) :: graf zrcaljen čez \(y = x\) :: \((4, 2)\) 
 ## Funkcija
 \(f(x) = a^x,\ a > 0,\ a \ne 1\) :: \(D_f = \mathbb{R},\ Z_f = (0, \infty)\) :: \(2^3 = 8\)
 \(a > 1\) narašča, \(0 < a < 1\) pada :: graf gre skozi \((0, 1)\) :: \(\left(\frac12\right)^x\) pada
+@ eksponentna_grafi :: \(2^x\) in \(\left(\frac12\right)^x\): skozi \((0, 1)\), asimptota \(y = 0\)
 \(y = 0\) :: vodoravna asimptota :: \(2^x + 3\): asimptota \(y = 3\)
 ## Enačbe
 \(a^x = a^y \Rightarrow x = y\) :: enaki osnovi :: \(2^{x+1} = 8\): \(x = 2\)
