@@ -467,5 +467,22 @@ risbe.koord_trikotnik = () => {
   return c.svg("Δx, Δy za razdaljo; S razpolovišče AB, T težišče na težiščnici CS (CT : TS = 2 : 1)");
 };
 
+risbe.statistika_skatla = () => {
+  const c = platno("pr-sb", { x0: -0.6, x1: 13.4, y0: -1.6, y1: 2.0, u: 32, osi: false });
+  c.crta([0, -0.6], [13, -0.6], "s-pom");
+  for (const x of [0, 2, 4, 6, 8, 10, 12]) { c.crta([x, -0.5], [x, -0.7], "s-pom"); c.napis([x, -0.6], String(x), "s-txt-b", 0, 16, "middle"); }
+  c.crta([1, 0.6], [3.5, 0.6], "s-k1"); c.crta([9, 0.6], [12, 0.6], "s-k1");
+  c.crta([1, 0.3], [1, 0.9], "s-k1"); c.crta([12, 0.3], [12, 0.9], "s-k1");
+  c.crta([3.5, 0], [9, 0], "s-k1"); c.crta([9, 0], [9, 1.2], "s-k1");
+  c.crta([9, 1.2], [3.5, 1.2], "s-k1"); c.crta([3.5, 1.2], [3.5, 0], "s-k1");
+  c.crta([6.5, 0], [6.5, 1.2], "s-k2");
+  c.napis([1, 0.9], "min", "s-txt-b", 0, -4, "middle");
+  c.napis([3.5, 1.2], "Q₁", "s-txt-k1", 0, -4, "middle");
+  c.napis([6.5, 1.2], "Me", "s-txt-k2", 0, -4, "middle");
+  c.napis([9, 1.2], "Q₃", "s-txt-k1", 0, -4, "middle");
+  c.napis([12, 0.9], "max", "s-txt-b", 0, -4, "middle");
+  return c.svg("Škatla z brki za 1, 3, 4, 6, 7, 8, 10, 12: škatla = srednja polovica podatkov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
