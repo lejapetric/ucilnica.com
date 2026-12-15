@@ -2244,5 +2244,17 @@ risbe.korelacija = () => {
   return c.svg("Korelacija: predznak = smer, absolutna vrednost = jakost");
 };
 
+risbe.smeri_psihologije = () => {
+  const c = platno("pr-smeri", { x0: 1866, x1: 1974, y0: -3, y1: 25, u: 4.5, osi: false });
+  c.crta([1872, 0], [1970, 0], "s-os");
+  const d = [[1879, "Wundt, laboratorij (1879)", 6, "start"], [1900, "psihoanaliza (1900)", 16, "middle"], [1912, "geštalt (1912)", 21, "end"], [1913, "behaviorizem (1913)", 11, "start"], [1950, "humanistična (1950)", 16, "middle"], [1960, "kognitivna (1960)", 6, "end"]];
+  d.forEach(([l, t, y, an]) => {
+    c.crta([l, 0], [l, y - 1.2], "s-pom"); c.tocka([l, 0], "s-tocka");
+    c.napis([l, y], t, "s-txt-k1", an === "start" ? -6 : an === "end" ? 6 : 0, 5, an);
+  });
+  for (const l of [1880, 1920, 1960]) c.napis([l, 0], `${l}`, "s-txt-b", 0, 16, "middle");
+  return c.svg("Razvoj psihologije: od introspekcije do kognitivne smeri");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
