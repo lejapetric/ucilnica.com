@@ -3027,5 +3027,21 @@ risbe.veznik_predlog = () => {
   return c.svg("Veznik ali predlog");
 };
 
+risbe.deli_slike = () => {
+  const c = platno("pr-ds", { x0: 0, x1: 20, y0: 0, y1: 7.0, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.5)}" y="${c.Y(6.8)}" width="${12 * U}" height="${6.6 * U}" rx="4" fill="#F8FAFC" stroke="#5B6178" stroke-width="2"/>`);
+  c.crta([4.5, 6.8], [4.5, 0.2]); c.crta([8.5, 6.8], [8.5, 0.2]);
+  c.crta([0.5, 4.6], [12.5, 4.6]); c.crta([0.5, 2.4], [12.5, 2.4]);
+  c.napis([6.5, 5.7], "in the background", "s-txt-k1", 0, 5, "middle");
+  c.napis([6.5, 3.5], "in the middle", "s-txt-k3", 0, 5, "middle");
+  c.napis([6.5, 1.3], "in the foreground", "s-txt-k2", 0, 5, "middle");
+  c.napis([2.5, 3.5], "on the left", "s-txt-k4", 0, 5, "middle");
+  c.napis([10.5, 3.5], "on the right", "s-txt-k4", 0, 5, "middle");
+  const v = ["1 kraj", "The picture shows …", "2 ljudje, dejanja", "They are -ing …", "3 ugibanje", "might, seem, look as if", "4 tema in mnenje", "In my opinion …"];
+  v.forEach((t, i) => c.napis([13.2, 6.4 - i * 0.8], t, i % 2 ? "s-txt-muted" : "s-txt-b", 0, 5, "start"));
+  return c.svg("Deli slike in vrstni red opisa");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
