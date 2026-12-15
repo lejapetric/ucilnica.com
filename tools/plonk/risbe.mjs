@@ -3781,5 +3781,26 @@ risbe.ser_estar = () => {
   return c.svg("Ser ali estar");
 };
 
+risbe.subjuntivo_odlocitev = () => {
+  const c = platno("pr-sbj", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, t, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.55)}" width="${w * U}" height="${1.1 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-sbj-p)"/>`);
+  box(10, 5.8, 11.0, "#F1F5F9", "glagol / veznik + que, cuando, para que", "s-txt-b");
+  [[3.4, "#DCFCE7", "trditev, gotovost", "indikativ", "s-txt-k3"], [10, "#FEF3C7", "želja, čustvo, dvom", "subjuntivo", "s-txt-k4"], [16.6, "#E0E7FF", "isti osebek", "nedoločnik", "s-txt-k1"]].forEach(([x, f, t, o, k]) => {
+    pus([10, 5.2], [x, 4.1]);
+    box(x, 3.5, 6.2, f, t, "s-txt-b");
+    c.napis([x, 2.4], "→ " + o, k, 0, 5, "middle");
+  });
+  c.napis([3.4, 1.5], "creo que es", "s-txt-muted", 0, 5, "middle");
+  c.napis([10, 1.5], "quiero que vengas", "s-txt-muted", 0, 5, "middle");
+  c.napis([16.6, 1.5], "quiero venir", "s-txt-muted", 0, 5, "middle");
+  c.napis([10, 0.4], "tudi: no creo que, cuando + prihodnost, para que, ojalá", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Indikativ, subjuntivo ali nedoločnik");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
