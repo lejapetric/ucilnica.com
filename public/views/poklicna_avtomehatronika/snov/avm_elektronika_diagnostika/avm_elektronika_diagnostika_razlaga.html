@@ -87,6 +87,10 @@
               <li><p class="korak">Meritev upornosti pri dveh temperaturah.</p><div class="na-nalogi"><p>20 °C ≈ 2,5 kΩ, 80 °C ≈ 0,3 kΩ (podatki proizvajalca).</p></div></li>
               <li><p class="korak">Preveri vodnike in vtič.</p><div class="na-nalogi"><p>Padec napetosti, korozija.</p></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Diagnostika pri hladnem motorju (zunaj 15 °C) kaže −40 °C.</p><div class="na-nalogi"><p>−40 °C ≠ 15 °C → sum na prekinitev <span class="nn-op">/ dejanska vrednost</span></p><p>senzor pri 20 °C: 2,4 kΩ → senzor je v redu <span class="nn-op">/ meritev upornosti</span></p><p>na vtiču ni stika, korozija → očisti ali zamenjaj vtič <span class="nn-op">/ vodniki, vtič</span></p></div></li>
+              <li><p class="korak">Diagnostika pri hladnem motorju (zunaj 15 °C) kaže 130 °C.</p><div class="na-nalogi"><p>130 °C ≠ 15 °C → sum na kratek stik <span class="nn-op">/ dejanska vrednost</span></p><p>senzor pri 20 °C: 2,5 kΩ, pri 80 °C: 0,3 kΩ → v redu <span class="nn-op">/ meritev upornosti</span></p><p>signalni vodnik ima stik z maso → popravi vodnik <span class="nn-op">/ vodniki, vtič</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -115,6 +119,10 @@
               <li><p class="korak">Upornost med CAN-H in CAN-L (vozilo izklopljeno).</p><div class="na-nalogi"><p>Pričakovano 60 Ω; 120 Ω = manjka zaključni upor.</p></div></li>
               <li><p class="korak">Napetosti proti masi.</p><div class="na-nalogi"><p>CAN-H ≈ 2,6 V, CAN-L ≈ 2,4 V v mirovanju.</p></div></li>
               <li><p class="korak">Osciloskop.</p><div class="na-nalogi"><p>Zrcalna signala; iskanje kratkega stika ali prekinitve.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izmerjena upornost med CAN-H in CAN-L je 120 Ω.</p><div class="na-nalogi"><p>120 Ω namesto 60 Ω → manjka en zaključni upor <span class="nn-op">/ upornost</span></p><p>CAN-H ≈ 2,6 V, CAN-L ≈ 2,4 V → v redu <span class="nn-op">/ napetosti</span></p><p>odboji na signalu → poišči prekinitev do konca vodila <span class="nn-op">/ osciloskop</span></p></div></li>
+              <li><p class="korak">Izmerjena upornost med CAN-H in CAN-L je 0 Ω.</p><div class="na-nalogi"><p>0 Ω → kratek stik med vodnikoma <span class="nn-op">/ upornost</span></p><p>CAN-H = CAN-L ≈ 2,5 V → ni razlike <span class="nn-op">/ napetosti</span></p><p>ni zrcalnih signalov → odklapljaj krmilnike, poišči stik <span class="nn-op">/ osciloskop</span></p></div></li>
               </ol>
             </div>
           </div>
