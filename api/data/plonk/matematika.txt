@@ -231,6 +231,7 @@ enaki preseki na vseh višinah :: Cavalierijevo pravilo: enaki prostornini :: po
 \(|a_n - a| < \varepsilon\) :: za skoraj vse \(n\) :: \(a_n = \frac{2n+1}{n+3}\), \(\varepsilon = 0{,}01\): \(\frac{5}{n+3} < 0{,}01\), od \(n = 498\)
 \(\lim \frac{1}{n} = 0,\ \lim q^n = 0\) :: \(|q| < 1\) :: \(\lim \frac{2n+1}{n+3} = \lim \frac{2 + \frac1n}{1 + \frac3n} = 2\)
 \(\lim \left(1 + \frac{1}{n}\right)^n = e\) :: na listu formul :: \(e \approx 2{,}718\)
+@ zaporedje_limita :: členi se približujejo limiti; v pasu ±ε so skoraj vsi členi
 ## Vrste
 \(s = \lim S_n\) :: vsota vrste :: konvergira, če limita obstaja
 \(s = \frac{a_1}{1 - q}\) :: samo za \(|q| < 1\) :: \(8 + 4 + 2 + \ldots = \frac{8}{1 - \frac12} = 16\)
