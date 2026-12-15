@@ -2916,5 +2916,22 @@ risbe.tfng_odlocitev = () => {
   return c.svg("True, false ali not given");
 };
 
+risbe.at_on_in = () => {
+  const c = platno("pr-aoi", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const r = [[5.0, 3.0, "#FEE2E2", "AT", "ura, točka: at 5, at noon", "at the station, at home"], [3.4, 5.6, "#FEF3C7", "ON", "dan, datum: on Monday, on 3 May", "on the wall, on the bus"], [1.8, 8.2, "#E0E7FF", "IN", "mesec, leto, del dneva: in May, in 2025", "in the box, in London"]];
+  r.forEach(([y, w, f, t, a, b]) => {
+    const x = 4.6 - w / 2;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${1.4 * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([4.6, y - 0.7], t, "s-txt-b", 0, 5, "middle");
+    c.napis([9.2, y - 0.4], a, "s-txt-k1", 0, 5, "start");
+    c.napis([9.2, y - 1.05], b, "s-txt-k3", 0, 5, "start");
+  });
+  c.napis([4.6, 5.8], "natančno", "s-txt-muted", 0, 5, "middle");
+  c.napis([4.6, 0.0], "široko", "s-txt-muted", 0, 5, "middle");
+  c.napis([9.2, 5.8], "čas", "s-txt-k1", 0, 5, "start"); c.napis([11.0, 5.8], "kraj", "s-txt-k3", 0, 5, "start");
+  return c.svg("Predlogi at, on, in");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
