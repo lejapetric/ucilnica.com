@@ -2082,5 +2082,26 @@ risbe.starostne_piramide = () => {
   return c.svg("Starostne piramide: osnova = rodnost, vrh = življenjska doba");
 };
 
+risbe.temperaturni_obrat = () => {
+  const c = platno("pr-to", { x0: 0, x1: 20, y0: -0.2, y1: 6.4, u: 24, osi: false });
+  const rel = (x) => 0.4 + 5.2 * Math.pow(Math.abs(x - 10) / 10, 1.6);
+  const pas = (y0, y1, barva) => {
+    const pts = [];
+    for (let x = 0; x <= 20.001; x += 0.1) { const g = rel(x); if (g < y1) pts.push([x, Math.max(g, y0)]); }
+    const sp = pts.map((p) => `${c.X(p[0])},${c.Y(p[1])}`).join(" ");
+    const xa = pts[0][0], xb = pts[pts.length - 1][0];
+    c.d(`<polygon points="${sp} ${c.X(xb)},${c.Y(y1)} ${c.X(xa)},${c.Y(y1)}" fill="${barva}"/>`);
+  };
+  pas(0, 1.5, "#E5E7EB"); pas(1.5, 3.0, "#FEF3C7");
+  const tla = []; for (let x = 0; x <= 20.001; x += 0.1) tla.push(`${c.X(x)},${c.Y(rel(x))}`);
+  c.d(`<polygon points="${tla.join(" ")} ${c.X(20)},${c.Y(-0.2)} ${c.X(0)},${c.Y(-0.2)}" fill="#D9F99D" opacity="0.5"/>`);
+  c.krivulja(0, 20, (x) => [x, rel(x)], "s-k3");
+  c.napis([10, 1.0], "megla, mraz: −5 °C", "s-txt-b", 0, 5, "middle");
+  c.napis([10, 2.25], "termalni pas: +3 °C", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 4.4], "nad pasom hladneje: 0 °C", "s-txt-k1", 0, 5, "middle");
+  c.napis([13.6, 2.25], "sadovnjaki", "s-txt-k2", 0, 5, "start");
+  return c.svg("Temperaturni obrat v kotlini: hladen zrak na dnu, topleje na pobočjih");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
