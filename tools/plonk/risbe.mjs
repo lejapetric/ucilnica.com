@@ -1235,5 +1235,31 @@ risbe.destilacija_nafte = () => {
   return c.svg("Krajše molekule: nižje vrelišče, izhajajo višje v koloni");
 };
 
+risbe.galvanski_clen = () => {
+  const c = platno("pr-gc", { x0: -0.6, x1: 16.6, y0: -1.4, y1: 9.4, u: 18, osi: false });
+  c.d(`<defs><marker id="pr-gc-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const pus = (a, b, cls = "s-k3") => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-gc-q)"/>`);
+  const casa = (x) => {
+    c.d(`<path d="M${c.X(x)},${c.Y(5)} L${c.X(x)},${c.Y(0)} L${c.X(x + 5)},${c.Y(0)} L${c.X(x + 5)},${c.Y(5)}" fill="none" stroke="#5B6178" stroke-width="1.6"/>`);
+    c.crta([x, 3.6], [x + 5, 3.6], "s-pom");
+  };
+  casa(0); casa(11);
+  c.d(`<rect x="${c.X(2.2)}" y="${c.Y(6.4)}" width="${0.6 * 18}" height="${5.4 * 18}" fill="#94A0B8"/>`);
+  c.d(`<rect x="${c.X(13.2)}" y="${c.Y(6.4)}" width="${0.6 * 18}" height="${5.4 * 18}" fill="#B87333"/>`);
+  c.d(`<path d="M${c.X(4.0)},${c.Y(2.4)} L${c.X(4.0)},${c.Y(6.2)} L${c.X(12.0)},${c.Y(6.2)} L${c.X(12.0)},${c.Y(2.4)}" fill="none" stroke="#C2410C" stroke-width="7" stroke-opacity="0.35"/>`);
+  c.napis([8, 6.2], "elektrolitski ključ", "s-txt-b", 0, 18, "middle");
+  c.crta([2.5, 6.4], [2.5, 8.4], "s-os"); c.crta([2.5, 8.4], [13.5, 8.4], "s-os"); c.crta([13.5, 8.4], [13.5, 6.4], "s-os");
+  c.d(`<circle cx="${c.X(8)}" cy="${c.Y(8.4)}" r="11" fill="#fff" stroke="#5B6178" stroke-width="1.6"/>`);
+  c.napis([8, 8.4], "V", "s-txt-b", 0, 5, "middle");
+  pus([4.2, 8.9], [6.6, 8.9]); c.napis([5.4, 8.9], "e⁻", "s-txt-k3", 0, -5, "middle");
+  c.napis([1.1, 1.4], "Zn²⁺", "s-txt-b", 0, 4, "middle");
+  c.napis([14.9, 1.4], "Cu²⁺", "s-txt-b", 0, 4, "middle");
+  c.napis([2.5, 0], "anoda (−) Zn", "s-txt-k1", 0, 15, "middle");
+  c.napis([2.5, 0], "oksidacija", "s-txt-k1", 0, 30, "middle");
+  c.napis([13.5, 0], "katoda (+) Cu", "s-txt-k2", 0, 15, "middle");
+  c.napis([13.5, 0], "redukcija", "s-txt-k2", 0, 30, "middle");
+  return c.svg("Daniellov člen: E = 0,34 − (−0,76) = 1,10 V");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
