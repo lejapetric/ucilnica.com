@@ -1,0 +1,32 @@
+<svg viewBox="0 0 348 172" width="348" height="172" role="img" aria-label="Navzkrižna produkta v števcu, štiri robne vsote v imenovalcu" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-t2-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="74" y="46" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-k1" x="104" y="67" text-anchor="middle">f₁₁</text>
+<rect x="134" y="46" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-k2" x="164" y="67" text-anchor="middle">f₁₂</text>
+<rect x="194" y="46" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-b" x="224" y="67" text-anchor="middle">f₁•</text>
+<rect x="74" y="78" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-k2" x="104" y="99" text-anchor="middle">f₂₁</text>
+<rect x="134" y="78" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-k1" x="164" y="99" text-anchor="middle">f₂₂</text>
+<rect x="194" y="78" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-b" x="224" y="99" text-anchor="middle">f₂•</text>
+<rect x="74" y="110" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-b" x="104" y="131" text-anchor="middle">f•₁</text>
+<rect x="134" y="110" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-b" x="164" y="131" text-anchor="middle">f•₂</text>
+<rect x="194" y="110" width="60" height="32" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>
+<text class="s-txt-b" x="224" y="131" text-anchor="middle">n</text>
+<text class="s-txt-b" x="104" y="36" text-anchor="middle">Y₁</text>
+<text class="s-txt-b" x="164" y="36" text-anchor="middle">Y₂</text>
+<text class="s-txt-b" x="224" y="36" text-anchor="middle">Σ</text>
+<text class="s-txt-b" x="66" y="67" text-anchor="end">X₁</text>
+<text class="s-txt-b" x="66" y="99" text-anchor="end">X₂</text>
+<text class="s-txt-b" x="66" y="131" text-anchor="end">Σ</text>
+<line class="s-k1" x1="116" y1="67" x2="152" y2="89"/>
+<line class="s-k2" x1="152" y1="67" x2="116" y2="89"/>
+<text class="s-txt-k1" x="262" y="67" text-anchor="start">f₁₁f₂₂</text>
+<text class="s-txt-k2" x="262" y="99" text-anchor="start">− f₁₂f₂₁</text>
+<text class="s-txt-b" x="262" y="131" text-anchor="start">χ² ≥ 3,841</text>
+</svg>
