@@ -4287,5 +4287,23 @@ risbe.razclemba_odlomka = () => {
   return c.svg("Razčlemba odlomka sodobne proze");
 };
 
+risbe.dante_pot = () => {
+  const c = platno("pr-dan", { x0: 0, x1: 20, y0: 0, y1: 6.8, u: 24, osi: false });
+  const U = 24;
+  const st = [[0.4, "PEKEL", "9 krogov, lijak", "#FEE2E2", "s-txt-k2"], [7.0, "VICE", "gora očiščevanja", "#FEF3C7", "s-txt-k4"], [13.6, "NEBESA", "sfere, Bog", "#DCFCE7", "s-txt-k3"]];
+  st.forEach(([x, a, b, f, k], i) => {
+    const y = 2.8 + i * 1.3;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 1.0)}" width="${6.0 * U}" height="${2.0 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 3.0, y + 0.4], a, "s-txt-b", 0, 5, "middle"); c.napis([x + 3.0, y - 0.35], b, k, 0, 5, "middle");
+    if (i < 2) c.d(`<line class="s-pom" x1="${c.X(x + 6.05)}" y1="${c.Y(y)}" x2="${c.X(x + 6.55)}" y2="${c.Y(y + 1.0)}" marker-end="url(#pr-dan-p)"/>`);
+  });
+  c.d(`<line class="s-k1" x1="${c.X(0.4)}" y1="${c.Y(0.9)}" x2="${c.X(13.0)}" y2="${c.Y(0.9)}"/>`);
+  c.napis([6.7, 0.9], "vodnik Vergil (razum)", "s-txt-k1", 0, -6, "middle");
+  c.d(`<line class="s-k3" x1="${c.X(13.6)}" y1="${c.Y(0.9)}" x2="${c.X(19.6)}" y2="${c.Y(0.9)}"/>`);
+  c.napis([16.6, 0.9], "Beatrice (vera)", "s-txt-k3", 0, -6, "middle");
+  c.napis([10, 0.25], "alegorija poti duše k Bogu · 100 spevov v tercinah", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Dantejeva pot v Božanski komediji");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
