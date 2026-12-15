@@ -21,6 +21,7 @@ protislovje :: vedno neresnična :: \(A \wedge \neg A\)
 \(A \Rightarrow B \sim \neg A \vee B\) :: implikacija brez puščice :: \(\neg(A \Rightarrow B) \sim A \wedge \neg B\)
 \(\neg(A \wedge B) \sim \neg A \vee \neg B\) :: De Morgan (tudi \(\neg(A \vee B) \sim \neg A \wedge \neg B\)) :: ni res, da (dežuje in sneži) = ne dežuje ali ne sneži
 \(A \Rightarrow B \sim \neg B \Rightarrow \neg A\) :: kontrapozicija (ni obrat \(B \Rightarrow A\)) :: če je deljivo s 4, je sodo = če ni sodo, ni deljivo s 4
+@ logika_implikacija :: implikacija kot podmnožica: velja A, zato velja B; obrat ne drži
 ! Implikacija z neresnično predpostavko je vedno resnična.
 ! Negacija »in« je »ali« (in obratno).
 

@@ -426,5 +426,16 @@ risbe.mnozice_venn = () => {
   return c.svg("Vennov diagram dveh množic: štiri območja A∖B, A∩B, B∖A in (A∪B)ᶜ");
 };
 
+risbe.logika_implikacija = () => {
+  const c = platno("pr-li", { x0: -4.6, x1: 4.6, y0: -2.6, y1: 2.6, u: 26, osi: false });
+  c.krivulja(0, 2 * Math.PI, (t) => [0.4 + 2.3 * Math.cos(t), 2.3 * Math.sin(t)], "s-k2");
+  c.krivulja(0, 2 * Math.PI, (t) => [-0.4 + 1.1 * Math.cos(t), 1.1 * Math.sin(t)], "s-k1");
+  c.napis([-0.4, 0], "A", "s-txt-k1", 0, 4, "middle");
+  c.napis([1.8, 0], "B", "s-txt-k2", 0, 4, "middle");
+  c.napis([-3.0, 1.9], "A ⇒ B", "s-txt-b", 0, 4, "middle");
+  c.napis([-3.0, -1.9], "A ⊆ B", "s-txt-b", 0, 4, "middle");
+  return c.svg("Implikacija A ⇒ B: kjer velja A, velja tudi B (A leži v B)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
