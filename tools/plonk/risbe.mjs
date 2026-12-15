@@ -3885,5 +3885,19 @@ risbe.pomenska_razmerja = () => {
   return c.svg("Pomenska razmerja med besedami");
 };
 
+risbe.zgradba_eseja_slo = () => {
+  const c = platno("pr-zes", { x0: 0, x1: 20, y0: 0, y1: 8.0, u: 24, osi: false });
+  const U = 24;
+  const r = [[7.8, "#E0E7FF", "Uvod", "tema, oba dela, teza", "»Oba junaka …«"], [6.3, "#F1F5F9", "Jedro 1", "vprašanje 1–2 + zgled", "»Antigona se upre …«"], [4.8, "#F1F5F9", "Jedro 2", "primerjava po merilih", "»Za razliko od …«"], [3.3, "#FEF3C7", "Jedro 3", "presoja: trditev + razlog", "»Upor je zmaga, ker …«"], [1.8, "#DCFCE7", "Sklep", "aktualizacija, povzetek", "»Tudi danes …«"]];
+  r.forEach(([y, f, t, a, b]) => {
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${19.4 * U}" height="${1.25 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.8, y - 0.62], t, "s-txt-b", 0, 5, "start");
+    c.napis([5.4, y - 0.62], a, "s-txt-k3", 0, 5, "start");
+    c.napis([19.2, y - 0.62], b, "s-txt-k1", 0, 5, "end");
+  });
+  c.napis([10, 0.15], "vsaj 700 besed · 120 minut: načrt 15, pisanje 90, pregled 15", "s-txt-muted", 0, 2, "middle");
+  return c.svg("Zgradba šolskega eseja");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
