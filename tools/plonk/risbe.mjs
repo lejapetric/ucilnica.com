@@ -2762,5 +2762,21 @@ risbe.vednost_jtb = () => {
   return c.svg("Vednost kot upravičeno resnično prepričanje");
 };
 
+risbe.svobodna_volja = () => {
+  const c = platno("pr-sv2", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const b = [[0.3, "#FEE2E2", "trdi determinizem", "vse je določeno,", "svobode ni (Spinoza)"], [6.9, "#FEF3C7", "kompatibilizem", "vse je določeno,", "a svoboda je (Hume)"], [13.5, "#DCFCE7", "libertarizem", "ni vse določeno,", "svoboda je (Sartre)"]];
+  b.forEach(([x, f, t, d1, d2]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(5.6)}" width="${6.2 * U}" height="${2.6 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 3.1, 4.9], t, "s-txt-b", 0, 5, "middle");
+    c.napis([x + 3.1, 3.9], d1, "s-txt-k3", 0, 5, "middle"); c.napis([x + 3.1, 3.9], d2, "s-txt-k3", 0, 19, "middle");
+  });
+  c.crta([0.6, 1.6], [19.4, 1.6], "s-k1");
+  c.d(`<path d="M${c.X(19.4)},${c.Y(1.6)} l-9,-5 l0,10 Z" fill="#2563EB"/>`);
+  c.napis([0.6, 1.6], "determinizem drži", "s-txt-k1", 0, 18, "start");
+  c.napis([19.4, 1.6], "svobodna volja", "s-txt-k1", 0, 18, "end");
+  return c.svg("Svobodna volja in determinizem");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
