@@ -450,5 +450,22 @@ risbe.iracionalna_enacba = () => {
   return c.svg("√(x+2) = x: kvadriranje doda presečišče s −√(x+2), zato preizkus");
 };
 
+risbe.koord_trikotnik = () => {
+  const c = platno("pr-kt", { x0: -0.8, x1: 6.6, y0: -0.8, y1: 5.8, u: 24 });
+  const A = [1, 1], B = [5, 2], C = [2, 5], S = [3, 1.5], T = [8 / 3, 8 / 3];
+  c.crta(A, B, "s-k1"); c.crta(B, C, "s-k1"); c.crta(C, A, "s-k1");
+  c.crta(C, S, "s-pom");
+  c.crta(A, [5, 1], "s-pom"); c.crta([5, 1], B, "s-pom");
+  c.tocka(A); c.tocka(B); c.tocka(C); c.tocka(S, "s-k2"); c.tocka(T, "s-k3");
+  c.napis(A, "A(1, 1)", "s-txt-b", -4, 16, "middle");
+  c.napis(B, "B(5, 2)", "s-txt-b", 6, -4, "start");
+  c.napis(C, "C(2, 5)", "s-txt-b", 6, -2, "start");
+  c.napis(S, "S", "s-txt-k2", 4, -6, "start");
+  c.napis(T, "T", "s-txt-k3", 8, 0, "start");
+  c.napis([3, 1], "Δx = 4", "s-txt-b", 0, 14, "middle");
+  c.napis([5, 1.5], "Δy = 1", "s-txt-b", 6, 4, "start");
+  return c.svg("Δx, Δy za razdaljo; S razpolovišče AB, T težišče na težiščnici CS (CT : TS = 2 : 1)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
