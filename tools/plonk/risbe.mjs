@@ -2807,5 +2807,22 @@ risbe.bloki_hladna_vojna = () => {
   return c.svg("Blokovska delitev v hladni vojni");
 };
 
+risbe.fevdalna_piramida = () => {
+  const c = platno("pr-fp", { x0: 0, x1: 20, y0: 0, y1: 7.2, u: 24, osi: false });
+  const r = [[6.6, 5.4, "#E0E7FF", "vladar (kralj, cesar)"], [5.2, 7.2, "#DBEAFE", "visoko plemstvo, škofje"], [3.8, 9.0, "#FEF3C7", "nižje plemstvo, vitezi"], [2.4, 10.8, "#FEE2E2", "podložniki (kmetje)"]];
+  r.forEach(([y, w, f, t]) => {
+    const h = 1.2, x = 7.2 - w / 2;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * 24}" height="${h * 24}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([7.2, y - 0.5], t, "s-txt-k3", 0, 5, "middle");
+  });
+  c.d(`<line class="s-k1" x1="${c.X(13.0)}" y1="${c.Y(6.2)}" x2="${c.X(13.0)}" y2="${c.Y(2.8)}" marker-end="url(#pr-fp-p)"/>`);
+  c.napis([14.3, 5.6], "↓ fevd (zemlja)", "s-txt-k1", 0, 5, "start");
+    c.d(`<line class="s-k2" x1="${c.X(13.8)}" y1="${c.Y(2.8)}" x2="${c.X(13.8)}" y2="${c.Y(6.2)}" marker-end="url(#pr-fp-p)"/>`);
+  c.napis([14.3, 4.4], "↑ zvestoba,", "s-txt-k2", 0, 5, "start");
+  c.napis([14.3, 3.7], "  vojaška služba", "s-txt-k2", 0, 5, "start");
+  c.napis([10, 0.55], "senior da fevd → vazal prisego · kmet: tlaka, dajatve, desetina", "s-txt-k4", 0, 5, "middle");
+  return c.svg("Fevdalna družba");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
