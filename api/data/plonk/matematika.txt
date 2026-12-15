@@ -270,6 +270,7 @@ zvezna na \([a, b]\), \(f(a) f(b) < 0\) :: med \(a\) in \(b\) je ničla (bisekci
 \(f(x) = kx + n\) :: \(k\) smerni koeficient, \(n\) začetna vrednost :: \(f(x) = 2x - 4\): ničla \(x = 2\)
 \(k = \frac{y_2 - y_1}{x_2 - x_1}\) :: naklon skozi dve točki :: \((1, 3), (3, 7)\): \(k = 2\)
 \(k = \tan\varphi\) :: kot z osjo \(x\) :: \(k = 1\): \(\varphi = 45^\circ\)
+@ linearna_premica :: iz \((0, n)\) pri \(k = \frac{a}{b}\) pojdi \(b\) desno in \(a\) gor
 ## Enačbe premice
 \(y - y_1 = k(x - x_1)\) :: skozi točko z naklonom :: skozi \((1, 2)\), \(k = 3\): \(y = 3x - 1\)
 \(ax + by + c = 0\) :: implicitna oblika :: \(2x - y + 3 = 0\)

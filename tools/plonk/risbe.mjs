@@ -221,5 +221,20 @@ risbe.funkcije_transformacije = () => {
   return c.svg("Graf y = x² in premaknjen graf y = (x − 2)² + 1: desno za 2, gor za 1");
 };
 
+risbe.linearna_premica = () => {
+  const c = platno("pr-lp", { x0: -1.4, x1: 6.2, y0: -2.6, y1: 3.4, u: 26 });
+  const f = (x) => (2 / 3) * x - 1;
+  c.crta([-1.3, f(-1.3)], [5.4, f(5.4)], "s-k1");
+  c.crta([0, -1], [3, -1], "s-pom"); c.crta([3, -1], [3, 1], "s-pom");
+  c.tocka([0, -1]); c.tocka([1.5, 0], "s-tocka-2"); c.tocka([3, 1]);
+  c.napis([1.5, -1], "3", "s-txt-b", 0, 14);
+  c.napis([3, 0], "2", "s-txt-b", 7, 4, "start");
+  c.napis([0, -1], "n = −1", "s-txt-k2", -6, 4, "end");
+  c.napis([1.5, 0], "ničla", "s-txt-k2", -4, -8, "end");
+  c.napis([5.4, f(5.4)], "y = ⅔x − 1", "s-txt-k1", -4, -8, "end");
+  c.napis([3, 0], "k = 2/3", "s-txt-b", 22, 20, "start");
+  return c.svg("Premica y = 2/3 x − 1: začetna vrednost n = −1, smerni trikotnik 3 desno in 2 gor, ničla 1,5");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
