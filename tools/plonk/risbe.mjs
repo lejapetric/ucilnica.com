@@ -1554,5 +1554,21 @@ risbe.interval_zaupanja = () => {
   return c.svg("Interval zaupanja: osrednja ploščina 1 − α, v vsakem repu α/2");
 };
 
+risbe.histogram_mere = () => {
+  const c = platno("pr-hm", { x0: -12, x1: 112, y0: -9, y1: 33, u: 3.8, osi: false });
+  const f = [10, 19, 25, 21, 5];
+  c.crta([0, 0], [104, 0], "s-os"); c.crta([0, 0], [0, 30], "s-os");
+  f.forEach((v, i) => c.d(`<rect x="${c.X(i * 20)}" y="${c.Y(v)}" width="${20 * 3.8}" height="${c.Y(0) - c.Y(v)}" fill="#4F46E5" fill-opacity="0.2" stroke="#4F46E5"/>`));
+  for (let x = 0; x <= 100; x += 20) c.napis([x, 0], String(x), "s-txt-b", 0, 14, "middle");
+  for (const y of [10, 20]) { c.crta([-1.5, y], [0, y], "s-os"); c.napis([0, y], String(y), "s-txt-b", -5, 4, "end"); }
+  c.crta([40, 19], [60, 25], "s-pom"); c.crta([40, 25], [60, 21], "s-pom");
+  const crta = (x, t, cls, dy) => { c.crta([x, 0], [x, 29], cls === "s-txt-k1" ? "s-k1" : cls === "s-txt-k2" ? "s-k2" : "s-k3"); c.napis([x, 29], t, cls, 0, dy, "middle"); };
+  crta(52, "Mo = 52", "s-txt-k1", -4);
+  crta(48.8, "Me = 48,8", "s-txt-k2", -16);
+  c.napis([104, 0], "točke", "s-txt-b", 0, 28, "end"); c.napis([0, 30], "f", "s-txt-b", 6, 4, "start");
+  c.napis([80, 23], "x̄ = 48", "s-txt-b", 0, 0, "start");
+  return c.svg("Modus je pri križišču črt v najvišjem stolpcu, mediana deli ploščino na pol");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
