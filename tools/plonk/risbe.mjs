@@ -3223,5 +3223,20 @@ risbe.kompozitum = () => {
   return c.svg("Zloženka in spol");
 };
 
+risbe.partizip2 = () => {
+  const c = platno("pr-p2", { x0: 0, x1: 20, y0: 0, y1: 5.8, u: 24, osi: false });
+  const U = 24;
+  const r = [["šibki", "ge- … -t", "machen → gemacht", "#E0E7FF"], ["močni", "ge- … -en", "fahren → gefahren", "#FEF3C7"], ["ločljivi", "pred. + ge- + …", "aufstehen → aufgestanden", "#DCFCE7"], ["be-, ver-, er-, -ieren", "brez ge-", "besuchen → besucht", "#FEE2E2"]];
+  r.forEach(([a, b, d, f], i) => {
+    const y = 5.5 - i * 1.15;
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${19.4 * U}" height="${1.0 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.7, y - 0.5], a, "s-txt-b", 0, 5, "start");
+    c.napis([8.2, y - 0.5], b, "s-txt-k2", 0, 5, "middle");
+    c.napis([15.0, y - 0.5], d, "s-txt-k1", 0, 5, "middle");
+  });
+  c.napis([10, 0.5], "sein: premikanje, sprememba stanja (gefahren, eingeschlafen) · drugo: haben", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Tvorba Partizipa II");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
