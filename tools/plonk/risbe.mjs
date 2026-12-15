@@ -3623,5 +3623,27 @@ risbe.pronomi_combinati = () => {
   return c.svg("Sestavljeni zaimki");
 };
 
+risbe.maison_etre = () => {
+  const c = platno("pr-me", { x0: 0, x1: 20, y0: 0, y1: 7.4, u: 24, osi: false });
+  const U = 24;
+  c.d(`<path d="M${c.X(0.6)},${c.Y(5.2)} L${c.X(6.6)},${c.Y(7.2)} L${c.X(12.6)},${c.Y(5.2)} Z" fill="#FEE2E2" stroke="#5B6178"/>`);
+  c.napis([6.6, 5.8], "être", "s-txt-k2", 0, 5, "middle");
+  c.d(`<rect x="${c.X(1.0)}" y="${c.Y(5.2)}" width="${11.2 * U}" height="${4.9 * U}" fill="#FFFFFF" stroke="#5B6178"/>`);
+  const p = [["aller", "venir"], ["arriver", "partir"], ["entrer", "sortir"], ["monter", "descendre"], ["naître", "mourir"], ["rester, tomber", "retourner"]];
+  p.forEach(([a, b], i) => {
+    const y = 4.6 - i * 0.75;
+    c.napis([4.3, y], a, "s-txt-k1", 0, 5, "middle");
+    c.napis([6.6, y], "↔", "s-txt-muted", 0, 5, "middle");
+    c.napis([8.9, y], b, "s-txt-k1", 0, 5, "middle");
+  });
+  c.napis([13.2, 5.0], "+ vsi povratni", "s-txt-b", 0, 5, "start");
+  c.napis([13.2, 4.2], "(se lever, s'asseoir)", "s-txt-muted", 0, 5, "start");
+  c.napis([13.2, 3.0], "ujemanje z osebkom:", "s-txt-b", 0, 5, "start");
+  c.napis([13.2, 2.2], "elle est partie", "s-txt-k2", 0, 5, "start");
+  c.napis([13.2, 1.4], "ils sont venus", "s-txt-k2", 0, 5, "start");
+  c.napis([13.2, 0.6], "vsi drugi: avoir", "s-txt-k3", 0, 5, "start");
+  return c.svg("Glagoli z être");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
