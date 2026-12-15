@@ -3060,5 +3060,21 @@ risbe.vrste_esejev = () => {
   return c.svg("Tri vrste esejev po odstavkih");
 };
 
+risbe.pogojniki_mreza = () => {
+  const c = platno("pr-pm", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24, x0 = 3.6, w = 5.4;
+  ["preteklost", "sedanjost", "prihodnost"].forEach((t, i) => c.napis([x0 + w * i + w / 2, 6.0], t, "s-txt-b", 0, 5, "middle"));
+  c.napis([0.3, 4.3], "resnično", "s-txt-b", 0, 5, "start"); c.napis([0.3, 1.9], "neresnično", "s-txt-b", 0, 5, "start");
+  const cel = [[0, 1, "#F1F5F9", "if + past, past", "(navada v preteklosti)"], [1, 1, "#DCFCE7", "0: if + present,", "present"], [2, 1, "#DCFCE7", "1: if + present,", "will + V"], [0, 0, "#FEE2E2", "3: if + had V3,", "would have V3"], [1, 0, "#FEF3C7", "2: if + past,", "would + V"], [2, 0, "#FEF3C7", "2: If I won …,", "I would …"]];
+  cel.forEach(([i, j, f, a, b]) => {
+    const x = x0 + w * i, y = j ? 5.4 : 3.0;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${2.2 * U}" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, y - 0.85], a, "s-txt-k1", 0, 5, "middle");
+    c.napis([x + w / 2, y - 1.55], b, "s-txt-k1", 0, 5, "middle");
+  });
+  c.napis([10, 0.25], "mešani: had V3 (preteklost) → would + V (zdaj)", "s-txt-k4", 0, 5, "middle");
+  return c.svg("Pogojniki po času in resničnosti");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
