@@ -841,5 +841,23 @@ risbe.trk_2d = () => {
   return c.svg("Trk v dveh smereh: gibalni količini seštej kot vektorja; G = √(G₁² + G₂²), tan φ = G₂/G₁");
 };
 
+risbe.indukcija_palica = () => {
+  const c = platno("pr-ip", { x0: -1.0, x1: 10.0, y0: -1.2, y1: 5.2, u: 24, osi: false });
+  c.d(`<defs><marker id="pr-ip-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ip-q)"/>`);
+  for (const x of [1.2, 2.4, 3.6, 4.6, 6.4, 7.6]) for (const y of [0.9, 3.1]) c.napis([x, y], "×", "s-txt-b", 0, 4, "middle");
+  for (const x of [1.2, 2.4, 3.6]) c.napis([x, 2], "×", "s-txt-b", 0, 4, "middle");
+  c.crta([0, 0], [8.5, 0], "s-k1"); c.crta([0, 4], [8.5, 4], "s-k1");
+  c.crta([0, 0], [0, 4], "s-k1");
+  c.crta([5.4, -0.3], [5.4, 4.3], "s-k2");
+  vek([5.4, 2], [7.4, 2], "s-k3");
+  c.napis([7.4, 2], "v", "s-txt-k3", 6, 4, "start");
+  c.napis([5.4, 4.3], "l", "s-txt-k2", 6, 4, "start");
+  vek([0, 1.2], [0, 2.8], "s-k3");
+  c.napis([0, 2], "Iᵢ", "s-txt-k3", -6, 4, "end");
+  c.napis([8.5, 4], "B (v list)", "s-txt-b", 0, -8, "end");
+  return c.svg("Palica drsi po tirnicah v polju B: Uᵢ = Blv, Iᵢ = Uᵢ/R; smer toka po Lenzu nasprotuje spremembi pretoka");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

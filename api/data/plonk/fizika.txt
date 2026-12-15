@@ -194,6 +194,8 @@ pravilo desne roke :: palec v smer toka, prsti kažejo silnice :: silnice okoli 
 \(U_i = l v B\) :: premikajoča palica :: \(l = 0{,}5, v = 4, B = 0{,}1\): \(0{,}2\ \text{V}\)
 Lenzovo pravilo :: inducirani tok nasprotuje spremembi :: magnet v tuljavi je zaviran
 \(U_i = N B S \omega \sin\omega t\) :: generator :: izmenična napetost
+@ indukcija_palica :: Inducirana napetost na drseči palici
+
 ## Transformator
 \(\frac{U_1}{U_2} = \frac{N_1}{N_2}\) :: napetosti kot ovoji :: \(230\ \text{V}\), \(N_1 : N_2 = 20 : 1\): \(11{,}5\ \text{V}\)
 \(U_1 I_1 = U_2 I_2\) :: idealni :: manjša napetost, večji tok
