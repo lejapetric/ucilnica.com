@@ -13,6 +13,9 @@ m \(10^{-3}\), µ \(10^{-6}\), n \(10^{-9}\) :: majhne predpone :: \(400\ \text{
 vsota, razlika: seštej abs. napake :: produkt, kvocient: seštej rel. napake :: \(S = ab\): \(\delta_S = \delta_a + \delta_b\)
 \(x^n\): \(\delta = n\,\delta_x\) :: potenca :: \(V = a^3\): \(\delta_V = 3\delta_a\)
 \(\bar x = \frac{\sum x_i}{n}\) :: povprečje večkratnih meritev :: napaka: največji odmik od povprečja
+## Graf meritev
+@ graf_strmina :: strmina \(= \frac{4{,}0\ \text{cm}}{4{,}0\ \text{N}} = 1{,}0\ \text{cm/N}\); pri \(x = F/k\) je \(k = \frac{1}{\text{strmina}}\)
+
 ! Rezultat zaokroži na toliko mest, kot jih dopušča napaka.
 
 === premo_krivo_gibanje

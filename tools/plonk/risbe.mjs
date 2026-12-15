@@ -815,5 +815,19 @@ risbe.vezje_mesano = () => {
   return c.svg("Sestavljeno vezje: najprej nadomesti vzporedni del, nato prištej zaporedni upor; R = R₁ + R₂₃");
 };
 
+risbe.graf_strmina = () => {
+  const c = platno("pr-gs", { x0: -1.2, x1: 10.8, y0: -1.2, y1: 7.4, u: 22, osi: false });
+  c.crta([0, 0], [8, 0], "s-os"); c.crta([0, 0], [0, 7.1], "s-os");
+  c.napis([8, 0], "F [N]", "s-txt-b", 0, 15, "end"); c.napis([0, 7.1], "x [cm]", "s-txt-b", 6, 4, "start");
+  const pts = [[1, 0.9], [2, 2.1], [3, 2.9], [4, 4.2], [5, 4.9], [6, 6.1]];
+  pts.forEach((p) => c.tocka(p, "s-tocka-2"));
+  c.crta([0, 0], [7, 7], "s-k1");
+  c.crta([2, 2], [6, 2], "s-k2"); c.crta([6, 2], [6, 6], "s-k2");
+  c.napis([4, 2], "ΔF = 4,0 N", "s-txt-k2", 0, 16, "middle");
+  c.napis([6, 4], "Δx = 4,0 cm", "s-txt-k2", 6, 4, "start");
+  c.napis([2, 2], "", "s-txt-b");
+  return c.svg("Strmina = Δx/ΔF iz dveh oddaljenih točk na premici (ne merskih točk), z enotami");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
