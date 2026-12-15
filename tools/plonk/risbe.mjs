@@ -2625,5 +2625,21 @@ risbe.problem_zla = () => {
   return c.svg("Problem zla");
 };
 
+risbe.zgradba_eseja = () => {
+  const c = platno("pr-ze", { x0: 0, x1: 20, y0: 0, y1: 8.2, u: 24, osi: false });
+  const U = 24;
+  const b = (x, y, w, h, f, t1, t2) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y + h)}" width="${w * U}" height="${h * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, y + h / 2], t1, "s-txt-b", 0, -1, "middle"); c.napis([x + w / 2, y + h / 2], t2, "s-txt-k3", 0, 13, "middle");
+  };
+  b(0.4, 6.4, 19.2, 1.4, "#E0E7FF", "uvod (~10 %)", "razčleni pojme, postavi problem, napovej pot");
+  b(0.4, 2.4, 6.2, 3.1, "#DCFCE7", "prvi pogled", "avtor, argument");
+  b(6.9, 2.4, 6.2, 3.1, "#FEF3C7", "drugi pogled", "avtor, argument");
+  b(13.4, 2.4, 6.2, 3.1, "#FCE7F3", "premislek", "izhodišča, posledice");
+  c.napis([10, 5.95], "jedro (~75 %): vsak pogled s primerom", "s-txt-k1", 0, 5, "middle");
+  b(0.4, 0.4, 19.2, 1.6, "#E0E7FF", "sklep (~15 %)", "lastno stališče, ki izhaja iz jedra");
+  return c.svg("Zgradba filozofskega eseja");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
