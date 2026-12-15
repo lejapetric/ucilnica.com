@@ -4028,5 +4028,21 @@ risbe.lepa_vida = () => {
   return c.svg("Zgodba Lepe Vide");
 };
 
+risbe.trak_1848_1899 = () => {
+  const X = (l) => 0.6 + (l - 1846) * (18.6 / 50);
+  const c2 = platno("pr-t48", { x0: 0, x1: 20, y0: 0, y1: 6.0, u: 24, osi: false });
+  const Y0 = 3.2;
+  c2.d(`<line class="s-os" x1="${c2.X(0.3)}" y1="${c2.Y(Y0)}" x2="${c2.X(19.7)}" y2="${c2.Y(Y0)}" marker-end="url(#pr-t48-p)"/>`);
+  const d = [[1848, "pomlad narodov", 1, 1, "start", "s-txt-k2"], [1858, "Krpan, Popotovanje", -1, 1, "middle", "s-txt-k1"], [1866, "Deseti brat", 1, 1, "middle", "s-txt-k3"], [1882, "Gregorčič: Poezije", -1, 1, "end", "s-txt-k1"], [1890, "Aškerc: Balade in romance", 1, 1, "end", "s-txt-k4"], [1893, "Kersnik: Jara gospoda", -1, 2, "end", "s-txt-k3"]];
+  d.forEach(([l, t, s, n, a, k]) => {
+    const x = X(l), h = n === 1 ? 0.9 : 2.1;
+    c2.tocka([x, Y0], "s-tocka");
+    c2.crta([x, Y0], [x, Y0 + s * h], "s-pom");
+    c2.napis([x, Y0 + s * (h + 0.4)], String(l), "s-txt-b", 0, 5, a);
+    c2.napis([x, Y0 + s * (h + 1.05)], t, k, 0, 5, a);
+  });
+  return c2.svg("Ključna dela med romantiko in realizmom");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
