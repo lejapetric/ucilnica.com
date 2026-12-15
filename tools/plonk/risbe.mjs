@@ -3866,5 +3866,24 @@ risbe.uradni_dopis = () => {
   return c.svg("Zgradba uradnega dopisa");
 };
 
+risbe.pomenska_razmerja = () => {
+  const c = platno("pr-pr", { x0: 0, x1: 20, y0: 0, y1: 6.8, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, t, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.5)}" width="${w * U}" height="${1.0 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-pr-p)"/>`);
+  box(5.2, 6.0, 6.4, "#E0E7FF", "sadje (nadpomenka)", "s-txt-b");
+  [[1.8, "jabolko"], [5.2, "hruška"], [8.6, "sliva"]].forEach(([x, t]) => { pus([5.2, 5.5], [x, 4.3]); box(x, 3.8, 3.0, "#FFFFFF", t, "s-txt-k1"); });
+  c.napis([5.2, 2.7], "podpomenke (sopodpomenke)", "s-txt-muted", 0, 5, "middle");
+  box(15.0, 6.0, 8.6, "#DCFCE7", "lep = čeden (sopomenki)", "s-txt-k3");
+  box(15.0, 4.6, 8.6, "#FEE2E2", "vroč ↔ mrzel (protipomenki)", "s-txt-k2");
+  box(15.0, 3.2, 8.6, "#FEF3C7", "kos: ptica / del (istoglasnici)", "s-txt-k4");
+  c.napis([10, 1.6], "večpomenka: pomeni povezani (krilo ptice, letala, oblačila)", "s-txt-b", 0, 5, "middle");
+  c.napis([10, 0.7], "istoglasnica: enaka oblika, nepovezan pomen", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Pomenska razmerja med besedami");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
