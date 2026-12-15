@@ -1,0 +1,14 @@
+<svg viewBox="0 0 508 148" width="508" height="148" role="img" aria-label="Gapped text: povezava nazaj in naprej" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-vpz-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="21.2" y="28.4" width="134.39999999999998" height="33.599999999999994" rx="6" fill="#F1F5F9" stroke="#5B6178"/>
+<text class="s-txt-b" x="88.4" y="50.2" text-anchor="middle">poved pred vrzeljo</text>
+<rect x="182" y="28.4" width="144" height="33.599999999999994" rx="6" fill="#FEF3C7" stroke="#5B6178"/>
+<text class="s-txt-k4" x="254" y="50.2" text-anchor="middle">VRZEL</text>
+<rect x="352.4" y="28.4" width="134.39999999999998" height="33.599999999999994" rx="6" fill="#F1F5F9" stroke="#5B6178"/>
+<text class="s-txt-b" x="419.6" y="50.2" text-anchor="middle">poved za vrzeljo</text>
+<path class="s-k1" d="M230,62 Q170,90.8 95.6,64.4" fill="none" marker-end="url(#pr-vpz-p)"/>
+<path class="s-k2" d="M278,62 Q338,90.8 412.4,64.4" fill="none" marker-end="url(#pr-vpz-p)"/>
+<text class="s-txt-k1" x="124.4" y="103" text-anchor="middle">nazaj: this, he, such, also</text>
+<text class="s-txt-k2" x="383.6" y="103" text-anchor="middle">naprej: however, then, but</text>
+<text class="s-txt-muted" x="254" y="129.4" text-anchor="middle">prava poved se poveže v obe smeri; ena poved je odveč</text>
+</svg>

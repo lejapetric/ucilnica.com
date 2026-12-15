@@ -3152,5 +3152,20 @@ risbe.razsirjen_odgovor = () => {
   return c.svg("Razširjen odgovor na ustnem izpitu");
 };
 
+risbe.vrzel_povezave = () => {
+  const c = platno("pr-vpz", { x0: 0, x1: 20, y0: 0, y1: 5.0, u: 24, osi: false });
+  const U = 24;
+  const box = (x, w, f, t, k) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(4.4)}" width="${w * U}" height="${1.4 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`); c.napis([x + w / 2, 3.7], t, k, 0, 5, "middle"); };
+  box(0.3, 5.6, "#F1F5F9", "poved pred vrzeljo", "s-txt-b");
+  box(7.0, 6.0, "#FEF3C7", "VRZEL", "s-txt-k4");
+  box(14.1, 5.6, "#F1F5F9", "poved za vrzeljo", "s-txt-b");
+  c.d(`<path class="s-k1" d="M${c.X(9.0)},${c.Y(3.0)} Q${c.X(6.5)},${c.Y(1.8)} ${c.X(3.4)},${c.Y(2.9)}" fill="none" marker-end="url(#pr-vpz-p)"/>`);
+  c.d(`<path class="s-k2" d="M${c.X(11.0)},${c.Y(3.0)} Q${c.X(13.5)},${c.Y(1.8)} ${c.X(16.6)},${c.Y(2.9)}" fill="none" marker-end="url(#pr-vpz-p)"/>`);
+  c.napis([4.6, 1.5], "nazaj: this, he, such, also", "s-txt-k1", 0, 5, "middle");
+  c.napis([15.4, 1.5], "naprej: however, then, but", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.4], "prava poved se poveže v obe smeri; ena poved je odveč", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Gapped text: povezava nazaj in naprej");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
