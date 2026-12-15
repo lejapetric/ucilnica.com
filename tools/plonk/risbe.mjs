@@ -1280,5 +1280,22 @@ risbe.cepitev_vezi = () => {
   return c.svg("Pri heterolitski cepitvi dobi par bolj elektronegativen atom");
 };
 
+risbe.cis_trans = () => {
+  const c = platno("pr-ct", { x0: -0.8, x1: 19.4, y0: -2.4, y1: 3.6, u: 18, osi: false });
+  const mol = (x, zgoraj) => {
+    const A = [x + 2.6, 1.5], B = [x + 4.6, 1.5];
+    c.crta(A, B, "s-k1"); c.crta([A[0] + 0.15, 1.2], [B[0] - 0.15, 1.2], "s-k1");
+    const s = 0.9, h = 1.5;
+    const sub = (C, dx, dy, txt, cls) => { const k = [C[0] + dx * s, C[1] + dy * h]; c.crta(C, [C[0] + dx * s * 0.7, C[1] + dy * h * 0.7], "s-os"); c.napis(k, txt, cls, 0, 5, "middle"); };
+    sub(A, -1, 1, "CH₃", "s-txt-k2"); sub(A, -1, -1, "H", "s-txt-b");
+    if (zgoraj) { sub(B, 1, 1, "CH₃", "s-txt-k2"); sub(B, 1, -1, "H", "s-txt-b"); }
+    else { sub(B, 1, 1, "H", "s-txt-b"); sub(B, 1, -1, "CH₃", "s-txt-k2"); }
+    c.napis([x + 3.6, -1.1], zgoraj ? "cis-but-2-en" : "trans-but-2-en", "s-txt-k3", 0, 5, "middle");
+    c.napis([x + 3.6, -1.1], zgoraj ? "skupini na isti strani" : "skupini na nasprotnih straneh", "s-txt-b", 0, 21, "middle");
+  };
+  mol(0, true); mol(10.8, false);
+  return c.svg("Vrtenje okoli dvojne vezi ni mogoče: dva različna izomera");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
