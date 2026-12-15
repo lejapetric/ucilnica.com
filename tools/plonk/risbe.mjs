@@ -4271,5 +4271,21 @@ risbe.smeri_po_1945 = () => {
   return c.svg("Smeri slovenske poezije po 1945");
 };
 
+risbe.razclemba_odlomka = () => {
+  const c = platno("pr-rzo", { x0: 0, x1: 20, y0: 0, y1: 5.8, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(7.0)}" y="${c.Y(3.7)}" width="${6.0 * U}" height="${1.6 * U}" rx="8" fill="#FEF3C7" stroke="#5B6178"/>`);
+  c.napis([10, 3.15], "odlomek", "s-txt-b", 0, 5, "middle"); c.napis([10, 2.5], "+ navedek", "s-txt-k4", 0, 5, "middle");
+  const v = [[2.6, 5.0, "tema, motivi"], [17.4, 5.0, "pripovedovalec"], [2.6, 2.9, "prostor, čas"], [17.4, 2.9, "osebe"], [2.6, 0.8, "slog, jezik"], [17.4, 0.8, "celo delo"]];
+  v.forEach(([x, y, t], i) => {
+    c.d(`<rect x="${c.X(x - 2.4)}" y="${c.Y(y + 0.45)}" width="${4.8 * U}" height="${0.9 * U}" rx="5" fill="${i === 5 ? "#FEE2E2" : "#E0E7FF"}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, i === 5 ? "s-txt-k2" : "s-txt-k1", 0, 5, "middle");
+    const tx = x < 10 ? 7.0 : 13.0, ty = Math.min(3.6, Math.max(2.2, y));
+    c.d(`<line class="s-pom" x1="${c.X(x < 10 ? x + 2.4 : x - 2.4)}" y1="${c.Y(y)}" x2="${c.X(tx)}" y2="${c.Y(ty)}" stroke-dasharray="3 3"/>`);
+  });
+  c.napis([10, 5.3], "vsaka trditev: zgled iz odlomka", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Razčlemba odlomka sodobne proze");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
