@@ -4044,5 +4044,24 @@ risbe.trak_1848_1899 = () => {
   return c2.svg("Ključna dela med romantiko in realizmom");
 };
 
+risbe.besedne_vrste = () => {
+  const c = platno("pr-bv", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, t, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.45)}" width="${w * U}" height="${0.9 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-bv-p)"/>`);
+  box(10, 5.8, 5.6, "#F1F5F9", "besedne vrste", "s-txt-b");
+  pus([10, 5.35], [5.0, 4.7]); pus([10, 5.35], [15.0, 4.7]);
+  box(5.0, 4.2, 9.0, "#E0E7FF", "pregibne (spreminjajo obliko)", "s-txt-k1");
+  box(15.0, 4.2, 9.0, "#FEF3C7", "nepregibne", "s-txt-k4");
+  const L = [["samostalnik", "kdo? kaj?"], ["pridevnik", "kakšen? kateri? čigav?"], ["zaimek", "namesto imena"], ["števnik", "koliko? kateri po vrsti?"], ["glagol", "kaj dela?"]];
+  L.forEach(([a, b], i) => { c.napis([0.8, 3.2 - i * 0.62], a, "s-txt-b", 0, 5, "start"); c.napis([4.4, 3.2 - i * 0.62], b, "s-txt-muted", 0, 5, "start"); });
+  const N = [["prislov", "kje? kdaj? kako?"], ["predlog", "pred samostalnikom"], ["veznik", "povezuje stavke"], ["členek", "odnos, poudarek"], ["medmet", "čustvo, posnemanje"]];
+  N.forEach(([a, b], i) => { c.napis([10.8, 3.2 - i * 0.62], a, "s-txt-b", 0, 5, "start"); c.napis([14.0, 3.2 - i * 0.62], b, "s-txt-muted", 0, 5, "start"); });
+  return c.svg("Besedne vrste");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
