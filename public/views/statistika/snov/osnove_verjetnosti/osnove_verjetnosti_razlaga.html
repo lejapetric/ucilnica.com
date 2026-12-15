@@ -27,7 +27,7 @@
           <p>Poskus, naključni dogodki in računanje z njimi, klasična definicija verjetnosti in njene lastnosti ter kombinatorika, s katero preštejemo ugodne in vse možne izide. To je osnova za slučajne spremenljivke v naslednjih dveh poglavjih.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>4</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>6</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>7</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>6</strong><span>Rešenih nalog iz zbirke</span></div>
             <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
@@ -91,9 +91,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pri metu kocke zapišite dogodke: \(C\) „padlo je vsaj 5 pik“, \(D\) „padle so manj kot 3 pike“, \(F\) „padlo je več kot 3 in manj kot 6 pik“. Ali sta \(C\) in \(D\) nezdružljiva?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Naštej izide, pri katerih se dogodek zgodi. „Vsaj“ vključuje mejo, „manj kot“ ne.</p><div class="na-nalogi"><p>\(C\): 5 ali 6 pik. \(D\): 1 ali 2 piki. \(F\): 4 ali 5 pik.</p></div></li>
-              <li><p class="korak">Zapiši kot vsoto elementarnih dogodkov.</p><div class="na-nalogi"><p>\(C = E_5 \cup E_6\), \(D = E_1 \cup E_2\), \(F = E_4 \cup E_5\).</p></div></li>
-              <li><p class="korak">Nezdružljivost: ali imata dogodka skupen izid?</p><div class="na-nalogi"><p>\(C \cap D = N\): nezdružljiva. \(C \cap F = E_5\): združljiva.</p></div></li>
+              <li><p class="korak">Naštej izide, pri katerih se dogodek zgodi („vsaj“ vključuje mejo, „manj kot“ ne).</p><div class="na-nalogi"><p>\(C\): 5 ali 6 pik <span class="nn-op">/ vsaj 5</span></p><p>\(D\): 1 ali 2 piki <span class="nn-op">/ manj kot 3</span></p><p>\(F\): 4 ali 5 pik <span class="nn-op">/ več kot 3, manj kot 6</span></p></div></li>
+              <li><p class="korak">Zapiši kot unijo elementarnih dogodkov.</p><div class="na-nalogi"><p>\(C = E_5 \cup E_6\), \(D = E_1 \cup E_2\), \(F = E_4 \cup E_5\)</p></div></li>
+              <li><p class="korak">Nezdružljivost: ali imata dogodka skupen izid?</p><div class="na-nalogi"><p>\(C \cap D = N\): nezdružljiva <span class="nn-op">/ ni skupnega izida</span></p><p>\(C \cap F = E_5\): združljiva <span class="nn-op">/ skupen izid 5</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pri metu kocke zapiši \(A\) „sodo število pik“ in \(B\) „vsaj 4 pike“. Ali sta nezdružljiva?</p><div class="na-nalogi"><p>\(A = E_2 \cup E_4 \cup E_6\) <span class="nn-op">/ sodo</span></p><p>\(B = E_4 \cup E_5 \cup E_6\) <span class="nn-op">/ vsaj 4</span></p><p>\(A \cap B = E_4 \cup E_6\): združljiva <span class="nn-op">/ skupna izida</span></p></div></li>
+              <li><p class="korak">Vržemo dva kovanca. Zapiši \(A\) „vsaj en grb“ in \(B\) „noben grb“. Ali sta nezdružljiva?</p><div class="na-nalogi"><p>\(A = GG \cup GC \cup CG\) <span class="nn-op">/ vsaj en G</span></p><p>\(B = CC\) <span class="nn-op">/ noben G</span></p><p>\(A \cap B = N\): nezdružljiva (celo nasprotna) <span class="nn-op">/ ni skupnega izida</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -125,12 +129,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hkrati vržemo modro in zeleno pošteno kocko. Kolikšna je verjetnost, da je vsota pik</p><p class="izjave-seznam">(a) enaka 8<br>(b) manjša od 5? (zbirka 2.2)</p></div>
               <ol class="postopek">
-              <li><p class="korak">Določi vse možne izide \(n\) (pravilo produkta).</p><div class="na-nalogi"><p>Kocki ločimo po barvi: \(n = 6 \cdot 6 = 36\) parov (modra, zelena).</p></div></li>
-              <li><p class="korak">Naštej ali preštej ugodne izide \(m\).</p><div class="na-nalogi"><p>(a) Vsota 8: (2,6), (3,5), (4,4), (5,3), (6,2), \(m = 5\). (b) Vsota 2, 3 ali 4: (1,1); (1,2), (2,1); (1,3), (2,2), (3,1), \(m = 6\).</p></div></li>
-              <li><p class="korak">\(P = m/n\), okrajšaj.</p><div class="na-nalogi"><p>(a) \(P = \dfrac{5}{36} = 0{,}139\). (b) \(P = \dfrac{6}{36} = \dfrac16 = 0{,}167\).</p></div></li>
+              <li><p class="korak">Določi vse možne izide \(n\) (pravilo produkta).</p><div class="na-nalogi"><p>\(n = 6 \cdot 6 = 36\) <span class="nn-op">/ pari (modra, zelena)</span></p></div></li>
+              <li><p class="korak">Naštej ugodne izide \(m\).</p><div class="na-nalogi"><p>(a) (2,6), (3,5), (4,4), (5,3), (6,2): \(m = 5\) <span class="nn-op">/ vsota 8</span></p><p>(b) (1,1); (1,2), (2,1); (1,3), (2,2), (3,1): \(m = 6\) <span class="nn-op">/ vsota 2, 3 ali 4</span></p></div></li>
+              <li><p class="korak">Izračunaj \(P = \frac mn\).</p><div class="na-nalogi"><p>(a) \(P = \frac{5}{36} = 0{,}139\) <span class="nn-op">/ \(\frac mn\)</span></p><p>(b) \(P = \frac{6}{36} = \frac16 = 0{,}167\) <span class="nn-op">/ okrajšaj</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Verjetnost, da pri 4 metih kovanca vedno pade ista stran? <span class="primer-vir">(zbirka 2.1)</span></p><div class="na-nalogi"><p>\(n = 2^4 = 16\), ugodna sta GGGG in CCCC: \(P = \dfrac{2}{16} = \dfrac18\).</p></div></li>
+              <li><p class="korak">Kovanec vržemo 4-krat. Verjetnost, da vedno pade ista stran?</p><div class="na-nalogi"><p>\(n = 2^4 = 16\) <span class="nn-op">/ pravilo produkta</span></p><p>GGGG, CCCC: \(m = 2\) <span class="nn-op">/ ugodni</span></p><p>\(P = \frac{2}{16} = \frac18\) <span class="nn-op">/ \(\frac mn\)</span></p></div></li>
+              <li><p class="korak">Vržemo dve kocki. Verjetnost, da je vsota (a) 10, (b) vsaj 11?</p><div class="na-nalogi"><p>\(n = 36\) <span class="nn-op">/ pravilo produkta</span></p><p>(a) (4,6), (5,5), (6,4): \(P = \frac{3}{36} = 0{,}083\) <span class="nn-op">/ \(\frac mn\)</span></p><p>(b) (5,6), (6,5), (6,6): \(P = \frac{3}{36} = 0{,}083\) <span class="nn-op">/ \(\frac mn\)</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
@@ -139,9 +144,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V skupini je 15 fantov in 10 deklet. Tretjina fantov in petina deklet ima modre oči. Kolikšna je verjetnost, da je naključno izbrana oseba fant ali ima modre oči?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Označi dogodka in izračunaj njuni verjetnosti.</p><div class="na-nalogi"><p>\(F\): fant, \(P(F) = \dfrac{15}{25}\). Modre oči ima \(5 + 2 = 7\) oseb: \(P(M) = \dfrac{7}{25}\).</p></div></li>
-              <li><p class="korak">Ali sta združljiva? Izračunaj \(P(A \cap B)\).</p><div class="na-nalogi"><p>Fant z modrimi očmi: 5 oseb, \(P(F \cap M) = \dfrac{5}{25}\).</p></div></li>
-              <li><p class="korak">Vstavi v \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\).</p><div class="na-nalogi"><p>\(P(F \cup M) = \dfrac{15 + 7 - 5}{25} = \dfrac{17}{25} = 0{,}68\).</p></div></li>
+              <li><p class="korak">Označi dogodka in izračunaj njuni verjetnosti.</p><div class="na-nalogi"><p>\(P(F) = \frac{15}{25}\) <span class="nn-op">/ fantje</span></p><p>modre oči: \(5 + 2 = 7\), \(P(M) = \frac{7}{25}\) <span class="nn-op">/ \(\frac{15}{3} + \frac{10}{5}\)</span></p></div></li>
+              <li><p class="korak">Izračunaj presek.</p><div class="na-nalogi"><p>fant z modrimi očmi: 5, \(P(F \cap M) = \frac{5}{25}\) <span class="nn-op">/ združljiva</span></p></div></li>
+              <li><p class="korak">Vstavi v \(P(A \cup B) = P(A) + P(B) - P(A \cap B)\).</p><div class="na-nalogi"><p>\(P(F \cup M) = \frac{15 + 7 - 5}{25} = \frac{17}{25} = 0{,}68\) <span class="nn-op">/ seštej, odštej presek</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">V razredu je 18 deklet in 12 fantov; očala nosi 6 deklet in 4 fantje. Verjetnost, da je izbrana oseba dekle ali nosi očala?</p><div class="na-nalogi"><p>\(P(D) = \frac{18}{30}\), \(P(O) = \frac{10}{30}\) <span class="nn-op">/ dogodka</span></p><p>\(P(D \cap O) = \frac{6}{30}\) <span class="nn-op">/ dekle z očali</span></p><p>\(P(D \cup O) = \frac{18 + 10 - 6}{30} = \frac{22}{30} = 0{,}733\) <span class="nn-op">/ \(P(A) + P(B) - P(A \cap B)\)</span></p></div></li>
+              <li><p class="korak">Iz kupa 52 kart izvlečemo eno. Verjetnost, da je srce ali as?</p><div class="na-nalogi"><p>\(P(S) = \frac{13}{52}\), \(P(A) = \frac{4}{52}\) <span class="nn-op">/ dogodka</span></p><p>\(P(S \cap A) = \frac{1}{52}\) <span class="nn-op">/ srčni as</span></p><p>\(P(S \cup A) = \frac{13 + 4 - 1}{52} = \frac{16}{52} = 0{,}308\) <span class="nn-op">/ \(P(A) + P(B) - P(A \cap B)\)</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -177,22 +186,40 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na koliko načinov lahko v vrsto razporedimo 4 ženske in 3 moške, če</p><p class="izjave-seznam">(a) stojijo poljubno<br>(b) stojijo moški skupaj in ženske skupaj<br>(c) stojijo vsi trije moški skupaj?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Brez pogojev: \(n!\).</p><div class="na-nalogi"><p>(a) \(7! = 5040\).</p></div></li>
-              <li><p class="korak">Skupino, ki mora stati skupaj, obravnavaj kot eno enoto. Premešaj enote, nato še elemente znotraj vsake skupine.</p><div class="na-nalogi"><p>(b) 2 enoti: \(2!\), znotraj: \(4!\) in \(3!\): \(2! \cdot 4! \cdot 3! = 288\). (c) 4 ženske + 1 skupina moških = 5 enot: \(5! \cdot 3! = 720\).</p></div></li>
-              <li><p class="korak">Pogoj na mestu (npr. prva cifra): začni pri mestu s pogojem in uporabi pravilo produkta.</p><div class="na-nalogi"><p>Primer: 9-mestna števila iz cifer 1–9 (vsaka enkrat), večja ali enaka 400 000 000: prva cifra 4–9 (6 možnosti), nato \(8!\): \(6 \cdot 8! = 241\,920\).</p></div></li>
+              <li><p class="korak">Brez pogojev: \(n!\).</p><div class="na-nalogi"><p>(a) \(7! = 5040\) <span class="nn-op">/ vsi v vrsto</span></p></div></li>
+              <li><p class="korak">Skupino, ki mora stati skupaj, obravnavaj kot eno enoto. Premešaj enote, nato elemente znotraj skupin.</p><div class="na-nalogi"><p>(b) 2 enoti: \(2! \cdot 4! \cdot 3! = 288\) <span class="nn-op">/ ženske skupaj, moški skupaj</span></p><p>(c) 4 ženske + 1 skupina: \(5! \cdot 3! = 720\) <span class="nn-op">/ moški skupaj</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Na koliko načinov v vrsto razporedimo 3 Slovence in 2 Hrvata, če (a) ni pogojev, (b) stojijo po narodnostih skupaj, (c) stojijo Slovenci skupaj?</p><div class="na-nalogi"><p>(a) \(5! = 120\) <span class="nn-op">/ brez pogojev</span></p><p>(b) \(2! \cdot 3! \cdot 2! = 24\) <span class="nn-op">/ 2 enoti</span></p><p>(c) \(3! \cdot 3! = 36\) <span class="nn-op">/ 2 Hrvata + 1 skupina</span></p></div></li>
+              <li><p class="korak">Na koliko načinov na polico postavimo 5 knjig matematike in 2 fizike, če (a) ni pogojev, (b) sta obe skupini skupaj, (c) sta knjigi fizike skupaj?</p><div class="na-nalogi"><p>(a) \(7! = 5040\) <span class="nn-op">/ brez pogojev</span></p><p>(b) \(2! \cdot 5! \cdot 2! = 480\) <span class="nn-op">/ 2 enoti</span></p><p>(c) \(6! \cdot 2! = 1440\) <span class="nn-op">/ 5 + 1 skupina</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Variacije ali kombinacije?</h4>
+              <h4>Naloga 5: Permutacije s pogojem na mestu</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Pogoj velja za določeno mesto: prva cifra, zadnja cifra, sodo število, večje od …</p><ul class="kljucne"><li>„večje od“</li><li>„sodih števil“</li><li>„na prvem mestu“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko 9-mestnih števil s ciframi 1–9 (vsaka enkrat) je večjih ali enakih 400 000 000?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Začni pri mestu s pogojem.</p><div class="na-nalogi"><p>prva cifra 4–9: 6 možnosti <span class="nn-op">/ pogoj</span></p></div></li>
+              <li><p class="korak">Preostala mesta zapolni s preostalimi elementi.</p><div class="na-nalogi"><p>\(8!\) <span class="nn-op">/ 8 cifer na 8 mest</span></p><p>\(6 \cdot 8! = 241\,920\) <span class="nn-op">/ pravilo produkta</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koliko 5-mestnih sodih števil sestavimo iz cifer 1–5 (vsaka enkrat)?</p><div class="na-nalogi"><p>zadnja cifra 2 ali 4: 2 možnosti <span class="nn-op">/ pogoj</span></p><p>\(4!\) <span class="nn-op">/ ostala 4 mesta</span></p><p>\(2 \cdot 4! = 48\) <span class="nn-op">/ pravilo produkta</span></p></div></li>
+              <li><p class="korak">Koliko 4-mestnih števil s ciframi 1–6 brez ponavljanja je večjih od 5000?</p><div class="na-nalogi"><p>prva cifra 5 ali 6: 2 možnosti <span class="nn-op">/ pogoj</span></p><p>\(5 \cdot 4 \cdot 3 = 60\) <span class="nn-op">/ ostala 3 mesta</span></p><p>\(2 \cdot 60 = 120\) <span class="nn-op">/ pravilo produkta</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Variacije ali kombinacije?</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izbiramo le del elementov; ključno je, ali imajo izbrani različne vloge.</p></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>(a) Na koliko načinov v 10-članskem društvu izberemo predsednika, namestnika in tajnika? (b) Na koliko načinov selektor izmed 12 igralcev izbere 5-člansko ekipo (vsi igrajo na vseh mestih)?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Vprašaj se: če izbranim zamenjam vrstni red / vloge, ali dobim drugačen izid?</p><div class="na-nalogi"><p>(a) Da (Ana predsednica, Bor tajnik ≠ obratno): variacije. (b) Ne (ekipa je ista): kombinacije.</p></div></li>
-              <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>(a) \(V_{10}^3 = \dfrac{10!}{7!} = 10 \cdot 9 \cdot 8 = 720\). (b) \(\dbinom{12}{5} = 792\).</p></div></li>
+              <li><p class="korak">Ali zamenjava vrstnega reda (vlog) izbranih da drug izid?</p><div class="na-nalogi"><p>(a) da: variacije <span class="nn-op">/ vloge so različne</span></p><p>(b) ne: kombinacije <span class="nn-op">/ ekipa je ista</span></p></div></li>
+              <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>(a) \(V_{10}^3 = 10 \cdot 9 \cdot 8 = 720\) <span class="nn-op">/ \(\frac{n!}{(n-k)!}\)</span></p><p>(b) \(\binom{12}{5} = 792\) <span class="nn-op">/ \(\frac{n!}{k!(n-k)!}\)</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Na koliko načinov izmed 8 različnih kart izberemo 3?</p><div class="na-nalogi"><p>\(\binom{8}{3} = 56\).</p></div></li>
+              <li><p class="korak">Izmed 8 tekmovalcev (a) podelimo zlato, srebrno in bronasto medaljo, (b) izberemo 3-člansko komisijo. Na koliko načinov?</p><div class="na-nalogi"><p>(a) vrstni red šteje: \(8 \cdot 7 \cdot 6 = 336\) <span class="nn-op">/ variacije</span></p><p>(b) vrstni red ne šteje: \(\binom83 = 56\) <span class="nn-op">/ kombinacije</span></p></div></li>
+              <li><p class="korak">Iz 6 barv (a) sestavimo zastavo s 3 različnimi vodoravnimi pasovi, (b) izberemo 3 barve za mešanje. Na koliko načinov?</p><div class="na-nalogi"><p>(a) vrstni red šteje: \(6 \cdot 5 \cdot 4 = 120\) <span class="nn-op">/ variacije</span></p><p>(b) vrstni red ne šteje: \(\binom63 = 20\) <span class="nn-op">/ kombinacije</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -212,15 +239,19 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Izbor iz dveh skupin</h4>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Izbor iz dveh skupin</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „izberemo \(r\)“, „natanko \(k\) od njih …“, izbiramo brez vračanja.</p></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Od 50 ljudi jih 35 ni v nobeni stranki, ostali so člani strank. Na slepo izberemo 5 ljudi. Kolikšna je verjetnost, da sta natanko dva člana stranke? (zbirka 2.4)</p></div>
               <ol class="postopek">
-              <li><p class="korak">Določi \(N\), \(M\), \(r\), \(k\).</p><div class="na-nalogi"><p>\(N = 50\), članov \(M = 15\), \(r = 5\), \(k = 2\) (in 3 nečlani).</p></div></li>
-              <li><p class="korak">Vsi izidi: \(\binom{N}{r}\); ugodni: \(\binom{M}{k}\binom{N-M}{r-k}\).</p><div class="na-nalogi"><p>\(n = \binom{50}{5} = 2\,118\,760\); \(m = \binom{15}{2}\binom{35}{3} = 105 \cdot 6545 = 687\,225\).</p></div></li>
-              <li><p class="korak">Deli.</p><div class="na-nalogi"><p>\(P = \dfrac{687\,225}{2\,118\,760} = 0{,}324\).</p></div></li>
+              <li><p class="korak">Določi \(N\), \(M\), \(r\), \(k\).</p><div class="na-nalogi"><p>\(N = 50\), \(M = 15\), \(r = 5\), \(k = 2\) <span class="nn-op">/ 15 članov</span></p></div></li>
+              <li><p class="korak">Vsi izidi \(\binom Nr\); ugodni \(\binom Mk\binom{N-M}{r-k}\).</p><div class="na-nalogi"><p>\(n = \binom{50}{5} = 2\,118\,760\) <span class="nn-op">/ vsi</span></p><p>\(m = \binom{15}{2}\binom{35}{3} = 105 \cdot 6545 = 687\,225\) <span class="nn-op">/ 2 člana, 3 nečlani</span></p></div></li>
+              <li><p class="korak">Deli.</p><div class="na-nalogi"><p>\(P = \frac{687\,225}{2\,118\,760} = 0{,}324\) <span class="nn-op">/ \(\frac mn\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Med 10 žarnicami so 3 pokvarjene. Izberemo 4. Verjetnost, da je natanko 1 pokvarjena?</p><div class="na-nalogi"><p>\(N = 10\), \(M = 3\), \(r = 4\), \(k = 1\)</p><p>\(n = \binom{10}{4} = 210\) <span class="nn-op">/ vsi</span></p><p>\(m = \binom31\binom73 = 3 \cdot 35 = 105\) <span class="nn-op">/ 1 pokvarjena, 3 dobre</span></p><p>\(P = \frac{105}{210} = 0{,}5\) <span class="nn-op">/ \(\frac mn\)</span></p></div></li>
+              <li><p class="korak">V skupini 20 dijakov je 8 fantov. Izberemo 3. Verjetnost, da sta natanko 2 fanta?</p><div class="na-nalogi"><p>\(N = 20\), \(M = 8\), \(r = 3\), \(k = 2\)</p><p>\(n = \binom{20}{3} = 1140\) <span class="nn-op">/ vsi</span></p><p>\(m = \binom82\binom{12}{1} = 28 \cdot 12 = 336\) <span class="nn-op">/ 2 fanta, 1 dekle</span></p><p>\(P = \frac{336}{1140} = 0{,}295\) <span class="nn-op">/ \(\frac mn\)</span></p></div></li>
               </ol>
             </div>
           </div>
