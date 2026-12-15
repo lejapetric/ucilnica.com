@@ -2933,5 +2933,19 @@ risbe.at_on_in = () => {
   return c.svg("Predlogi at, on, in");
 };
 
+risbe.zgradba_eseja_en = () => {
+  const c = platno("pr-zee", { x0: 0, x1: 20, y0: 0, y1: 8.0, u: 24, osi: false });
+  const U = 24;
+  const r = [[7.8, "#E0E7FF", "Introduction", "uvod + teza", "In my opinion, …"], [6.3, "#F1F5F9", "Body 1", "topic sentence + primer", "Firstly, …"], [4.8, "#F1F5F9", "Body 2", "topic sentence + primer", "Moreover, …"], [3.3, "#FEF3C7", "Body 3", "protiargument", "Admittedly, … However, …"], [1.8, "#DCFCE7", "Conclusion", "povzetek, brez novih idej", "All things considered, …"]];
+  r.forEach(([y, f, t, a, b]) => {
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${19.4 * U}" height="${1.25 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.8, y - 0.62], t, "s-txt-b", 0, 5, "start");
+    c.napis([5.4, y - 0.62], a, "s-txt-k3", 0, 5, "start");
+    c.napis([19.2, y - 0.62], b, "s-txt-k1", 0, 5, "end");
+  });
+  c.napis([10, 0.15], "OR 220–250 besed · VR esej o delu 250–300 besed", "s-txt-muted", 0, 2, "middle");
+  return c.svg("Zgradba eseja v angleščini");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
