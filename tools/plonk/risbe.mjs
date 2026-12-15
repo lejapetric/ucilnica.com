@@ -604,5 +604,24 @@ risbe.enotska_sin_cos = () => {
   return c.svg("Enotska krožnica: cos α je abscisa, sin α ordinata točke T; predznaki po kvadrantih");
 };
 
+risbe.krog_izsek_odsek = () => {
+  const c = platno("pr-kio", { x0: -1.4, x1: 4.2, y0: -1.6, y1: 1.4, u: 56, osi: false });
+  const a = Math.PI / 3, r = 1.1;
+  c.krivulja(0, 2 * Math.PI, (t) => [r * Math.cos(t), r * Math.sin(t)], "s-pom");
+  c.crta([0, 0], [r, 0], "s-k1"); c.crta([0, 0], [r * Math.cos(a), r * Math.sin(a)], "s-k1");
+  c.krivulja(0, a, (t) => [r * Math.cos(t), r * Math.sin(t)], "s-k1");
+  c.krivulja(0, a, (t) => [0.25 * Math.cos(t), 0.25 * Math.sin(t)], "s-pom");
+  c.napis([0.3, 0.12], "α", "s-txt-b", 0, 4, "start");
+  c.napis([0.55, 0], "r", "s-txt-k1", 0, 15, "middle");
+  c.napis([0, -r], "izsek", "s-txt-k1", 0, 16, "middle");
+  const X = 2.9;
+  c.krivulja(0, 2 * Math.PI, (t) => [X + r * Math.cos(t), r * Math.sin(t)], "s-pom");
+  c.crta([X, 0], [X + r, 0], "s-pom"); c.crta([X, 0], [X + r * Math.cos(a), r * Math.sin(a)], "s-pom");
+  c.crta([X + r, 0], [X + r * Math.cos(a), r * Math.sin(a)], "s-k2");
+  c.krivulja(0, a, (t) => [X + r * Math.cos(t), r * Math.sin(t)], "s-k2");
+  c.napis([X, -r], "odsek = izsek − trikotnik", "s-txt-k2", 0, 16, "middle");
+  return c.svg("Krožni izsek omejujeta polmera in lok; odsek je izsek brez trikotnika");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
