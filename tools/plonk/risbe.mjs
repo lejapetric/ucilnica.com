@@ -3360,5 +3360,28 @@ risbe.richtig_falsch = () => {
   return c.svg("Richtig ali falsch");
 };
 
+risbe.clen_skloni = () => {
+  const c = platno("pr-cls", { x0: 0, x1: 20, y0: 0, y1: 5.8, u: 24, osi: false });
+  const U = 24, w = 2.9, h = 0.95;
+  const st = ["", "m.", "ž.", "s.", "mn."];
+  const vr = [["Nom.", "der", "die", "das", "die"], ["Akk.", "den", "die", "das", "die"], ["Dat.", "dem", "der", "dem", "den …n"], ["Gen.", "des …s", "der", "des …s", "der"]];
+  const sprem = { "1,1": 1, "2,1": 1, "2,2": 1, "2,3": 1, "2,4": 1, "3,1": 1, "3,2": 1, "3,3": 1, "3,4": 1 };
+  st.forEach((t, i) => c.napis([0.3 + i * w + w / 2, 5.3], t, "s-txt-b", 0, 5, "middle"));
+  vr.forEach((r, j) => {
+    const y = 4.9 - j * h;
+    r.forEach((t, i) => {
+      const x = 0.3 + i * w, sp = sprem[j + "," + i];
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" fill="${i === 0 ? "#F1F5F9" : sp ? "#FEE2E2" : "#FFFFFF"}" stroke="#C9CCD6"/>`);
+      c.napis([x + w / 2, y - h / 2], t, i === 0 ? "s-txt-b" : sp ? "s-txt-k2" : "s-txt-k1", 0, 5, "middle");
+    });
+  });
+  c.napis([15.2, 4.4], "Akk.: spremeni", "s-txt-b", 0, 5, "start");
+  c.napis([15.2, 3.7], "se le moški", "s-txt-b", 0, 5, "start");
+  c.napis([15.2, 2.6], "Dat. mn.: -n", "s-txt-k2", 0, 5, "start");
+  c.napis([15.2, 1.9], "mit den Kindern", "s-txt-muted", 0, 5, "start");
+  c.napis([15.2, 0.9], "ein: kot der", "s-txt-k3", 0, 5, "start");
+  return c.svg("Sklanjatev določnega člena");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
