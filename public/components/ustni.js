@@ -246,10 +246,31 @@ function stikaloRavni() {
   return s;
 }
 
+// Ista slika (npr. puščice <marker id="p128">) je lahko pri več vprašanjih: id-je v slikah
+// enega vprašanja dopolnimo z id-jem vprašanja, da so na strani edinstveni
+function edinstveniIdSlik(koren, pripona) {
+  const slike = koren.querySelectorAll("svg");
+  if (!slike.length) return;
+  const ids = new Set([...koren.querySelectorAll("svg [id]")].map((e) => e.id));
+  if (!ids.size) return;
+  for (const svg of slike) {
+    svg.querySelectorAll("[id]").forEach((e) => (e.id = `${e.id}-${pripona}`));
+    svg.querySelectorAll("*").forEach((e) => {
+      for (const atr of [...e.attributes]) {
+        const nova = atr.value
+          .replace(/url\(#([^)]+)\)/g, (m, id) => (ids.has(id) ? `url(#${id}-${pripona})` : m))
+          .replace(/^#(.+)$/, (m, id) => (ids.has(id) && /href$/.test(atr.name) ? `#${id}-${pripona}` : m));
+        if (nova !== atr.value) e.setAttribute(atr.name, nova);
+      }
+    });
+  }
+}
+
 // Vzorčni odgovor; če ima vprašanje podrobnejšo razlago, pod odgovorom gumb »Razlaga«
 function teloOdgovora(v) {
   const telo = el("div", "ustni-vpr-odgovor");
   telo.innerHTML = v.odgovor;
+  edinstveniIdSlik(telo, v.id);
   if (v.razlaga) {
     const b = gumb("Razlaga", "ustni-razlaga-gumb");
     b.setAttribute("aria-expanded", "false");
@@ -259,6 +280,7 @@ function teloOdgovora(v) {
       if (!r.dataset.nalozeno) {
         r.dataset.nalozeno = "1";
         r.innerHTML = v.razlaga;
+        edinstveniIdSlik(r, `${v.id}-r`);
         r.hidden = false;
         typeset(r);
       } else r.hidden = !r.hidden;
