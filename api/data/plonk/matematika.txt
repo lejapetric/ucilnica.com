@@ -501,6 +501,7 @@ vstavi premico v stožnico :: \(D\) kvadratne enačbe: 2, 1 (tangenta), 0 :: \(x
 ## Binomski izrek
 \((a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k\) :: binomski izrek :: \((x + 1)^3 = x^3 + 3x^2 + 3x + 1\)
 \(\binom{n}{k} = \binom{n}{n-k}\) :: simetrija; \(\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}\) :: Pascalov trikotnik: \(1, 4, 6, 4, 1\)
+@ kombinatorika_pascal :: vrstica \(n\) so koeficienti \(\binom{n}{0}, \ldots, \binom{n}{n}\); \(\binom{4}{1} + \binom{4}{2} = \binom{5}{2}\)
 \(\binom{n}{k} a^{n-k} b^k\) :: \((k + 1)\)-ti člen :: 3. člen \((x + 2)^5\): \(\binom52 x^3 \cdot 4 = 40x^3\)
 ! Ali je vrstni red pomemben? Da: variacije; ne: kombinacije.
 ! \(0! = 1\).
