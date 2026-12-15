@@ -1474,5 +1474,21 @@ risbe.mesalni_kriz = () => {
   return c.svg("Pravilo križa: masno razmerje raztopin za mešanje (voda ima w = 0 %)");
 };
 
+risbe.linearni_trend = () => {
+  const c = platno("pr-lt", { x0: -0.9, x1: 9.6, y0: -1.6, y1: 9.4, u: 24, osi: false });
+  const q = (t, y) => [t, (y - 20) * 0.45];
+  c.crta(q(0, 20), q(9, 20), "s-os"); c.crta(q(0, 20), q(0, 40), "s-os");
+  for (let t = 1; t <= 7; t++) { c.crta(q(t, 19.5), q(t, 20), "s-os"); c.napis(q(t, 20), String(t - 4), "s-txt-k2", 0, 14, "middle"); }
+  for (const y of [20, 30, 40]) { c.crta(q(-0.15, y), q(0, y), "s-os"); c.napis(q(0, y), String(y), "s-txt-b", -5, 4, "end"); }
+  c.napis(q(9, 20), "T", "s-txt-k2", 0, 14, "end"); c.napis(q(0, 40), "y", "s-txt-b", 6, 4, "start");
+  const y = [23, 27, 25, 32, 33, 28, 35];
+  c.krivulja(0.5, 8.6, (t) => q(t, 29 + 1.643 * (t - 4)), "s-k1");
+  y.forEach((v, i) => { c.crta(q(i + 1, v), q(i + 1, 29 + 1.643 * (i - 3)), "s-pom"); c.tocka(q(i + 1, v), "s-tocka-2"); });
+  c.tocka(q(4, 29));
+  c.napis(q(4, 29), "â = ȳ", "s-txt-k1", 8, 16, "start");
+  c.napis(q(8.6, 29 + 1.643 * 4.6), "y = 29 + 1,64T", "s-txt-k1", -4, -8, "end");
+  return c.svg("Trend gre skozi (0, ȳ); naklon b̂ je sprememba na eno obdobje");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
