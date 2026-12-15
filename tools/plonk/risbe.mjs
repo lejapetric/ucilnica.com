@@ -4441,5 +4441,40 @@ risbe.opis_naprave = () => {
   return c.svg("Opis naprave ali postopka");
 };
 
+risbe.klaviatura_intervali = () => {
+  const c = platno("pr-kla", { x0: 0, x1: 24, y0: 0, y1: 7.6, u: 24, osi: false });
+  const U = 24, W = 1.95, x0 = 0.6, yt = 6.2, h = 4.4;
+  const bele = ["c", "d", "e", "f", "g", "a", "h", "c¹"];
+  bele.forEach((n, i) => {
+    const pob = i === 0 || i === 2;
+    c.d(`<rect x="${c.X(x0 + i * W)}" y="${c.Y(yt)}" width="${W * U}" height="${h * U}" fill="${pob ? "#FEF3C7" : "#FFFFFF"}" stroke="#5B6178"/>`);
+    c.napis([x0 + i * W + W / 2, yt - h + 0.35], n, "s-txt-b", 0, 0, "middle");
+  });
+  [[0, "cis"], [1, "dis"], [3, "fis"], [4, "gis"], [5, "ais/b"]].forEach(([i, n]) => {
+    const x = x0 + (i + 1) * W - 0.65;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(yt)}" width="${1.3 * U}" height="${2.7 * U}" fill="#2B2F3E"/>`);
+  });
+  // poltona brez črne tipke
+  [[2, "e–f"], [6, "h–c"]].forEach(([i]) => {
+    const x = x0 + (i + 1) * W;
+    c.napis([x, yt - h - 0.55], "pol", "s-txt-k2", 0, 0, "middle");
+  });
+  // velika terca c–e
+  const a = x0 + W / 2, b = x0 + 2 * W + W / 2;
+  c.d(`<path class="s-k1" fill="none" d="M${c.X(a)},${c.Y(yt + 0.1)} Q${c.X((a + b) / 2)},${c.Y(yt + 1.3)} ${c.X(b)},${c.Y(yt + 0.1)}"/>`);
+  c.napis([(a + b) / 2, yt + 0.85], "c–e: 3 stopnje, 4 poltoni = velika terca", "s-txt-k1", 0, 0, "start");
+  // trozvoki desno
+  const tx = 20.6;
+  c.napis([tx, 6.4], "durov: V3 + m3", "s-txt-b", 0, 0, "middle");
+  c.napis([tx, 5.8], "c–e–g", "s-txt-k1", 0, 0, "middle");
+  c.napis([tx, 4.9], "molov: m3 + V3", "s-txt-b", 0, 0, "middle");
+  c.napis([tx, 4.3], "a–c–e", "s-txt-k2", 0, 0, "middle");
+  c.napis([tx, 3.3], "zmanjšani: m3 + m3", "s-txt-b", 0, 0, "middle");
+  c.napis([tx, 2.5], "zvečani: V3 + V3", "s-txt-b", 0, 0, "middle");
+  c.napis([tx, 1.5], "V3 = 4 poltoni", "s-txt-muted", 0, 0, "middle");
+  c.napis([tx, 0.8], "m3 = 3 poltoni", "s-txt-muted", 0, 0, "middle");
+  return c.svg("Klaviatura z intervali in trozvoki");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
