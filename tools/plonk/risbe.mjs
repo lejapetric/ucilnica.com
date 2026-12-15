@@ -2655,5 +2655,21 @@ risbe.potek_komentarja = () => {
   return c.svg("Potek komentarja besedila");
 };
 
+risbe.dve_morali = () => {
+  const c = platno("pr-dm", { x0: 0, x1: 20, y0: 0, y1: 6.8, u: 24, osi: false });
+  const U = 24;
+  const st = (x, f, nas, a, b, op) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(6.4)}" width="${9 * U}" height="${5.6 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 4.5, 5.8], nas, "s-txt-b", 0, 5, "middle");
+    c.napis([x + 4.5, 4.4], a, "s-txt-k1", 0, 5, "middle");
+    c.crta([x + 4.5, 3.95], [x + 4.5, 2.95], "s-k1"); c.d(`<path d="M${c.X(x + 4.5)},${c.Y(2.85)} l-4,-8 l8,0 Z" fill="#2563EB"/>`);
+    c.napis([x + 4.5, 2.3], b, "s-txt-k2", 0, 5, "middle");
+    c.napis([x + 4.5, 1.3], op, "s-txt-k3", 0, 5, "middle");
+  };
+  st(0.4, "#DCFCE7", "gosposka morala", "1. »dobro« = jaz, plemenito", "2. »slabo« = navadno", "pritrditev, aktivna");
+  st(10.6, "#FEE2E2", "suženjska morala", "1. »zlo« = močni drugi", "2. »dobro« = mi, ponižni", "zanikanje, ressentiment");
+  return c.svg("Dve morali (1. razprava)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
