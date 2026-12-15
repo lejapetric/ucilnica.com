@@ -1297,5 +1297,24 @@ risbe.cis_trans = () => {
   return c.svg("Vrtenje okoli dvojne vezi ni mogoče: dva različna izomera");
 };
 
+risbe.pse_bloki = () => {
+  const c = platno("pr-pb", { x0: -0.6, x1: 18.6, y0: -3.6, y1: 8.0, u: 18, osi: false });
+  const blok = (x, y, w, h, barva, ime) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y + h)}" width="${w * 18}" height="${h * 18}" fill="${barva}" fill-opacity="0.22" stroke="${barva}" stroke-width="1.4"/>`);
+    c.napis([x + w / 2, y + h / 2], ime, "s-txt-b", 0, 5, "middle");
+  };
+  blok(0, 0, 2, 6, "#4F46E5", "s");
+  c.d(`<rect x="${c.X(0)}" y="${c.Y(7)}" width="18" height="18" fill="#4F46E5" fill-opacity="0.22" stroke="#4F46E5" stroke-width="1.4"/>`);
+  c.d(`<rect x="${c.X(17)}" y="${c.Y(7)}" width="18" height="18" fill="#DC2626" fill-opacity="0.22" stroke="#DC2626" stroke-width="1.4"/>`);
+  blok(2, 0, 10, 4, "#C2410C", "d (prehodni)");
+  blok(12, 0, 6, 6, "#DC2626", ""); c.napis([12.6, 0.8], "p", "s-txt-b", 0, 5, "middle");
+  blok(2, -3.0, 14, 2, "#0F766E", "f (lantanoidi, aktinoidi)");
+  c.d(`<path d="M${c.X(13)},${c.Y(6)} L${c.X(13)},${c.Y(5)} L${c.X(14)},${c.Y(5)} L${c.X(14)},${c.Y(4)} L${c.X(15)},${c.Y(4)} L${c.X(15)},${c.Y(3)} L${c.X(16)},${c.Y(3)} L${c.X(16)},${c.Y(2)} L${c.X(17)},${c.Y(2)} L${c.X(17)},${c.Y(1)}" fill="none" stroke="#111827" stroke-width="2.2"/>`);
+  c.napis([6.2, 5.8], "kovine (levo)", "s-txt-k1", 0, 4, "middle");
+  c.napis([17.2, 5.0], "nekovine", "s-txt-k2", 0, 4, "middle");
+  c.napis([9.0, -0.5], "bazični oksidi  →  amfoterni  →  kislinski oksidi", "s-txt-k3", 0, 4, "middle");
+  return c.svg("Stopničasta črta loči kovine od nekovin; ob njej so polkovine");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
