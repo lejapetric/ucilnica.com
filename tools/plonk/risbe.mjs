@@ -3449,5 +3449,21 @@ risbe.preposizioni_articolate = () => {
   return c.svg("Členkovani predlogi");
 };
 
+risbe.periodo_ipotetico = () => {
+  const c = platno("pr-pi", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24;
+  c.napis([7.6, 5.2], "se + …", "s-txt-b", 0, 5, "middle"); c.napis([15.0, 5.2], "posledica", "s-txt-b", 0, 5, "middle");
+  const r = [["1 realno", "presente", "presente / futuro", "#DCFCE7"], ["2 možno", "cong. imperfetto", "condizionale", "#FEF3C7"], ["3 nemogoče", "cong. trapassato", "cond. passato", "#FEE2E2"]];
+  r.forEach(([a, b, d, f], i) => {
+    const y = 4.6 - i * 1.4;
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${19.4 * U}" height="${1.15 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.7, y - 0.58], a, "s-txt-b", 0, 5, "start");
+    c.napis([7.6, y - 0.58], b, "s-txt-k1", 0, 5, "middle");
+    c.napis([15.0, y - 0.58], d, "s-txt-k2", 0, 5, "middle");
+  });
+  c.napis([10, 0.25], "Se avessi tempo, viaggerei. · po »se« nikoli condizionale", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Periodo ipotetico");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
