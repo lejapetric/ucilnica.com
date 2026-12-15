@@ -4256,5 +4256,20 @@ risbe.alamut_prevara = () => {
   return c.svg("Hasanova prevara v Alamutu");
 };
 
+risbe.smeri_po_1945 = () => {
+  const c = platno("pr-s45", { x0: 0, x1: 20, y0: 0, y1: 4.6, u: 24, osi: false });
+  const U = 24;
+  const st = [["socialistični", "realizem", "kolektiv, obnova", "#FEE2E2", "s-txt-k2"], ["intimizem", "1953", "Pesmi štirih", "#FEF3C7", "s-txt-k4"], ["modernizem", "1960-a", "Zajc, Šalamun", "#E0E7FF", "s-txt-k1"], ["postmo-", "dernizem", "Jesih, Novak", "#DCFCE7", "s-txt-k3"]];
+  st.forEach(([a, b, d, f, k], i) => {
+    const x = 0.3 + i * 4.95;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(4.3)}" width="${4.4 * U}" height="${2.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 2.2, 3.65], a, "s-txt-b", 0, 5, "middle"); c.napis([x + 2.2, 3.0], b, "s-txt-b", 0, 5, "middle");
+    c.napis([x + 2.2, 2.2], d, k, 0, 5, "middle");
+    if (i < 3) c.d(`<line class="s-pom" x1="${c.X(x + 4.45)}" y1="${c.Y(3.0)}" x2="${c.X(x + 4.9)}" y2="${c.Y(3.0)}" marker-end="url(#pr-s45-p)"/>`);
+  });
+  c.napis([10, 0.8], "od skupnosti k posamezniku, nato k igri z jezikom (ludizem)", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Smeri slovenske poezije po 1945");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
