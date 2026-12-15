@@ -184,6 +184,7 @@ enaki preseki na vseh višinah :: Cavalierijevo pravilo: enaki prostornini :: po
 \(\vec{AB} = \vec{r}_B - \vec{r}_A\) :: vektor med točkama :: \(A(1, 2), B(4, 6)\): \(\vec{AB} = (3, 4)\)
 \(|\vec a| = \sqrt{a_1^2 + a_2^2 + a_3^2}\) :: dolžina :: \(|(3, 4)| = 5\)
 \(\vec a \pm \vec b,\ k\vec a\) :: po komponentah :: \(2(1, -1) + (0, 3) = (2, 1)\)
+@ vektorji_vsota :: vsota in razlika po paralelogramskem pravilu
 \(\vec e = \frac{\vec a}{|\vec a|}\) :: enotski vektor :: \((3, 4)\): \(\left(\frac35, \frac45\right)\)
 ## Kolinearnost in baza
 \(\vec b = k\vec a\) :: kolinearna vektorja :: \((2, 6) = 2(1, 3)\)

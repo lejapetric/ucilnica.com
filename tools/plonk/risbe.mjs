@@ -496,5 +496,19 @@ risbe.kompleksna_ravnina = () => {
   return c.svg("z̄ zrcali čez realno os, −z čez izhodišče; |z| = razdalja od 0");
 };
 
+risbe.vektorji_vsota = () => {
+  const c = platno("pr-vs", { x0: -0.6, x1: 6.4, y0: -0.6, y1: 4.6, u: 26, osi: false });
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-vs-q)"/>`);
+  c.d(`<defs><marker id="pr-vs-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  c.crta([4, 1], [5, 4], "s-pom"); c.crta([1, 3], [5, 4], "s-pom");
+  vek([0, 0], [4, 1], "s-k1"); vek([0, 0], [1, 3], "s-k2");
+  vek([0, 0], [5, 4], "s-k3"); vek([1, 3], [4, 1], "s-k4");
+  c.napis([2, 0.5], "a", "s-txt-k1", 4, 16, "middle");
+  c.napis([0.5, 1.5], "b", "s-txt-k2", -8, 0, "end");
+  c.napis([3.4, 2.72], "a + b", "s-txt-k3", -4, -6, "end");
+  c.napis([4, 1], "a − b", "s-txt-k4", 10, 2, "start");
+  return c.svg("Paralelogramsko pravilo: a + b je diagonala iz skupnega začetka, a − b kaže od konca b do konca a");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
