@@ -738,5 +738,21 @@ risbe.satelit_tir = () => {
   return c.svg("Krožni tir: gravitacijska sila kaže v središče in je radialna sila, hitrost je tangentna");
 };
 
+risbe.atom_nivoji = () => {
+  const c = platno("pr-an", { x0: -4.6, x1: 8.8, y0: -14.6, y1: 1.4, u: 14, osi: false });
+  c.d(`<defs><marker id="pr-an-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-an-q)"/>`);
+  const nv = [[1, -13.6], [2, -3.40], [3, -1.51]];
+  c.crta([0, 0], [5, 0], "s-pom"); c.napis([5, 0], "n = ∞", "s-txt-b", 4, 4, "start"); c.napis([0, 0], "0 eV", "s-txt-b", -4, 4, "end");
+  nv.forEach(([n, W]) => { c.crta([0, W], [5, W], "s-k1"); c.napis([5, W], "n = " + n, "s-txt-k1", 4, 4, "start"); });
+  c.napis([0, -13.6], "−13,6 eV", "s-txt-b", -4, 4, "end");
+  c.napis([0, -3.40], "−3,40 eV", "s-txt-b", -4, 8, "end");
+  c.napis([0, -1.51], "−1,51", "s-txt-b", -4, 6, "end");
+  vek([1, -1.51], [1, -3.40], "s-k2"); c.napis([1, -2.4], "656 nm", "s-txt-k2", 4, 4, "start");
+  vek([3.2, -3.40], [3.2, -13.6], "s-k3"); c.napis([3.2, -8.5], "122 nm", "s-txt-k3", 4, 4, "start");
+  vek([4.4, -13.6], [4.4, 0], "s-pom"); c.napis([4.4, -5], "13,6 eV", "s-txt-b", 4, 4, "start");
+  return c.svg("Energijski nivoji vodika: navzdol atom izseva foton, navzgor ga absorbira; hν = W<sub>n</sub> − W<sub>m</sub>");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

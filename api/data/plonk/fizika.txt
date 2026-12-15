@@ -250,6 +250,7 @@ tanka plast :: barve milnih mehurčkov :: ojačitev odvisna od debeline
 \(h\nu = A_i + W_k\) :: izstopno delo + kinetična energija :: \(h\nu = 3\ \text{eV}, A_i = 2\ \text{eV}\): \(W_k = 1\ \text{eV}\)
 \(eU_z = W_{k,max}\) :: zaporna napetost :: \(W_k = 1\ \text{eV}\): \(U_z = 1\ \text{V}\)
 ## Atom
+@ atom_nivoji :: \(\lambda = \frac{1240\ \text{eV nm}}{\Delta W}\); iz \(n\) je \(\frac{n(n-1)}{2}\) različnih črt
 \(h\nu = W_n - W_m\) :: prehod med stanji :: vodik: \(W_n = -\frac{13{,}6\ \text{eV}}{n^2}\)
 črtasti spekter :: emisijski / absorpcijski :: vsak element ima svoje črte
 \(\lambda = \frac{h}{mv}\) :: de Brogliejeva valovna dolžina :: uklon elektronov
