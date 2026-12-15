@@ -4178,5 +4178,28 @@ risbe.sonet_zgradba = () => {
   return c.svg("Zgradba soneta");
 };
 
+risbe.s_struktura = () => {
+  const c = platno("pr-ss", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, t, f, k) => {
+    c.d(`<rect x="${c.X(x - 1.1)}" y="${c.Y(y + 0.45)}" width="${2.2 * U}" height="${0.9 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  };
+  box(3.0, 4.6, "S2", "#E0E7FF", "s-txt-b"); box(7.0, 4.6, "S3", "#E0E7FF", "s-txt-b");
+  box(3.0, 2.6, "S1", "#FEF3C7", "s-txt-b"); box(7.0, 2.6, "S4", "#FEF3C7", "s-txt-b");
+  const pus = (a, b, k) => c.d(`<line class="${k}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ss-p)"/>`);
+  c.d(`<line class="s-k3" x1="${c.X(4.1)}" y1="${c.Y(4.6)}" x2="${c.X(5.9)}" y2="${c.Y(4.6)}"/>`);
+  c.napis([5.0, 4.6], "+", "s-txt-k3", 0, -6, "middle");
+  pus([3.0, 3.05], [3.0, 4.1], "s-k1"); pus([7.0, 3.05], [7.0, 4.1], "s-k1");
+  c.napis([5.0, 1.4], "S1 → S2 + S3 ← S4", "s-txt-b", 0, 5, "middle");
+  c.napis([10.2, 4.8], "nadredni zgoraj, priredje: +", "s-txt-k3", 0, 5, "start");
+  c.napis([10.2, 4.0], "odvisnik spodaj, puščica gor", "s-txt-k1", 0, 5, "start");
+  c.napis([10.2, 3.2], "vrsta odvisnika: vprašanje iz", "s-txt-muted", 0, 5, "start");
+  c.napis([10.2, 2.6], "nadrednega stavka (kdo? kaj?", "s-txt-muted", 0, 5, "start");
+  c.napis([10.2, 2.0], "kdaj? zakaj? kateri?)", "s-txt-muted", 0, 5, "start");
+  c.napis([10, 0.4], "Ko je zazvonilo, smo vstali in odšli, ker je bil odmor.", "s-txt-k2", 0, 5, "middle");
+  return c.svg("S-struktura povedi");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
