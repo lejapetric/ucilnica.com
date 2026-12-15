@@ -2150,5 +2150,19 @@ risbe.yerkes_dodson = () => {
   return c.svg("Yerkes–Dodson: pri težki nalogi je optimum nižji");
 };
 
+risbe.porazdelitev_iq = () => {
+  const c = platno("pr-iq", { x0: 47, x1: 153, y0: -7, y1: 30, u: 4.6, osi: false });
+  const f = (x) => 26 * Math.exp(-Math.pow((x - 100) / 15, 2) / 2);
+  const sl = (a, b, barva) => { const p = []; for (let x = a; x <= b + 0.01; x += 1) p.push(`${c.X(x)},${c.Y(f(x))}`); c.d(`<polygon points="${c.X(a)},${c.Y(0)} ${p.join(" ")} ${c.X(b)},${c.Y(0)}" fill="${barva}"/>`); };
+  sl(70, 130, "#E0E7FF"); sl(85, 115, "#C7D2FE");
+  c.krivulja(52, 148, (x) => [x, f(x)], "s-k1");
+  c.crta([50, 0], [150, 0], "s-os");
+  for (const x of [55, 70, 85, 100, 115, 130, 145]) { c.crta([x, 0], [x, -0.8], "s-os"); c.napis([x, 0], `${x}`, "s-txt-b", 0, 16, "middle"); }
+  c.napis([100, 9], "68 %", "s-txt-k1", 0, 5, "middle");
+  c.napis([77.5, 3], "95 %", "s-txt-k1", 0, 5, "middle");
+  c.napis([142, 10], "nadarjeni", "s-txt-k2", 0, -4, "middle");
+  return c.svg("IQ: M = 100, SD = 15; 68 % med 85 in 115, 95 % med 70 in 130");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
