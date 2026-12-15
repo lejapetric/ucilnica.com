@@ -1460,5 +1460,19 @@ risbe.stehiometrija_pot = () => {
   return c.svg("Vedno prek množine: m → n(A) → n(B) → m, V ali N (V pri n. p.: 22,4 L/mol)");
 };
 
+risbe.mesalni_kriz = () => {
+  const c = platno("pr-mk", { x0: 0, x1: 20, y0: 0, y1: 8, u: 18, osi: false });
+  const skatla = (p, t, cls, w = 3.8) => { c.d(`<rect x="${c.X(p[0] - w / 2)}" y="${c.Y(p[1] + 0.7)}" width="${w * 18}" height="${1.4 * 18}" rx="6" fill="#fff" stroke="#5B6178" stroke-width="1.4"/>`); c.napis(p, t, cls, 0, 5, "middle"); };
+  c.crta([4.2, 6.3], [15.2, 1.7], "s-os"); c.crta([4.2, 1.7], [15.2, 6.3], "s-os");
+  skatla([2.2, 6.6], "w₁ = 30 %", "s-txt-k1");
+  skatla([2.2, 1.4], "w₂ = 10 %", "s-txt-k2");
+  skatla([10, 4], "w = 25 %", "s-txt-b");
+  skatla([17.4, 6.6], "25 − 10 = 15", "s-txt-k1", 5);
+  skatla([17.4, 1.4], "30 − 25 = 5", "s-txt-k2", 5);
+  c.napis([10, 7.6], "razlike beri navzkriž", "s-txt-k3", 0, 0, "middle");
+  c.napis([10, 0.3], "m₁ : m₂ = 15 : 5 = 3 : 1", "s-txt-b", 0, 0, "middle");
+  return c.svg("Pravilo križa: masno razmerje raztopin za mešanje (voda ima w = 0 %)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
