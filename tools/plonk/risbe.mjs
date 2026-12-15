@@ -1857,5 +1857,25 @@ risbe.plenilec_plen = () => {
   return c.svg("Plenilec in plen: vrh plenilcev zaostaja za vrhom plena, plena je več");
 };
 
+risbe.prerez_lista = () => {
+  const c = platno("pr-pl", { x0: -0.4, x1: 19.4, y0: -0.6, y1: 7.6, u: 24, osi: false });
+  const U = 24;
+  const cel = (x, y, w, h, fill, rx) => c.d(`<rect x="${c.X(x)}" y="${c.Y(y + h)}" width="${w * U}" height="${h * U}" rx="${rx || 3}" fill="${fill}" stroke="#5B6178" stroke-width="1"/>`);
+  c.d(`<rect x="${c.X(0)}" y="${c.Y(7.3)}" width="${11 * U}" height="${0.3 * U}" fill="#FDE68A" stroke="none"/>`);
+  for (let i = 0; i < 11; i++) cel(i, 6.1, 1, 0.9, "#F8FAFC", 2);
+  for (let i = 0; i < 14; i++) { cel(i * 0.78 + 0.05, 3.9, 0.68, 2.1, "#BBF7D0", 6); for (const dy of [0.5, 1.1, 1.7]) c.d(`<circle cx="${c.X(i * 0.78 + 0.39)}" cy="${c.Y(3.9 + dy)}" r="3" fill="#16A34A"/>`); }
+  const gob = [[0.6, 2.9], [2.0, 3.2], [3.4, 2.7], [7.6, 2.9], [9.0, 3.2], [10.3, 2.7], [1.2, 1.8], [8.3, 1.8], [9.8, 1.7]];
+  gob.forEach(([x, y]) => c.d(`<ellipse cx="${c.X(x)}" cy="${c.Y(y)}" rx="${0.55 * U}" ry="${0.4 * U}" fill="#DCFCE7" stroke="#5B6178" stroke-width="1"/>`));
+  c.d(`<circle cx="${c.X(5.5)}" cy="${c.Y(2.5)}" r="${1.1 * U}" fill="#FEF3C7" stroke="#5B6178" stroke-width="1.2"/>`);
+  c.d(`<path d="M${c.X(4.4)},${c.Y(2.5)} A${1.1 * U},${1.1 * U} 0 0 1 ${c.X(6.6)},${c.Y(2.5)} Z" fill="#BFDBFE" stroke="none"/>`);
+  for (let i = 0; i < 11; i++) if (i < 4 || i > 6) cel(i, 0.4, 1, 0.8, "#F8FAFC", 2);
+  cel(4.05, 0.4, 1.3, 0.8, "#BBF7D0", 10); cel(5.65, 0.4, 1.3, 0.8, "#BBF7D0", 10);
+  const oz = [[7.15, "kutikula"], [6.55, "zgornja povrhnjica"], [4.95, "stebričasto tkivo"], [2.9, "gobasto tkivo, presledki"], [0.8, "spodnja povrhnjica z režo"]];
+  oz.forEach(([y, t]) => { c.crta([11.1, y], [11.8, y], "s-pom"); c.napis([11.9, y], t, "s-txt-b", 0, 5, "start"); });
+  c.napis([5.5, 2.95], "ksilem", "s-txt-k1", 0, 4, "middle"); c.napis([5.5, 1.95], "floem", "s-txt-k2", 0, 4, "middle");
+  c.napis([5.5, 0.4], "reža ↑", "s-txt-k2", 0, 18, "middle");
+  return c.svg("Prerez lista: kloroplasti največ v stebričastem tkivu, reže spodaj");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
