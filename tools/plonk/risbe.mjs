@@ -1828,5 +1828,20 @@ risbe.hemoglobin_krivulja = () => {
   return c.svg("Disociacijska krivulja hemoglobina in Bohrov učinek");
 };
 
+risbe.prepis_prevod = () => {
+  const c = platno("pr-pp", { x0: -4.6, x1: 15.4, y0: -1.0, y1: 6.6, u: 26, osi: false });
+  const vr = (y, ime, baze, cls) => { c.napis([-0.4, y], ime, "s-txt-b", 0, 5, "end"); baze.split("").forEach((b, i) => { c.d(`<rect x="${c.X(i + 0.08)}" y="${c.Y(y + 0.42)}" width="${0.84 * 26}" height="${0.84 * 26}" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1"/>`); c.napis([i + 0.5, y], b, cls, 0, 5, "middle"); }); };
+  vr(6, "DNA kodirajoča 5'", "ATGCCTAAGTGA", "s-txt-b");
+  vr(4.9, "DNA matrična 3'", "TACGGATTCACT", "s-txt-b");
+  vr(3.2, "mRNA 5'", "AUGCCUAAGUGA", "s-txt-k1");
+  for (let k = 0; k <= 4; k++) c.crta([3 * k, 2.6], [3 * k, 3.75], "s-k2");
+  const ak = ["Met", "Pro", "Lys", "stop"];
+  ak.forEach((a, k) => c.napis([3 * k + 1.5, 1.6], a, "s-txt-k2", 0, 5, "middle"));
+  c.napis([-0.4, 1.6], "beljakovina", "s-txt-b", 0, 5, "end");
+  c.napis([12.3, 4.05], "↓ prepis", "s-txt-k1", 0, 5, "start"); c.napis([12.3, 2.4], "↓ prevod", "s-txt-k2", 0, 5, "start");
+  c.napis([6, 0.6], "kodon = 3 baze = 1 aminokislina", "s-txt-b", 0, 5, "middle"); c.napis([6, 0.6], "antikodoni tRNA: UAC, GGA, UUC", "s-txt-b", 0, 22, "middle");
+  return c.svg("Prepis in prevod: mRNA je komplementarna matrični verigi, enaka kodirajoči (U namesto T)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
