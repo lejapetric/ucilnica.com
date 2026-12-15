@@ -88,6 +88,10 @@
               <li><p class="korak">Transport.</p><div class="na-nalogi"><p>Običajno UDP, vrata 53.</p></div></li>
               <li><p class="korak">Naloga.</p><div class="na-nalogi"><p>Prevede www.primer.si v IP naslov.</p></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Na kateri plasti dela in kaj počne DHCP?</p><div class="na-nalogi"><p>aplikacijska (7) <span class="nn-op">/ plast</span></p><p>UDP, vrata 67 in 68 <span class="nn-op">/ transport</span></p><p>dodeli IP naslov, masko, prehod in DNS <span class="nn-op">/ naloga</span></p></div></li>
+              <li><p class="korak">Na kateri plasti dela in kaj počne HTTPS?</p><div class="na-nalogi"><p>aplikacijska (7) <span class="nn-op">/ plast</span></p><p>TCP, vrata 443 <span class="nn-op">/ transport</span></p><p>šifriran prenos spletnih strani (TLS) <span class="nn-op">/ naloga</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -121,6 +125,10 @@
               <li><p class="korak">Ugotovi.</p><div class="na-nalogi"><p>Različni podomrežji → potrebna 3. plast.</p></div></li>
               <li><p class="korak">Naprava.</p><div class="na-nalogi"><p>Usmerjevalnik (ali L3 stikalo).</p></div></li>
               <li><p class="korak">Nastavitev.</p><div class="na-nalogi"><p>Vsak računalnik ima privzeti prehod = vmesnik usmerjevalnika.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">V pisarni je treba 20 računalnikov povezati v isto lokalno omrežje.</p><div class="na-nalogi"><p>isto podomrežje → dovolj 2. plast <span class="nn-op">/ ugotovi</span></p><p>stikalo <span class="nn-op">/ naprava</span></p><p>vsi naslovi v istem podomrežju, npr. 192.168.1.0/24 <span class="nn-op">/ nastavitev</span></p></div></li>
+              <li><p class="korak">Šolsko omrežje z zasebnimi naslovi mora na internet.</p><div class="na-nalogi"><p>zasebni naslovi → potrebna 3. plast in NAT <span class="nn-op">/ ugotovi</span></p><p>usmerjevalnik z NAT in požarnim zidom <span class="nn-op">/ naprava</span></p><p>privzeti prehod = notranji vmesnik usmerjevalnika <span class="nn-op">/ nastavitev</span></p></div></li>
               </ol>
             </div>
           </div>
