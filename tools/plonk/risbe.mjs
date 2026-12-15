@@ -251,5 +251,19 @@ risbe.kvadratna_parabola = () => {
   return c.svg("Parabola y = x² − 4x + 3 s temenom T(p, q), ničlama x₁ in x₂, začetno vrednostjo c in osjo simetrije x = p");
 };
 
+risbe.potencna_grafi = () => {
+  const c = platno("pr-pg", { x0: -2.6, x1: 4.2, y0: -2.4, y1: 2.6, u: 30 });
+  c.crta([-2.4, 1], [2.4, 1], "s-pom");
+  c.krivulja(-1.55, 1.55, (x) => [x, x * x], "s-k1");
+  c.krivulja(-1.33, 1.33, (x) => [x, x ** 3], "s-k2");
+  c.krivulja(0.4, 2.4, (x) => [x, 1 / x], "s-k3");
+  c.krivulja(-2.4, -0.4, (x) => [x, 1 / x], "s-k3");
+  c.tocka([1, 1]); c.tocka([-1, 1]); c.tocka([-1, -1]);
+  c.napis([1.55, 2.4], "x²", "s-txt-k1", 6, 6, "start");
+  c.napis([-1.33, -2.35], "x³", "s-txt-k2", -6, 8, "end");
+  c.napis([2.4, 1 / 2.4], "x⁻¹", "s-txt-k3", 6, 4, "start");
+  return c.svg("Grafi y = x² (soda), y = x³ (liha) in y = 1/x (asimptoti sta osi); vsi gredo skozi (1, 1)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
