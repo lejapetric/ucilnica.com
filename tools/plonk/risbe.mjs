@@ -208,5 +208,18 @@ risbe.diferencialni_tangenta = () => {
   return c.svg("Graf funkcije s tangento in normalo v točki T, naklonom k ter vodoravnima tangentama v maksimumu in minimumu");
 };
 
+risbe.funkcije_transformacije = () => {
+  const c = platno("pr-ft", { x0: -3.2, x1: 7.2, y0: -0.6, y1: 4.6, u: 26 });
+  c.krivulja(-2.05, 2.05, (x) => [x, x * x], "s-k3");
+  c.krivulja(0.1, 3.95, (x) => [x, (x - 2) ** 2 + 1], "s-k1");
+  c.tocka([0, 0], "s-tocka-2"); c.tocka([2, 1]);
+  c.crta([0.15, 0.08], [1.85, 0.92], "s-k2");
+  c.napis([1, 0.5], "+2, +1", "s-txt-k2", 4, 16, "start");
+  c.napis([-1.5, 2.25], "y = x²", "s-txt-k3", -6, 4, "end");
+  c.napis([3.2, 2.44], "y = (x − 2)² + 1", "s-txt-k1", 8, 4, "start");
+  c.napis([2, 1], "T(2, 1)", "s-txt-b", 8, 14, "start");
+  return c.svg("Graf y = x² in premaknjen graf y = (x − 2)² + 1: desno za 2, gor za 1");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
