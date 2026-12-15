@@ -321,6 +321,7 @@ asimptoti \(x = 0\), \(y = 0\) :: obe osi :: \(x^{-2}\) je soda, vedno pozitivna
 \(f(x) = \sqrt{x}\) :: \(D_f = [0, \infty)\), narašča :: \(\sqrt{9} = 3\)
 \(f(x) = \sqrt[3]{x}\) :: lih koren: \(D_f = \mathbb{R}\) :: \(\sqrt[3]{-8} = -2\)
 inverz \(x^2\) na \([0, \infty)\) :: graf zrcaljen čez \(y = x\) :: \((4, 2)\) leži na \(\sqrt{x}\)
+@ korenska_grafi :: \(\sqrt{x}\) in \(x^2\) (za \(x \ge 0\)) sta zrcalni čez \(y = x\); \(\sqrt[3]{x}\) je definiran povsod
 \(\sqrt{x - a} + b\) :: premik za \(a\) desno, \(b\) gor :: \(\sqrt{x - 1} + 2\): začetek \((1, 2)\)
 \(\sqrt{g(x)}\): \(g(x) \ge 0\) :: definicijsko območje :: \(\sqrt{4 - x^2}\): \(x \in [-2, 2]\)
 ! Sod koren je vedno \(\ge 0\).

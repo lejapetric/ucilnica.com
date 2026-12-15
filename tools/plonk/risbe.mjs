@@ -265,5 +265,20 @@ risbe.potencna_grafi = () => {
   return c.svg("Grafi y = x² (soda), y = x³ (liha) in y = 1/x (asimptoti sta osi); vsi gredo skozi (1, 1)");
 };
 
+risbe.korenska_grafi = () => {
+  const c = platno("pr-kg2", { x0: -2.4, x1: 5.6, y0: -2.4, y1: 2.8, u: 26 });
+  c.crta([-2.2, -2.2], [2.6, 2.6], "s-pom");
+  c.krivulja(0, 2.4, (x) => [x * x, x], "s-k1");
+  c.krivulja(0, 1.6, (x) => [x, x * x], "s-k3");
+  c.krivulja(-2.2, 2.2, (t) => [t ** 3 / 4, Math.cbrt(t ** 3 / 4)], "s-k2");
+  c.tocka([0, 0]); c.tocka([4, 2]);
+  c.napis([4, 2], "√x", "s-txt-k1", 6, 16, "start");
+  c.napis([1.6, 2.56], "x²", "s-txt-k3", 6, 4, "start");
+  c.napis([-2.66, -1.39], "∛x", "s-txt-k2", 0, 16, "start");
+  c.napis([2.6, 2.6], "y = x", "s-txt-b", 4, 0, "start");
+  c.napis([4, 2], "(4, 2)", "s-txt-b", 6, -6, "start");
+  return c.svg("Graf √x je zrcalna slika x² (x ≥ 0) čez premico y = x; ∛x je definiran za vse x");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
