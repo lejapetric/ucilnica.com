@@ -1337,5 +1337,30 @@ risbe.polimeri_mreze = () => {
   return c.svg("Termoplast se pri segrevanju zmehča, duroplast razpade");
 };
 
+risbe.titracijska_krivulja = () => {
+  const c = platno("pr-tk", { x0: -3.4, x1: 42, y0: -2.2, y1: 14.6, u: 8.4, osi: false });
+  c.crta([0, 0], [40, 0], "s-os"); c.crta([0, 0], [0, 14], "s-os");
+  for (const p of [0, 7, 14]) { c.crta([-0.6, p], [0, p], "s-os"); c.napis([0, p], String(p), "s-txt-b", -6, 4, "end"); }
+  for (const v of [0, 25]) { c.crta([v, -0.3], [v, 0], "s-os"); c.napis([v, 0], String(v), "s-txt-b", 0, 14, "middle"); }
+  c.napis([0, 14], "pH", "s-txt-b", 6, 4, "start"); c.napis([40, 0], "V(NaOH) / mL", "s-txt-b", 0, 14, "end");
+  c.d(`<rect x="${c.X(0)}" y="${c.Y(10)}" width="${40 * 8.4}" height="${1.8 * 8.4}" fill="#DB2777" fill-opacity="0.13"/>`);
+  c.napis([1, 9.1], "fenolftalein 8,2–10", "s-txt-k2", 0, 4, "start");
+  const pH = (v) => {
+    const ca = 0.1, cb = 0.1, Va = 25, Ka = 1.8e-5;
+    const na = ca * Va, nb = cb * v, V = Va + v;
+    if (v < 0.01) return -Math.log10(Math.sqrt(Ka * ca));
+    if (nb < na - 1e-4) return -Math.log10(Ka * (na - nb) / nb);
+    if (nb > na + 1e-4) return 14 + Math.log10((nb - na) / V);
+    return 8.7;
+  };
+  c.krivulja(0, 24.85, (v) => [v, pH(v)], "s-k1");
+  c.krivulja(25.15, 40, (v) => [v, pH(v)], "s-k1");
+  c.crta([24.85, pH(24.85)], [25.15, pH(25.15)], "s-k1");
+  c.crta([25, 0], [25, 8.7], "s-pom");
+  c.tocka([25, 8.7], "s-tocka-2");
+  c.napis([25, 8.7], "ekv. točka (pH ≈ 8,7)", "s-txt-k3", 8, 26, "start");
+  return c.svg("CH₃COOH z NaOH: ekvivalentna točka je bazična");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
