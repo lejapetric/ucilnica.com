@@ -347,5 +347,21 @@ risbe.kotne_enotska = () => {
   return c.svg("Enotska krožnica: sin x = 1/2 ima v eni periodi rešitvi π/6 in 5π/6");
 };
 
+risbe.geometrija_kocka = () => {
+  const c = platno("pr-gk", { x0: -0.6, x1: 4.4, y0: -0.6, y1: 3.4, u: 46, osi: false });
+  const o = [1.1, 0.75];
+  const P = (x, y, z) => [x + o[0] * y, z + o[1] * y];
+  const A = P(0, 0, 0), B = P(2, 0, 0), C = P(2, 1.4, 0), D = P(0, 1.4, 0);
+  const E = P(0, 0, 2), F = P(2, 0, 2), G = P(2, 1.4, 2), H = P(0, 1.4, 2);
+  for (const [a, b] of [[A, B], [B, C], [E, F], [F, G], [G, H], [H, E], [A, E], [B, F], [C, G]]) c.crta(a, b, "s-k1");
+  for (const [a, b] of [[A, D], [D, C], [D, H]]) c.crta(a, b, "s-pom");
+  c.crta(A, C, "s-k3");
+  c.crta(A, G, "s-k2");
+  for (const [p, t, dx, dy] of [[A, "A", -6, 14], [B, "B", 4, 14], [C, "C", 6, 12], [D, "D", -10, -4], [E, "E", -12, 0], [F, "F", -6, -6], [G, "G", 6, -4], [H, "H", -6, -6]]) c.napis(p, t, "s-txt-b", dx, dy, dx < 0 ? "end" : "start");
+  c.napis([1.55, 0.62], "φ", "s-txt-k2", 0, 0, "start");
+  c.napis([2.4, 1.9], "a√3", "s-txt-k2", 0, 0, "start");
+  return c.svg("Kocka: prostorska diagonala AG oklepa z osnovno ploskvijo kot φ, projekcija je AC");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
