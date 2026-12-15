@@ -4201,5 +4201,24 @@ risbe.s_struktura = () => {
   return c.svg("S-struktura povedi");
 };
 
+risbe.smole_antigona = () => {
+  const c = platno("pr-sma", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const cx = 6.0, cy = 3.3;
+  c.d(`<circle cx="${c.X(cx)}" cy="${c.Y(cy)}" r="40" fill="#FFFFFF" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4"/>`);
+  c.napis([cx, cy], "Antigona", "s-txt-k4", 0, -2, "middle"); c.napis([cx, cy], "(je ni na odru)", "s-txt-muted", 0, 12, "middle");
+  const os = ["Kreon", "Ismena", "Hajmon", "Teiresias", "paž", "stražarji"];
+  os.forEach((t, i) => {
+    const a = Math.PI / 2 - i * 2 * Math.PI / 6, x = cx + 4.2 * Math.cos(a), y = cy + 2.6 * Math.sin(a);
+    c.d(`<line class="s-pom" x1="${c.X(cx + 1.75 * Math.cos(a))}" y1="${c.Y(cy + 1.75 * Math.sin(a))}" x2="${c.X(x - 0.9 * Math.cos(a))}" y2="${c.Y(y - 0.5 * Math.sin(a))}" stroke-dasharray="3 3"/>`);
+    c.napis([x, y], t, i === 0 ? "s-txt-k2" : "s-txt-k1", 0, 5, "middle");
+  });
+  c.napis([12.2, 5.2], "o njej le govorijo drugi", "s-txt-b", 0, 5, "start");
+  c.napis([12.2, 4.3], "Antigona = ideal, dejanje", "s-txt-k4", 0, 5, "start");
+  c.napis([12.2, 3.6], "po vesti", "s-txt-k4", 0, 5, "start");
+  c.napis([12.2, 2.6], "Sofoklej: božji ↔ državni", "s-txt-muted", 0, 5, "start");
+  c.napis([12.2, 1.9], "Smole (1960): smisel dejanja", "s-txt-muted", 0, 5, "start");
+  return c.svg("Smoletova Antigona: odsotna junakinja");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
