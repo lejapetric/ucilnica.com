@@ -2322,5 +2322,21 @@ risbe.eysenck_temperament = () => {
   return c.svg("Hipokratovi tipi na Eysenckovih dimenzijah");
 };
 
+risbe.ledena_gora = () => {
+  const c = platno("pr-lg", { x0: 0, x1: 20, y0: -4.6, y1: 2.6, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0)}" y="${c.Y(0)}" width="${20 * U}" height="${4.6 * U}" fill="#DBEAFE" opacity="0.6"/>`);
+  c.d(`<polygon points="${c.X(6.2)},${c.Y(0)} ${c.X(7.8)},${c.Y(2.2)} ${c.X(9.4)},${c.Y(2.4)} ${c.X(10.6)},${c.Y(0)}" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>`);
+  c.d(`<polygon points="${c.X(6.2)},${c.Y(0)} ${c.X(4.2)},${c.Y(-2.4)} ${c.X(6.4)},${c.Y(-4.2)} ${c.X(11.4)},${c.Y(-4.2)} ${c.X(13.2)},${c.Y(-2.0)} ${c.X(10.6)},${c.Y(0)}" fill="#F3F4F6" stroke="#5B6178" stroke-width="1.2"/>`);
+  c.crta([0, 0], [20, 0], "s-k1");
+  c.napis([8.4, 1.0], "jaz", "s-txt-b", 0, 5, "middle");
+  c.napis([8.4, -1.4], "nadjaz", "s-txt-b", 0, 5, "middle");
+  c.napis([8.4, -3.1], "ono", "s-txt-b", 0, 5, "middle");
+  c.napis([13.6, 1.0], "zavestno", "s-txt-k1", 0, 5, "start");
+  c.napis([13.8, -2.0], "nezavedno", "s-txt-k1", 0, 5, "start");
+  c.napis([0.4, 1.0], "realnost", "s-txt-k2", 0, 5, "start"); c.napis([0.4, -1.4], "vest", "s-txt-k2", 0, 5, "start"); c.napis([0.4, -3.1], "nagoni, ugodje", "s-txt-k2", 0, 5, "start");
+  return c.svg("Freud: večji del osebnosti je nezaveden");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
