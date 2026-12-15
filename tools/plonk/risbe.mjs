@@ -3728,5 +3728,23 @@ risbe.verbos_bota = () => {
   return c.svg("Glagoli z menjavo samoglasnika");
 };
 
+risbe.pasado_trak = () => {
+  const c = platno("pr-pst", { x0: 0, x1: 20, y0: 0, y1: 7.0, u: 24, osi: false });
+  const U = 24, N = 16.5;
+  c.d(`<line class="s-os" x1="${c.X(0.4)}" y1="${c.Y(1.6)}" x2="${c.X(19.6)}" y2="${c.Y(1.6)}" marker-end="url(#pr-pst-p)"/>`);
+  c.crta([N, 1.2], [N, 6.8], "s-pom");
+  c.napis([N, 1.6], "HOY", "s-txt-b", 0, 18, "middle");
+  c.crta([3.0, 1.6], [3.0, 4.6], "s-k2"); c.crta([8.5, 1.6], [8.5, 4.6], "s-k1");
+  c.d(`<rect x="${c.X(1.0)}" y="${c.Y(2.6)}" width="${10.0 * U}" height="${0.7 * U}" rx="4" fill="#FEF3C7" stroke="#D97706"/>`);
+  c.napis([6.0, 2.25], "imperfecto: ozadje, navada", "s-txt-k4", 0, 5, "middle");
+  c.tocka([3.0, 1.6], "s-tocka"); 
+  c.napis([3.0, 5.0], "pluscuamperfecto", "s-txt-k2", 0, -4, "middle"); c.napis([3.0, 5.0], "ya había salido", "s-txt-muted", 0, 12, "middle");
+  c.tocka([8.5, 1.6], "s-tocka"); 
+  c.napis([8.5, 5.0], "indefinido: dogodek", "s-txt-k1", 0, -4, "middle"); c.napis([8.5, 5.0], "sonó el teléfono", "s-txt-muted", 0, 12, "middle");
+  c.d(`<path class="s-k3" d="M${c.X(13.0)},${c.Y(1.6)} Q${c.X(14.75)},${c.Y(3.4)} ${c.X(N)},${c.Y(1.6)}" fill="none"/>`);
+  c.napis([14.4, 4.3], "perfecto", "s-txt-k3", 0, -4, "middle"); c.napis([14.4, 4.3], "hoy he comido", "s-txt-muted", 0, 12, "middle");
+  return c.svg("Pretekli časi v španščini na časovnem traku");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
