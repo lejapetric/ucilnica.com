@@ -3918,5 +3918,25 @@ risbe.albatros = () => {
   return c.svg("Simbol v Baudelairovem Albatrosu");
 };
 
+risbe.onjegin_zrcalo = () => {
+  const c = platno("pr-onj", { x0: 0, x1: 20, y0: 0, y1: 6.2, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, a, b, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.9)}" width="${w * U}" height="${1.8 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y + 0.3], a, "s-txt-b", 0, 5, "middle"); c.napis([x, y - 0.4], b, k, 0, 5, "middle");
+  };
+  const pus = (a, b, k) => c.d(`<line class="${k}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-onj-p)"/>`);
+  c.napis([4.6, 5.8], "začetek: na podeželju", "s-txt-muted", 0, 5, "middle"); c.napis([15.4, 5.8], "konec: v Peterburgu", "s-txt-muted", 0, 5, "middle");
+  box(4.6, 4.3, 8.4, "#FEF3C7", "Tatjana piše pismo", "izpove ljubezen", "s-txt-k4");
+  box(4.6, 1.7, 8.4, "#E0E7FF", "Onjegin jo zavrne", "pridiga o zakonu", "s-txt-k1");
+  pus([4.6, 3.4], [4.6, 2.6], "s-pom");
+  box(15.4, 4.3, 8.4, "#E0E7FF", "Onjegin piše pismo", "zdaj ljubi on", "s-txt-k1");
+  box(15.4, 1.7, 8.4, "#FEF3C7", "Tatjana ga zavrne", "ostane zvesta možu", "s-txt-k4");
+  pus([15.4, 3.4], [15.4, 2.6], "s-pom");
+  c.d(`<line class="s-k2" x1="${c.X(10)}" y1="${c.Y(5.4)}" x2="${c.X(10)}" y2="${c.Y(0.6)}" stroke-dasharray="5 4"/>`);
+  c.napis([10, 0.25], "zrcalna zgradba · odvečni človek", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Zrcalna zgradba Jevgenija Onjegina");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
