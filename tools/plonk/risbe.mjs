@@ -4322,5 +4322,21 @@ risbe.godot_krog = () => {
   return c.svg("Krožna zgradba Čakajoč Godota");
 };
 
+risbe.preobrazba_deli = () => {
+  const c = platno("pr-pre", { x0: 0, x1: 20, y0: 0, y1: 5.0, u: 24, osi: false });
+  const U = 24;
+  const st = [["1. del", "zbudi se kot hrošč", "skrb: služba", "#E0E7FF"], ["2. del", "sestra ga hrani", "oče: jabolko v hrbet", "#FEF3C7"], ["3. del", "sestra ga zavrne", "umre, olajšanje", "#FEE2E2"]];
+  st.forEach(([a, b, d, f], i) => {
+    const x = 0.3 + i * 6.6;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(4.7)}" width="${6.0 * U}" height="${2.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 3.0, 4.05], a, "s-txt-b", 0, 5, "middle"); c.napis([x + 3.0, 3.3], b, "s-txt-k1", 0, 5, "middle"); c.napis([x + 3.0, 2.6], d, "s-txt-muted", 0, 5, "middle");
+    if (i < 2) c.d(`<line class="s-pom" x1="${c.X(x + 6.05)}" y1="${c.Y(3.4)}" x2="${c.X(x + 6.55)}" y2="${c.Y(3.4)}" marker-end="url(#pr-pre-p)"/>`);
+  });
+  c.d(`<line class="s-k2" x1="${c.X(0.3)}" y1="${c.Y(1.7)}" x2="${c.X(19.5)}" y2="${c.Y(1.7)}" marker-end="url(#pr-pre-p)"/>`);
+  c.napis([10, 1.7], "družina vse bolj odtujena, Gregor vse bolj sam", "s-txt-k2", 0, 16, "middle");
+  c.napis([10, 0.2], "preobrazba = podoba odtujenosti sodobnega človeka", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Trije deli Kafkove Preobrazbe");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
