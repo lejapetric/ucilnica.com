@@ -1724,5 +1724,21 @@ risbe.rodovnik = () => {
   return c.svg("Rodovnik: zapolnjen znak je bolan; bolna hči zdravega očeta izključi X-vezano recesivno");
 };
 
+risbe.spirogram = () => {
+  const c = platno("pr-sp", { x0: -1.6, x1: 18.4, y0: -0.8, y1: 6.6, u: 28, osi: false });
+  c.crta([0, 0], [15, 0], "s-os"); c.crta([0, 0], [0, 6.2], "s-os");
+  const f = (t) => t < 6 ? 2.75 + 0.25 * Math.sin(t * Math.PI) : t < 8 ? (t < 7 ? 2.75 + 2.75 * Math.sin((t - 6) * Math.PI / 2) : 5.5 - 4.6 * Math.sin((t - 7) * Math.PI / 2)) : t < 9 ? 0.9 + 1.85 * Math.sin((t - 8) * Math.PI / 2) : 2.75 + 0.25 * Math.sin((t - 9) * Math.PI);
+  const t = []; for (let i = 0; i <= 600; i++) { const x = i / 50; t.push(`${c.X(x)},${c.Y(f(x))}`); }
+  c.d(`<path d="M${t.join("L")}" fill="none" class="s-k1"/>`);
+  const pus = (x, a, b, txt, cls) => { c.crta([x, a], [x, b], cls); c.crta([x - 0.15, a], [x + 0.15, a], cls); c.crta([x - 0.15, b], [x + 0.15, b], cls); c.napis([x, (a + b) / 2], txt, cls.replace("s-", "s-txt-"), 6, 4, "start"); };
+  pus(1.5, 2.5, 3, "", "s-k2"); c.napis([1.5, 3], "dihalni volumen 0,5 L", "s-txt-k2", -8, -14, "start");
+  c.crta([7, 5.5], [13, 5.5], "s-pom"); c.crta([8, 0.9], [13, 0.9], "s-pom");
+  pus(12.6, 0.9, 5.5, "vitalna kapaciteta", "s-k2");
+  c.napis([0, 6.2], "V / L", "s-txt-b", 6, 4, "start"); c.napis([15, 0], "t", "s-txt-b", 0, -8, "end");
+  c.napis([7, 5.5], "največji vdih", "s-txt-b", 0, -8, "middle"); c.napis([8, 0.9], "največji izdih", "s-txt-b", 0, 16, "middle");
+  c.napis([3, 0], "Vmin = VD · f", "s-txt-k1", 0, -14, "middle");
+  return c.svg("Spirogram: dihalni volumen pri mirnem dihanju, vitalna kapaciteta med največjim vdihom in izdihom");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
