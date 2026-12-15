@@ -3980,5 +3980,21 @@ risbe.sporazumevalni_model = () => {
   return c.svg("Sporazumevalni dejavniki");
 };
 
+risbe.zvrsti_lestvica = () => {
+  const c = platno("pr-zvl", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  const r = [[5.8, 17.0, "#E0E7FF", "knjižni zborni", "Ali boš prišel jutri?", "s-txt-k1"], [4.5, 15.6, "#DBEAFE", "knjižni pogovorni", "A boš prišel jutri?", "s-txt-k1"], [3.2, 14.2, "#FEF3C7", "pokrajinski pogovorni", "A boš pršu jutr?", "s-txt-k4"], [1.9, 12.8, "#FEE2E2", "narečje", "krajevno omejeno", "s-txt-k2"]];
+  r.forEach(([y, w, f, a, b, k]) => {
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${w * U}" height="${1.1 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.7, y - 0.55], a, "s-txt-b", 0, 5, "start");
+    c.napis([w - 0.1, y - 0.55], b, k, 0, 5, "end");
+  });
+  c.d(`<line class="s-pom" x1="${c.X(18.9)}" y1="${c.Y(1.0)}" x2="${c.X(18.9)}" y2="${c.Y(5.6)}" marker-end="url(#pr-zvl-p)"/>`);
+  c.napis([18.9, 5.8], "javno", "s-txt-muted", 0, -2, "middle");
+  c.napis([18.9, 0.8], "domače", "s-txt-muted", 0, 8, "middle");
+  c.napis([0.3, 0.3], "ob strani: sleng, žargon, argo (interesne govorice)", "s-txt-muted", 0, 5, "start");
+  return c.svg("Zvrsti od uradnega do domačega");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
