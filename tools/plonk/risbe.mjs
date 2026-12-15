@@ -3765,5 +3765,21 @@ risbe.verdadero_falso = () => {
   return c.svg("Verdadero ali falso");
 };
 
+risbe.ser_estar = () => {
+  const c = platno("pr-se", { x0: 0, x1: 20, y0: 0, y1: 6.8, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.3)}" y="${c.Y(6.5)}" width="${9.5 * U}" height="${4.6 * U}" rx="6" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.d(`<rect x="${c.X(10.2)}" y="${c.Y(6.5)}" width="${9.5 * U}" height="${4.6 * U}" rx="6" fill="#FEF3C7" stroke="#5B6178"/>`);
+  c.napis([5.05, 5.8], "SER: kaj kdo je", "s-txt-b", 0, 5, "middle"); c.napis([14.95, 5.8], "ESTAR: kje, kako je zdaj", "s-txt-b", 0, 5, "middle");
+  const L = [["poklic, identiteta: es médico", "lega: está en casa"], ["izvor: es de Madrid", "stanje: está cansado"], ["lastnost: es alto", "rezultat: está abierta"], ["ura, dogodek: son las tres", "estar + gerundio"]];
+  L.forEach(([a, b], i) => {
+    c.napis([0.7, 4.9 - i * 0.85], a, "s-txt-k1", 0, 5, "start");
+    c.napis([10.6, 4.9 - i * 0.85], b, "s-txt-k4", 0, 5, "start");
+  });
+  c.napis([10, 1.1], "es listo = pameten · está listo = pripravljen", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.35], "hay + nedoločeno (hay un banco) · estar + določeno (el banco está)", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Ser ali estar");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
