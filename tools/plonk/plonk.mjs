@@ -6,6 +6,7 @@
 //   ## Naslov sklopa              nov sklop (oštevilči se sam)
 //   formula :: pomen :: primer    vrstica; pomen in primer sta neobvezna
 //   ! past                        opozorilo v okvirčku »Pazi« na koncu
+//   + predmet:slug#1,2 -risbe     vključi sklope drugega listka brez njihovih risb
 //   @ <ime> :: napis              risba api/data/plonk/risbe/<ime>.svg (ustvari tools/plonk/risbe.mjs)
 //   | a | b | c                   vrstica tabele (prva zaporedna je glava), npr. resničnostna
 //   + <predmet>:<snov>[#1,3]      prevzame sklope (vse ali le naštete, od 1) in pasti
@@ -71,6 +72,9 @@ function preberi(predmet) {
 
 const prebrani = {};
 function poisci(ref) {
+  // pripona » -risbe« vzame le besedilo sklopov (brez risb), da pregledni listek ostane na eni strani
+  const brezRisb = ref.endsWith(" -risbe");
+  if (brezRisb) ref = ref.slice(0, -7).trim();
   const [, predmet, slug, izbor] = ref.match(/^([a-z_]+):([^#]+)(?:#(.+))?$/) ?? [];
   if (!predmet) throw new Error(`napačna vključitev: ${ref}`);
   prebrani[predmet] ??= preberi(predmet);
@@ -79,7 +83,8 @@ function poisci(ref) {
   razresi(snov);
   const sklopi = izbor ? izbor.split(",").map((i) => snov.sklopi[Number(i) - 1]) : snov.sklopi;
   if (sklopi.some((s) => !s)) throw new Error(`vključitev ${ref}: ni sklopa`);
-  return { sklopi, pasti: izbor ? [] : snov.pasti };
+  const izbrani = brezRisb ? sklopi.map((s) => ({ ...s, vrstice: s.vrstice.filter((v) => !v.risba) })) : sklopi;
+  return { sklopi: izbrani, pasti: izbor ? [] : snov.pasti };
 }
 function razresi(snov) {
   if (!snov.vkljuci) return;
