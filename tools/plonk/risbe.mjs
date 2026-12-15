@@ -4063,5 +4063,24 @@ risbe.besedne_vrste = () => {
   return c.svg("Besedne vrste");
 };
 
+risbe.okvirna_pripoved = () => {
+  const c = platno("pr-okp", { x0: 0, x1: 20, y0: 0, y1: 6.0, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.3)}" y="${c.Y(5.8)}" width="${12.6 * U}" height="${5.6 * U}" rx="8" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.napis([0.7, 5.25], "okvir: Šeherezada in kralj Šahrijar", "s-txt-b", 0, 5, "start");
+  c.napis([0.7, 4.55], "vsako noč zgodba, da preživi do jutra", "s-txt-k1", 0, 5, "start");
+  [[1.0, "Aladin"], [4.9, "Ali Baba"], [8.8, "Sindbad"]].forEach(([x, t]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.7)}" width="${3.5 * U}" height="${2.6 * U}" rx="6" fill="#FEF3C7" stroke="#5B6178"/>`);
+    c.napis([x + 1.75, 2.9], t, "s-txt-k4", 0, 5, "middle");
+    c.napis([x + 1.75, 2.0], "vložena", "s-txt-muted", 0, 5, "middle"); c.napis([x + 1.75, 1.45], "zgodba", "s-txt-muted", 0, 5, "middle");
+  });
+  c.napis([13.5, 4.6], "okvirna pripoved:", "s-txt-b", 0, 5, "start");
+  c.napis([13.5, 3.8], "zgodba, ki povezuje", "s-txt-muted", 0, 5, "start");
+  c.napis([13.5, 3.2], "druge zgodbe", "s-txt-muted", 0, 5, "start");
+  c.napis([13.5, 2.2], "tudi: Dekameron", "s-txt-k2", 0, 5, "start");
+  c.napis([13.5, 1.6], "(Boccaccio)", "s-txt-muted", 0, 5, "start");
+  return c.svg("Okvirna pripoved v Tisoč in eni noči");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
