@@ -2547,5 +2547,19 @@ risbe.reprodukcija_neenakosti = () => {
   return c.svg("Reprodukcija neenakosti v šoli");
 };
 
+risbe.dejavniki_zdravja = () => {
+  const c = platno("pr-dz", { x0: 0, x1: 20, y0: -0.4, y1: 8.6, u: 24, osi: false });
+  const U = 24, cx = 10, cy = 0.4;
+  const pl = [[8.6, "#E0E7FF", "družbeno-ekonomske in okoljske razmere"], [6.9, "#DCFCE7", "delo, stanovanje, šolanje, zdravstvo"], [5.2, "#FEF3C7", "družina, prijatelji, skupnost"], [3.5, "#FCE7F3", "življenjski slog: kajenje, gibanje"]];
+  pl.forEach(([r, f]) => c.d(`<path d="M${c.X(cx - r)},${c.Y(cy)} A${r * U},${r * U} 0 0 1 ${c.X(cx + r)},${c.Y(cy)} Z" fill="${f}" stroke="#5B6178"/>`));
+  c.d(`<path d="M${c.X(cx - 1.8)},${c.Y(cy)} A${1.8 * U},${1.8 * U} 0 0 1 ${c.X(cx + 1.8)},${c.Y(cy)} Z" fill="#fff" stroke="#5B6178"/>`);
+  pl.forEach(([r, f, t], i) => c.napis([cx, cy + r - 0.85], t, "s-txt-b", 0, 5, "middle"));
+  c.napis([cx, cy + 0.9], "starost, spol,", "s-txt-k3", 0, 0, "middle");
+  c.napis([cx, cy + 0.9], "geni", "s-txt-k3", 0, 13, "middle");
+  c.crta([0.4, cy], [19.6, cy], "s-k1");
+  c.napis([cx, cy], "Dahlgren in Whitehead: zdravje je tudi družbeno", "s-txt-k2", 0, 16, "middle");
+  return c.svg("Dejavniki zdravja");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
