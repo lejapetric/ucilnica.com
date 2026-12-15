@@ -10,6 +10,11 @@ praštevilo :: ima natanko dva delitelja :: \(2, 3, 5, 7, 11, 13\)
 razcep na prafaktorje :: vsako sestavljeno število :: \(360 = 2^3 \cdot 3^2 \cdot 5\)
 ! 1 ni praštevilo.
 
+## Razcep, D in v
+@ razcep_drevo :: \(360 = 2^3 \cdot 3^2 \cdot 5\)
+- \(D\): skupni prafaktorji z najmanjšo potenco; \(v\): vsi prafaktorji z največjo potenco.
+- \(D(a, b) \cdot v(a, b) = a \cdot b\); »na enake kose« je \(D\), »spet hkrati« je \(v\).
+
 === ulomki_odstotki
 ## Ulomki
 \(\frac{a}{b} \pm \frac{c}{d} = \frac{ad \pm bc}{bd}\) :: seštevanje (najmanjši skupni imenovalec) :: \(\frac12 + \frac13 = \frac56\)
