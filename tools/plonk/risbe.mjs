@@ -2687,5 +2687,20 @@ risbe.daljica = () => {
   return c.svg("Prispodoba o daljici (VI. knjiga)");
 };
 
+risbe.druzbena_pogodba = () => {
+  const c = platno("pr-dp", { x0: 0, x1: 20, y0: 0, y1: 7.4, u: 24, osi: false });
+  const U = 24, X = [6.2, 11.6, 16.9];
+  ["naravno stanje", "zakaj pogodba", "oblast"].forEach((t, i) => c.napis([X[i], 6.8], t, "s-txt-k1", 0, 5, "middle"));
+  [[8.4, 9.3], [13.8, 14.6]].forEach(([a1, b1]) => { c.crta([a1, 6.8], [b1, 6.8], "s-k1"); c.d(`<path d="M${c.X(b1)},${c.Y(6.8)} l-7,-4 l0,8 Z" fill="#2563EB"/>`); });
+  const r = [["Hobbes", "vojna vseh", "varnost", "absolutni suveren", "#FEE2E2"], ["Locke", "naravne pravice", "sodnik za spore", "omejena, upor", "#DCFCE7"], ["Rousseau", "svobodni divjak", "neenakost", "obča volja", "#E0E7FF"]];
+  r.forEach(([a, n, z, o, f], i) => {
+    const y = 4.9 - i * 2;
+    c.d(`<rect x="${c.X(0.2)}" y="${c.Y(y + 0.8)}" width="${19.6 * U}" height="${1.6 * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.6, y], a, "s-txt-k2", 0, 5, "start");
+    [n, z, o].forEach((t, j) => c.napis([X[j], y], t, "s-txt-b", 0, 5, "middle"));
+  });
+  return c.svg("Družbena pogodba");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
