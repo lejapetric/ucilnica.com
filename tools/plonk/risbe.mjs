@@ -1168,5 +1168,23 @@ risbe.oblike_molekul = () => {
   return c.svg("Elektronski pari se odbijajo; prosti par (••) stisne kot med vezmi");
 };
 
+risbe.ravnotezje_c_t = () => {
+  const c = platno("pr-rv", { x0: -1.4, x1: 13.2, y0: -1.2, y1: 6.6, u: 20, osi: false });
+  c.crta([0, 0], [12.4, 0], "s-os"); c.crta([0, 0], [0, 6.2], "s-os");
+  c.napis([0, 6.2], "c", "s-txt-b", 6, 4, "start"); c.napis([12.4, 0], "t", "s-txt-b", 0, 15, "end");
+  const te = 6.0;
+  const pad = (t) => Math.exp(-t / 1.4);
+  c.krivulja(0, 12, (t) => [t, 1.1 + 3.9 * pad(t)], "s-k1");
+  c.krivulja(0, 12, (t) => [t, 3.9 * 2 * (1 - pad(t)) * 0.62], "s-k2");
+  c.napis([0, 5.0], "H₂, I₂", "s-txt-k1", -4, 4, "end");
+  c.napis([12, 1.1], "H₂, I₂", "s-txt-k1", 0, -6, "end");
+  c.napis([12, 4.84], "HI", "s-txt-k2", 0, -6, "end");
+  c.crta([te, 0], [te, 5.9], "s-pom");
+  c.napis([te, 5.9], "ravnotežje", "s-txt-k3", 4, 4, "start");
+  c.napis([te / 2, 0], "c se spreminjajo", "s-txt-b", 0, 15, "middle");
+  c.napis([(te + 12) / 2, 0], "c stalne", "s-txt-b", 0, 15, "middle");
+  return c.svg("H₂ + I₂ ⇌ 2HI: koncentracije postanejo stalne, ne enake");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
