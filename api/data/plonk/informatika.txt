@@ -76,6 +76,7 @@ vnos, obdelava, izpis :: model :: povprečje ocen
 ## Algoritem
 končen, enoličen, natančen :: lastnosti :: recept
 zaporedje, odločitev, ponavljanje :: osnovne strukture :: diagram poteka
+@ diagram_poteka_simboli :: Simboli diagrama poteka
 ## Programski jezik
 prevajalnik / tolmač :: celoten program / vrstico za vrstico :: C / Python
 ## Programiranje
@@ -94,6 +95,7 @@ def, return :: funkcije :: def kvadrat(x): return x * x
 seznami, nizi :: indeksi od 0 :: s[0], s[-1], len(s)
 ## Diagram E-R
 entiteta, atribut, razmerje :: 1 : 1, 1 : N, M : N :: dijak–predmet: M : N
+@ er_mn :: Razrešitev razmerja M : N
 ## Funkcije v preglednicah
 =SUM, =AVERAGE, =IF, =VLOOKUP, =COUNTIF :: pogoste :: =IF(B2>=2;"pozitivno";"negativno")
 ## Odločitveno drevo

@@ -1,0 +1,18 @@
+<svg viewBox="0 0 508 119.2" width="508" height="119.2" role="img" aria-label="Simboli diagrama poteka" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-dps-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="21.2" y="28.4" width="81.6" height="28.799999999999997" rx="14.399999999999999" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="62" y="47.8" text-anchor="middle">začetek</text>
+<text class="s-txt-k1" x="62" y="81.4" text-anchor="middle">začetek, konec</text>
+<polygon points="131.6,28.4 213.2,28.4 203.6,57.2 122,57.2" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="167.6" y="47.8" text-anchor="middle">vnesi x</text>
+<text class="s-txt-k1" x="167.6" y="81.4" text-anchor="middle">vhod, izhod</text>
+<rect x="234.8" y="28.4" width="81.6" height="28.799999999999997" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="275.6" y="47.8" text-anchor="middle">s = s + x</text>
+<text class="s-txt-k1" x="275.6" y="81.4" text-anchor="middle">obdelava</text>
+<polygon points="383.6,21.2 431.6,42.8 383.6,64.4 335.6,42.8" fill="#FEF3C7" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="383.6" y="47.8" text-anchor="middle">x > 0 ?</text>
+<text class="s-txt-k1" x="383.6" y="81.4" text-anchor="middle">odločitev</text>
+<line class="s-k2" x1="436.4" y1="42.8" x2="484.4" y2="42.8"/>
+<text class="s-txt-k1" x="460.4" y="34.8" text-anchor="middle">tok</text>
+<text class="s-txt-k1" x="460.4" y="81.4" text-anchor="middle">puščica</text>
+</svg>

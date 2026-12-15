@@ -1937,5 +1937,31 @@ risbe.povrsina_prostornina = () => {
   return c.svg("Večji organizem ali celica ima manjše razmerje površina : prostornina");
 };
 
+risbe.diagram_poteka_simboli = () => {
+  const c = platno("pr-dps", { x0: 0, x1: 20, y0: -0.6, y1: 3.2, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.3)}" y="${c.Y(2.6)}" width="${3.4 * U}" height="${1.2 * U}" rx="${0.6 * U}" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>`);
+  c.napis([2, 2], "začetek", "s-txt-b", 0, 5, "middle"); c.napis([2, 0.6], "začetek, konec", "s-txt-k1", 0, 5, "middle");
+  c.d(`<polygon points="${c.X(4.9)},${c.Y(2.6)} ${c.X(8.3)},${c.Y(2.6)} ${c.X(7.9)},${c.Y(1.4)} ${c.X(4.5)},${c.Y(1.4)}" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>`);
+  c.napis([6.4, 2], "vnesi x", "s-txt-b", 0, 5, "middle"); c.napis([6.4, 0.6], "vhod, izhod", "s-txt-k1", 0, 5, "middle");
+  c.d(`<rect x="${c.X(9.2)}" y="${c.Y(2.6)}" width="${3.4 * U}" height="${1.2 * U}" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>`);
+  c.napis([10.9, 2], "s = s + x", "s-txt-b", 0, 5, "middle"); c.napis([10.9, 0.6], "obdelava", "s-txt-k1", 0, 5, "middle");
+  c.d(`<polygon points="${c.X(15.4)},${c.Y(2.9)} ${c.X(17.4)},${c.Y(2)} ${c.X(15.4)},${c.Y(1.1)} ${c.X(13.4)},${c.Y(2)}" fill="#FEF3C7" stroke="#5B6178" stroke-width="1.3"/>`);
+  c.napis([15.4, 2], "x > 0 ?", "s-txt-b", 0, 5, "middle"); c.napis([15.4, 0.6], "odločitev", "s-txt-k1", 0, 5, "middle");
+  c.crta([17.6, 2], [19.6, 2], "s-k2"); c.napis([18.6, 2], "tok", "s-txt-k1", 0, -8, "middle"); c.napis([18.6, 0.6], "puščica", "s-txt-k1", 0, 5, "middle");
+  return c.svg("Simboli diagrama poteka");
+};
+
+risbe.er_mn = () => {
+  const c = platno("pr-ermn", { x0: 0, x1: 20, y0: -0.4, y1: 3.0, u: 24, osi: false });
+  const U = 24;
+  const ent = (x, t, k) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(2.4)}" width="${4.4 * U}" height="${1.4 * U}" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>`); c.napis([x + 2.2, 1.7], t, "s-txt-b", 0, 5, "middle"); c.napis([x + 2.2, 0.6], k, "s-txt-k1", 0, 5, "middle"); };
+  ent(0.2, "Dijak", "PK IdDijaka"); ent(7.8, "Vpis", "FK IdDijaka, FK IdKrožka"); ent(15.4, "Krožek", "PK IdKrožka");
+  c.crta([4.6, 1.7], [7.8, 1.7], "s-k2"); c.crta([12.2, 1.7], [15.4, 1.7], "s-k2");
+  c.napis([4.6, 1.7], "1", "s-txt-k2", 6, -6, "start"); c.napis([7.8, 1.7], "N", "s-txt-k2", -6, -6, "end");
+  c.napis([12.2, 1.7], "N", "s-txt-k2", 6, -6, "start"); c.napis([15.4, 1.7], "1", "s-txt-k2", -6, -6, "end");
+  return c.svg("Razmerje M : N razrešimo z vmesno entiteto: tuja ključa sta na strani N");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
