@@ -2338,5 +2338,19 @@ risbe.ledena_gora = () => {
   return c.svg("Freud: večji del osebnosti je nezaveden");
 };
 
+risbe.ebbinghaus = () => {
+  const c = platno("pr-ebb", { x0: -1.6, x1: 18.4, y0: -1.4, y1: 5.4, u: 24, osi: false });
+  c.crta([0, 0], [17, 0], "s-os"); c.crta([0, 0], [0, 5], "s-os");
+  c.napis([0, 4.6], "100 %", "s-txt-b", -4, 4, "end"); c.napis([0, 0], "0", "s-txt-b", -4, 4, "end");
+  c.napis([17, 0], "čas (dnevi)", "s-txt-b", 0, 18, "end");
+  c.krivulja(0, 16.5, (t) => [t, 4.6 * (0.22 + 0.78 * Math.exp(-t / 1.6))], "s-k2");
+  const f = (t, k) => 4.6 * (0.22 + 0.78 * Math.exp(-t / k));
+  c.krivulja(3, 8, (t) => [t, f(t - 3, 3.6)], "s-k1"); c.crta([3, f(3, 1.6)], [3, 4.6], "s-k1");
+  c.krivulja(8, 16.5, (t) => [t, Math.max(f(t - 8, 9), 0)], "s-k1"); c.crta([8, f(5, 3.6)], [8, 4.6], "s-k1");
+  c.napis([12, f(10, 1.6)], "brez ponavljanja", "s-txt-k2", 0, 16, "middle");
+  c.napis([12, 4.0], "s ponavljanjem", "s-txt-k1", 0, -6, "middle");
+  return c.svg("Ebbinghaus: največ pozabimo takoj; ponavljanje upočasni pozabljanje");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
