@@ -978,5 +978,22 @@ risbe.u_cev = () => {
   return c.svg("U-cev: na ravnini skozi mejo sta tlaka enaka, ρ₁h₁ = ρ₂h₂; lažja tekočina sega višje");
 };
 
+risbe.pv_diagram = () => {
+  const c = platno("pr-pv", { x0: -1.4, x1: 11.4, y0: -1.2, y1: 6.6, u: 22, osi: false });
+  c.d(`<defs><marker id="pr-pv-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-pv-q)"/>`);
+  c.crta([0, 0], [10.4, 0], "s-os"); c.crta([0, 0], [0, 6.2], "s-os");
+  c.napis([10.4, 0], "V", "s-txt-b", 0, 15, "end"); c.napis([0, 6.2], "p", "s-txt-b", 6, 4, "start");
+  c.krivulja(1.6, 10, (v) => [v, 8 / v]);
+  c.napis([3.0, 8 / 3.0], "izoterma", "s-txt-k1", 8, 2, "start");
+  const A = [2, 4], B = [8, 4], C = [8, 1];
+  vek(A, B, "s-k2"); vek(B, C, "s-k3");
+  c.tocka(A, "s-tocka"); c.tocka(B, "s-tocka"); c.tocka(C, "s-tocka");
+  c.napis(A, "A", "s-txt-b", -6, -6, "end"); c.napis(B, "B", "s-txt-b", 6, -6, "start"); c.napis(C, "C", "s-txt-b", 6, 14, "start");
+  c.napis([5, 4], "izobara (p stalen)", "s-txt-k2", 0, -8, "middle");
+  c.napis([8, 2.5], "izohora", "s-txt-k3", 8, 4, "start");
+  return c.svg("Diagram p–V: izobara vodoravna, izohora navpična, izoterma hiperbola pV = konst.; A in C na isti izotermi");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
