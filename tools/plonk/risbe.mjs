@@ -1740,5 +1740,18 @@ risbe.spirogram = () => {
   return c.svg("Spirogram: dihalni volumen pri mirnem dihanju, vitalna kapaciteta med največjim vdihom in izdihom");
 };
 
+risbe.omejujoci_dejavnik = () => {
+  const c = platno("pr-od", { x0: -1.4, x1: 13.6, y0: -1.6, y1: 6.2, u: 28, osi: false });
+  c.crta([0, 0], [12, 0], "s-os"); c.crta([0, 0], [0, 5.8], "s-os");
+  const k = (pl) => (x) => [x, pl * Math.tanh(x * 1.1 / pl)];
+  c.krivulja(0, 11, k(4.8), "s-k1"); c.krivulja(0, 11, k(2.6), "s-k2");
+  c.napis([11, 4.8], "0,1 % CO₂", "s-txt-k1", 0, -8, "end"); c.napis([11, 2.6], "0,04 % CO₂", "s-txt-k2", 0, -8, "end");
+  c.crta([2.2, 0], [2.2, 5.2], "s-pom");
+  c.napis([1.1, 0], "omejuje", "s-txt-b", 0, 16, "middle"); c.napis([1.1, 0], "svetloba", "s-txt-b", 0, 31, "middle");
+  c.napis([8, 1.7], "plato: omejuje CO₂", "s-txt-k2", 0, 0, "middle");
+  c.napis([0, 5.8], "hitrost fotosinteze", "s-txt-b", 6, 4, "start"); c.napis([12, 0], "jakost svetlobe", "s-txt-b", 0, 16, "end");
+  return c.svg("Omejujoči dejavnik: kjer krivulja narašča, omejuje dejavnik na osi x; na platoju drug dejavnik");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
