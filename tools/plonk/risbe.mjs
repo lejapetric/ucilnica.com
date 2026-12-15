@@ -184,5 +184,29 @@ risbe.geometrija_kroznica = () => {
   return c.svg("Krožnica s središčem, polmerom, tetivo, središčnim in obodnim kotom ter tangento");
 };
 
+risbe.diferencialni_tangenta = () => {
+  const f = (x) => (x ** 3 - 3 * x) / 2, fd = (x) => (3 * x * x - 3) / 2;
+  const c = platno("pr-dt", { x0: -2.2, x1: 4.0, y0: -1.7, y1: 1.7, u: 36 });
+  c.krivulja(-2.05, 2.2, (x) => [x, f(x)]);
+  const x0 = 1.4, T = [x0, f(x0)], k = fd(x0);
+  const tg = (x) => T[1] + k * (x - x0), nr = (x) => T[1] - (x - x0) / k;
+  c.crta([0.85, tg(0.85)], [2.15, tg(2.15)], "s-k2");
+  c.crta([0.7, nr(0.7)], [2.5, nr(2.5)], "s-k3");
+  const sm = [1 / Math.hypot(1, k), k / Math.hypot(1, k)], nm = [sm[1], -sm[0]];
+  c.pravi(T, sm, nm, 7);
+  const dx = 0.55;
+  c.crta(T, [x0 + dx, T[1]], "s-pom"); c.crta([x0 + dx, T[1]], [x0 + dx, tg(x0 + dx)], "s-pom");
+  c.napis([x0 + dx / 2, T[1]], "Δx", "s-txt-b", 0, 13);
+  c.napis([x0 + dx, (T[1] + tg(x0 + dx)) / 2], "k·Δx", "s-txt-k2", 5, 4, "start");
+  c.crta([-1.6, 1], [-0.4, 1], "s-crtkano"); c.crta([0.4, -1], [1.6, -1], "s-crtkano");
+  c.tocka([-1, 1]); c.tocka([1, -1]); c.tocka(T);
+  c.napis([-1, 1], "max", "s-txt-b", 0, -9);
+  c.napis([1, -1], "min", "s-txt-b", -6, 16);
+  c.napis(T, "T", "s-txt-b", -7, -6, "end");
+  c.napis([2.15, tg(2.15)], "tangenta", "s-txt-k2", 6, 4, "start");
+  c.napis([2.5, nr(2.5)], "normala", "s-txt-k3", 6, 4, "start");
+  return c.svg("Graf funkcije s tangento in normalo v točki T, naklonom k ter vodoravnima tangentama v maksimumu in minimumu");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

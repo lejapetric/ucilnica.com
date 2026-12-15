@@ -27,7 +27,7 @@
           <p>Odvod meri, kako hitro se vrednost funkcije spreminja. Z njim določimo tangento na graf, intervale naraščanja in padanja, ekstreme in rešimo probleme, kjer iščemo največjo ali najmanjšo vrednost. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>9</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>13</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>20</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>70 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -137,9 +137,9 @@
               <li><p class="korak">Izračunaj limito pri \(h \to 0\).</p><div class="na-nalogi"><p>\(f'(1) = \lim_{h \to 0}(2 + h) = 2\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = 3x - 1\) na \([0, 4]\)</p><div class="na-nalogi"><p>\(\frac{11 - (-1)}{4} = 3\) (pri linearni funkciji je vedno \(k\)).</p></div></li>
-              <li><p class="korak">Pot \(s(t) = 5t^2\). Povprečna hitrost na \([1, 3]\)?</p><div class="na-nalogi"><p>\(\frac{45 - 5}{2} = 20\) m/s.</p></div></li>
-              <li><p class="korak">\(f(x) = \frac{1}{x}\), \(f'(2)\) po definiciji</p><div class="na-nalogi"><p>\(\frac{\frac{1}{2 + h} - \frac{1}{2}}{h} = \frac{-1}{2(2 + h)} \to -\frac{1}{4}\).</p></div></li>
+              <li><p class="korak">Za \(f(x) = x^2 + x\) izračunajte diferenčni količnik na intervalu \([1, 3]\) in po definiciji odvod v točki \(x_0 = 1\).</p><div class="na-nalogi"><p>\(f(1) = 2\), \(f(3) = 12\)</p><p>\(\dfrac{12 - 2}{3 - 1} = 5\)</p><p>\(\dfrac{(1 + h)^2 + (1 + h) - 2}{h} = \dfrac{3h + h^2}{h} = 3 + h\)</p><p>\(f'(1) = \lim_{h \to 0}(3 + h) = 3\)</p></div></li>
+              <li><p class="korak">Za \(f(x) = 2x^2\) izračunajte diferenčni količnik na intervalu \([0, 2]\) in po definiciji odvod v točki \(x_0 = 1\).</p><div class="na-nalogi"><p>\(f(0) = 0\), \(f(2) = 8\)</p><p>\(\dfrac{8 - 0}{2 - 0} = 4\)</p><p>\(\dfrac{2(1 + h)^2 - 2}{h} = \dfrac{4h + 2h^2}{h} = 4 + 2h\)</p><p>\(f'(1) = \lim_{h \to 0}(4 + 2h) = 4\)</p></div></li>
+              <li><p class="korak">Za \(f(x) = \dfrac{1}{x}\) izračunajte diferenčni količnik na intervalu \([1, 2]\) in po definiciji odvod v točki \(x_0 = 2\).</p><div class="na-nalogi"><p>\(f(1) = 1\), \(f(2) = \frac{1}{2}\)</p><p>\(\dfrac{\frac{1}{2} - 1}{2 - 1} = -\dfrac{1}{2}\)</p><p>\(\dfrac{\frac{1}{2 + h} - \frac{1}{2}}{h} = \dfrac{2 - (2 + h)}{2(2 + h)h} = -\dfrac{1}{2(2 + h)}\)</p><p>\(f'(2) = \lim_{h \to 0}\left(-\dfrac{1}{2(2 + h)}\right) = -\dfrac{1}{4}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -180,8 +180,8 @@
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-2">
-              <h4>Naloga 2: Odvajanje s pravili</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je funkcija, iščemo \(f'(x)\).</p><ul class="kljucne"><li>„odvajajte“</li><li>„izračunajte odvod“</li><li>„\(f'(x) = \)“</li></ul></div>
+              <h4>Naloga 2: Odvajaj produkt funkcij</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> funkcija je produkt dveh delov, ki ju znaš odvajati.</p><ul class="kljucne"><li>„odvajajte“</li><li>\(u \cdot v\)</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Odvajajte funkcijo \(f(x) = (x^2 + 1)\sin 3x\).</p></div>
               <ol class="postopek">
@@ -191,14 +191,45 @@
               <li><p class="korak">Sestavi in uredi.</p><div class="na-nalogi"><p>\(f'(x) = 2x\sin 3x + 3(x^2 + 1)\cos 3x\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(\frac{2x - 1}{x + 1}\)</p><div class="na-nalogi"><p>\(\frac{2(x + 1) - (2x - 1)}{(x + 1)^2} = \frac{3}{(x + 1)^2}\).</p></div></li>
-              <li><p class="korak">\(e^{x^2}\)</p><div class="na-nalogi"><p>\(2x e^{x^2}\).</p></div></li>
-              <li><p class="korak">\(\ln(x^2 + 4)\)</p><div class="na-nalogi"><p>\(\frac{2x}{x^2 + 4}\).</p></div></li>
-              <li><p class="korak">\(\sqrt{1 - x^2}\)</p><div class="na-nalogi"><p>\(\frac{-2x}{2\sqrt{1 - x^2}} = -\frac{x}{\sqrt{1 - x^2}}\).</p></div></li>
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = x^2 e^x\).</p><div class="na-nalogi"><p>produkt: \(u = x^2\), \(v = e^x\)</p><p>\(f' = (x^2)' e^x + x^2 (e^x)'\)</p><p>\((x^2)' = 2x\), \((e^x)' = e^x\)</p><p>\(f'(x) = 2x e^x + x^2 e^x = x e^x (x + 2)\)</p></div></li>
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = x \ln x\).</p><div class="na-nalogi"><p>produkt: \(u = x\), \(v = \ln x\)</p><p>\(f' = (x)' \ln x + x (\ln x)'\)</p><p>\((x)' = 1\), \((\ln x)' = \frac{1}{x}\)</p><p>\(f'(x) = \ln x + x \cdot \frac{1}{x} = \ln x + 1\)</p></div></li>
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = (2x + 1)\cos 2x\).</p><div class="na-nalogi"><p>produkt, drugi faktor je kompozitum</p><p>\(f' = (2x + 1)' \cos 2x + (2x + 1)(\cos 2x)'\)</p><p>\((2x + 1)' = 2\), \((\cos 2x)' = -2\sin 2x\)</p><p>\(f'(x) = 2\cos 2x - 2(2x + 1)\sin 2x\)</p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
-              <h4>Naloga 3: Odvod implicitno podane funkcije <span class="badge-vr">VR</span></h4>
+              <h4>Naloga 3: Odvajaj kvocient funkcij</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> funkcija je ulomek, v števcu in imenovalcu je \(x\).</p><ul class="kljucne"><li>„odvajajte“</li><li>\(\dfrac{u}{v}\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Odvajajte funkcijo \(f(x) = \dfrac{2x - 1}{x + 1}\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi števec \(u\) in imenovalec \(v\) ter ju odvajaj.</p><div class="na-nalogi"><p>\(u = 2x - 1\), \(u' = 2\)</p><p>\(v = x + 1\), \(v' = 1\)</p></div></li>
+              <li><p class="korak">Vstavi v pravilo za odvod kvocienta.</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>\(f' = \dfrac{2(x + 1) - (2x - 1) \cdot 1}{(x + 1)^2}\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Odvod kvocienta</span>\(\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}\)</div></div></li>
+              <li><p class="korak">Uredi števec.</p><div class="na-nalogi"><p>\(2x + 2 - 2x + 1 = 3\)</p><p>\(f'(x) = \dfrac{3}{(x + 1)^2}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = \dfrac{x^2}{x - 1}\).</p><div class="na-nalogi"><p>\(u = x^2\), \(u' = 2x\)</p><p>\(v = x - 1\), \(v' = 1\)</p><p>\(f' = \dfrac{2x(x - 1) - x^2 \cdot 1}{(x - 1)^2}\)</p><p>\(f'(x) = \dfrac{x^2 - 2x}{(x - 1)^2} = \dfrac{x(x - 2)}{(x - 1)^2}\)</p></div></li>
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = \dfrac{x + 3}{x^2 + 1}\).</p><div class="na-nalogi"><p>\(u = x + 3\), \(u' = 1\)</p><p>\(v = x^2 + 1\), \(v' = 2x\)</p><p>\(f' = \dfrac{(x^2 + 1) - (x + 3) \cdot 2x}{(x^2 + 1)^2}\)</p><p>\(f'(x) = \dfrac{-x^2 - 6x + 1}{(x^2 + 1)^2}\)</p></div></li>
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = \dfrac{\sin x}{x}\).</p><div class="na-nalogi"><p>\(u = \sin x\), \(u' = \cos x\)</p><p>\(v = x\), \(v' = 1\)</p><p>\(f'(x) = \dfrac{x\cos x - \sin x}{x^2}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Odvajaj sestavljeno funkcijo (verižno pravilo)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> funkcija od funkcije: v \(\ln\), \(e\), \(\sin\), korenu ali potenci ni le \(x\).</p><ul class="kljucne"><li>\(\ln(x^2 + 4)\)</li><li>\(e^{x^2}\)</li><li>\(\sqrt{1 - x^2}\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Odvajajte funkcijo \(f(x) = \ln(x^2 + 4)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi zunanjo in notranjo funkcijo.</p><div class="na-nalogi"><p>zunanja: \(\ln u\)</p><p>notranja: \(u = x^2 + 4\)</p></div></li>
+              <li><p class="korak">Odvajaj zunanjo funkcijo (notranjo pusti) in pomnoži z odvodom notranje.</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>\(f' = \dfrac{1}{x^2 + 4} \cdot 2x\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Verižno pravilo</span>\(\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)\)</div></div></li>
+              <li><p class="korak">Uredi.</p><div class="na-nalogi"><p>\(f'(x) = \dfrac{2x}{x^2 + 4}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = e^{x^2}\).</p><div class="na-nalogi"><p>zunanja: \(e^u\), notranja: \(u = x^2\)</p><p>\(f' = e^{x^2} \cdot 2x\)</p><p>\(f'(x) = 2x e^{x^2}\)</p></div></li>
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = \sqrt{1 - x^2}\).</p><div class="na-nalogi"><p>zunanja: \(\sqrt{u}\), notranja: \(u = 1 - x^2\)</p><p>\(f' = \dfrac{1}{2\sqrt{1 - x^2}} \cdot (-2x)\)</p><p>\(f'(x) = -\dfrac{x}{\sqrt{1 - x^2}}\)</p></div></li>
+              <li><p class="korak">Odvajajte funkcijo \(f(x) = \sin(3x^2 + 1)\).</p><div class="na-nalogi"><p>zunanja: \(\sin u\), notranja: \(u = 3x^2 + 1\)</p><p>\(f' = \cos(3x^2 + 1) \cdot 6x\)</p><p>\(f'(x) = 6x\cos(3x^2 + 1)\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Odvod implicitno podane funkcije <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> \(y\) ni izražen, krivulja je dana z enačbo v \(x\) in \(y\).</p><ul class="kljucne"><li>„implicitno podana funkcija“</li><li>„odvod krivulje \(F(x, y) = 0\)“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Krivulja je podana z \(x^2 + y^2 = 25\). Izračunajte \(y'\) v točki \(T(3, 4)\) in zapišite tangento.</p></div>
@@ -209,9 +240,9 @@
               <li><p class="korak">Zapiši tangento.</p><div class="na-nalogi"><p>\(y - 4 = -\frac{3}{4}(x - 3)\), torej \(3x + 4y = 25\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(xy = 6\) v \((2, 3)\)</p><div class="na-nalogi"><p>\(y + xy' = 0\), \(y' = -\frac{3}{2}\).</p></div></li>
-              <li><p class="korak">\(x^3 + y^3 = 9\) v \((1, 2)\)</p><div class="na-nalogi"><p>\(3x^2 + 3y^2y' = 0\), \(y' = -\frac{x^2}{y^2} = -\frac{1}{4}\).</p></div></li>
-              <li><p class="korak">\(\frac{x^2}{9} + \frac{y^2}{4} = 1\)</p><div class="na-nalogi"><p>\(\frac{2x}{9} + \frac{yy'}{2} = 0\), \(y' = -\frac{4x}{9y}\).</p></div></li>
+              <li><p class="korak">Krivulja je podana z \(xy = 6\). Izračunajte \(y'\) v točki \(T(2, 3)\) in zapišite tangento.</p><div class="na-nalogi"><p>\(y + xy' = 0\)</p><p>\(y' = -\dfrac{y}{x}\)</p><p>\(y'(2) = -\dfrac{3}{2}\)</p><p>\(y - 3 = -\dfrac{3}{2}(x - 2)\) <span class="nn-op">/ \(\cdot 2\)</span></p><p>\(2y - 6 = -3x + 6\)</p><p>\(3x + 2y = 12\)</p></div></li>
+              <li><p class="korak">Krivulja je podana z \(x^3 + y^3 = 9\). Izračunajte \(y'\) v točki \(T(1, 2)\) in zapišite tangento.</p><div class="na-nalogi"><p>\(3x^2 + 3y^2 y' = 0\)</p><p>\(y' = -\dfrac{x^2}{y^2}\)</p><p>\(y'(1) = -\dfrac{1}{4}\)</p><p>\(y - 2 = -\dfrac{1}{4}(x - 1)\) <span class="nn-op">/ \(\cdot 4\)</span></p><p>\(4y - 8 = -x + 1\)</p><p>\(x + 4y = 9\)</p></div></li>
+              <li><p class="korak">Krivulja je podana z \(x^2 + xy + y^2 = 7\). Izračunajte \(y'\) v točki \(T(1, 2)\) in zapišite tangento.</p><div class="na-nalogi"><p>\(2x + y + xy' + 2yy' = 0\)</p><p>\(y'(x + 2y) = -(2x + y)\)</p><p>\(y' = -\dfrac{2x + y}{x + 2y}\)</p><p>\(y'(1) = -\dfrac{2 + 2}{1 + 4} = -\dfrac{4}{5}\)</p><p>\(y - 2 = -\dfrac{4}{5}(x - 1)\) <span class="nn-op">/ \(\cdot 5\)</span></p><p>\(5y - 10 = -4x + 4\)</p><p>\(4x + 5y = 14\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -259,8 +290,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Tangenta in normala</h4>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Tangenta in normala</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je točka na grafu ali pogoj za smer.</p><ul class="kljucne"><li>„tangenta v točki“</li><li>„normala“</li><li>„tangenta, vzporedna premici“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbi tangente in normale na graf \(f(x) = x^3 - 2x\) v točki z absciso \(x_0 = 1\).</p></div>
@@ -271,13 +302,29 @@
               <li><p class="korak">Zapiši normalo s \(k_n = -\frac{1}{k_t}\).</p><div class="na-nalogi"><p>\(k_n = -1\): \(y + 1 = -(x - 1)\), \(y = -x\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = e^x\), \(x_0 = 0\)</p><div class="na-nalogi"><p>Tangenta \(y = x + 1\), normala \(y = -x + 1\).</p></div></li>
-              <li><p class="korak">Tangenta na \(y = x^2\), vzporedna \(y = 4x + 1\)</p><div class="na-nalogi"><p>\(2x_0 = 4\), \(T(2, 4)\): \(y = 4x - 4\).</p></div></li>
-              <li><p class="korak">\(f(x) = \ln x\), \(x_0 = 1\)</p><div class="na-nalogi"><p>Tangenta \(y = x - 1\), normala \(y = -x + 1\).</p></div></li>
+              <li><p class="korak">Zapišite enačbi tangente in normale na graf \(f(x) = e^x\) v točki z absciso \(x_0 = 0\).</p><div class="na-nalogi"><p>\(y_0 = f(0) = 1\)</p><p>\(f'(x) = e^x\), \(k_t = f'(0) = 1\)</p><p>tangenta: \(y - 1 = 1 \cdot (x - 0)\), \(y = x + 1\)</p><p>\(k_n = -1\)</p><p>normala: \(y - 1 = -(x - 0)\), \(y = -x + 1\)</p></div></li>
+              <li><p class="korak">Zapišite enačbi tangente in normale na graf \(f(x) = \ln x\) v točki z absciso \(x_0 = 1\).</p><div class="na-nalogi"><p>\(y_0 = f(1) = 0\)</p><p>\(f'(x) = \frac{1}{x}\), \(k_t = f'(1) = 1\)</p><p>tangenta: \(y - 0 = 1 \cdot (x - 1)\), \(y = x - 1\)</p><p>\(k_n = -1\)</p><p>normala: \(y = -(x - 1)\), \(y = -x + 1\)</p></div></li>
+              <li><p class="korak">Zapišite enačbi tangente in normale na graf \(f(x) = x^2 - 3x\) v točki z absciso \(x_0 = 2\).</p><div class="na-nalogi"><p>\(y_0 = f(2) = -2\)</p><p>\(f'(x) = 2x - 3\), \(k_t = f'(2) = 1\)</p><p>tangenta: \(y + 2 = 1 \cdot (x - 2)\), \(y = x - 4\)</p><p>\(k_n = -1\)</p><p>normala: \(y + 2 = -(x - 2)\), \(y = -x\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Presečni kot krivulj</h4>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Tangenta z danim smernim koeficientom</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> tangenta mora biti vzporedna (ali pravokotna) dani premici, točka ni dana.</p><ul class="kljucne"><li>„vzporedna premici“</li><li>„pravokotna na premico“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo tangente na graf \(f(x) = x^2\), ki je vzporedna premici \(y = 4x + 1\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz dane premice določi smerni koeficient tangente.</p><div class="na-nalogi"><p>vzporedni premici imata enak \(k\): \(k = 4\)</p></div></li>
+              <li><p class="korak">Reši enačbo \(f'(x_0) = k\).</p><div class="na-nalogi"><p>\(f'(x) = 2x\)</p><p>\(2x_0 = 4\) <span class="nn-op">/ \(: 2\)</span></p><p>\(x_0 = 2\)</p></div></li>
+              <li><p class="korak">Izračunaj ordinato dotikališča.</p><div class="na-nalogi"><p>\(y_0 = f(2) = 4\), \(T(2, 4)\)</p></div></li>
+              <li><p class="korak">Zapiši tangento.</p><div class="na-nalogi"><p>\(y - 4 = 4(x - 2)\)</p><p>\(y = 4x - 4\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbe tangent na graf \(f(x) = x^3\), ki so vzporedne premici \(y = 3x - 5\).</p><div class="na-nalogi"><p>\(k = 3\)</p><p>\(f'(x) = 3x^2\)</p><p>\(3x_0^2 = 3\) <span class="nn-op">/ \(: 3\)</span></p><p>\(x_0^2 = 1\), \(x_0 = \pm 1\)</p><p>\(T_1(1, 1)\): \(y - 1 = 3(x - 1)\), \(y = 3x - 2\)</p><p>\(T_2(-1, -1)\): \(y + 1 = 3(x + 1)\), \(y = 3x + 2\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo tangente na graf \(f(x) = x^2 - 4x\), ki je vzporedna premici \(y = 2x\).</p><div class="na-nalogi"><p>\(k = 2\)</p><p>\(f'(x) = 2x - 4\)</p><p>\(2x_0 - 4 = 2\) <span class="nn-op">/ \(+ 4\)</span></p><p>\(2x_0 = 6\), \(x_0 = 3\)</p><p>\(y_0 = 9 - 12 = -3\), \(T(3, -3)\)</p><p>\(y + 3 = 2(x - 3)\)</p><p>\(y = 2x - 9\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Presečni kot dveh krivulj</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po kotu med grafoma ali med grafom in osjo.</p><ul class="kljucne"><li>„pod kolikšnim kotom se sekata“</li><li>„kot med krivuljama“</li><li>„pod katerim kotom graf seka os“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pod kolikšnim kotom se v točki \(T(1, 1)\) sekata grafa \(f(x) = x^2\) in \(g(x) = \sqrt{x}\)?</p></div>
@@ -288,12 +335,27 @@
               <li><p class="korak">Izračunaj kot.</p><div class="na-nalogi"><p>\(\varphi \approx 36{,}87^\circ\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Pod katerim kotom \(y = x^2 - 4\) seka os \(x\) v \(x = 2\)?</p><div class="na-nalogi"><p>\(\tan \varphi = f'(2) = 4\), \(\varphi \approx 75{,}96^\circ\).</p></div></li>
-              <li><p class="korak">\(y = x^2\) in \(y = 2 - x^2\) v \((1, 1)\)</p><div class="na-nalogi"><p>\(k_1 = 2\), \(k_2 = -2\): \(\tan \varphi = \frac{4}{3}\), \(\varphi \approx 53{,}13^\circ\).</p></div></li>
+              <li><p class="korak">Pod kolikšnim kotom se v točki \(T(1, 1)\) sekata grafa \(f(x) = x^2\) in \(g(x) = 2 - x^2\)?</p><div class="na-nalogi"><p>\(x^2 = 2 - x^2\), \(x = \pm 1\), vzamemo \(T(1, 1)\)</p><p>\(k_1 = f'(1) = 2\)</p><p>\(k_2 = g'(1) = -2\)</p><p>\(\tan \varphi = \left|\dfrac{-2 - 2}{1 + 2 \cdot (-2)}\right| = \dfrac{4}{3}\)</p><p>\(\varphi \approx 53{,}13^\circ\)</p></div></li>
+              <li><p class="korak">Pod kolikšnim kotom se v točki \(T(1, 1)\) sekata grafa \(f(x) = x^3\) in \(g(x) = x\)?</p><div class="na-nalogi"><p>\(x^3 = x\), \(x = 0\) ali \(x = \pm 1\), vzamemo \(T(1, 1)\)</p><p>\(k_1 = f'(1) = 3\)</p><p>\(k_2 = g'(1) = 1\)</p><p>\(\tan \varphi = \left|\dfrac{1 - 3}{1 + 3 \cdot 1}\right| = \dfrac{1}{2}\)</p><p>\(\varphi \approx 26{,}57^\circ\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Približna vrednost z diferencialom</h4>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Kot, pod katerim graf seka os \(x\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po kotu med grafom in osjo \(x\) (v ničli).</p><ul class="kljucne"><li>„pod katerim kotom seka os x“</li><li>„naklonski kot“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pod katerim kotom graf funkcije \(f(x) = x^2 - 4\) seka os \(x\) v točki \(x = 2\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preveri, da je točka ničla.</p><div class="na-nalogi"><p>\(f(2) = 0\)</p></div></li>
+              <li><p class="korak">Izračunaj smerni koeficient tangente v ničli.</p><div class="na-nalogi"><p>\(f'(x) = 2x\)</p><p>\(k = f'(2) = 4\)</p></div></li>
+              <li><p class="korak">Kot med tangento in osjo \(x\) dobiš iz \(\tan \varphi = |k|\).</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>\(\tan \varphi = 4\)</p><p>\(\varphi \approx 75{,}96^\circ\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Naklonski kot</span>\(\tan \varphi = k\)</div></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pod katerim kotom graf funkcije \(f(x) = \ln x\) seka os \(x\)?</p><div class="na-nalogi"><p>\(\ln x = 0\), \(x = 1\)</p><p>\(f'(x) = \frac{1}{x}\), \(k = f'(1) = 1\)</p><p>\(\tan \varphi = 1\)</p><p>\(\varphi = 45^\circ\)</p></div></li>
+              <li><p class="korak">Pod katerim kotom graf funkcije \(f(x) = x^2 - 1\) seka os \(x\) v točki \(x = 1\)?</p><div class="na-nalogi"><p>\(f(1) = 0\)</p><p>\(f'(x) = 2x\), \(k = f'(1) = 2\)</p><p>\(\tan \varphi = 2\)</p><p>\(\varphi \approx 63{,}43^\circ\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Približna vrednost z diferencialom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> iščeš približno vrednost funkcije v točki, ki je blizu »lepe« točke, ali oceno spremembe količine pri majhni spremembi podatka.</p><ul class="kljucne"><li>„z diferencialom ocenite“</li><li>„približno izračunajte“ \(\sqrt{9{,}02}\), \(\ln 1{,}05\)</li><li>„za koliko se približno spremeni“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Z diferencialom ocenite \(\sqrt{4{,}1}\).</p></div>
@@ -303,9 +365,24 @@
               <li><p class="korak">Vstavi v \(f(x_0 + \Delta x) \approx f(x_0) + f'(x_0)\Delta x\).</p><div class="na-nalogi"><p>\(\sqrt{4{,}1} \approx 2 + \frac{1}{4}\cdot 0{,}1 = 2{,}025\) (točno \(2{,}0248\ldots\)).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(\ln 1{,}05\).</p><div class="na-nalogi"><p>\(x_0 = 1\), \(f'(1) = 1\): \(\ln 1{,}05 \approx 0 + 0{,}05 = 0{,}05\).</p></div></li>
-              <li><p class="korak">Polmer krogle zraste s 5 cm na 5,1 cm. Za koliko približno zraste prostornina?</p><div class="na-nalogi"><p>\(V = \frac{4}{3}\pi r^3\), \(\mathrm{d}V = 4\pi r^2\,\mathrm{d}r = 4\pi\cdot 25\cdot 0{,}1 = 10\pi \approx 31{,}4\ \mathrm{cm}^3\).</p></div></li>
-              <li><p class="korak">\(\sin 31^\circ\).</p><div class="na-nalogi"><p>\(x_0 = \frac{\pi}{6}\), \(\Delta x = \frac{\pi}{180}\): \(\frac{1}{2} + \frac{\sqrt{3}}{2}\cdot\frac{\pi}{180} \approx 0{,}5151\).</p></div></li>
+              <li><p class="korak">Z diferencialom ocenite \(\ln 1{,}05\).</p><div class="na-nalogi"><p>\(f(x) = \ln x\), \(x_0 = 1\), \(\Delta x = 0{,}05\)</p><p>\(f(1) = 0\)</p><p>\(f'(x) = \frac{1}{x}\), \(f'(1) = 1\)</p><p>\(\ln 1{,}05 \approx 0 + 1 \cdot 0{,}05 = 0{,}05\)</p></div></li>
+              <li><p class="korak">Z diferencialom ocenite \(\sin 31^\circ\).</p><div class="na-nalogi"><p>\(f(x) = \sin x\), \(x_0 = \frac{\pi}{6}\), \(\Delta x = 1^\circ = \frac{\pi}{180}\)</p><p>\(f\left(\frac{\pi}{6}\right) = \frac{1}{2}\)</p><p>\(f'(x) = \cos x\), \(f'\left(\frac{\pi}{6}\right) = \frac{\sqrt{3}}{2}\)</p><p>\(\sin 31^\circ \approx \frac{1}{2} + \frac{\sqrt{3}}{2} \cdot \frac{\pi}{180} \approx 0{,}5151\)</p></div></li>
+              <li><p class="korak">Z diferencialom ocenite \(\sqrt{9{,}2}\).</p><div class="na-nalogi"><p>\(f(x) = \sqrt{x}\), \(x_0 = 9\), \(\Delta x = 0{,}2\)</p><p>\(f(9) = 3\)</p><p>\(f'(x) = \frac{1}{2\sqrt{x}}\), \(f'(9) = \frac{1}{6}\)</p><p>\(\sqrt{9{,}2} \approx 3 + \frac{1}{6} \cdot 0{,}2 \approx 3{,}033\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Sprememba količine z diferencialom</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> količina (prostornina, ploščina) se spremeni, ker se malo spremeni dolžina.</p><ul class="kljucne"><li>„za koliko približno“</li><li>„zraste s … na …“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Polmer krogle zraste s 5 cm na 5,1 cm. Za koliko približno zraste prostornina?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši formulo za količino.</p><div class="na-nalogi"><p>\(V = \frac{4}{3}\pi r^3\)</p></div></li>
+              <li><p class="korak">Odvajaj po spremenljivki, ki se spreminja.</p><div class="na-nalogi"><p>\(V'(r) = 4\pi r^2\)</p></div></li>
+              <li><p class="korak">Pomnoži odvod s prirastkom.</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>\(r = 5\), \(\mathrm{d}r = 0{,}1\)</p><p>\(\mathrm{d}V = 4\pi \cdot 25 \cdot 0{,}1 = 10\pi \approx 31{,}4\ \mathrm{cm}^3\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Diferencial</span>\(\mathrm{d}V = V'(r)\,\mathrm{d}r\)</div></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Stranica kocke zraste z 10 cm na 10,2 cm. Za koliko približno zraste prostornina?</p><div class="na-nalogi"><p>\(V = a^3\)</p><p>\(V'(a) = 3a^2\)</p><p>\(a = 10\), \(\mathrm{d}a = 0{,}2\)</p><p>\(\mathrm{d}V = 3 \cdot 100 \cdot 0{,}2 = 60\ \mathrm{cm}^3\)</p></div></li>
+              <li><p class="korak">Polmer kroga zraste s 4 cm na 4,05 cm. Za koliko približno zraste ploščina?</p><div class="na-nalogi"><p>\(p = \pi r^2\)</p><p>\(p'(r) = 2\pi r\)</p><p>\(r = 4\), \(\mathrm{d}r = 0{,}05\)</p><p>\(\mathrm{d}p = 2\pi \cdot 4 \cdot 0{,}05 = 0{,}4\pi \approx 1{,}26\ \mathrm{cm}^2\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -369,8 +446,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-7">
-              <h4>Naloga 7: Intervali naraščanja in padanja ter ekstremi</h4>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Intervali naraščanja in padanja ter ekstremi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo, kje funkcija narašča ali pada, ali po ekstremih.</p><ul class="kljucne"><li>„intervali naraščanja“</li><li>„lokalni ekstremi“</li><li>„stacionarne točke“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite intervale naraščanja in padanja ter lokalne ekstreme funkcije \(f(x) = x^3 - 3x^2 - 9x + 5\).</p></div>
@@ -381,14 +458,28 @@
               <li><p class="korak">Zapiši naraščanje, padanje in ekstreme z vrednostmi.</p><div class="na-nalogi"><p>Narašča na \((-\infty, -1)\) in \((3, \infty)\), pada na \((-1, 3)\). Maksimum \((-1, 10)\), minimum \((3, -22)\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = xe^{-x}\)</p><div class="na-nalogi"><p>\(f' = (1 - x)e^{-x}\): narašča na \((-\infty, 1)\), pada na \((1, \infty)\), maksimum \(\left(1, \frac{1}{e}\right)\).</p></div></li>
-              <li><p class="korak">\(f(x) = x + \frac{4}{x}\)</p><div class="na-nalogi"><p>\(f' = 1 - \frac{4}{x^2}\): maksimum \((-2, -4)\), minimum \((2, 4)\).</p></div></li>
-              <li><p class="korak">\(f(x) = x^3\)</p><div class="na-nalogi"><p>\(f' = 3x^2 \ge 0\): povsod narašča, stacionarna točka 0 ni ekstrem.</p></div></li>
-              <li><p class="korak">Graf funkcije \(f\) je parabola s temenom v \(T(2, -1)\), odprta navzgor. Opišite graf odvoda \(f^{\prime}\).</p><div class="na-nalogi"><p>Na \((-\infty, 2)\) \(f\) pada, zato \(f^{\prime}(x) &lt; 0\); na \((2, \infty)\) narašča, zato \(f^{\prime}(x) &gt; 0\); \(f^{\prime}(2) = 0\).</p><p>Odvod kvadratne funkcije je linearna, zato je graf \(f^{\prime}\) naraščajoča premica skozi točko \((2, 0)\).</p></div></li>
+              <li><p class="korak">Določite intervale naraščanja in padanja ter lokalne ekstreme funkcije \(f(x) = 2x^3 - 3x^2 - 12x + 1\).</p><div class="na-nalogi"><p>\(f'(x) = 6x^2 - 6x - 12 = 6(x - 2)(x + 1)\)</p><p>\(x_1 = -1\), \(x_2 = 2\)</p><p>\(+\) na \((-\infty, -1)\), \(-\) na \((-1, 2)\), \(+\) na \((2, \infty)\)</p><p>narašča na \((-\infty, -1)\) in \((2, \infty)\), pada na \((-1, 2)\)</p><p>\(f(-1) = 8\): maksimum \((-1, 8)\)</p><p>\(f(2) = -19\): minimum \((2, -19)\)</p></div></li>
+              <li><p class="korak">Določite intervale naraščanja in padanja ter lokalne ekstreme funkcije \(f(x) = xe^{-x}\).</p><div class="na-nalogi"><p>\(f'(x) = e^{-x} - xe^{-x} = (1 - x)e^{-x}\)</p><p>\(x = 1\)</p><p>\(+\) na \((-\infty, 1)\), \(-\) na \((1, \infty)\)</p><p>narašča na \((-\infty, 1)\), pada na \((1, \infty)\)</p><p>maksimum \(\left(1, \frac{1}{e}\right)\)</p></div></li>
+              <li><p class="korak">Določite intervale naraščanja in padanja ter lokalne ekstreme funkcije \(f(x) = x + \dfrac{4}{x}\).</p><div class="na-nalogi"><p>\(D_f = \mathbb{R} \setminus \{0\}\)</p><p>\(f'(x) = 1 - \dfrac{4}{x^2} = \dfrac{(x - 2)(x + 2)}{x^2}\)</p><p>\(x_1 = -2\), \(x_2 = 2\)</p><p>\(+\) na \((-\infty, -2)\), \(-\) na \((-2, 0)\) in \((0, 2)\), \(+\) na \((2, \infty)\)</p><p>narašča na \((-\infty, -2)\) in \((2, \infty)\), pada na \((-2, 0)\) in \((0, 2)\)</p><p>maksimum \((-2, -4)\), minimum \((2, 4)\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-8">
-              <h4>Naloga 8: Analiza funkcije in skica grafa z odvodom</h4>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Graf odvoda iz poteka funkcije</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je graf ali opis funkcije, sprašujejo po grafu (predznaku) odvoda.</p><ul class="kljucne"><li>„opišite graf odvoda“</li><li>„kje je odvod pozitiven“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf funkcije \(f\) je parabola s temenom v \(T(2, -1)\), odprta navzgor. Opišite graf odvoda \(f'\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz grafa preberi, kje funkcija narašča in kje pada.</p><div class="na-nalogi"><p>pada na \((-\infty, 2)\)</p><p>narašča na \((2, \infty)\)</p></div></li>
+              <li><p class="korak">Kjer \(f\) pada, je \(f' \lt 0\); kjer narašča, je \(f' \gt 0\); v temenu je \(f' = 0\).</p><div class="na-nalogi"><p>\(f'(x) \lt 0\) na \((-\infty, 2)\)</p><p>\(f'(x) \gt 0\) na \((2, \infty)\)</p><p>\(f'(2) = 0\)</p></div></li>
+              <li><p class="korak">Določi vrsto odvoda in opiši graf.</p><div class="na-nalogi"><p>odvod kvadratne funkcije je linearna funkcija</p><p>graf \(f'\) je naraščajoča premica skozi \((2, 0)\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Graf funkcije \(f\) je parabola s temenom v \(T(-1, 3)\), odprta navzdol. Opišite graf odvoda \(f'\).</p><div class="na-nalogi"><p>narašča na \((-\infty, -1)\), pada na \((-1, \infty)\)</p><p>\(f'(x) \gt 0\) na \((-\infty, -1)\), \(f'(x) \lt 0\) na \((-1, \infty)\)</p><p>\(f'(-1) = 0\)</p><p>graf \(f'\) je padajoča premica skozi \((-1, 0)\)</p></div></li>
+              <li><p class="korak">Polinom \(f\) tretje stopnje narašča na \((-\infty, 0)\) in \((2, \infty)\) ter pada na \((0, 2)\). Opišite graf odvoda \(f'\).</p><div class="na-nalogi"><p>\(f'(x) \gt 0\) na \((-\infty, 0)\) in \((2, \infty)\)</p><p>\(f'(x) \lt 0\) na \((0, 2)\)</p><p>\(f'(0) = f'(2) = 0\)</p><p>graf \(f'\) je parabola, odprta navzgor, z ničlama 0 in 2</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Analiza funkcije in skica grafa z odvodom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> zahtevajo celotno obravnavo in graf.</p><ul class="kljucne"><li>„analizirajte funkcijo“</li><li>„narišite graf“</li><li>„ničle, ekstremi, obnašanje“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Analizirajte funkcijo \(f(x) = x^4 - 2x^2\) in narišite njen graf.</p></div>
@@ -399,8 +490,9 @@
               <li><p class="korak">Obnašanje na robovih in skica.</p><div class="na-nalogi"><p>Za \(x \to \pm\infty\) gre \(f(x) \to \infty\). Skica: oblika črke W.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = xe^x\)</p><div class="na-nalogi"><p>Ničla 0, \(f' = (x + 1)e^x\), minimum \(\left(-1, -\frac{1}{e}\right)\), za \(x \to -\infty\) gre proti 0.</p></div></li>
-              <li><p class="korak">\(f(x) = \frac{\ln x}{x}\)</p><div class="na-nalogi"><p>\(D_f = (0, \infty)\), ničla 1, \(f' = \frac{1 - \ln x}{x^2}\), maksimum \(\left(e, \frac{1}{e}\right)\).</p></div></li>
+              <li><p class="korak">Analizirajte funkcijo \(f(x) = x^3 - 3x\) in narišite njen graf.</p><div class="na-nalogi"><p>\(D_f = \mathbb{R}\)</p><p>\(x(x^2 - 3) = 0\): ničle \(0\), \(\pm\sqrt{3}\)</p><p>\(f(0) = 0\), liha funkcija</p><p>\(f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)\): \(x = \pm 1\)</p><p>\(+, -, +\): maksimum \((-1, 2)\), minimum \((1, -2)\)</p><p>\(x \to \infty\): \(f \to \infty\); \(x \to -\infty\): \(f \to -\infty\)</p></div></li>
+              <li><p class="korak">Analizirajte funkcijo \(f(x) = xe^x\) in narišite njen graf.</p><div class="na-nalogi"><p>\(D_f = \mathbb{R}\)</p><p>\(xe^x = 0\): ničla \(0\)</p><p>\(f(0) = 0\)</p><p>\(f'(x) = (x + 1)e^x\): \(x = -1\)</p><p>\(-, +\): minimum \(\left(-1, -\frac{1}{e}\right)\)</p><p>\(x \to \infty\): \(f \to \infty\); \(x \to -\infty\): \(f \to 0\)</p></div></li>
+              <li><p class="korak">Analizirajte funkcijo \(f(x) = \dfrac{\ln x}{x}\) in narišite njen graf.</p><div class="na-nalogi"><p>\(D_f = (0, \infty)\)</p><p>\(\ln x = 0\): ničla \(1\)</p><p>\(f'(x) = \dfrac{1 - \ln x}{x^2}\): \(x = e\)</p><p>\(+, -\): maksimum \(\left(e, \frac{1}{e}\right)\)</p><p>\(x \to 0^+\): \(f \to -\infty\); \(x \to \infty\): \(f \to 0\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -426,8 +518,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-9">
-              <h4>Naloga 9: Ekstrem z drugim odvodom <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-15">
+              <h4>Naloga 15: Ekstrem z drugim odvodom <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> omenjen je drugi odvod, pospešek ali preverjanje vrste ekstrema.</p><ul class="kljucne"><li>„drugi odvod“</li><li>„pospešek“</li><li>„z drugim odvodom preverite“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Z drugim odvodom določite vrsto ekstremov funkcije \(f(x) = x^3 - 6x^2 + 9x + 1\).</p></div>
@@ -438,9 +530,8 @@
               <li><p class="korak">Zapiši ekstreme.</p><div class="na-nalogi"><p>Maksimum \((1, 5)\), minimum \((3, 1)\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(s(t) = t^3 - 6t^2 + 12t\). Pospešek ob \(t = 3\)?</p><div class="na-nalogi"><p>\(s''(t) = 6t - 12\), \(s''(3) = 6\).</p></div></li>
-              <li><p class="korak">\(f(x) = \sin x + \cos x\) na \([0, 2\pi]\)</p><div class="na-nalogi"><p>\(f' = 0\) pri \(\frac{\pi}{4}\), \(\frac{5\pi}{4}\); \(f''\left(\frac{\pi}{4}\right) = -\sqrt{2} &lt; 0\): maksimum \(\sqrt{2}\); v \(\frac{5\pi}{4}\) minimum \(-\sqrt{2}\).</p></div></li>
-              <li><p class="korak">\(f(x) = x^4\) v 0</p><div class="na-nalogi"><p>\(f''(0) = 0\), test ne odloči; po predznaku \(f'\) je minimum.</p></div></li>
+              <li><p class="korak">Z drugim odvodom določite vrsto ekstremov funkcije \(f(x) = 2x^3 + 3x^2 - 12x\).</p><div class="na-nalogi"><p>\(f'(x) = 6x^2 + 6x - 12 = 6(x + 2)(x - 1)\)</p><p>\(x = -2\), \(x = 1\)</p><p>\(f''(x) = 12x + 6\)</p><p>\(f''(-2) = -18 \lt 0\): maksimum</p><p>\(f''(1) = 18 \gt 0\): minimum</p><p>maksimum \((-2, 20)\), minimum \((1, -7)\)</p></div></li>
+              <li><p class="korak">Z drugim odvodom določite vrsto ekstremov funkcije \(f(x) = \sin x + \cos x\) na \([0, 2\pi]\).</p><div class="na-nalogi"><p>\(f'(x) = \cos x - \sin x = 0\), \(\tan x = 1\)</p><p>\(x = \frac{\pi}{4}\), \(x = \frac{5\pi}{4}\)</p><p>\(f''(x) = -\sin x - \cos x\)</p><p>\(f''\left(\frac{\pi}{4}\right) = -\sqrt{2} \lt 0\): maksimum \(\left(\frac{\pi}{4}, \sqrt{2}\right)\)</p><p>\(f''\left(\frac{5\pi}{4}\right) = \sqrt{2} \gt 0\): minimum \(\left(\frac{5\pi}{4}, -\sqrt{2}\right)\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -483,8 +574,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-10">
-              <h4>Naloga 10: Konveksnost, konkavnost in prevoj <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-16">
+              <h4>Naloga 16: Konveksnost, konkavnost in prevoj <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „konveksna“, „konkavna“, „prevoj“.</p><ul class="kljucne"><li>„prevojna točka“</li><li>„kje je funkcija konveksna“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite intervale konveksnosti in konkavnosti ter prevoj funkcije \(f(x) = x^3 - 3x^2 + 1\).</p></div>
@@ -495,9 +586,9 @@
               <li><p class="korak">Prevoj s koordinatama.</p><div class="na-nalogi"><p>\(P(1, f(1)) = P(1, -1)\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = x^4 - 6x^2\)</p><div class="na-nalogi"><p>\(f'' = 12x^2 - 12\): prevoja \((\pm 1, -5)\), konkavna na \((-1, 1)\).</p></div></li>
-              <li><p class="korak">\(f(x) = xe^x\)</p><div class="na-nalogi"><p>\(f'' = (x + 2)e^x\): prevoj \(\left(-2, -\frac{2}{e^2}\right)\).</p></div></li>
-              <li><p class="korak">\(f(x) = x^4\)</p><div class="na-nalogi"><p>\(f'' = 12x^2 \ge 0\): povsod konveksna, prevoja ni.</p></div></li>
+              <li><p class="korak">Določite intervale konveksnosti in konkavnosti ter prevoje funkcije \(f(x) = x^4 - 6x^2\).</p><div class="na-nalogi"><p>\(f'(x) = 4x^3 - 12x\)</p><p>\(f''(x) = 12x^2 - 12\)</p><p>\(12x^2 - 12 = 0\), \(x = \pm 1\)</p><p>konveksna na \((-\infty, -1)\) in \((1, \infty)\), konkavna na \((-1, 1)\)</p><p>\(f(\pm 1) = -5\): prevoja \((-1, -5)\) in \((1, -5)\)</p></div></li>
+              <li><p class="korak">Določite intervale konveksnosti in konkavnosti ter prevoj funkcije \(f(x) = xe^x\).</p><div class="na-nalogi"><p>\(f'(x) = (x + 1)e^x\)</p><p>\(f''(x) = (x + 2)e^x\)</p><p>\(x = -2\)</p><p>konkavna na \((-\infty, -2)\), konveksna na \((-2, \infty)\)</p><p>prevoj \(\left(-2, -\frac{2}{e^2}\right)\)</p></div></li>
+              <li><p class="korak">Določite intervale konveksnosti in konkavnosti ter prevoj funkcije \(f(x) = x^3 + 3x^2 - 2\).</p><div class="na-nalogi"><p>\(f'(x) = 3x^2 + 6x\)</p><p>\(f''(x) = 6x + 6\)</p><p>\(x = -1\)</p><p>konkavna na \((-\infty, -1)\), konveksna na \((-1, \infty)\)</p><p>\(f(-1) = 0\): prevoj \((-1, 0)\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -560,8 +651,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-11">
-              <h4>Naloga 11: Zveznost in odvedljivost odsekoma podane funkcije <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-17">
+              <h4>Naloga 17: Zveznost in odvedljivost odsekoma podane funkcije <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> funkcija je sestavljena iz več predpisov ali ima absolutno vrednost.</p><ul class="kljucne"><li>„določite parametra, da bo zvezna in odvedljiva“</li><li>„ali je funkcija odvedljiva v“</li><li>„iz grafa ugotovite, kje ni odvedljiva“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Funkcija je podana z \(f(x) = x^2\) za \(x \le 1\) in \(f(x) = ax + b\) za \(x &gt; 1\). Določite \(a\) in \(b\), da bo \(f\) odvedljiva.</p></div>
@@ -572,9 +663,23 @@
               <li><p class="korak">Izračunaj ostali parameter.</p><div class="na-nalogi"><p>\(b = -1\): \(f(x) = 2x - 1\) za \(x &gt; 1\) (tangenta na parabolo).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = |x - 2|\) v \(x = 2\)</p><div class="na-nalogi"><p>Zvezna, levi odvod \(-1\), desni \(1\): ni odvedljiva.</p></div></li>
-              <li><p class="korak">\(f(x) = \sqrt[3]{x}\) v 0</p><div class="na-nalogi"><p>\(f'(x) = \frac{1}{3\sqrt[3]{x^2}} \to \infty\): navpična tangenta, ni odvedljiva.</p></div></li>
-              <li><p class="korak">\(f(x) = x^2\) za \(x &lt; 0\), \(f(x) = x\) za \(x \ge 0\)</p><div class="na-nalogi"><p>Zvezna, levi odvod 0, desni 1: ni odvedljiva.</p></div></li>
+              <li><p class="korak">Funkcija je podana z \(f(x) = x^2 + 1\) za \(x \le 2\) in \(f(x) = ax + b\) za \(x \gt 2\). Določite \(a\) in \(b\), da bo \(f\) odvedljiva.</p><div class="na-nalogi"><p>zveznost: \(2^2 + 1 = 2a + b\), \(2a + b = 5\)</p><p>levi odvod: \((x^2 + 1)' = 2x\), pri 2 je 4</p><p>desni odvod: \(a\)</p><p>\(a = 4\)</p><p>\(b = 5 - 8 = -3\)</p></div></li>
+              <li><p class="korak">Funkcija je podana z \(f(x) = x^3\) za \(x \le 1\) in \(f(x) = ax + b\) za \(x \gt 1\). Določite \(a\) in \(b\), da bo \(f\) odvedljiva.</p><div class="na-nalogi"><p>zveznost: \(1 = a + b\)</p><p>levi odvod: \(3x^2\), pri 1 je 3</p><p>desni odvod: \(a\)</p><p>\(a = 3\)</p><p>\(b = 1 - 3 = -2\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-18">
+              <h4>Naloga 18: Ali je funkcija odvedljiva v dani točki <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> funkcija je odsekoma podana ali ima absolutno vrednost, sprašujejo, ali je odvedljiva.</p><ul class="kljucne"><li>„ali je odvedljiva“</li><li>\(|x - a|\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali je funkcija \(f(x) = |x - 2|\) odvedljiva v točki \(x = 2\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preveri zveznost v točki.</p><div class="na-nalogi"><p>levo in desno gre \(f(x) \to 0 = f(2)\): zvezna</p></div></li>
+              <li><p class="korak">Zapiši funkcijo levo in desno od točke in izračunaj enostranska odvoda.</p><div class="na-nalogi"><p>\(x \lt 2\): \(f(x) = -x + 2\), levi odvod \(-1\)</p><p>\(x \gt 2\): \(f(x) = x - 2\), desni odvod \(1\)</p></div></li>
+              <li><p class="korak">Primerjaj odvoda.</p><div class="na-nalogi"><p>\(-1 \ne 1\): v \(x = 2\) ni odvedljiva (graf ima ost)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ali je funkcija \(f(x) = x^2\) za \(x \lt 0\) in \(f(x) = x\) za \(x \ge 0\) odvedljiva v točki \(x = 0\)?</p><div class="na-nalogi"><p>levo in desno gre \(f(x) \to 0 = f(0)\): zvezna</p><p>levi odvod: \(2x\), pri 0 je 0</p><p>desni odvod: 1</p><p>\(0 \ne 1\): ni odvedljiva</p></div></li>
+              <li><p class="korak">Ali je funkcija \(f(x) = x^2\) za \(x \le 1\) in \(f(x) = 2x - 1\) za \(x \gt 1\) odvedljiva v točki \(x = 1\)?</p><div class="na-nalogi"><p>levo \(1\), desno \(2 - 1 = 1\): zvezna</p><p>levi odvod: \(2x\), pri 1 je 2</p><p>desni odvod: 2</p><p>\(2 = 2\): je odvedljiva</p></div></li>
               </ol>
             </div>
           </div>
@@ -619,8 +724,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-12">
-              <h4>Naloga 12: Ekstremalni problem</h4>
+            <div class="tip-naloge" id="tip-19">
+              <h4>Naloga 19: Ekstremalni problem</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „največji“, „najmanjši“, „optimalen“ v geometrijski ali številski situaciji.</p><ul class="kljucne"><li>„največja prostornina“</li><li>„najmanjša razdalja“</li><li>„največja ploščina“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Iz kvadratnega kosa pločevine s stranico 12 cm v vogalih izrežemo enake kvadratke in zapognemo škatlo brez pokrova. Kolikšna naj bo stranica izrezanih kvadratkov, da bo prostornina največja?</p></div>
@@ -631,9 +736,9 @@
               <li><p class="korak">Preveri in odgovori.</p><div class="na-nalogi"><p>\(V'\) preide iz \(+\) v \(-\): maksimum. Kvadratki s stranico 2 cm, \(V = 128\) cm³.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Pravokotnik z obsegom 20 in največjo ploščino</p><div class="na-nalogi"><p>\(p = x(10 - x)\), \(x = 5\): kvadrat, \(p = 25\).</p></div></li>
-              <li><p class="korak">Števili z razliko 8 in najmanjšim produktom</p><div class="na-nalogi"><p>\(x(x - 8)\), \(x = 4\): števili 4 in \(-4\), produkt \(-16\).</p></div></li>
-              <li><p class="korak">Točka na \(y = \sqrt{x}\), najbližja \(A(2, 0)\)</p><div class="na-nalogi"><p>\(d^2 = (x - 2)^2 + x\), \(x = \frac{3}{2}\): \(T\left(\frac{3}{2}, \sqrt{\frac{3}{2}}\right)\), \(d = \frac{\sqrt{7}}{2}\).</p></div></li>
+              <li><p class="korak">Med vsemi pravokotniki z obsegom 20 poiščite tistega z največjo ploščino.</p><div class="na-nalogi"><p>stranici \(x\) in \(10 - x\)</p><p>\(p(x) = x(10 - x) = 10x - x^2\), \(0 \lt x \lt 10\)</p><p>\(p'(x) = 10 - 2x = 0\), \(x = 5\)</p><p>\(p'\) preide iz \(+\) v \(-\): maksimum</p><p>kvadrat s stranico 5, \(p = 25\)</p></div></li>
+              <li><p class="korak">Poiščite števili, ki se razlikujeta za 8 in imata najmanjši produkt.</p><div class="na-nalogi"><p>števili \(x\) in \(x - 8\)</p><p>\(p(x) = x(x - 8) = x^2 - 8x\)</p><p>\(p'(x) = 2x - 8 = 0\), \(x = 4\)</p><p>\(p''(x) = 2 \gt 0\): minimum</p><p>števili 4 in \(-4\), produkt \(-16\)</p></div></li>
+              <li><p class="korak">Poiščite točko na grafu \(y = \sqrt{x}\), ki je najbližja točki \(A(2, 0)\).</p><div class="na-nalogi"><p>\(T(x, \sqrt{x})\)</p><p>\(d^2 = (x - 2)^2 + x = x^2 - 3x + 4\)</p><p>\((d^2)' = 2x - 3 = 0\), \(x = \frac{3}{2}\)</p><p>\((d^2)'\) preide iz \(-\) v \(+\): minimum</p><p>\(T\left(\frac{3}{2}, \sqrt{\frac{3}{2}}\right)\), \(d = \sqrt{\frac{7}{4}} = \frac{\sqrt{7}}{2}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -658,8 +763,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-13">
-              <h4>Naloga 13: Realen ekstremalni problem <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-20">
+              <h4>Naloga 20: Realen ekstremalni problem <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> realna situacija z merskimi enotami, iščemo optimum.</p><ul class="kljucne"><li>„najmanj materiala“</li><li>„največji dobiček“</li><li>„največja višina“, „hitrost“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pločevinka v obliki valja naj ima prostornino 1 liter. Kolikšna naj bosta polmer in višina, da porabimo najmanj pločevine?</p></div>
@@ -670,8 +775,8 @@
               <li><p class="korak">Izračunaj ostalo in razloži.</p><div class="na-nalogi"><p>\(v = \frac{1000}{\pi r^2} \approx 10{,}84\) cm \(= 2r\): višina je enaka premeru.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Telo vržemo navpično: \(h(t) = 20t - 5t^2\). Največja višina?</p><div class="na-nalogi"><p>\(h' = 20 - 10t = 0\), \(t = 2\) s, \(h = 20\) m.</p></div></li>
-              <li><p class="korak">Dobiček \(D(x) = -0{,}02x^2 + 40x - 5000\). Pri kateri količini je največji?</p><div class="na-nalogi"><p>\(D' = -0{,}04x + 40 = 0\), \(x = 1000\), \(D = 15\,000\).</p></div></li>
+              <li><p class="korak">Telo vržemo navpično navzgor, višina je \(h(t) = 20t - 5t^2\) (m). Kolikšna je največja višina?</p><div class="na-nalogi"><p>\(h'(t) = 20 - 10t = 0\), \(t = 2\) s</p><p>\(h''(t) = -10 \lt 0\): maksimum</p><p>\(h(2) = 40 - 20 = 20\) m</p><p>Največja višina je 20 m.</p></div></li>
+              <li><p class="korak">Dobiček podjetja je \(D(x) = -0{,}02x^2 + 40x - 5000\) (€), kjer je \(x\) število izdelkov. Pri kateri količini je dobiček največji?</p><div class="na-nalogi"><p>\(D'(x) = -0{,}04x + 40 = 0\), \(x = 1000\)</p><p>\(D''(x) = -0{,}04 \lt 0\): maksimum</p><p>\(D(1000) = -20\,000 + 40\,000 - 5000 = 15\,000\) €</p><p>Največji dobiček je pri 1000 izdelkih.</p></div></li>
               </ol>
             </div>
           </div>
