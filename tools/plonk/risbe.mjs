@@ -2840,5 +2840,30 @@ risbe.rimske_province_slo = () => {
   return c.svg("Rimske upravne enote na Slovenskem");
 };
 
+risbe.trzno_ravnovesje = () => {
+  const c = platno("pr-trr", { x0: -2.4, x1: 15, y0: -0.8, y1: 10, u: 20, osi: false });
+  c.d(`<line class="s-os" x1="${c.X(0)}" y1="${c.Y(0)}" x2="${c.X(10.4)}" y2="${c.Y(0)}" marker-end="url(#pr-trr-p)"/>`);
+  c.d(`<line class="s-os" x1="${c.X(0)}" y1="${c.Y(0)}" x2="${c.X(0)}" y2="${c.Y(9.8)}" marker-end="url(#pr-trr-p)"/>`);
+  c.napis([10.4, 0], "Q", "s-os-txt", 0, 16, "end");
+  c.napis([0, 9.8], "P", "s-os-txt", -8, 8, "end");
+  c.crta([1, 9], [9, 1], "s-k2"); c.napis([9, 1], "D", "s-txt-k2", 8, 4, "start");
+  c.crta([1, 1], [9, 9], "s-k1"); c.napis([9, 9], "S", "s-txt-k1", 8, 4, "start");
+  c.crta([0, 5], [5, 5]); c.crta([5, 0], [5, 5]);
+  c.tocka([5, 5]); c.napis([5, 5], "E", "s-txt-b", 0, -10, "middle");
+  c.napis([0, 5], "P*", "s-txt-b", -6, 5, "end"); c.napis([5, 0], "Q*", "s-txt-b", 0, 16, "middle");
+  c.crta([0, 3], [9.2, 3], "s-k4"); c.napis([0, 3], "P max", "s-txt-k4", -6, 5, "end");
+  c.tocka([3, 3]); c.tocka([7, 3]);
+  c.crta([3, 3], [3, 0]); c.crta([7, 3], [7, 0]);
+  c.d(`<line class="s-k3" x1="${c.X(3)}" y1="${c.Y(2.3)}" x2="${c.X(7)}" y2="${c.Y(2.3)}" marker-start="url(#pr-trr-p)" marker-end="url(#pr-trr-p)"/>`);
+  c.napis([5, 1.3], "primanjkljaj", "s-txt-k3", 0, 5, "middle");
+  c.napis([3, 0], "Q<tspan baseline-shift=\"sub\" font-size=\"75%\">S</tspan>", "s-txt-muted", 0, 16, "middle"); c.napis([7, 0], "Q<tspan baseline-shift=\"sub\" font-size=\"75%\">D</tspan>", "s-txt-muted", 0, 16, "middle");
+  c.napis([10.6, 8], "D = S → E", "s-txt-b", 0, 0, "start");
+  c.napis([10.6, 6.8], "P nad P*:", "s-txt-k1", 0, 0, "start");
+  c.napis([10.6, 6.0], "presežek", "s-txt-k1", 0, 0, "start");
+  c.napis([10.6, 4.8], "P pod P*:", "s-txt-k4", 0, 0, "start");
+  c.napis([10.6, 4.0], "primanjkljaj", "s-txt-k4", 0, 0, "start");
+  return c.svg("Tržno ravnovesje in najvišja cena");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

@@ -1,0 +1,32 @@
+<svg viewBox="0 0 376 244" width="376" height="244" role="img" aria-label="Tržno ravnovesje in najvišja cena" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-trr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<line class="s-os" x1="62" y1="214" x2="270" y2="214" marker-end="url(#pr-trr-p)"/>
+<line class="s-os" x1="62" y1="214" x2="62" y2="18" marker-end="url(#pr-trr-p)"/>
+<text class="s-os-txt" x="270" y="230" text-anchor="end">Q</text>
+<text class="s-os-txt" x="54" y="26" text-anchor="end">P</text>
+<line class="s-k2" x1="82" y1="34" x2="242" y2="194"/>
+<text class="s-txt-k2" x="250" y="198" text-anchor="start">D</text>
+<line class="s-k1" x1="82" y1="194" x2="242" y2="34"/>
+<text class="s-txt-k1" x="250" y="38" text-anchor="start">S</text>
+<line class="s-pom" x1="62" y1="114" x2="162" y2="114"/>
+<line class="s-pom" x1="162" y1="214" x2="162" y2="114"/>
+<circle class="s-tocka" cx="162" cy="114" r="3.6"/>
+<text class="s-txt-b" x="162" y="104" text-anchor="middle">E</text>
+<text class="s-txt-b" x="56" y="119" text-anchor="end">P*</text>
+<text class="s-txt-b" x="162" y="230" text-anchor="middle">Q*</text>
+<line class="s-k4" x1="62" y1="154" x2="246" y2="154"/>
+<text class="s-txt-k4" x="56" y="159" text-anchor="end">P max</text>
+<circle class="s-tocka" cx="122" cy="154" r="3.6"/>
+<circle class="s-tocka" cx="202" cy="154" r="3.6"/>
+<line class="s-pom" x1="122" y1="154" x2="122" y2="214"/>
+<line class="s-pom" x1="202" y1="154" x2="202" y2="214"/>
+<line class="s-k3" x1="122" y1="168" x2="202" y2="168" marker-start="url(#pr-trr-p)" marker-end="url(#pr-trr-p)"/>
+<text class="s-txt-k3" x="162" y="193" text-anchor="middle">primanjkljaj</text>
+<text class="s-txt-muted" x="122" y="230" text-anchor="middle">Q<tspan baseline-shift="sub" font-size="75%">S</tspan></text>
+<text class="s-txt-muted" x="202" y="230" text-anchor="middle">Q<tspan baseline-shift="sub" font-size="75%">D</tspan></text>
+<text class="s-txt-b" x="274" y="54" text-anchor="start">D = S → E</text>
+<text class="s-txt-k1" x="274" y="78" text-anchor="start">P nad P*:</text>
+<text class="s-txt-k1" x="274" y="94" text-anchor="start">presežek</text>
+<text class="s-txt-k4" x="274" y="118" text-anchor="start">P pod P*:</text>
+<text class="s-txt-k4" x="274" y="134" text-anchor="start">primanjkljaj</text>
+</svg>
