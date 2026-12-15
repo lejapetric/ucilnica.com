@@ -87,6 +87,10 @@
               <li><p class="korak">Liha i prištej.</p><div class="na-nalogi"><p>s = 1 + 3 + 5.</p></div></li>
               <li><p class="korak">Izpis.</p><div class="na-nalogi"><p>9.</p></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">s = 0; for i in range(1, 10): if i % 3 == 0: s += i; print(s)</p><div class="na-nalogi"><p>1, 2, …, 9 <span class="nn-op">/ vrednosti i</span></p><p>s = 3 + 6 + 9 <span class="nn-op">/ deljivi s 3</span></p><p>18 <span class="nn-op">/ izpis</span></p></div></li>
+              <li><p class="korak">s = 1; for i in range(1, 5): if i % 2 == 0: s *= i; print(s)</p><div class="na-nalogi"><p>1, 2, 3, 4 <span class="nn-op">/ vrednosti i</span></p><p>s = 1 · 2 · 4 <span class="nn-op">/ sodi i množi</span></p><p>8 <span class="nn-op">/ izpis</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -121,6 +125,10 @@
               <li><p class="korak">Konstruktor.</p><div class="na-nalogi"><p>def __init__(self, a, b): self.a = a; self.b = b</p></div></li>
               <li><p class="korak">Metoda.</p><div class="na-nalogi"><p>def ploscina(self): return self.a * self.b</p></div></li>
               <li><p class="korak">Uporaba.</p><div class="na-nalogi"><p>p = Pravokotnik(3, 4); p.ploscina() → 12.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Razred Kvadrat z atributom a in metodo ploscina.</p><div class="na-nalogi"><p>def __init__(self, a): self.a = a <span class="nn-op">/ konstruktor</span></p><p>def ploscina(self): return self.a * self.a <span class="nn-op">/ metoda</span></p><p>k = Kvadrat(5); k.ploscina() → 25 <span class="nn-op">/ uporaba</span></p></div></li>
+              <li><p class="korak">Razred Dijak z atributoma ime, ocene in metodo povprecje.</p><div class="na-nalogi"><p>def __init__(self, ime, ocene): self.ime = ime; self.ocene = ocene <span class="nn-op">/ konstruktor</span></p><p>def povprecje(self): return sum(self.ocene) / len(self.ocene) <span class="nn-op">/ metoda</span></p><p>d = Dijak("Ana", [4, 5, 3]); d.povprecje() → 4.0 <span class="nn-op">/ uporaba</span></p></div></li>
               </ol>
             </div>
           </div>
