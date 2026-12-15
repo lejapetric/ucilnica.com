@@ -76,6 +76,10 @@
               <li><p class="korak">Izračun.</p><div class="na-nalogi"><p>n ≈ 1146 min⁻¹.</p></div></li>
               <li><p class="korak">Nastavitev.</p><div class="na-nalogi"><p>Na stroju G96 (konstantna v_c) ali G97 S1150.</p></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Struženje Ø80 mm z v_c = 200 m/min.</p><div class="na-nalogi"><p>n = 1000 · 200 / (π · 80) <span class="nn-op">/ n = 1000 v_c / (π d)</span></p><p>n ≈ 796 min⁻¹ <span class="nn-op">/ izračun</span></p><p>G96 ali G97 S800 <span class="nn-op">/ nastavitev</span></p></div></li>
+              <li><p class="korak">Struženje Ø20 mm z v_c = 120 m/min.</p><div class="na-nalogi"><p>n = 1000 · 120 / (π · 20) <span class="nn-op">/ n = 1000 v_c / (π d)</span></p><p>n ≈ 1910 min⁻¹ <span class="nn-op">/ izračun</span></p><p>G96 ali G97 S1900 <span class="nn-op">/ nastavitev</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -118,6 +122,10 @@
               <li><p class="korak">Hitri pomik nad začetek.</p><div class="na-nalogi"><p>G00 X0 Y0 Z2</p></div></li>
               <li><p class="korak">Pogrezanje.</p><div class="na-nalogi"><p>G01 Z−2 F100</p></div></li>
               <li><p class="korak">Rezanje in umik.</p><div class="na-nalogi"><p>G01 X50 F200 / G00 Z50</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Od (0,0) do (0,40), F150, globina Z−3.</p><div class="na-nalogi"><p>G00 X0 Y0 Z2 <span class="nn-op">/ hitri pomik</span></p><p>G01 Z−3 F100 <span class="nn-op">/ pogrezanje</span></p><p>G01 Y40 F150 / G00 Z50 <span class="nn-op">/ rezanje, umik</span></p></div></li>
+              <li><p class="korak">Od (10,10) do (60,30), F250, globina Z−1.</p><div class="na-nalogi"><p>G00 X10 Y10 Z2 <span class="nn-op">/ hitri pomik</span></p><p>G01 Z−1 F100 <span class="nn-op">/ pogrezanje</span></p><p>G01 X60 Y30 F250 / G00 Z50 <span class="nn-op">/ rezanje, umik</span></p></div></li>
               </ol>
             </div>
           </div>
