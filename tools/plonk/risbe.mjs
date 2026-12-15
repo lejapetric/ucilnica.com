@@ -1362,5 +1362,27 @@ risbe.titracijska_krivulja = () => {
   return c.svg("CH₃COOH z NaOH: ekvivalentna točka je bazična");
 };
 
+risbe.topnostne_krivulje = () => {
+  const c = platno("pr-tp", { x0: -14, x1: 104, y0: -12, y1: 92, u: 2.6, osi: false });
+  const q = (t, g) => [t, g * 0.5];
+  c.crta(q(0, 0), q(85, 0), "s-os"); c.crta(q(0, 0), q(0, 175), "s-os");
+  for (const t of [0, 20, 40, 60, 80]) { c.crta(q(t, -5), q(t, 0), "s-os"); c.napis(q(t, 0), String(t), "s-txt-b", 0, 14, "middle"); }
+  for (const g of [0, 50, 100, 150]) { c.crta(q(-2, g), q(0, g), "s-os"); c.napis(q(0, g), String(g), "s-txt-b", -5, 4, "end"); }
+  c.napis(q(0, 175), "g / 100 g vode", "s-txt-b", 6, 4, "start"); c.napis(q(85, 0), "t / °C", "s-txt-b", 0, 28, "end");
+  const interp = (pts) => (t) => { for (let i = 0; i < pts.length - 1; i++) { const [a, fa] = pts[i], [b, fb] = pts[i + 1]; if (t <= b) { const u = (t - a) / (b - a); const m0 = i > 0 ? (fb - pts[i - 1][1]) / (b - pts[i - 1][0]) : (fb - fa) / (b - a); const m1 = i < pts.length - 2 ? (pts[i + 2][1] - fa) / (pts[i + 2][0] - a) : (fb - fa) / (b - a); const h = b - a; const u2 = u * u, u3 = u2 * u; return q(t, (2 * u3 - 3 * u2 + 1) * fa + (u3 - 2 * u2 + u) * h * m0 + (-2 * u3 + 3 * u2) * fb + (u3 - u2) * h * m1); } } return q(t, pts[pts.length - 1][1]); };
+  const kno3 = [[0, 13.3], [10, 20.9], [20, 31.6], [30, 45.8], [40, 63.9], [50, 85.5], [60, 110], [70, 138], [80, 169]];
+  const kcl = [[0, 28], [20, 34], [40, 40], [60, 45.5], [80, 51]];
+  const nacl = [[0, 35.7], [20, 36], [40, 36.6], [60, 37.3], [80, 38.4]];
+  c.krivulja(0, 80, interp(kno3), "s-k1"); c.krivulja(0, 80, interp(kcl), "s-k2"); c.krivulja(0, 80, interp(nacl), "s-k3");
+  c.napis(q(80, 169), "KNO₃", "s-txt-k1", 6, 4, "start");
+  c.napis(q(80, 51), "KCl", "s-txt-k2", 6, 0, "start");
+  c.napis(q(80, 38.4), "NaCl", "s-txt-k3", 6, 10, "start");
+  c.crta(q(20, 0), q(20, 31.6), "s-pom"); c.crta(q(60, 0), q(60, 110), "s-pom");
+  c.tocka(q(20, 31.6), "s-tocka-2"); c.tocka(q(60, 110), "s-tocka-2");
+  c.napis(q(60, 110), "110 g", "s-txt-b", -6, -4, "end");
+  c.napis(q(20, 31.6), "31,6", "s-txt-b", -4, -8, "end");
+  return c.svg("Ohladimo 60 → 20 °C: izloči se 110 − 31,6 = 78,4 g KNO₃");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
