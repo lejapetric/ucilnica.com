@@ -256,6 +256,7 @@ graf \(f^{-1}\) :: zrcaljen čez \(y = x\) :: \(e^x\) in \(\ln x\)
 \(f(x - c)\) :: premik za \(c\) desno :: \((x - 2)^2\)
 \(-f(x)\), \(f(-x)\) :: zrcaljenje čez os \(x\), os \(y\) :: \(-x^2\)
 \(k f(x)\), \(f(kx)\) :: raztezek v smeri \(y\), skrčitev v smeri \(x\) :: \(2\sin x\), \(\sin 2x\)
+@ funkcije_transformacije :: \(f(x - 2) + 1\): vsaka točka grafa se premakne za 2 desno in za 1 gor
 ## Limita in zveznost
 \(\lim_{x \to a} f(x) = L\) :: vrednost, ki se ji \(f\) bliža :: \(\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = 4\)
 \(\lim_{x \to 0} \frac{\sin x}{x} = 1\) :: posebna limita :: \(\lim_{x \to 0} \frac{\sin 3x}{x} = 3\)
