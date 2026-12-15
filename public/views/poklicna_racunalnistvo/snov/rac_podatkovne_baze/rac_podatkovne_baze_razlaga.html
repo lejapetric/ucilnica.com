@@ -87,6 +87,10 @@
               <li><p class="korak">Povezava M:N.</p><div class="na-nalogi"><p>Vmesna tabela Vpis(dijak_id, krozek_id, datum).</p></div></li>
               <li><p class="korak">Ključi.</p><div class="na-nalogi"><p>PK v Vpis = (dijak_id, krozek_id), oba sta tudi FK.</p></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Bralec si izposodi več knjig, knjigo si izposodi več bralcev.</p><div class="na-nalogi"><p>Bralec(id, ime), Knjiga(id, naslov) <span class="nn-op">/ entitete</span></p><p>Izposoja(bralec_id, knjiga_id, datum) <span class="nn-op">/ povezava M:N</span></p><p>PK = (bralec_id, knjiga_id, datum), bralec_id in knjiga_id sta FK <span class="nn-op">/ ključi</span></p></div></li>
+              <li><p class="korak">Zdravnik pregleda več pacientov, pacient obišče več zdravnikov.</p><div class="na-nalogi"><p>Zdravnik(id, ime), Pacient(id, ime) <span class="nn-op">/ entitete</span></p><p>Pregled(zdravnik_id, pacient_id, datum) <span class="nn-op">/ povezava M:N</span></p><p>PK = (zdravnik_id, pacient_id, datum), zdravnik_id in pacient_id sta FK <span class="nn-op">/ ključi</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -127,6 +131,10 @@
               <li><p class="korak">Tabele in povezava.</p><div class="na-nalogi"><p>Krozek JOIN Vpis ON k.id = v.krozek_id.</p></div></li>
               <li><p class="korak">Združevanje.</p><div class="na-nalogi"><p>GROUP BY k.naziv, COUNT(v.dijak_id).</p></div></li>
               <li><p class="korak">Pogoj nad agregatom.</p><div class="na-nalogi"><p>HAVING COUNT(v.dijak_id) >= 10.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ime bralca in število izposoj, samo bralci z več kot 5 izposojami.</p><div class="na-nalogi"><p>Bralec b JOIN Izposoja i ON b.id = i.bralec_id <span class="nn-op">/ tabele, povezava</span></p><p>GROUP BY b.ime, COUNT(i.knjiga_id) <span class="nn-op">/ združevanje</span></p><p>HAVING COUNT(i.knjiga_id) &gt; 5 <span class="nn-op">/ pogoj nad agregatom</span></p></div></li>
+              <li><p class="korak">Ime zdravnika in število pregledov, samo zdravniki z vsaj 20 pregledi.</p><div class="na-nalogi"><p>Zdravnik z JOIN Pregled p ON z.id = p.zdravnik_id <span class="nn-op">/ tabele, povezava</span></p><p>GROUP BY z.ime, COUNT(p.pacient_id) <span class="nn-op">/ združevanje</span></p><p>HAVING COUNT(p.pacient_id) &gt;= 20 <span class="nn-op">/ pogoj nad agregatom</span></p></div></li>
               </ol>
             </div>
           </div>
