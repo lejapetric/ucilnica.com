@@ -146,6 +146,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(\hat b = \frac{S_{xy}}{S_{xx}}\) :: naklon: sprememba \(y\), ko \(x\) zraste za 1 :: 
 \(\hat a = \bar y - \hat b\bar x\) :: začetna vrednost :: premica gre skozi \((\bar x, \bar y)\)
 \(\hat y = \hat a + \hat b x\) :: napoved :: le znotraj razpona \(x\)
+@ regresija_ostanki :: Regresijska premica in ostanki
 ## Kakovost modela
 \(s_\varepsilon^2 = \frac{S_{yy} - \hat b S_{xy}}{n - 2}\) :: nepojasnjena varianca :: 
 \(D = 1 - \frac{s_\varepsilon^2}{s_y^2}\), \(s_y^2 = \frac{S_{yy}}{n-1}\) :: determinacijski koeficient :: delež pojasnjene variance
