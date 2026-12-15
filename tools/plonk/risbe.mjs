@@ -3692,5 +3692,22 @@ risbe.registro_carta = () => {
   return c.svg("Formalno in neformalno pismo v španščini");
 };
 
+risbe.por_para = () => {
+  const c = platno("pr-pp-es", { x0: 0, x1: 20, y0: 0, y1: 6.0, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(8.2)}" y="${c.Y(3.6)}" width="${3.6 * U}" height="${1.6 * U}" rx="8" fill="#F1F5F9" stroke="#5B6178"/>`);
+  c.napis([10, 2.8], "dejanje", "s-txt-b", 0, 5, "middle");
+  c.d(`<line class="s-k2" x1="${c.X(2.2)}" y1="${c.Y(2.8)}" x2="${c.X(8.1)}" y2="${c.Y(2.8)}" marker-end="url(#pr-pp-es-p)"/>`);
+  c.d(`<line class="s-k1" x1="${c.X(11.9)}" y1="${c.Y(2.8)}" x2="${c.X(17.8)}" y2="${c.Y(2.8)}" marker-end="url(#pr-pp-es-p)"/>`);
+  c.napis([5.1, 2.8], "POR", "s-txt-k2", 0, -8, "middle"); c.napis([14.9, 2.8], "PARA", "s-txt-k1", 0, -8, "middle");
+  c.napis([5.1, 5.4], "od kod pride: vzrok, pot,", "s-txt-k2", 0, 5, "middle");
+  c.napis([5.1, 4.7], "zamenjava, čas, sredstvo", "s-txt-k2", 0, 5, "middle");
+  c.napis([14.9, 5.4], "kam gre: namen, cilj,", "s-txt-k1", 0, 5, "middle");
+  c.napis([14.9, 4.7], "prejemnik, rok", "s-txt-k1", 0, 5, "middle");
+  c.napis([5.1, 1.4], "Gracias por todo.", "s-txt-muted", 0, 5, "middle"); c.napis([5.1, 0.6], "Paso por el parque.", "s-txt-muted", 0, 5, "middle");
+  c.napis([14.9, 1.4], "Es para ti.", "s-txt-muted", 0, 5, "middle"); c.napis([14.9, 0.6], "Estudio para aprobar.", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Por in para");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
