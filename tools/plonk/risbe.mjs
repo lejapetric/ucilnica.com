@@ -2465,5 +2465,17 @@ risbe.merton = () => {
   return c.svg("Merton: odklonskost iz neskladja med cilji in sredstvi");
 };
 
+risbe.delitev_oblasti = () => {
+  const c = platno("pr-do", { x0: 0, x1: 20, y0: -0.6, y1: 4.4, u: 24, osi: false });
+  const U = 24;
+  const sk = (x, t, o, f) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(1.8)}" width="${5.8 * U}" height="${1.4 * U}" rx="4" fill="${f}" stroke="#5B6178" stroke-width="1.1"/>`); c.napis([x + 2.9, 1.1], t, "s-txt-b", 0, 5, "middle"); c.napis([x + 2.9, 0.4], o, "s-txt-k1", 0, 12, "middle"); };
+  c.d(`<rect x="${c.X(6)}" y="${c.Y(4.2)}" width="${8 * U}" height="${1.1 * U}" rx="4" fill="#FEF3C7" stroke="#5B6178" stroke-width="1.1"/>`);
+  c.napis([10, 3.65], "ljudstvo (volitve)", "s-txt-b", 0, 5, "middle");
+  sk(0.4, "zakonodajna", "DZ, DS", "#E0E7FF"); sk(7.1, "izvršilna", "vlada", "#DCFCE7"); sk(13.8, "sodna", "sodišča", "#FEE2E2");
+  c.crta([7, 3.1], [3.3, 1.8], "s-pom");
+  c.crta([6.2, 1.1], [7.1, 1.1], "s-k2"); c.crta([12.9, 1.1], [13.8, 1.1], "s-k2");
+  return c.svg("Delitev oblasti: veje se nadzorujejo med seboj");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
