@@ -117,11 +117,15 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Predvideni čas izdelave je 30 minut. Na 25 izdelkih je povprečje 28,6 min, \(s = 4{,}2\) min. Pri \(\alpha = 0{,}1\) testiraj, ali se izdeluje v skladu z načrtom.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 30\), \(H_1: \mu \ne 30\).</p></div></li>
-              <li><p class="korak">\(\alpha\) in porazdelitev.</p><div class="na-nalogi"><p>\(\alpha = 0{,}1\), \(n = 25 &lt; 30\): \(t\), \(df = 24\).</p></div></li>
-              <li><p class="korak">Testna statistika.</p><div class="na-nalogi"><p>\(t = \frac{28{,}6 - 30}{4{,}2}\sqrt{25} = -1{,}667\).</p></div></li>
-              <li><p class="korak">Kritično območje.</p><div class="na-nalogi"><p>\(|t| \ge t_{0{,}05;\,24} = 1{,}711\).</p></div></li>
-              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>\(|-1{,}667| &lt; 1{,}711\): \(H_0\) ne zavrnemo. Ni dokazov, da bi se čas izdelave razlikoval od načrtovanih 30 minut.</p></div></li>
+              <li><p class="korak">Zapiši hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 30\), \(H_1: \mu \ne 30\) <span class="nn-op">/ „v skladu z načrtom“: dvostranski</span></p></div></li>
+              <li><p class="korak">Določi \(\alpha\) in porazdelitev.</p><div class="na-nalogi"><p>\(\alpha = 0{,}1\); \(n = 25 \lt 30\): \(t\), \(df = 24\) <span class="nn-op">/ majhen vzorec</span></p></div></li>
+              <li><p class="korak">Izračunaj testno statistiko.</p><div class="na-nalogi"><p>\(t = \frac{28{,}6 - 30}{4{,}2}\sqrt{25} = -1{,}667\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p></div></li>
+              <li><p class="korak">Določi kritično območje.</p><div class="na-nalogi"><p>\(|t| \ge t_{0{,}05;\,24} = 1{,}711\) <span class="nn-op">/ \(\frac{\alpha}{2}\) v vsakem repu</span></p></div></li>
+              <li><p class="korak">Sklepaj.</p><div class="na-nalogi"><p>\(1{,}667 \lt 1{,}711\): \(H_0\) ne zavrnemo <span class="nn-op">/ ni v kritičnem območju</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Polnilnica trdi, da vrečka tehta 500 g. Na 16 vrečkah je \(\bar x = 508\) g, \(s = 12\) g. Ali se masa razlikuje od 500 g (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: \mu = 500\), \(H_1: \mu \ne 500\) <span class="nn-op">/ dvostranski</span></p><p>\(n = 16\): \(t\), \(df = 15\) <span class="nn-op">/ majhen vzorec</span></p><p>\(t = \frac{508 - 500}{12}\sqrt{16} = 2{,}67\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p><p>\(|t| \ge t_{0{,}025;\,15} = 2{,}131\) <span class="nn-op">/ kritično območje</span></p><p>\(2{,}67 \ge 2{,}131\): \(H_0\) zavrnemo <span class="nn-op">/ masa se razlikuje</span></p></div></li>
+              <li><p class="korak">Predpisana dolžina je 12 cm. Na 10 kosih je \(\bar x = 11{,}6\) cm, \(s = 0{,}8\) cm. Ali se dolžina razlikuje od 12 cm (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: \mu = 12\), \(H_1: \mu \ne 12\) <span class="nn-op">/ dvostranski</span></p><p>\(n = 10\): \(t\), \(df = 9\) <span class="nn-op">/ majhen vzorec</span></p><p>\(t = \frac{11{,}6 - 12}{0{,}8}\sqrt{10} = -1{,}58\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p><p>\(|t| \ge t_{0{,}025;\,9} = 2{,}262\) <span class="nn-op">/ kritično območje</span></p><p>\(1{,}58 \lt 2{,}262\): \(H_0\) ne zavrnemo</p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
@@ -130,10 +134,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Norma za sestavljanje zaboja je 26 min. Na 100 zabojih je \(\bar x = 26{,}41\) min, \(s = 1{,}57\) min. Ali je norma preostra (\(\alpha = 0{,}05\))?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Hipotezi (preostra norma = delavci v povprečju potrebujejo več časa).</p><div class="na-nalogi"><p>\(H_0: \mu = 26\), \(H_1: \mu &gt; 26\).</p></div></li>
-              <li><p class="korak">Testna statistika \(z\).</p><div class="na-nalogi"><p>\(z = \frac{26{,}41 - 26}{1{,}57}\sqrt{100} = 2{,}61\).</p></div></li>
-              <li><p class="korak">Kritično območje \(z \ge z_\alpha\).</p><div class="na-nalogi"><p>\(z \ge 1{,}645\).</p></div></li>
-              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>\(2{,}61 \ge 1{,}645\): \(H_0\) zavrnemo. Pri \(\alpha = 0{,}05\) lahko trdimo, da je norma preostra.</p></div></li>
+              <li><p class="korak">Zapiši hipotezi (preostra norma: potrebujejo več časa).</p><div class="na-nalogi"><p>\(H_0: \mu = 26\), \(H_1: \mu \gt 26\) <span class="nn-op">/ enostranski desno</span></p></div></li>
+              <li><p class="korak">Izračunaj \(z\) (\(n \ge 30\)).</p><div class="na-nalogi"><p>\(z = \frac{26{,}41 - 26}{1{,}57}\sqrt{100} = 2{,}61\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p></div></li>
+              <li><p class="korak">Kritično območje \(z \ge z_\alpha\).</p><div class="na-nalogi"><p>\(z \ge 1{,}645\) <span class="nn-op">/ \(\alpha = 0{,}05\)</span></p></div></li>
+              <li><p class="korak">Sklepaj.</p><div class="na-nalogi"><p>\(2{,}61 \ge 1{,}645\): \(H_0\) zavrnemo <span class="nn-op">/ norma je preostra</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pričakovana poraba je 50 l. Na 64 meritvah je \(\bar x = 51{,}2\) l, \(s = 4\) l. Ali je poraba večja (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: \mu = 50\), \(H_1: \mu \gt 50\) <span class="nn-op">/ desno</span></p><p>\(z = \frac{51{,}2 - 50}{4}\sqrt{64} = 2{,}4\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p><p>\(z \ge 1{,}645\) <span class="nn-op">/ kritično območje</span></p><p>\(2{,}4 \ge 1{,}645\): \(H_0\) zavrnemo</p></div></li>
+              <li><p class="korak">Žarnica naj bi svetila 200 h. Na 49 žarnicah je \(\bar x = 197\) h, \(s = 14\) h. Ali svetijo manj (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: \mu = 200\), \(H_1: \mu \lt 200\) <span class="nn-op">/ levo</span></p><p>\(z = \frac{197 - 200}{14}\sqrt{49} = -1{,}5\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p><p>\(z \le -1{,}645\) <span class="nn-op">/ kritično območje</span></p><p>\(-1{,}5 \gt -1{,}645\): \(H_0\) ne zavrnemo</p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
@@ -142,12 +150,16 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Mlekarna trdi, da nov postopek podaljša obstojnost mleka z 90 dni. Na 28 paketih je povprečje 92,4 dni, \(s = 3{,}6\) dni. Test pri \(\alpha = 0{,}05\); ali velja enak sklep pri 0,01 in 0,1?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 90\), \(H_1: \mu &gt; 90\).</p></div></li>
-              <li><p class="korak">\(t\) s \(df = n - 1\).</p><div class="na-nalogi"><p>\(t = \frac{92{,}4 - 90}{3{,}6}\sqrt{28} = 3{,}53\), \(df = 27\).</p></div></li>
-              <li><p class="korak">Kritične vrednosti za vse \(\alpha\).</p><div class="na-nalogi"><p>\(t_{0{,}05;27} = 1{,}703\), \(t_{0{,}01;27} = 2{,}473\), \(t_{0{,}1;27} = 1{,}314\).</p></div></li>
-              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>3,53 je večje od vseh treh: \(H_0\) zavrnemo pri vseh treh stopnjah. Nov postopek podaljša obstojnost mleka.</p></div></li>
+              <li><p class="korak">Zapiši hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 90\), \(H_1: \mu \gt 90\) <span class="nn-op">/ „podaljša“: desno</span></p></div></li>
+              <li><p class="korak">Izračunaj \(t\) z \(df = n - 1\).</p><div class="na-nalogi"><p>\(t = \frac{92{,}4 - 90}{3{,}6}\sqrt{28} = 3{,}53\), \(df = 27\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p></div></li>
+              <li><p class="korak">Poišči kritične vrednosti za vse \(\alpha\).</p><div class="na-nalogi"><p>\(t_{0{,}05;27} = 1{,}703\), \(t_{0{,}01;27} = 2{,}473\), \(t_{0{,}1;27} = 1{,}314\) <span class="nn-op">/ tabela \(t\)</span></p></div></li>
+              <li><p class="korak">Sklepaj.</p><div class="na-nalogi"><p>\(3{,}53\) večje od vseh: \(H_0\) zavrnemo pri vseh <span class="nn-op">/ postopek podaljša obstojnost</span></p></div></li>
               </ol>
               <div class="pazi"><strong>Pazi:</strong> če zavrnemo pri \(\alpha = 0{,}01\), zavrnemo tudi pri 0,05 in 0,1 (kritično območje je tam večje). Obratno ne velja.</div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Povprečje je bilo 20. Na 16 meritvah po spremembi je \(\bar x = 21{,}5\), \(s = 3\). Ali se je povečalo (\(\alpha = 0{,}05\); 0,01; 0,1)?</p><div class="na-nalogi"><p>\(H_0: \mu = 20\), \(H_1: \mu \gt 20\) <span class="nn-op">/ desno</span></p><p>\(t = \frac{21{,}5 - 20}{3}\sqrt{16} = 2{,}0\), \(df = 15\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p><p>\(t_{0{,}05;15} = 1{,}753\), \(t_{0{,}01;15} = 2{,}602\), \(t_{0{,}1;15} = 1{,}341\) <span class="nn-op">/ tabela \(t\)</span></p><p>zavrnemo pri 0,05 in 0,1; pri 0,01 ne <span class="nn-op">/ \(1{,}753 \le 2{,}0 \lt 2{,}602\)</span></p></div></li>
+              <li><p class="korak">Čas reakcije je bil 8 s. Na 10 osebah po treningu je \(\bar x = 7{,}2\) s, \(s = 1{,}2\) s. Ali se je skrajšal (\(\alpha = 0{,}05\); 0,01; 0,1)?</p><div class="na-nalogi"><p>\(H_0: \mu = 8\), \(H_1: \mu \lt 8\) <span class="nn-op">/ levo</span></p><p>\(t = \frac{7{,}2 - 8}{1{,}2}\sqrt{10} = -2{,}11\), \(df = 9\) <span class="nn-op">/ \(\frac{\bar x - \mu_0}{s}\sqrt n\)</span></p><p>\(t_{0{,}05;9} = 1{,}833\), \(t_{0{,}01;9} = 2{,}821\), \(t_{0{,}1;9} = 1{,}383\) <span class="nn-op">/ tabela \(t\)</span></p><p>zavrnemo pri 0,05 in 0,1; pri 0,01 ne <span class="nn-op">/ \(1{,}833 \le 2{,}11 \lt 2{,}821\)</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -170,10 +182,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gimnazija 1: 30 dijakov, ocena 3,8, \(s = 0{,}35\). Gimnazija 2: 32 dijakov, ocena 4, \(s = 0{,}4\). Ali so dijaki 2. gimnazije v povprečju uspešnejši (\(\alpha = 0{,}05\) in 0,01)?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 &lt; \mu_2\).</p></div></li>
-              <li><p class="korak">Testna statistika.</p><div class="na-nalogi"><p>\(z = \frac{3{,}8 - 4}{\sqrt{\frac{0{,}1225}{30} + \frac{0{,}16}{32}}} = \frac{-0{,}2}{0{,}0953} = -2{,}10\).</p></div></li>
-              <li><p class="korak">Kritično območje (levostransko).</p><div class="na-nalogi"><p>\(\alpha = 0{,}05\): \(z \le -1{,}645\); \(\alpha = 0{,}01\): \(z \le -2{,}326\).</p></div></li>
-              <li><p class="korak">Sklep.</p><div class="na-nalogi"><p>Pri 0,05 \(H_0\) zavrnemo: dijaki 2. gimnazije so uspešnejši. Pri 0,01 \(H_0\) ne zavrnemo (\(-2{,}10 &gt; -2{,}326\)).</p></div></li>
+              <li><p class="korak">Zapiši hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 \lt \mu_2\) <span class="nn-op">/ 2. uspešnejša</span></p></div></li>
+              <li><p class="korak">Izračunaj \(z\).</p><div class="na-nalogi"><p>\(\sqrt{\frac{0{,}1225}{30} + \frac{0{,}16}{32}} = 0{,}0953\) <span class="nn-op">/ \(\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\)</span></p><p>\(z = \frac{3{,}8 - 4}{0{,}0953} = -2{,}10\) <span class="nn-op">/ \(\frac{\bar x_1 - \bar x_2}{\dots}\)</span></p></div></li>
+              <li><p class="korak">Kritično območje (levo).</p><div class="na-nalogi"><p>0,05: \(z \le -1{,}645\); 0,01: \(z \le -2{,}326\) <span class="nn-op">/ \(-z_\alpha\)</span></p></div></li>
+              <li><p class="korak">Sklepaj.</p><div class="na-nalogi"><p>pri 0,05 \(H_0\) zavrnemo, pri 0,01 ne <span class="nn-op">/ \(-2{,}326 \lt -2{,}10 \le -1{,}645\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Skupina 1: 40 oseb, \(\bar x_1 = 72\), \(s_1 = 8\). Skupina 2: 50 oseb, \(\bar x_2 = 68\), \(s_2 = 10\). Ali ima 1. skupina večje povprečje (\(\alpha = 0{,}05\) in 0,01)?</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 \gt \mu_2\) <span class="nn-op">/ desno</span></p><p>\(\sqrt{\frac{64}{40} + \frac{100}{50}} = 1{,}897\) <span class="nn-op">/ standardna napaka</span></p><p>\(z = \frac{72 - 68}{1{,}897} = 2{,}11\) <span class="nn-op">/ \(\frac{\bar x_1 - \bar x_2}{\dots}\)</span></p><p>pri 0,05 zavrnemo (\(\ge 1{,}645\)), pri 0,01 ne (\(\lt 2{,}326\)) <span class="nn-op">/ \(z_\alpha\)</span></p></div></li>
+              <li><p class="korak">Trgovina A: 60 računov, \(\bar x_1 = 15{,}2\) €, \(s_1 = 3\). Trgovina B: 50 računov, \(\bar x_2 = 16{,}0\) €, \(s_2 = 2{,}5\). Ali so v A računi manjši (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 \lt \mu_2\) <span class="nn-op">/ levo</span></p><p>\(\sqrt{\frac{9}{60} + \frac{6{,}25}{50}} = 0{,}524\) <span class="nn-op">/ standardna napaka</span></p><p>\(z = \frac{15{,}2 - 16{,}0}{0{,}524} = -1{,}53\) <span class="nn-op">/ \(\frac{\bar x_1 - \bar x_2}{\dots}\)</span></p><p>\(-1{,}53 \gt -1{,}645\): \(H_0\) ne zavrnemo <span class="nn-op">/ \(-z_\alpha\)</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-5">
@@ -182,10 +198,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>Linija 1: 12 izdelkov, 35,4 min, \(s = 4{,}6\). Linija 2: 15 izdelkov, 38,5 min, \(s = 4{,}2\). Ali je pri \(\alpha = 0{,}01\) čas na 1. liniji krajši?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 &lt; \mu_2\).</p></div></li>
-              <li><p class="korak">Združena varianca.</p><div class="na-nalogi"><p>\(s_p^2 = \frac{11 \cdot 4{,}6^2 + 14 \cdot 4{,}2^2}{25} = 19{,}19\), \(s_p = 4{,}38\).</p></div></li>
-              <li><p class="korak">Testna statistika.</p><div class="na-nalogi"><p>\(t = \frac{35{,}4 - 38{,}5}{4{,}38\sqrt{\frac1{12} + \frac1{15}}} = \frac{-3{,}1}{1{,}697} = -1{,}83\), \(df = 25\).</p></div></li>
-              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(t \le -t_{0{,}01;25} = -2{,}485\). \(-1{,}83 &gt; -2{,}485\): \(H_0\) ne zavrnemo. Pri \(\alpha = 0{,}01\) ne moremo trditi, da je čas na 1. liniji krajši.</p></div></li>
+              <li><p class="korak">Zapiši hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 \lt \mu_2\) <span class="nn-op">/ „krajši“</span></p></div></li>
+              <li><p class="korak">Izračunaj združeno varianco.</p><div class="na-nalogi"><p>\(s_p^2 = \frac{11 \cdot 4{,}6^2 + 14 \cdot 4{,}2^2}{25} = 19{,}19\), \(s_p = 4{,}38\) <span class="nn-op">/ \(\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}\)</span></p></div></li>
+              <li><p class="korak">Izračunaj testno statistiko.</p><div class="na-nalogi"><p>\(4{,}38\sqrt{\frac{1}{12} + \frac{1}{15}} = 1{,}697\) <span class="nn-op">/ \(s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}\)</span></p><p>\(t = \frac{35{,}4 - 38{,}5}{1{,}697} = -1{,}83\), \(df = 25\) <span class="nn-op">/ \(\frac{\bar x_1 - \bar x_2}{\dots}\)</span></p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(t \le -t_{0{,}01;25} = -2{,}485\) <span class="nn-op">/ levo</span></p><p>\(-1{,}83 \gt -2{,}485\): \(H_0\) ne zavrnemo</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Metoda A: 10 dijakov, \(\bar x_1 = 24{,}5\), \(s_1 = 3{,}0\). Metoda B: 12 dijakov, \(\bar x_2 = 21{,}8\), \(s_2 = 2{,}6\). Ali je A boljša (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 \gt \mu_2\) <span class="nn-op">/ desno</span></p><p>\(s_p^2 = \frac{9 \cdot 9 + 11 \cdot 6{,}76}{20} = 7{,}77\), \(s_p = 2{,}787\) <span class="nn-op">/ združena varianca</span></p><p>\(t = \frac{24{,}5 - 21{,}8}{2{,}787\sqrt{\frac{1}{10} + \frac{1}{12}}} = \frac{2{,}7}{1{,}193} = 2{,}26\), \(df = 20\) <span class="nn-op">/ testna statistika</span></p><p>\(2{,}26 \ge t_{0{,}05;20} = 1{,}725\): \(H_0\) zavrnemo</p></div></li>
+              <li><p class="korak">Stroj 1: 8 kosov, \(\bar x_1 = 50\), \(s_1 = 5\). Stroj 2: 8 kosov, \(\bar x_2 = 54\), \(s_2 = 6\). Ali stroj 1 dela hitreje (krajši čas) (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: \mu_1 = \mu_2\), \(H_1: \mu_1 \lt \mu_2\) <span class="nn-op">/ levo</span></p><p>\(s_p^2 = \frac{7 \cdot 25 + 7 \cdot 36}{14} = 30{,}5\), \(s_p = 5{,}52\) <span class="nn-op">/ združena varianca</span></p><p>\(t = \frac{50 - 54}{5{,}52\sqrt{\frac18 + \frac18}} = \frac{-4}{2{,}76} = -1{,}45\), \(df = 14\) <span class="nn-op">/ testna statistika</span></p><p>\(-1{,}45 \gt -t_{0{,}05;14} = -1{,}761\): \(H_0\) ne zavrnemo</p></div></li>
               </ol>
             </div>
           </div>
@@ -209,9 +229,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Staro zdravilo je učinkovito v 68 %. Novo je bilo učinkovito pri 48 od 60 pacientov. Ali je novo učinkovitejše (\(\alpha = 0{,}05\))?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: p = 0{,}68\), \(H_1: p &gt; 0{,}68\).</p></div></li>
-              <li><p class="korak">\(\bar p\) in \(z\).</p><div class="na-nalogi"><p>\(\bar p = \frac{48}{60} = 0{,}8\); \(z = \frac{0{,}8 - 0{,}68}{\sqrt{0{,}68 \cdot 0{,}32 / 60}} = \frac{0{,}12}{0{,}0602} = 1{,}99\).</p></div></li>
-              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(z \ge 1{,}645\): \(1{,}99 \ge 1{,}645\), \(H_0\) zavrnemo. Novo zdravilo je učinkovitejše.</p></div></li>
+              <li><p class="korak">Zapiši hipotezi.</p><div class="na-nalogi"><p>\(H_0: p = 0{,}68\), \(H_1: p \gt 0{,}68\) <span class="nn-op">/ „učinkovitejše“</span></p></div></li>
+              <li><p class="korak">Izračunaj \(\bar p\) in \(z\).</p><div class="na-nalogi"><p>\(\bar p = \frac{48}{60} = 0{,}8\) <span class="nn-op">/ \(\frac kn\)</span></p><p>\(\sqrt{\frac{0{,}68 \cdot 0{,}32}{60}} = 0{,}0602\) <span class="nn-op">/ z \(p_0\)</span></p><p>\(z = \frac{0{,}8 - 0{,}68}{0{,}0602} = 1{,}99\) <span class="nn-op">/ \(\frac{\bar p - p_0}{\dots}\)</span></p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(1{,}99 \ge 1{,}645\): \(H_0\) zavrnemo <span class="nn-op">/ novo je učinkovitejše</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Delež naj bi bil 50 %. V vzorcu 200 jih je 116 za. Ali je delež večji (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: p = 0{,}5\), \(H_1: p \gt 0{,}5\) <span class="nn-op">/ desno</span></p><p>\(\bar p = \frac{116}{200} = 0{,}58\) <span class="nn-op">/ \(\frac kn\)</span></p><p>\(z = \frac{0{,}58 - 0{,}5}{\sqrt{0{,}25/200}} = \frac{0{,}08}{0{,}0354} = 2{,}26\) <span class="nn-op">/ \(\frac{\bar p - p_0}{\sqrt{p_0(1-p_0)/n}}\)</span></p><p>\(2{,}26 \ge 1{,}645\): \(H_0\) zavrnemo</p></div></li>
+              <li><p class="korak">Delež izmeta je bil 10 %. Po izboljšavi je med 150 izdelki 9 slabih. Ali se je delež zmanjšal (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(H_0: p = 0{,}1\), \(H_1: p \lt 0{,}1\) <span class="nn-op">/ levo</span></p><p>\(\bar p = \frac{9}{150} = 0{,}06\) <span class="nn-op">/ \(\frac kn\)</span></p><p>\(z = \frac{0{,}06 - 0{,}1}{\sqrt{0{,}09/150}} = \frac{-0{,}04}{0{,}0245} = -1{,}63\) <span class="nn-op">/ \(\frac{\bar p - p_0}{\sqrt{p_0(1-p_0)/n}}\)</span></p><p>\(-1{,}63 \gt -1{,}645\): \(H_0\) ne zavrnemo (tesno)</p></div></li>
               </ol>
             </div>
           </div>
@@ -237,10 +261,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>Policija trdi, da preiskava traja v povprečju 80 dni, varuh človekovih pravic meni, da dlje. 20 preiskav: 83,3 dni, \(s = 15{,}3\). SPSS (Test Value = 80): \(t = 0{,}963\), \(df = 19\), Sig. (2-tailed) \(= 0{,}348\), Mean Difference 3,3, 95 % CI razlike \([-3{,}87;\ 10{,}47]\). (a) Ime testa. (b) Sklep pri \(\alpha = 0{,}05\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Prepoznaj test.</p><div class="na-nalogi"><p>(a) \(t\)-test za en vzorec (test populacijskega povprečja, majhen vzorec).</p></div></li>
-              <li><p class="korak">Hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 80\), \(H_1: \mu &gt; 80\).</p></div></li>
-              <li><p class="korak">p-vrednost za tvoj test.</p><div class="na-nalogi"><p>Enostranski: \(p = \frac{0{,}348}{2} = 0{,}174\).</p></div></li>
-              <li><p class="korak">Primerjaj z \(\alpha\).</p><div class="na-nalogi"><p>(b) \(0{,}174 &gt; 0{,}05\): \(H_0\) ne zavrnemo. Ne moremo trditi, da preiskava traja v povprečju več kot 80 dni.</p></div></li>
+              <li><p class="korak">Prepoznaj test.</p><div class="na-nalogi"><p>(a) \(t\)-test za en vzorec <span class="nn-op">/ Test Value = \(\mu_0\)</span></p></div></li>
+              <li><p class="korak">Zapiši hipotezi.</p><div class="na-nalogi"><p>\(H_0: \mu = 80\), \(H_1: \mu \gt 80\) <span class="nn-op">/ „dlje“</span></p></div></li>
+              <li><p class="korak">Prilagodi p-vrednost testu.</p><div class="na-nalogi"><p>\(p = \frac{0{,}348}{2} = 0{,}174\) <span class="nn-op">/ enostranski: Sig. / 2</span></p></div></li>
+              <li><p class="korak">Primerjaj z \(\alpha\).</p><div class="na-nalogi"><p>(b) \(0{,}174 \gt 0{,}05\): \(H_0\) ne zavrnemo <span class="nn-op">/ \(p \ge \alpha\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">SPSS (Test Value = 50): \(t = 2{,}45\), \(df = 24\), Sig. (2-tailed) \(= 0{,}022\). Ali je \(\mu \gt 50\) pri \(\alpha = 0{,}01\)?</p><div class="na-nalogi"><p>\(H_0: \mu = 50\), \(H_1: \mu \gt 50\) <span class="nn-op">/ enostranski</span></p><p>\(p = \frac{0{,}022}{2} = 0{,}011\) <span class="nn-op">/ Sig. / 2</span></p><p>\(0{,}011 \gt 0{,}01\): \(H_0\) ne zavrnemo <span class="nn-op">/ \(p \ge \alpha\)</span></p></div></li>
+              <li><p class="korak">SPSS (Test Value = 100): \(t = -3{,}1\), \(df = 15\), Sig. (2-tailed) \(= 0{,}007\). Ali je \(\mu \ne 100\) pri \(\alpha = 0{,}05\)?</p><div class="na-nalogi"><p>\(H_0: \mu = 100\), \(H_1: \mu \ne 100\) <span class="nn-op">/ dvostranski</span></p><p>\(p = 0{,}007\) <span class="nn-op">/ Sig. ostane</span></p><p>\(0{,}007 \lt 0{,}05\): \(H_0\) zavrnemo <span class="nn-op">/ \(p \lt \alpha\)</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-8">
@@ -249,9 +277,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>98 % interval za delež (\(n = 200\)) je \([0{,}83;\ 0{,}87]\). Ali lahko pri \(\alpha = 0{,}02\) trdimo, da je delež večji od 84 %?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Iz intervala \(\bar p\) (sredina).</p><div class="na-nalogi"><p>\(\bar p = 0{,}85\).</p></div></li>
-              <li><p class="korak">Hipotezi in \(z\).</p><div class="na-nalogi"><p>\(H_0: p = 0{,}84\), \(H_1: p &gt; 0{,}84\). \(z = \frac{0{,}85 - 0{,}84}{\sqrt{0{,}84 \cdot 0{,}16/200}} = \frac{0{,}01}{0{,}0259} = 0{,}39\).</p></div></li>
-              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(z_{0{,}02}\): \(\Phi(z) = 0{,}48 \Rightarrow z = 2{,}05\). \(0{,}39 &lt; 2{,}05\): \(H_0\) ne zavrnemo. To se vidi tudi iz intervala: 0,84 leži v njem, zato delež ni dokazano večji od 84 %.</p></div></li>
+              <li><p class="korak">Iz intervala izračunaj \(\bar p\) (sredina).</p><div class="na-nalogi"><p>\(\bar p = \frac{0{,}83 + 0{,}87}{2} = 0{,}85\) <span class="nn-op">/ sredina</span></p></div></li>
+              <li><p class="korak">Hipotezi in \(z\).</p><div class="na-nalogi"><p>\(H_0: p = 0{,}84\), \(H_1: p \gt 0{,}84\) <span class="nn-op">/ desno</span></p><p>\(z = \frac{0{,}85 - 0{,}84}{\sqrt{0{,}84 \cdot 0{,}16/200}} = \frac{0{,}01}{0{,}0259} = 0{,}39\) <span class="nn-op">/ \(\frac{\bar p - p_0}{\dots}\)</span></p></div></li>
+              <li><p class="korak">Kritično območje in sklep.</p><div class="na-nalogi"><p>\(\Phi(z) = 0{,}48\): \(z_{0{,}02} = 2{,}05\) <span class="nn-op">/ tabela</span></p><p>\(0{,}39 \lt 2{,}05\): \(H_0\) ne zavrnemo <span class="nn-op">/ 0,84 je v intervalu</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">95 % interval za delež (\(n = 600\)) je \([0{,}42;\ 0{,}50]\). Ali je delež manjši od 50 % (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(\bar p = \frac{0{,}42 + 0{,}50}{2} = 0{,}46\) <span class="nn-op">/ sredina</span></p><p>\(H_0: p = 0{,}5\), \(H_1: p \lt 0{,}5\) <span class="nn-op">/ levo</span></p><p>\(z = \frac{0{,}46 - 0{,}5}{\sqrt{0{,}25/600}} = \frac{-0{,}04}{0{,}0204} = -1{,}96\) <span class="nn-op">/ \(\frac{\bar p - p_0}{\dots}\)</span></p><p>\(-1{,}96 \le -1{,}645\): \(H_0\) zavrnemo</p></div></li>
+              <li><p class="korak">90 % interval za delež (\(n = 400\)) je \([0{,}25;\ 0{,}31]\). Ali je delež večji od 25 % (\(\alpha = 0{,}05\))?</p><div class="na-nalogi"><p>\(\bar p = \frac{0{,}25 + 0{,}31}{2} = 0{,}28\) <span class="nn-op">/ sredina</span></p><p>\(H_0: p = 0{,}25\), \(H_1: p \gt 0{,}25\) <span class="nn-op">/ desno</span></p><p>\(z = \frac{0{,}28 - 0{,}25}{\sqrt{0{,}1875/400}} = \frac{0{,}03}{0{,}0217} = 1{,}39\) <span class="nn-op">/ \(\frac{\bar p - p_0}{\dots}\)</span></p><p>\(1{,}39 \lt 1{,}645\): \(H_0\) ne zavrnemo</p></div></li>
               </ol>
             </div>
           </div>

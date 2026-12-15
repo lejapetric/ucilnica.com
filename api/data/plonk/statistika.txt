@@ -105,6 +105,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(H_0\) :: vedno vsebuje enakost :: \(\mu = \mu_0\)
 \(H_1\) :: \(\neq\) dvostranski, \(>\) ali \(<\) enostranski :: 
 \(\alpha\) :: verjetnost napake 1. vrste (zavrnemo resnično \(H_0\)) :: \(\beta\): napaka 2. vrste
+@ kriticno_obmocje :: Kritično območje enostranskega testa
 ## Testne statistike
 \(z = \frac{\bar x - \mu_0}{s/\sqrt n}\) :: povprečje, velik vzorec :: 
 \(t = \frac{\bar x - \mu_0}{s/\sqrt n}\), \(df = n - 1\) :: povprečje, majhen vzorec :: 
