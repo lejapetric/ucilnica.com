@@ -4144,5 +4144,20 @@ risbe.raskolnikov_pot = () => {
   return c.svg("Raskolnikova pot v Zločinu in kazni");
 };
 
+risbe.trak_reformacija = () => {
+  const c = platno("pr-trf", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  c.d(`<line class="s-os" x1="${c.X(2.6)}" y1="${c.Y(5.4)}" x2="${c.X(2.6)}" y2="${c.Y(0.9)}" marker-end="url(#pr-trf-p)"/>`);
+  const d = [[1550, "Trubar: Katekizem, Abecednik", "prvi slovenski knjigi", "s-txt-k1"], [1555, "Trubar: Ta evangelij sv. Matevža", "prvi del Biblije", "s-txt-k1"], [1582, "Trubar: Ta celi novi testament", "", "s-txt-k3"], [1584, "Dalmatin: Biblija", "Bohorič: Zimske urice (slovnica)", "s-txt-k2"]];
+  d.forEach(([l, t, s, k], i) => {
+    const y = 4.9 - i * 1.15;
+    c.tocka([2.6, y], "s-tocka");
+    c.napis([2.2, y], String(l), "s-txt-b", 0, 5, "end");
+    c.napis([3.1, y], t, k, 0, 5, "start");
+    if (s) c.napis([12.4, y], s, "s-txt-muted", 0, 5, "start");
+  });
+  c.napis([10, 0.3], "reformacija: knjige v ljudskem jeziku, začetek knjižne slovenščine", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Ključne knjige slovenske reformacije");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
