@@ -584,5 +584,25 @@ risbe.kombinatorika_drevo = () => {
   return c.svg("Drevo možnosti: 2 predjedi in 3 glavne jedi dajo 2 · 3 = 6 kosil");
 };
 
+risbe.enotska_sin_cos = () => {
+  const c = platno("pr-esc", { x0: -1.5, x1: 2.4, y0: -1.3, y1: 1.4, u: 70 });
+  const a = Math.PI / 3, T = [Math.cos(a), Math.sin(a)];
+  c.krivulja(0, 2 * Math.PI, (t) => [Math.cos(t), Math.sin(t)], "s-k1");
+  c.crta([0, 0], T, "s-k1");
+  c.crta([T[0], 0], T, "s-k2"); c.crta([0, 0], [T[0], 0], "s-k3");
+  c.krivulja(0, a, (t) => [0.22 * Math.cos(t), 0.22 * Math.sin(t)], "s-pom");
+  c.tocka(T, "s-k1");
+  c.napis(T, "T(cos α, sin α)", "s-txt-k1", 8, 2, "start");
+  c.napis([1.1, 1.2], "I: vse +", "s-txt-b", 0, 0, "middle");
+  c.napis([T[0], T[1] / 2], "sin α", "s-txt-k2", 5, 4, "start");
+  c.napis([T[0] / 2, 0], "cos α", "s-txt-k3", 0, 15, "middle");
+  c.napis([0.28, 0.14], "α", "s-txt-b", 0, 4, "start");
+  c.napis([0.25, 0.6], "1", "s-txt-k1", -4, 0, "end");
+  c.napis([-1.1, 0.95], "II: sin +", "s-txt-b", 0, 0, "middle");
+  c.napis([-1.1, -1.05], "III: tan +", "s-txt-b", 0, 0, "middle");
+  c.napis([1.1, -1.05], "IV: cos +", "s-txt-b", 0, 0, "middle");
+  return c.svg("Enotska krožnica: cos α je abscisa, sin α ordinata točke T; predznaki po kvadrantih");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
