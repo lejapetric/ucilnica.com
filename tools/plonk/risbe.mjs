@@ -3120,5 +3120,21 @@ risbe.potek_poslusanja = () => {
   return c.svg("Potek slušnega razumevanja");
 };
 
+risbe.pomik_casov = () => {
+  const c = platno("pr-pc", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  c.napis([4.6, 6.0], "premi govor", "s-txt-muted", 0, 5, "middle"); c.napis([15.4, 6.0], "poročani govor", "s-txt-muted", 0, 5, "middle");
+  const r = [["am / is", "was"], ["am working", "was working"], ["have lost / lost", "had lost"], ["will", "would"], ["can", "could"]];
+  r.forEach(([a, b], i) => {
+    const y = 5.1 - i * 0.95;
+    c.d(`<rect x="${c.X(1.0)}" y="${c.Y(y + 0.4)}" width="${7.2 * U}" height="${0.8 * U}" rx="5" fill="#E0E7FF" stroke="#5B6178"/>`);
+    c.d(`<rect x="${c.X(11.8)}" y="${c.Y(y + 0.4)}" width="${7.2 * U}" height="${0.8 * U}" rx="5" fill="#FEF3C7" stroke="#5B6178"/>`);
+    c.napis([4.6, y], a, "s-txt-k1", 0, 5, "middle"); c.napis([15.4, y], b, "s-txt-k4", 0, 5, "middle");
+    c.d(`<line class="s-pom" x1="${c.X(8.4)}" y1="${c.Y(y)}" x2="${c.X(11.6)}" y2="${c.Y(y)}" marker-end="url(#pr-pc-p)"/>`);
+  });
+  c.napis([10, 0.2], "today → that day · tomorrow → the next day · here → there", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Pomik časov v poročanem govoru");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
