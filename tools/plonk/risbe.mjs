@@ -2103,5 +2103,22 @@ risbe.temperaturni_obrat = () => {
   return c.svg("Temperaturni obrat v kotlini: hladen zrak na dnu, topleje na pobočjih");
 };
 
+risbe.oceansko_celinsko = () => {
+  const c = platno("pr-oc", { x0: -2.2, x1: 15.4, y0: -2.2, y1: 6.2, u: 27, osi: false });
+  const L = [5.5, 5.8, 7.6, 9.9, 13.1, 16.2, 18.5, 18.2, 15.6, 12.1, 8.3, 5.9];
+  const V = [-2, -1, 3, 9, 14.5, 17.5, 19.5, 18.7, 14, 8.5, 3.3, -0.8];
+  const M = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  const ty = (t) => t / 4;
+  c.crta([0, ty(-4)], [0, ty(24)], "s-os"); c.crta([0, 0], [12, 0], "s-pom");
+  for (const t of [0, 10, 20]) c.napis([0, ty(t)], `${t}`, "s-txt-b", -5, 4, "end");
+  c.napis([0, ty(24)], "°C", "s-txt-b", -5, 4, "end");
+  M.forEach((m, i) => c.napis([i + 0.5, ty(-4)], m, "s-txt-b", 0, 14, "middle"));
+  for (let i = 0; i < 11; i++) { c.crta([i + 0.5, ty(L[i])], [i + 1.5, ty(L[i + 1])], "s-k1"); c.crta([i + 0.5, ty(V[i])], [i + 1.5, ty(V[i + 1])], "s-k2"); }
+  c.napis([12, ty(5.9)], "London: 13 °C", "s-txt-k1", 4, 4, "start");
+  c.napis([12, ty(-0.8)], "Varšava: 21,5 °C", "s-txt-k2", 4, 8, "start");
+  c.crta([6.5, ty(L[0])], [6.5, ty(L[6])], "s-k1"); c.napis([6.5, ty(11)], "amplituda", "s-txt-k1", 6, 4, "start");
+  return c.svg("Proti vzhodu se amplituda veča: oceansko → celinsko podnebje");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
