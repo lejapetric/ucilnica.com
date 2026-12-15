@@ -3503,5 +3503,17 @@ risbe.delezi_izpita_it = () => {
   return c.svg("Deleži delov izpita iz italijanščine");
 };
 
+risbe.imperfetto_passato = () => {
+  const c = platno("pr-ipp", { x0: 0, x1: 20, y0: 0, y1: 5.2, u: 24, osi: false });
+  const U = 24;
+  c.d(`<line class="s-os" x1="${c.X(0.4)}" y1="${c.Y(1.6)}" x2="${c.X(19.6)}" y2="${c.Y(1.6)}" marker-end="url(#pr-ipp-p)"/>`);
+  c.d(`<rect x="${c.X(2.0)}" y="${c.Y(3.6)}" width="${12.0 * U}" height="${1.2 * U}" rx="6" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.napis([7.4, 3.0], "imperfetto: Leggevo … (ozadje, traja)", "s-txt-k1", 0, 5, "middle");
+  c.crta([12.8, 4.6], [12.8, 1.6], "s-k2"); c.tocka([12.8, 1.6]);
+  c.napis([12.0, 4.6], "passato prossimo: … è suonato il telefono.", "s-txt-k2", 0, -6, "middle");
+  c.napis([10.0, 0.5], "ozadje, opis, navada → imperfetto · enkraten dogodek → passato prossimo", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Imperfetto in passato prossimo");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
