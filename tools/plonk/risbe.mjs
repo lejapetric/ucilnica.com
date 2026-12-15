@@ -2285,5 +2285,17 @@ risbe.erikson = () => {
   return c.svg("Erikson: v vsakem obdobju psihosocialna kriza (pozitivni – negativni pol)");
 };
 
+risbe.vzgojni_stili = () => {
+  const c = platno("pr-vs", { x0: -2.6, x1: 17.4, y0: -1.6, y1: 6.2, u: 24, osi: false });
+  const U = 24;
+  const kv = (x, y, t, f) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 2.6)}" width="${6.6 * U}" height="${2.6 * U}" fill="${f}" stroke="#5B6178" stroke-width="1"/>`); c.napis([x + 3.3, y + 1.3], t, "s-txt-b", 0, 5, "middle"); };
+  kv(1, 2.8, "avtoritarni", "#FEE2E2"); kv(7.6, 2.8, "avtoritativni ✓", "#DCFCE7");
+  kv(1, 0.2, "brezbrižni", "#F3F4F6"); kv(7.6, 0.2, "permisivni", "#FEF9C3");
+  c.napis([7.6, 0.2], "toplina →", "s-txt-k1", 0, 18, "middle");
+  c.napis([1, 2.8], "zahteve ↑", "s-txt-k2", -6, 5, "end");
+  c.napis([4.3, 0.2], "nizka", "s-txt-k1", 0, 18, "middle"); c.napis([10.9, 0.2], "visoka", "s-txt-k1", 0, 18, "middle");
+  return c.svg("Vzgojni stili: toplina × zahteve");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
