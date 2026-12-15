@@ -1218,5 +1218,22 @@ risbe.avogadro_posode = () => {
   return c.svg("Enaki p, T, V: enako število molekul, masa sorazmerna z M");
 };
 
+risbe.destilacija_nafte = () => {
+  const c = platno("pr-dn", { x0: -5.4, x1: 15.6, y0: -0.6, y1: 10.4, u: 17, osi: false });
+  c.d(`<defs><marker id="pr-dn-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const pus = (a, b, cls = "s-k3") => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-dn-q)"/>`);
+  c.d(`<rect x="${c.X(0)}" y="${c.Y(10)}" width="${3 * 17}" height="${10 * 17}" rx="8" fill="none" stroke="#5B6178" stroke-width="1.8"/>`);
+  const fr = [[9.0, "plin (C1–C4)", "< 40 °C"], [7.4, "bencin (C5–C10)", "40–180 °C"], [5.8, "kerozin (C10–C16)", "180–250 °C"], [4.2, "dizel (C16–C20)", "250–350 °C"], [2.6, "mazalna olja (C20–C40)", "350–500 °C"], [0.9, "ostanek: bitumen", "> 500 °C"]];
+  for (const [y, ime, t] of fr) {
+    if (y > 1) c.crta([0, y - 0.55], [3, y - 0.55], "s-pom");
+    pus([3, y], [4.4, y]);
+    c.napis([4.6, y], ime, "s-txt-b", 0, 4, "start");
+    c.napis([-0.3, y], t.replace("<", "&lt;").replace(">", "&gt;"), "s-txt-k3", 0, 4, "end");
+  }
+  c.napis([1.5, 10], "hladneje", "s-txt-k1", 0, -6, "middle");
+  c.napis([1.5, 0], "vroče (≈ 400 °C)", "s-txt-k2", 0, 15, "middle");
+  return c.svg("Krajše molekule: nižje vrelišče, izhajajo višje v koloni");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
