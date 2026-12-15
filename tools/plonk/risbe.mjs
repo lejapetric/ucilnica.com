@@ -4415,5 +4415,16 @@ risbe.delezi_izpita_ang_pm = () => {
   return c.svg("Točke delov poklicne mature iz angleščine");
 };
 
+risbe.kratko_sporocilo = () => {
+  const c = platno("pr-ksp", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.3)}" y="${c.Y(6.1)}" width="${10.6 * U}" height="${5.8 * U}" rx="6" fill="#FFFFFF" stroke="#5B6178" stroke-width="1.5"/>`);
+  const v = [[5.4, "Hi Jack,", "s-txt-k1"], [4.6, "① You can stay at our house.", "s-txt-b"], [3.8, "② We could go hiking.", "s-txt-b"], [3.0, "③ Bring good shoes.", "s-txt-b"], [2.0, "Can't wait to see you!", "s-txt-muted"], [1.2, "Write soon, Ana", "s-txt-k1"]];
+  v.forEach(([y, t, k]) => c.napis([0.8, y], t, k, 0, 5, "start"));
+  const o = [["nagovor (šteje!)", "s-txt-k1"], ["iztočnica = 1–2 povedi", "s-txt-b"], ["vse iztočnice: ✔ ✔ ✔", "s-txt-k3"], ["uvod, zaključek", "s-txt-muted"], ["pozdrav, ime", "s-txt-k1"], ["50–70 besed, 15 min", "s-txt-k2"]];
+  o.forEach(([t, k], i) => c.napis([11.6, 5.4 - i * 0.85], t, k, 0, 5, "start"));
+  return c.svg("Zgradba krajšega sestavka");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
