@@ -27,7 +27,7 @@
           <p>Osnove ravninske geometrije: točke, premice, koti, trikotniki in štirikotniki, skladnost in podobnost ter koti v krogu. Na izpitu so pogosto konstrukcijske naloge, kjer moraš uporabljati geometrijsko orodje. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>11</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>15</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>20</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>55 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -131,8 +131,8 @@
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Naloga 1: Tetiva, tangenta in razdalja do središča</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> krožnica in premica (tetiva, tangenta), sprašujejo po dolžini ali razdalji.</p><ul class="kljucne"><li>„tetiva“</li><li>„tangenta“</li><li>„oddaljena od središča“</li><li>„dotikališče“</li></ul></div>
+              <h4>Naloga 1: Dolžina tetive in razdalja do središča</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> V krožnici je tetiva, znana sta dva od podatkov: polmer, dolžina tetive, razdalja tetive od središča.</p><ul class="kljucne"><li>„tetiva“</li><li>„oddaljena od središča“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Krožnica ima polmer 5 cm, tetiva je od središča oddaljena 3 cm. Kako dolga je tetiva?</p></div>
               <ol class="postopek">
@@ -141,9 +141,22 @@
               <li><p class="korak">Uporabi Pitagorov izrek in izrazi neznanko.</p><div class="na-nalogi"><p>\(\left(\frac{t}{2}\right)^2 = 25 - 9 = 16\), \(\frac{t}{2} = 4\), \(t = 8\) cm.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Iz točke, ki je 13 cm od središča krožnice s polmerom 5 cm, potegnemo tangento. Kolikšna je razdalja do dotikališča?</p><div class="na-nalogi"><p>Polmer je pravokoten na tangento: \(x^2 + 5^2 = 13^2\), \(x = 12\) cm.</p></div></li>
-              <li><p class="korak">Tetiva dolžine 24 cm je od središča oddaljena 5 cm. Kolikšen je polmer?</p><div class="na-nalogi"><p>\(r = \sqrt{12^2 + 5^2} = 13\) cm.</p></div></li>
-              <li><p class="korak">Kako daleč od središča je tetiva dolžine 6 cm v krožnici s polmerom 5 cm?</p><div class="na-nalogi"><p>\(d = \sqrt{25 - 9} = 4\) cm.</p></div></li>
+              <li><p class="korak">Tetiva dolžine 24 cm je od središča oddaljena 5 cm. Kolikšen je polmer krožnice?</p><div class="na-nalogi"><p>pravokotnica iz \(S\) razpolovi tetivo: \(\frac{t}{2} = 12\)</p><p>\(r^2 = 12^2 + 5^2 = 169\)</p><p>\(r = 13\) cm</p></div></li>
+              <li><p class="korak">Kako daleč od središča je tetiva dolžine 6 cm v krožnici s polmerom 5 cm?</p><div class="na-nalogi"><p>\(\frac{t}{2} = 3\), \(r = 5\)</p><p>\(d^2 = 25 - 9 = 16\)</p><p>\(d = 4\) cm</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Naloga 2: Dolžina tangente iz zunanje točke</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Iz točke zunaj krožnice potegnemo tangento, iščeš razdaljo do dotikališča (ali razdaljo točke od središča).</p><ul class="kljucne"><li>„tangenta“</li><li>„dotikališče“</li><li>„zunanja točka“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Iz točke, ki je 13 cm od središča krožnice s polmerom 5 cm, potegnemo tangento. Kolikšna je razdalja do dotikališča?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Polmer v dotikališče je pravokoten na tangento.</p><div class="na-nalogi"><p>pravokotni trikotnik: kateti \(r\) in \(x\), hipotenuza \(|ST_0| = 13\)</p></div></li>
+              <li><p class="korak">Uporabi Pitagorov izrek.</p><div class="na-nalogi"><p>\(x^2 + 5^2 = 13^2\)</p><p>\(x^2 = 144\), \(x = 12\) cm</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Točka je 10 cm od središča krožnice s polmerom 6 cm. Kako dolga je tangenta do dotikališča?</p><div class="na-nalogi"><p>\(x^2 + 6^2 = 10^2\)</p><p>\(x^2 = 64\)</p><p>\(x = 8\) cm</p></div></li>
+              <li><p class="korak">Tangenta iz točke \(T_0\) do dotikališča meri 15 cm, polmer je 8 cm. Kako daleč je \(T_0\) od središča?</p><div class="na-nalogi"><p>\(|ST_0|^2 = 15^2 + 8^2 = 289\)</p><p>\(|ST_0| = 17\) cm</p></div></li>
               </ol>
             </div>
           </div>
@@ -204,8 +217,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-2">
-              <h4>Naloga 2: Točke, enako oddaljene od dveh točk ali dveh premic</h4>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Točke, enako oddaljene od dveh točk ali dveh premic</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> iščejo vse točke ali točko z dano lastnostjo razdalje.</p><ul class="kljucne"><li>„enako oddaljena od \(A\) in \(B\)“</li><li>„enako oddaljena od krakov“</li><li>„množica točk“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kje leži točka, ki je enako oddaljena od vseh treh oglišč trikotnika \(ABC\)?</p></div>
@@ -215,9 +228,22 @@
               <li><p class="korak">Poimenuj točko in odgovori.</p><div class="na-nalogi"><p>To je središče trikotniku očrtanega kroga.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kje ležijo točke, ki so enako oddaljene od vseh treh stranic trikotnika?</p><div class="na-nalogi"><p>V presečišču simetral kotov: središče včrtanega kroga.</p></div></li>
-              <li><p class="korak">Opišite množico točk, ki so od točke \(A\) oddaljene 3 cm in so enako oddaljene od \(A\) in \(B\).</p><div class="na-nalogi"><p>Presečišče krožnice \(K(A, 3)\) in simetrale \(AB\): dve, ena ali nobena točka.</p></div></li>
-              <li><p class="korak">Opišite množico točk, ki so od premice \(p\) oddaljene 2 cm.</p><div class="na-nalogi"><p>Dve vzporednici s \(p\) na razdalji 2 cm, na vsaki strani ena.</p></div></li>
+              <li><p class="korak">Kje leži točka, ki je enako oddaljena od vseh treh stranic trikotnika?</p><div class="na-nalogi"><p>enako oddaljena od \(a\) in \(b\): simetrala kota \(\gamma\)</p><p>enako oddaljena od \(b\) in \(c\): simetrala kota \(\alpha\)</p><p>presečišče simetral kotov</p><p>središče včrtanega kroga</p></div></li>
+              <li><p class="korak">Kje leži točka, ki je enako oddaljena od oglišč \(A\) in \(B\) ter od krakov kota pri \(A\)?</p><div class="na-nalogi"><p>od \(A\) in \(B\): simetrala daljice \(AB\)</p><p>od krakov kota pri \(A\): simetrala kota \(\alpha\)</p><p>točka je presečišče teh dveh simetral</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Opiši množico točk z danim pogojem</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Opisati moraš vse točke, ki so na dani razdalji od točke ali premice (ali izpolnjujejo dva pogoja).</p><ul class="kljucne"><li>„množica točk“</li><li>„oddaljene … cm od“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Opišite množico točk, ki so od premice \(p\) oddaljene 2 cm.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vsak pogoj prevedi v črto: od točke \(r\): krožnica, od premice \(d\): dve vzporednici.</p><div class="na-nalogi"><p>dve vzporednici s \(p\) na razdalji 2 cm</p></div></li>
+              <li><p class="korak">Pri več pogojih vzemi presečišče in preštej točke.</p><div class="na-nalogi"><p>pogoj je en sam: obe vzporednici, na vsaki strani \(p\) ena</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Opišite množico točk, ki so od točke \(A\) oddaljene 3 cm in enako oddaljene od \(A\) in \(B\).</p><div class="na-nalogi"><p>\(|AT| = 3\): krožnica \(K(A, 3)\)</p><p>\(|AT| = |BT|\): simetrala \(AB\)</p><p>presečišče: 2, 1 ali 0 točk (glede na \(|AB|\) in 6 cm)</p></div></li>
+              <li><p class="korak">Opišite množico točk, ki so od premice \(p\) oddaljene 1 cm in od točke \(A\) na \(p\) 2 cm.</p><div class="na-nalogi"><p>od \(p\): dve vzporednici na razdalji 1 cm</p><p>od \(A\): krožnica \(K(A, 2)\)</p><p>vsaka vzporednica seka krožnico dvakrat: 4 točke</p></div></li>
               </ol>
             </div>
           </div>
@@ -281,8 +307,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-3">
-              <h4>Naloga 3: Izračunaj kot iz odnosov med koti</h4>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Izračunaj kot iz odnosov med koti</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> skica s premicami, vzporednicami ali prečnico in označenimi koti; en kot je dan, drugega iščeš.</p><ul class="kljucne"><li>„\(p \parallel q\)“</li><li>„izračunajte kot \(\varphi\)“</li><li>„sovršni“</li><li>„sokot“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prečnica seka vzporednici. En kot meri \(3x + 20°\), njegov sokot ob drugi vzporednici pa \(2x - 15°\). Izračunajte \(x\) in oba kota.</p></div>
@@ -293,13 +319,13 @@
               <li><p class="korak">Izračunaj kota in preveri.</p><div class="na-nalogi"><p>\(3 \cdot 35° + 20° = 125°\), \(2 \cdot 35° - 15° = 55°\). Vsota \(180°\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Sovršna kota merita \(4x\) in \(x + 60°\). Koliko merita?</p><div class="na-nalogi"><p>\(4x = x + 60°\), \(x = 20°\), oba \(80°\).</p></div></li>
-              <li><p class="korak">V trikotniku sta kota \(50°\) in \(x\), zunanji kot pri tretjem oglišču je \(120°\). Koliko je \(x\)?</p><div class="na-nalogi"><p>Zunanji kot je vsota nesosednjih: \(50° + x = 120°\), \(x = 70°\).</p></div></li>
-              <li><p class="korak">Izmenična kota ob vzporednicah merita \(2x + 10°\) in \(70°\). Koliko je \(x\)?</p><div class="na-nalogi"><p>Izmenična kota sta enaka: \(2x + 10° = 70°\), \(x = 30°\).</p></div></li>
+              <li><p class="korak">Sovršna kota merita \(4x\) in \(x + 60°\). Izračunajte \(x\) in oba kota.</p><div class="na-nalogi"><p>sovršna kota sta enaka</p><p>\(4x = x + 60°\), \(3x = 60°\)</p><p>\(x = 20°\), oba kota \(80°\)</p></div></li>
+              <li><p class="korak">Izmenična kota ob vzporednicah merita \(2x + 10°\) in \(70°\). Izračunajte \(x\).</p><div class="na-nalogi"><p>izmenična kota sta enaka</p><p>\(2x + 10° = 70°\)</p><p>\(x = 30°\)</p></div></li>
+              <li><p class="korak">V trikotniku sta kota \(50°\) in \(x\), zunanji kot pri tretjem oglišču je \(120°\). Izračunajte \(x\).</p><div class="na-nalogi"><p>zunanji kot je vsota nesosednjih notranjih</p><p>\(50° + x = 120°\)</p><p>\(x = 70°\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Računanje s stopinjami in minutami</h4>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Računanje s stopinjami in minutami</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> koti so podani v stopinjah in minutah ali kot decimalno število stopinj.</p><ul class="kljucne"><li>\(47°35'\)</li><li>„na minuto natančno“</li><li>„v stopinjah in minutah“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V trikotniku je \(\alpha = 47°35'\) in \(\beta = 68°50'\). Izračunajte \(\gamma\).</p></div>
@@ -310,9 +336,22 @@
               </ol>
               <div class="pazi"><strong>Decimalni del v minute:</strong> \(0{,}4° = 0{,}4 \cdot 60' = 24'\). Obratno \(15' = \frac{15}{60}° = 0{,}25°\).</div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Pretvorite \(32{,}75°\) v stopinje in minute.</p><div class="na-nalogi"><p>\(0{,}75 \cdot 60' = 45'\): \(32°45'\).</p></div></li>
-              <li><p class="korak">Izračunajte \(90° - 37°48'\).</p><div class="na-nalogi"><p>\(89°60' - 37°48' = 52°12'\).</p></div></li>
-              <li><p class="korak">Izračunajte \(3 \cdot 25°40'\).</p><div class="na-nalogi"><p>\(75°120' = 77°\).</p></div></li>
+              <li><p class="korak">V trikotniku je \(\alpha = 52°48'\) in \(\beta = 73°27'\). Izračunajte \(\gamma\).</p><div class="na-nalogi"><p>\(\alpha + \beta = 125°75' = 126°15'\)</p><p>\(180° = 179°60'\)</p><p>\(\gamma = 179°60' - 126°15' = 53°45'\)</p></div></li>
+              <li><p class="korak">Izračunajte \(90° - 37°48'\) in \(3 \cdot 25°40'\).</p><div class="na-nalogi"><p>\(90° = 89°60'\): \(89°60' - 37°48' = 52°12'\)</p><p>\(3 \cdot 25°40' = 75°120'\)</p><p>\(120' = 2°\): \(77°\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Pretvori decimalne stopinje v stopinje in minute</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Kot je dan z decimalnim številom stopinj (ali obratno).</p><ul class="kljucne"><li>„\(32{,}75°\)“</li><li>„pretvorite v stopinje in minute“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pretvorite \(32{,}75°\) v stopinje in minute.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Celi del so stopinje.</p><div class="na-nalogi"><p>\(32°\)</p></div></li>
+              <li><p class="korak">Decimalni del pomnoži s 60, dobiš minute.</p><div class="na-nalogi"><p>\(0{,}75 \cdot 60' = 45'\)</p><p>\(32°45'\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pretvorite \(18{,}4°\) v stopinje in minute.</p><div class="na-nalogi"><p>\(18°\)</p><p>\(0{,}4 \cdot 60' = 24'\)</p><p>\(18°24'\)</p></div></li>
+              <li><p class="korak">Pretvorite \(47°15'\) v decimalne stopinje.</p><div class="na-nalogi"><p>minute deli s 60</p><p>\(15' = \frac{15}{60}° = 0{,}25°\)</p><p>\(47{,}25°\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -387,8 +426,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Notranji in zunanji koti trikotnika</h4>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Notranji in zunanji koti trikotnika</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana sta dva kota (ali razmerje kotov) in iščejo tretjega ali zunanji kot.</p><ul class="kljucne"><li>„zunanji kot“</li><li>„koti so v razmerju“</li><li>„enakokraki trikotnik“</li><li>„za koliko je večji“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koti trikotnika so v razmerju \(2 : 3 : 7\). Koliko meri največji zunanji kot?</p></div>
@@ -399,13 +438,12 @@
               <li><p class="korak">Odgovori na vprašanje.</p><div class="na-nalogi"><p>Največji zunanji kot je pri najmanjšem notranjem: \(150°\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">V enakokrakem trikotniku meri kot ob vrhu \(40°\). Koliko merita kota ob osnovnici?</p><div class="na-nalogi"><p>\(\frac{180° - 40°}{2} = 70°\).</p></div></li>
-              <li><p class="korak">Kot \(\beta\) je za \(20°\) večji od \(\alpha\), \(\gamma\) je dvakrat večji od \(\alpha\). Izračunajte kote.</p><div class="na-nalogi"><p>\(\alpha + \alpha + 20° + 2\alpha = 180°\), \(\alpha = 40°\), \(\beta = 60°\), \(\gamma = 80°\).</p></div></li>
-              <li><p class="korak">Zunanji kot pri \(C\) meri \(110°\), \(\alpha = 45°\). Koliko je \(\beta\)?</p><div class="na-nalogi"><p>\(\beta = 110° - 45° = 65°\).</p></div></li>
+              <li><p class="korak">Kot \(\beta\) je za \(20°\) večji od \(\alpha\), \(\gamma\) je dvakrat večji od \(\alpha\). Izračunajte kote in največji zunanji kot.</p><div class="na-nalogi"><p>\(\alpha\), \(\alpha + 20°\), \(2\alpha\)</p><p>\(4\alpha + 20° = 180°\), \(\alpha = 40°\)</p><p>koti: \(40°\), \(60°\), \(80°\)</p><p>največji zunanji: \(180° - 40° = 140°\)</p></div></li>
+              <li><p class="korak">V enakokrakem trikotniku meri kot ob vrhu \(40°\). Izračunajte kota ob osnovnici in zunanji kot ob vrhu.</p><div class="na-nalogi"><p>kota ob osnovnici sta enaka: \(\alpha = \beta\)</p><p>\(2\alpha + 40° = 180°\), \(\alpha = 70°\)</p><p>zunanji ob vrhu: \(180° - 40° = 140°\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Koti in diagonale večkotnika</h4>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Koti in diagonale večkotnika</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> \(n\)-kotnik, pravilni večkotnik, število diagonal ali oglišč.</p><ul class="kljucne"><li>„pravilni \(n\)-kotnik“</li><li>„vsota notranjih kotov“</li><li>„koliko diagonal“</li><li>„koliko oglišč ima“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Notranji kot pravilnega večkotnika meri \(144°\). Koliko diagonal ima ta večkotnik?</p></div>
@@ -415,13 +453,12 @@
               <li><p class="korak">Preveri, da je \(n\) naravno število, \(n \ge 3\), in izračunaj iskano.</p><div class="na-nalogi"><p>\(n = 10\). Diagonal: \(\frac{10 \cdot 7}{2} = 35\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kolikšna je vsota notranjih kotov osemkotnika?</p><div class="na-nalogi"><p>\(6 \cdot 180° = 1080°\).</p></div></li>
-              <li><p class="korak">Koliko oglišč ima večkotnik z 20 diagonalami?</p><div class="na-nalogi"><p>\(n(n - 3) = 40\), \(n = 8\).</p></div></li>
-              <li><p class="korak">Koliko meri notranji kot pravilnega šestkotnika?</p><div class="na-nalogi"><p>\(\frac{4 \cdot 180°}{6} = 120°\).</p></div></li>
+              <li><p class="korak">Koliko diagonal ima večkotnik z vsoto notranjih kotov \(1080°\)?</p><div class="na-nalogi"><p>\((n - 2) \cdot 180° = 1080°\)</p><p>\(n - 2 = 6\), \(n = 8\)</p><p>\(\frac{8 \cdot 5}{2} = 20\) diagonal</p></div></li>
+              <li><p class="korak">Koliko oglišč ima večkotnik z 20 diagonalami in koliko meri notranji kot, če je pravilen?</p><div class="na-nalogi"><p>\(\frac{n(n - 3)}{2} = 20\), \(n^2 - 3n - 40 = 0\)</p><p>\(n = 8\) (\(n = -5\) zavržemo)</p><p>\(\frac{6 \cdot 180°}{8} = 135°\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-7">
-              <h4>Naloga 7: Ali trikotnik obstaja in kakšen je</h4>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Ali trikotnik obstaja in kakšen je</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dane so tri dolžine, sprašujejo, ali tvorijo trikotnik, ali je pravokoten, top ...</p><ul class="kljucne"><li>„ali obstaja trikotnik“</li><li>„ali je trikotnik pravokoten“</li><li>„za katere \(x\)“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali stranice 5 cm, 7 cm in 9 cm tvorijo trikotnik? Ali je ostrokoten, pravokoten ali topokoten?</p></div>
@@ -431,9 +468,23 @@
               <li><p class="korak">Vrsta: primerjaj \(c^2\) z \(a^2 + b^2\). Večji pomeni topokoten, enak pravokoten, manjši ostrokoten.</p><div class="na-nalogi"><p>\(c^2 = 81\), \(a^2 + b^2 = 74\). Ker je \(81 &gt; 74\), je trikotnik topokoten.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Ali obstaja trikotnik s stranicami 3, 4, 8?</p><div class="na-nalogi"><p>\(8 &gt; 3 + 4\), ne obstaja.</p></div></li>
-              <li><p class="korak">Za katere \(x\) obstaja trikotnik s stranicami 4, 9 in \(x\)?</p><div class="na-nalogi"><p>\(9 - 4 &lt; x &lt; 9 + 4\): \(5 &lt; x &lt; 13\).</p></div></li>
-              <li><p class="korak">Kakšen je trikotnik s stranicami 6, 8, 10?</p><div class="na-nalogi"><p>\(100 = 36 + 64\), pravokoten.</p></div></li>
+              <li><p class="korak">Ali stranice 3 cm, 4 cm in 8 cm tvorijo trikotnik?</p><div class="na-nalogi"><p>\(a = 3\), \(b = 4\), \(c = 8\)</p><p>\(8 \lt 3 + 4 = 7\)? Ne.</p><p>trikotnik ne obstaja</p></div></li>
+              <li><p class="korak">Ali stranice 6 cm, 8 cm in 10 cm tvorijo trikotnik? Kakšen je?</p><div class="na-nalogi"><p>\(c = 10 \lt 14\): obstaja</p><p>\(c^2 = 100\), \(a^2 + b^2 = 36 + 64 = 100\)</p><p>enako: pravokoten</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Za katere \(x\) trikotnik obstaja</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Ena stranica je neznana, iščeš vse dolžine, pri katerih trikotnik obstaja.</p><ul class="kljucne"><li>„za katere \(x\) obstaja“</li><li>„kolikšna je lahko tretja stranica“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za katere \(x\) obstaja trikotnik s stranicami 4, 9 in \(x\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Tretja stranica je daljša od razlike drugih dveh.</p><div class="na-nalogi"><p>\(x \gt 9 - 4 = 5\)</p></div></li>
+              <li><p class="korak">In krajša od njune vsote.</p><div class="na-nalogi"><p>\(x \lt 9 + 4 = 13\)</p></div></li>
+              <li><p class="korak">Zapiši interval.</p><div class="na-nalogi"><p>\(5 \lt x \lt 13\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za katere \(x\) obstaja trikotnik s stranicami 7, 3 in \(x\)?</p><div class="na-nalogi"><p>\(x \gt 7 - 3 = 4\)</p><p>\(x \lt 7 + 3 = 10\)</p><p>\(4 \lt x \lt 10\)</p></div></li>
+              <li><p class="korak">Stranici trikotnika merita 5 cm in 12 cm. Katere celoštevilske dolžine lahko ima tretja stranica?</p><div class="na-nalogi"><p>\(7 \lt x \lt 17\)</p><p>\(x \in \{8, 9, \ldots, 16\}\): 9 možnosti</p></div></li>
               </ol>
             </div>
           </div>
@@ -542,8 +593,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-8">
-              <h4>Naloga 8: Znamenite točke in njihove razdalje</h4>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Znamenite točke in njihove razdalje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> omenjajo težišče, težiščnico, višinsko točko ali središče očrtanega/včrtanega kroga.</p><ul class="kljucne"><li>„težišče“</li><li>„težiščnica“</li><li>„središče očrtanega kroga“</li><li>„polmer včrtanega kroga“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Težiščnica \(t_a\) trikotnika meri 12 cm. Kako daleč je težišče od oglišča \(A\) in od razpolovišča stranice \(a\)?</p></div>
@@ -553,9 +604,8 @@
               <li><p class="korak">Izračunaj. Za dolžine po potrebi poišči pravokotni trikotnik (Pitagora) ali uporabi \(r = \frac{S}{s}\), \(R = \frac{abc}{4S}\).</p><div class="na-nalogi"><p>Od oglišča: \(\frac{2}{3} \cdot 12 = 8\) cm. Do razpolovišča: \(\frac{1}{3} \cdot 12 = 4\) cm.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kateti pravokotnega trikotnika merita 6 cm in 8 cm. Kolikšen je polmer očrtanega kroga?</p><div class="na-nalogi"><p>Središče je razpolovišče hipotenuze: \(c = 10\), \(R = 5\) cm.</p></div></li>
-              <li><p class="korak">Enakostranični trikotnik ima stranico 6 cm. Kolikšna sta \(R\) in \(r\)?</p><div class="na-nalogi"><p>\(v = 3\sqrt{3}\). Vse znamenite točke sovpadajo: \(R = \frac{2}{3}v = 2\sqrt{3}\), \(r = \frac{1}{3}v = \sqrt{3}\) cm.</p></div></li>
-              <li><p class="korak">Kje leži višinska točka topokotnega trikotnika?</p><div class="na-nalogi"><p>Zunaj trikotnika.</p></div></li>
+              <li><p class="korak">Kateti pravokotnega trikotnika merita 6 cm in 8 cm. Kolikšen je polmer očrtanega kroga?</p><div class="na-nalogi"><p>središče očrtanega kroga je razpolovišče hipotenuze</p><p>\(c = \sqrt{36 + 64} = 10\)</p><p>\(R = 5\) cm</p></div></li>
+              <li><p class="korak">Enakostranični trikotnik ima stranico 6 cm. Kolikšna sta \(R\) in \(r\)?</p><div class="na-nalogi"><p>vse znamenite točke sovpadajo s težiščem</p><p>\(v = \frac{6\sqrt{3}}{2} = 3\sqrt{3}\)</p><p>\(R = \frac{2}{3}v = 2\sqrt{3}\) cm</p><p>\(r = \frac{1}{3}v = \sqrt{3}\) cm</p></div></li>
               </ol>
             </div>
           </div>
@@ -590,8 +640,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-9">
-              <h4>Naloga 9: Utemelji skladnost trikotnikov</h4>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Utemelji skladnost trikotnikov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> treba je dokazati ali utemeljiti, da sta dva trikotnika (ali dve daljici, dva kota) enaka.</p><ul class="kljucne"><li>„utemeljite, da sta skladna“</li><li>„dokažite, da je \(|AD| = |BC|\)“</li><li>„po katerem izreku“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Diagonala \(AC\) razdeli paralelogram \(ABCD\) na dva trikotnika. Utemeljite, da sta trikotnika \(ABC\) in \(CDA\) skladna.</p></div>
@@ -602,9 +652,8 @@
               <li><p class="korak">Zaključi: istoležni elementi skladnih trikotnikov so enaki.</p><div class="na-nalogi"><p>Od tod sledi tudi \(\angle ABC = \angle CDA\): nasprotna kota paralelograma sta enaka.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(M\) je razpolovišče daljic \(AB\) in \(CD\). Utemeljite \(|AC| = |BD|\).</p><div class="na-nalogi"><p>\(|AM| = |MB|\), \(|CM| = |MD|\), \(\angle AMC = \angle BMD\) (sovršna). Po SKS sta \(\triangle AMC\) in \(\triangle BMD\) skladna.</p></div></li>
-              <li><p class="korak">V enakokrakem trikotniku \(ABC\) (\(|AC| = |BC|\)) je \(D\) razpolovišče \(AB\). Utemeljite, da je \(CD \perp AB\).</p><div class="na-nalogi"><p>SSS: \(\triangle ADC \cong \triangle BDC\), zato sta kota pri \(D\) enaka in skupaj \(180°\): vsak \(90°\).</p></div></li>
-              <li><p class="korak">Ali sta trikotnika z enakimi tremi koti nujno skladna?</p><div class="na-nalogi"><p>Ne, sta le podobna (KKK ni izrek o skladnosti).</p></div></li>
+              <li><p class="korak">\(M\) je razpolovišče daljic \(AB\) in \(CD\). Utemeljite \(|AC| = |BD|\).</p><div class="na-nalogi"><p>trikotnika \(AMC\) in \(BMD\)</p><p>\(|AM| = |MB|\), \(|CM| = |MD|\) (razpolovišče)</p><p>\(\angle AMC = \angle BMD\) (sovršna)</p><p>SKS: skladna, zato \(|AC| = |BD|\)</p></div></li>
+              <li><p class="korak">V enakokrakem trikotniku \(ABC\) (\(|AC| = |BC|\)) je \(D\) razpolovišče \(AB\). Utemeljite, da je \(CD \perp AB\).</p><div class="na-nalogi"><p>trikotnika \(ADC\) in \(BDC\)</p><p>\(|AC| = |BC|\), \(|AD| = |DB|\), \(CD\) skupna</p><p>SSS: skladna, kota pri \(D\) sta enaka</p><p>skupaj \(180°\): vsak \(90°\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -663,8 +712,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-10">
-              <h4>Naloga 10: Središčni in obodni kot</h4>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Središčni in obodni kot</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> točke na krožnici, središče, iščejo kot z vrhom na krožnici ali v središču.</p><ul class="kljucne"><li>„na krožnici ležijo točke“</li><li>„središčni kot“</li><li>„obodni kot“</li><li>„tetivni štirikotnik“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Točke \(A\), \(B\), \(C\) ležijo na krožnici s središčem \(S\). \(\angle ACB = 35°\). Koliko merita \(\angle ASB\) in \(\angle SAB\)?</p></div>
@@ -674,9 +723,22 @@
               <li><p class="korak">Trikotnik \(SAB\) je enakokrak (\(|SA| = |SB| = r\)), zato sta kota ob \(AB\) enaka.</p><div class="na-nalogi"><p>\(\angle SAB = \frac{180° - 70°}{2} = 55°\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Središčni kot meri \(130°\). Koliko meri obodni kot nad istim lokom?</p><div class="na-nalogi"><p>\(65°\).</p></div></li>
-              <li><p class="korak">V tetivnem štirikotniku je \(\alpha = 80°\). Koliko je \(\gamma\)?</p><div class="na-nalogi"><p>Nasprotna kota imata vsoto \(180°\): \(\gamma = 100°\).</p></div></li>
-              <li><p class="korak">Obodna kota nad isto tetivo na isti strani merita \(2x\) in \(50°\). Koliko je \(x\)?</p><div class="na-nalogi"><p>Enaka sta: \(x = 25°\).</p></div></li>
+              <li><p class="korak">Točke \(A\), \(B\), \(C\) ležijo na krožnici s središčem \(S\). \(\angle ASB = 130°\). Koliko merita \(\angle ACB\) in \(\angle SAB\)?</p><div class="na-nalogi"><p>oba kota nad tetivo \(AB\)</p><p>\(\angle ACB = \frac{130°}{2} = 65°\)</p><p>\(\angle SAB = \frac{180° - 130°}{2} = 25°\)</p></div></li>
+              <li><p class="korak">Točke \(A\), \(B\), \(C\) ležijo na krožnici s središčem \(S\). \(\angle ACB = 50°\). Koliko merita \(\angle ASB\) in \(\angle SBA\)?</p><div class="na-nalogi"><p>nad tetivo \(AB\)</p><p>\(\angle ASB = 100°\)</p><p>\(\angle SBA = \frac{180° - 100°}{2} = 40°\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-15">
+              <h4>Naloga 15: Koti tetivnega štirikotnika</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Štirikotnik ima vsa oglišča na krožnici.</p><ul class="kljucne"><li>„tetivni štirikotnik“</li><li>„oglišča na krožnici“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V tetivnem štirikotniku je \(\alpha = 80°\) in \(\beta = 95°\). Izračunajte \(\gamma\) in \(\delta\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Nasprotna kota tetivnega štirikotnika imata vsoto \(180°\).</p><div class="na-nalogi"><p>\(\alpha + \gamma = 180°\), \(\beta + \delta = 180°\)</p></div></li>
+              <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(\gamma = 100°\), \(\delta = 85°\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">V tetivnem štirikotniku je \(\alpha = 2x\) in \(\gamma = x + 30°\). Izračunajte kota.</p><div class="na-nalogi"><p>\(2x + x + 30° = 180°\)</p><p>\(x = 50°\)</p><p>\(\alpha = 100°\), \(\gamma = 80°\)</p></div></li>
+              <li><p class="korak">Ali je paralelogram z \(\alpha = 70°\) tetiven?</p><div class="na-nalogi"><p>\(\gamma = \alpha = 70°\)</p><p>\(\alpha + \gamma = 140° \ne 180°\)</p><p>ni tetiven (tetiven je le pravokotnik)</p></div></li>
               </ol>
             </div>
           </div>
@@ -730,8 +792,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-11">
-              <h4>Naloga 11: Talesov izrek</h4>
+            <div class="tip-naloge" id="tip-16">
+              <h4>Naloga 16: Talesov izrek</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v nalogi se pojavita premer in točka na krožnici ali pravokotni trikotnik in njegov očrtani krog.</p><ul class="kljucne"><li>„premer“</li><li>„polkrog“</li><li>„pravokotnemu trikotniku očrtan krog“</li><li>„nad premerom“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(AB\) je premer krožnice s polmerom 6,5 cm, točka \(C\) leži na krožnici in \(|AC| = 5\) cm. Izračunajte \(|BC|\).</p></div>
@@ -741,9 +803,8 @@
               <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>\(|BC| = 12\) cm.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Pravokotni trikotnik ima hipotenuzo 10 cm. Kolikšen je polmer očrtanega kroga?</p><div class="na-nalogi"><p>\(R = \frac{c}{2} = 5\) cm.</p></div></li>
-              <li><p class="korak">Kje je središče očrtanega kroga pravokotnega trikotnika?</p><div class="na-nalogi"><p>V razpolovišču hipotenuze.</p></div></li>
-              <li><p class="korak">\(AB\) je premer, \(C\) na krožnici, \(\angle CAB = 30°\), \(|AB| = 8\). Koliko je \(|BC|\)?</p><div class="na-nalogi"><p>\(|BC| = 8 \sin 30° = 4\).</p></div></li>
+              <li><p class="korak">\(AB\) je premer krožnice, \(C\) leži na krožnici, \(\angle CAB = 30°\) in \(|AB| = 8\) cm. Izračunajte \(|BC|\) in \(|AC|\).</p><div class="na-nalogi"><p>\(\angle ACB = 90°\), hipotenuza \(|AB| = 8\)</p><p>\(|BC| = 8 \sin 30° = 4\) cm</p><p>\(|AC| = 8 \cos 30° = 4\sqrt{3}\) cm</p></div></li>
+              <li><p class="korak">\(AB\) je premer krožnice s polmerom 5 cm, \(C\) leži na krožnici, \(|BC| = 6\) cm. Izračunajte \(|AC|\).</p><div class="na-nalogi"><p>\(\angle ACB = 90°\), \(|AB| = 10\)</p><p>\(|AC| = \sqrt{100 - 36}\)</p><p>\(|AC| = 8\) cm</p></div></li>
               </ol>
             </div>
           </div>
@@ -799,8 +860,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-12">
-              <h4>Naloga 12: Podobna trikotnika — manjkajoča stranica</h4>
+            <div class="tip-naloge" id="tip-17">
+              <h4>Naloga 17: Podobna trikotnika — manjkajoča stranica</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> vzporednica s stranico, senca, drevo in palica, dva trikotnika z enakimi koti.</p><ul class="kljucne"><li>„vzporedno s stranico“</li><li>„senca“</li><li>„podobna“</li><li>„na razdalji … od“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>1,8 m visoka oseba meče 2,4 m dolgo senco, drevo pa ob istem času 16 m dolgo. Kako visoko je drevo?</p></div>
@@ -810,13 +871,12 @@
               <li><p class="korak">Reši sorazmerje.</p><div class="na-nalogi"><p>\(h = 16 \cdot 0{,}75 = 12\) m.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">V trikotniku \(ABC\) je \(DE \parallel AB\), \(|CD| = 3\), \(|CA| = 9\), \(|AB| = 12\). Koliko je \(|DE|\)?</p><div class="na-nalogi"><p>\(\frac{|DE|}{12} = \frac{3}{9}\), \(|DE| = 4\).</p></div></li>
-              <li><p class="korak">Stranice trikotnika so 4, 6, 8. Podoben trikotnik ima najkrajšo stranico 6. Koliko je najdaljša?</p><div class="na-nalogi"><p>\(k = 1{,}5\): \(12\).</p></div></li>
-              <li><p class="korak">Palica dolžine 2 m meče senco 1,5 m, stolp senco 30 m. Kako visok je stolp?</p><div class="na-nalogi"><p>\(\frac{h}{30} = \frac{2}{1{,}5}\), \(h = 40\) m.</p></div></li>
+              <li><p class="korak">V trikotniku \(ABC\) je \(DE \parallel AB\), \(D\) na \(CA\), \(|CD| = 3\), \(|CA| = 9\), \(|AB| = 12\). Izračunajte \(|DE|\).</p><div class="na-nalogi"><p>trikotnika \(CDE\) in \(CAB\) imata skupni kot pri \(C\) in enaka kota ob vzporednicah</p><p>\(\frac{|DE|}{|AB|} = \frac{|CD|}{|CA|}\)</p><p>\(|DE| = 12 \cdot \frac{3}{9} = 4\)</p></div></li>
+              <li><p class="korak">Palica dolžine 2 m meče senco 1,5 m, stolp ob istem času senco 30 m. Kako visok je stolp?</p><div class="na-nalogi"><p>oba trikotnika imata pravi kot in enak kot žarkov</p><p>\(\frac{h}{30} = \frac{2}{1{,}5}\)</p><p>\(h = 40\) m</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-13">
-              <h4>Naloga 13: Razmerje ploščin in prostornin podobnih likov, merilo</h4>
+            <div class="tip-naloge" id="tip-18">
+              <h4>Naloga 18: Razmerje ploščin in prostornin podobnih likov, merilo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> povečamo/pomanjšamo lik, merilo načrta, „kolikokrat se poveča ploščina“.</p><ul class="kljucne"><li>„merilo“</li><li>„povečamo za“</li><li>„kolikokrat se spremeni ploščina“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na načrtu v merilu \(1 : 200\) ima soba ploščino \(4\ \text{cm}^2\). Kolikšna je dejanska ploščina sobe?</p></div>
@@ -826,9 +886,9 @@
               <li><p class="korak">Pretvori v smiselno enoto.</p><div class="na-nalogi"><p>\(1\ \text{m}^2 = 10\,000\ \text{cm}^2\): \(S = 16\ \text{m}^2\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Stranice kvadrata povečamo za 20 %. Za koliko odstotkov se poveča ploščina?</p><div class="na-nalogi"><p>\(1{,}2^2 = 1{,}44\), za 44 %.</p></div></li>
-              <li><p class="korak">Dve podobni kocki imata roba v razmerju \(1 : 3\). V kakšnem razmerju sta prostornini?</p><div class="na-nalogi"><p>\(1 : 27\).</p></div></li>
-              <li><p class="korak">Ploščini podobnih trikotnikov sta v razmerju \(4 : 9\). V kakšnem razmerju sta obsega?</p><div class="na-nalogi"><p>\(k^2 = \frac{9}{4}\), \(k = \frac{3}{2}\): obsega \(2 : 3\).</p></div></li>
+              <li><p class="korak">Stranice kvadrata povečamo za 20 %. Za koliko odstotkov se poveča ploščina?</p><div class="na-nalogi"><p>\(k = 1{,}2\)</p><p>ploščina: \(k^2 = 1{,}44\)</p><p>poveča se za 44 %</p></div></li>
+              <li><p class="korak">Na zemljevidu v merilu \(1 : 25\,000\) ima park ploščino \(8\ \text{cm}^2\). Kolikšna je dejanska ploščina?</p><div class="na-nalogi"><p>\(k = 25\,000\)</p><p>\(S = 8 \cdot 25\,000^2 = 5 \cdot 10^9\ \text{cm}^2\)</p><p>\(= 500\,000\ \text{m}^2 = 50\) ha</p></div></li>
+              <li><p class="korak">Ploščini podobnih trikotnikov sta v razmerju \(4 : 9\). V kakšnem razmerju sta obsega?</p><div class="na-nalogi"><p>\(k^2 = \frac{9}{4}\)</p><p>\(k = \frac{3}{2}\)</p><p>obsega \(2 : 3\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -898,8 +958,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-14">
-              <h4>Naloga 14: Stranice, koti, diagonale in višine štirikotnikov</h4>
+            <div class="tip-naloge" id="tip-19">
+              <h4>Naloga 19: Stranice, koti, diagonale in višine štirikotnikov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> paralelogram, romb, trapez; manjka stranica, kot, višina ali diagonala.</p><ul class="kljucne"><li>„enakokraki trapez“</li><li>„romb z diagonalama“</li><li>„paralelogram s stranicama in kotom“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Enakokraki trapez ima osnovnici 14 cm in 6 cm ter krak 5 cm. Izračunajte višino in diagonalo.</p></div>
@@ -910,9 +970,9 @@
               <li><p class="korak">Za diagonalo poišči nov pravokotni trikotnik.</p><div class="na-nalogi"><p>Diagonala je hipotenuza trikotnika s katetama \(v = 3\) in \(14 - 4 = 10\): \(d = \sqrt{109} \approx 10{,}4\) cm.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Romb ima diagonali 12 cm in 16 cm. Kolikšna je stranica?</p><div class="na-nalogi"><p>\(\sqrt{6^2 + 8^2} = 10\) cm.</p></div></li>
-              <li><p class="korak">Paralelogram ima \(a = 8\), \(b = 5\), \(\alpha = 30°\). Kolikšna je višina \(v_a\)?</p><div class="na-nalogi"><p>\(5 \sin 30° = 2{,}5\).</p></div></li>
-              <li><p class="korak">Pravokotnik ima diagonalo 13 in stranico 5. Kolikšna je druga stranica?</p><div class="na-nalogi"><p>\(\sqrt{169 - 25} = 12\).</p></div></li>
+              <li><p class="korak">Romb ima diagonali 12 cm in 16 cm. Izračunajte stranico in višino.</p><div class="na-nalogi"><p>polovici diagonal 6 in 8 tvorita pravokotni trikotnik s stranico</p><p>\(a = \sqrt{36 + 64} = 10\) cm</p><p>\(S = \frac{12 \cdot 16}{2} = 96\), \(v = \frac{96}{10} = 9{,}6\) cm</p></div></li>
+              <li><p class="korak">Paralelogram ima \(a = 8\) cm, \(b = 5\) cm, \(\alpha = 30°\). Izračunajte višino \(v_a\) in ploščino.</p><div class="na-nalogi"><p>\(v_a = b \sin\alpha\)</p><p>\(v_a = 5 \cdot \frac{1}{2} = 2{,}5\) cm</p><p>\(S = 8 \cdot 2{,}5 = 20\ \text{cm}^2\)</p></div></li>
+              <li><p class="korak">Enakokraki trapez ima osnovnici 10 cm in 4 cm ter krak 5 cm. Izračunajte višino.</p><div class="na-nalogi"><p>\(\frac{10 - 4}{2} = 3\) cm</p><p>\(v = \sqrt{25 - 9}\)</p><p>\(v = 4\) cm</p></div></li>
               </ol>
             </div>
           </div>
@@ -969,8 +1029,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-15">
-              <h4>Naloga 15: Načrtaj lik iz danih podatkov</h4>
+            <div class="tip-naloge" id="tip-20">
+              <h4>Naloga 20: Načrtaj lik iz danih podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> glagol „načrtajte“ in seznam podatkov (stranice, koti, višine, težiščnice).</p><ul class="kljucne"><li>„načrtajte“</li><li>„z ravnilom in šestilom“</li><li>„opišite postopek“</li><li>„koliko rešitev“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Načrtajte trikotnik s \(c = 6\) cm, \(\alpha = 60°\) in \(v_c = 3\) cm.</p></div>
@@ -982,9 +1042,8 @@
               <li><p class="korak">Napiši diskusijo: število presečišč je število rešitev.</p><div class="na-nalogi"><p>Poltrak in vzporednica se sekata v eni točki, rešitev je ena.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kako načrtamo trikotnik iz \(a\), \(b\), \(c\)?</p><div class="na-nalogi"><p>Načrtaj \(c\), nato lok s polmerom \(b\) iz \(A\) in lok s polmerom \(a\) iz \(B\). Presečišče je \(C\).</p></div></li>
-              <li><p class="korak">Koliko rešitev ima trikotnik s \(c = 5\), \(a = 3\), \(\alpha = 30°\)?</p><div class="na-nalogi"><p>Lok s polmerom 3 iz \(B\) seka poltrak iz \(A\) dvakrat (\(5 \sin 30° = 2{,}5 &lt; 3 &lt; 5\)): dve rešitvi.</p></div></li>
-              <li><p class="korak">Kako načrtamo kot \(60°\) brez kotomera?</p><div class="na-nalogi"><p>Z enakostraničnim trikotnikom: lok iz vrha, nato lok z enakim polmerom iz presečišča.</p></div></li>
+              <li><p class="korak">Načrtajte trikotnik iz \(a = 5\) cm, \(b = 4\) cm in \(c = 6\) cm.</p><div class="na-nalogi"><p>skica z označenimi stranicami</p><p>načrtaj \(AB = 6\) cm</p><p>lok s polmerom 4 cm iz \(A\), lok s polmerom 5 cm iz \(B\)</p><p>presečišče lokov je \(C\); rešitev ena (nad \(AB\))</p></div></li>
+              <li><p class="korak">Načrtajte trikotnik s \(c = 5\) cm, \(a = 3\) cm in \(\alpha = 30°\).</p><div class="na-nalogi"><p>skica z označenimi podatki</p><p>načrtaj \(AB = 5\) cm, iz \(A\) poltrak pod \(30°\)</p><p>lok s polmerom 3 cm iz \(B\)</p><p>\(5 \sin 30° = 2{,}5 \lt 3 \lt 5\): lok seka poltrak dvakrat, dve rešitvi</p></div></li>
               </ol>
             </div>
           </div>
