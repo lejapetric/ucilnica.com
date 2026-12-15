@@ -1186,5 +1186,21 @@ risbe.ravnotezje_c_t = () => {
   return c.svg("H₂ + I₂ ⇌ 2HI: koncentracije postanejo stalne, ne enake");
 };
 
+risbe.oksidacija_alkoholov = () => {
+  const c = platno("pr-oa", { x0: 0, x1: 20, y0: 0.2, y1: 7.6, u: 18, osi: false });
+  c.d(`<defs><marker id="pr-oa-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const pus = (a, b, cls = "s-k3") => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-oa-q)"/>`);
+  const vr = [[5.6, "primarni", "R–CH₂OH", "aldehid R–CHO", "kislina R–COOH"], [3.4, "sekundarni", "R₂CH–OH", "keton R–CO–R", ""], [1.2, "terciarni", "R₃C–OH", "ni oksidacije", ""]];
+  for (const [y, ime, f, p1, p2] of vr) {
+    c.napis([0.2, y], ime, "s-txt-k2", 0, -9, "start");
+    c.napis([0.2, y], f, "s-txt-b", 0, 8, "start");
+    if (p1 === "ni oksidacije") { c.napis([8.8, y], "✗  " + p1, "s-txt-k1", 0, 4, "start"); continue; }
+    pus([5.4, y], [8.4, y]); c.napis([8.6, y], p1, "s-txt-b", 0, 4, "start");
+    if (p2) { pus([14.6, y], [16.2, y]); c.napis([16.3, y], "R–COOH", "s-txt-b", 0, 4, "start"); c.napis([16.3, y], "kislina", "s-txt-k2", 0, -10, "start"); }
+  }
+  c.napis([6.9, 7.0], "[O]: K₂Cr₂O₇ / H⁺", "s-txt-k3", 0, 4, "middle");
+  return c.svg("Oranžen dikromat pozeleni (Cr³⁺) pri primarnem in sekundarnem alkoholu");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
