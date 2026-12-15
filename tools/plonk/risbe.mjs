@@ -517,7 +517,7 @@ risbe.normalna_porazdelitev = () => {
   for (const k of [-2, -1, 1, 2]) c.crta([k, 0], [k, f(k)], "s-pom");
   c.crta([0, 0], [0, f(0)], "s-k2");
   c.krivulja(-3.4, 3.4, (x) => [x, f(x)], "s-k1");
-  const oz = ["μ − 2σ", "μ − σ", "μ", "μ + σ", "μ + 2σ"];
+  const oz = ["μ−2σ", "μ−σ", "μ", "μ+σ", "μ+2σ"];
   [-2, -1, 0, 1, 2].forEach((k, i) => c.napis([k, 0], oz[i], k === 0 ? "s-txt-k2" : "s-txt-b", 0, 15, "middle"));
   c.crta([-1, -0.5], [1, -0.5], "s-k3"); c.napis([1, -0.5], "68 %", "s-txt-k3", 6, 4, "start");
   c.crta([-2, -0.8], [2, -0.8], "s-k4"); c.napis([2, -0.8], "95 %", "s-txt-k4", 6, 4, "start");
@@ -1633,6 +1633,22 @@ risbe.merske_lestvice = () => {
   c.napis([6.45, 6.4], "da", "s-txt-k1", 0, -6, "middle"); c.napis([14.35, 6.4], "da", "s-txt-k1", 0, -6, "middle"); c.napis([21.0, 5.4], "da", "s-txt-k1", 8, 0, "start");
   for (const [x] of q) c.napis([x, 3.8], "ne", "s-txt-k2", 6, 4, "start");
   return c.svg("Merske lestvice: odgovarjaj na vprašanja od leve proti desni");
+};
+
+risbe.normalna_sigma = () => {
+  const c = platno("pr-ns", { x0: -3.8, x1: 3.8, y0: -1.3, y1: 4.6, u: 46, osi: false });
+  const g = (x) => 4 * Math.exp(-x * x / 2);
+  c.crta([-3.7, 0], [3.7, 0], "s-os");
+  const obm = (a, b, barva, o) => { const t = []; for (let i = 0; i <= 40; i++) { const x = a + (b - a) * i / 40; t.push(`${c.X(x)},${c.Y(g(x))}`); } c.d(`<path d="M${c.X(a)},${c.Y(0)}L${t.join("L")}L${c.X(b)},${c.Y(0)}Z" fill="${barva}" fill-opacity="${o}" stroke="none"/>`); };
+  obm(-2, 2, "#4F46E5", 0.12); obm(-1, 1, "#4F46E5", 0.22);
+  c.krivulja(-3.7, 3.7, (x) => [x, g(x)], "s-k1");
+  for (const k of [-2, -1, 0, 1, 2]) c.crta([k, 0], [k, g(k)], "s-pom");
+  const oz = ["μ−2σ", "μ−σ", "μ", "μ+σ", "μ+2σ"];
+  [-2, -1, 0, 1, 2].forEach((k, i) => c.napis([k, 0], oz[i], "s-txt-b", 0, 15, "middle"));
+  c.napis([0, 1.4], "68 %", "s-txt-k1", 0, 0, "middle");
+  c.napis([-1.5, 0.35], "95 %", "s-txt-k1", 0, 0, "middle");
+  c.napis([0, 0], "z = (x − μ) / σ", "s-txt-k2", 0, 34, "middle");
+  return c.svg("Pravilo 68–95: znotraj μ ± σ je 68 %, znotraj μ ± 2σ pa 95 % vrednosti");
 };
 
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());

@@ -81,6 +81,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(P(Z < z) = 0{,}5 + \Phi(z)\) :: levo od \(z\) :: \(P(Z > z) = 0{,}5 - \Phi(z)\)
 \(P(a < X < b) = \Phi(z_2) - \Phi(z_1)\) :: med dvema mejama :: 
 \(x = \mu + z\sigma\) :: meja za dani delež :: zgornjih 10 %: \(\Phi(z) = 0{,}4\), \(z = 1{,}282\)
+@ normalna_sigma :: Normalna porazdelitev in standardizacija
 ## Aproksimacija binomske
 \(npq > 9\) :: binomsko lahko nadomestimo z normalno :: \(\mu = np\), \(\sigma = \sqrt{npq}\)
 | ploščina \(\Phi\) | 0,40 | 0,45 | 0,475 | 0,49 | 0,495
