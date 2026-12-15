@@ -2211,5 +2211,20 @@ risbe.ohranitev_tekocine = () => {
   return c.svg("Ohranitev količine: predoperativni otrok gleda le višino (centracija)");
 };
 
+risbe.maslow = () => {
+  const c = platno("pr-mas", { x0: 0, x1: 20, y0: -0.3, y1: 5.4, u: 24, osi: false });
+  const ravni = [["fiziološke: hrana, spanje", "#FEE2E2"], ["varnost", "#FFEDD5"], ["pripadnost", "#FEF9C3"], ["spoštovanje", "#DCFCE7"], ["samouresničevanje", "#E0E7FF"]];
+  const h = 1.0, cx = 7.4;
+  ravni.forEach(([t, f], i) => {
+    const y0 = i * h, y1 = y0 + h, w0 = 7 * (1 - y0 / 7.5), w1 = 7 * (1 - y1 / 7.5);
+    c.d(`<polygon points="${c.X(cx - w0)},${c.Y(y0)} ${c.X(cx + w0)},${c.Y(y0)} ${c.X(cx + w1)},${c.Y(y1)} ${c.X(cx - w1)},${c.Y(y1)}" fill="${f}" stroke="#5B6178" stroke-width="1"/>`);
+    c.napis([cx, y0 + 0.5], t, "s-txt-b", 0, 5, "middle");
+  });
+  c.crta([15.2, 0.2], [15.2, 4.8], "s-k1"); c.d(`<path d="M${c.X(15.2)},${c.Y(4.8)} l-5,9 l10,0 Z" fill="#2563EB"/>`);
+  c.napis([15.2, 4.4], "rast", "s-txt-k1", 8, 4, "start");
+  c.napis([15.2, 0.6], "pomanjkanje", "s-txt-k2", 8, 4, "start");
+  return c.svg("Maslow: višje potrebe pridejo do izraza, ko so nižje zadovoljene");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
