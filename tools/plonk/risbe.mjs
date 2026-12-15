@@ -3818,5 +3818,22 @@ risbe.partes_imagen = () => {
   return c.svg("Deli slike in vrstni red opisa v španščini");
 };
 
+risbe.orden_pronombres = () => {
+  const c = platno("pr-opr", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, h, f, n, s, k) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, y - 0.55], n, "s-txt-b", 0, 5, "middle");
+    s.forEach((t, i) => c.napis([x + w / 2, y - 1.35 - i * 0.7], t, k, 0, 5, "middle"));
+  };
+  box(0.4, 6.1, 6.2, 3.3, "#E0E7FF", "1 komu? (posredni)", ["me, te, nos, os", "le, les → se"], "s-txt-k1");
+  box(7.0, 6.1, 5.6, 3.3, "#FEF3C7", "2 kaj? (neposredni)", ["lo, la", "los, las"], "s-txt-k4");
+  box(13.0, 6.1, 6.6, 3.3, "#DCFCE7", "3 spregani glagol", ["doy", "he dado"], "s-txt-k3");
+  c.napis([10, 1.9], "Se lo doy.  No nos la digas.", "s-txt-b", 0, 5, "middle");
+  c.napis([10, 1.0], "pripni: nedoločnik, gerundij, trdilni velelnik", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.3], "dárselo · preparándosela · cómpraselo (naglas!)", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Vrstni red predmetnih zaimkov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
