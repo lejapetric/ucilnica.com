@@ -2594,5 +2594,19 @@ risbe.vrlina_sredina = () => {
   return c.svg("Vrlina kot sredina med skrajnostma");
 };
 
+risbe.stopnje_dvoma = () => {
+  const c = platno("pr-sd", { x0: 0, x1: 20, y0: -0.7, y1: 7.6, u: 24, osi: false });
+  const U = 24;
+  const st = [["1. čuti", "oddaljene, majhne stvari", "#FEE2E2", 18.4], ["2. sanje", "lastno telo, svet okoli mene", "#FEF3C7", 15.6], ["3. zli duh", "matematika, 2 + 3 = 5", "#E0E7FF", 12.8], ["cogito", "»jaz sem, jaz obstajam«", "#DCFCE7", 10.4]];
+  st.forEach(([t, d, f, w], i) => {
+    const y = 6.6 - i * 1.8;
+    c.d(`<rect x="${c.X(10 - w / 2)}" y="${c.Y(y + 0.7)}" width="${w * U}" height="${1.4 * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([10, y], t, "s-txt-b", 0, -1, "middle");
+    c.napis([10, y], (i < 3 ? "pade: " : "ostane: ") + d, i < 3 ? "s-txt-k2" : "s-txt-k3", 0, 13, "middle");
+  });
+  c.napis([10, -0.25], "dvom je metodičen: išče trden temelj", "s-txt-k1", 0, 5, "middle");
+  return c.svg("Stopnje metodičnega dvoma");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
