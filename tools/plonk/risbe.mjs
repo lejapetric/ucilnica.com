@@ -2641,5 +2641,19 @@ risbe.zgradba_eseja = () => {
   return c.svg("Zgradba filozofskega eseja");
 };
 
+risbe.potek_komentarja = () => {
+  const c = platno("pr-pk", { x0: 0, x1: 20, y0: 0, y1: 5.2, u: 24, osi: false });
+  const U = 24;
+  const k = [["1. umestitev", "pred, po"], ["2. problem", "iz navodila"], ["3. podvprašanja", "pojem, argument"], ["4. povezava", "z delom"], ["5. dialog", "ugovor, stališče"], ["6. sklep", "≥ 600 besed"]];
+  k.forEach(([t, d], i) => {
+    const x = 0.3 + (i % 3) * 6.6, y = i < 3 ? 3.2 : 0.6;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 1.4)}" width="${5.6 * U}" height="${1.4 * U}" rx="4" fill="${i === 2 ? "#FEF3C7" : "#E0E7FF"}" stroke="#5B6178"/>`);
+    c.napis([x + 2.8, y + 0.7], t, "s-txt-b", 0, -1, "middle"); c.napis([x + 2.8, y + 0.7], d, "s-txt-k3", 0, 13, "middle");
+    if (i % 3 < 2) { c.crta([x + 5.65, y + 0.7], [x + 6.55, y + 0.7], "s-k1"); c.d(`<path d="M${c.X(x + 6.55)},${c.Y(y + 0.7)} l-8,-4 l0,8 Z" fill="#2563EB"/>`); }
+  });
+  c.crta([16.8, 3.15], [3.1, 2.05], "s-k1"); c.d(`<path d="M${c.X(3.1)},${c.Y(2.05)} l7,-6 l1,8 Z" fill="#2563EB"/>`);
+  return c.svg("Potek komentarja besedila");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
