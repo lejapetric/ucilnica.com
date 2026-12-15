@@ -3271,5 +3271,24 @@ risbe.konjunktiv2 = () => {
   return c.svg("Konjunktiv II zdaj in v preteklosti");
 };
 
+risbe.relativpronomen = () => {
+  const c = platno("pr-rel", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24, w = 3.6, h = 0.95;
+  const st = ["", "moški", "ženski", "srednji", "množina"];
+  const vr = [["Nom.", "der", "die", "das", "die"], ["Akk.", "den", "die", "das", "die"], ["Dat.", "dem", "der", "dem", "denen"], ["Gen.", "dessen", "deren", "dessen", "deren"]];
+  st.forEach((t, i) => c.napis([0.6 + i * w + w / 2, 5.0], t, "s-txt-b", 0, 5, "middle"));
+  vr.forEach((r, j) => {
+    const y = 4.6 - j * h;
+    r.forEach((t, i) => {
+      const x = 0.6 + i * w;
+      const pos = i > 0 && ((j >= 2 && i === 4) || j === 3);
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" fill="${i === 0 ? "#F1F5F9" : pos ? "#FEE2E2" : "#FFFFFF"}" stroke="#C9CCD6"/>`);
+      c.napis([x + w / 2, y - h / 2], t, i === 0 ? "s-txt-b" : pos ? "s-txt-k2" : "s-txt-k1", 0, 5, "middle");
+    });
+  });
+  c.napis([10, 0.25], "spol in število po samostalniku, sklon po vlogi v odvisniku", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Oziralni zaimki v nemščini");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
