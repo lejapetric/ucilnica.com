@@ -27,7 +27,7 @@
           <p>Zaporedje je funkcija na naravnih številih. Katalog zahteva lastnosti in graf zaporedja, aritmetično in geometrijsko zaporedje, vsoto prvih n členov ter modeliranje z geometrijskim zaporedjem (eksponentna rast, obrestno-obrestni račun). Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>6</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>10</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>17</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>30 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -73,8 +73,8 @@
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Naloga 1: Členi zaporedja iz splošnega člena ali rekurzivne formule</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je predpis za \(a_n\) ali rekurzivna formula, sprašujejo po členih.</p><ul class="kljucne"><li>„zapišite prve člene“</li><li>„kateri člen je enak“</li><li>„ali je število člen zaporedja“</li></ul></div>
+              <h4>Naloga 1: Členi zaporedja iz splošnega člena</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dan je splošni člen \(a_n\), računaš člene ali iščeš, kateri člen ima dano vrednost.</p><ul class="kljucne"><li>„prvi štirje členi“</li><li>„kateri člen je enak“</li><li>„ali je … člen zaporedja“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite prve štiri člene zaporedja \(a_n = \dfrac{2n - 1}{n + 1}\) in ugotovite, kateri člen je enak \(\frac{5}{3}\).</p></div>
               <ol class="postopek">
@@ -84,13 +84,26 @@
               <li><p class="korak">Preveri, da je \(n\) naravno število (sicer število ni člen).</p><div class="na-nalogi"><p>\(n = 8 \in \mathbb{N}\): \(a_8 = \frac{15}{9} = \frac{5}{3}\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(a_1 = 2\), \(a_{n + 1} = 3a_n - 1\)</p><div class="na-nalogi"><p>\(2, 5, 14, 41\).</p></div></li>
-              <li><p class="korak">\(a_n = (-1)^n \cdot n\)</p><div class="na-nalogi"><p>\(-1, 2, -3, 4\).</p></div></li>
-              <li><p class="korak">Ali je 100 člen zaporedja \(a_n = n^2 + n\)?</p><div class="na-nalogi"><p>\(n^2 + n - 100 = 0\) nima naravne rešitve (\(n \approx 9{,}5\)), zato ni.</p></div></li>
+              <li><p class="korak">Zapišite prve štiri člene zaporedja \(a_n = \dfrac{n + 3}{2n}\) in ugotovite, kateri člen je enak \(\frac{7}{12}\).</p><div class="na-nalogi"><p>\(a_1 = 2\), \(a_2 = \frac{5}{4}\), \(a_3 = 1\), \(a_4 = \frac{7}{8}\)</p><p>\(\frac{n + 3}{2n} = \frac{7}{12}\)</p><p>\(12n + 36 = 14n\), \(n = 18\)</p><p>\(n = 18 \in \mathbb{N}\): \(a_{18} = \frac{21}{36} = \frac{7}{12}\)</p></div></li>
+              <li><p class="korak">Zapišite prve štiri člene zaporedja \(a_n = n^2 + n\) in ugotovite, ali je 100 člen zaporedja.</p><div class="na-nalogi"><p>\(a_1 = 2\), \(a_2 = 6\), \(a_3 = 12\), \(a_4 = 20\)</p><p>\(n^2 + n = 100\), \(n^2 + n - 100 = 0\)</p><p>\(n = \frac{-1 + \sqrt{401}}{2} \approx 9{,}5\)</p><p>\(n \notin \mathbb{N}\): 100 ni člen</p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Naloga 2: Splošni člen iz danih členov</h4>
+              <h4>Naloga 2: Členi rekurzivno podanega zaporedja</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dan je prvi člen in pravilo, kako iz prejšnjega člena dobiš naslednjega.</p><ul class="kljucne"><li>„\(a_{n + 1} = \dots a_n\)“</li><li>„rekurzivno“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zaporedje je podano z \(a_1 = 2\) in \(a_{n + 1} = 3a_n - 1\). Zapišite prve štiri člene.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Začni z danim prvim členom.</p><div class="na-nalogi"><p>\(a_1 = 2\)</p></div></li>
+              <li><p class="korak">Vsak naslednji člen izračunaj iz prejšnjega po pravilu.</p><div class="na-nalogi"><p>\(a_2 = 3 \cdot 2 - 1 = 5\)</p><p>\(a_3 = 3 \cdot 5 - 1 = 14\)</p><p>\(a_4 = 3 \cdot 14 - 1 = 41\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zaporedje je podano z \(a_1 = 1\) in \(a_{n + 1} = a_n + 2n\). Zapišite prve štiri člene.</p><div class="na-nalogi"><p>\(a_1 = 1\)</p><p>\(a_2 = 1 + 2 = 3\)</p><p>\(a_3 = 3 + 4 = 7\)</p><p>\(a_4 = 7 + 6 = 13\)</p></div></li>
+              <li><p class="korak">Zaporedje je podano z \(a_1 = 64\) in \(a_{n + 1} = \frac{a_n}{2} + 1\). Zapišite prve štiri člene.</p><div class="na-nalogi"><p>\(a_1 = 64\)</p><p>\(a_2 = 32 + 1 = 33\)</p><p>\(a_3 = 16{,}5 + 1 = 17{,}5\)</p><p>\(a_4 = 8{,}75 + 1 = 9{,}75\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Splošni člen iz danih členov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> danih je nekaj členov, iščemo pravilo.</p><ul class="kljucne"><li>„zapišite splošni člen“</li><li>„nadaljujte zaporedje“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite splošni člen zaporedja \(\frac{1}{2}, \frac{2}{5}, \frac{3}{10}, \frac{4}{17}, \ldots\)</p></div>
@@ -101,9 +114,9 @@
               <li><p class="korak">Zapiši in preveri na enem členu.</p><div class="na-nalogi"><p>\(a_n = \dfrac{n}{n^2 + 1}\), \(a_3 = \frac{3}{10}\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(3, 7, 11, 15, \ldots\)</p><div class="na-nalogi"><p>\(a_n = 4n - 1\).</p></div></li>
-              <li><p class="korak">\(1, -\frac{1}{2}, \frac{1}{4}, -\frac{1}{8}, \ldots\)</p><div class="na-nalogi"><p>\(a_n = \left(-\frac{1}{2}\right)^{n - 1}\).</p></div></li>
-              <li><p class="korak">\(2, 6, 12, 20, \ldots\)</p><div class="na-nalogi"><p>\(a_n = n(n + 1)\).</p></div></li>
+              <li><p class="korak">Zapišite splošni člen zaporedja \(3, 7, 11, 15, \ldots\)</p><div class="na-nalogi"><p>razlike: \(4, 4, 4\)</p><p>\(4n\) da \(4, 8, 12\); manjka \(-1\)</p><p>\(a_n = 4n - 1\); preizkus \(a_3 = 11\) ✓</p></div></li>
+              <li><p class="korak">Zapišite splošni člen zaporedja \(1, -\frac{1}{2}, \frac{1}{4}, -\frac{1}{8}, \ldots\)</p><div class="na-nalogi"><p>absolutne vrednosti: \(1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}\) = \(\left(\frac{1}{2}\right)^{n - 1}\)</p><p>predznak: \(+, -, +, -\) = \((-1)^{n - 1}\)</p><p>\(a_n = \left(-\frac{1}{2}\right)^{n - 1}\)</p></div></li>
+              <li><p class="korak">Zapišite splošni člen zaporedja \(2, 6, 12, 20, \ldots\)</p><div class="na-nalogi"><p>\(2 = 1 \cdot 2\), \(6 = 2 \cdot 3\), \(12 = 3 \cdot 4\), \(20 = 4 \cdot 5\)</p><p>predznak se ne menja</p><p>\(a_n = n(n + 1)\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -153,8 +166,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-3">
-              <h4>Naloga 3: Monotonost in omejenost zaporedja</h4>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Monotonost in omejenost zaporedja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po lastnostih danega zaporedja.</p><ul class="kljucne"><li>„ali je naraščajoče“</li><li>„omejeno“, „spodnja meja“</li><li>„konvergentno“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Raziščite monotonost in omejenost zaporedja \(a_n = \dfrac{3n + 1}{n + 2}\).</p></div>
@@ -165,9 +178,8 @@
               <li><p class="korak">Zapiši zaključek.</p><div class="na-nalogi"><p>Naraščajoče, \(\frac{4}{3} \le a_n &lt; 3\). Monotono in omejeno, zato konvergentno (limita 3).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(a_n = 5 - 2n\)</p><div class="na-nalogi"><p>Razlika \(-2\): padajoče, navzgor omejeno z \(a_1 = 3\), navzdol neomejeno.</p></div></li>
-              <li><p class="korak">\(a_n = \frac{(-1)^n}{n}\)</p><div class="na-nalogi"><p>Ni monotono, \(-1 \le a_n \le \frac{1}{2}\).</p></div></li>
-              <li><p class="korak">\(a_n = \frac{1}{n^2}\)</p><div class="na-nalogi"><p>Padajoče, \(0 &lt; a_n \le 1\).</p></div></li>
+              <li><p class="korak">Raziščite monotonost in omejenost zaporedja \(a_n = \dfrac{2n - 1}{n + 1}\).</p><div class="na-nalogi"><p>\(a_{n + 1} - a_n = \frac{2n + 1}{n + 2} - \frac{2n - 1}{n + 1} = \frac{3}{(n + 1)(n + 2)} \gt 0\): narašča</p><p>spodnja meja \(a_1 = \frac{1}{2}\)</p><p>\(a_n = 2 - \frac{3}{n + 1} \lt 2\)</p><p>\(\frac{1}{2} \le a_n \lt 2\), konvergentno (limita 2)</p></div></li>
+              <li><p class="korak">Raziščite monotonost in omejenost zaporedja \(a_n = 5 - 2n\).</p><div class="na-nalogi"><p>\(a_{n + 1} - a_n = -2 \lt 0\): pada</p><p>zgornja meja \(a_1 = 3\)</p><p>\(a_n \to -\infty\): navzdol neomejeno</p><p>\(a_n \le 3\), divergentno</p></div></li>
               </ol>
             </div>
           </div>
@@ -189,8 +201,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Aritmetično zaporedje iz dveh podatkov</h4>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Aritmetično zaporedje iz dveh podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> stalna razlika ali besedi „aritmetično zaporedje“.</p><ul class="kljucne"><li>„aritmetično zaporedje“</li><li>„razlika“</li><li>„koliko členov ima“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V aritmetičnem zaporedju je \(a_3 = 7\) in \(a_{10} = 28\). Določite \(a_1\), \(d\) in \(a_{20}\).</p></div>
@@ -201,9 +213,37 @@
               <li><p class="korak">Izračunaj iskani člen.</p><div class="na-nalogi"><p>\(a_{20} = 1 + 19 \cdot 3 = 58\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(a_1 = 5\), \(d = -2\), \(a_{15}\)?</p><div class="na-nalogi"><p>\(5 - 28 = -23\).</p></div></li>
-              <li><p class="korak">Koliko členov ima \(4, 7, \ldots, 100\)?</p><div class="na-nalogi"><p>\(100 = 4 + (n - 1) \cdot 3\), \(n = 33\).</p></div></li>
-              <li><p class="korak">Za kateri \(x\) so \(x + 1\), \(3x\), \(4x + 2\) zaporedni členi aritmetičnega zaporedja?</p><div class="na-nalogi"><p>\(6x = 5x + 3\), \(x = 3\): \(4, 9, 14\).</p></div></li>
+              <li><p class="korak">V aritmetičnem zaporedju je \(a_2 = 10\) in \(a_6 = 26\). Določite \(a_1\), \(d\) in \(a_{15}\).</p><div class="na-nalogi"><p>\(a_1 + d = 10\), \(a_1 + 5d = 26\)</p><p>\(4d = 16\), \(d = 4\)</p><p>\(a_1 = 6\)</p><p>\(a_{15} = 6 + 14 \cdot 4 = 62\)</p></div></li>
+              <li><p class="korak">V aritmetičnem zaporedju je \(a_4 = 5\) in \(a_9 = -10\). Določite \(a_1\), \(d\) in \(a_{20}\).</p><div class="na-nalogi"><p>\(a_1 + 3d = 5\), \(a_1 + 8d = -10\)</p><p>\(5d = -15\), \(d = -3\)</p><p>\(a_1 = 5 + 9 = 14\)</p><p>\(a_{20} = 14 + 19 \cdot (-3) = -43\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Koliko členov ima aritmetično zaporedje</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dani so prvi členi in zadnji člen, iščeš število členov.</p><ul class="kljucne"><li>„koliko členov“</li><li>„\(4, 7, \ldots, 100\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko členov ima zaporedje \(4, 7, 10, \ldots, 100\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi \(a_1\) in \(d\).</p><div class="na-nalogi"><p>\(a_1 = 4\), \(d = 3\)</p></div></li>
+              <li><p class="korak">Zadnji člen zapiši s formulo \(a_n = a_1 + (n - 1)d\) in reši na \(n\).</p><div class="na-nalogi"><p>\(100 = 4 + (n - 1) \cdot 3\)</p><p>\(96 = 3(n - 1)\), \(n - 1 = 32\)</p><p>\(n = 33\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koliko členov ima zaporedje \(50, 46, 42, \ldots, -18\)?</p><div class="na-nalogi"><p>\(a_1 = 50\), \(d = -4\)</p><p>\(-18 = 50 + (n - 1)(-4)\)</p><p>\(n - 1 = 17\), \(n = 18\)</p></div></li>
+              <li><p class="korak">Koliko je trimestnih števil, deljivih s 13?</p><div class="na-nalogi"><p>\(a_1 = 104\), \(d = 13\), zadnje \(988\)</p><p>\(988 = 104 + (n - 1) \cdot 13\)</p><p>\(n - 1 = 68\), \(n = 69\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Trije zaporedni členi aritmetičnega zaporedja</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Trije izrazi z neznanko \(x\) so zaporedni členi aritmetičnega zaporedja.</p><ul class="kljucne"><li>„zaporedni členi aritmetičnega“</li><li>„za kateri \(x\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za kateri \(x\) so \(x + 1\), \(3x\), \(4x + 2\) zaporedni členi aritmetičnega zaporedja?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Srednji člen je povprečje sosednjih: \(2a_2 = a_1 + a_3\).</p><div class="na-nalogi"><p>\(2 \cdot 3x = (x + 1) + (4x + 2)\)</p></div></li>
+              <li><p class="korak">Reši enačbo.</p><div class="na-nalogi"><p>\(6x = 5x + 3\), \(x = 3\)</p></div></li>
+              <li><p class="korak">Zapiši člene in preveri razliko.</p><div class="na-nalogi"><p>\(4, 9, 14\): \(d = 5\) ✓</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za kateri \(x\) so \(2x\), \(x + 5\), \(3x - 1\) zaporedni členi aritmetičnega zaporedja?</p><div class="na-nalogi"><p>\(2(x + 5) = 2x + 3x - 1\)</p><p>\(2x + 10 = 5x - 1\), \(x = \frac{11}{3}\)</p><p>\(\frac{22}{3}, \frac{26}{3}, 10\): \(d = \frac{4}{3}\) ✓</p></div></li>
+              <li><p class="korak">Za kateri \(x\) so \(x^2\), \(5x\), \(14\) zaporedni členi aritmetičnega zaporedja?</p><div class="na-nalogi"><p>\(2 \cdot 5x = x^2 + 14\)</p><p>\(x^2 - 10x + 14 = 0\)</p><p>\(x = 5 \pm \sqrt{11}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -264,8 +304,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Geometrijsko zaporedje iz dveh podatkov</h4>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Geometrijsko zaporedje iz dveh podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> stalen količnik, „podvoji se“, „vsakič za isti odstotek“.</p><ul class="kljucne"><li>„geometrijsko zaporedje“</li><li>„količnik“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V geometrijskem zaporedju je \(a_2 = 6\) in \(a_5 = 162\). Določite \(a_1\), \(q\) in \(a_6\).</p></div>
@@ -276,9 +316,23 @@
               <li><p class="korak">Izračunaj iskani člen.</p><div class="na-nalogi"><p>\(a_6 = 2 \cdot 3^5 = 486\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(3, -6, 12, \ldots\), \(a_8\)?</p><div class="na-nalogi"><p>\(q = -2\): \(a_8 = 3 \cdot (-2)^7 = -384\).</p></div></li>
-              <li><p class="korak">Za kateri \(x\) so \(x\), \(x + 3\), \(x + 9\) zaporedni členi geometrijskega zaporedja?</p><div class="na-nalogi"><p>\((x + 3)^2 = x(x + 9)\), \(x = 3\): \(3, 6, 12\).</p></div></li>
-              <li><p class="korak">Kateri člen zaporedja \(2, 6, 18, \ldots\) je 1458?</p><div class="na-nalogi"><p>\(3^{n - 1} = 729 = 3^6\), \(n = 7\).</p></div></li>
+              <li><p class="korak">V geometrijskem zaporedju je \(a_1 = 3\) in \(a_4 = -24\). Določite \(q\) in \(a_8\).</p><div class="na-nalogi"><p>\(3q^3 = -24\)</p><p>\(q^3 = -8\), \(q = -2\)</p><p>\(a_8 = 3 \cdot (-2)^7 = -384\)</p></div></li>
+              <li><p class="korak">V geometrijskem zaporedju je \(a_3 = 12\) in \(a_5 = 48\). Določite \(a_1\), \(q\) in \(a_7\).</p><div class="na-nalogi"><p>\(a_1 q^2 = 12\), \(a_1 q^4 = 48\)</p><p>\(q^2 = 4\), \(q = \pm 2\)</p><p>\(a_1 = \frac{12}{4} = 3\)</p><p>\(a_7 = 3 \cdot (\pm 2)^6 = 192\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Trije zaporedni členi geometrijskega zaporedja</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Trije izrazi z neznanko so zaporedni členi geometrijskega zaporedja.</p><ul class="kljucne"><li>„zaporedni členi geometrijskega“</li><li>„za kateri \(x\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za kateri \(x\) so \(x\), \(x + 3\), \(x + 9\) zaporedni členi geometrijskega zaporedja?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Kvadrat srednjega člena je produkt sosednjih: \(a_2^2 = a_1 a_3\).</p><div class="na-nalogi"><p>\((x + 3)^2 = x(x + 9)\)</p></div></li>
+              <li><p class="korak">Reši enačbo.</p><div class="na-nalogi"><p>\(x^2 + 6x + 9 = x^2 + 9x\)</p><p>\(3x = 9\), \(x = 3\)</p></div></li>
+              <li><p class="korak">Zapiši člene in preveri količnik.</p><div class="na-nalogi"><p>\(3, 6, 12\): \(q = 2\) ✓</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za kateri \(x\) so \(x - 1\), \(x + 1\), \(x + 7\) zaporedni členi geometrijskega zaporedja?</p><div class="na-nalogi"><p>\((x + 1)^2 = (x - 1)(x + 7)\)</p><p>\(x^2 + 2x + 1 = x^2 + 6x - 7\)</p><p>\(4x = 8\), \(x = 2\): \(1, 3, 9\), \(q = 3\) ✓</p></div></li>
+              <li><p class="korak">Kateri člen zaporedja \(2, 6, 18, \ldots\) je 1458?</p><div class="na-nalogi"><p>\(a_1 = 2\), \(q = 3\)</p><p>\(2 \cdot 3^{n - 1} = 1458\), \(3^{n - 1} = 729 = 3^6\)</p><p>\(n = 7\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -301,8 +355,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Vsota aritmetičnega zaporedja</h4>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Vsota aritmetičnega zaporedja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> seštevamo števila s stalno razliko.</p><ul class="kljucne"><li>„vsota prvih n členov“</li><li>„vsota vseh ... števil, deljivih z“</li><li>„koliko členov je treba sešteti“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte vsoto vseh dvomestnih števil, ki so deljiva s 7.</p></div>
@@ -313,12 +367,26 @@
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(S_{13} = 728\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(1 + 2 + \ldots + 100\)</p><div class="na-nalogi"><p>\(50 \cdot 101 = 5050\).</p></div></li>
-              <li><p class="korak">\(a_1 = 3\), \(d = 4\), \(S_n = 210\). Koliko je \(n\)?</p><div class="na-nalogi"><p>\(n(2n + 1) = 210\), \(n = 10\).</p></div></li>
+              <li><p class="korak">Izračunajte vsoto vseh lihih števil od 1 do 99.</p><div class="na-nalogi"><p>\(a_1 = 1\), \(d = 2\), zadnji 99</p><p>\(99 = 1 + (n - 1) \cdot 2\), \(n = 50\)</p><p>\(S_{50} = \frac{50}{2}(1 + 99)\)</p><p>\(= 2500\)</p></div></li>
+              <li><p class="korak">Izračunajte vsoto \(1 + 2 + \ldots + 100\).</p><div class="na-nalogi"><p>\(a_1 = 1\), \(d = 1\), \(n = 100\)</p><p>\(S_{100} = \frac{100}{2}(1 + 100)\)</p><p>\(= 5050\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-7">
-              <h4>Naloga 7: Vsota geometrijskega zaporedja</h4>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Koliko členov da dano vsoto</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dana je vsota aritmetičnega zaporedja, iščeš število členov.</p><ul class="kljucne"><li>„koliko členov moramo sešteti“</li><li>„\(S_n = \dots\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Aritmetično zaporedje ima \(a_1 = 3\) in \(d = 4\). Koliko členov da vsoto 210?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši \(S_n = \frac{n}{2}\left(2a_1 + (n - 1)d\right)\).</p><div class="na-nalogi"><p>\(\frac{n}{2}(6 + 4(n - 1)) = 210\)</p></div></li>
+              <li><p class="korak">Uredi v kvadratno enačbo.</p><div class="na-nalogi"><p>\(n(2n + 1) = 210\)</p><p>\(2n^2 + n - 210 = 0\)</p></div></li>
+              <li><p class="korak">Reši in vzemi naravno rešitev.</p><div class="na-nalogi"><p>\(n = \frac{-1 \pm 41}{4}\): \(n = 10\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Aritmetično zaporedje ima \(a_1 = 5\) in \(d = 2\). Koliko členov da vsoto 140?</p><div class="na-nalogi"><p>\(\frac{n}{2}(10 + 2(n - 1)) = 140\)</p><p>\(n(n + 4) = 140\), \(n^2 + 4n - 140 = 0\)</p><p>\(n = \frac{-4 + 24}{2} = 10\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Vsota geometrijskega zaporedja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> seštevamo števila s stalnim količnikom.</p><ul class="kljucne"><li>„vsota prvih n členov geometrijskega“</li><li>„najmanj koliko členov, da vsota preseže“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte vsoto \(3 + 6 + 12 + \ldots + 768\).</p></div>
@@ -329,9 +397,8 @@
               <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(S_9 = 3 \cdot 511 = 1533\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(81 + 27 + 9 + 3 + 1\)</p><div class="na-nalogi"><p>\(81 \cdot \frac{1 - \frac{1}{243}}{1 - \frac{1}{3}} = 121\).</p></div></li>
-              <li><p class="korak">Najmanj koliko členov \(2 + 4 + 8 + \ldots\) da vsoto nad 1000?</p><div class="na-nalogi"><p>\(2(2^n - 1) &gt; 1000\), \(2^n &gt; 501\), \(n = 9\).</p></div></li>
-              <li><p class="korak">Zrna na šahovnici: \(1 + 2 + \ldots + 2^{63}\).</p><div class="na-nalogi"><p>\(2^{64} - 1\).</p></div></li>
+              <li><p class="korak">Izračunajte vsoto \(81 + 27 + 9 + 3 + 1\).</p><div class="na-nalogi"><p>\(a_1 = 81\), \(q = \frac{1}{3}\), \(n = 5\)</p><p>\(S_5 = 81 \cdot \frac{1 - \left(\frac{1}{3}\right)^5}{1 - \frac{1}{3}}\)</p><p>\(= 81 \cdot \frac{242}{243} \cdot \frac{3}{2} = 121\)</p></div></li>
+              <li><p class="korak">Izračunajte vsoto \(1 + 2 + 4 + \ldots + 2^{63}\).</p><div class="na-nalogi"><p>\(a_1 = 1\), \(q = 2\)</p><p>\(2^{n - 1} = 2^{63}\): \(n = 64\)</p><p>\(S_{64} = \frac{2^{64} - 1}{2 - 1} = 2^{64} - 1\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -381,8 +448,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-8">
-              <h4>Naloga 8: Navadno in obrestno obrestovanje</h4>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Navadno in obrestno obrestovanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> glavnica, obrestna mera, čas.</p><ul class="kljucne"><li>„navadno obrestovanje“</li><li>„obrestno obrestovanje“</li><li>„v koliko letih se podvoji“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>5000 € vložimo za 4 leta po letni obrestni meri 3 %. Koliko imamo na koncu pri navadnem in koliko pri obrestnem obrestovanju z letno kapitalizacijo?</p></div>
@@ -393,12 +460,27 @@
               <li><p class="korak">Odgovori (in primerjaj).</p><div class="na-nalogi"><p>Obrestno obrestovanje da 27,54 € več.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">V koliko letih se glavnica podvoji pri 5 %?</p><div class="na-nalogi"><p>\(1{,}05^n = 2\), \(n = \frac{\ln 2}{\ln 1{,}05} \approx 14{,}2\): po 15 letih.</p></div></li>
-              <li><p class="korak">Pri kateri obrestni meri 2000 € v 5 letih naraste na 2500 €?</p><div class="na-nalogi"><p>\(r = \sqrt[5]{1{,}25} \approx 1{,}0456\): \(p \approx 4{,}56\) %.</p></div></li>
+              <li><p class="korak">10 000 € vložimo za 4 leta po letni obrestni meri 3,5 %. Koliko imamo na koncu pri navadnem in koliko pri obrestnem obrestovanju?</p><div class="na-nalogi"><p>\(G_0 = 10\,000\), \(n = 4\), \(r = 1{,}035\)</p><p>navadno: \(10\,000 \cdot (1 + 0{,}035 \cdot 4) = 11\,400\) €</p><p>obrestno: \(10\,000 \cdot 1{,}035^4 = 11\,475{,}23\) €</p><p>obrestno da 75,23 € več</p></div></li>
+              <li><p class="korak">2000 € vložimo za 8 let po letni obrestni meri 2 %. Koliko imamo na koncu pri navadnem in koliko pri obrestnem obrestovanju?</p><div class="na-nalogi"><p>\(G_0 = 2000\), \(n = 8\), \(r = 1{,}02\)</p><p>navadno: \(2000 \cdot 1{,}16 = 2320\) €</p><p>obrestno: \(2000 \cdot 1{,}02^8 = 2343{,}32\) €</p><p>obrestno da 23,32 € več</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-9">
-              <h4>Naloga 9: Relativna in konformna obrestna mera</h4>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Čas ali obrestna mera pri obrestnem obrestovanju</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Znana sta začetni in končni znesek, iščeš število let ali obrestno mero.</p><ul class="kljucne"><li>„v koliko letih“</li><li>„pri kateri obrestni meri“</li><li>„podvoji“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V koliko letih se glavnica podvoji pri letni obrestni meri 5 %?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši \(G_n = G_0 r^n\) in deli z \(G_0\).</p><div class="na-nalogi"><p>\(2G_0 = G_0 \cdot 1{,}05^n\), \(1{,}05^n = 2\)</p></div></li>
+              <li><p class="korak">Čas: logaritmiraj. Obrestna mera: koreni.</p><div class="na-nalogi"><p>\(n = \frac{\log 2}{\log 1{,}05} \approx 14{,}2\)</p></div></li>
+              <li><p class="korak">Zaokroži smiselno (pri letih navzgor).</p><div class="na-nalogi"><p>po 15 letih</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pri kateri letni obrestni meri 2000 € v 5 letih naraste na 2500 €?</p><div class="na-nalogi"><p>\(2000 r^5 = 2500\), \(r^5 = 1{,}25\)</p><p>\(r = \sqrt[5]{1{,}25} \approx 1{,}0456\)</p><p>\(p \approx 4{,}56\) %</p></div></li>
+              <li><p class="korak">V koliko letih se glavnica podvoji pri 4 %?</p><div class="na-nalogi"><p>\(1{,}04^n = 2\)</p><p>\(n = \frac{\log 2}{\log 1{,}04} \approx 17{,}7\)</p><p>po 18 letih</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-15">
+              <h4>Naloga 15: Relativna in konformna obrestna mera</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> obresti se pripisujejo pogosteje kot enkrat na leto.</p><ul class="kljucne"><li>„mesečna“, „četrtletna kapitalizacija“</li><li>„relativna“, „konformna obrestna mera“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>3000 € naložimo za 2 leti po letni obrestni meri 6 % z mesečno kapitalizacijo. Koliko imamo na koncu, če banka uporablja relativno, in koliko, če uporablja konformno obrestno mero?</p></div>
@@ -409,12 +491,12 @@
               <li><p class="korak">Odgovori.</p><div class="na-nalogi"><p>Relativna obrestna mera da 10,68 € več.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Mesečna konformna obrestna mera za letnih 12 %.</p><div class="na-nalogi"><p>\(\sqrt[12]{1{,}12} \approx 1{,}009489\): približno 0,949 %.</p></div></li>
-              <li><p class="korak">1000 € za 3 leta po 4 % s četrtletno relativno kapitalizacijo.</p><div class="na-nalogi"><p>\(1000 \cdot 1{,}01^{12} = 1126{,}83\) €.</p></div></li>
+              <li><p class="korak">3000 € naložimo za 3 leta po letni obrestni meri 4 % s četrtletno kapitalizacijo. Koliko imamo na koncu pri relativni in koliko pri konformni obrestni meri?</p><div class="na-nalogi"><p>\(m = 4\), skupaj \(12\) obdobij</p><p>relativna: \(r_r = 1{,}01\): \(3000 \cdot 1{,}01^{12} = 3380{,}48\) €</p><p>konformna: \(3000 \cdot 1{,}04^3 = 3374{,}59\) €</p><p>relativna da 5,89 € več</p></div></li>
+              <li><p class="korak">6000 € naložimo za 1 leto po letni obrestni meri 8 % z mesečno kapitalizacijo. Koliko imamo na koncu pri relativni in koliko pri konformni obrestni meri?</p><div class="na-nalogi"><p>\(m = 12\), skupaj 12 obdobij</p><p>relativna: \(r_r = 1 + \frac{0{,}08}{12}\): \(6000 \cdot r_r^{12} = 6498{,}00\) €</p><p>konformna: \(6000 \cdot 1{,}08 = 6480{,}00\) €</p><p>relativna da 18,00 € več</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-10">
-              <h4>Naloga 10: Načelo ekvivalence glavnic</h4>
+            <div class="tip-naloge" id="tip-16">
+              <h4>Naloga 16: Načelo ekvivalence glavnic</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> zneski iz različnih trenutkov, ki jih je treba primerjati ali zamenjati z enim zneskom.</p><ul class="kljucne"><li>„ekvivalentni znesek“</li><li>„koliko je to vredno danes“</li><li>„stanje na računu po vplačilih“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dolg bi morali poravnati z 2000 € čez eno leto in s 3000 € čez tri leta. Koliko bi plačali danes v enem znesku, če je letna obrestna mera 4 %?</p></div>
@@ -425,8 +507,23 @@
               <li><p class="korak">Odgovori.</p><div class="na-nalogi"><p>Danes bi plačali 4590,07 €.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Na začetku vsakega od treh let vplačamo 500 € po 3 %. Stanje na koncu 3. leta?</p><div class="na-nalogi"><p>\(500(1{,}03^3 + 1{,}03^2 + 1{,}03) = 500 \cdot 1{,}03 \cdot \frac{1{,}03^3 - 1}{0{,}03} = 1591{,}81\) €.</p></div></li>
-              <li><p class="korak">Kaj je danes vredno 1000 € čez 2 leti in 1000 € čez 3 leta pri 5 %?</p><div class="na-nalogi"><p>\(907{,}03 + 863{,}84 = 1770{,}87\) €.</p></div></li>
+              <li><p class="korak">Dolg bi morali poravnati z 800 € čez dve leti in s 1200 € čez štiri leta. Koliko bi plačali danes, če je letna obrestna mera 5 %?</p><div class="na-nalogi"><p>primerjalni trenutek: danes</p><p>\(\frac{800}{1{,}05^2} = 725{,}62\), \(\frac{1200}{1{,}05^4} = 987{,}24\)</p><p>\(725{,}62 + 987{,}24 \approx 1712{,}87\)</p><p>danes 1712,87 €</p></div></li>
+              <li><p class="korak">Dolg bi morali poravnati s 1500 € čez eno leto in s 1500 € čez dve leti. Koliko bi plačali danes pri 3 %?</p><div class="na-nalogi"><p>primerjalni trenutek: danes</p><p>\(\frac{1500}{1{,}03} = 1456{,}31\), \(\frac{1500}{1{,}03^2} = 1413{,}89\)</p><p>\(1456{,}31 + 1413{,}89 = 2870{,}20\)</p><p>danes 2870,20 €</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-17">
+              <h4>Naloga 17: Vsota rednih vlog (obročno varčevanje)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Enak znesek vlagamo vsako leto (mesec), iščeš stanje na koncu.</p><ul class="kljucne"><li>„vsako leto vplačamo“</li><li>„na začetku vsakega leta“</li><li>„stanje na koncu“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na začetku vsakega od treh let vplačamo 500 € po 3 %. Koliko imamo na koncu 3. leta?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vsak obrok obrestuj do konca: prvi \(n\) let, zadnji (vplačan na začetku) eno leto.</p><div class="na-nalogi"><p>\(500 \cdot 1{,}03^3 + 500 \cdot 1{,}03^2 + 500 \cdot 1{,}03\)</p></div></li>
+              <li><p class="korak">Vsota je geometrijska vrsta.</p><div class="na-nalogi"><p>\(500 \cdot 1{,}03 \cdot \frac{1{,}03^3 - 1}{0{,}03}\)</p></div></li>
+              <li><p class="korak">Izračunaj.</p><div class="na-nalogi"><p>\(1591{,}81\) €</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Na začetku vsakega od petih let vplačamo 200 € po 4 %. Koliko imamo na koncu 5. leta?</p><div class="na-nalogi"><p>\(200(1{,}04^5 + \ldots + 1{,}04)\)</p><p>\(200 \cdot 1{,}04 \cdot \frac{1{,}04^5 - 1}{0{,}04}\)</p><p>\(1126{,}60\) €</p></div></li>
+              <li><p class="korak">Na začetku vsakega meseca leto dni vplačamo 100 € po mesečni obrestni meri 0,5 %. Koliko imamo na koncu leta?</p><div class="na-nalogi"><p>\(100(1{,}005^{12} + \ldots + 1{,}005)\)</p><p>\(100 \cdot 1{,}005 \cdot \frac{1{,}005^{12} - 1}{0{,}005}\)</p><p>\(1239{,}72\) €</p></div></li>
               </ol>
             </div>
           </div>

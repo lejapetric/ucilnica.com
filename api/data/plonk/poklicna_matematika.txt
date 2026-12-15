@@ -121,6 +121,10 @@ trapez :: en par vzporednih stranic :: srednjica \(m = \frac{a + c}{2}\)
 
 === zaporedja_pm
 + matematika:zaporedja_vrste#1,2,3,6
+
+## Graf zaporedja
+@ zaporedje_ag :: \(a_n = 1{,}5 + 1{,}1(n - 1)\), \(d = 1{,}1\); \(g_n = \frac14 \cdot 2^{\,n - 1}\), \(q = 2\)
+- Graf zaporedja so samo točke \((n, a_n)\), ne črta.
 ! V \(a_n\) je \(n - 1\), ne \(n\).
 
 === odvod_pm
