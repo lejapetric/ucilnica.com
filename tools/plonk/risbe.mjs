@@ -4082,5 +4082,19 @@ risbe.okvirna_pripoved = () => {
   return c.svg("Okvirna pripoved v Tisoč in eni noči");
 };
 
+risbe.premi_govor = () => {
+  const c = platno("pr-pg", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24;
+  const vr = [[4.9, "1 spremni stavek spredaj", "Mama je rekla: »Pridi domov.«"], [3.5, "2 spremni stavek zadaj", "»Pridi domov,« je rekla mama."], [2.1, "3 spremni stavek vmes", "»Pridi,« je rekla mama, »večerja je gotova.«"]];
+  vr.forEach(([y, a, b], i) => {
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y + 0.55)}" width="${19.4 * U}" height="${1.1 * U}" rx="5" fill="${["#E0E7FF", "#FEF3C7", "#DCFCE7"][i]}" stroke="#5B6178"/>`);
+    c.napis([0.7, y], a, "s-txt-b", 0, 5, "start");
+    c.napis([19.3, y], b, ["s-txt-k1", "s-txt-k4", "s-txt-k3"][i], 0, 5, "end");
+  });
+  c.napis([10, 0.8], "?, ! ostaneta v narekovaju: »Kje si?« je vprašala.", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.15], "piko za govorom spremeni v vejico, spremni stavek z malo", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Zapis premega govora");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
