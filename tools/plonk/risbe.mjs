@@ -3569,5 +3569,21 @@ risbe.vero_falso = () => {
   return c.svg("Vero ali falso");
 };
 
+risbe.plurale_it = () => {
+  const c = platno("pr-plit", { x0: 0, x1: 20, y0: 0, y1: 6.2, u: 24, osi: false });
+  const U = 24;
+  const r = [["-o", "-i", "il libro → i libri", "#E0E7FF"], ["-a (ž.)", "-e", "la casa → le case", "#FEE2E2"], ["-a (m.)", "-i", "il problema → i problemi", "#FEF3C7"], ["-e", "-i", "il fiore → i fiori", "#DCFCE7"], ["-ca, -ga", "-che, -ghe", "l'amica → le amiche", "#F1F5F9"], ["tujka, -à", "enako", "il bar → i bar, la città → le città", "#F1F5F9"]];
+  r.forEach(([a, b, d, f], i) => {
+    const y = 6.0 - i * 0.98;
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${3.4 * U}" height="${0.82 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([2.0, y - 0.41], a, "s-txt-b", 0, 5, "middle");
+    c.d(`<line class="s-pom" x1="${c.X(3.8)}" y1="${c.Y(y - 0.41)}" x2="${c.X(5.0)}" y2="${c.Y(y - 0.41)}" marker-end="url(#pr-plit-p)"/>`);
+    c.d(`<rect x="${c.X(5.1)}" y="${c.Y(y)}" width="${3.3 * U}" height="${0.82 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([6.75, y - 0.41], b, "s-txt-k2", 0, 5, "middle");
+    c.napis([8.9, y - 0.41], d, "s-txt-k1", 0, 5, "start");
+  });
+  return c.svg("Množina samostalnikov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
