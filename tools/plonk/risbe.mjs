@@ -3899,5 +3899,24 @@ risbe.zgradba_eseja_slo = () => {
   return c.svg("Zgradba šolskega eseja");
 };
 
+risbe.albatros = () => {
+  const c = platno("pr-alb", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, a, b, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.9)}" width="${w * U}" height="${1.8 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y + 0.3], a, "s-txt-b", 0, 5, "middle"); c.napis([x, y - 0.4], b, k, 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-alb-p)"/>`);
+  box(4.6, 5.0, 8.4, "#E0E7FF", "albatros v zraku", "vladar neba, svoboden", "s-txt-k1");
+  box(4.6, 2.2, 8.4, "#FEE2E2", "albatros na krovu", "neroden, mornarji ga mučijo", "s-txt-k2");
+  pus([4.6, 4.1], [4.6, 3.1]);
+  box(15.4, 5.0, 8.4, "#DCFCE7", "pesnik v svetu duha", "vzvišen, ustvarja", "s-txt-k3");
+  box(15.4, 2.2, 8.4, "#FEF3C7", "pesnik med ljudmi", "nerazumljen, zasmehovan", "s-txt-k4");
+  pus([15.4, 4.1], [15.4, 3.1]);
+  c.napis([10, 5.0], "=", "s-txt-b", 0, 5, "middle"); c.napis([10, 2.2], "=", "s-txt-b", 0, 5, "middle");
+  c.napis([10, 0.4], "simbol: stvar nakaže, ne opiše (Baudelaire, Rože zla)", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Simbol v Baudelairovem Albatrosu");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
