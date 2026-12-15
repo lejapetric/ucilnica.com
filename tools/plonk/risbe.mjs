@@ -410,5 +410,21 @@ risbe.kombinatorika_pascal = () => {
   return c.svg("Pascalov trikotnik: vsako število je vsota dveh nad njim, npr. 4 + 6 = 10");
 };
 
+risbe.mnozice_venn = () => {
+  const c = platno("pr-mv", { x0: -4.6, x1: 4.6, y0: -2.8, y1: 2.8, u: 26, osi: false });
+  c.crta([-4.2, -2.4], [4.2, -2.4], "s-k4"); c.crta([4.2, -2.4], [4.2, 2.4], "s-k4");
+  c.crta([4.2, 2.4], [-4.2, 2.4], "s-k4"); c.crta([-4.2, 2.4], [-4.2, -2.4], "s-k4");
+  c.krivulja(0, 2 * Math.PI, (t) => [-1 + 1.9 * Math.cos(t), 1.9 * Math.sin(t)], "s-k1");
+  c.krivulja(0, 2 * Math.PI, (t) => [1 + 1.9 * Math.cos(t), 1.9 * Math.sin(t)], "s-k2");
+  c.napis([-2.9, 1.7], "A", "s-txt-k1", 0, 0, "middle");
+  c.napis([2.9, 1.7], "B", "s-txt-k2", 0, 0, "middle");
+  c.napis([-3.9, 2.0], "U", "s-txt-b", 0, 4, "start");
+  c.napis([-1.9, 0], "A∖B", "s-txt-k1", 0, 4, "middle");
+  c.napis([0, 0], "A∩B", "s-txt-b", 0, 4, "middle");
+  c.napis([1.9, 0], "B∖A", "s-txt-k2", 0, 4, "middle");
+  c.napis([3.4, -1.9], "(A∪B)ᶜ", "s-txt-b", 0, 4, "middle");
+  return c.svg("Vennov diagram dveh množic: štiri območja A∖B, A∩B, B∖A in (A∪B)ᶜ");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

@@ -27,7 +27,7 @@
           <p>Osnovni pojmi, simbolni zapisi, Vennov diagram, računske operacije z množicami in njihove lastnosti, potenčna množica, kartezični produkt in moč množice. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>9</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>12</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>14</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>60 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -138,14 +138,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = \{1, 2, \{3\}\}\). Ali drži:</p><p class="izjave-seznam">(a) \(3 \in A\)<br>(b) \(\{3\} \in A\)<br>(c) \(\{1, 2\} \subseteq A\)<br>(d) \(\{3\} \subseteq A\)</p></div>
               <ol class="postopek">
-              <li><p class="korak">Prepiši vse elemente množice in jih preštej. Posebej pazi na elemente, ki so sami množice.</p><div class="na-nalogi"><p>\(A\) ima tri elemente: \(1\), \(2\) in \(\{3\}\). Število \(3\) samo po sebi ni element \(A\).</p></div></li>
-              <li><p class="korak">Pri vsakem zapisu ugotovi, kaj je na levi: element (uporabimo \(\in\)) ali množica, katere elemente primerjamo (uporabimo \(\subseteq\)).</p><div class="na-nalogi"><p>(a) in (b) sprašujeta po elementu, (c) in (d) po podmnožici.</p></div></li>
-              <li><p class="korak">Za \(x \in A\): ali je \(x\) natanko eden od naštetih elementov? Za \(X \subseteq A\): ali je <strong>vsak</strong> element \(X\) med elementi \(A\)?</p><div class="na-nalogi"><p>(a) Ne, \(3\) ni med naštetimi.<br>(b) Da, \(\{3\}\) je tretji element.<br>(c) Da, \(1 \in A\) in \(2 \in A\).<br>(d) Ne, za to bi moralo veljati \(3 \in A\).</p></div></li>
+              <li><p class="korak">Prepiši vse elemente množice in jih preštej; pazi na elemente, ki so sami množice.</p><div class="na-nalogi"><p>\(A\) ima tri elemente: \(1\), \(2\), \(\{3\}\)</p><p>število \(3\) ni element \(A\)</p></div></li>
+              <li><p class="korak">Pri vsakem zapisu ugotovi, kaj je na levi: element (\(\in\)) ali množica (\(\subseteq\)).</p><div class="na-nalogi"><p>(a), (b): element; (c), (d): podmnožica</p></div></li>
+              <li><p class="korak">\(x \in A\): je \(x\) eden od naštetih? \(X \subseteq A\): je vsak element \(X\) v \(A\)?</p><div class="na-nalogi"><p>(a) ne, \(3\) ni med naštetimi</p><p>(b) da, \(\{3\}\) je tretji element</p><p>(c) da, \(1 \in A\) in \(2 \in A\)</p><p>(d) ne, za to bi moralo veljati \(3 \in A\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(B = \{a, b, c\}\). Vstavite \(\in\) ali \(\subseteq\): \(a \;\square\; B\), \(\{a\} \;\square\; B\), \(\emptyset \;\square\; B\).</p><div class="na-nalogi"><p>\(a \in B\), \(\{a\} \subseteq B\), \(\emptyset \subseteq B\) (prazna množica je podmnožica vsake množice).</p></div></li>
-              <li><p class="korak">\(C = \{\emptyset, 1\}\). Ali drži \(\emptyset \in C\) in \(\emptyset \subseteq C\)?</p><div class="na-nalogi"><p>Oboje drži: \(\emptyset\) je naštet kot element, hkrati pa je podmnožica vsake množice.</p></div></li>
-              <li><p class="korak">Ali drži \(\{1, 2\} \subseteq \{1, \{2\}\}\)?</p><div class="na-nalogi"><p>Ne. \(2\) ni element desne množice, element je \(\{2\}\).</p></div></li>
+              <li><p class="korak">\(B = \{a, b, c\}\). Vstavite \(\in\) ali \(\subseteq\): \(a \;\square\; B\), \(\{a\} \;\square\; B\), \(\emptyset \;\square\; B\).</p><div class="na-nalogi"><p>\(a\) je element: \(a \in B\)</p><p>\(\{a\}\) je množica z elementom iz \(B\): \(\{a\} \subseteq B\)</p><p>\(\emptyset\) je podmnožica vsake množice: \(\emptyset \subseteq B\)</p></div></li>
+              <li><p class="korak">\(C = \{\emptyset, 1\}\). Ali drži \(\emptyset \in C\) in \(\emptyset \subseteq C\)?</p><div class="na-nalogi"><p>elementa \(C\): \(\emptyset\) in \(1\)</p><p>\(\emptyset \in C\): da, je naštet</p><p>\(\emptyset \subseteq C\): da, vedno</p></div></li>
+              <li><p class="korak">Ali drži \(\{1, 2\} \subseteq \{1, \{2\}\}\)?</p><div class="na-nalogi"><p>elementa desne: \(1\) in \(\{2\}\)</p><p>\(2\) ni element desne množice</p><p>ne drži</p></div></li>
               </ol>
             </div>
           </div>
@@ -189,15 +189,15 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite z naštevanjem \(A = \{x;\ x \in \mathbb{Z} \land x^2 &lt; 10\}\) in z opisom \(B = \{3, 6, 9, 12, 15\}\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Opis v naštevanje: razberi, iz katere množice so elementi (\(\mathbb{N}\), \(\mathbb{Z}\), \(\mathbb{R}\)).</p><div class="na-nalogi"><p>\(x\) je celo število, torej so možni tudi negativni in \(0\).</p></div></li>
-              <li><p class="korak">Pogoje preveri po vrsti za vsa kandidatna števila in zapiši tista, ki ustrezajo vsem pogojem hkrati. Pazi na meje (\(&lt;\) ali \(\le\)).</p><div class="na-nalogi"><p>\(3^2 = 9 &lt; 10\), \(4^2 = 16 &gt; 10\). Ustrezajo \(-3, \dots, 3\): \(A = \{-3, -2, -1, 0, 1, 2, 3\}\).</p></div></li>
-              <li><p class="korak">Naštevanje v opis: poišči skupno lastnost (sodi? kvadrati? večkratniki?) in jo zapiši kot pogoj.</p><div class="na-nalogi"><p>Vsi elementi \(B\) so večkratniki števila 3, od \(3 \cdot 1\) do \(3 \cdot 5\).</p></div></li>
-              <li><p class="korak">Preveri, da pogoj ne dopušča še kakšnega elementa.</p><div class="na-nalogi"><p>\(B = \{3k;\ k \in \mathbb{N} \land k \le 5\}\). Brez pogoja \(k \le 5\) bi dobili tudi \(18, 21, \dots\)</p></div></li>
+              <li><p class="korak">Opis v naštevanje: razberi, iz katere množice so elementi.</p><div class="na-nalogi"><p>\(x \in \mathbb{Z}\): tudi negativna števila in 0</p></div></li>
+              <li><p class="korak">Pogoje preveri za kandidate in zapiši tiste, ki ustrezajo.</p><div class="na-nalogi"><p>\(3^2 = 9 \lt 10\), \(4^2 = 16 \gt 10\)</p><p>\(A = \{-3, -2, -1, 0, 1, 2, 3\}\)</p></div></li>
+              <li><p class="korak">Naštevanje v opis: poišči skupno lastnost.</p><div class="na-nalogi"><p>večkratniki 3, od \(3 \cdot 1\) do \(3 \cdot 5\)</p></div></li>
+              <li><p class="korak">Preveri, da pogoj ne dopušča še kakšnega elementa.</p><div class="na-nalogi"><p>\(B = \{3k;\ k \in \mathbb{N} \land k \le 5\}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Zapišite z naštevanjem \(C = \{x;\ x \in \mathbb{N} \land x \mid 12\}\).</p><div class="na-nalogi"><p>Delitelji števila 12: \(C = \{1, 2, 3, 4, 6, 12\}\).</p></div></li>
-              <li><p class="korak">Zapišite z opisom \(D = \{1, 4, 9, 16, 25\}\).</p><div class="na-nalogi"><p>\(D = \{n^2;\ n \in \mathbb{N} \land n \le 5\}\).</p></div></li>
-              <li><p class="korak">Zapišite z naštevanjem \(E = \{x;\ x \in \mathbb{N} \land 2x - 1 &lt; 9\}\).</p><div class="na-nalogi"><p>\(2x &lt; 10\), \(x &lt; 5\): \(E = \{1, 2, 3, 4\}\).</p></div></li>
+              <li><p class="korak">Zapišite z naštevanjem \(C = \{x;\ x \in \mathbb{N} \land x \mid 12\}\).</p><div class="na-nalogi"><p>\(x\) so naravni delitelji 12</p><p>\(C = \{1, 2, 3, 4, 6, 12\}\)</p></div></li>
+              <li><p class="korak">Zapišite z naštevanjem \(E = \{x;\ x \in \mathbb{N} \land 2x - 1 \lt 9\}\).</p><div class="na-nalogi"><p>\(2x \lt 10\), \(x \lt 5\)</p><p>\(E = \{1, 2, 3, 4\}\)</p></div></li>
+              <li><p class="korak">Zapišite z opisom \(D = \{1, 4, 9, 16, 25\}\).</p><div class="na-nalogi"><p>kvadrati naravnih števil do \(5^2\)</p><p>\(D = \{n^2;\ n \in \mathbb{N} \land n \le 5\}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -259,16 +259,16 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(U = \{1, 2, \dots, 10\}\), \(A\) so soda števila iz \(U\), \(B\) so večkratniki števila 3 iz \(U\). Elemente vpišite v Vennov diagram.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Vse množice zapiši z naštevanjem.</p><div class="na-nalogi"><p>\(U = \{1, \dots, 10\}\), \(A = \{2, 4, 6, 8, 10\}\), \(B = \{3, 6, 9\}\).</p></div></li>
-              <li><p class="korak">Poišči presek vseh množic in ga vpiši v sredino.</p><div class="na-nalogi"><p>\(A \cap B = \{6\}\). Število 6 gre v skupni del krogov.</p></div></li>
-              <li><p class="korak">Poišči elemente, ki so v natanko eni množici.</p><div class="na-nalogi"><p>Samo v \(A\): \(2, 4, 8, 10\). Samo v \(B\): \(3, 9\).</p></div></li>
-              <li><p class="korak">Preostale elemente \(U\) vpiši zunaj krogov. Preveri, da je vsak element vpisan natanko enkrat.</p><div class="na-nalogi"><p>Zunaj: \(1, 5, 7\). Skupaj \(1 + 4 + 2 + 3 = 10\) elementov, kolikor jih ima \(U\).</p></div></li>
+              <li><p class="korak">Vse množice zapiši z naštevanjem.</p><div class="na-nalogi"><p>\(A = \{2, 4, 6, 8, 10\}\), \(B = \{3, 6, 9\}\)</p></div></li>
+              <li><p class="korak">Poišči presek in ga vpiši v sredino.</p><div class="na-nalogi"><p>\(A \cap B = \{6\}\)</p></div></li>
+              <li><p class="korak">Poišči elemente, ki so v natanko eni množici.</p><div class="na-nalogi"><p>samo \(A\): \(2, 4, 8, 10\)</p><p>samo \(B\): \(3, 9\)</p></div></li>
+              <li><p class="korak">Preostale elemente \(U\) vpiši zunaj krogov in preštej.</p><div class="na-nalogi"><p>zunaj: \(1, 5, 7\)</p><p>\(1 + 4 + 2 + 3 = 10\) elementov</p></div></li>
               </ol>
               <div class="pazi"><strong>Pri branju diagrama:</strong> množica \(A\) so <strong>vsi</strong> elementi znotraj kroga \(A\), tudi tisti v presekih.</div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(U = \{1, \dots, 8\}\), \(A = \{1, 2, 3, 4\}\), \(B = \{3, 4, 5\}\). Kaj vpišemo v posamezna območja?</p><div class="na-nalogi"><p>Sredina: \(3, 4\). Samo \(A\): \(1, 2\). Samo \(B\): \(5\). Zunaj: \(6, 7, 8\).</p></div></li>
-              <li><p class="korak">V diagramu so v samo \(A\) števila \(1, 7\), v preseku \(3\), v samo \(B\) število \(5\), zunaj \(2, 4\). Zapišite \(A\), \(B\) in \(U\).</p><div class="na-nalogi"><p>\(A = \{1, 3, 7\}\), \(B = \{3, 5\}\), \(U = \{1, 2, 3, 4, 5, 7\}\).</p></div></li>
-              <li><p class="korak">\(U\) so števke \(0\)–\(9\), \(A\) praštevila, \(B\) liha števila. Kaj je v sredini?</p><div class="na-nalogi"><p>\(A = \{2, 3, 5, 7\}\), \(B = \{1, 3, 5, 7, 9\}\). Sredina: \(3, 5, 7\).</p></div></li>
+              <li><p class="korak">\(U = \{1, \dots, 8\}\), \(A = \{1, 2, 3, 4\}\), \(B = \{3, 4, 5\}\). Elemente vpišite v Vennov diagram.</p><div class="na-nalogi"><p>sredina: \(3, 4\)</p><p>samo \(A\): \(1, 2\); samo \(B\): \(5\)</p><p>zunaj: \(6, 7, 8\)</p></div></li>
+              <li><p class="korak">\(U\) so števke \(0\)–\(9\), \(A\) praštevila, \(B\) liha števila. Elemente vpišite v Vennov diagram.</p><div class="na-nalogi"><p>\(A = \{2, 3, 5, 7\}\), \(B = \{1, 3, 5, 7, 9\}\)</p><p>sredina: \(3, 5, 7\); samo \(A\): \(2\); samo \(B\): \(1, 9\)</p><p>zunaj: \(0, 4, 6, 8\)</p></div></li>
+              <li><p class="korak">V diagramu so v samo \(A\) števila \(1, 7\), v preseku \(3\), v samo \(B\) število \(5\), zunaj \(2, 4\). Zapišite \(A\), \(B\) in \(U\).</p><div class="na-nalogi"><p>\(A\) = samo \(A\) + presek: \(\{1, 3, 7\}\)</p><p>\(B\) = samo \(B\) + presek: \(\{3, 5\}\)</p><p>\(U = \{1, 2, 3, 4, 5, 7\}\)</p></div></li>
               </ol>
             </div>
 
@@ -278,16 +278,16 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V Vennovem diagramu množic \(A\) in \(B\) sta osenčeni območji „samo v \(A\)“ in „samo v \(B\)“. Zapišite izraz za osenčeni del.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Oštevilči območja diagrama (pri dveh množicah 1–4, pri treh 1–8).</p><div class="na-nalogi"><p>1: samo \(A\), 2: \(A \cap B\), 3: samo \(B\), 4: zunaj. Osenčeni sta 1 in 3.</p></div></li>
-              <li><p class="korak">Za vsako osenčeno območje zapiši, v katerih množicah je in v katerih ne, in to prevedi v izraz.</p><div class="na-nalogi"><p>Območje 1: „v \(A\) in ne v \(B\)“ \(= A \setminus B\). Območje 3: „v \(B\) in ne v \(A\)“ \(= B \setminus A\).</p></div></li>
-              <li><p class="korak">Več območij poveži z \(\cup\).</p><div class="na-nalogi"><p>\((A \setminus B) \cup (B \setminus A)\), kar lahko zapišemo tudi kot \((A \cup B) \setminus (A \cap B)\).</p></div></li>
-              <li><p class="korak">Preveri: izraz mora zajeti vsa osenčena in nobenega neosenčenega območja.</p><div class="na-nalogi"><p>Območje 2 je v obeh, zato ga razlika izloči; območje 4 ni v nobeni, zato ga ni. Izraz se ujema.</p></div></li>
+              <li><p class="korak">Oštevilči območja diagrama.</p><div class="na-nalogi"><p>1: samo \(A\), 2: \(A \cap B\), 3: samo \(B\), 4: zunaj</p><p>osenčeni 1 in 3</p></div></li>
+              <li><p class="korak">Za vsako osenčeno območje zapiši izraz.</p><div class="na-nalogi"><p>1: \(A \setminus B\)</p><p>3: \(B \setminus A\)</p></div></li>
+              <li><p class="korak">Več območij poveži z \(\cup\).</p><div class="na-nalogi"><p>\((A \setminus B) \cup (B \setminus A) = (A \cup B) \setminus (A \cap B)\)</p></div></li>
+              <li><p class="korak">Preveri: izraz zajame vsa osenčena in nobenega drugega območja.</p><div class="na-nalogi"><p>2 in 4 nista zajeta</p></div></li>
               </ol>
               <div class="pazi"><strong>Obratna smer (izraz v senčenje):</strong> računaj od notranjih oklepajev navzven. Vsak vmesni rezultat osenči na rahlo, končni rezultat izrazito.</div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Osenčeno je vse zunaj obeh krogov. Zapišite izraz.</p><div class="na-nalogi"><p>Ne v \(A\) in ne v \(B\): \(A^C \cap B^C = (A \cup B)^C\).</p></div></li>
-              <li><p class="korak">Osenčite \(A \cap B^C\).</p><div class="na-nalogi"><p>To je del kroga \(A\), ki ni v \(B\): območje „samo \(A\)“.</p></div></li>
-              <li><p class="korak">Pri treh množicah je osenčen samo skupni del \(A\) in \(B\), ki ni v \(C\). Zapišite izraz.</p><div class="na-nalogi"><p>\((A \cap B) \setminus C\).</p></div></li>
+              <li><p class="korak">Osenčeno je vse zunaj obeh krogov. Zapišite izraz.</p><div class="na-nalogi"><p>območje 4: ne v \(A\) in ne v \(B\)</p><p>\(A^C \cap B^C = (A \cup B)^C\)</p></div></li>
+              <li><p class="korak">Pri treh množicah je osenčen samo skupni del \(A\) in \(B\), ki ni v \(C\). Zapišite izraz.</p><div class="na-nalogi"><p>v \(A\), v \(B\), ne v \(C\)</p><p>\((A \cap B) \setminus C\)</p></div></li>
+              <li><p class="korak">Osenčite \(A \cap B^C\).</p><div class="na-nalogi"><p>v \(A\) in ne v \(B\)</p><p>območje 1: „samo \(A\)“</p></div></li>
               </ol>
             </div>
           </div>
@@ -402,15 +402,15 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(U = \{1, \dots, 8\}\), \(A = \{1, 2, 3, 4\}\), \(B = \{3, 4, 5, 6\}\). Izračunajte \((A \cup B)^C\) in \(A \cap B^C\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Vse množice (tudi \(U\)) zapiši z naštevanjem.</p><div class="na-nalogi"><p>Množice so že naštete.</p></div></li>
-              <li><p class="korak">Računaj od notranjih oklepajev navzven, vsak vmesni rezultat zapiši.</p><div class="na-nalogi"><p>\(A \cup B = \{1, 2, 3, 4, 5, 6\}\).</p></div></li>
-              <li><p class="korak">Pri komplementu vedno izhajaj iz \(U\).</p><div class="na-nalogi"><p>\((A \cup B)^C = U \setminus \{1, \dots, 6\} = \{7, 8\}\). \(B^C = \{1, 2, 7, 8\}\).</p></div></li>
-              <li><p class="korak">Dokončaj izraz in rezultat preveri z Vennovim diagramom.</p><div class="na-nalogi"><p>\(A \cap B^C = \{1, 2\}\). To je ravno \(A \setminus B\), kar se ujema s sliko.</p></div></li>
+              <li><p class="korak">Vse množice zapiši z naštevanjem.</p><div class="na-nalogi"><p>\(U = \{1, \dots, 8\}\), \(A = \{1, 2, 3, 4\}\), \(B = \{3, 4, 5, 6\}\)</p></div></li>
+              <li><p class="korak">Računaj od notranjih oklepajev navzven.</p><div class="na-nalogi"><p>\(A \cup B = \{1, 2, 3, 4, 5, 6\}\)</p></div></li>
+              <li><p class="korak">Pri komplementu izhajaj iz \(U\).</p><div class="na-nalogi"><p>\((A \cup B)^C = \{7, 8\}\)</p><p>\(B^C = \{1, 2, 7, 8\}\)</p></div></li>
+              <li><p class="korak">Dokončaj izraz.</p><div class="na-nalogi"><p>\(A \cap B^C = \{1, 2\}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(A = \{a, b, c\}\), \(B = \{b, d\}\). Izračunajte \(A \cup B\), \(A \cap B\), \(B \setminus A\).</p><div class="na-nalogi"><p>\(\{a, b, c, d\}\), \(\{b\}\), \(\{d\}\).</p></div></li>
-              <li><p class="korak">\(U = \{1, \dots, 6\}\), \(A = \{2, 4, 6\}\). Določite \(A^C\) in \(A \cap A^C\).</p><div class="na-nalogi"><p>\(A^C = \{1, 3, 5\}\), \(A \cap A^C = \emptyset\).</p></div></li>
-              <li><p class="korak">\(U = \{1, \dots, 10\}\), \(A\) praštevila, \(B\) liha števila. Določite \(A \setminus B\) in \((A \cap B)^C\).</p><div class="na-nalogi"><p>\(A = \{2, 3, 5, 7\}\), \(B = \{1, 3, 5, 7, 9\}\). \(A \setminus B = \{2\}\). \(A \cap B = \{3, 5, 7\}\), komplement \(\{1, 2, 4, 6, 8, 9, 10\}\).</p></div></li>
+              <li><p class="korak">\(A = \{a, b, c\}\), \(B = \{b, d\}\). Izračunajte \(A \cup B\), \(A \cap B\) in \(B \setminus A\).</p><div class="na-nalogi"><p>\(A \cup B = \{a, b, c, d\}\)</p><p>\(A \cap B = \{b\}\)</p><p>\(B \setminus A = \{d\}\)</p></div></li>
+              <li><p class="korak">\(U = \{1, \dots, 6\}\), \(A = \{2, 4, 6\}\). Določite \(A^C\) in \(A \cap A^C\).</p><div class="na-nalogi"><p>\(A^C = \{1, 3, 5\}\)</p><p>\(A \cap A^C = \emptyset\)</p></div></li>
+              <li><p class="korak">\(U = \{1, \dots, 10\}\), \(A\) praštevila, \(B\) liha števila. Določite \(A \setminus B\) in \((A \cap B)^C\).</p><div class="na-nalogi"><p>\(A = \{2, 3, 5, 7\}\), \(B = \{1, 3, 5, 7, 9\}\)</p><p>\(A \setminus B = \{2\}\)</p><p>\(A \cap B = \{3, 5, 7\}\), \((A \cap B)^C = \{1, 2, 4, 6, 8, 9, 10\}\)</p></div></li>
               </ol>
             </div>
 
@@ -420,15 +420,15 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = \{x \in \mathbb{R};\ x &gt; -1\}\), \(B = (-\infty, 2]\). Določite \(A \cap B\) in \(A^C\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Če je množica podana z neenačbo, jo reši in zapiši kot interval.</p><div class="na-nalogi"><p>\(x &gt; -1\) je \(A = (-1, \infty)\).</p></div></li>
-              <li><p class="korak">Nariši številsko premico, nad njo vsak interval v svoji vrstici. Polni krožec pomeni \([\,]\), prazen krožec \((\,)\).</p><div class="na-nalogi"><p>\(A\): prazen krožec v \(-1\), črta v desno. \(B\): črta od leve do polnega krožca v \(2\).</p></div></li>
-              <li><p class="korak">Unija je vse, kar je pokrito vsaj enkrat. Presek je del, kjer se črti prekrivata. Razlika je del prve črte, ki ga druga ne pokriva.</p><div class="na-nalogi"><p>Črti se prekrivata med \(-1\) in \(2\): \(A \cap B = (-1, 2]\).</p></div></li>
-              <li><p class="korak">Krajišča preveri posebej. Pri komplementu in razliki se „zaprtost“ krajišča obrne. \(\infty\) ima vedno okrogel oklepaj.</p><div class="na-nalogi"><p>\(-1 \notin A\), zato \(-1 \in A^C\): \(A^C = (-\infty, -1]\).</p></div></li>
+              <li><p class="korak">Množico, podano z neenačbo, zapiši kot interval.</p><div class="na-nalogi"><p>\(A = (-1, \infty)\)</p></div></li>
+              <li><p class="korak">Nariši številsko premico, vsak interval v svoji vrstici.</p><div class="na-nalogi"><p>\(A\): prazen krožec v \(-1\), črta desno</p><p>\(B\): črta do polnega krožca v \(2\)</p></div></li>
+              <li><p class="korak">Presek je del, kjer se črti prekrivata.</p><div class="na-nalogi"><p>\(A \cap B = (-1, 2]\)</p></div></li>
+              <li><p class="korak">Krajišča preveri posebej; pri komplementu se zaprtost obrne.</p><div class="na-nalogi"><p>\(-1 \notin A\), zato \(-1 \in A^C\)</p><p>\(A^C = (-\infty, -1]\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(A = [0, 5)\), \(B = (3, 8]\). Določite \(A \cup B\) in \(A \setminus B\).</p><div class="na-nalogi"><p>\(A \cup B = [0, 8]\). \(A \setminus B = [0, 3]\) (\(3 \notin B\), zato ostane v razliki).</p></div></li>
-              <li><p class="korak">\(A = (-\infty, 1)\), \(B = [1, 4)\). Določite \(A \cap B\).</p><div class="na-nalogi"><p>Ne prekrivata se (\(1 \notin A\)): \(A \cap B = \emptyset\).</p></div></li>
-              <li><p class="korak">\(A = \{x \in \mathbb{R};\ 2x - 4 \le 0\}\). Zapišite \(A\) in \(A^C\) z intervalom.</p><div class="na-nalogi"><p>\(x \le 2\): \(A = (-\infty, 2]\), \(A^C = (2, \infty)\).</p></div></li>
+              <li><p class="korak">\(A = [0, 5)\), \(B = (3, 8]\). Določite \(A \cup B\) in \(A \setminus B\).</p><div class="na-nalogi"><p>\(A \cup B = [0, 8]\)</p><p>\(3 \notin B\): ostane v razliki</p><p>\(A \setminus B = [0, 3]\)</p></div></li>
+              <li><p class="korak">\(A = (-\infty, 1)\), \(B = [1, 4)\). Določite \(A \cap B\) in \(A \cup B\).</p><div class="na-nalogi"><p>\(1 \notin A\): intervala se ne prekrivata</p><p>\(A \cap B = \emptyset\)</p><p>\(A \cup B = (-\infty, 4)\)</p></div></li>
+              <li><p class="korak">\(A = \{x \in \mathbb{R};\ 2x - 4 \le 0\}\). Zapišite \(A\) in \(A^C\) z intervalom.</p><div class="na-nalogi"><p>\(2x \le 4\), \(x \le 2\)</p><p>\(A = (-\infty, 2]\)</p><p>\(A^C = (2, \infty)\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -474,15 +474,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite izraz \((A \cup B) \cap (A \cup B^C)\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Razlike zapiši s presekom in komplementom: \(A \setminus B = A \cap B^C\).</p><div class="na-nalogi"><p>Razlik ni, ta korak odpade.</p></div></li>
-              <li><p class="korak">Komplemente oklepajev odpravi z De Morganom.</p><div class="na-nalogi"><p>Komplementov oklepajev ni.</p></div></li>
-              <li><p class="korak">Uporabi distributivnost, nato \(A \cap A^C = \emptyset\), \(A \cup A^C = U\) in absorpcijo.</p><div class="na-nalogi"><p>V obeh oklepajih je \(A \cup \dots\), zato ga izpostavimo: \(A \cup (B \cap B^C) = A \cup \emptyset = A\).</p></div></li>
-              <li><p class="korak">Rezultat preveri z Vennovim diagramom.</p><div class="na-nalogi"><p>\(A \cup B\) in \(A \cup B^C\) se prekrivata natanko v krogu \(A\). Rezultat je \(A\).</p></div></li>
+              <li><p class="korak">Razlike zapiši s presekom in komplementom: \(A \setminus B = A \cap B^C\).</p><div class="na-nalogi"><p>razlik ni</p></div></li>
+              <li><p class="korak">Komplemente oklepajev odpravi z De Morganom.</p><div class="na-nalogi"><p>komplementov oklepajev ni</p></div></li>
+              <li><p class="korak">Uporabi distributivnost, \(A \cap A^C = \emptyset\), \(A \cup A^C = U\).</p><div class="na-nalogi"><p>\(A \cup (B \cap B^C)\)</p><p>\(= A \cup \emptyset = A\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Poenostavite \((A \setminus B) \cup (A \cap B)\).</p><div class="na-nalogi"><p>\((A \cap B^C) \cup (A \cap B) = A \cap (B^C \cup B) = A \cap U = A\).</p></div></li>
-              <li><p class="korak">Ali velja \((A \cup B)^C = A^C \cup B^C\)?</p><div class="na-nalogi"><p>Ne. Po De Morganu je \((A \cup B)^C = A^C \cap B^C\). Protiprimer: element samo v \(A\) je v desni strani, v levi pa ne.</p></div></li>
-              <li><p class="korak">Poenostavite \(A \cap (A^C \cup B)\).</p><div class="na-nalogi"><p>\((A \cap A^C) \cup (A \cap B) = \emptyset \cup (A \cap B) = A \cap B\).</p></div></li>
+              <li><p class="korak">Poenostavite \((A \setminus B) \cup (A \cap B)\).</p><div class="na-nalogi"><p>\((A \cap B^C) \cup (A \cap B)\)</p><p>\(= A \cap (B^C \cup B) = A \cap U\)</p><p>\(= A\)</p></div></li>
+              <li><p class="korak">Poenostavite \(A \cap (A^C \cup B)\).</p><div class="na-nalogi"><p>\((A \cap A^C) \cup (A \cap B)\)</p><p>\(= \emptyset \cup (A \cap B)\)</p><p>\(= A \cap B\)</p></div></li>
+              <li><p class="korak">Poenostavite \((A \cup B)^C \cup A\).</p><div class="na-nalogi"><p>De Morgan: \((A^C \cap B^C) \cup A\)</p><p>\(= (A^C \cup A) \cap (B^C \cup A) = U \cap (A \cup B^C)\)</p><p>\(= A \cup B^C\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -526,15 +525,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = \{0, \{1\}\}\). Zapišite potenčno množico \(\mathcal{P}(A)\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Preštej elemente \(n = m(A)\). Podmnožic bo \(2^n\).</p><div class="na-nalogi"><p>Elementa sta \(0\) in \(\{1\}\), torej \(n = 2\) in podmnožic je \(2^2 = 4\).</p></div></li>
-              <li><p class="korak">Naštej po velikosti: \(\emptyset\), vse enoelementne, vse dvoelementne, …, \(A\).</p><div class="na-nalogi"><p>\(\emptyset\); \(\{0\}\), \(\{\{1\}\}\); \(\{0, \{1\}\}\).</p></div></li>
-              <li><p class="korak">Preštej zapisane in primerjaj z \(2^n\).</p><div class="na-nalogi"><p>Zapisane so 4 podmnožice, kar se ujema.</p></div></li>
-              <li><p class="korak">Celoten rezultat zapiši v zavitih oklepajih.</p><div class="na-nalogi"><p>\(\mathcal{P}(A) = \{\emptyset, \{0\}, \{\{1\}\}, \{0, \{1\}\}\}\).</p></div></li>
+              <li><p class="korak">Preštej elemente; podmnožic bo \(2^n\).</p><div class="na-nalogi"><p>elementa \(0\) in \(\{1\}\): \(n = 2\)</p><p>\(2^2 = 4\) podmnožice</p></div></li>
+              <li><p class="korak">Naštej po velikosti.</p><div class="na-nalogi"><p>\(\emptyset\)</p><p>\(\{0\}\), \(\{\{1\}\}\)</p><p>\(\{0, \{1\}\}\)</p></div></li>
+              <li><p class="korak">Zapiši rezultat v zavitih oklepajih.</p><div class="na-nalogi"><p>\(\mathcal{P}(A) = \{\emptyset, \{0\}, \{\{1\}\}, \{0, \{1\}\}\}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Zapišite \(\mathcal{P}(\{a, b\})\).</p><div class="na-nalogi"><p>\(\{\emptyset, \{a\}, \{b\}, \{a, b\}\}\).</p></div></li>
-              <li><p class="korak">Zapišite \(\mathcal{P}(\{1, 2, 3\})\).</p><div class="na-nalogi"><p>\(\{\emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}\), skupaj \(2^3 = 8\).</p></div></li>
-              <li><p class="korak">Zapišite \(\mathcal{P}(\emptyset)\).</p><div class="na-nalogi"><p>\(\{\emptyset\}\). Ima en element, saj je \(2^0 = 1\).</p></div></li>
+              <li><p class="korak">Zapišite \(\mathcal{P}(\{a, b\})\).</p><div class="na-nalogi"><p>\(n = 2\): 4 podmnožice</p><p>\(\emptyset\); \(\{a\}\), \(\{b\}\); \(\{a, b\}\)</p><p>\(\{\emptyset, \{a\}, \{b\}, \{a, b\}\}\)</p></div></li>
+              <li><p class="korak">Zapišite \(\mathcal{P}(\{1, 2, 3\})\).</p><div class="na-nalogi"><p>\(n = 3\): 8 podmnožic</p><p>\(\emptyset\); \(\{1\}, \{2\}, \{3\}\); \(\{1, 2\}, \{1, 3\}, \{2, 3\}\); \(\{1, 2, 3\}\)</p></div></li>
+              <li><p class="korak">Zapišite \(\mathcal{P}(\emptyset)\).</p><div class="na-nalogi"><p>\(n = 0\): \(2^0 = 1\)</p><p>\(\{\emptyset\}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -635,15 +633,15 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = \{1, 2\}\), \(B = \{x, y, z\}\). Zapišite \(A \times B\) in določite število njegovih elementov.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Število elementov: \(m(A \times B) = m(A) \cdot m(B)\).</p><div class="na-nalogi"><p>\(m(A \times B) = 2 \cdot 3 = 6\).</p></div></li>
-              <li><p class="korak">Vzemi prvi element \(A\) in ga poveži z vsemi iz \(B\), nato drugi element \(A\) itd. Prva komponenta je vedno iz \(A\).</p><div class="na-nalogi"><p>\(A \times B = \{(1, x), (1, y), (1, z), (2, x), (2, y), (2, z)\}\).</p></div></li>
-              <li><p class="korak">Graf: prva komponenta na os \(x\), druga na os \(y\). Za končni množici dobiš točke, za intervale daljice ali pravokotnik.</p><div class="na-nalogi"><p>Šest točk v dveh stolpcih (nad 1 in nad 2), v vsakem po tri (pri \(x\), \(y\), \(z\)).</p></div></li>
+              <li><p class="korak">Število elementov: \(m(A \times B) = m(A) \cdot m(B)\).</p><div class="na-nalogi"><p>\(2 \cdot 3 = 6\)</p></div></li>
+              <li><p class="korak">Vsak element \(A\) poveži z vsemi iz \(B\); prva komponenta je iz \(A\).</p><div class="na-nalogi"><p>\(A \times B = \{(1, x), (1, y), (1, z), (2, x), (2, y), (2, z)\}\)</p></div></li>
+              <li><p class="korak">Graf: prva komponenta na os \(x\), druga na os \(y\).</p><div class="na-nalogi"><p>šest točk v dveh stolpcih po tri</p></div></li>
               </ol>
               <div class="pazi"><strong>Pazi:</strong> \(A \times B \ne B \times A\), ker so pari urejeni: \((1, x) \ne (x, 1)\). Iz danega grafa prebereš \(A\) s projekcijo na os \(x\), \(B\) pa s projekcijo na os \(y\).</div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(A = \{a\}\), \(B = \{1, 2, 3\}\). Zapišite \(B \times A\).</p><div class="na-nalogi"><p>\(\{(1, a), (2, a), (3, a)\}\).</p></div></li>
-              <li><p class="korak">\(m(A) = 4\), \(m(A \times B) = 20\). Koliko elementov ima \(B\)?</p><div class="na-nalogi"><p>\(4 \cdot m(B) = 20\), \(m(B) = 5\).</p></div></li>
-              <li><p class="korak">Kaj je graf \([1, 3] \times [0, 2]\)?</p><div class="na-nalogi"><p>Zaprt pravokotnik z oglišči \((1, 0)\), \((3, 0)\), \((3, 2)\), \((1, 2)\).</p></div></li>
+              <li><p class="korak">\(A = \{a\}\), \(B = \{1, 2, 3\}\). Zapišite \(B \times A\) in število elementov.</p><div class="na-nalogi"><p>\(m = 3 \cdot 1 = 3\)</p><p>\(B \times A = \{(1, a), (2, a), (3, a)\}\)</p></div></li>
+              <li><p class="korak">\(A = \{0, 1\}\), \(B = \{1, 2\}\). Zapišite \(A \times B\) in število elementov.</p><div class="na-nalogi"><p>\(m = 2 \cdot 2 = 4\)</p><p>\(\{(0, 1), (0, 2), (1, 1), (1, 2)\}\)</p></div></li>
+              <li><p class="korak">\(m(A) = 4\) in \(m(A \times B) = 20\). Koliko elementov ima \(B\)?</p><div class="na-nalogi"><p>\(4 \cdot m(B) = 20\)</p><p>\(m(B) = 5\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -700,14 +698,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(m(A \cup B) = 20\), \(m(A) = 12\), \(m(B) = 15\). Koliko je \(m(A \cap B)\)?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Zapiši formulo za moč unije.</p><div class="na-nalogi"><p>\(m(A \cup B) = m(A) + m(B) - m(A \cap B)\).</p></div></li>
-              <li><p class="korak">Vstavi znane vrednosti in iz enačbe izrazi neznanko.</p><div class="na-nalogi"><p>\(20 = 12 + 15 - m(A \cap B)\), torej \(m(A \cap B) = 27 - 20 = 7\).</p></div></li>
-              <li><p class="korak">Preveri smiselnost: \(m(A \cap B) \le \min(m(A), m(B))\) in \(m(A \cup B) \le m(U)\).</p><div class="na-nalogi"><p>\(7 \le 12\). Rezultat je smiseln.</p></div></li>
+              <li><p class="korak">Zapiši formulo za moč unije.</p><div class="na-nalogi"><p>\(m(A \cup B) = m(A) + m(B) - m(A \cap B)\)</p></div></li>
+              <li><p class="korak">Vstavi znane vrednosti in izrazi neznanko.</p><div class="na-nalogi"><p>\(20 = 12 + 15 - m(A \cap B)\)</p><p>\(m(A \cap B) = 27 - 20 = 7\)</p></div></li>
+              <li><p class="korak">Preveri smiselnost.</p><div class="na-nalogi"><p>\(7 \le 12\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(m(A) = 8\), \(m(B) = 5\), \(m(A \cap B) = 3\). Izračunajte \(m(A \cup B)\) in \(m(A \setminus B)\).</p><div class="na-nalogi"><p>\(m(A \cup B) = 8 + 5 - 3 = 10\). \(m(A \setminus B) = 8 - 3 = 5\).</p></div></li>
-              <li><p class="korak">\(m(U) = 30\), \(m(A) = 18\), \(m(A^C \cap B^C) = 4\), \(m(A \cap B) = 6\). Koliko je \(m(B)\)?</p><div class="na-nalogi"><p>\(m(A \cup B) = 30 - 4 = 26\). \(26 = 18 + m(B) - 6\), \(m(B) = 14\).</p></div></li>
-              <li><p class="korak">Za tri množice: \(m(A) = m(B) = m(C) = 10\), vsi preseki po dve imajo 4 elemente, presek vseh treh 2. Koliko je \(m(A \cup B \cup C)\)?</p><div class="na-nalogi"><p>\(30 - 12 + 2 = 20\).</p></div></li>
+              <li><p class="korak">\(m(A) = 8\), \(m(B) = 5\), \(m(A \cap B) = 3\). Izračunajte \(m(A \cup B)\) in \(m(A \setminus B)\).</p><div class="na-nalogi"><p>\(m(A \cup B) = 8 + 5 - 3 = 10\)</p><p>\(m(A \setminus B) = 8 - 3 = 5\)</p></div></li>
+              <li><p class="korak">\(m(U) = 30\), \(m(A) = 18\), \(m(A^C \cap B^C) = 4\), \(m(A \cap B) = 6\). Koliko je \(m(B)\)?</p><div class="na-nalogi"><p>\(m(A \cup B) = 30 - 4 = 26\)</p><p>\(26 = 18 + m(B) - 6\)</p><p>\(m(B) = 14\)</p></div></li>
+              <li><p class="korak">\(m(A) = m(B) = m(C) = 10\), vsi preseki po dveh imajo 4 elemente, presek vseh treh 2. Koliko je \(m(A \cup B \cup C)\)?</p><div class="na-nalogi"><p>\(m = \sum m - \sum m(\text{po dve}) + m(A \cap B \cap C)\)</p><p>\(30 - 12 + 2\)</p><p>\(= 20\)</p></div></li>
               </ol>
             </div>
 
@@ -717,17 +715,16 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V razredu je 28 dijakov. Košarko jih trenira 15, nogomet 12, oboje 6. Koliko dijakov ne trenira ničesar?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Določi \(U\) (vsi anketirani) in množice (lastnosti). Nariši Vennov diagram.</p><div class="na-nalogi"><p>\(m(U) = 28\), \(K\): košarka, \(N\): nogomet. Diagram ima 4 območja.</p></div></li>
-              <li><p class="korak">Vpisuj od sredine navzven: najprej presek vseh.</p><div class="na-nalogi"><p>V sredino vpišemo \(6\).</p></div></li>
-              <li><p class="korak">Nato „samo“ območja: od celotne množice odštej vse, kar je že v njenem krogu.</p><div class="na-nalogi"><p>Samo košarka: \(15 - 6 = 9\). Samo nogomet: \(12 - 6 = 6\).</p></div></li>
-              <li><p class="korak">Zunanje območje je \(m(U)\) minus vsota vseh območij v krogih. Če kakšno število ni znano, ga označi z \(x\) in zapiši enačbo.</p><div class="na-nalogi"><p>V krogih je \(9 + 6 + 6 = 21\). Zunaj: \(28 - 21 = 7\).</p></div></li>
-              <li><p class="korak">Odgovori točno na vprašanje.</p><div class="na-nalogi"><p>Ničesar ne trenira 7 dijakov.</p></div></li>
+              <li><p class="korak">Določi \(U\) in množice; nariši Vennov diagram.</p><div class="na-nalogi"><p>\(m(U) = 28\), \(K\): košarka, \(N\): nogomet</p></div></li>
+              <li><p class="korak">Vpisuj od sredine navzven.</p><div class="na-nalogi"><p>sredina: \(6\)</p></div></li>
+              <li><p class="korak">Nato „samo“ območja.</p><div class="na-nalogi"><p>samo \(K\): \(15 - 6 = 9\)</p><p>samo \(N\): \(12 - 6 = 6\)</p></div></li>
+              <li><p class="korak">Zunanje območje je \(m(U)\) minus vsota v krogih.</p><div class="na-nalogi"><p>v krogih: \(9 + 6 + 6 = 21\)</p><p>zunaj: \(28 - 21 = 7\)</p></div></li>
               </ol>
               <div class="pazi"><strong>Pazi:</strong> podatek „15 jih trenira košarko“ vključuje tudi tiste, ki trenirajo oboje. V območje „samo košarka“ ne vpišeš 15!</div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Od 40 anketiranih jih 25 bere knjige, 20 posluša podkaste, 5 ne počne nič od tega. Koliko jih počne oboje?</p><div class="na-nalogi"><p>V krogih je \(40 - 5 = 35\). \(35 = 25 + 20 - x\), \(x = 10\).</p></div></li>
-              <li><p class="korak">V skupini 30 ljudi jih 18 govori angleško, 12 nemško, 4 oba jezika. Koliko jih govori samo en jezik?</p><div class="na-nalogi"><p>Samo angleško \(14\), samo nemško \(8\), skupaj \(22\).</p></div></li>
-              <li><p class="korak">Od 50 dijakov jih 20 igra kitaro, 15 klavir, 10 bobne. Kitaro in klavir 5, kitaro in bobne 4, klavir in bobne 3, vse tri 2. Koliko ne igra nobenega?</p><div class="na-nalogi"><p>\(m(\text{unija}) = 45 - 12 + 2 = 35\), nobenega: \(50 - 35 = 15\).</p></div></li>
+              <li><p class="korak">Od 40 anketiranih jih 25 bere knjige, 20 posluša podkaste, 5 ne počne nič od tega. Koliko jih počne oboje?</p><div class="na-nalogi"><p>v krogih: \(40 - 5 = 35\)</p><p>\(35 = 25 + 20 - x\)</p><p>\(x = 10\)</p></div></li>
+              <li><p class="korak">V skupini 30 ljudi jih 18 govori angleško, 12 nemško, 4 oba jezika. Koliko jih govori samo en jezik?</p><div class="na-nalogi"><p>samo angleško: \(18 - 4 = 14\)</p><p>samo nemško: \(12 - 4 = 8\)</p><p>skupaj \(22\)</p></div></li>
+              <li><p class="korak">Od 50 dijakov jih 20 igra kitaro, 15 klavir, 10 bobne; kitaro in klavir 5, kitaro in bobne 4, klavir in bobne 3, vse tri 2. Koliko ne igra nobenega?</p><div class="na-nalogi"><p>unija: \(45 - 12 + 2 = 35\)</p><p>nobenega: \(50 - 35\)</p><p>\(= 15\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -769,14 +766,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Potenčna množica množice \(A\) ima 64 elementov. Koliko elementov ima \(A\) in koliko podmnožic \(A\) vsebuje dani element \(a \in A\)?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Določi \(n = m(A)\). Pri obratni nalogi reši \(2^n =\) dano število.</p><div class="na-nalogi"><p>\(2^n = 64 = 2^6\), zato \(n = 6\).</p></div></li>
-              <li><p class="korak">Elemente, ki <strong>morajo</strong> biti v podmnožici, in tiste, ki <strong>ne smejo</strong>, odštej od \(n\). Ostane \(k\) „prostih“ elementov.</p><div class="na-nalogi"><p>Element \(a\) mora biti v podmnožici, prostih je \(k = 6 - 1 = 5\).</p></div></li>
-              <li><p class="korak">Odgovor je \(2^k\). Po potrebi odštej \(\emptyset\) ali \(A\), če ju naloga izključi.</p><div class="na-nalogi"><p>\(2^5 = 32\) podmnožic vsebuje \(a\).</p></div></li>
+              <li><p class="korak">Določi \(n = m(A)\) iz \(2^n\).</p><div class="na-nalogi"><p>\(2^n = 64 = 2^6\), \(n = 6\)</p></div></li>
+              <li><p class="korak">Odštej elemente, ki morajo ali ne smejo biti v podmnožici; ostane \(k\) prostih.</p><div class="na-nalogi"><p>\(a\) mora biti: \(k = 6 - 1 = 5\)</p></div></li>
+              <li><p class="korak">Odgovor je \(2^k\).</p><div class="na-nalogi"><p>\(2^5 = 32\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko podmnožic ima \(\{1, 2, 3, 4, 5\}\), ki ne vsebujejo števila 5?</p><div class="na-nalogi"><p>Prosti so 4 elementi: \(2^4 = 16\).</p></div></li>
-              <li><p class="korak">Koliko pravih nepraznih podmnožic ima množica s 4 elementi?</p><div class="na-nalogi"><p>\(2^4 - 2 = 14\) (brez \(\emptyset\) in brez cele množice).</p></div></li>
-              <li><p class="korak">Koliko podmnožic množice \(\{a, b, c, d, e\}\) vsebuje \(a\) in ne vsebuje \(b\)?</p><div class="na-nalogi"><p>Prosti so \(c, d, e\): \(2^3 = 8\).</p></div></li>
+              <li><p class="korak">Koliko podmnožic množice \(\{1, 2, 3, 4, 5\}\) ne vsebuje števila 5?</p><div class="na-nalogi"><p>5 ne sme biti: prostih \(k = 4\)</p><p>\(2^4 = 16\)</p></div></li>
+              <li><p class="korak">Koliko podmnožic množice \(\{a, b, c, d, e\}\) vsebuje \(a\) in ne vsebuje \(b\)?</p><div class="na-nalogi"><p>prosti \(c, d, e\): \(k = 3\)</p><p>\(2^3 = 8\)</p></div></li>
+              <li><p class="korak">Koliko pravih nepraznih podmnožic ima množica s 4 elementi?</p><div class="na-nalogi"><p>vse: \(2^4 = 16\)</p><p>brez \(\emptyset\) in cele množice: \(16 - 2 = 14\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -831,16 +828,29 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V množici \(A = \{1, 2, 3\}\) je dana relacija \(R = \{(1,1), (2,2), (3,3), (1,2), (2,1), (2,3)\}\). Ali je refleksivna, simetrična, antisimetrična, tranzitivna? Je ekvivalenčna?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Refleksivnost: ali je par \((a, a)\) v relaciji za <strong>vsak</strong> element?</p><div class="na-nalogi"><p>\((1,1), (2,2), (3,3)\) so v \(R\): refleksivna.</p></div></li>
-              <li><p class="korak">Simetričnost: za vsak par \((a, b)\) preveri, ali je v relaciji tudi \((b, a)\).</p><div class="na-nalogi"><p>\((2,3) \in R\), \((3,2) \notin R\): ni simetrična.</p></div></li>
-              <li><p class="korak">Antisimetričnost: poišči par različnih elementov, ki sta v relaciji v obe smeri. Če obstaja, relacija ni antisimetrična.</p><div class="na-nalogi"><p>\((1,2)\) in \((2,1)\) sta v \(R\): ni antisimetrična.</p></div></li>
-              <li><p class="korak">Tranzitivnost: za vsaka para \((a, b)\), \((b, c)\) preveri, ali je v relaciji \((a, c)\). En protiprimer zadošča za „ne“.</p><div class="na-nalogi"><p>\((1,2)\) in \((2,3)\) sta v \(R\), \((1,3)\) pa ne: ni tranzitivna.</p></div></li>
-              <li><p class="korak">Ekvivalenčna je samo, če ima prve dve in četrto lastnost.</p><div class="na-nalogi"><p>Ni simetrična, zato ni ekvivalenčna.</p></div></li>
+              <li><p class="korak">Refleksivnost: je \((a, a)\) v relaciji za vsak element?</p><div class="na-nalogi"><p>\((1,1), (2,2), (3,3) \in R\): refleksivna</p></div></li>
+              <li><p class="korak">Simetričnost: za vsak \((a, b)\) preveri \((b, a)\).</p><div class="na-nalogi"><p>\((2,3) \in R\), \((3,2) \notin R\): ni simetrična</p></div></li>
+              <li><p class="korak">Antisimetričnost: ali sta različna elementa v relaciji v obe smeri?</p><div class="na-nalogi"><p>\((1,2)\) in \((2,1)\): ni antisimetrična</p></div></li>
+              <li><p class="korak">Tranzitivnost: za \((a, b)\), \((b, c)\) preveri \((a, c)\).</p><div class="na-nalogi"><p>\((1,2)\), \((2,3) \in R\), \((1,3) \notin R\): ni tranzitivna</p></div></li>
+              <li><p class="korak">Ekvivalenčna: refleksivna, simetrična in tranzitivna.</p><div class="na-nalogi"><p>ni simetrična: ni ekvivalenčna</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Ali je relacija „\(a\) in \(b\) imata enako število števk“ v \(\mathbb{N}\) ekvivalenčna?</p><div class="na-nalogi"><p>Da: vsako število ima enako število števk kot samo (R), opis je simetričen (S), če \(a\) in \(b\) ter \(b\) in \(c\) imata enako število števk, ga imata tudi \(a\) in \(c\) (T). Razredi so enomestna, dvomestna, trimestna … števila.</p></div></li>
-              <li><p class="korak">Ali je relacija „\(a\) je deljivo z \(b\)“ v \(\mathbb{Z}\) antisimetrična?</p><div class="na-nalogi"><p>Ne: \(3\) je deljivo z \(-3\) in \(-3\) je deljivo s \(3\), a \(3 \ne -3\). V \(\mathbb{N}\) pa je antisimetrična.</p></div></li>
-              <li><p class="korak">Relacijo \(R = \{(1,2), (2,3)\}\) v \(\{1, 2, 3\}\) dopolnite z najmanj pari, da bo tranzitivna.</p><div class="na-nalogi"><p>Dodati je treba samo \((1,3)\). Nova relacija \(\{(1,2), (2,3), (1,3)\}\) je tranzitivna.</p></div></li>
+              <li><p class="korak">Ali je relacija „\(a\) in \(b\) imata enako število števk“ v \(\mathbb{N}\) ekvivalenčna?</p><div class="na-nalogi"><p>R: vsako število ima enako število števk kot samo</p><p>S: opis je simetričen</p><p>T: \(a \sim b\), \(b \sim c\) ⇒ \(a \sim c\)</p><p>da, ekvivalenčna</p></div></li>
+              <li><p class="korak">Ali je relacija „\(a\) je deljivo z \(b\)“ v \(\mathbb{Z}\) antisimetrična?</p><div class="na-nalogi"><p>\(3\) je deljivo z \(-3\) in \(-3\) s \(3\)</p><p>\(3 \ne -3\)</p><p>ni antisimetrična</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Dopolni relacijo do zahtevane lastnosti</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano relacijo dopolni z najmanj pari, da bo refleksivna, simetrična ali tranzitivna.</p><ul class="kljucne"><li>„z najmanj pari“</li><li>„dopolnite“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Relacijo \(R = \{(1,2), (2,3)\}\) v \(\{1, 2, 3\}\) dopolnite z najmanj pari, da bo tranzitivna.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Poišči verige \((a, b)\), \((b, c)\).</p><div class="na-nalogi"><p>\((1,2)\), \((2,3)\)</p></div></li>
+              <li><p class="korak">Dodaj manjkajoče pare \((a, c)\) in ponovno preveri.</p><div class="na-nalogi"><p>dodamo \((1,3)\)</p><p>\(\{(1,2), (2,3), (1,3)\}\) je tranzitivna</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Relacijo \(R = \{(1,2)\}\) v \(\{1, 2\}\) dopolnite z najmanj pari, da bo refleksivna in simetrična.</p><div class="na-nalogi"><p>refleksivnost: \((1,1)\), \((2,2)\)</p><p>simetričnost: \((2,1)\)</p><p>\(\{(1,1), (2,2), (1,2), (2,1)\}\)</p></div></li>
+              <li><p class="korak">Relacijo \(R = \{(1,2), (2,3), (3,4)\}\) v \(\{1, 2, 3, 4\}\) dopolnite z najmanj pari, da bo tranzitivna.</p><div class="na-nalogi"><p>verige: \((1,3)\), \((2,4)\)</p><p>nova veriga \((1,3), (3,4)\): \((1,4)\)</p><p>dodamo \((1,3), (2,4), (1,4)\)</p></div></li>
               </ol>
             </div>
           </div>
