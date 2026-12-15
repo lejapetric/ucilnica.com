@@ -894,5 +894,21 @@ risbe.skripec_vozicek = () => {
   return c.svg("Voziček in utež na vrvici čez škripec: sistem poganja teža uteži; vrvica vleče voziček s silo F = m₁a");
 };
 
+risbe.nihanje_graf = () => {
+  const c = platno("pr-ng", { x0: -2.4, x1: 11.4, y0: -3.6, y1: 3.8, u: 22, osi: false });
+  c.d(`<defs><marker id="pr-ng-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ng-q)"/>`);
+  c.crta([0, 0], [10.6, 0], "s-os"); c.crta([0, -3.2], [0, 3.4], "s-os");
+  c.napis([10.6, 0], "t", "s-txt-b", 0, 15, "end"); c.napis([0, 3.4], "x", "s-txt-b", 6, 4, "start");
+  c.krivulja(0, 10, (t) => [t, 2.5 * Math.sin((2 * Math.PI * t) / 4)]);
+  c.crta([-0.6, 2.5], [1, 2.5], "s-k2");
+  vek([-0.5, 0], [-0.5, 2.4], "s-k2"); c.napis([-0.5, 1.2], "x₀", "s-txt-k2", -6, 4, "end");
+  c.crta([1, 2.5], [1, 3.2], "s-k3"); c.crta([5, 2.5], [5, 3.2], "s-k3");
+  vek([1, 3.0], [5, 3.0], "s-k3"); c.napis([3, 3.0], "t₀", "s-txt-k3", 0, -6, "middle");
+  c.tocka([2, 0], "s-tocka"); c.napis([2, 0], "v največja", "s-txt-b", -4, 16, "end");
+  c.tocka([7, -2.5], "s-tocka-2"); c.napis([7, -2.5], "a največji, v = 0", "s-txt-b", 8, 14, "start");
+  return c.svg("x = x₀ sin ωt: amplituda x₀ od ravnovesne lege, nihajni čas t₀ od vrha do vrha");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
