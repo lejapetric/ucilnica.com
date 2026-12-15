@@ -623,5 +623,22 @@ risbe.krog_izsek_odsek = () => {
   return c.svg("Krožni izsek omejujeta polmera in lok; odsek je izsek brez trikotnika");
 };
 
+risbe.piramida_trikotniki = () => {
+  const c = platno("pr-pt", { x0: -1.0, x1: 9.4, y0: -1.0, y1: 6.6, u: 24, osi: false });
+  const A = [0, 0], B = [6, 0], C = [8.4, 2], D = [2.4, 2], S = [4.2, 1], V = [4.2, 6], M = [7.2, 1];
+  c.crta(A, D, "s-pom"); c.crta(D, C, "s-pom"); c.crta(D, V, "s-pom");
+  c.crta(A, B, "s-k1"); c.crta(B, C, "s-k1"); c.crta(A, V, "s-k1"); c.crta(B, V, "s-k1"); c.crta(C, V, "s-k1");
+  c.crta(S, V, "s-k2"); c.crta(S, M, "s-k2"); c.crta(M, V, "s-k3"); c.crta(S, A, "s-k3");
+  c.pravi(S, [1, 0], [0, 1]);
+  c.tocka(S); c.tocka(V);
+  c.napis([4.2, 3.6], "v", "s-txt-k2", -6, 4, "end");
+  c.napis([5.7, 1], "a/2", "s-txt-k2", 0, 15, "middle");
+  c.napis([5.7, 3.5], "v<tspan baseline-shift=\"sub\" font-size=\"70%\">s</tspan>", "s-txt-k3", 8, 0, "start");
+  c.napis([2.1, 0.5], "d/2", "s-txt-k3", -4, -6, "end");
+  c.napis([2.1, 3], "s", "s-txt-k1", -8, 0, "end");
+  c.napis([3, 0], "a", "s-txt-k1", 0, 16, "middle");
+  return c.svg("Pravilna piramida: Pitagora v trikotnikih (v, a/2, v<sub>s</sub>) in (v, d/2, s)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

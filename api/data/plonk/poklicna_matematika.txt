@@ -100,6 +100,12 @@ trapez :: en par vzporednih stranic :: srednjica \(m = \frac{a + c}{2}\)
 
 === povrsine_prostornine
 + matematika:geometrijski_liki_telesa#3
+
+## Pravokotni trikotniki v piramidi
+@ piramida_trikotniki :: \(v_s^2 = v^2 + \left(\frac a2\right)^2\), \(s^2 = v^2 + \left(\frac d2\right)^2\)
+- Kot med stransko in osnovno ploskvijo je ob \(\frac a2\), kot stranskega roba ob \(\frac d2\).
+- Pri stožcu je isti trikotnik \((v, r, s)\): \(s^2 = r^2 + v^2\).
+
 ! Pri piramidi in stožcu ne pozabi \(\frac13\).
 ! Enote: cm² za površino, cm³ za prostornino (1 dm³ = 1 l).
 
