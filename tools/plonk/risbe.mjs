@@ -198,7 +198,7 @@ risbe.diferencialni_tangenta = () => {
   c.crta(T, [x0 + dx, T[1]], "s-pom"); c.crta([x0 + dx, T[1]], [x0 + dx, tg(x0 + dx)], "s-pom");
   c.napis([x0 + dx / 2, T[1]], "Δx", "s-txt-b", 0, 13);
   c.napis([x0 + dx, (T[1] + tg(x0 + dx)) / 2], "k·Δx", "s-txt-k2", 5, 4, "start");
-  c.crta([-1.6, 1], [-0.4, 1], "s-crtkano"); c.crta([0.4, -1], [1.6, -1], "s-crtkano");
+  c.crta([-1.6, 1], [-0.4, 1], "s-asim"); c.crta([0.4, -1], [1.6, -1], "s-asim");
   c.tocka([-1, 1]); c.tocka([1, -1]); c.tocka(T);
   c.napis([-1, 1], "max", "s-txt-b", 0, -9);
   c.napis([1, -1], "min", "s-txt-b", -6, 16);
@@ -234,6 +234,21 @@ risbe.linearna_premica = () => {
   c.napis([5.4, f(5.4)], "y = ⅔x − 1", "s-txt-k1", -4, -8, "end");
   c.napis([3, 0], "k = 2/3", "s-txt-b", 22, 20, "start");
   return c.svg("Premica y = 2/3 x − 1: začetna vrednost n = −1, smerni trikotnik 3 desno in 2 gor, ničla 1,5");
+};
+
+risbe.kvadratna_parabola = () => {
+  const c = platno("pr-kp", { x0: -1.2, x1: 6.4, y0: -1.8, y1: 3.8, u: 26 });
+  const f = (x) => x * x - 4 * x + 3;
+  c.crta([2, -1.6], [2, 3.6], "s-asim");
+  c.krivulja(-0.25, 4.25, (x) => [x, f(x)]);
+  c.tocka([2, -1]); c.tocka([1, 0], "s-tocka-2"); c.tocka([3, 0], "s-tocka-2"); c.tocka([0, 3]);
+  c.napis([2, -1], "T(p, q)", "s-txt-b", 8, 12, "start");
+  c.napis([1, 0], "x₁", "s-txt-k2", -6, -7, "end");
+  c.napis([3, 0], "x₂", "s-txt-k2", 6, -7, "start");
+  c.napis([0, 3], "c", "s-txt-b", -7, 4, "end");
+  c.napis([2, 3.6], "x = p", "s-txt-b", 6, 10, "start");
+  c.napis([4.25, f(4.25)], "a > 0", "s-txt-k1", 8, 10, "start");
+  return c.svg("Parabola y = x² − 4x + 3 s temenom T(p, q), ničlama x₁ in x₂, začetno vrednostjo c in osjo simetrije x = p");
 };
 
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
