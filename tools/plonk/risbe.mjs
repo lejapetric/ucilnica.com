@@ -3585,5 +3585,21 @@ risbe.plurale_it = () => {
   return c.svg("Množina samostalnikov");
 };
 
+risbe.gioco_di_ruolo = () => {
+  const c = platno("pr-gdr", { x0: 0, x1: 20, y0: 0, y1: 4.4, u: 24, osi: false });
+  const U = 24;
+  const k = [["pozdrav", "Buongiorno", "#E0E7FF"], ["namen", "La chiamo …", "#FEF3C7"], ["podatki", "dove, quando", "#DCFCE7"], ["odziv", "Sì, certo", "#FEE2E2"], ["slovo", "Arrivederci", "#F1F5F9"]];
+  k.forEach(([a, b, f], i) => {
+    const x = 0.2 + i * 4.0;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.9)}" width="${3.5 * U}" height="${2.0 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 1.75, 3.15], a, "s-txt-b", 0, 5, "middle");
+    c.napis([x + 1.75, 2.4], b, "s-txt-k1", 0, 5, "middle");
+    if (i < 4) c.d(`<line class="s-pom" x1="${c.X(x + 3.5)}" y1="${c.Y(2.9)}" x2="${c.X(x + 3.95)}" y2="${c.Y(2.9)}" marker-end="url(#pr-gdr-p)"/>`);
+  });
+  c.napis([10, 0.9], "profesor, uradnik, hotel → Lei · prijatelj → tu", "s-txt-k3", 0, 5, "middle");
+  c.napis([10, 0.2], "vljudno: Vorrei …, Potrebbe …?", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Potek igre vlog");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
