@@ -2194,5 +2194,22 @@ risbe.eksperiment = () => {
   return c.svg("Eksperiment: skupini se razlikujeta le v NS, zato razlika v OS kaže vzrok");
 };
 
+risbe.ohranitev_tekocine = () => {
+  const c = platno("pr-oht", { x0: 0, x1: 20, y0: -1.4, y1: 4.6, u: 24, osi: false });
+  const U = 24;
+  const kozarec = (x, w, h, voda) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(voda)}" width="${w * U}" height="${voda * U}" fill="#BFDBFE"/>`);
+    c.d(`<path d="M${c.X(x)},${c.Y(h)} L${c.X(x)},${c.Y(0)} L${c.X(x + w)},${c.Y(0)} L${c.X(x + w)},${c.Y(h)}" fill="none" stroke="#5B6178" stroke-width="1.6"/>`);
+  };
+  kozarec(1.0, 2.4, 2.6, 1.6); kozarec(4.4, 2.4, 2.6, 1.6);
+  c.napis([3.9, 0], "A = B", "s-txt-b", 0, 18, "middle");
+  c.crta([8, 1.4], [10.6, 1.4], "s-k1"); c.d(`<path d="M${c.X(10.6)},${c.Y(1.4)} l-9,-5 l0,10 Z" fill="#2563EB"/>`);
+  c.napis([9.3, 1.4], "prelijemo B", "s-txt-k1", 0, -10, "middle");
+  kozarec(11.6, 2.4, 2.6, 1.6); kozarec(15.4, 1.2, 4.2, 3.2);
+  c.napis([12.8, 0], "A", "s-txt-b", 0, 18, "middle"); c.napis([16.0, 0], "B", "s-txt-b", 0, 18, "middle");
+  c.napis([15.0, 3.6], "pod 7 let: »tu je več« →", "s-txt-k2", -4, 4, "end");
+  return c.svg("Ohranitev količine: predoperativni otrok gleda le višino (centracija)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
