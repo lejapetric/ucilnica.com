@@ -1703,5 +1703,26 @@ risbe.dna_cikel = () => {
   return c.svg("Količina DNA: mitoza 2c → 4c → 2c, mejoza 2c → 4c → 2c → c");
 };
 
+risbe.rodovnik = () => {
+  const c = platno("pr-rod", { x0: -0.6, x1: 11.8, y0: -1.2, y1: 5.6, u: 30, osi: false });
+  const r = 0.42;
+  const kv = (p, poln) => c.d(`<rect x="${c.X(p[0] - r)}" y="${c.Y(p[1] + r)}" width="${2 * r * 30}" height="${2 * r * 30}" fill="${poln ? "#4F46E5" : "#fff"}" stroke="#1F2440" stroke-width="1.5"/>`);
+  const kr = (p, poln, pol) => c.d(`<circle cx="${c.X(p[0])}" cy="${c.Y(p[1])}" r="${r * 30}" fill="${poln ? "#4F46E5" : "#fff"}" stroke="#1F2440" stroke-width="1.5"/>` + (pol ? `<circle cx="${c.X(p[0])}" cy="${c.Y(p[1])}" r="${r * 12}" fill="#4F46E5"/>` : ""));
+  c.crta([2 + r, 4.4], [4 - r, 4.4], "s-os"); c.crta([3, 4.4], [3, 3.4], "s-os"); c.crta([1.5, 3.4], [4.5, 3.4], "s-os");
+  for (const x of [1.5, 3, 4.5]) c.crta([x, 3.4], [x, 2.6 + r], "s-os");
+  kv([2, 4.4], false); kr([4, 4.4], false);
+  kv([1.5, 2.6], false); kr([3, 2.6], true); kv([4.5, 2.6], false);
+  c.napis([0.6, 4.4], "I", "s-txt-b", 0, 5, "middle"); c.napis([0.6, 2.6], "II", "s-txt-b", 0, 5, "middle");
+  c.napis([2, 4.4], "Aa", "s-txt-k2", 0, -18, "middle"); c.napis([4, 4.4], "Aa", "s-txt-k2", 0, -18, "middle");
+  c.napis([3, 2.6], "aa", "s-txt-k2", 0, 30, "middle");
+  c.napis([3, 0.6], "zdrava starša, bolan otrok", "s-txt-k1", 0, 0, "middle");
+  c.napis([3, 0.6], "→ recesivno", "s-txt-k1", 0, 18, "middle");
+  kv([8, 4.6], false); c.napis([8.7, 4.6], "moški", "s-txt-b", 0, 5, "start");
+  kr([8, 3.5], false); c.napis([8.7, 3.5], "ženska", "s-txt-b", 0, 5, "start");
+  kv([8, 2.4], true); c.napis([8.7, 2.4], "bolan", "s-txt-b", 0, 5, "start");
+  kr([8, 1.3], false, true); c.napis([8.7, 1.3], "prenašalka (X)", "s-txt-b", 0, 5, "start");
+  return c.svg("Rodovnik: zapolnjen znak je bolan; bolna hči zdravega očeta izključi X-vezano recesivno");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
