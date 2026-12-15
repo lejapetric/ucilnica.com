@@ -294,5 +294,19 @@ risbe.eksponentna_grafi = () => {
   return c.svg("Grafa 2^x (narašča) in (1/2)^x (pada) gresta skozi (0, 1), asimptota y = 0");
 };
 
+risbe.logaritemska_grafi = () => {
+  const c = platno("pr-lg", { x0: -1.6, x1: 6.0, y0: -2.8, y1: 2.8, u: 26 });
+  c.crta([0, -2.6], [0, 2.6], "s-asim");
+  c.krivulja(0.16, 5.6, (x) => [x, Math.log2(x)], "s-k1");
+  c.krivulja(0.16, 5.6, (x) => [x, -Math.log2(x)], "s-k2");
+  c.tocka([1, 0]); c.tocka([2, 1]); c.tocka([2, -1]);
+  c.napis([5.6, Math.log2(5.6)], "log₂x", "s-txt-k1", -2, -8, "end");
+  c.napis([5.6, -Math.log2(5.6)], "log½x", "s-txt-k2", -2, 16, "end");
+  c.napis([1, 0], "(1, 0)", "s-txt-b", 26, 16, "start");
+  c.napis([2, 1], "(a, 1)", "s-txt-b", 6, 12, "start");
+  c.napis([0, -1.8], "x = 0", "s-txt-k2", -5, 4, "end");
+  return c.svg("Grafa log₂x (narašča) in log½x (pada) gresta skozi (1, 0), asimptota x = 0");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

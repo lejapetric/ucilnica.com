@@ -352,6 +352,7 @@ uvedba nove neznanke :: \(t = a^x > 0\) :: \(4^x - 3 \cdot 2^x + 2 = 0\): \(t^2 
 ## Funkcija
 \(f(x) = \log_a x\) :: \(D_f = (0, \infty)\), skozi \((1, 0)\) :: \(\log_a(x - 2)\): \(x > 2\)
 inverz \(a^x\) :: navpična asimptota \(x = 0\) :: \(a > 1\) narašča
+@ logaritemska_grafi :: \(\log_2 x\) in \(\log_{\frac12} x\): skozi \((1, 0)\), asimptota \(x = 0\)
 ## Enačbe
 \(\log_a f(x) = \log_a g(x) \Rightarrow f = g\) :: in preveri \(f, g > 0\) :: \(\log(x + 1) = \log(2x - 3)\): \(x = 4\)
 \(\log_a f(x) = c \Rightarrow f(x) = a^c\) :: po definiciji :: \(\log_2(x - 1) = 3\): \(x = 9\)
