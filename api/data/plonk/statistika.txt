@@ -47,6 +47,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 ## Popolna verjetnost in Bayes
 \(P(A) = \sum P(H_i)P(A \mid H_i)\) :: formula popolne verjetnosti :: hipoteze \(H_i\) se izključujejo
 \(P(H_k \mid A) = \frac{P(H_k)P(A \mid H_k)}{P(A)}\) :: Bayesova formula :: kateri stroj je naredil slab izdelek
+@ drevo_verjetnosti :: Drevo za popolno verjetnost in Bayesovo formulo
 ## Kombinatorika
 \(n!\) :: permutacije \(n\) elementov :: \(4! = 24\)
 \(\binom{n}{k} = \frac{n!}{k!(n-k)!}\) :: kombinacije: izbor brez vrstnega reda :: \(\binom{5}{2} = 10\)

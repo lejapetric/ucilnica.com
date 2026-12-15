@@ -1570,5 +1570,22 @@ risbe.histogram_mere = () => {
   return c.svg("Modus je pri križišču črt v najvišjem stolpcu, mediana deli ploščino na pol");
 };
 
+risbe.drevo_verjetnosti = () => {
+  const c = platno("pr-dv", { x0: 0, x1: 22, y0: -0.4, y1: 8.4, u: 20, osi: false });
+  const P = [1, 4], H1 = [7, 6.6], H2 = [7, 1.4];
+  const A1 = [13.5, 7.6], N1 = [13.5, 5.6], A2 = [13.5, 2.4], N2 = [13.5, 0.4];
+  c.crta(P, H1, "s-k1"); c.crta(P, H2, "s-k1");
+  c.crta(H1, A1, "s-k2"); c.crta(H1, N1, "s-pom"); c.crta(H2, A2, "s-k2"); c.crta(H2, N2, "s-pom");
+  c.tocka(P);
+  c.napis(H1, "H₁", "s-txt-b", 4, -8, "middle"); c.napis(H2, "H₂", "s-txt-b", 4, 16, "middle");
+  c.napis([4, 5.6], "0,6", "s-txt-k1", -6, 0, "end"); c.napis([4, 2.4], "0,4", "s-txt-k1", -6, 10, "end");
+  c.napis([10.2, 7.4], "0,02", "s-txt-k2", 0, -4, "middle"); c.napis([10.2, 2.2], "0,05", "s-txt-k2", 0, -6, "middle");
+  c.napis(A1, "A: 0,6 · 0,02 = 0,012", "s-txt-k2", 6, 5, "start");
+  c.napis(N1, "Ā", "s-txt-b", 6, 5, "start");
+  c.napis(A2, "A: 0,4 · 0,05 = 0,020", "s-txt-k2", 6, 5, "start");
+  c.napis(N2, "Ā", "s-txt-b", 6, 5, "start");
+  return c.svg("P(A) = 0,012 + 0,020 = 0,032; P(H₂ | A) = 0,020 / 0,032 = 0,625");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
