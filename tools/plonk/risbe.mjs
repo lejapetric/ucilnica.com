@@ -2226,5 +2226,23 @@ risbe.maslow = () => {
   return c.svg("Maslow: višje potrebe pridejo do izraza, ko so nižje zadovoljene");
 };
 
+risbe.korelacija = () => {
+  const c = platno("pr-kor", { x0: 0, x1: 20, y0: -1.4, y1: 5.0, u: 24, osi: false });
+  let seme = 7;
+  const rnd = () => { seme = (seme * 9301 + 49297) % 233280; return seme / 233280 - 0.5; };
+  const panel = (x, r, ime) => {
+    c.crta([x, 0], [x + 5.4, 0], "s-os"); c.crta([x, 0], [x, 4.6], "s-os");
+    for (let i = 0; i < 18; i++) {
+      const t = 0.3 + (i / 17) * 4.8;
+      const y = r > 0 ? 0.4 + t * 0.8 : r < 0 ? 4.2 - t * 0.8 : 2.3;
+      const sum = Math.abs(r) > 0 ? 1.9 : 3.8;
+      c.tocka([x + t, Math.max(0.2, Math.min(4.4, y + rnd() * sum))], "s-tocka");
+    }
+    c.napis([x + 2.7, 0], ime, "s-txt-b", 0, 18, "middle");
+  };
+  panel(0.4, 1, "r ≈ +0,8"); panel(7.3, 0, "r ≈ 0"); panel(14.2, -1, "r ≈ −0,8");
+  return c.svg("Korelacija: predznak = smer, absolutna vrednost = jakost");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
