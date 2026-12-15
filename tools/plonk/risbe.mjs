@@ -2608,5 +2608,22 @@ risbe.stopnje_dvoma = () => {
   return c.svg("Stopnje metodičnega dvoma");
 };
 
+risbe.problem_zla = () => {
+  const c = platno("pr-pz", { x0: 0, x1: 20, y0: 0, y1: 8, u: 24, osi: false });
+  const A = [10, 7.1], B = [4.2, 1.4], C = [15.8, 1.4];
+  c.d(`<path d="M${c.X(A[0])},${c.Y(A[1])} L${c.X(B[0])},${c.Y(B[1])} L${c.X(C[0])},${c.Y(C[1])} Z" fill="#E0E7FF" fill-opacity="0.5" stroke="#5B6178"/>`);
+  [[A, "vsemogočen", "lahko prepreči zlo", -22], [B, "vseveden", "ve za zlo", 18], [C, "dober", "hoče preprečiti zlo", 18]].forEach(([p, t, d, o]) => {
+    c.d(`<circle cx="${c.X(p[0])}" cy="${c.Y(p[1])}" r="5" fill="#2563EB"/>`);
+    c.napis(p, t, "s-txt-b", 0, o, "middle"); c.napis(p, d, "s-txt-k3", 0, o + 14, "middle");
+  });
+  c.napis([10, 3.6], "zlo obstaja", "s-txt-k2", 0, 0, "middle");
+  c.napis([10, 3.6], "→ ena od lastnosti odpade?", "s-txt-k2", 0, 15, "middle");
+  c.napis([0.3, 7.4], "teodiceja:", "s-txt-k1", 0, 0, "start");
+  c.napis([0.3, 7.4], "svobodna volja", "s-txt-k1", 0, 14, "start");
+  c.napis([0.3, 7.4], "(Avguštin), zorenje", "s-txt-k1", 0, 28, "start");
+  c.napis([0.3, 7.4], "duše (Hick)", "s-txt-k1", 0, 42, "start");
+  return c.svg("Problem zla");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
