@@ -95,6 +95,7 @@ trapez :: en par vzporednih stranic :: srednjica \(m = \frac{a + c}{2}\)
 \(o = a + b + c\) :: trikotnik :: \(3, 4, 5\): \(o = 12\)
 \(o = 2(a + b)\) :: pravokotnik :: \(4 \times 3\): \(o = 14\)
 \(o = 2\pi r\) :: krog :: \(r = 5\): \(o = 10\pi\)
+@ krog_izsek_odsek :: \(S_{izsek} = \frac{\pi r^2 \alpha}{360^\circ}\), \(S_{odsek} = S_{izsek} - \frac{r^2 \sin\alpha}{2}\)
 + matematika:geometrijski_liki_telesa#1,2
 
 === povrsine_prostornine
