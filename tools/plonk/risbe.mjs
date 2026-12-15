@@ -3076,5 +3076,20 @@ risbe.pogojniki_mreza = () => {
   return c.svg("Pogojniki po času in resničnosti");
 };
 
+risbe.osascomp = () => {
+  const c = platno("pr-osa", { x0: 0, x1: 20, y0: 0, y1: 4.6, u: 24, osi: false });
+  const U = 24, w = 2.35;
+  const d = [["mnenje", "lovely", "#FEE2E2"], ["velikost", "small", "#FEF3C7"], ["starost", "old", "#FDE68A"], ["oblika", "round", "#DCFCE7"], ["barva", "red", "#D1FAE5"], ["izvor", "Italian", "#DBEAFE"], ["snov", "wooden", "#E0E7FF"], ["", "table", "#F1F5F9"]];
+  d.forEach(([a, b, f], i) => {
+    const x = 0.3 + i * (w + 0.1);
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.6)}" width="${w * U}" height="${1.6 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, 2.8], b, i === 7 ? "s-txt-b" : "s-txt-k1", 0, 5, "middle");
+    c.napis([x + w / 2, 4.1], a, "s-txt-muted", 0, 5, "middle");
+  });
+  c.napis([10, 1.1], "a lovely small old round red Italian wooden table", "s-txt-b", 0, 5, "middle");
+  c.napis([10, 0.3], "mnenje vedno prvo, snov tik pred samostalnikom", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Vrstni red pridevnikov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
