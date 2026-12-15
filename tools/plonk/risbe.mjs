@@ -3207,5 +3207,21 @@ risbe.satzklammer = () => {
   return c.svg("Stavčni okvir v nemščini");
 };
 
+risbe.kompozitum = () => {
+  const c = platno("pr-kmp", { x0: 0, x1: 20, y0: 0, y1: 5.0, u: 24, osi: false });
+  const U = 24;
+  const box = (x, w, f, a, b) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(4.6)}" width="${w * U}" height="${1.8 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`); c.napis([x + w / 2, 4.0], a, "s-txt-b", 0, 5, "middle"); c.napis([x + w / 2, 3.25], b, "s-txt-muted", 0, 5, "middle"); };
+  box(0.3, 4.4, "#F1F5F9", "das Haus", "določilnica");
+  c.napis([5.2, 3.7], "+", "s-txt-b", 0, 5, "middle");
+  box(5.8, 4.4, "#FEE2E2", "die Tür", "osnova → spol");
+  c.napis([10.7, 3.7], "=", "s-txt-b", 0, 5, "middle");
+  box(11.3, 6.4, "#FEE2E2", "die Haustür", "spol od zadnje besede");
+  c.napis([0.3, 1.8], "pripone in spol:", "s-txt-b", 0, 5, "start");
+  c.napis([6.0, 1.8], "-ung, -heit, -keit → die", "s-txt-k2", 0, 5, "start");
+  c.napis([6.0, 1.0], "-chen, -lein → das", "s-txt-k3", 0, 5, "start");
+  c.napis([6.0, 0.2], "-er (oseba), -ling → der", "s-txt-k1", 0, 5, "start");
+  return c.svg("Zloženka in spol");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
