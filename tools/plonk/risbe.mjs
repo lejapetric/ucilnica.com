@@ -2577,5 +2577,22 @@ risbe.trajnostni_razvoj = () => {
   return c.svg("Trije stebri trajnostnega razvoja");
 };
 
+risbe.vrlina_sredina = () => {
+  const c = platno("pr-vs", { x0: 0, x1: 20, y0: 0, y1: 7.2, u: 24, osi: false });
+  const vr = [["strahopetnost", "pogum", "predrznost", 5.6], ["skopost", "darežljivost", "zapravljivost", 3.6], ["hlinjena skromnost", "resnicoljubnost", "bahavost", 1.6]];
+  c.napis([2.6, 6.8], "premalo", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 6.8], "vrlina = sredina", "s-txt-k1", 0, 5, "middle");
+  c.napis([17.4, 6.8], "preveč", "s-txt-k2", 0, 5, "middle");
+  vr.forEach(([a, v, b, y]) => {
+    c.crta([1, y], [19, y], "s-k1");
+    [[2.6, a, "s-txt-k2"], [10, v, "s-txt-k1"], [17.4, b, "s-txt-k2"]].forEach(([x, t, cl]) => {
+      c.d(`<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="4" fill="${x === 10 ? "#2563EB" : "#DC2626"}"/>`);
+      c.napis([x, y], t, cl === "s-txt-k1" ? "s-txt-b" : "s-txt-b", 0, -9, "middle");
+    });
+  });
+  c.napis([10, 0.6], "sredina glede na nas: kadar je treba, do kogar je treba, kakor je treba", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Vrlina kot sredina med skrajnostma");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
