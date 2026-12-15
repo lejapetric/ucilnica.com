@@ -527,6 +527,7 @@ vstavi premico v stožnico :: \(D\) kvadratne enačbe: 2, 1 (tangenta), 0 :: \(x
 \(z = \frac{x - \mu}{\sigma}\) :: standardizacija :: \(\mu = 170, \sigma = 10\), \(x = 185\): \(z = 1{,}5\)
 \(P(x < a) = \frac12 + \Phi(z)\) :: tabela \(\Phi\) (na listu) :: \(\Phi(1) \approx 0{,}3413\)
 \(\mu \pm \sigma\): 68 %, \(\mu \pm 2\sigma\): 95 % :: pravilo :: \(\mu \pm 3\sigma\): 99,7 %
+@ normalna_porazdelitev :: zvonasta krivulja, simetrična okoli μ
 ! »Vsaj eden« računaj prek nasprotnega dogodka.
 ! Pri vlečenju brez vračanja se verjetnosti spreminjajo.
 
