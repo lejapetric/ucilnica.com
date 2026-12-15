@@ -1126,5 +1126,25 @@ risbe.energijski_diagram_kat = () => {
   return c.svg("Katalizator zniža aktivacijsko energijo, ΔH ostane enaka (eksotermna reakcija)");
 };
 
+risbe.ekso_endo = () => {
+  const c = platno("pr-ee", { x0: -1.2, x1: 25.4, y0: -1.2, y1: 6.8, u: 14, osi: false });
+  c.d(`<defs><marker id="pr-ee-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const pus = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ee-q)"/>`);
+  const panel = (x, R, P, vrh, naslov, dh) => {
+    c.crta([x, 0], [x + 9.4, 0], "s-os"); c.crta([x, 0], [x, 6.2], "s-os");
+    c.napis([x, 6.2], "H", "s-txt-b", 5, 4, "start");
+    c.crta([x, R], [x + 8.9, R], "s-os"); c.crta([x, P], [x + 8.9, P], "s-os");
+    c.krivulja(0, 1, (t) => [x + 0.5 + 7.2 * t, t < 0.5 ? R + (vrh - R) * Math.sin(Math.PI * t) ** 2 : P + (vrh - P) * Math.sin(Math.PI * t) ** 2], "s-k1");
+    c.napis([x, R], "R", "s-txt-b", -4, 4, "end");
+    c.napis([x, P], "P", "s-txt-b", -4, 4, "end");
+    pus([x + 8.6, R], [x + 8.6, P], "s-k3");
+    c.napis([x + 8.6, (R + P) / 2], dh, "s-txt-k3", 4, 4, "start");
+    c.napis([x + 4.7, 0], naslov, "s-txt-b", 0, 15, "middle");
+  };
+  panel(0, 3.4, 1.2, 5.6, "eksotermna: P pod R", "ΔH &lt; 0");
+  panel(13.4, 1.2, 3.4, 5.6, "endotermna: P nad R", "ΔH &gt; 0");
+  return c.svg("Eksotermna sprošča toploto, endotermna jo porablja");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
