@@ -1507,5 +1507,20 @@ risbe.binomska_stolpci = () => {
   return c.svg("B(10; 0,3): višina stolpca je P(X = k), vsota vseh je 1");
 };
 
+risbe.tabela_2x2 = () => {
+  const c = platno("pr-t2", { x0: 0, x1: 16, y0: 0, y1: 7.2, u: 20, osi: false });
+  const celica = (x, y, t, cls, w = 3) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 1.6)}" width="${w * 20}" height="${1.6 * 20}" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>`); c.napis([x + w / 2, y + 0.8], t, cls, 0, 5, "middle"); };
+  celica(3, 4, "f₁₁", "s-txt-k1"); celica(6, 4, "f₁₂", "s-txt-k2"); celica(9, 4, "f₁•", "s-txt-b");
+  celica(3, 2.4, "f₂₁", "s-txt-k2"); celica(6, 2.4, "f₂₂", "s-txt-k1"); celica(9, 2.4, "f₂•", "s-txt-b");
+  celica(3, 0.8, "f•₁", "s-txt-b"); celica(6, 0.8, "f•₂", "s-txt-b"); celica(9, 0.8, "n", "s-txt-b");
+  c.napis([4.5, 6.1], "Y₁", "s-txt-b", 0, 0, "middle"); c.napis([7.5, 6.1], "Y₂", "s-txt-b", 0, 0, "middle"); c.napis([10.5, 6.1], "Σ", "s-txt-b", 0, 0, "middle");
+  c.napis([2.6, 4.8], "X₁", "s-txt-b", 0, 5, "end"); c.napis([2.6, 3.2], "X₂", "s-txt-b", 0, 5, "end"); c.napis([2.6, 1.6], "Σ", "s-txt-b", 0, 5, "end");
+  c.crta([5.1, 4.55], [6.9, 3.45], "s-k1"); c.crta([6.9, 4.55], [5.1, 3.45], "s-k2");
+  c.napis([12.4, 4.8], "f₁₁f₂₂", "s-txt-k1", 0, 5, "start");
+  c.napis([12.4, 3.2], "− f₁₂f₂₁", "s-txt-k2", 0, 5, "start");
+  c.napis([12.4, 1.6], "χ² ≥ 3,841", "s-txt-b", 0, 5, "start");
+  return c.svg("Navzkrižna produkta v števcu, štiri robne vsote v imenovalcu");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

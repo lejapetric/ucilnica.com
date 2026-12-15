@@ -118,6 +118,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(f' = \frac{f_{i\bullet} f_{\bullet j}}{n}\) :: pričakovana frekvenca :: 
 \(\chi^2 = \sum \frac{(f - f')^2}{f'}\) :: splošno :: \(df = (v-1)(s-1)\)
 \(\chi^2 = \frac{n(f_{11}f_{22} - f_{12}f_{21})^2}{f_{1\bullet} f_{2\bullet} f_{\bullet1} f_{\bullet2}}\) :: tabela 2 × 2 :: \(df = 1\), \(\chi^2_{0{,}05} = 3{,}841\)
+@ tabela_2x2 :: Tabela 2 × 2 in formula za χ²
 ## Moč povezanosti
 \(C = \sqrt{\frac{\chi^2}{\chi^2 + n}}\) :: kontingenčni koeficient :: 
 \(C_{nor} = C\sqrt2\) :: normirani (2 × 2), od 0 do 1 :: do 0,2 šibka, nad 0,5 močna
