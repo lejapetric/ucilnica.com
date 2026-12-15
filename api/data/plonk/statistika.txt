@@ -156,4 +156,5 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(T\) liho \(n\) :: …, −1, 0, 1, … :: 
 \(T\) sodo \(n\) :: …, −3, −1, 1, 3, … (korak 2) :: 
 \(\hat a = \frac{\sum y}{n}\), \(\hat b = \frac{\sum Ty}{\sum T^2}\) :: trend \(y(T) = \hat a + \hat b T\) :: 
+@ linearni_trend :: Podatki in premica trenda (n = 7)
 ! Pri sodem \(n\) je letna sprememba \(2\hat b\).
