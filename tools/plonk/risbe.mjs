@@ -1536,5 +1536,23 @@ risbe.korelacija_oblaki = () => {
   return c.svg("Smer oblaka da predznak r, ožina oblaka pa moč povezanosti");
 };
 
+risbe.interval_zaupanja = () => {
+  const c = platno("pr-iz", { x0: -4.2, x1: 4.2, y0: -1.5, y1: 4.6, u: 34, osi: false });
+  const g = (x) => 4 * Math.exp(-x * x / 2);
+  const z = 1.96;
+  c.crta([-4, 0], [4, 0], "s-os");
+  const obm = (a, b, barva) => { const t = []; for (let i = 0; i <= 40; i++) { const x = a + (b - a) * i / 40; t.push(`${c.X(x)},${c.Y(g(x))}`); } c.d(`<path d="M${c.X(a)},${c.Y(0)}L${t.join("L")}L${c.X(b)},${c.Y(0)}Z" fill="${barva}" fill-opacity="0.22" stroke="none"/>`); };
+  obm(-z, z, "#4F46E5"); obm(-4, -z, "#DC2626"); obm(z, 4, "#DC2626");
+  c.krivulja(-4, 4, (x) => [x, g(x)], "s-k1");
+  c.crta([0, 0], [0, 4], "s-pom");
+  c.napis([0, 1.6], "1 − α", "s-txt-k1", 0, 0, "middle");
+  c.napis([-2.6, 0.5], "α/2", "s-txt-k2", 0, 0, "middle"); c.napis([2.6, 0.5], "α/2", "s-txt-k2", 0, 0, "middle");
+  c.crta([-z, 0], [-z, -0.25], "s-os"); c.crta([z, 0], [z, -0.25], "s-os");
+  c.napis([0, 0], "x̄", "s-txt-b", 0, 16, "middle");
+  c.napis([-z, 0], "x̄ − TS", "s-txt-b", 0, 16, "middle"); c.napis([z, 0], "x̄ + TS", "s-txt-b", 0, 16, "middle");
+  c.napis([0, 0], "TS = z · s/√n  (n < 30: t)", "s-txt-k1", 0, 38, "middle");
+  return c.svg("Interval zaupanja: osrednja ploščina 1 − α, v vsakem repu α/2");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

@@ -90,6 +90,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(\bar x \pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}\) :: povprečje, majhen vzorec :: \(df = n - 1\)
 \(p \pm z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}\) :: delež :: 
 \((\bar x_1 - \bar x_2) \pm z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\) :: razlika povprečij :: 
+@ interval_zaupanja :: Interval zaupanja za povprečje
 ## Velikost vzorca
 \(n = \left(\frac{z\sigma}{e}\right)^2\) :: za povprečje :: zaokroži navzgor
 \(n = \frac{z^2 p(1-p)}{e^2}\) :: za delež; neznan \(p\): \(0{,}5\) :: 
