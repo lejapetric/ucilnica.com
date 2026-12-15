@@ -27,7 +27,7 @@
           <p>Eksponentna in logaritemska funkcija sta si inverzni. Katalog zahteva grafa, preproste eksponentne enačbe (skupna osnova, izpostavljanje), definicijo logaritma, pravila, prehod k novi osnovi in logaritemske enačbe. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>8</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>12</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>17</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>40 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -146,9 +146,8 @@
               <li><p class="korak">Izračunaj ničlo in začetno vrednost.</p><div class="na-nalogi"><p>\(2^{x - 1} = 2\), \(x = 2\). \(f(0) = \frac{1}{2} - 2 = -\frac{3}{2}\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = \left(\frac{1}{3}\right)^x + 1\).</p><div class="na-nalogi"><p>Asimptota \(y = 1\), \(Z_f = (1, \infty)\), pada, ni ničle, \(f(0) = 2\).</p></div></li>
-              <li><p class="korak">\(f(x) = -2^x\).</p><div class="na-nalogi"><p>Zrcaljenje čez os \(x\): \(Z_f = (-\infty, 0)\), pada, \(f(0) = -1\).</p></div></li>
-              <li><p class="korak">\(f(x) = 3^{x + 2}\).</p><div class="na-nalogi"><p>Levo za 2: gre skozi \((-2, 1)\), \(f(0) = 9\), asimptota \(y = 0\).</p></div></li>
+              <li><p class="korak">Narišite graf funkcije \(f(x) = \left(\frac{1}{3}\right)^x + 1\). Zapišite asimptoto, zalogo vrednosti, ničlo in začetno vrednost.</p><div class="na-nalogi"><p>osnovna \(\left(\frac{1}{3}\right)^x\), \(+1\): gor za 1</p><p>asimptota \(y = 1\); \((0, 1) \to (0, 2)\), \((-1, 3) \to (-1, 4)\)</p><p>\(Z_f = (1, \infty)\), pada</p><p>ničle ni (\(\left(\frac{1}{3}\right)^x = -1\) nima rešitve), \(f(0) = 2\)</p></div></li>
+              <li><p class="korak">Narišite graf funkcije \(f(x) = 3^{x + 2} - 1\). Zapišite asimptoto, zalogo vrednosti, ničlo in začetno vrednost.</p><div class="na-nalogi"><p>osnovna \(3^x\); levo za 2, dol za 1</p><p>asimptota \(y = -1\); \((0, 1) \to (-2, 0)\), \((1, 3) \to (-1, 2)\)</p><p>\(Z_f = (-1, \infty)\), narašča</p><p>ničla \(3^{x + 2} = 1\): \(x = -2\); \(f(0) = 9 - 1 = 8\)</p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
@@ -162,9 +161,9 @@
               <li><p class="korak">Zapiši predpis in preveri.</p><div class="na-nalogi"><p>\(f(x) = 4 \cdot 2^x - 3\); \(f(0) = 1\). Drži.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = a^x\) gre skozi \((2, 9)\).</p><div class="na-nalogi"><p>\(a^2 = 9\), \(a = 3\) (osnova je pozitivna).</p></div></li>
-              <li><p class="korak">\(f(x) = b \cdot a^x\) gre skozi \((0, 5)\) in \((1, 15)\).</p><div class="na-nalogi"><p>\(b = 5\), \(5a = 15\), \(a = 3\).</p></div></li>
-              <li><p class="korak">\(f(x) = 2^{x - c}\) gre skozi \((3, 4)\).</p><div class="na-nalogi"><p>\(3 - c = 2\), \(c = 1\).</p></div></li>
+              <li><p class="korak">Graf funkcije \(f(x) = b \cdot 3^x + d\) ima asimptoto \(y = 2\) in seka os \(y\) v točki \((0, -1)\). Določite \(b\) in \(d\).</p><div class="na-nalogi"><p>\(d = 2\)</p><p>\(-1 = b \cdot 3^0 + 2\), \(b = -3\)</p><p>\(f(x) = -3 \cdot 3^x + 2\); \(f(0) = -1\) ✓</p></div></li>
+              <li><p class="korak">Funkcija \(f(x) = b \cdot a^x\) gre skozi točki \((0, 5)\) in \((1, 15)\). Določite \(a\) in \(b\).</p><div class="na-nalogi"><p>\((0, 5)\): \(b \cdot a^0 = 5\), \(b = 5\)</p><p>\((1, 15)\): \(5a = 15\), \(a = 3\)</p><p>\(f(x) = 5 \cdot 3^x\) ✓</p></div></li>
+              <li><p class="korak">Funkcija \(f(x) = a^x\) gre skozi točko \((2, 9)\). Določite \(a\).</p><div class="na-nalogi"><p>\(a^2 = 9\)</p><p>\(a = 3\) (osnova je pozitivna)</p><p>\(f(x) = 3^x\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -201,13 +200,28 @@
               <li><p class="korak">Reši dobljeno enačbo in preveri.</p><div class="na-nalogi"><p>\(x = 5\). Preizkus: \(4^6 = 4096 = 8^4\). Drži.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(3^{x^2 - x} = 9\).</p><div class="na-nalogi"><p>\(x^2 - x = 2\): \(x = 2\), \(x = -1\).</p></div></li>
-              <li><p class="korak">\(5^{x + 1} - 5^x = 100\).</p><div class="na-nalogi"><p>\(5^x \cdot 4 = 100\), \(5^x = 25\), \(x = 2\).</p></div></li>
-              <li><p class="korak">\(\left(\frac{1}{2}\right)^x = 16\).</p><div class="na-nalogi"><p>\(2^{-x} = 2^4\), \(x = -4\).</p></div></li>
+              <li><p class="korak">Rešite enačbo \(9^{x - 1} = 27^{x}\).</p><div class="na-nalogi"><p>\(3^{2(x - 1)} = 3^{3x}\)</p><p>\(2x - 2 = 3x\)</p><p>\(x = -2\); preizkus: \(9^{-3} = 3^{-6} = 27^{-2}\) ✓</p></div></li>
+              <li><p class="korak">Rešite enačbo \(3^{x^2 - x} = 9\).</p><div class="na-nalogi"><p>\(3^{x^2 - x} = 3^2\)</p><p>\(x^2 - x - 2 = 0\), \((x - 2)(x + 1) = 0\)</p><p>\(x = 2\) ali \(x = -1\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(\left(\frac{1}{2}\right)^x = 16\).</p><div class="na-nalogi"><p>\(2^{-x} = 2^4\)</p><p>\(-x = 4\)</p><p>\(x = -4\)</p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Eksponentna enačba z novo neznanko</h4>
+              <h4>Naloga 4: Eksponentna enačba z izpostavljanjem</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> V enačbi je vsota ali razlika potenc z isto osnovo in različnimi eksponenti, npr. \(5^{x + 1} - 5^x\).</p><ul class="kljucne"><li>„\(a^{x + 1} \pm a^x\)“</li><li>„izpostavi“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(5^{x + 1} - 5^x = 100\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vsako potenco zapiši z \(a^x\): \(a^{x + k} = a^k \cdot a^x\).</p><div class="na-nalogi"><p>\(5 \cdot 5^x - 5^x = 100\)</p></div></li>
+              <li><p class="korak">Izpostavi \(a^x\) in deli.</p><div class="na-nalogi"><p>\(5^x(5 - 1) = 100\) <span class="nn-op">/ \(: 4\)</span></p><p>\(5^x = 25\)</p></div></li>
+              <li><p class="korak">Reši na isto osnovo.</p><div class="na-nalogi"><p>\(5^x = 5^2\), \(x = 2\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite enačbo \(2^{x + 2} + 2^x = 40\).</p><div class="na-nalogi"><p>\(4 \cdot 2^x + 2^x = 40\)</p><p>\(5 \cdot 2^x = 40\), \(2^x = 8\)</p><p>\(x = 3\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(3^{x + 1} - 3^{x - 1} = 24\).</p><div class="na-nalogi"><p>\(3 \cdot 3^x - \frac{1}{3} \cdot 3^x = 24\)</p><p>\(\frac{8}{3} \cdot 3^x = 24\), \(3^x = 9\)</p><p>\(x = 2\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Eksponentna enačba z novo neznanko</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v enačbi nastopata \(a^x\) in \(a^{2x}\) (npr. \(4^x\) in \(2^x\), \(9^x\) in \(3^x\)).</p><ul class="kljucne"><li>\(4^x\) in \(2^x\) v isti enačbi</li><li>\(9^x - 3^x\)</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(4^x - 6 \cdot 2^x + 8 = 0\).</p></div>
@@ -217,9 +231,8 @@
               <li><p class="korak">Vrni se k \(x\).</p><div class="na-nalogi"><p>\(2^x = 2\): \(x = 1\); \(2^x = 4\): \(x = 2\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(9^x - 3^x - 6 = 0\).</p><div class="na-nalogi"><p>\(t^2 - t - 6 = 0\): \(t = 3\) (\(t = -2\) zavržemo), \(x = 1\).</p></div></li>
-              <li><p class="korak">\(4^x + 2^{x + 1} = 3\).</p><div class="na-nalogi"><p>\(t^2 + 2t - 3 = 0\): \(t = 1\), \(x = 0\).</p></div></li>
-              <li><p class="korak">\(2^x = 5\).</p><div class="na-nalogi"><p>Ni iste osnove: \(x = \frac{\log 5}{\log 2} \approx 2{,}32\).</p></div></li>
+              <li><p class="korak">Rešite enačbo \(9^x - 3^x - 6 = 0\).</p><div class="na-nalogi"><p>\(t = 3^x\): \(t^2 - t - 6 = 0\)</p><p>\((t - 3)(t + 2) = 0\): \(t = 3\), \(t = -2\) zavržemo</p><p>\(3^x = 3\), \(x = 1\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(4^x + 2^{x + 1} - 3 = 0\).</p><div class="na-nalogi"><p>\(t = 2^x\), \(2^{x + 1} = 2t\): \(t^2 + 2t - 3 = 0\)</p><p>\((t + 3)(t - 1) = 0\): \(t = 1\), \(t = -3\) zavržemo</p><p>\(2^x = 1\), \(x = 0\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -290,8 +303,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Rast, razpad in obresti</h4>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Rast, razpad in obresti</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „se podvoji“, „razpolovni čas“, „raste za \(p\,\%\) na leto“, „obresti“.</p><ul class="kljucne"><li>„vsakih … ur se podvoji“</li><li>„razpolovni čas“</li><li>„letna obrestna mera“</li><li>„upada za … % na leto“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Število bakterij se vsake 3 ure podvoji. Na začetku jih je 500. Koliko jih je po 12 urah in kdaj jih bo 32 000?</p></div>
@@ -301,9 +314,8 @@
               <li><p class="korak">Za čas pri dani vrednosti reši eksponentno enačbo.</p><div class="na-nalogi"><p>\(500 \cdot 2^{t/3} = 32\,000\), \(2^{t/3} = 64 = 2^6\), \(t = 18\) ur.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">1000 € naložimo po 3 % letno z obrestnimi obrestmi. Koliko imamo po 5 letih?</p><div class="na-nalogi"><p>\(1000 \cdot 1{,}03^5 \approx 1159{,}27\) €.</p></div></li>
-              <li><p class="korak">Snov z razpolovnim časom 5 let ima maso 80 g. Koliko je ostane po 15 letih?</p><div class="na-nalogi"><p>\(80 \cdot \left(\frac{1}{2}\right)^3 = 10\) g (slika zgoraj).</p></div></li>
-              <li><p class="korak">Ali je pri \(x = 10\) večji \(x^3\) ali \(2^x\)?</p><div class="na-nalogi"><p>\(10^3 = 1000\), \(2^{10} = 1024\): \(2^x\).</p></div></li>
+              <li><p class="korak">Snov z razpolovnim časom 5 let ima maso 80 g. Koliko je ostane po 15 letih in kdaj bo ostalo 5 g?</p><div class="na-nalogi"><p>\(m(t) = 80 \cdot \left(\frac{1}{2}\right)^{t/5}\)</p><p>\(m(15) = 80 \cdot \left(\frac{1}{2}\right)^3 = 10\) g</p><p>\(80 \cdot \left(\frac{1}{2}\right)^{t/5} = 5\), \(\left(\frac{1}{2}\right)^{t/5} = \frac{1}{16}\)</p><p>\(\frac{t}{5} = 4\), \(t = 20\) let</p></div></li>
+              <li><p class="korak">1000 € naložimo po 3 % letno z obrestnimi obrestmi. Koliko imamo po 5 letih in kdaj bomo imeli 2000 €?</p><div class="na-nalogi"><p>\(G(t) = 1000 \cdot 1{,}03^t\)</p><p>\(G(5) = 1000 \cdot 1{,}03^5 \approx 1159{,}27\) €</p><p>\(1{,}03^t = 2\), \(t = \frac{\log 2}{\log 1{,}03} \approx 23{,}4\)</p><p>po 24 letih</p></div></li>
               </ol>
             </div>
           </div>
@@ -409,8 +421,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Graf in lastnosti logaritemske funkcije</h4>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Graf in lastnosti logaritemske funkcije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> predpis z logaritmom in premiki ali zrcaljenji.</p><ul class="kljucne"><li>„narišite graf logaritemske funkcije“</li><li>„asimptota“</li><li>„ničla in začetna vrednost“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = \log_2(x + 3) - 1\) ter zapišite definicijsko območje, asimptoto, ničlo in začetno vrednost.</p></div>
@@ -421,13 +433,12 @@
               <li><p class="korak">Nariši graf ob asimptoti in zapiši \(Z_f\).</p><div class="na-nalogi"><p>\(Z_f = \mathbb{R}\), funkcija narašča (slika zgoraj).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = \log_{\frac{1}{2}} x\).</p><div class="na-nalogi"><p>\(D_f = (0, \infty)\), pada, ničla \(1\), gre skozi \((2, -1)\).</p></div></li>
-              <li><p class="korak">\(f(x) = \log_3(x - 2)\).</p><div class="na-nalogi"><p>Asimptota \(x = 2\), ničla \(x = 3\), gre skozi \((5, 1)\).</p></div></li>
-              <li><p class="korak">\(f(x) = -\ln x\).</p><div class="na-nalogi"><p>Zrcaljenje \(\ln x\) čez os \(x\): pada, ničla \(1\), gre skozi \((e, -1)\).</p></div></li>
+              <li><p class="korak">Narišite graf funkcije \(f(x) = \log_3(x - 2)\) ter zapišite definicijsko območje, asimptoto, ničlo in začetno vrednost.</p><div class="na-nalogi"><p>\(x - 2 \gt 0\): \(D_f = (2, \infty)\), asimptota \(x = 2\)</p><p>desno 2: \((1, 0) \to (3, 0)\), \((3, 1) \to (5, 1)\)</p><p>ničla \(x = 3\); \(f(0)\) ne obstaja (\(0 \notin D_f\))</p><p>\(Z_f = \mathbb{R}\), narašča</p></div></li>
+              <li><p class="korak">Narišite graf funkcije \(f(x) = \log_{\frac{1}{2}} x + 1\) ter zapišite definicijsko območje, asimptoto, ničlo in začetno vrednost.</p><div class="na-nalogi"><p>\(D_f = (0, \infty)\), asimptota \(x = 0\)</p><p>gor 1: \((1, 0) \to (1, 1)\), \((2, -1) \to (2, 0)\)</p><p>ničla \(x = 2\); začetne vrednosti ni</p><p>\(Z_f = \mathbb{R}\), pada</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-7">
-              <h4>Naloga 7: Definicijsko območje funkcije z logaritmom</h4>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Definicijsko območje funkcije z logaritmom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v predpisu je logaritem izraza z \(x\), sprašujejo po \(D_f\).</p><ul class="kljucne"><li>„definicijsko območje“ z logaritmom</li><li>„za katere \(x\) je izraz definiran“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite definicijsko območje funkcije \(f(x) = \log(x^2 - 4x)\).</p></div>
@@ -437,9 +448,8 @@
               <li><p class="korak">Vzemi presek vseh pogojev.</p><div class="na-nalogi"><p>\(D_f = (-\infty, 0) \cup (4, \infty)\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(f(x) = \log_2(5 - x)\).</p><div class="na-nalogi"><p>\(x &lt; 5\): \(D_f = (-\infty, 5)\).</p></div></li>
-              <li><p class="korak">\(f(x) = \ln \dfrac{x - 1}{x + 2}\).</p><div class="na-nalogi"><p>Ulomek pozitiven: \(D_f = (-\infty, -2) \cup (1, \infty)\).</p></div></li>
-              <li><p class="korak">\(f(x) = \log(x - 1) + \log(3 - x)\).</p><div class="na-nalogi"><p>\(x &gt; 1\) in \(x &lt; 3\): \(D_f = (1, 3)\).</p></div></li>
+              <li><p class="korak">Določite definicijsko območje funkcije \(f(x) = \ln \dfrac{x - 1}{x + 2}\).</p><div class="na-nalogi"><p>\(\frac{x - 1}{x + 2} \gt 0\)</p><p>ničla števca 1, pol \(-2\); ulomek pozitiven zunaj</p><p>\(D_f = (-\infty, -2) \cup (1, \infty)\)</p></div></li>
+              <li><p class="korak">Določite definicijsko območje funkcije \(f(x) = \log(x - 1) + \log(3 - x)\).</p><div class="na-nalogi"><p>\(x - 1 \gt 0\): \(x \gt 1\)</p><p>\(3 - x \gt 0\): \(x \lt 3\)</p><p>\(D_f = (1, 3)\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -467,8 +477,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-8">
-              <h4>Naloga 8: Izračunaj logaritem po definiciji</h4>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Izračunaj logaritem po definiciji</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> logaritem števila, ki je potenca osnove (tudi ulomek ali koren), ali enačba \(\log_a x = b\) z neznano osnovo ali argumentom.</p><ul class="kljucne"><li>„izračunajte brez računala“</li><li>\(\log_3 \frac{1}{9}\)</li><li>\(\log_x 16 = 4\)</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\log_8 4\).</p></div>
@@ -478,13 +488,13 @@
               <li><p class="korak">Izenači eksponenta.</p><div class="na-nalogi"><p>\(3y = 2\), \(y = \frac{2}{3}\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(\log_3 \frac{1}{9}\).</p><div class="na-nalogi"><p>\(3^y = 3^{-2}\): \(-2\).</p></div></li>
-              <li><p class="korak">\(\log_{\frac{1}{2}} 8\).</p><div class="na-nalogi"><p>\(2^{-y} = 2^3\): \(-3\).</p></div></li>
-              <li><p class="korak">\(\log_x 16 = 4\).</p><div class="na-nalogi"><p>\(x^4 = 16\), \(x = 2\) (osnova je pozitivna).</p></div></li>
+              <li><p class="korak">Izračunajte \(\log_3 \frac{1}{9}\).</p><div class="na-nalogi"><p>\(3^y = \frac{1}{9}\)</p><p>\(3^y = 3^{-2}\)</p><p>\(y = -2\)</p></div></li>
+              <li><p class="korak">Izračunajte \(\log_{\frac{1}{2}} 8\).</p><div class="na-nalogi"><p>\(\left(\frac{1}{2}\right)^y = 8\)</p><p>\(2^{-y} = 2^3\)</p><p>\(y = -3\)</p></div></li>
+              <li><p class="korak">Izračunajte \(\log_{4} \sqrt{2}\).</p><div class="na-nalogi"><p>\(4^y = \sqrt{2}\)</p><p>\(2^{2y} = 2^{\frac{1}{2}}\)</p><p>\(y = \frac{1}{4}\)</p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-9">
-              <h4>Naloga 9: Uporabi pravila za logaritme</h4>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Izračunaj izraz s pravili za logaritme</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> vsota ali razlika logaritmov z isto osnovo, koeficienti pred logaritmi, ali „izrazite z \(\log a\), \(\log b\)“.</p><ul class="kljucne"><li>„poenostavite“</li><li>„izrazite z“</li><li>„če je \(\log 2 = p\)“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte \(\log_2 12 + \log_2 6 - \log_2 9\).</p></div>
@@ -494,9 +504,22 @@
               <li><p class="korak">Izračunaj po definiciji.</p><div class="na-nalogi"><p>\(\log_2 8 = 3\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(2\log 5 + \log 4\).</p><div class="na-nalogi"><p>\(\log(25 \cdot 4) = \log 100 = 2\).</p></div></li>
-              <li><p class="korak">Izrazite \(\log \dfrac{a^2\sqrt{b}}{c}\).</p><div class="na-nalogi"><p>\(2\log a + \frac{1}{2}\log b - \log c\).</p></div></li>
-              <li><p class="korak">Če je \(\log 2 = p\) in \(\log 3 = q\), izrazite \(\log 12\).</p><div class="na-nalogi"><p>\(\log(2^2 \cdot 3) = 2p + q\).</p></div></li>
+              <li><p class="korak">Izračunajte \(2\log 5 + \log 4\).</p><div class="na-nalogi"><p>\(2\log 5 = \log 25\)</p><p>\(\log(25 \cdot 4) = \log 100\)</p><p>\(= 2\)</p></div></li>
+              <li><p class="korak">Izračunajte \(\log_3 54 - \log_3 2 + 2\log_3 3\).</p><div class="na-nalogi"><p>\(2\log_3 3 = \log_3 9\)</p><p>\(\log_3 \frac{54 \cdot 9}{2} = \log_3 243\)</p><p>\(= 5\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Razčleni logaritem izraza</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Logaritem produkta, kvocienta ali potence zapiši kot vsoto oziroma razliko logaritmov (ali z danimi \(p\), \(q\)).</p><ul class="kljucne"><li>„izrazite z \(\log a\), \(\log b\)“</li><li>„\(\log 2 = p\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izrazite \(\log \dfrac{a^2\sqrt{b}}{c}\) z \(\log a\), \(\log b\) in \(\log c\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Kvocient razdeli v razliko, produkt v vsoto.</p><div class="na-nalogi"><p>\(\log a^2 + \log \sqrt{b} - \log c\)</p></div></li>
+              <li><p class="korak">Koren zapiši kot potenco in eksponente prestavi pred logaritem.</p><div class="na-nalogi"><p>\(\sqrt{b} = b^{\frac{1}{2}}\)</p><p>\(2\log a + \frac{1}{2}\log b - \log c\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(\log 2 = p\), \(\log 3 = q\). Izrazite \(\log 12\).</p><div class="na-nalogi"><p>\(12 = 2^2 \cdot 3\)</p><p>\(\log 12 = 2\log 2 + \log 3\)</p><p>\(= 2p + q\)</p></div></li>
+              <li><p class="korak">\(\log 2 = p\), \(\log 3 = q\). Izrazite \(\log 1{,}5\).</p><div class="na-nalogi"><p>\(1{,}5 = \frac{3}{2}\)</p><p>\(\log 3 - \log 2\)</p><p>\(= q - p\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -520,8 +543,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-10">
-              <h4>Naloga 10: Enačbe z osnovo 10 ali \(e\) (računalo)</h4>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Enačbe z osnovo 10 ali \(e\) (računalo)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enačba z \(10^x\) ali \(e^x\), ki je ne moremo zapisati na isto osnovo; ali vprašanje o številu mest.</p><ul class="kljucne"><li>„na tri decimalke“</li><li>\(e^x = 7\)</li><li>„koliko mest ima“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(3 e^{2x} = 12\).</p></div>
@@ -531,9 +554,22 @@
               <li><p class="korak">Izrazi \(x\) in izračunaj z računalom.</p><div class="na-nalogi"><p>\(x = \frac{\ln 4}{2} = \ln 2 \approx 0{,}693\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(10^{x - 1} = 0{,}02\).</p><div class="na-nalogi"><p>\(x - 1 = \log 0{,}02 \approx -1{,}699\), \(x \approx -0{,}699\).</p></div></li>
-              <li><p class="korak">\(\ln x = 2\).</p><div class="na-nalogi"><p>\(x = e^2 \approx 7{,}389\).</p></div></li>
-              <li><p class="korak">Koliko mest ima \(2^{100}\)?</p><div class="na-nalogi"><p>\(\log 2^{100} = 100 \log 2 \approx 30{,}10\): 31 mest.</p></div></li>
+              <li><p class="korak">Rešite enačbo \(10^{x - 1} = 0{,}02\).</p><div class="na-nalogi"><p>potenca je že osamljena</p><p>\(x - 1 = \log 0{,}02\)</p><p>\(x = 1 + \log 0{,}02 \approx -0{,}699\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(2e^{2x} + 1 = 7\).</p><div class="na-nalogi"><p>\(2e^{2x} = 6\), \(e^{2x} = 3\)</p><p>\(2x = \ln 3\)</p><p>\(x = \frac{\ln 3}{2} \approx 0{,}549\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Koliko mest ima veliko število</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Vprašanje, koliko števk ima potenca, ki je ne moreš izračunati.</p><ul class="kljucne"><li>„koliko mest“</li><li>„koliko števk“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko mest ima število \(2^{100}\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izračunaj desetiški logaritem.</p><div class="na-nalogi"><p>\(\log 2^{100} = 100 \log 2 \approx 30{,}10\)</p></div></li>
+              <li><p class="korak">Število mest je celi del logaritma plus 1.</p><div class="na-nalogi"><p>\(30 + 1 = 31\) mest</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koliko mest ima število \(3^{50}\)?</p><div class="na-nalogi"><p>\(50 \log 3 \approx 23{,}86\)</p><p>\(23 + 1 = 24\) mest</p></div></li>
+              <li><p class="korak">Koliko mest ima število \(2^{64}\)?</p><div class="na-nalogi"><p>\(64 \log 2 \approx 19{,}27\)</p><p>\(19 + 1 = 20\) mest</p></div></li>
               </ol>
             </div>
           </div>
@@ -558,8 +594,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-11">
-              <h4>Naloga 11: Prehod k novi osnovi</h4>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Prehod k novi osnovi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> logaritem z osnovo, ki je ni na računalu, produkt logaritmov z različnimi osnovami, ali eksponentna enačba z različnima osnovama.</p><ul class="kljucne"><li>\(\log_5 20\) z računalom</li><li>\(\log_2 3 \cdot \log_3 8\)</li><li>\(3^x = 2^{x + 1}\)</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na tri decimalke izračunajte \(\log_5 20\).</p></div>
@@ -569,9 +605,24 @@
               <li><p class="korak">Zaokroži.</p><div class="na-nalogi"><p>\(\log_5 20 \approx 1{,}861\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(\log_2 3 \cdot \log_3 8\).</p><div class="na-nalogi"><p>\(\frac{\log 3}{\log 2} \cdot \frac{\log 8}{\log 3} = \log_2 8 = 3\).</p></div></li>
-              <li><p class="korak">\(\log_9 27\).</p><div class="na-nalogi"><p>\(\frac{\log_3 27}{\log_3 9} = \frac{3}{2}\).</p></div></li>
-              <li><p class="korak">\(3^x = 2^{x + 1}\).</p><div class="na-nalogi"><p>\(x\ln 3 = (x + 1)\ln 2\), \(x = \frac{\ln 2}{\ln 3 - \ln 2} \approx 1{,}710\).</p></div></li>
+              <li><p class="korak">Na tri decimalke izračunajte \(\log_3 7\).</p><div class="na-nalogi"><p>\(\log_3 7 = \frac{\ln 7}{\ln 3}\)</p><p>\(= \frac{1{,}9459}{1{,}0986}\)</p><p>\(\approx 1{,}771\)</p></div></li>
+              <li><p class="korak">Izračunajte \(\log_2 3 \cdot \log_3 8\).</p><div class="na-nalogi"><p>\(\frac{\log 3}{\log 2} \cdot \frac{\log 8}{\log 3}\)</p><p>\(= \frac{\log 8}{\log 2} = \log_2 8\)</p><p>\(= 3\)</p></div></li>
+              <li><p class="korak">Izračunajte \(\log_9 27\).</p><div class="na-nalogi"><p>\(\frac{\log_3 27}{\log_3 9}\)</p><p>\(= \frac{3}{2}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-15">
+              <h4>Naloga 15: Eksponentna enačba z različnima osnovama</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Osnov ne moreš zapisati kot potenci istega števila (npr. 3 in 2), zato logaritmiraš.</p><ul class="kljucne"><li>„\(3^x = 2^{x + 1}\)“</li><li>„\(2^x = 5\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(3^x = 2^{x + 1}\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Logaritmiraj obe strani in eksponente prestavi pred logaritem.</p><div class="na-nalogi"><p>\(x\ln 3 = (x + 1)\ln 2\)</p></div></li>
+              <li><p class="korak">Člene z \(x\) zberi na eni strani in izpostavi \(x\).</p><div class="na-nalogi"><p>\(x(\ln 3 - \ln 2) = \ln 2\)</p></div></li>
+              <li><p class="korak">Izrazi \(x\) in izračunaj.</p><div class="na-nalogi"><p>\(x = \frac{\ln 2}{\ln 3 - \ln 2} \approx 1{,}710\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite enačbo \(2^x = 5\).</p><div class="na-nalogi"><p>\(x\ln 2 = \ln 5\)</p><p>\(x = \frac{\ln 5}{\ln 2} \approx 2{,}322\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(5^x = 3^{x + 1}\).</p><div class="na-nalogi"><p>\(x\ln 5 = (x + 1)\ln 3\)</p><p>\(x(\ln 5 - \ln 3) = \ln 3\)</p><p>\(x = \frac{\ln 3}{\ln 5 - \ln 3} \approx 2{,}151\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -598,8 +649,8 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-12">
-              <h4>Naloga 12: Reši logaritemsko enačbo</h4>
+            <div class="tip-naloge" id="tip-16">
+              <h4>Naloga 16: Reši logaritemsko enačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neznanka je pod logaritmom.</p><ul class="kljucne"><li>„rešite enačbo“ z \(\log\)</li><li>\((\log x)^2 - 3\log x + 2 = 0\)</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(\log_2(x + 1) + \log_2(x - 1) = 3\).</p></div>
@@ -610,9 +661,23 @@
               <li><p class="korak">Preveri s pogoji.</p><div class="na-nalogi"><p>\(x = -3\) ne ustreza. Rešitev \(x = 3\).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(\log_3(2x - 1) = 2\).</p><div class="na-nalogi"><p>\(2x - 1 = 9\), \(x = 5\).</p></div></li>
-              <li><p class="korak">\(\log x = 2\log 3 - \log 2\).</p><div class="na-nalogi"><p>\(\log x = \log \frac{9}{2}\), \(x = \frac{9}{2}\).</p></div></li>
-              <li><p class="korak">\((\log x)^2 - 3\log x + 2 = 0\).</p><div class="na-nalogi"><p>\(t = \log x\): \(t = 1, 2\), torej \(x = 10\), \(x = 100\).</p></div></li>
+              <li><p class="korak">Rešite enačbo \(\log_3(x + 2) + \log_3 x = 1\).</p><div class="na-nalogi"><p>pogoja: \(x + 2 \gt 0\), \(x \gt 0\): \(x \gt 0\)</p><p>\(\log_3\left[x(x + 2)\right] = 1\)</p><p>\(x^2 + 2x = 3\), \(x = 1\) ali \(x = -3\)</p><p>\(x = -3\) ne ustreza; rešitev \(x = 1\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(\log x = 2\log 3 - \log 2\).</p><div class="na-nalogi"><p>pogoj: \(x \gt 0\)</p><p>\(\log x = \log 9 - \log 2 = \log \frac{9}{2}\)</p><p>\(x = \frac{9}{2}\) ✓</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-17">
+              <h4>Naloga 17: Logaritemska enačba z novo neznanko</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> V enačbi nastopa \(\log x\) na kvadrat (ali v imenovalcu), zato vpelješ \(t = \log x\).</p><ul class="kljucne"><li>„\((\log x)^2\)“</li><li>„nova neznanka“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \((\log x)^2 - 3\log x + 2 = 0\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Uvedi \(t = \log x\).</p><div class="na-nalogi"><p>\(t^2 - 3t + 2 = 0\)</p></div></li>
+              <li><p class="korak">Reši kvadratno enačbo.</p><div class="na-nalogi"><p>\((t - 1)(t - 2) = 0\): \(t = 1\), \(t = 2\)</p></div></li>
+              <li><p class="korak">Vrni se k \(x\) in preveri pogoj \(x \gt 0\).</p><div class="na-nalogi"><p>\(\log x = 1\): \(x = 10\)</p><p>\(\log x = 2\): \(x = 100\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite enačbo \((\log_2 x)^2 - \log_2 x - 2 = 0\).</p><div class="na-nalogi"><p>\(t = \log_2 x\): \(t^2 - t - 2 = 0\)</p><p>\(t = 2\), \(t = -1\)</p><p>\(x = 4\), \(x = \frac{1}{2}\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \((\ln x)^2 = 4\).</p><div class="na-nalogi"><p>\(t = \ln x\): \(t^2 = 4\)</p><p>\(t = \pm 2\)</p><p>\(x = e^2\), \(x = e^{-2}\)</p></div></li>
               </ol>
             </div>
           </div>
