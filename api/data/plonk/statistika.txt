@@ -129,6 +129,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\) :: linearna povezanost, \(-1 \le r \le 1\) :: 
 \(S_{xy} = \sum xy - n\bar x\bar y\) :: vsote za izračun :: \(S_{xx} = \sum x^2 - n\bar x^2\)
 \(t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\) :: test \(\rho = 0\), \(df = n - 2\) :: 
+@ korelacija_oblaki :: Razsevni diagrami za različne r
 ## Fisherjeva transformacija
 \(z = \frac{\sqrt{n-3}}{2}\ln\frac{(1+r)(1-\rho_0)}{(1-r)(1+\rho_0)}\) :: test \(\rho = \rho_0\) :: 
 \(k = \frac{2z_{\alpha/2}}{\sqrt{n-3}}\), \(\rho_\mp = \frac{1+r-(1-r)e^{\pm k}}{1+r+(1-r)e^{\pm k}}\) :: interval zaupanja za \(\rho\) :: 
