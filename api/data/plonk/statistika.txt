@@ -60,6 +60,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 ## Binomska \(B(n, p)\)
 \(P(X = k) = \binom{n}{k} p^k q^{n-k}\) :: \(k\) uspehov v \(n\) neodvisnih poskusih :: \(q = 1 - p\)
 \(E = np\), \(D = npq\) :: povprečje in varianca :: 
+@ binomska_stolpci :: Binomska porazdelitev B(10; 0,3)
 ## Poissonova
 \(P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}\) :: redki dogodki v intervalu :: \(E = D = \lambda\)
 \(\lambda = np\) :: aproksimacija binomske (velik \(n\), majhen \(p\)) :: 
