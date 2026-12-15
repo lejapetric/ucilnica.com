@@ -2352,5 +2352,19 @@ risbe.ebbinghaus = () => {
   return c.svg("Ebbinghaus: največ pozabimo takoj; ponavljanje upočasni pozabljanje");
 };
 
+risbe.muller_lyer = () => {
+  const c = platno("pr-ml", { x0: 0, x1: 20, y0: -1.0, y1: 3.4, u: 24, osi: false });
+  const puscica = (x0, x1, y, ven) => {
+    c.crta([x0, y], [x1, y], "s-k1");
+    const d = ven ? 0.8 : -0.8;
+    c.crta([x0, y], [x0 + d, y + 0.7], "s-k1"); c.crta([x0, y], [x0 + d, y - 0.7], "s-k1");
+    c.crta([x1, y], [x1 - d, y + 0.7], "s-k1"); c.crta([x1, y], [x1 - d, y - 0.7], "s-k1");
+  };
+  puscica(1.5, 8.5, 2.2, true); puscica(11.5, 18.5, 2.2, false);
+  c.napis([5, 0.9], "zdi se krajša", "s-txt-k2", 0, 5, "middle"); c.napis([15, 0.9], "zdi se daljša", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0], "obe črti sta enako dolgi", "s-txt-b", 0, 5, "middle");
+  return c.svg("Müller-Lyerjeva iluzija: dražljaj obstaja, zaznava je napačna");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
