@@ -4129,5 +4129,20 @@ risbe.zoisov_krog = () => {
   return c.svg("Zoisov krog");
 };
 
+risbe.raskolnikov_pot = () => {
+  const c = platno("pr-rsk", { x0: 0, x1: 20, y0: 0, y1: 4.8, u: 24, osi: false });
+  const U = 24;
+  const st = [["teorija", "»izjemni«|ljudje", "#F1F5F9"], ["zločin", "umor|oderuhinje", "#FEE2E2"], ["krivda", "vročica,|strah", "#FEF3C7"], ["priznanje", "spodbuda|Sonje", "#E0E7FF"], ["odrešitev", "Sibirija,|ljubezen", "#DCFCE7"]];
+  st.forEach(([a, b, f], i) => {
+    const x = 0.3 + i * 3.95;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(4.4)}" width="${3.4 * U}" height="${2.3 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 1.7, 3.75], a, "s-txt-b", 0, 5, "middle"); b.split("|").forEach((s, j) => c.napis([x + 1.7, 3.05 - j * 0.6], s, "s-txt-muted", 0, 5, "middle"));
+    if (i < 4) c.d(`<line class="s-pom" x1="${c.X(x + 3.45)}" y1="${c.Y(3.4)}" x2="${c.X(x + 3.9)}" y2="${c.Y(3.4)}" marker-end="url(#pr-rsk-p)"/>`);
+  });
+  c.napis([10, 1.3], "psihološki roman: notranji boj je pomembnejši od zločina", "s-txt-k1", 0, 5, "middle");
+  c.napis([10, 0.5], "kazen ni zapor, ampak vest", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Raskolnikova pot v Zločinu in kazni");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
