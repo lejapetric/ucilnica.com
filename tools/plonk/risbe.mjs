@@ -3529,5 +3529,26 @@ risbe.registro_lettera = () => {
   return c.svg("Formalno in neformalno pismo v italijanščini");
 };
 
+risbe.presente_koncnice = () => {
+  const c = platno("pr-pk", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24, w = 3.75, h = 0.85;
+  const gl = ["", "parl-are", "legg-ere", "dorm-ire", "fin-ire"];
+  const vr = [["io", "-o", "-o", "-o", "-isco"], ["tu", "-i", "-i", "-i", "-isci"], ["lui/lei", "-a", "-e", "-e", "-isce"], ["noi", "-iamo", "-iamo", "-iamo", "-iamo"], ["voi", "-ate", "-ete", "-ite", "-ite"], ["loro", "-ano", "-ono", "-ono", "-iscono"]];
+  gl.forEach((t, i) => {
+    const x = 0.3 + i * w;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(6.4)}" width="${w * U}" height="${h * U}" fill="#F1F5F9" stroke="#C9CCD6"/>`);
+    c.napis([x + w / 2, 6.4 - h / 2], t, "s-txt-b", 0, 5, "middle");
+  });
+  vr.forEach((r, j) => {
+    const y = 6.4 - (j + 1) * h;
+    r.forEach((t, i) => {
+      const x = 0.3 + i * w, isc = t.startsWith("-isc");
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" fill="${i === 0 ? "#F1F5F9" : isc ? "#FEF3C7" : "#FFFFFF"}" stroke="#C9CCD6"/>`);
+      c.napis([x + w / 2, y - h / 2], t, i === 0 ? "s-txt-b" : isc ? "s-txt-k4" : "s-txt-k1", 0, 5, "middle");
+    });
+  });
+  return c.svg("Končnice sedanjika");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
