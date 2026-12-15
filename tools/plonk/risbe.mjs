@@ -783,5 +783,22 @@ risbe.delo_ploscina = () => {
   return c.svg("Delo spremenljive sile je ploščina pod grafom F(x); pri vzmeti je to trikotnik");
 };
 
+risbe.ploscni_kondenzator = () => {
+  const c = platno("pr-pk", { x0: -2.4, x1: 9.0, y0: -1.4, y1: 5.0, u: 24, osi: false });
+  c.d(`<defs><marker id="pr-pk-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-pk-q)"/>`);
+  c.d(`<rect class="s-k3" x="${c.X(0)}" y="${c.Y(0)}" width="${c.X(6) - c.X(0)}" height="5" fill="none"/>`);
+  c.d(`<rect class="s-k1" x="${c.X(0)}" y="${c.Y(4)}" width="${c.X(6) - c.X(0)}" height="5" fill="none"/>`);
+  c.napis([0, 4], "+", "s-txt-k1", -8, 6, "end"); c.napis([0, 0], "−", "s-txt-k3", -8, 6, "end");
+  for (const x of [1, 2.5, 4, 5.5]) vek([x, 3.8], [x, 0.4], "s-pom");
+  c.napis([1.75, 2.1], "E", "s-txt-b", 0, 4, "middle");
+  c.crta([7, 0], [7, 4], "s-k2"); c.napis([7, 2], "d", "s-txt-k2", 6, 4, "start");
+  c.tocka([4.75, 1.6], "s-tocka-2"); vek([4.75, 1.6], [4.75, 3.0], "s-k2");
+  c.napis([4.75, 1.6], "e⁻", "s-txt-k2", 8, 12, "start");
+  c.napis([4.75, 3.0], "F", "s-txt-k2", 8, 4, "start");
+  c.napis([3, 4], "U = E·d", "s-txt-b", 0, -10, "middle");
+  return c.svg("Homogeno polje med ploščama kaže od + proti −; sila na elektron kaže nasproti polju");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
