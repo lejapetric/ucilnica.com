@@ -3013,5 +3013,19 @@ risbe.lestvica_gotovosti = () => {
   return c.svg("Lestvica gotovosti modalnih glagolov");
 };
 
+risbe.veznik_predlog = () => {
+  const c = platno("pr-vp", { x0: 0, x1: 20, y0: 0, y1: 6.2, u: 24, osi: false });
+  const U = 24;
+  const r = [[5.9, "#E0E7FF", "vzrok", "because + stavek", "because of + samostalnik"], [4.4, "#FEF3C7", "dopustnost", "although + stavek", "despite / in spite of + -ing, sam."], [2.9, "#DCFCE7", "namen", "so that + stavek", "to / in order to + glagol"], [1.4, "#FEE2E2", "čas", "while + stavek", "during + samostalnik"]];
+  c.napis([6.6, 6.0], "veznik", "s-txt-k1", 0, 5, "middle"); c.napis([14.6, 6.0], "predlog / nedoločnik", "s-txt-k4", 0, 5, "middle");
+  r.forEach(([y, f, t, a, b]) => {
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y - 0.2)}" width="${19.4 * U}" height="${1.2 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([0.7, y - 0.8], t, "s-txt-b", 0, 5, "start");
+    c.napis([6.6, y - 0.8], a, "s-txt-k1", 0, 5, "middle");
+    c.napis([14.6, y - 0.8], b, "s-txt-k4", 0, 5, "middle");
+  });
+  return c.svg("Veznik ali predlog");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
