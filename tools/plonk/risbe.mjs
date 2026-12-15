@@ -1046,5 +1046,19 @@ risbe.alkalijske_talisca = () => {
   return c.svg("Alkalijske kovine: navzdol po skupini atom raste, tališče pada, reaktivnost z vodo narašča");
 };
 
+risbe.ps_trendi = () => {
+  const c = platno("pr-pt", { x0: -1.4, x1: 11.4, y0: -2.2, y1: 6.0, u: 26, osi: false });
+  c.d(`<defs><marker id="pr-pt-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-pt-q)"/>`);
+  const celica = (x, y, t) => { c.d(`<rect class="s-os" fill="none" x="${c.X(x)}" y="${c.Y(y + 1)}" width="26" height="26"/>`); if (t) c.napis([x + 0.5, y + 0.5], t, "s-txt-b", 0, 4, "middle"); };
+  for (let r = 0; r < 4; r++) { celica(0, 3 - r, ["Li", "Na", "K", "Rb"][r]); celica(1, 3 - r, ["Be", "Mg", "Ca", "Sr"][r]); }
+  for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) celica(3 + k, 3 - r, r === 0 ? ["B", "C", "N", "O", "F", "Ne"][k] : r === 1 ? ["Al", "Si", "P", "S", "Cl", "Ar"][k] : "");
+  vek([1.2, 4.6], [8.2, 4.6], "s-k2"); c.napis([4.7, 4.6], "Eᵢ, EN naraščata", "s-txt-k2", 0, -6, "middle");
+  vek([10.0, -0.2], [10.0, 3.8], "s-k2");
+  vek([8.2, -1.0], [1.2, -1.0], "s-k1"); c.napis([4.7, -1.0], "polmer narašča", "s-txt-k1", 0, 16, "middle");
+  vek([-0.6, 3.8], [-0.6, -0.2], "s-k1");
+  return c.svg("Trendi v periodnem sistemu: polmer narašča levo in navzdol, ionizacijska energija in elektronegativnost desno in navzgor (F)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
