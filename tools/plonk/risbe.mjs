@@ -961,5 +961,22 @@ risbe.klanec_sile = () => {
   return c.svg("Telo na klancu: teža razpade na Fg sin α vzdolž klanca in Fg cos α pravokotno nanj; Fn = Fg cos α");
 };
 
+risbe.u_cev = () => {
+  const c = platno("pr-uc", { x0: -1.0, x1: 10.6, y0: -0.9, y1: 7.8, u: 22, osi: false });
+  const u = 22, L = 1.6, R = 6.6, yb = 2.6, r = 2.5, w = 0.6;
+  const pot = (rr, y1, y2) => `M${c.X(L - (rr - r))},${c.Y(y1)} L${c.X(L - (rr - r))},${c.Y(yb)} A${rr * u},${rr * u} 0 0 0 ${c.X(R + (rr - r))},${c.Y(yb)} L${c.X(R + (rr - r))},${c.Y(y2)}`;
+  c.d(`<path fill="none" stroke="#4C8FE9" stroke-opacity="0.35" stroke-width="${2 * w * u}" d="${pot(r, 4.0, 6.0)}"/>`);
+  c.d(`<line stroke="#E9B44C" stroke-opacity="0.5" stroke-width="${2 * w * u}" x1="${c.X(L)}" y1="${c.Y(4.0)}" x2="${c.X(L)}" y2="${c.Y(7.0)}"/>`);
+  c.d(`<path class="s-k1" fill="none" d="${pot(r + w, 7.6, 7.6)}"/>`);
+  c.d(`<path class="s-k1" fill="none" d="${pot(r - w, 7.6, 7.6)}"/>`);
+  c.crta([0.2, 4.0], [8.0, 4.0], "s-k2");
+  c.napis([8.0, 4.0], "meja", "s-txt-k2", 4, 4, "start");
+  c.crta([0.4, 4.0], [0.4, 7.0], "s-k3"); c.napis([0.4, 5.5], "h₁", "s-txt-k3", -4, 4, "end");
+  c.crta([7.8, 4.0], [7.8, 6.0], "s-k3"); c.napis([7.8, 5.0], "h₂", "s-txt-k3", 6, 4, "start");
+  c.napis([L, 5.5], "ρ₁", "s-txt-b", 0, 4, "middle");
+  c.napis([R, 5.0], "ρ₂", "s-txt-b", 0, 4, "middle");
+  return c.svg("U-cev: na ravnini skozi mejo sta tlaka enaka, ρ₁h₁ = ρ₂h₂; lažja tekočina sega višje");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
