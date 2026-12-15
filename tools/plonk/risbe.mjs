@@ -1891,5 +1891,21 @@ risbe.kromatogram = () => {
   return c.svg("Kromatogram barvil lista: Rf je vedno med 0 in 1");
 };
 
+risbe.akcijski_potencial = () => {
+  const c = platno("pr-ap", { x0: -3.4, x1: 16.4, y0: -9.6, y1: 4.8, u: 22, osi: false });
+  const Y = (mv) => mv / 10;
+  c.crta([0, Y(-90)], [0, Y(45)], "s-os"); c.crta([0, Y(0)], [15.2, Y(0)], "s-pom");
+  for (const mv of [40, 0, -55, -70]) { c.crta([-0.15, Y(mv)], [0.15, Y(mv)], "s-os"); c.napis([0, Y(mv)], mv + " mV", "s-txt-b", -6, 4, "end"); }
+  c.crta([0, Y(-55)], [15.2, Y(-55)], "s-pom");
+  const f = (t) => t < 3 ? -70 : t < 4 ? -70 + 15 * (t - 3) : t < 5 ? -55 + 95 * Math.sin((t - 4) * Math.PI / 2) : t < 7 ? 40 - 120 * (t - 5) / 2 : t < 9 ? -80 + 10 * (t - 7) / 2 : -70;
+  c.krivulja(0.1, 15.0, (t) => [t, Y(f(t - 1.6))], "s-k1");
+  c.napis([5.9, Y(10)], "Na⁺ noter", "s-txt-k2", -6, 0, "end"); c.napis([5.9, Y(-5)], "depolarizacija", "s-txt-b", -6, 16, "end");
+  c.napis([7.8, Y(10)], "K⁺ ven", "s-txt-k2", 6, 0, "start"); c.napis([7.8, Y(-5)], "repolarizacija", "s-txt-b", 6, 16, "start");
+  c.napis([10.2, Y(-80)], "hiperpolarizacija", "s-txt-b", 0, 18, "middle");
+  c.napis([15.2, Y(-55)], "prag", "s-txt-k1", 0, -6, "end");
+  c.napis([2.2, Y(-70)], "mirovni", "s-txt-b", 0, -8, "middle");
+  return c.svg("Akcijski potencial: vse ali nič; jakost dražljaja = frekvenca impulzov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
