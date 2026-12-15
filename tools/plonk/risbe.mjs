@@ -510,5 +510,19 @@ risbe.vektorji_vsota = () => {
   return c.svg("Paralelogramsko pravilo: a + b je diagonala iz skupnega začetka, a − b kaže od konca b do konca a");
 };
 
+risbe.normalna_porazdelitev = () => {
+  const c = platno("pr-np", { x0: -3.6, x1: 3.6, y0: -1.0, y1: 1.5, u: 58, osi: false });
+  const f = (x) => 3.4 * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+  c.crta([-3.5, 0], [3.5, 0], "s-pom");
+  for (const k of [-2, -1, 1, 2]) c.crta([k, 0], [k, f(k)], "s-pom");
+  c.crta([0, 0], [0, f(0)], "s-k2");
+  c.krivulja(-3.4, 3.4, (x) => [x, f(x)], "s-k1");
+  const oz = ["μ − 2σ", "μ − σ", "μ", "μ + σ", "μ + 2σ"];
+  [-2, -1, 0, 1, 2].forEach((k, i) => c.napis([k, 0], oz[i], k === 0 ? "s-txt-k2" : "s-txt-b", 0, 15, "middle"));
+  c.crta([-1, -0.5], [1, -0.5], "s-k3"); c.napis([1, -0.5], "68 %", "s-txt-k3", 6, 4, "start");
+  c.crta([-2, -0.8], [2, -0.8], "s-k4"); c.napis([2, -0.8], "95 %", "s-txt-k4", 6, 4, "start");
+  return c.svg("Normalna porazdelitev: v μ ± σ je 68 %, v μ ± 2σ 95 % podatkov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
