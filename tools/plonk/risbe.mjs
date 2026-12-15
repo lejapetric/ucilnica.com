@@ -2717,5 +2717,22 @@ risbe.koraki_seminarske = () => {
   return c.svg("Koraki seminarske naloge");
 };
 
+risbe.veljavnost_resnicnost = () => {
+  const c = platno("pr-vr", { x0: 0, x1: 20, y0: 0, y1: 7.6, u: 24, osi: false });
+  const U = 24;
+  c.napis([10.6, 7.1], "premise resnične", "s-txt-k1", 0, 5, "middle");
+  c.napis([16.4, 7.1], "premisa neresnična", "s-txt-k1", 0, 5, "middle");
+  c.napis([3.7, 5.1], "veljavna oblika", "s-txt-k1", 0, 5, "middle");
+  c.napis([3.7, 2.1], "neveljavna oblika", "s-txt-k1", 0, 5, "middle");
+  const cel = [[7.7, 3.9, "#DCFCE7", "trden argument", "sklep nujno resničen"], [13.5, 3.9, "#FEF3C7", "veljaven, ne trden", "sklep morda napačen"], [7.7, 0.9, "#FEE2E2", "neveljaven", "sklep ne sledi"], [13.5, 0.9, "#FEE2E2", "neveljaven", "nič ne dokaže"]];
+  cel.forEach(([x, y, f, t, d]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 2.4)}" width="${5.8 * U}" height="${2.4 * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 2.9, y + 1.2], t, "s-txt-b", 0, -1, "middle"); c.napis([x + 2.9, y + 1.2], d, "s-txt-k3", 0, 13, "middle");
+  });
+  c.napis([0.3, 0.3], "veljavnost = oblika", "s-txt-k3", 0, 5, "start");
+  c.napis([0.3, 0.3], "resničnost = vsebina", "s-txt-k3", 0, -10, "start");
+  return c.svg("Veljavnost in resničnost argumenta");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
