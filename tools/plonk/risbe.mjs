@@ -2477,5 +2477,20 @@ risbe.delitev_oblasti = () => {
   return c.svg("Delitev oblasti: veje se nadzorujejo med seboj");
 };
 
+risbe.perspektive = () => {
+  const c = platno("pr-per", { x0: 0, x1: 20, y0: -0.4, y1: 5.2, u: 24, osi: false });
+  const U = 24;
+  const vr = [["perspektiva", "družba je …", "avtorji", "#F3F4F6"], ["funkcionalizem", "sistem v ravnovesju", "Durkheim, Parsons", "#fff"], ["konfliktna", "boj za moč in vire", "Marx", "#fff"], ["interakcionizem", "pomeni v interakciji", "Mead, Goffman", "#fff"]];
+  vr.forEach(([a, b, d, f], i) => {
+    const y = 3.8 - i * 1.15;
+    c.d(`<rect x="${c.X(0.4)}" y="${c.Y(y + 1.15)}" width="${19.2 * U}" height="${1.15 * U}" fill="${f}" stroke="#E5E7EB"/>`);
+    const cls = i === 0 ? "s-txt-k2" : "s-txt-b";
+    c.napis([0.8, y + 0.57], a, cls, 0, 5, "start");
+    c.napis([7.2, y + 0.57], b, i === 0 ? cls : "s-txt-k1", 0, 5, "start");
+    c.napis([14.4, y + 0.57], d, cls, 0, 5, "start");
+  });
+  return c.svg("Teoretske perspektive v sociologiji");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
