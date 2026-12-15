@@ -3000,5 +3000,18 @@ risbe.register_pisma = () => {
   return c.svg("Formalno in neformalno pismo");
 };
 
+risbe.lestvica_gotovosti = () => {
+  const c = platno("pr-lg", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24;
+  c.d(`<defs><linearGradient id="pr-lg-g" x1="0" x2="1"><stop offset="0" stop-color="#FEE2E2"/><stop offset="0.5" stop-color="#FEF3C7"/><stop offset="1" stop-color="#DCFCE7"/></linearGradient></defs>`);
+  c.d(`<rect x="${c.X(0.6)}" y="${c.Y(4.6)}" width="${18.8 * U}" height="${1.0 * U}" rx="6" fill="url(#pr-lg-g)" stroke="#5B6178"/>`);
+  c.napis([0.6, 4.6], "0 %", "s-txt-muted", 0, -6, "start"); c.napis([19.4, 4.6], "100 %", "s-txt-muted", 0, -6, "end");
+  const t = [[1.8, "can't", "s-txt-k2"], [6.8, "might / may / could", "s-txt-k4"], [13.0, "should", "s-txt-k3"], [18.2, "must", "s-txt-k1"]];
+  t.forEach(([x, w, k]) => { c.tocka([x, 4.1]); c.napis([x, 3.0], w, k, 0, 8, "middle"); });
+  c.napis([10, 1.7], "sedanjost: must be · preteklost: must have been", "s-txt-b", 0, 5, "middle");
+  c.napis([10, 0.7], "He can't have seen us. · She might have missed the bus.", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Lestvica gotovosti modalnih glagolov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
