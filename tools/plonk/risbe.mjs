@@ -671,5 +671,26 @@ risbe.razcep_drevo = () => {
   return c.svg("Drevo razcepa: 360 = 2³ · 3² · 5 (vedno deli z najmanjšim prafaktorjem)");
 };
 
+risbe.pravokotni_trikotnik = () => {
+  const c = platno("pr-ptr", { x0: -0.8, x1: 8.8, y0: -1.6, y1: 4.6, u: 26, osi: false });
+  const A = [0, 0], B = [8, 0], D = [4.5, 0], C = [4.5, Math.sqrt(4.5 * 3.5)];
+  c.crta(A, B, "s-k1"); c.crta(B, C, "s-k1"); c.crta(C, A, "s-k1");
+  c.crta(C, D, "s-k2");
+  c.pravi(D, [1, 0], [0, 1]);
+  const u1 = [(A[0] - C[0]), (A[1] - C[1])], u2 = [(B[0] - C[0]), (B[1] - C[1])];
+  const n1 = Math.hypot(...u1), n2 = Math.hypot(...u2);
+  c.pravi(C, [u1[0] / n1, u1[1] / n1], [u2[0] / n2, u2[1] / n2]);
+  c.napis(A, "A", "s-txt-b", -6, 14, "end"); c.napis(B, "B", "s-txt-b", 6, 14, "start"); c.napis(C, "C", "s-txt-b", 0, -8, "middle");
+  c.napis([2.25, C[1] / 2], "b", "s-txt-k1", -8, 0, "end");
+  c.napis([6.25, C[1] / 2], "a", "s-txt-k1", 8, 0, "start");
+  c.napis([4.5, C[1] / 2], "v", "s-txt-k2", 5, 4, "start");
+  c.napis([2.25, 0], "q", "s-txt-k3", 0, 15, "middle");
+  c.napis([6.25, 0], "p", "s-txt-k3", 0, 15, "middle");
+  c.napis([4, 0], "c = p + q", "s-txt-b", 0, 32, "middle");
+  c.napis(A, "α", "s-txt-b", 26, -5, "start");
+  c.napis(B, "β", "s-txt-b", -26, -5, "end");
+  return c.svg("Pravokotni trikotnik: sin α = a/c, cos α = b/c, tan α = a/b; a² = c·p, b² = c·q, v² = p·q");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
