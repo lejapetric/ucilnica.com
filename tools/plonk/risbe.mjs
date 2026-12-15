@@ -2270,5 +2270,20 @@ risbe.likertova_lestvica = () => {
   return c.svg("Ocenjevalna (Likertova) lestvica: stopnja strinjanja 1–5");
 };
 
+risbe.erikson = () => {
+  const c = platno("pr-eri", { x0: 0, x1: 20, y0: -0.2, y1: 7.4, u: 24, osi: false });
+  const U = 24;
+  const st = [["0–1", "zaupanje – nezaupanje"], ["1–3", "avtonomija – sram, dvom"], ["3–6", "iniciativnost – krivda"], ["6–12", "delavnost – manjvrednost"], ["12–18", "identiteta – zmedenost vlog"], ["18–40", "intimnost – izolacija"], ["40–65", "generativnost – stagnacija"], ["65+", "integriteta – obup"]];
+  st.forEach(([a, k], i) => {
+    const y = 6.4 - i * 0.9;
+    const f = i === 4 ? "#E0E7FF" : i % 2 ? "#F9FAFB" : "#fff";
+    c.d(`<rect x="${c.X(1)}" y="${c.Y(y + 0.9)}" width="${18 * U}" height="${0.9 * U}" fill="${f}" stroke="#E5E7EB"/>`);
+    c.napis([1.3, y + 0.45], `${i + 1}.`, "s-txt-k2", 0, 5, "start");
+    c.napis([2.6, y + 0.45], `${a} let`, "s-txt-k1", 0, 5, "start");
+    c.napis([7, y + 0.45], k, "s-txt-b", 0, 5, "start");
+  });
+  return c.svg("Erikson: v vsakem obdobju psihosocialna kriza (pozitivni – negativni pol)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
