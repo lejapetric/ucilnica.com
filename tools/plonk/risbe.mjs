@@ -394,5 +394,21 @@ risbe.integral_med_krivuljama = () => {
   return c.svg("Lik med premico y = x + 2 (zgoraj) in parabolo y = x² med presečiščema −1 in 2");
 };
 
+risbe.kombinatorika_pascal = () => {
+  const c = platno("pr-kp", { x0: -6.4, x1: 6.4, y0: -0.6, y1: 6.2, u: 24, osi: false });
+  const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - i + 1)) / i; return r; };
+  for (let n = 0; n <= 5; n++) {
+    c.napis([-6.2, 5.4 - n], `n = ${n}`, "s-txt-b", 0, 4, "start");
+    for (let k = 0; k <= n; k++) {
+      const p = [k * 1.6 - n * 0.8 + 0.6, 5.4 - n];
+      const hi = (n === 4 && (k === 1 || k === 2)) || (n === 5 && k === 2);
+      c.napis(p, String(C(n, k)), hi ? (n === 5 ? "s-txt-k2" : "s-txt-k1") : "s-txt-b", 0, 4, "middle");
+    }
+  }
+  c.crta([-1.6 + 0.6 + 0.2, 1.25], [-0.8 + 0.6 - 0.1, 0.75], "s-k1");
+  c.crta([0 + 0.6 - 0.2, 1.25], [-0.8 + 0.6 + 0.1, 0.75], "s-k1");
+  return c.svg("Pascalov trikotnik: vsako število je vsota dveh nad njim, npr. 4 + 6 = 10");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
