@@ -2824,5 +2824,21 @@ risbe.fevdalna_piramida = () => {
   return c.svg("Fevdalna družba");
 };
 
+risbe.rimske_province_slo = () => {
+  const c = platno("pr-rps", { x0: 0, x1: 20, y0: 0, y1: 7.4, u: 24, osi: false });
+  const U = 24;
+  const b = [[0.3, 6.2, "#E0E7FF", "Italija (X. regija)"], [6.7, 6.2, "#FEF3C7", "Norik"], [13.1, 6.6, "#DCFCE7", "Panonija"]];
+  b.forEach(([x, w, f, t]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(6.9)}" width="${w * U}" height="${5.6 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, 6.25], t, "s-txt-b", 0, 5, "middle");
+  });
+  const m = [[2.2, 2.2, "Akvileja"], [4.6, 4.2, "Emona"], [9.4, 3.6, "Celeja"], [15.6, 4.6, "Poetovio"], [17.4, 2.4, "Neviodunum"]];
+  const pot = [[2.2, 2.2], [4.6, 4.2], [9.4, 3.6], [15.6, 4.6], [18.8, 5.6]];
+  c.d(`<polyline points="${pot.map(([x, y]) => c.X(x) + "," + c.Y(y)).join(" ")}" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#pr-rps-p)"/>`);
+  m.forEach(([x, y, t]) => { c.tocka([x, y]); c.napis([x, y], t, "s-txt-k3", 0, -8, "middle"); });
+  c.napis([10, 0.55], "Jantarna pot: Akvileja → Emona → Celeja → Poetovio → Baltik", "s-txt-k4", 0, 5, "middle");
+  return c.svg("Rimske upravne enote na Slovenskem");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
