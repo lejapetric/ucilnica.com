@@ -3835,5 +3835,24 @@ risbe.orden_pronombres = () => {
   return c.svg("Vrstni red predmetnih zaimkov");
 };
 
+risbe.antigona_spor = () => {
+  const c = platno("pr-ant", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, a, b, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.9)}" width="${w * U}" height="${1.8 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y + 0.3], a, "s-txt-b", 0, 5, "middle"); c.napis([x, y - 0.4], b, k, 0, 5, "middle");
+  };
+  const pus = (a, b, k) => c.d(`<line class="${k}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ant-p)"/>`);
+  box(10, 5.4, 7.0, "#F1F5F9", "Polinejk (izdajalec)", "mrtev pred Tebami", "s-txt-muted");
+  box(3.6, 2.8, 6.8, "#DCFCE7", "ANTIGONA", "božji zakon: pokop", "s-txt-k3");
+  box(16.4, 2.8, 6.8, "#E0E7FF", "KREON", "državni zakon: prepoved", "s-txt-k1");
+  pus([7.4, 4.6], [5.0, 3.8], "s-k3"); pus([12.6, 4.6], [15.0, 3.8], "s-k1");
+  c.d(`<line class="s-k2" x1="${c.X(7.2)}" y1="${c.Y(2.8)}" x2="${c.X(12.8)}" y2="${c.Y(2.8)}" stroke-dasharray="5 4"/>`);
+  c.napis([10, 2.8], "spor", "s-txt-k2", 0, -6, "middle");
+  c.napis([10, 0.9], "tragična krivda → propad (Antigona, Hajmon, Evridika) → katarza", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.2], "tragedija: zasnova, zaplet, vrh, razplet, razsnova", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Spor v Sofoklejevi Antigoni");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
