@@ -2897,5 +2897,24 @@ risbe.zgradba_besede = () => {
   return c.svg("Zgradba besede: predpona, koren, pripona");
 };
 
+risbe.tfng_odlocitev = () => {
+  const c = platno("pr-tfng", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, t, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.55)}" width="${w * U}" height="${1.1 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-tfng-p)"/>`);
+  box(10, 5.8, 9.0, "#F1F5F9", "trditev: podčrtaj ključne besede", "s-txt-b");
+  box(10, 3.9, 9.0, "#F1F5F9", "poišči mesto v besedilu", "s-txt-b");
+  pus([10, 5.2], [10, 4.5]);
+  [[3.4, "#DCFCE7", "isto (parafraza)", "T", "s-txt-k3"], [10, "#FEE2E2", "nasprotno", "F", "s-txt-k2"], [16.6, "#FEF3C7", "ni podatka", "NG", "s-txt-k4"]].forEach(([x, f, t, o, k]) => {
+    pus([10, 3.3], [x, 2.2]);
+    box(x, 1.6, 5.4, f, t + " → " + o, k);
+  });
+  c.napis([10, 0.35], "NG: ne sklepaj iz lastnega znanja", "s-txt-muted", 0, 5, "middle");
+  return c.svg("True, false ali not given");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
