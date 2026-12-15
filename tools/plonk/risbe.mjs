@@ -1384,5 +1384,24 @@ risbe.topnostne_krivulje = () => {
   return c.svg("Ohladimo 60 → 20 °C: izloči se 110 − 31,6 = 78,4 g KNO₃");
 };
 
+risbe.titracija_pribor = () => {
+  const c = platno("pr-ti", { x0: -1, x1: 19, y0: -0.6, y1: 12.4, u: 17, osi: false });
+  const S = (pts, extra = "") => c.d(`<path d="${pts.map((p, i) => (i ? "L" : "M") + c.X(p[0]) + "," + c.Y(p[1])).join(" ")}" fill="none" stroke="#5B6178" stroke-width="1.6" ${extra}/>`);
+  c.crta([1.0, 0], [1.0, 12], "s-os"); c.crta([0, 0], [6, 0], "s-os");
+  S([[1.0, 9.0], [3.6, 9.0]]);
+  S([[3.6, 12], [3.6, 5.2], [4.0, 4.6], [4.4, 5.2], [4.4, 12]]);
+  c.d(`<rect x="${c.X(3.6)}" y="${c.Y(11.2)}" width="${0.8 * 17}" height="${5.4 * 17}" fill="#4F46E5" fill-opacity="0.18"/>`);
+  for (let y = 6.2; y < 11.6; y += 0.6) c.crta([3.6, y], [3.85, y], "s-os");
+  c.crta([3.7, 4.9], [4.6, 4.9], "s-os");
+  S([[3.4, 3.4], [3.4, 2.4], [2.2, 0.1], [5.8, 0.1], [4.6, 2.4], [4.6, 3.4]]);
+  c.d(`<path d="M${c.X(2.5)},${c.Y(0.7)} L${c.X(5.5)},${c.Y(0.7)} L${c.X(5.8)},${c.Y(0.1)} L${c.X(2.2)},${c.Y(0.1)} Z" fill="#DB2777" fill-opacity="0.25"/>`);
+  const oz = (p, q, t) => { c.crta(p, q, "s-pom"); c.napis(q, t, "s-txt-b", 4, 4, "start"); };
+  oz([4.4, 10], [7.0, 10], "bireta: titrant, poraba V");
+  oz([4.6, 4.9], [7.0, 6.0], "petelin: po kapljicah");
+  oz([5.0, 2.0], [7.0, 3.2], "erlenmajerica: vzorec + indikator");
+  oz([5.5, 0.5], [7.0, 1.0], "preskok barve: ekv. točka");
+  return c.svg("Titracija: n(titrant) = c · V");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
