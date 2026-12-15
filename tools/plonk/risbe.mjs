@@ -3341,5 +3341,24 @@ risbe.sibka_sklanjatev = () => {
   return c.svg("Šibka pridevniška sklanjatev");
 };
 
+risbe.richtig_falsch = () => {
+  const c = platno("pr-rf", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, t, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.55)}" width="${w * U}" height="${1.1 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-rf-p)"/>`);
+  box(10, 5.8, 9.0, "#F1F5F9", "trditev: podčrtaj ključne besede", "s-txt-b");
+  box(10, 3.9, 9.0, "#F1F5F9", "poišči mesto v besedilu", "s-txt-b");
+  pus([10, 5.2], [10, 4.5]);
+  [[5.0, "#DCFCE7", "vse se ujema", "richtig", "s-txt-k3"], [15.0, "#FEE2E2", "ena podrobnost ne", "falsch", "s-txt-k2"]].forEach(([x, f, t, o, k]) => {
+    pus([10, 3.3], [x, 2.2]);
+    box(x, 1.6, 9.0, f, t + " → " + o, k);
+  });
+  c.napis([10, 0.35], "pazi na podrobnosti: čas, kraj, število, nikalnice", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Richtig ali falsch");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
