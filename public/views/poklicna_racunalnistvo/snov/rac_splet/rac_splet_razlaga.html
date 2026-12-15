@@ -88,6 +88,10 @@
               <li><p class="korak">Polje z oznako.</p><div class="na-nalogi"><p>&lt;label for="mail"&gt;E-naslov&lt;/label&gt; &lt;input type="email" id="mail" name="mail" required&gt;</p></div></li>
               <li><p class="korak">Gumb.</p><div class="na-nalogi"><p>&lt;button type="submit"&gt;Prijavi se&lt;/button&gt;&lt;/form&gt;</p></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Obrazec za iskanje z besedilnim poljem in gumbom.</p><div class="na-nalogi"><p>&lt;form action="/iskanje" method="get"&gt; <span class="nn-op">/ element form</span></p><p>&lt;label for="q"&gt;Iskanje&lt;/label&gt; &lt;input type="search" id="q" name="q"&gt; <span class="nn-op">/ polje z oznako</span></p><p>&lt;button type="submit"&gt;Išči&lt;/button&gt;&lt;/form&gt; <span class="nn-op">/ gumb</span></p></div></li>
+              <li><p class="korak">Obrazec za prijavo z uporabniškim imenom in geslom.</p><div class="na-nalogi"><p>&lt;form action="/prijava" method="post"&gt; <span class="nn-op">/ element form</span></p><p>&lt;label for="ime"&gt;Ime&lt;/label&gt; &lt;input id="ime" name="ime" required&gt; &lt;label for="geslo"&gt;Geslo&lt;/label&gt; &lt;input type="password" id="geslo" name="geslo" required&gt; <span class="nn-op">/ polji z oznakama</span></p><p>&lt;button type="submit"&gt;Prijava&lt;/button&gt;&lt;/form&gt; <span class="nn-op">/ gumb</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -128,6 +132,10 @@
               <li><p class="korak">Vrsta.</p><div class="na-nalogi"><p>nav { display: flex; gap: 1rem; }</p></div></li>
               <li><p class="korak">Poravnava.</p><div class="na-nalogi"><p>justify-content: center;</p></div></li>
               <li><p class="korak">Telefon.</p><div class="na-nalogi"><p>@media (max-width: 600px) { nav { flex-direction: column; } }</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kartice izdelkov v vrsti, na telefonu ena pod drugo.</p><div class="na-nalogi"><p>.kartice { display: flex; gap: 2rem; } <span class="nn-op">/ vrsta</span></p><p>justify-content: space-between; <span class="nn-op">/ poravnava</span></p><p>@media (max-width: 600px) { .kartice { flex-direction: column; } } <span class="nn-op">/ telefon</span></p></div></li>
+              <li><p class="korak">Noga strani: logotip levo, povezave desno, na telefonu ena pod drugo.</p><div class="na-nalogi"><p>footer { display: flex; gap: 1rem; } <span class="nn-op">/ vrsta</span></p><p>justify-content: space-between; align-items: center; <span class="nn-op">/ poravnava</span></p><p>@media (max-width: 600px) { footer { flex-direction: column; } } <span class="nn-op">/ telefon</span></p></div></li>
               </ol>
             </div>
           </div>
