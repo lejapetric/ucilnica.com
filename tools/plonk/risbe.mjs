@@ -3304,5 +3304,20 @@ risbe.register_brief = () => {
   return c.svg("Formalno in neformalno pismo v nemščini");
 };
 
+risbe.wechselpraepositionen = () => {
+  const c = platno("pr-wp", { x0: 0, x1: 20, y0: 0, y1: 7.0, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(4.0)}" y="${c.Y(4.4)}" width="${4.0 * U}" height="${2.8 * U}" fill="#E0E7FF" stroke="#5B6178" stroke-width="2"/>`);
+  c.napis([6.6, 1.9], "die Kiste", "s-txt-muted", 0, 5, "middle");
+  const t = [[6.0, 6.2, "über", 0, -8, "middle"], [6.0, 4.4, "auf", 0, -8, "middle"], [5.0, 2.8, "in", 0, -8, "middle"], [6.0, 0.9, "unter", 0, 16, "middle"], [8.0, 3.0, "an", 7, 5, "start"], [10.0, 3.0, "neben", 0, -8, "middle"], [2.0, 3.0, "neben", 0, -8, "middle"]];
+  t.forEach(([x, y, w, dx, dy, a]) => { c.tocka([x, y]); c.napis([x, y], w, "s-txt-k2", dx, dy, a); });
+  c.napis([12.2, 6.0], "Wo? → dajalnik (mirovanje)", "s-txt-k1", 0, 5, "start");
+  c.napis([12.2, 5.2], "Das Buch liegt auf dem Tisch.", "s-txt-muted", 0, 5, "start");
+  c.napis([12.2, 3.8], "Wohin? → tožilnik (smer)", "s-txt-k4", 0, 5, "start");
+  c.napis([12.2, 3.0], "Ich lege das Buch auf den Tisch.", "s-txt-muted", 0, 5, "start");
+  c.napis([12.2, 1.6], "še: hinter, vor, zwischen", "s-txt-k3", 0, 5, "start");
+  return c.svg("Dvojni predlogi");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
