@@ -536,5 +536,20 @@ risbe.zaporedje_limita = () => {
   return c.svg("aₙ = 2 − 3/(n+1): od 6. člena naprej so vsi členi v pasu (a − ε, a + ε)");
 };
 
+risbe.trapez_visina = () => {
+  const c = platno("pr-tv", { x0: -0.6, x1: 10.6, y0: -1.0, y1: 4.0, u: 24, osi: false });
+  const A = [0, 0], B = [10, 0], C = [7, 3], D = [3, 3];
+  c.crta(A, B, "s-k1"); c.crta(B, C, "s-k1"); c.crta(C, D, "s-k1"); c.crta(D, A, "s-k1");
+  c.crta(D, [3, 0], "s-k2"); c.crta(A, C, "s-k3");
+  c.pravi([3, 0], [1, 0], [0, 1]);
+  c.napis([5, 0], "a", "s-txt-k1", 0, 16, "middle");
+  c.napis([5, 3], "c", "s-txt-k1", 0, -6, "middle");
+  c.napis([1.5, 1.5], "b", "s-txt-k1", -8, 0, "end");
+  c.napis([3, 2.3], "v", "s-txt-k2", -5, 4, "end");
+  c.napis([1.5, 0], "(a − c)/2", "s-txt-b", 0, 16, "middle");
+  c.napis([6.2, 2.1], "d", "s-txt-k3", 0, -6, "middle");
+  return c.svg("Enakokraki trapez: višina odreže (a − c)/2, nato Pitagora za v in diagonalo d");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
