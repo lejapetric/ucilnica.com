@@ -1,0 +1,19 @@
+<svg viewBox="0 0 508 148" width="508" height="148" role="img" aria-label="Opis naprave ali postopka" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-opn-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="21.2" y="21.2" width="144" height="62.400000000000006" rx="6" fill="#E0E7FF" stroke="#5B6178"/>
+<text class="s-txt-b" x="93.2" y="41.8" text-anchor="middle">1 namen</text>
+<text class="s-txt-k1" x="93.2" y="59.8" text-anchor="middle">This is a …</text>
+<text class="s-txt-k1" x="93.2" y="76.6" text-anchor="middle">It is used for …</text>
+<line class="s-pom" x1="166.4" y1="52.4" x2="178.4" y2="52.4" marker-end="url(#pr-opn-p)"/>
+<rect x="179.6" y="21.2" width="144" height="62.400000000000006" rx="6" fill="#FEF3C7" stroke="#5B6178"/>
+<text class="s-txt-b" x="251.6" y="41.8" text-anchor="middle">2 deli</text>
+<text class="s-txt-k1" x="251.6" y="59.8" text-anchor="middle">It consists of …</text>
+<text class="s-txt-k1" x="251.6" y="76.6" text-anchor="middle">It is made of …</text>
+<line class="s-pom" x1="324.8" y1="52.4" x2="336.8" y2="52.4" marker-end="url(#pr-opn-p)"/>
+<rect x="338" y="21.2" width="144" height="62.400000000000006" rx="6" fill="#DCFCE7" stroke="#5B6178"/>
+<text class="s-txt-b" x="410" y="41.8" text-anchor="middle">3 postopek</text>
+<text class="s-txt-k1" x="410" y="59.8" text-anchor="middle">First … Then …</text>
+<text class="s-txt-k1" x="410" y="76.6" text-anchor="middle">Finally …</text>
+<text class="s-txt-k2" x="254" y="110.2" text-anchor="middle">postopek v trpniku: The parts are cleaned and dried.</text>
+<text class="s-txt-muted" x="254" y="129.4" text-anchor="middle">pravila: must / mustn't / should</text>
+</svg>
