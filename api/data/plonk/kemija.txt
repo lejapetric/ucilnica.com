@@ -85,6 +85,7 @@ prebitni reaktant :: ostane; računaj iz omejujočega :: 4 g H₂ + 16 g O₂: O
 \(\Delta H < 0\) :: eksotermna (sprošča toploto) :: gorenje
 \(\Delta H > 0\) :: endotermna (porablja toploto) :: razpad CaCO₃
 termokemijska enačba :: \(\Delta H\) za zapisane množine :: C + O₂ → CO₂, \(\Delta H = -394\) kJ
+@ ekso_endo :: produkti pod reaktanti: \(\Delta H \lt 0\); nad njimi: \(\Delta H \gt 0\)
 ## Hessov zakon in vezne energije
 \(\Delta H_r = \sum \Delta H_{tv}(\text{prod}) - \sum \Delta H_{tv}(\text{reakt})\) :: iz tvorbenih entalpij :: elementi imajo \(\Delta H_{tv} = 0\)
 \(\Delta H_r = \sum E_{vez}(\text{pretrgane}) - \sum E_{vez}(\text{nastale})\) :: iz veznih energij :: H₂ + Cl₂ → 2 HCl: \(436 + 243 - 2 \cdot 432 = -185\) kJ
