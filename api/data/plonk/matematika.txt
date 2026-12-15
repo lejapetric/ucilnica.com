@@ -436,6 +436,7 @@ vstavi premico v stožnico :: \(D\) kvadratne enačbe: 2, 1 (tangenta), 0 :: \(x
 \(k_t = f'(x_0)\) :: smerni koeficient tangente :: \(f = x^2\) v \(x_0 = 1\): \(k = 2\)
 \(y - f(x_0) = f'(x_0)(x - x_0)\) :: enačba tangente :: \(x^2\) v \((1, 1)\): \(y = 2x - 1\)
 \(\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1k_2}\right|\) :: kot med krivuljama :: kot med tangentama v presečišču
+@ diferencialni_tangenta :: naklon tangente je k = f'(x₀), normala je pravokotna na tangento, v ekstremu je tangenta vodoravna
 ## Pravila
 \((x^n)' = n x^{n-1}\) :: potenca :: \((\sqrt{x})' = \frac{1}{2\sqrt x}\)
 \((uv)' = u'v + uv'\) :: produkt :: \((x e^x)' = e^x(1 + x)\)
