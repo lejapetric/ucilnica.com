@@ -545,6 +545,7 @@ stolpčni, tortni (\(\alpha = f' \cdot 360^\circ\)), histogram :: grafikoni :: 2
 \(R = x_{max} - x_{min}\) :: variacijski razmik :: \(2, 4, 9\): \(R = 7\)
 \(\sigma = \sqrt{\frac{\sum (x_i - \bar x)^2}{n}}\) :: standardni odklon :: \(2, 4, 9\): \(\sigma = \sqrt{\frac{26}{3}} \approx 2{,}94\)
 \(Q_3 - Q_1\) :: medčetrtinski razmik :: srednja polovica podatkov
+@ statistika_skatla :: Q₁ in Q₃ sta mediani spodnje in zgornje polovice
 ## Statistična naloga
 vprašanje, zbiranje, obdelava, prikaz, interpretacija :: koraki :: »Koliko spijo dijaki?«
 ! Mediana zahteva urejene podatke.
