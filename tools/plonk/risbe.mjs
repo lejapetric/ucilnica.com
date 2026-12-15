@@ -1753,5 +1753,15 @@ risbe.omejujoci_dejavnik = () => {
   return c.svg("Omejujoči dejavnik: kjer krivulja narašča, omejuje dejavnik na osi x; na platoju drug dejavnik");
 };
 
+risbe.energijska_piramida = () => {
+  const c = platno("pr-ep", { x0: -0.4, x1: 17.4, y0: -0.4, y1: 6.4, u: 26, osi: false });
+  const st = [["proizvajalci", "10 000 kJ", 12], ["rastlinojedci", "1000 kJ", 8.4], ["plenilci 1. reda", "100 kJ", 5], ["plenilci 2. reda", "10 kJ", 2.2]];
+  const bar = ["#DCFCE7", "#FEF9C3", "#FFEDD5", "#FEE2E2"];
+  st.forEach(([ime, e, w], i) => { const y = i * 1.5; c.d(`<rect x="${c.X(6.5 - w / 2)}" y="${c.Y(y + 1.3)}" width="${w * 26}" height="${1.3 * 26}" fill="${bar[i]}" stroke="#5B6178" stroke-width="1.2"/>`); c.napis([6.5, y + 0.65], e, "s-txt-b", 0, 5, "middle"); c.napis([13, y + 0.65], ime, "s-txt-b", 0, 5, "start"); });
+  for (let i = 1; i < 4; i++) c.napis([6.5 - st[i][2] / 2 - 0.3, i * 1.5 + 0.65], "10 % ↑", "s-txt-k1", 0, 5, "end");
+  c.napis([6.5, 6.3], "izgube: dihanje (toplota), iztrebki, odmrlo", "s-txt-k2", 0, 0, "middle");
+  return c.svg("Energijska piramida: na višjo stopnjo preide približno 10 % energije");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
