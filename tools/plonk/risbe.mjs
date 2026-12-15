@@ -1202,5 +1202,21 @@ risbe.oksidacija_alkoholov = () => {
   return c.svg("Oranžen dikromat pozeleni (Cr³⁺) pri primarnem in sekundarnem alkoholu");
 };
 
+risbe.avogadro_posode = () => {
+  const c = platno("pr-av", { x0: -0.4, x1: 18.4, y0: -2.2, y1: 5.6, u: 18, osi: false });
+  const pos = [[0.6, 2.2], [2.5, 3.0], [3.2, 1.4], [0.9, 4.2], [3.3, 4.3], [1.6, 0.8]];
+  const atom = (p, r, barva) => c.d(`<circle cx="${c.X(p[0])}" cy="${c.Y(p[1])}" r="${r}" fill="${barva}"/>`);
+  const posoda = (x, ime, M, oblika) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(5.0)}" width="${4.6 * 18}" height="${5.0 * 18}" rx="6" fill="none" stroke="#5B6178" stroke-width="1.6"/>`);
+    for (const [px, py] of pos) oblika([x + 0.3 + px, py]);
+    c.napis([x + 2.3, 0], ime, "s-txt-b", 0, 16, "middle");
+    c.napis([x + 2.3, 0], M, "s-txt-k2", 0, 32, "middle");
+  };
+  posoda(0, "He", "M = 4 g/mol", (p) => atom(p, 4, "#94A0B8"));
+  posoda(6.8, "N₂", "M = 28 g/mol", (p) => { atom([p[0] - 0.22, p[1]], 4.5, "#4F46E5"); atom([p[0] + 0.22, p[1]], 4.5, "#4F46E5"); });
+  posoda(13.6, "CO₂", "M = 44 g/mol", (p) => { atom([p[0] - 0.42, p[1]], 4.5, "#DC2626"); atom(p, 5, "#334155"); atom([p[0] + 0.42, p[1]], 4.5, "#DC2626"); });
+  return c.svg("Enaki p, T, V: enako število molekul, masa sorazmerna z M");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
