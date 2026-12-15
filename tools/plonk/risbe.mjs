@@ -3601,5 +3601,27 @@ risbe.gioco_di_ruolo = () => {
   return c.svg("Potek igre vlog");
 };
 
+risbe.pronomi_combinati = () => {
+  const c = platno("pr-pc-it", { x0: 0, x1: 20, y0: 0.4, y1: 6.8, u: 24, osi: false });
+  const U = 24, w = 3.2, h = 0.85;
+  const gl = ["", "lo", "la", "li", "le", "ne"];
+  const vr = [["mi", "me lo", "me la", "me li", "me le", "me ne"], ["ti", "te lo", "te la", "te li", "te le", "te ne"], ["gli / le", "glielo", "gliela", "glieli", "gliele", "gliene"], ["ci", "ce lo", "ce la", "ce li", "ce le", "ce ne"], ["vi", "ve lo", "ve la", "ve li", "ve le", "ve ne"]];
+  gl.forEach((t, i) => {
+    const x = 0.6 + i * w;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(6.5)}" width="${w * U}" height="${h * U}" fill="#F1F5F9" stroke="#C9CCD6"/>`);
+    c.napis([x + w / 2, 6.5 - h / 2], t, "s-txt-b", 0, 5, "middle");
+  });
+  vr.forEach((r, j) => {
+    const y = 6.5 - (j + 1) * h;
+    r.forEach((t, i) => {
+      const x = 0.6 + i * w, gl2 = j === 2 && i > 0;
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" fill="${i === 0 ? "#F1F5F9" : gl2 ? "#FEF3C7" : "#FFFFFF"}" stroke="#C9CCD6"/>`);
+      c.napis([x + w / 2, y - h / 2], t, i === 0 ? "s-txt-b" : gl2 ? "s-txt-k4" : "s-txt-k1", 0, 5, "middle");
+    });
+  });
+  c.napis([10, 1.0], "dajalnik spredaj (mi → me), gli/le + lo = glielo (ena beseda)", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Sestavljeni zaimki");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
