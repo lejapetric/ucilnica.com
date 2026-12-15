@@ -3136,5 +3136,21 @@ risbe.pomik_casov = () => {
   return c.svg("Pomik časov v poročanem govoru");
 };
 
+risbe.razsirjen_odgovor = () => {
+  const c = platno("pr-ro", { x0: 0, x1: 20, y0: 0, y1: 4.2, u: 24, osi: false });
+  const U = 24;
+  const k = [["odgovor", "Yes, I do …", "#E0E7FF"], ["razlog", "because …", "#FEF3C7"], ["primer", "For example, …", "#DCFCE7"], ["vprašanje", "What about you?", "#FEE2E2"]];
+  k.forEach(([a, b, f], i) => {
+    const x = 0.2 + i * 5.0;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.8)}" width="${4.4 * U}" height="${2.0 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 2.2, 3.05], a, "s-txt-b", 0, 5, "middle");
+    c.napis([x + 2.2, 2.3], b, "s-txt-k1", 0, 5, "middle");
+    if (i < 3) c.d(`<line class="s-pom" x1="${c.X(x + 4.45)}" y1="${c.Y(2.8)}" x2="${c.X(x + 4.95)}" y2="${c.Y(2.8)}" marker-end="url(#pr-ro-p)"/>`);
+  });
+  c.napis([10, 0.9], "samo »Yes.« ali »No.« ne prinese točk", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 0.2], "1 slika ali besedilo · 2 pogovor o temi · 3 besedilo", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Razširjen odgovor na ustnem izpitu");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
