@@ -1146,5 +1146,27 @@ risbe.ekso_endo = () => {
   return c.svg("Eksotermna sprošča toploto, endotermna jo porablja");
 };
 
+risbe.oblike_molekul = () => {
+  const c = platno("pr-om", { x0: -1.9, x1: 21.2, y0: -3.0, y1: 2.0, u: 17, osi: false });
+  const L = 1.15;
+  const smer = (st) => [Math.cos((st * Math.PI) / 180), Math.sin((st * Math.PI) / 180)];
+  const par = (o, st) => {
+    const [ux, uy] = smer(st);
+    for (const z of [-0.15, 0.15]) c.d(`<circle cx="${c.X(o[0] + 0.72 * ux - z * uy)}" cy="${c.Y(o[1] + 0.72 * uy + z * ux)}" r="2.3" fill="#5B6178"/>`);
+  };
+  const vez = (o, st, cls = "s-k1") => { const [ux, uy] = smer(st); const k = [o[0] + L * ux, o[1] + L * uy]; c.crta(o, k, cls); c.tocka(k, "s-tocka-2"); return k; };
+  const plosca = (x, formula, ime, kot) => {
+    c.napis([x, -1.65], formula, "s-txt-b", 0, 4, "middle");
+    c.napis([x, -2.35], ime, "s-txt-k2", 0, 4, "middle");
+    c.napis([x, -3.0], kot, "s-txt-k3", 0, 4, "middle");
+  };
+  let o = [0, 0.1]; vez(o, 180); vez(o, 0); c.tocka(o, "s-tocka"); plosca(0, "CO₂", "linearna", "180°");
+  o = [4.8, 0.1]; vez(o, 90); vez(o, 210); vez(o, 330); c.tocka(o, "s-tocka"); plosca(4.8, "BF₃", "trikotna", "120°");
+  o = [9.6, 0.1]; vez(o, 90); vez(o, 205); vez(o, 335); vez(o, 285, "s-pom"); c.tocka(o, "s-tocka"); plosca(9.6, "CH₄", "tetraedrična", "109,5°");
+  o = [14.4, 0.1]; par(o, 90); vez(o, 205); vez(o, 335); vez(o, 285, "s-pom"); c.tocka(o, "s-tocka"); plosca(14.4, "NH₃", "piramidalna", "107°");
+  o = [19.2, 0.1]; par(o, 55); par(o, 125); vez(o, 218); vez(o, 322); c.tocka(o, "s-tocka"); plosca(19.2, "H₂O", "kotna", "104,5°");
+  return c.svg("Elektronski pari se odbijajo; prosti par (••) stisne kot med vezmi");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
