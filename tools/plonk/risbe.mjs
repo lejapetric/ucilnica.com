@@ -1439,5 +1439,26 @@ risbe.krizno_pravilo = () => {
   return c.svg("Formula ionske spojine: vsota nabojev je 0");
 };
 
+risbe.stehiometrija_pot = () => {
+  const c = platno("pr-sp", { x0: 0, x1: 20, y0: 0, y1: 8.4, u: 18, osi: false });
+  c.d(`<defs><marker id="pr-sp-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const dvo = (a, b) => c.d(`<line class="s-os" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-start="url(#pr-sp-q)" marker-end="url(#pr-sp-q)"/>`);
+  const skatla = (p, t, cls) => { c.d(`<rect x="${c.X(p[0] - 1.6)}" y="${c.Y(p[1] + 0.7)}" width="${3.2 * 18}" height="${1.4 * 18}" rx="6" fill="#fff" stroke="#5B6178" stroke-width="1.4"/>`); c.napis(p, t, cls, 0, 5, "middle"); };
+  const A = [7.0, 4.2], B = [13.0, 4.2];
+  skatla(A, "n(A)", "s-txt-k1"); skatla(B, "n(B)", "s-txt-k1");
+  dvo([8.7, 4.2], [11.3, 4.2]); c.napis([10, 4.2], "koeficienti", "s-txt-k3", 0, -17, "middle");
+  const levo = [[1.6, 7.4, "m(A)", "÷ M"], [1.6, 4.2, "V(A)", "÷ 22,4 L/mol"], [1.6, 1.0, "N(A)", "÷ N_A"]];
+  for (const [x, y, t, o] of levo) { skatla([x, y], t, "s-txt-b"); dvo([x + 1.7, y], [A[0] - 1.7, A[1] + (y - A[1]) * 0.25]); }
+  const desno = [[18.4, 7.4, "m(B)"], [18.4, 4.2, "V(B)"], [18.4, 1.0, "N(B)"]];
+  for (const [x, y, t] of desno) { skatla([x, y], t, "s-txt-b"); dvo([B[0] + 1.7, B[1] + (y - B[1]) * 0.25], [x - 1.7, y]); }
+  c.napis([4.9, 6.5], "÷ M", "s-txt-k2", 0, 0, "start");
+  c.napis([4.3, 4.2], "÷ Vₘ", "s-txt-k2", 0, -6, "middle");
+  c.napis([4.9, 1.9], "÷ Nₐ", "s-txt-k2", 0, 6, "start");
+  c.napis([15.1, 6.5], "· M", "s-txt-k2", 0, 0, "end");
+  c.napis([15.7, 4.2], "· Vₘ", "s-txt-k2", 0, -6, "middle");
+  c.napis([15.1, 1.9], "· Nₐ", "s-txt-k2", 0, 6, "end");
+  return c.svg("Vedno prek množine: m → n(A) → n(B) → m, V ali N (V pri n. p.: 22,4 L/mol)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
