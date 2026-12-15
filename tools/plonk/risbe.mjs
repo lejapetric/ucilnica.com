@@ -2508,5 +2508,21 @@ risbe.stratificirani_vzorec = () => {
   return c.svg("Stratificirani vzorec");
 };
 
+risbe.verske_organizacije = () => {
+  const c = platno("pr-vo", { x0: 0, x1: 20, y0: -0.6, y1: 5.8, u: 24, osi: false });
+  const U = 24;
+  c.crta([1, 1.2], [19, 1.2], "s-k1"); c.d(`<path d="M${c.X(19)},${c.Y(1.2)} l-9,-5 l0,10 Z" fill="#2563EB"/>`);
+  c.napis([1, 1.2], "sprejema družbo", "s-txt-k1", 0, 18, "start");
+  c.napis([19, 1.2], "zavrača družbo", "s-txt-k1", 0, 18, "end");
+  const t = [["cerkev", 3.2, 4.4, 2.4, "#E0E7FF", "z rojstvom"], ["denominacija", 8.0, 4.0, 1.8, "#DCFCE7", "prostovoljno"], ["sekta", 12.4, 2.6, 1.3, "#FEF3C7", "zahtevno"], ["kult", 16.6, 2.6, 1.0, "#FCE7F3", "ohlapno, vodja"]];
+  t.forEach(([ime, x, w, h, f, cl]) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(1.6 + h)}" width="${w * U}" height="${h * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, 1.6 + h / 2], ime, "s-txt-b", 0, 5, "middle");
+    c.napis([x, 1.6 + h], cl, "s-txt-k3", 0, -6, "middle");
+  });
+  c.napis([10, 5.3], "članstvo nad pravokotnikom; velikost = število članov", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Vrste verskih organizacij");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
