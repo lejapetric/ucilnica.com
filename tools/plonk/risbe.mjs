@@ -2379,5 +2379,15 @@ risbe.aktivno_prebivalstvo = () => {
   return c.svg("Stopnja brezposelnosti se računa od aktivnih, ne od vseh prebivalcev");
 };
 
+risbe.sistemi_slojevitosti = () => {
+  const c = platno("pr-sis", { x0: 0, x1: 20, y0: -1.4, y1: 3.4, u: 24, osi: false });
+  const U = 24;
+  const sk = (x, t, o, f) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(2.8)}" width="${5.6 * U}" height="${1.3 * U}" rx="4" fill="${f}" stroke="#5B6178" stroke-width="1.1"/>`); c.napis([x + 2.8, 2.15], t, "s-txt-b", 0, 5, "middle"); c.napis([x + 2.8, 1.0], o, "s-txt-k1", 0, 5, "middle"); };
+  sk(0.4, "kaste", "vera, rojstvo", "#FEE2E2"); sk(7.2, "stanovi", "zakon, rojstvo", "#FEF9C3"); sk(14, "razredi", "dohodek, lastnina", "#DCFCE7");
+  c.crta([0.6, -0.9], [19.4, -0.9], "s-k2"); c.d(`<path d="M${c.X(19.4)},${c.Y(-0.9)} l-9,-5 l0,10 Z" fill="#DC2626"/>`);
+  c.napis([10, -0.9], "zaprto → odprto, pripisano → pridobljeno", "s-txt-k2", 0, -8, "middle");
+  return c.svg("Sistemi slojevitosti od zaprtih do odprtih");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
