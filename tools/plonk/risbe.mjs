@@ -551,5 +551,21 @@ risbe.trapez_visina = () => {
   return c.svg("Enakokraki trapez: višina odreže (a − c)/2, nato Pitagora za v in diagonalo d");
 };
 
+risbe.kvadrat_dvoclenika = () => {
+  const c = platno("pr-kd", { x0: -0.8, x1: 6.0, y0: -0.8, y1: 5.4, u: 26, osi: false });
+  const a = 3.2, b = 1.8, t = a + b;
+  c.crta([0, 0], [t, 0], "s-k1"); c.crta([t, 0], [t, t], "s-k1"); c.crta([t, t], [0, t], "s-k1"); c.crta([0, t], [0, 0], "s-k1");
+  c.crta([a, 0], [a, t], "s-pom"); c.crta([0, b], [t, b], "s-pom");
+  c.napis([a / 2, b + a / 2], "a²", "s-txt-k1", 0, 5, "middle");
+  c.napis([a + b / 2, b / 2], "b²", "s-txt-k2", 0, 5, "middle");
+  c.napis([a + b / 2, b + a / 2], "ab", "s-txt-k3", 0, 5, "middle");
+  c.napis([a / 2, b / 2], "ab", "s-txt-k3", 0, 5, "middle");
+  c.napis([a / 2, t], "a", "s-txt-b", 0, -5, "middle");
+  c.napis([a + b / 2, t], "b", "s-txt-b", 0, -5, "middle");
+  c.napis([0, b + a / 2], "a", "s-txt-b", -6, 4, "end");
+  c.napis([0, b / 2], "b", "s-txt-b", -6, 4, "end");
+  return c.svg("(a + b)² = a² + 2ab + b²: kvadrat s stranico a + b razpade na štiri dele");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
