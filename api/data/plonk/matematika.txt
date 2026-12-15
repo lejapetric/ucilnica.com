@@ -390,6 +390,9 @@ st \(p\) = st \(q\) + 1 :: poševna: kvocient deljenja :: \(\frac{x^2 + 1}{x} = 
 ## Enačbe
 pomnoži z imenovalcem, preveri pogoj :: racionalna enačba :: \(\frac{2}{x - 1} = 1\): \(x = 3\)
 \(\frac{p}{q} > 0\) :: neenačba: tabela predznakov ničel in polov :: \(\frac{x}{x - 1} < 0\): \(x \in (0, 1)\)
+## Skica grafa
+asimptote, ničle, \(f(0)\), predznaki :: iz tega nariši graf :: \(\frac{x + 1}{x - 2}\): \(f(0) = -\frac12\)
+@ racionalna_graf :: \(f(x) = \frac{x + 1}{x - 2}\): ničla \(-1\), pol \(x = 2\), asimptota \(y = 1\)
 ! Neenačbe ne množi z imenovalcem (neznan predznak).
 
 === funkcije/kotne
