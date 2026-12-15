@@ -1522,5 +1522,19 @@ risbe.tabela_2x2 = () => {
   return c.svg("Navzkrižna produkta v števcu, štiri robne vsote v imenovalcu");
 };
 
+risbe.korelacija_oblaki = () => {
+  const c = platno("pr-ko", { x0: 0, x1: 21, y0: -1.4, y1: 6.4, u: 21, osi: false });
+  const pts = [[0.3, 0.2], [0.8, 0.5], [1.4, 0.3], [1.9, 0.9], [2.4, 0.6], [3.0, 1.0], [3.4, 0.7], [3.9, 1.2], [0.6, 0.9], [2.7, 0.4], [1.1, 0.7], [3.6, 0.9]];
+  const okvir = (x, t, f, cls) => {
+    c.crta([x, 0], [x + 6, 0], "s-os"); c.crta([x, 0], [x, 5.4], "s-os");
+    for (const [a, b] of pts) { const [u, v] = f(a, b); c.tocka([x + 0.5 + u * 1.25, 0.4 + v * 1.1], "s-tocka-2"); }
+    c.napis([x + 3, 0], t, cls, 0, 18, "middle");
+  };
+  okvir(0.3, "r ≈ 0,9", (a, b) => [a, a + (b - 0.65) * 1.3], "s-txt-k1");
+  okvir(7.4, "r ≈ −0,9", (a, b) => [a, 4 - a + (b - 0.65) * 1.3], "s-txt-k2");
+  okvir(14.5, "r ≈ 0", (a, b) => [a, ((a * 7.3 + b * 13.1) % 4.2)], "s-txt-b");
+  return c.svg("Smer oblaka da predznak r, ožina oblaka pa moč povezanosti");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
