@@ -706,5 +706,19 @@ risbe.odstotki_trak = () => {
   return c.svg("Delež d je p % osnove c: d = p/100 · c, p = d/c · 100 %");
 };
 
+risbe.zaporedje_ag = () => {
+  const c = platno("pr-zag", { x0: -0.8, x1: 9.6, y0: -1.0, y1: 9.0, u: 22, osi: false });
+  c.crta([0, 0], [7, 0], "s-os"); c.crta([0, 0], [0, 8.7], "s-os");
+  c.napis([7, 0], "n", "s-txt-b", 0, 15, "end"); c.napis([0, 8.7], "a<tspan baseline-shift=\"sub\" font-size=\"70%\">n</tspan>", "s-txt-b", -6, 6, "end");
+  for (let n = 1; n <= 6; n++) {
+    c.napis([n, 0], String(n), "s-txt-b", 0, 14, "middle");
+    c.tocka([n, 1.5 + 1.1 * (n - 1)], "s-tocka"); c.tocka([n, 0.25 * Math.pow(2, n - 1)], "s-tocka-2");
+  }
+  c.crta([1, 1.5], [6, 7], "s-pom");
+  c.napis([4, 4.8], "aritmetično: +d", "s-txt-k1", 10, 12, "start");
+  c.napis([6, 8], "geometrijsko: ·q", "s-txt-k2", -10, 4, "end");
+  return c.svg("Aritmetično zaporedje leži na premici (enaki koraki d), geometrijsko raste vedno hitreje (faktor q)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
