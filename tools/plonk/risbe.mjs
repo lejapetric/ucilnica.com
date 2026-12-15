@@ -1763,5 +1763,18 @@ risbe.energijska_piramida = () => {
   return c.svg("Energijska piramida: na višjo stopnjo preide približno 10 % energije");
 };
 
+risbe.encim_temperatura = () => {
+  const c = platno("pr-et", { x0: -1.6, x1: 14.4, y0: -1.4, y1: 5.8, u: 28, osi: false });
+  c.crta([0, 0], [13.6, 0], "s-os"); c.crta([0, 0], [0, 5.4], "s-os");
+  const f = (x) => x <= 8 ? 4.4 * Math.pow(x / 8, 1.6) : 4.4 * Math.exp(-Math.pow((x - 8) / 1.6, 2));
+  c.krivulja(0.2, 12, (x) => [x, f(x)], "s-k1");
+  c.crta([8, 0], [8, 4.4], "s-pom"); c.tocka([8, 4.4]);
+  c.napis([8, 4.4], "optimum (~37–40 °C)", "s-txt-k1", 0, -10, "middle");
+  c.napis([3.6, 2.6], "več trkov E + S", "s-txt-b", 0, 0, "end");
+  c.napis([10, 2.6], "denaturacija", "s-txt-k2", 4, 0, "start"); c.napis([10, 2.6], "(nepovratno)", "s-txt-k2", 4, 16, "start");
+  c.napis([0, 5.4], "hitrost", "s-txt-b", 6, 4, "start"); c.napis([13.6, 0], "T", "s-txt-b", 0, -8, "end");
+  return c.svg("Vpliv temperature na encim: do optimuma hitrost narašča, nad njim encim denaturira");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
