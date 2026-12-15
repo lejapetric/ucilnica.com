@@ -78,6 +78,9 @@ težišče :: prijemališče teže :: palica: na sredini
 neprožni trk :: telesi se sprimeta, \(W_k\) se ne ohrani :: \(2\ \text{kg}\) pri 3 m/s + mirujoči 1 kg: \(v = 2\ \text{m/s}\)
 prožni trk :: ohranita se \(G\) in \(W_k\) :: enaki masi: izmenjata hitrosti
 odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
+## Trk v ravnini
+@ trk_2d :: ohrani se vsaka komponenta posebej: \(G_x\) in \(G_y\)
+
 ! Gibalna količina je vektor: upoštevaj smer (predznak).
 
 === delo_energija

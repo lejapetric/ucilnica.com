@@ -829,5 +829,17 @@ risbe.graf_strmina = () => {
   return c.svg("Strmina = Δx/ΔF iz dveh oddaljenih točk na premici (ne merskih točk), z enotami");
 };
 
+risbe.trk_2d = () => {
+  const c = platno("pr-t2", { x0: -1.0, x1: 9.6, y0: -1.0, y1: 6.0, u: 24, osi: false });
+  c.d(`<defs><marker id="pr-t2-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-t2-q)"/>`);
+  vek([0, 0], [6.4, 0], "s-k1"); vek([6.4, 0], [6.4, 4.8], "s-k3"); vek([0, 0], [6.4, 4.8], "s-k2");
+  c.napis([3.2, 0], "G₁ = m₁v₁", "s-txt-k1", 0, 16, "middle");
+  c.napis([6.4, 2.4], "G₂ = m₂v₂", "s-txt-k3", 6, 4, "start");
+  c.napis([3.2, 2.4], "G = (m₁ + m₂)v", "s-txt-k2", -8, -6, "end");
+  c.napis([0, 0], "φ", "s-txt-b", 30, -6, "start");
+  return c.svg("Trk v dveh smereh: gibalni količini seštej kot vektorja; G = √(G₁² + G₂²), tan φ = G₂/G₁");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
