@@ -2,7 +2,8 @@ import { kolicina, izbira, T, L } from "../lib.mjs";
 import { E, F } from "../kemija-lib.mjs";
 
 const PARI = [["Na", "Cl"], ["H", "Cl"], ["H", "H"], ["C", "H"], ["O", "H"], ["Mg", "O"], ["C", "O"], ["N", "H"], ["K", "F"], ["Cl", "Cl"], ["Ca", "O"], ["S", "O"], ["H", "F"], ["C", "Cl"], ["Li", "F"], ["Al", "Cl"], ["Na", "O"], ["P", "Cl"]];
-const vrsta = (d) => (d >= 1.8 ? "ionska" : d >= 0.5 ? "polarna kovalentna" : "nepolarna kovalentna");
+// meje kot na strani z razlago: 0–0,4 nepolarna, 0,4–1,7 polarna kovalentna, nad 1,7 pretežno ionska
+const vrsta = (d) => (d > 1.7 ? "ionska" : d > 0.4 ? "polarna kovalentna" : "nepolarna kovalentna");
 const GEO = [["CH4", "tetraedrična", 109.5, "nepolarna"], ["NH3", "trigonalno piramidalna", 107, "polarna"], ["H2O", "kotna (lomljena)", 104.5, "polarna"], ["CO2", "linearna", 180, "nepolarna"], ["BF3", "trigonalno planarna", 120, "nepolarna"], ["CCl4", "tetraedrična", 109.5, "nepolarna"], ["HCl", "linearna", 180, "polarna"], ["SO2", "kotna (lomljena)", 119, "polarna"], ["BeCl2", "linearna", 180, "nepolarna"], ["CH2O", "trigonalno planarna", 120, "polarna"]];
 
 export default function ({ serija, pojmi, vprasanja }) {
@@ -11,8 +12,10 @@ export default function ({ serija, pojmi, vprasanja }) {
     return kolicina({ tezavnost: 1, vrednost: Math.round(d * 10) / 10, tol: 0.001, enota: "", besedilo: `Kolikšna je razlika elektronegativnosti med ${a} (${L(E[a].en, 1).replace("{,}", ",")}) in ${b} (${L(E[b].en, 1).replace("{,}", ",")})?`, rezultat: `${T(d, 1)}`, postopek: `<p>\\(\\Delta EN = |${L(E[a].en, 1)} - ${L(E[b].en, 1)}| = ${L(d, 1)}\\)</p>` });
   });
   serija("vrsta-vezi", 10, (r) => {
-    const [a, b] = r.izberi(PARI), d = Math.abs(E[a].en - E[b].en), odg = vrsta(d);
-    return izbira({ r, tezavnost: 2, besedilo: `Kakšna vez nastane med ${a} in ${b}? (\\(EN(${a}) = ${L(E[a].en, 1)}\\), \\(EN(${b}) = ${L(E[b].en, 1)}\\))`, pravilna: odg, napacne: ["ionska", "polarna kovalentna", "nepolarna kovalentna", "kovinska"].filter((x) => x !== odg), postopek: `<p>\\(\\Delta EN = ${L(d, 1)}\\). Približno: pod 0,5 nepolarna kovalentna, od 0,5 do 1,8 polarna kovalentna, nad 1,8 pretežno ionska.</p>` });
+    // pari blizu dogovorne meje (npr. H–F z ΔEN 1,8, ki je kovalentna) niso primerni za to vprašanje
+    const jasni = PARI.filter(([x, y]) => { const dd = Math.abs(E[x].en - E[y].en); return Math.abs(dd - 0.4) > 0.15 && Math.abs(dd - 1.7) > 0.25; });
+    const [a, b] = r.izberi(jasni), d = Math.abs(E[a].en - E[b].en), odg = vrsta(d);
+    return izbira({ r, tezavnost: 2, besedilo: `Kakšna vez nastane med ${a} in ${b}? (\\(EN(${a}) = ${L(E[a].en, 1)}\\), \\(EN(${b}) = ${L(E[b].en, 1)}\\))`, pravilna: odg, napacne: ["ionska", "polarna kovalentna", "nepolarna kovalentna", "kovinska"].filter((x) => x !== odg), postopek: `<p>\\(\\Delta EN = ${L(d, 1)}\\). Dogovorne meje: do 0,4 nepolarna kovalentna, od 0,4 do 1,7 polarna kovalentna, nad 1,7 pretežno ionska.</p>` });
   });
   serija("oblika", 8, (r) => {
     const [f, g] = r.izberi(GEO);

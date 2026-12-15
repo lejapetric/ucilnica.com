@@ -57,7 +57,7 @@ const nalogaPreveri = async (req, res) => {
   if (typeof vnos !== "string" || vnos.trim() === "")
     return res.status(400).json({ message: "Vpiši odgovor." });
   if (vnos.length > 500) return res.status(400).json({ message: "Odgovor je predolg." });
-  const pravilno = preveriOdgovor(naloga.odgovor, vnos);
+  const pravilno = preveriOdgovor(naloga.odgovor, vnos, naloga);
   if (req.uporabnik) await Napredek.zabeleziPoskus(req.uporabnik._id, naloga, pravilno);
   res.status(200).json({ pravilno });
 };

@@ -56,7 +56,7 @@ export default function ({ z, slug, serija }) {
     ["\\{3\\} \\subseteq \\{1, 2, 3\\}", true, "Vsak element množice \\(\\{3\\}\\) je v \\(\\{1, 2, 3\\}\\)."],
     ["\\emptyset \\subseteq \\{1, 2\\}", true, "Prazna množica je podmnožica vsake množice."],
     ["\\emptyset \\in \\{1, 2\\}", false, "Prazna množica ni element množice \\(\\{1, 2\\}\\), je pa njena podmnožica."],
-    ["\\{1, 2\\} \\subset \\{1, 2\\}", false, "Prava podmnožica mora imeti manj elementov; množica ni prava podmnožica same sebe."],
+    ["\\{1, 2\\} \\subsetneq \\{1, 2\\}", false, "Prava podmnožica mora imeti manj elementov; množica ni prava podmnožica same sebe."],
     ["\\{1\\} \\in \\{\\{1\\}, 2\\}", true, "Množica \\(\\{1\\}\\) je eden od dveh elementov."],
     ["\\mathbb{N} \\subseteq \\mathbb{Z}", true, "Vsako naravno število je celo."],
     ["-2 \\in \\mathbb{N}", false, "Naravna števila so 1, 2, 3 …"],

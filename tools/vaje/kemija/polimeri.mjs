@@ -9,7 +9,9 @@ export default function ({ serija, pojmi, vprasanja }) {
   });
   serija("stopnja", 8, (r, i) => {
     const [p, m, f] = r.izberi(POL), M0 = molska(f), n = r.int(100, 5000) * 10, M = n * M0;
-    if (i % 2) return kolicina({ tezavnost: 2, vrednost: n, tol: 0.01, enota: "", besedilo: `Molska masa molekule polimera ${p} je \\(${sci(M)}\\) g/mol. Koliko monomernih enot vsebuje (stopnja polimerizacije)?`, rezultat: `${n}`, postopek: `<p>\\(M(\\text{${f}}) = ${L(M0, 2)}\\ \\text{g/mol}\\)</p><p>\\(n = \\frac{${sci(M)}}{${L(M0, 2)}} \\approx ${n}\\)</p>` });
+    // molska masa je v besedilu zaokrožena na 3 mesta, zato stopnjo izračunamo iz zaokrožene vrednosti
+    const nIzM = Math.round(Number(M.toPrecision(3)) / M0);
+    if (i % 2) return kolicina({ tezavnost: 2, vrednost: nIzM, tol: 0.01, enota: "", besedilo: `Molska masa molekule polimera ${p} je \\(${sci(M)}\\) g/mol. Koliko monomernih enot vsebuje (stopnja polimerizacije)?`, rezultat: `${nIzM}`, postopek: `<p>\\(M(\\text{${f}}) = ${L(M0, 2)}\\ \\text{g/mol}\\)</p><p>\\(n = \\frac{${sci(M)}}{${L(M0, 2)}} \\approx ${nIzM}\\)</p>` });
     return kolicina({ tezavnost: 2, vrednost: M, tol: 0.01, enota: "g/mol", besedilo: `Molekula polimera ${p} vsebuje ${n} monomernih enot. Kolikšna je njena molska masa? (vpiši npr. 2,8e5)`, rezultat: `\\(${sci(M)}\\) g/mol`, postopek: `<p>\\(M = n \\cdot M(\\text{${f}}) = ${n} \\cdot ${L(M0, 2)} \\approx ${sci(M)}\\ \\text{g/mol}\\)</p>` });
   });
   serija("vrsta", 6, (r) => {

@@ -22,8 +22,15 @@ export default function ({ serija }) {
     const T0 = [p + a * r.izberi([1, -1]), q + b * r.izberi([1, -1])];
     return stevilo({ tezavnost: 2, vrednost: c, besedilo: `Krožnica s središčem \\(S(${p}, ${q})\\) gre skozi točko \\(A(${T0[0]}, ${T0[1]})\\). Kolikšen je njen polmer?`, rezultat: `\\(r = ${c}\\)`, postopek: `<p>Polmer je razdalja med \\(S\\) in \\(A\\): \\(r = \\sqrt{${okl(T0[0] - p)}^2 + ${okl(T0[1] - q)}^2} = \\sqrt{${c * c}} = ${c}\\).</p>` });
   });
-  serija("kr-lega-tocke", 6, (r) => {
-    const p = r.int(-4, 4), q = r.int(-4, 4), R = r.int(2, 6), A = [r.int(-8, 8), r.int(-8, 8)];
+  serija("kr-lega-tocke", 6, (r, i) => {
+    // po vrsti: znotraj, na krožnici, zunaj (sicer bi bila skoraj vsaka točka zunaj)
+    const p = r.int(-4, 4), q = r.int(-4, 4), znak = () => r.izberi([1, -1]);
+    let R, A;
+    if (i % 3 === 0) (R = r.int(3, 6)), (A = [p + r.int(-1, 1), q + r.int(-1, 1)]);
+    else if (i % 3 === 1) {
+      const [a, b, rr] = r.izberi([[3, 4, 5], [4, 3, 5], [0, 3, 3], [4, 0, 4], [0, 6, 6], [5, 0, 5]]);
+      (R = rr), (A = [p + znak() * a, q + znak() * b]);
+    } else (R = r.int(2, 5)), (A = [p + znak() * (R + r.int(1, 3)), q + r.int(-2, 2)]);
     const d2 = (A[0] - p) ** 2 + (A[1] - q) ** 2;
     const odg = d2 < R * R ? "znotraj krožnice" : d2 === R * R ? "na krožnici" : "zunaj krožnice";
     return izbira({ r, tezavnost: 2, besedilo: `Kje leži točka \\(A(${A[0]}, ${A[1]})\\) glede na krožnico \\(${zam(p, "x")} + ${zam(q, "y")} = ${R * R}\\)?`, pravilna: odg, napacne: ["znotraj krožnice", "na krožnici", "zunaj krožnice"].filter((x) => x !== odg), postopek: `<p>Vstavimo točko v levo stran: \\(${okl(A[0] - p)}^2 + ${okl(A[1] - q)}^2 = ${d2}\\), kar je ${d2 < R * R ? "manj kot" : d2 === R * R ? "enako" : "več kot"} \\(r^2 = ${R * R}\\).</p>` });
