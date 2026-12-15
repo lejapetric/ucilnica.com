@@ -4367,5 +4367,22 @@ risbe.obrnjena_piramida = () => {
   return c.svg("Obrnjena piramida novice");
 };
 
+risbe.delezi_izpita_slo_pm = () => {
+  const c = platno("pr-dsp", { x0: 0, x1: 20, y0: 0, y1: 4.4, u: 24, osi: false });
+  const U = 24, k = 19.4 / 100;
+  const d = [[40, "#E0E7FF", "IP 1", "razčlemba + tvorba"], [30, "#FEF3C7", "IP 2", "interpretacija"], [30, "#FEE2E2", "ustni", "izpit"]];
+  let x = 0.3;
+  d.forEach(([p, f, t, o]) => {
+    const w = p * k;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.8)}" width="${w * U}" height="${1.8 * U}" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, 3.2], t, "s-txt-b", 0, 5, "middle");
+    c.napis([x + w / 2, 2.45], p + " %", "s-txt-k1", 0, 5, "middle");
+    c.napis([x + w / 2, 1.3], o, "s-txt-muted", 0, 5, "middle");
+    x += w;
+  });
+  c.napis([10, 0.35], "pisni del 70 % (120 minut) · ustni del 30 %", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Deleži delov poklicne mature iz slovenščine");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
