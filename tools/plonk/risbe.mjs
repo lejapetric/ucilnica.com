@@ -1813,5 +1813,20 @@ risbe.menstrualni_cikel = () => {
   return c.svg("Hormoni menstruacijskega cikla: vrh LH sproži ovulacijo, progesteron rumenega telesca vzdržuje sluznico");
 };
 
+risbe.hemoglobin_krivulja = () => {
+  const c = platno("pr-hb", { x0: -2.0, x1: 16.0, y0: -1.6, y1: 6.2, u: 26, osi: false });
+  c.crta([0, 0], [15.2, 0], "s-os"); c.crta([0, 0], [0, 5.8], "s-os");
+  const S = (p50) => (x) => { const n = 2.7; return 5 * Math.pow(x, n) / (Math.pow(x, n) + Math.pow(p50, n)); };
+  c.krivulja(0, 14, (x) => [x, S(3.6)(x)], "s-k1"); c.krivulja(0, 14, (x) => [x, S(5)(x)], "s-k2");
+  for (const [x, t] of [[5, "mišica 5 kPa"], [13, "pljuča 13 kPa"]]) { c.crta([x, 0], [x, 5.1], "s-pom"); c.napis([x, 0], t, "s-txt-b", 0, 16, "middle"); }
+  c.crta([0, 5], [-0.15, 5], "s-os"); c.napis([0, 5], "100 %", "s-txt-b", -6, 4, "end");
+  c.napis([0, 2.5], "50 %", "s-txt-b", -6, 4, "end"); c.crta([0, 2.5], [-0.15, 2.5], "s-os");
+  c.napis([3.1, 3.8], "mirovanje", "s-txt-k1", 0, 0, "end");
+  c.napis([6.2, 1.6], "napor: več CO₂, nižji pH", "s-txt-k2", 0, 0, "start");
+  c.napis([6.2, 1.6], "→ premik desno", "s-txt-k2", 0, 16, "start");
+  c.napis([0, 5.8], "nasičenost Hb", "s-txt-b", 6, 4, "start"); c.napis([15.2, 0], "pO₂", "s-txt-b", 0, -8, "end");
+  return c.svg("Disociacijska krivulja hemoglobina in Bohrov učinek");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
