@@ -3413,5 +3413,19 @@ risbe.bild_teile = () => {
   return c.svg("Deli slike in vrstni red opisa v nemščini");
 };
 
+risbe.famiglia_parole = () => {
+  const c = platno("pr-fp-it", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24, S = [3.0, 2.8];
+  c.d(`<rect x="${c.X(0.6)}" y="${c.Y(3.5)}" width="${4.8 * U}" height="${1.4 * U}" rx="10" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.napis([3.0, 2.8], "inquin-", "s-txt-b", 0, 5, "middle");
+  const v = [[5.0, "inquinare", "glagol", "s-txt-k1"], [3.9, "l'inquinamento", "samostalnik (-mento)", "s-txt-k2"], [2.8, "inquinato", "pridevnik (-ato)", "s-txt-k3"], [1.7, "l'inquinante", "povzročitelj (-ante)", "s-txt-k4"], [0.6, "disinquinare", "nasprotje (dis-)", "s-txt-k2"]];
+  v.forEach(([y, w, o, k]) => {
+    c.crta([5.4, 2.8], [8.0, y], "s-pom");
+    c.napis([8.3, y], w, k, 0, 5, "start");
+    c.napis([13.2, y], o, "s-txt-muted", 0, 5, "start");
+  });
+  return c.svg("Besedna družina v italijanščini");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
