@@ -1,0 +1,23 @@
+<svg viewBox="0 0 508 200.8" width="508" height="200.8" role="img" aria-label="Glagolski časi na časovnem traku" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-ctc-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<line class="s-os" x1="23.6" y1="148.4" x2="484.4" y2="148.4" marker-end="url(#pr-ctc-p)"/>
+<line class="s-pom" x1="302" y1="158" x2="302" y2="18.8"/>
+<text class="s-txt-b" x="302" y="166.4" text-anchor="middle">NOW</text>
+<text class="s-txt-muted" x="47.6" y="166.4" text-anchor="middle">past</text>
+<text class="s-txt-muted" x="446" y="166.4" text-anchor="middle">future</text>
+<circle class="s-tocka" cx="95.6" cy="148.4" r="3.6"/>
+<circle class="s-tocka" cx="182" cy="148.4" r="3.6"/>
+<line class="s-k4" x1="95.6" y1="148.4" x2="95.6" y2="74"/>
+<text class="s-txt-k4" x="95.6" y="46.4" text-anchor="middle">past perfect</text>
+<text class="s-txt-muted" x="95.6" y="64.4" text-anchor="middle">had left</text>
+<line class="s-k2" x1="182" y1="148.4" x2="182" y2="112.4"/>
+<text class="s-txt-k2" x="182" y="84.8" text-anchor="middle">past simple</text>
+<text class="s-txt-muted" x="182" y="102.8" text-anchor="middle">arrived</text>
+<path class="s-k1" d="M220.4,148.4 Q261.2,105.2 302,148.4" fill="none"/>
+<text class="s-txt-k1" x="254" y="106" text-anchor="middle">present perfect</text>
+<text class="s-txt-muted" x="254" y="122" text-anchor="middle">have lived (since)</text>
+<circle class="s-tocka" cx="412.4" cy="148.4" r="3.6"/>
+<path class="s-k3" d="M326,148.4 Q369.2,110 412.4,148.4" fill="none"/>
+<text class="s-txt-k3" x="412.4" y="75.2" text-anchor="middle">future perfect</text>
+<text class="s-txt-muted" x="412.4" y="93.2" text-anchor="middle">by 2030 will have …</text>
+</svg>
