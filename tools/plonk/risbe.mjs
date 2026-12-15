@@ -1877,5 +1877,19 @@ risbe.prerez_lista = () => {
   return c.svg("Prerez lista: kloroplasti največ v stebričastem tkivu, reže spodaj");
 };
 
+risbe.kromatogram = () => {
+  const c = platno("pr-kr", { x0: -6.4, x1: 15.4, y0: -0.8, y1: 12.2, u: 20, osi: false });
+  c.d(`<rect x="${c.X(1)}" y="${c.Y(11.5)}" width="${4 * 20}" height="${11 * 20}" fill="#FFFDF5" stroke="#5B6178" stroke-width="1.3"/>`);
+  c.d(`<rect x="${c.X(1)}" y="${c.Y(1)}" width="${4 * 20}" height="${0.5 * 20}" fill="#BFDBFE" opacity="0.6"/>`);
+  c.crta([1, 1.5], [5, 1.5], "s-pom"); c.crta([1, 11.5 - 0.5], [5, 11.5 - 0.5], "s-k1");
+  const lise = [[0.95, "#EAB308", "karoteni 0,95"], [0.7, "#CA8A04", "ksantofili 0,7"], [0.45, "#15803D", "klorofil a 0,45"], [0.35, "#65A30D", "klorofil b 0,35"]];
+  lise.forEach(([y, b, t]) => { const yy = 1.5 + y * 9.5; c.d(`<ellipse cx="${c.X(3)}" cy="${c.Y(yy)}" rx="14" ry="6" fill="${b}"/>`); c.crta([5.2, yy], [6, yy], "s-pom"); c.napis([6.1, yy], t, "s-txt-b", 0, 5, "start"); });
+  c.napis([1, 1.5], "start (svinčnik)", "s-txt-b", -4, 5, "end");
+  c.napis([1, 11], "fronta topila", "s-txt-k1", -4, 5, "end");
+  c.napis([3, 1], "topilo", "s-txt-b", 0, 16, "middle");
+  c.napis([11, 3.0], "Rf = razdalja lise", "s-txt-k2", 0, 0, "middle"); c.napis([11, 3.0], "/ razdalja topila", "s-txt-k2", 0, 17, "middle");
+  return c.svg("Kromatogram barvil lista: Rf je vedno med 0 in 1");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
