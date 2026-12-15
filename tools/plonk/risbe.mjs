@@ -2561,5 +2561,21 @@ risbe.dejavniki_zdravja = () => {
   return c.svg("Dejavniki zdravja");
 };
 
+risbe.trajnostni_razvoj = () => {
+  const c = platno("pr-tr", { x0: 0, x1: 20, y0: 0, y1: 8.4, u: 24, osi: false });
+  const U = 24, r = 2.6;
+  const k = [[8.4, 5.2, "#22C55E", "okoljski", "podnebje, viri", 6.3, 6.9], [11.6, 5.2, "#2563EB", "gospodarski", "delo, dohodek", 13.7, 6.9], [10, 2.6, "#F59E0B", "družbeni", "enakost, zdravje", 10, 0.9]];
+  k.forEach(([x, y, f]) => c.d(`<circle cx="${c.X(x)}" cy="${c.Y(y)}" r="${r * U}" fill="${f}" fill-opacity="0.18" stroke="${f}" stroke-width="1.5"/>`));
+  k.forEach(([x, y, f, t1, t2, lx, ly]) => { c.napis([lx, ly], t1, "s-txt-b", 0, 0, "middle"); c.napis([lx, ly], t2, "s-txt-k3", 0, 13, "middle"); });
+  c.napis([10, 4.4], "trajnostno", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 6.2], "sprejemljivo", "s-txt-k3", 0, 5, "middle");
+  c.napis([8.1, 3.6], "znosno", "s-txt-k3", 0, 5, "middle");
+  c.napis([11.9, 3.6], "pravično", "s-txt-k3", 0, 5, "middle");
+  c.napis([17, 4.2], "Brundtland, 1987:", "s-txt-k1", 0, 0, "middle");
+  c.napis([17, 4.2], "potrebe zdaj, ne na", "s-txt-k1", 0, 14, "middle");
+  c.napis([17, 4.2], "račun prihodnjih", "s-txt-k1", 0, 28, "middle");
+  return c.svg("Trije stebri trajnostnega razvoja");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
