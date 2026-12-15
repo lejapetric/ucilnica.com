@@ -4011,5 +4011,22 @@ risbe.tri_enote = () => {
   return c.svg("Pravilo treh enot");
 };
 
+risbe.lepa_vida = () => {
+  const c = platno("pr-lv", { x0: 0, x1: 20, y0: 0, y1: 5.2, u: 24, osi: false });
+  const U = 24;
+  const box = (x, f, a, b, d, k) => {
+    c.d(`<rect x="${c.X(x - 2.9)}" y="${c.Y(4.9)}" width="${5.8 * U}" height="${2.8 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, 4.2], a, "s-txt-b", 0, 5, "middle"); c.napis([x, 3.4], b, k, 0, 5, "middle"); c.napis([x, 2.7], d, "s-txt-muted", 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a)}" y1="${c.Y(3.5)}" x2="${c.X(b)}" y2="${c.Y(3.5)}" marker-end="url(#pr-lv-p)"/>`);
+  box(3.1, "#DCFCE7", "doma", "bolan otrok, star mož", "pere ob morju", "s-txt-k3");
+  box(10, "#FEF3C7", "zamorec", "obljubi zdravilo", "odpelje jo z ladjo", "s-txt-k4");
+  box(16.9, "#FEE2E2", "Španija", "dojilja na dvoru", "sonce: doma žalost", "s-txt-k2");
+  pus(6.1, 7.0); pus(13.0, 13.9);
+  c.napis([10, 1.3], "hrepenenje po boljšem → izguba doma → hrepenenje nazaj", "s-txt-k1", 0, 5, "middle");
+  c.napis([10, 0.45], "ženska balada · ljudska pesem v več kot 20 različicah", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Zgodba Lepe Vide");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
