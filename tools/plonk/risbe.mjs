@@ -1907,5 +1907,20 @@ risbe.akcijski_potencial = () => {
   return c.svg("Akcijski potencial: vse ali nič; jakost dražljaja = frekvenca impulzov");
 };
 
+risbe.kladogram = () => {
+  const c = platno("pr-kl", { x0: -0.6, x1: 17.0, y0: -0.8, y1: 8.2, u: 26, osi: false });
+  const T = (f) => [0.5 + 13 * f, 0.5 + 7 * f];
+  c.crta(T(0), T(1), "s-k1");
+  const ime = ["minoga", "ostriž", "žaba", "kuščar"], tip = [2, 4.8, 7.6, 10.4];
+  const vozl = [0.16, 0.36, 0.56, 0.76];
+  ime.forEach((n, i) => { c.crta(T(vozl[i]), [tip[i], 7.5], "s-k1"); c.napis([tip[i], 7.5], n, "s-txt-b", 0, -8, "middle"); });
+  c.napis(T(1), "mačka", "s-txt-b", 0, -8, "middle");
+  const zn = ["čeljusti", "štiri okončine", "amnijsko jajce", "dlaka"];
+  zn.forEach((z, i) => { const f = (vozl[i] + (i < 3 ? vozl[i + 1] : 1)) / 2; const p = T(f); c.crta([p[0] - 0.25, p[1] + 0.3], [p[0] + 0.25, p[1] - 0.3], "s-k2"); c.napis(p, z, "s-txt-k2", 10, 12, "start"); });
+  c.napis(T(0), "skupni prednik", "s-txt-b", 0, 18, "start");
+  return c.svg("Kladogram vretenčarjev: lastnost imajo vse veje nad oznako; mlajše vozlišče pomeni večjo sorodnost");
+};
+
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
