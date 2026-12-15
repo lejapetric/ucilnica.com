@@ -3255,5 +3255,21 @@ risbe.delezi_izpita_de = () => {
   return c.svg("Deleži delov izpita iz nemščine");
 };
 
+risbe.konjunktiv2 = () => {
+  const c = platno("pr-k2", { x0: 0, x1: 20, y0: 0, y1: 5.4, u: 24, osi: false });
+  const U = 24;
+  c.napis([6.0, 5.0], "zdaj", "s-txt-b", 0, 5, "middle"); c.napis([15.0, 5.0], "preteklost", "s-txt-b", 0, 5, "middle");
+  c.d(`<rect x="${c.X(1.4)}" y="${c.Y(4.4)}" width="${9.2 * U}" height="${3.6 * U}" rx="6" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.d(`<rect x="${c.X(10.6)}" y="${c.Y(4.4)}" width="${8.8 * U}" height="${3.6 * U}" rx="6" fill="#FEF3C7" stroke="#5B6178"/>`);
+  c.napis([6.0, 3.7], "würde + nedoločnik", "s-txt-k1", 0, 5, "middle");
+  c.napis([6.0, 2.9], "wäre, hätte, könnte", "s-txt-k1", 0, 5, "middle");
+  c.napis([6.0, 1.7], "Wenn ich Zeit hätte, …", "s-txt-muted", 0, 5, "middle");
+  c.napis([15.0, 3.7], "hätte / wäre + Part. II", "s-txt-k4", 0, 5, "middle");
+  c.napis([15.0, 2.9], "hätte gelernt, wäre gekommen", "s-txt-k4", 0, 5, "middle");
+  c.napis([15.0, 1.7], "Wenn ich Zeit gehabt hätte, …", "s-txt-muted", 0, 5, "middle");
+  c.napis([10, 0.25], "Wenn-stavek: glagol na koncu · glavni stavek se začne z glagolom", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Konjunktiv II zdaj in v preteklosti");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
