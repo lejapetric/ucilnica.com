@@ -4305,5 +4305,22 @@ risbe.dante_pot = () => {
   return c.svg("Dantejeva pot v Božanski komediji");
 };
 
+risbe.godot_krog = () => {
+  const c = platno("pr-god", { x0: 0, x1: 20, y0: 0, y1: 5.6, u: 24, osi: false });
+  const U = 24;
+  const box = (x, a, b) => {
+    c.d(`<rect x="${c.X(x - 3.4)}" y="${c.Y(4.6)}" width="${6.8 * U}" height="${2.2 * U}" rx="6" fill="#E0E7FF" stroke="#5B6178"/>`);
+    c.napis([x, 4.0], a, "s-txt-b", 0, 5, "middle"); c.napis([x, 3.2], b, "s-txt-k1", 0, 5, "middle");
+  };
+  box(4.4, "1. dejanje", "čakata, Pozzo, deček");
+  box(15.6, "2. dejanje", "skoraj enako ponovljeno");
+  c.d(`<line class="s-pom" x1="${c.X(7.9)}" y1="${c.Y(3.5)}" x2="${c.X(12.1)}" y2="${c.Y(3.5)}" marker-end="url(#pr-god-p)"/>`);
+  c.napis([10, 3.5], "naslednji dan", "s-txt-muted", 0, -8, "middle");
+  c.d(`<path class="s-k2" d="M${c.X(15.6)},${c.Y(2.3)} Q${c.X(10)},${c.Y(0.9)} ${c.X(4.4)},${c.Y(2.3)}" fill="none" stroke-dasharray="5 4" marker-end="url(#pr-god-p)"/>`);
+  c.napis([10, 0.4], "Godot ne pride: krog brez konca", "s-txt-k2", 0, 5, "middle");
+  c.napis([10, 5.2], "Vladimir in Estragon: »Gremo.« (ne premakneta se)", "s-txt-b", 0, 5, "middle");
+  return c.svg("Krožna zgradba Čakajoč Godota");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
