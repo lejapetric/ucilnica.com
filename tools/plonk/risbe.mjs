@@ -524,5 +524,17 @@ risbe.normalna_porazdelitev = () => {
   return c.svg("Normalna porazdelitev: v μ ± σ je 68 %, v μ ± 2σ 95 % podatkov");
 };
 
+risbe.zaporedje_limita = () => {
+  const c = platno("pr-zl", { x0: -0.6, x1: 14.2, y0: -0.4, y1: 3.0, u: 30 });
+  c.crta([0, 2], [12.4, 2], "s-asim");
+  c.crta([0, 2.5], [12.4, 2.5], "s-pom"); c.crta([0, 1.5], [12.4, 1.5], "s-pom");
+  for (let n = 1; n <= 12; n++) c.tocka([n, 2 - 3 / (n + 1)], n > 5 ? "s-k3" : "s-k1");
+  c.napis([12.4, 2], "a", "s-txt-k2", 6, 4, "start");
+  c.napis([12.4, 2.5], "a + ε", "s-txt-b", 6, 4, "start");
+  c.napis([12.4, 1.5], "a − ε", "s-txt-b", 6, 4, "start");
+  c.napis([1, 0.5], "a₁", "s-txt-k1", 8, 4, "start");
+  return c.svg("aₙ = 2 − 3/(n+1): od 6. člena naprej so vsi členi v pasu (a − ε, a + ε)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
