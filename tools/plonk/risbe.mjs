@@ -4112,5 +4112,22 @@ risbe.sonetni_venec = () => {
   return c.svg("Zgradba Sonetnega venca");
 };
 
+risbe.zoisov_krog = () => {
+  const c = platno("pr-zk", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, a, b, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.8)}" width="${w * U}" height="${1.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y + 0.25], a, "s-txt-b", 0, 5, "middle"); c.napis([x, y - 0.4], b, k, 0, 5, "middle");
+  };
+  const crt = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}"/>`);
+  box(10, 5.2, 7.4, "#FEF3C7", "Žiga Zois", "mecen, knjižnica, palača", "s-txt-k4");
+  crt([10, 4.4], [3.4, 2.9]); crt([10, 4.4], [10, 2.9]); crt([10, 4.4], [16.6, 2.9]);
+  box(3.4, 2.1, 6.2, "#E0E7FF", "Vodnik", "Pesme za pokušino", "s-txt-k1");
+  box(10, 2.1, 6.2, "#DCFCE7", "Linhart", "Županova Micka", "s-txt-k3");
+  box(16.6, 2.1, 6.2, "#FEE2E2", "Kopitar", "slovnica 1808", "s-txt-k2");
+  c.napis([10, 0.35], "pred tem Pohlinov krog: Pisanice (1779–1781)", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Zoisov krog");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
