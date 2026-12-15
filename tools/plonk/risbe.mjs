@@ -1651,5 +1651,21 @@ risbe.normalna_sigma = () => {
   return c.svg("Pravilo 68–95: znotraj μ ± σ je 68 %, znotraj μ ± 2σ pa 95 % vrednosti");
 };
 
+risbe.rastna_krivulja = () => {
+  const c = platno("pr-rk", { x0: -0.8, x1: 12.4, y0: -1.4, y1: 6.2, u: 34, osi: false });
+  c.crta([0, 0], [12, 0], "s-os"); c.crta([0, 0], [0, 5.8], "s-os");
+  const f = (t) => t < 2.6 ? 0.5 + 0.04 * t : t < 6 ? 0.6 + 4 / (1 + Math.exp(-2.6 * (t - 4.3))) - 0.0 : t < 9 ? 4.55 : 4.55 - 0.55 * (t - 9);
+  const t = []; for (let i = 0; i <= 120; i++) { const x = i / 10; t.push(`${c.X(x)},${c.Y(f(x))}`); }
+  c.d(`<path d="M${t.join("L")}" fill="none" class="s-k1"/>`);
+  for (const x of [2.6, 6, 9]) c.crta([x, 0], [x, 5.4], "s-pom");
+  c.napis([1.3, 5.1], "lag", "s-txt-k2", 0, 0, "middle"); c.napis([1.3, 4.6], "prilagajanje", "s-txt-b", 0, 0, "middle");
+  c.napis([4.3, 5.1], "eksponentna", "s-txt-k2", 0, 0, "middle"); c.napis([4.3, 4.6], "N = N₀·2ⁿ", "s-txt-b", 0, 0, "middle");
+  c.napis([7.5, 5.1], "stacionarna", "s-txt-k2", 0, 0, "middle"); c.napis([7.5, 3.9], "rojstva = smrti", "s-txt-b", 0, 0, "middle");
+  c.napis([10.5, 5.1], "odmiranje", "s-txt-k2", 0, 0, "middle"); c.napis([10.3, 2.0], "zmanjka hrane", "s-txt-b", 0, 0, "middle");
+  c.napis([12, 0], "čas", "s-txt-b", 0, 16, "end");
+  c.napis([0, 5.8], "log N", "s-txt-b", 6, 4, "start");
+  return c.svg("Rastna krivulja bakterij v zaprti posodi: štiri faze");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
