@@ -3465,5 +3465,26 @@ risbe.periodo_ipotetico = () => {
   return c.svg("Periodo ipotetico");
 };
 
+risbe.futuro_condizionale = () => {
+  const c = platno("pr-fc", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(0.3)}" y="${c.Y(6.3)}" width="${4.6 * U}" height="${1.1 * U}" rx="8" fill="#E0E7FF" stroke="#5B6178"/>`);
+  c.napis([2.6, 5.75], "parler-", "s-txt-b", 0, 5, "middle");
+  c.napis([2.6, 4.7], "parlare → parler-", "s-txt-muted", 0, 5, "middle");
+  c.napis([2.6, 4.0], "leggere → legger-", "s-txt-muted", 0, 5, "middle");
+  c.napis([2.6, 3.3], "dormire → dormir-", "s-txt-muted", 0, 5, "middle");
+  c.napis([2.6, 2.2], "essere → sar-", "s-txt-k2", 0, 5, "middle");
+  c.napis([2.6, 1.5], "avere → avr-", "s-txt-k2", 0, 5, "middle");
+  c.napis([10.0, 6.0], "futuro", "s-txt-b", 0, 5, "middle"); c.napis([16.0, 6.0], "condizionale", "s-txt-b", 0, 5, "middle");
+  const o = ["io", "tu", "lui/lei", "noi", "voi", "loro"], f = ["-ò", "-ai", "-à", "-emo", "-ete", "-anno"], k = ["-ei", "-esti", "-ebbe", "-emmo", "-este", "-ebbero"];
+  o.forEach((t, i) => {
+    const y = 5.1 - i * 0.82;
+    c.napis([6.6, y], t, "s-txt-muted", 0, 5, "start");
+    c.napis([10.0, y], `parler<tspan text-decoration="underline">${f[i].slice(1)}</tspan>`, "s-txt-k1", 0, 5, "middle");
+    c.napis([16.0, y], `parler<tspan text-decoration="underline">${k[i].slice(1)}</tspan>`, "s-txt-k4", 0, 5, "middle");
+  });
+  return c.svg("Futuro in condizionale iz iste osnove");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
