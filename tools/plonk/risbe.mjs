@@ -2434,5 +2434,21 @@ risbe.rodnost_slovenija = () => {
   return c.svg("Celotna stopnja rodnosti v Sloveniji (okvirno): ves čas pod ravnjo obnavljanja");
 };
 
+risbe.moralna_panika = () => {
+  const c = platno("pr-mp", { x0: -10, x1: 10, y0: -4.4, y1: 4.4, u: 24, osi: false });
+  const U = 24;
+  const koraki = ["dogodek", "mediji pretiravajo", "ljudski hudiči", "moralni podjetniki", "strožji ukrepi", "več pozornosti"];
+  const r = 3.2;
+  c.d(`<ellipse cx="${c.X(0)}" cy="${c.Y(0)}" rx="${1.6 * 3.2 * 24}" ry="${3.2 * 24}" fill="none" stroke="#9CA3AF" stroke-dasharray="5 4"/>`);
+  koraki.forEach((t, i) => {
+    const a = Math.PI / 2 - i * (2 * Math.PI / koraki.length);
+    const x = 1.6 * r * Math.cos(a), y = r * Math.sin(a);
+    c.d(`<rect x="${c.X(x - 2.5)}" y="${c.Y(y + 0.5)}" width="${5 * U}" height="${1.0 * U}" rx="10" fill="${i === 0 ? "#FEF3C7" : "#fff"}" stroke="#5B6178" stroke-width="1"/>`);
+    c.napis([x, y], t, "s-txt-b", 0, 5, "middle");
+  });
+  c.napis([0, 0], "↻ deviantna spirala", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Moralna panika (Cohen): odziv se sam krepi");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
