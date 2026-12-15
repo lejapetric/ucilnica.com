@@ -27,7 +27,7 @@
           <p>Newtonovi zakoni povežejo sile z gibanjem: sila ne povzroča hitrosti, ampak pospešek. Skoraj vsaka računska naloga iz mehanike se začne z diagramom sil in enačbo \(F = ma\). Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu. Vsebine, označene s <span class="badge-vr">PZ</span>, so posebna znanja iz kataloga.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>3</strong><span>Podpoglavja</span></div>
-            <div class="page-meta-item"><strong>9</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>13</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>55 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -139,83 +139,120 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Avto z maso \(1200\ \text{kg}\) spelje z vlečno silo \(3000\ \text{N}\). Upor in trenje skupaj znašata \(600\ \text{N}\). Kolikšen je pospešek in kolikšna je hitrost po \(5{,}0\ \text{s}\)?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Nariši vse sile na telo in izberi pozitivno smer (smer pospeška).</p><div class="na-nalogi"><p>Vlečna sila naprej, upor nazaj; teža in sila podlage se navpično izničita.</p></div></li>
-              <li><p class="korak">Seštej sile v smeri gibanja (s predznaki).</p><div class="na-nalogi"><p>\(F = 3000 - 600 = 2400\ \text{N}\).</p></div></li>
-              <li><p class="korak">Zapiši \(F = ma\) in izračunaj.</p><div class="na-nalogi"><p>\(a = 2400/1200 = 2{,}0\ \text{m/s}^2\).</p></div></li>
-              <li><p class="korak">Če sprašujejo po hitrosti ali poti, nadaljuj s kinematiko.</p><div class="na-nalogi"><p>\(v = at = 2{,}0 \cdot 5{,}0 = 10\ \text{m/s}\).</p></div></li>
+              <li><p class="korak">Nariši vse sile na telo in izberi pozitivno smer (smer pospeška).</p><div class="na-nalogi"><p>vlečna sila naprej, upor nazaj</p><p>teža in sila podlage se navpično izničita</p></div></li>
+              <li><p class="korak">Seštej sile v smeri gibanja (s predznaki).</p><div class="na-nalogi"><p>\(F = 3000\ \text{N} - 600\ \text{N} = 2400\ \text{N}\)</p></div></li>
+              <li><p class="korak">Zapiši \(F = ma\) in izračunaj pospešek.</p><div class="na-nalogi"><p>\(a = \dfrac{F}{m} = \dfrac{2400\ \text{N}}{1200\ \text{kg}}\) <span class="nn-op">/ \(: m\)</span></p><p>\(a = 2{,}0\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Če sprašujejo po hitrosti ali poti, nadaljuj s kinematiko.</p><div class="na-nalogi"><p>\(v = at = 2{,}0\ \text{m/s}^2 \cdot 5{,}0\ \text{s} = 10\ \text{m/s}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kolikšna sila ustavi 1000 kg avto z 20 m/s na poti 40 m?</p><div class="na-nalogi"><p>\(a = v^2/2s = 5\ \text{m/s}^2\), \(F = 5000\ \text{N}\).</p></div></li>
-              <li><p class="korak">Kvader 2,0 kg vlečemo vodoravno z 10 N, \(k_{tr} = 0{,}2\). Pospešek?</p><div class="na-nalogi"><p>\(a = (10 - 3{,}9)/2{,}0 = 3{,}0\ \text{m/s}^2\).</p></div></li>
-              <li><p class="korak">Avto vozi enakomerno s 100 km/h. Kolikšna je vsota sil nanj?</p><div class="na-nalogi"><p>0 (prvi Newtonov zakon).</p></div></li>
+              <li><p class="korak">Avto z maso 1000 kg spelje z vlečno silo 2500 N, upor je 500 N. Pospešek in hitrost po 8,0 s?</p><div class="na-nalogi"><p>\(F = 2500 - 500 = 2000\ \text{N}\)</p><p>\(a = \dfrac{2000}{1000}\ \text{m/s}^2 = 2{,}0\ \text{m/s}^2\)</p><p>\(v = 2{,}0 \cdot 8{,}0\ \text{m/s} = 16\ \text{m/s}\)</p></div></li>
+              <li><p class="korak">Kvader z maso 3,0 kg vlečemo vodoravno z 12 N, \(k_{tr} = 0{,}25\). Pospešek in hitrost po 4,0 s?</p><div class="na-nalogi"><p>\(F_{tr} = 0{,}25 \cdot 3{,}0 \cdot 9{,}81\ \text{N} = 7{,}4\ \text{N}\)</p><p>\(F = 12 - 7{,}4 = 4{,}6\ \text{N}\)</p><p>\(a = \dfrac{4{,}6}{3{,}0}\ \text{m/s}^2 = 1{,}55\ \text{m/s}^2\)</p><p>\(v = 1{,}55 \cdot 4{,}0\ \text{m/s} = 6{,}2\ \text{m/s}\)</p></div></li>
               </ol>
             </div>
-
             <div class="tip-naloge" id="tip-2">
-              <h4>Naloga 2: Povezana telesa (vrvica, škripec)</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve ali več teles je povezanih z vrvico ali se potiskajo in se gibljejo z enakim pospeškom.</p><ul class="kljucne"><li>„povezana z vrvico“</li><li>„čez škripec“</li><li>„vlečemo dva vozička“</li><li>„sila v vrvici“</li></ul></div>
+              <h4>Naloga 2: Sila, ki telo ustavi na dani poti</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dani so začetna hitrost in zavorna pot; čas ni dan.</p><ul class="kljucne"><li>ustavi</li><li>zavorna pot</li><li>zaviranje</li></ul></div>
 
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Voziček z maso \(2{,}0\ \text{kg}\) na vodoravni mizi je z vrvico čez škripec povezan z utežjo z maso \(0{,}50\ \text{kg}\), ki visi (slika zgoraj). Trenje zanemarimo. Kolikšen je pospešek in s kolikšno silo je napeta vrvica?</p></div>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kolikšna stalna sila ustavi avto z maso 1000 kg, ki vozi 20 m/s, na poti 40 m?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Za ves sistem: zunanja sila, ki ga poganja, deljena s skupno maso.</p><div class="na-nalogi"><p>Poganja ga teža uteži \(m_2 g = 4{,}91\ \text{N}\): \(a = \dfrac{m_2 g}{m_1 + m_2} = \dfrac{4{,}91}{2{,}5} = 1{,}96\ \text{m/s}^2\).</p></div></li>
-              <li><p class="korak">Za silo v vrvici napiši Newtonov zakon za eno telo, na katero vrvica deluje.</p><div class="na-nalogi"><p>Voziček: \(F = m_1 a = 2{,}0 \cdot 1{,}96 = 3{,}9\ \text{N}\).</p></div></li>
-              <li><p class="korak">Preveri z drugim telesom.</p><div class="na-nalogi"><p>Utež: \(m_2 g - F = m_2 a\): \(4{,}91 - 3{,}92 = 0{,}98 = 0{,}50 \cdot 1{,}96\). Sila vrvice je manjša od teže uteži.</p></div></li>
+              <li><p class="korak">Pojemek izračunaj iz \(v^2 = 2as\) (končna hitrost je nič).</p><div class="na-nalogi"><p>\(a = \dfrac{v^2}{2s}\) <span class="nn-op">/ \(: 2s\)</span></p><p>\(a = \dfrac{(20\ \text{m/s})^2}{2 \cdot 40\ \text{m}} = 5{,}0\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Silo izračunaj z drugim Newtonovim zakonom.</p><div class="na-nalogi"><p>\(F = ma = 1000\ \text{kg} \cdot 5{,}0\ \text{m/s}^2 = 5{,}0\ \text{kN}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Dva vozička 1 kg in 3 kg, povezana z vrvico, vlečemo za težjega z 8 N. Sila v vrvici?</p><div class="na-nalogi"><p>\(a = 2\ \text{m/s}^2\), vrvica vleče lažjega: \(F = 2\ \text{N}\).</p></div></li>
-              <li><p class="korak">Čez škripec visita uteži 3 kg in 2 kg. Pospešek?</p><div class="na-nalogi"><p>\(a = \dfrac{(3 - 2) g}{5} = 1{,}96\ \text{m/s}^2\).</p></div></li>
-              <li><p class="korak">Ali je sila vrvice enaka teži viseče uteži, ko sistem pospešuje?</p><div class="na-nalogi"><p>Ne, manjša je; enaka je le, ko utež miruje ali se giblje enakomerno.</p></div></li>
+              <li><p class="korak">Avto z maso 1500 kg vozi 15 m/s in se ustavi na 30 m. Zavorna sila?</p><div class="na-nalogi"><p>\(a = \dfrac{15^2}{2 \cdot 30}\ \text{m/s}^2 = 3{,}75\ \text{m/s}^2\)</p><p>\(F = 1500 \cdot 3{,}75\ \text{N} = 5{,}6\ \text{kN}\)</p></div></li>
+              <li><p class="korak">Avto z maso 800 kg vozi 25 m/s in se ustavi na 50 m. Zavorna sila?</p><div class="na-nalogi"><p>\(a = \dfrac{25^2}{2 \cdot 50}\ \text{m/s}^2 = 6{,}25\ \text{m/s}^2\)</p><p>\(F = 800 \cdot 6{,}25\ \text{N} = 5{,}0\ \text{kN}\)</p></div></li>
               </ol>
             </div>
 
             <div class="tip-naloge" id="tip-3">
-              <h4>Naloga 3: Telo v dvigalu (navidezna teža)</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> telo je v pospešujočem dvigalu ali na pospešujoči podlagi, sprašujejo po sili podlage ali po tem, kaj kaže tehtnica.</p><ul class="kljucne"><li>„dvigalo“</li><li>„kaj kaže tehtnica“</li><li>„breztežnost“</li></ul></div>
+              <h4>Naloga 3: Povezana telesa (vrvica, škripec)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve ali več teles je povezanih z vrvico ali se potiskajo in se gibljejo z enakim pospeškom.</p><ul class="kljucne"><li>„povezana z vrvico“</li><li>„čez škripec“</li><li>„vlečemo dva vozička“</li><li>„sila v vrvici“</li></ul></div>
 
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Človek z maso \(60\ \text{kg}\) stoji na tehtnici v dvigalu. Kaj kaže tehtnica, ko dvigalo pospešuje navzgor z \(1{,}5\ \text{m/s}^2\), in kaj, ko s tem pospeškom pospešuje navzdol?</p></div>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Voziček z maso \(2{,}0\ \text{kg}\) na vodoravni mizi je z vrvico čez škripec povezan z utežjo z maso \(0{,}50\ \text{kg}\), ki visi (slika zgoraj). Trenje zanemarimo. Kolikšen je pospešek in s kolikšno silo je napeta vrvica?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Nariši sili na človeka: teža navzdol, sila tehtnice navzgor.</p><div class="na-nalogi"><p>\(mg = 589\ \text{N}\), \(F_n = ?\).</p></div></li>
-              <li><p class="korak">Pozitivna smer naj bo smer pospeška; zapiši \(F = ma\).</p><div class="na-nalogi"><p>Navzgor: \(F_n - mg = ma\).</p></div></li>
-              <li><p class="korak">Izrazi silo podlage.</p><div class="na-nalogi"><p>\(F_n = m(g + a) = 60 \cdot 11{,}3 = 679\ \text{N}\) (tehtnica kaže 69 kg). Navzdol: \(F_n = m(g - a) = 499\ \text{N}\) (51 kg).</p></div></li>
+              <li><p class="korak">Za ves sistem: zunanja sila, ki ga poganja, deljena s skupno maso.</p><div class="na-nalogi"><p>\(m_2 g = 0{,}50\ \text{kg} \cdot 9{,}81\ \text{m/s}^2 = 4{,}91\ \text{N}\)</p><p>\(a = \dfrac{m_2 g}{m_1 + m_2} = \dfrac{4{,}91\ \text{N}}{2{,}5\ \text{kg}} = 1{,}96\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Za silo v vrvici napiši Newtonov zakon za eno telo, na katero vrvica deluje.</p><div class="na-nalogi"><p>voziček: \(F = m_1 a = 2{,}0\ \text{kg} \cdot 1{,}96\ \text{m/s}^2 = 3{,}9\ \text{N}\)</p></div></li>
+              <li><p class="korak">Preveri z drugim telesom.</p><div class="na-nalogi"><p>utež: \(m_2 g - F = m_2 a\)</p><p>\(4{,}91 - 3{,}92 = 0{,}98 = 0{,}50 \cdot 1{,}96\) ✓</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kaj kaže tehtnica, ko se dvigalo giblje enakomerno navzgor?</p><div class="na-nalogi"><p>Pravo težo (\(a = 0\)).</p></div></li>
-              <li><p class="korak">Kdaj kaže tehtnica nič?</p><div class="na-nalogi"><p>Pri prostem padu dvigala, \(a = g\) (breztežnost).</p></div></li>
-              <li><p class="korak">Dvigalo z maso 800 kg vleče vrv s silo 9000 N. Pospešek?</p><div class="na-nalogi"><p>\(a = (9000 - 7848)/800 = 1{,}4\ \text{m/s}^2\) navzgor.</p></div></li>
+              <li><p class="korak">Voziček 3,0 kg na vodoravni mizi, utež 1,0 kg visi čez škripec. Pospešek in sila vrvice?</p><div class="na-nalogi"><p>\(m_2 g = 1{,}0 \cdot 9{,}81\ \text{N} = 9{,}81\ \text{N}\)</p><p>\(a = \dfrac{9{,}81}{4{,}0}\ \text{m/s}^2 = 2{,}45\ \text{m/s}^2\)</p><p>\(F = 3{,}0 \cdot 2{,}45\ \text{N} = 7{,}4\ \text{N}\)</p></div></li>
+              <li><p class="korak">Voziček 1,5 kg na vodoravni mizi, utež 0,50 kg visi čez škripec. Pospešek in sila vrvice?</p><div class="na-nalogi"><p>\(m_2 g = 0{,}50 \cdot 9{,}81\ \text{N} = 4{,}91\ \text{N}\)</p><p>\(a = \dfrac{4{,}91}{2{,}0}\ \text{m/s}^2 = 2{,}45\ \text{m/s}^2\)</p><p>\(F = 1{,}5 \cdot 2{,}45\ \text{N} = 3{,}7\ \text{N}\)</p></div></li>
               </ol>
             </div>
-
             <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Tretji Newtonov zakon (pari sil, odriv)</h4>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve telesi delujeta drugo na drugo, sprašujejo po primerjavi sil ali pospeškov ali po paru dane sile.</p><ul class="kljucne"><li>„s kolikšno silo deluje … na …“</li><li>„odrine“</li><li>„katera sila je par“</li></ul></div>
+              <h4>Naloga 4: Dve uteži čez škripec</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Obe telesi visita na isti vrvici čez škripec; težje pada, lažje se dviga.</p><ul class="kljucne"><li>škripec</li><li>dve uteži</li><li>visita</li></ul></div>
 
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Drsalec z maso \(60\ \text{kg}\) odrine drsalko z maso \(40\ \text{kg}\) s silo \(120\ \text{N}\). Kolikšna sta njuna pospeška med odrivom?</p></div>
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Čez škripec visita uteži z masama 3,0 kg in 2,0 kg. Kolikšen je pospešek in kolikšna sila vrvice?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Ugotovi par sil: deluje na drugo telo, je enako velika in nasprotna.</p><div class="na-nalogi"><p>Drsalka deluje na drsalca s silo \(120\ \text{N}\) v nasprotni smeri.</p></div></li>
-              <li><p class="korak">Za vsako telo posebej uporabi drugi Newtonov zakon.</p><div class="na-nalogi"><p>\(a_1 = 120/60 = 2{,}0\ \text{m/s}^2\), \(a_2 = 120/40 = 3{,}0\ \text{m/s}^2\).</p></div></li>
-              <li><p class="korak">Primerjaj: sili sta enaki, pospeška sta obratno sorazmerna z masama.</p><div class="na-nalogi"><p>Lažja drsalka dobi večji pospešek, smeri sta nasprotni.</p></div></li>
+              <li><p class="korak">Sistem poganja razlika tež, pospešujeta obe masi.</p><div class="na-nalogi"><p>\(a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}\)</p><p>\(a = \dfrac{(3{,}0 - 2{,}0) \cdot 9{,}81}{5{,}0}\ \text{m/s}^2 = 1{,}96\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Za lažjo utež, ki pospešuje navzgor: \(F - m_2 g = m_2 a\).</p><div class="na-nalogi"><p>\(F = m_2(g + a)\) <span class="nn-op">/ \(+ m_2 g\)</span></p><p>\(F = 2{,}0 \cdot (9{,}81 + 1{,}96)\ \text{N} = 23{,}5\ \text{N}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Tovornjak trči v kolesarja. Kdo deluje z večjo silo?</p><div class="na-nalogi"><p>Sili sta enaki, kolesar ima večji pospešek.</p></div></li>
-              <li><p class="korak">Kaj je par sile, s katero tla delujejo na stopalo pri hoji?</p><div class="na-nalogi"><p>Sila stopala na tla.</p></div></li>
-              <li><p class="korak">Kako raketa pospešuje v vesolju, kjer se nima česa odriniti?</p><div class="na-nalogi"><p>Izpušne pline potiska nazaj, ti pa potiskajo raketo naprej.</p></div></li>
+              <li><p class="korak">Uteži 5,0 kg in 3,0 kg visita čez škripec. Pospešek in sila vrvice?</p><div class="na-nalogi"><p>\(a = \dfrac{2{,}0 \cdot 9{,}81}{8{,}0}\ \text{m/s}^2 = 2{,}45\ \text{m/s}^2\)</p><p>\(F = 3{,}0 \cdot (9{,}81 + 2{,}45)\ \text{N} = 36{,}8\ \text{N}\)</p></div></li>
+              <li><p class="korak">Uteži 0,60 kg in 0,40 kg visita čez škripec. Pospešek in sila vrvice?</p><div class="na-nalogi"><p>\(a = \dfrac{0{,}20 \cdot 9{,}81}{1{,}0}\ \text{m/s}^2 = 1{,}96\ \text{m/s}^2\)</p><p>\(F = 0{,}40 \cdot (9{,}81 + 1{,}96)\ \text{N} = 4{,}7\ \text{N}\)</p></div></li>
               </ol>
             </div>
 
             <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Newtonov zakon pri kroženju</h4>
+              <h4>Naloga 5: Telo v dvigalu (navidezna teža)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> telo je v pospešujočem dvigalu ali na pospešujoči podlagi, sprašujejo po sili podlage ali po tem, kaj kaže tehtnica.</p><ul class="kljucne"><li>„dvigalo“</li><li>„kaj kaže tehtnica“</li><li>„breztežnost“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Človek z maso \(60\ \text{kg}\) stoji na tehtnici v dvigalu. Kaj kaže tehtnica, ko dvigalo pospešuje navzgor z \(1{,}5\ \text{m/s}^2\), in kaj, ko s tem pospeškom pospešuje navzdol?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Nariši sili na človeka: teža navzdol, sila tehtnice navzgor.</p><div class="na-nalogi"><p>\(mg = 60\ \text{kg} \cdot 9{,}81\ \text{m/s}^2 = 589\ \text{N}\)</p></div></li>
+              <li><p class="korak">Pozitivna smer naj bo smer pospeška; zapiši \(F = ma\).</p><div class="na-nalogi"><p>navzgor: \(F_n - mg = ma\)</p></div></li>
+              <li><p class="korak">Izrazi silo podlage.</p><div class="na-nalogi"><p>\(F_n = m(g + a) = 60 \cdot 11{,}3\ \text{N} = 679\ \text{N}\) <span class="nn-op">/ \(+ mg\)</span></p><p>tehtnica kaže \(679/9{,}81 = 69\ \text{kg}\)</p><p>navzdol: \(F_n = m(g - a) = 60 \cdot 8{,}31\ \text{N} = 499\ \text{N}\) (51 kg)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Človek 70 kg v dvigalu, ki pospešuje z \(2{,}0\ \text{m/s}^2\). Kaj kaže tehtnica navzgor in navzdol?</p><div class="na-nalogi"><p>\(F_n = 70 \cdot (9{,}81 + 2{,}0)\ \text{N} = 827\ \text{N}\) (84 kg)</p><p>\(F_n = 70 \cdot (9{,}81 - 2{,}0)\ \text{N} = 547\ \text{N}\) (56 kg)</p></div></li>
+              <li><p class="korak">Človek 50 kg v dvigalu, ki pospešuje z \(1{,}2\ \text{m/s}^2\). Kaj kaže tehtnica navzgor in navzdol?</p><div class="na-nalogi"><p>\(F_n = 50 \cdot (9{,}81 + 1{,}2)\ \text{N} = 551\ \text{N}\) (56 kg)</p><p>\(F_n = 50 \cdot (9{,}81 - 1{,}2)\ \text{N} = 431\ \text{N}\) (44 kg)</p></div></li>
+              </ol>
+            </div>
+
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Tretji Newtonov zakon (pari sil, odriv)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dve telesi delujeta drugo na drugo, sprašujejo po primerjavi sil ali pospeškov ali po paru dane sile.</p><ul class="kljucne"><li>„s kolikšno silo deluje … na …“</li><li>„odrine“</li><li>„katera sila je par“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Drsalec z maso \(60\ \text{kg}\) odrine drsalko z maso \(40\ \text{kg}\) s silo \(120\ \text{N}\). Kolikšna sta njuna pospeška med odrivom?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Ugotovi par sil: deluje na drugo telo, je enako velika in nasprotna.</p><div class="na-nalogi"><p>drsalec na drsalko: \(120\ \text{N}\) naprej</p><p>drsalka na drsalca: \(120\ \text{N}\) nazaj</p></div></li>
+              <li><p class="korak">Za vsako telo posebej uporabi drugi Newtonov zakon.</p><div class="na-nalogi"><p>\(a_1 = \dfrac{120\ \text{N}}{60\ \text{kg}} = 2{,}0\ \text{m/s}^2\)</p><p>\(a_2 = \dfrac{120\ \text{N}}{40\ \text{kg}} = 3{,}0\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Primerjaj: sili sta enaki, pospeška sta obratno sorazmerna z masama.</p><div class="na-nalogi"><p>\(\dfrac{a_2}{a_1} = \dfrac{m_1}{m_2} = 1{,}5\); smeri nasprotni</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Drsalec 75 kg odrine drsalko 50 kg s silo 150 N. Pospeška?</p><div class="na-nalogi"><p>\(a_1 = \dfrac{150}{75}\ \text{m/s}^2 = 2{,}0\ \text{m/s}^2\)</p><p>\(a_2 = \dfrac{150}{50}\ \text{m/s}^2 = 3{,}0\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Oče 90 kg na drsalkah odrine sina 45 kg s silo 90 N. Pospeška?</p><div class="na-nalogi"><p>\(a_1 = \dfrac{90}{90}\ \text{m/s}^2 = 1{,}0\ \text{m/s}^2\)</p><p>\(a_2 = \dfrac{90}{45}\ \text{m/s}^2 = 2{,}0\ \text{m/s}^2\)</p></div></li>
+              </ol>
+            </div>
+
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Newtonov zakon pri kroženju</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> telo kroži, sprašujejo po sili vrvice, podlage ali lepenja ali po največji hitrosti.</p><ul class="kljucne"><li>„ovinek“</li><li>„vrti na vrvici“</li><li>„na vrhu mostu“</li><li>„največja hitrost, da ne zdrsne“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Avto z maso \(1000\ \text{kg}\) pelje s hitrostjo \(54\ \text{km/h}\) skozi vodoraven ovinek s polmerom \(50\ \text{m}\). Kolikšna sila mora delovati nanj proti središču ovinka in kolikšen mora biti vsaj koeficient lepenja?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Nariši sile na telo in ugotovi, katera (ali vsota katerih) kaže proti središču.</p><div class="na-nalogi"><p>Proti središču deluje le sila lepenja med gumami in cesto.</p></div></li>
-              <li><p class="korak">Zapiši: vsota sil proti središču \(= mv^2/r\).</p><div class="na-nalogi"><p>\(F_l = \dfrac{1000 \cdot 15^2}{50}\ \text{N} = 4500\ \text{N}\).</p></div></li>
-              <li><p class="korak">Uporabi pogoj iz naloge (lepenje največ \(k_l F_n\), vrvica se ne sme pretrgati …).</p><div class="na-nalogi"><p>\(k_l mg \ge 4500\ \text{N}\): \(k_l \ge \dfrac{4500}{9810} = 0{,}46\).</p></div></li>
+              <li><p class="korak">Nariši sile na telo in ugotovi, katera kaže proti središču.</p><div class="na-nalogi"><p>proti središču deluje le sila lepenja med gumami in cesto</p><p>\(v = 54\ \text{km/h} = 15\ \text{m/s}\)</p></div></li>
+              <li><p class="korak">Zapiši: vsota sil proti središču \(= mv^2/r\).</p><div class="na-nalogi"><p>\(F_l = \dfrac{1000 \cdot 15^2}{50}\ \text{N} = 4500\ \text{N}\)</p></div></li>
+              <li><p class="korak">Uporabi pogoj iz naloge: lepenje je največ \(k_l F_n = k_l mg\).</p><div class="na-nalogi"><p>\(k_l mg \ge 4500\ \text{N}\)</p><p>\(k_l \ge \dfrac{4500}{1000 \cdot 9{,}81} = 0{,}46\) <span class="nn-op">/ \(: mg\)</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Avto 1000 kg pelje z 20 m/s čez vrh mostu s polmerom krivine 80 m. Sila podlage?</p><div class="na-nalogi"><p>\(mg - F_n = mv^2/r\): \(F_n = 9810 - 5000 = 4810\ \text{N}\).</p></div></li>
-              <li><p class="korak">Kamen 0,2 kg na 0,5 m dolgi vrvici kroži vodoravno (na gladki mizi) s 3 m/s. Sila vrvice?</p><div class="na-nalogi"><p>\(F = 0{,}2 \cdot 9/0{,}5 = 3{,}6\ \text{N}\).</p></div></li>
-              <li><p class="korak">Kaj se zgodi s kamnom, če se vrvica pretrga?</p><div class="na-nalogi"><p>Odleti v smeri tangente (prvi Newtonov zakon).</p></div></li>
+              <li><p class="korak">Avto 1200 kg pelje s 72 km/h skozi ovinek s polmerom 80 m. Sila proti središču in najmanjši \(k_l\)?</p><div class="na-nalogi"><p>\(v = 20\ \text{m/s}\), \(F_l = \dfrac{1200 \cdot 20^2}{80}\ \text{N} = 6000\ \text{N}\)</p><p>\(k_l \ge \dfrac{6000}{1200 \cdot 9{,}81} = 0{,}51\)</p></div></li>
+              <li><p class="korak">Avto 800 kg pelje s 36 km/h skozi ovinek s polmerom 25 m. Sila proti središču in najmanjši \(k_l\)?</p><div class="na-nalogi"><p>\(v = 10\ \text{m/s}\), \(F_l = \dfrac{800 \cdot 10^2}{25}\ \text{N} = 3200\ \text{N}\)</p><p>\(k_l \ge \dfrac{3200}{800 \cdot 9{,}81} = 0{,}41\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Avto čez vrh mostu</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Kroženje v navpični ravnini; na vrhu kažeta teža in sila podlage v nasprotni smeri.</p><ul class="kljucne"><li>vrh mostu</li><li>klanec</li><li>sila podlage</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Avto z maso 1000 kg pelje z 20 m/s čez vrh mostu s polmerom krivine 80 m. Kolikšna je sila podlage?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Na vrhu kaže teža proti središču, sila podlage stran od njega.</p><div class="na-nalogi"><p>\(mg - F_n = \dfrac{mv^2}{r}\)</p></div></li>
+              <li><p class="korak">Izrazi silo podlage in vstavi.</p><div class="na-nalogi"><p>\(F_n = mg - \dfrac{mv^2}{r}\) <span class="nn-op">/ \(+ F_n - \frac{mv^2}{r}\)</span></p><p>\(F_n = 9810\ \text{N} - \dfrac{1000 \cdot 20^2}{80}\ \text{N} = 4810\ \text{N}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Avto 1200 kg pelje s 15 m/s čez vrh mostu s polmerom 60 m. Sila podlage?</p><div class="na-nalogi"><p>\(F_n = 1200 \cdot 9{,}81\ \text{N} - \dfrac{1200 \cdot 15^2}{60}\ \text{N}\)</p><p>\(F_n = 11\,770 - 4500 = 7270\ \text{N}\)</p></div></li>
+              <li><p class="korak">Avto 900 kg pelje z 10 m/s čez vrh mostu s polmerom 40 m. Sila podlage?</p><div class="na-nalogi"><p>\(F_n = 900 \cdot 9{,}81\ \text{N} - \dfrac{900 \cdot 10^2}{40}\ \text{N}\)</p><p>\(F_n = 8830 - 2250 = 6580\ \text{N}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -241,20 +278,19 @@
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
 
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Masa, teža in gostota</h4>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Masa, teža in gostota</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> povezujejo maso, prostornino in snov, ali primerjajo telo na Zemlji in na drugem nebesnem telesu.</p><ul class="kljucne"><li>„gostota“</li><li>„iz katere snovi“</li><li>„na Luni“</li><li>„povprečna gostota“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kocka z robom \(3{,}0\ \text{cm}\) ima maso \(72{,}9\ \text{g}\). Iz katere snovi je (aluminij \(2700\ \text{kg/m}^3\), železo \(7900\ \text{kg/m}^3\))? Kolikšna sta njena masa in teža na Luni (\(g_L = 1{,}6\ \text{m/s}^2\))?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izračunaj prostornino iz mer telesa.</p><div class="na-nalogi"><p>\(V = (3{,}0\ \text{cm})^3 = 27\ \text{cm}^3\).</p></div></li>
-              <li><p class="korak">Gostota je masa, deljena s prostornino; pretvori v \(\text{kg/m}^3\) in primerjaj s tabelo.</p><div class="na-nalogi"><p>\(\rho = 72{,}9/27 = 2{,}7\ \text{g/cm}^3 = 2700\ \text{kg/m}^3\): aluminij.</p></div></li>
-              <li><p class="korak">Masa je povsod enaka, teža je \(mg\) z lokalnim \(g\).</p><div class="na-nalogi"><p>Na Luni \(m = 72{,}9\ \text{g}\), \(F_g = 0{,}0729 \cdot 1{,}6 = 0{,}12\ \text{N}\) (na Zemlji 0,72 N).</p></div></li>
+              <li><p class="korak">Izračunaj prostornino iz mer telesa.</p><div class="na-nalogi"><p>\(V = (3{,}0\ \text{cm})^3 = 27\ \text{cm}^3\)</p></div></li>
+              <li><p class="korak">Gostota je masa, deljena s prostornino; pretvori v \(\text{kg/m}^3\) in primerjaj s tabelo.</p><div class="na-nalogi"><p>\(\rho = \dfrac{72{,}9\ \text{g}}{27\ \text{cm}^3} = 2{,}7\ \text{g/cm}^3 = 2700\ \text{kg/m}^3\)</p><p>aluminij</p></div></li>
+              <li><p class="korak">Masa je povsod enaka, teža je \(mg\) z lokalnim \(g\).</p><div class="na-nalogi"><p>na Luni \(m = 72{,}9\ \text{g}\)</p><p>\(F_g = 0{,}0729\ \text{kg} \cdot 1{,}6\ \text{m/s}^2 = 0{,}12\ \text{N}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kolikšna je masa zraka v sobi \(5 \times 4 \times 2{,}5\ \text{m}\)?</p><div class="na-nalogi"><p>\(m = 1{,}2 \cdot 50 = 60\ \text{kg}\).</p></div></li>
-              <li><p class="korak">Zmešamo 1 l vode in 1 l alkohola (\(790\ \text{kg/m}^3\)). Povprečna gostota (prostornini seštejemo)?</p><div class="na-nalogi"><p>\((1{,}00 + 0{,}79)/2 = 0{,}90\ \text{kg/l}\).</p></div></li>
-              <li><p class="korak">Astronavt ima na Zemlji težo 785 N. Masa na Marsu?</p><div class="na-nalogi"><p>80 kg, enaka kot na Zemlji.</p></div></li>
+              <li><p class="korak">Kocka z robom 4,0 cm ima maso 506 g. Iz katere snovi je in kolikšna je teža na Luni?</p><div class="na-nalogi"><p>\(V = 4{,}0^3\ \text{cm}^3 = 64\ \text{cm}^3\)</p><p>\(\rho = \dfrac{506}{64}\ \text{g/cm}^3 = 7{,}9\ \text{g/cm}^3\): železo</p><p>\(F_g = 0{,}506 \cdot 1{,}6\ \text{N} = 0{,}81\ \text{N}\)</p></div></li>
+              <li><p class="korak">Kvader \(2{,}0 \times 3{,}0 \times 5{,}0\ \text{cm}\) ima maso 81 g. Iz katere snovi je in kolikšna je teža na Luni?</p><div class="na-nalogi"><p>\(V = 2{,}0 \cdot 3{,}0 \cdot 5{,}0\ \text{cm}^3 = 30\ \text{cm}^3\)</p><p>\(\rho = \dfrac{81}{30}\ \text{g/cm}^3 = 2{,}7\ \text{g/cm}^3\): aluminij</p><p>\(F_g = 0{,}081 \cdot 1{,}6\ \text{N} = 0{,}13\ \text{N}\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -325,55 +361,66 @@
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
 
-            <div class="tip-naloge" id="tip-7">
-              <h4>Naloga 7: Gravitacijska sila med telesoma</h4>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Gravitacijska sila med telesoma</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podani sta masi in razdalja, ali sprašujejo, kako se sila spremeni pri spremembi razdalje ali mase.</p><ul class="kljucne"><li>„gravitacijska sila“</li><li>„privlačita“</li><li>„kolikokrat se spremeni“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kolikšna je gravitacijska sila med Zemljo (\(6{,}0 \cdot 10^{24}\ \text{kg}\)) in Luno (\(7{,}3 \cdot 10^{22}\ \text{kg}\)), ki sta \(3{,}84 \cdot 10^{8}\ \text{m}\) narazen? Kolikokrat se sila spremeni, če bi bila razdalja dvakrat manjša?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izpiši masi in razdaljo med središči v enotah SI.</p><div class="na-nalogi"><p>\(m_1 = 6{,}0 \cdot 10^{24}\ \text{kg}\), \(m_2 = 7{,}3 \cdot 10^{22}\ \text{kg}\), \(r = 3{,}84 \cdot 10^{8}\ \text{m}\).</p></div></li>
-              <li><p class="korak">Vstavi v gravitacijski zakon; pazi na kvadrat razdalje.</p><div class="na-nalogi"><p>\(F = 6{,}67 \cdot 10^{-11} \cdot \dfrac{6{,}0 \cdot 10^{24} \cdot 7{,}3 \cdot 10^{22}}{(3{,}84 \cdot 10^{8})^2}\ \text{N} = 2{,}0 \cdot 10^{20}\ \text{N}\).</p></div></li>
-              <li><p class="korak">Pri primerjavi zapiši razmerje: \(F \propto m_1 m_2 / r^2\).</p><div class="na-nalogi"><p>Pol manjša razdalja: \(F' = F \cdot 2^2 = 4F\).</p></div></li>
+              <li><p class="korak">Izpiši masi in razdaljo med središči v enotah SI.</p><div class="na-nalogi"><p>\(m_1 = 6{,}0 \cdot 10^{24}\ \text{kg}\), \(m_2 = 7{,}3 \cdot 10^{22}\ \text{kg}\)</p><p>\(r = 3{,}84 \cdot 10^{8}\ \text{m}\)</p></div></li>
+              <li><p class="korak">Vstavi v gravitacijski zakon; pazi na kvadrat razdalje.</p><div class="na-nalogi"><p>\(F = 6{,}67 \cdot 10^{-11} \cdot \dfrac{6{,}0 \cdot 10^{24} \cdot 7{,}3 \cdot 10^{22}}{(3{,}84 \cdot 10^{8})^2}\ \text{N}\)</p><p>\(F = 2{,}0 \cdot 10^{20}\ \text{N}\)</p></div></li>
+              <li><p class="korak">Pri primerjavi zapiši razmerje \(F \propto m_1 m_2 / r^2\).</p><div class="na-nalogi"><p>\(r' = \dfrac{r}{2}\): \(F' = F \cdot 2^2 = 4F\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Gravitacijska sila med dvema 70 kg človekoma na razdalji 1 m?</p><div class="na-nalogi"><p>\(3{,}3 \cdot 10^{-7}\ \text{N}\), neopazno.</p></div></li>
-              <li><p class="korak">Kako se spremeni sila, če obe masi podvojimo in razdaljo podvojimo?</p><div class="na-nalogi"><p>\(4/4 = 1\): ostane enaka.</p></div></li>
-              <li><p class="korak">Kje med Zemljo in Luno je gravitacijska sila na sondo enaka nič?</p><div class="na-nalogi"><p>Kjer \(M_Z/x^2 = M_L/(d - x)^2\): približno \(0{,}9\,d\) od Zemlje.</p></div></li>
+              <li><p class="korak">Kolikšna je gravitacijska sila med dvema človekoma z masama 70 kg na razdalji 1,0 m? Kaj, če razdaljo razpolovimo?</p><div class="na-nalogi"><p>\(F = 6{,}67 \cdot 10^{-11} \cdot \dfrac{70 \cdot 70}{1{,}0^2}\ \text{N} = 3{,}3 \cdot 10^{-7}\ \text{N}\)</p><p>\(F' = 4F = 1{,}3 \cdot 10^{-6}\ \text{N}\)</p></div></li>
+              <li><p class="korak">Kolikšna je gravitacijska sila med Soncem (\(2{,}0 \cdot 10^{30}\ \text{kg}\)) in Zemljo (\(6{,}0 \cdot 10^{24}\ \text{kg}\)) na razdalji \(1{,}5 \cdot 10^{11}\ \text{m}\)? Kaj, če razdaljo podvojimo?</p><div class="na-nalogi"><p>\(F = 6{,}67 \cdot 10^{-11} \cdot \dfrac{2{,}0 \cdot 10^{30} \cdot 6{,}0 \cdot 10^{24}}{(1{,}5 \cdot 10^{11})^2}\ \text{N} = 3{,}6 \cdot 10^{22}\ \text{N}\)</p><p>\(F' = \dfrac{F}{4} = 8{,}9 \cdot 10^{21}\ \text{N}\)</p></div></li>
               </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-8">
-              <h4>Naloga 8: Težni pospešek na višini ali na drugem planetu <span class="badge-vr">PZ</span></h4>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Težni pospešek na višini ali na drugem planetu <span class="badge-vr">PZ</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po \(g\) ali teži na višini, na drugem planetu, ali primerjajo teži na dveh telesih.</p><ul class="kljucne"><li>„na višini“</li><li>„na površju planeta“</li><li>„koliko bi tehtal na …“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kolikšen je težni pospešek na višini, ki je enaka polmeru Zemlje? Kolikšen je težni pospešek na površju Marsa (masa \(6{,}4 \cdot 10^{23}\ \text{kg}\), polmer \(3{,}4 \cdot 10^{6}\ \text{m}\))?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Zapiši \(g = GM/r^2\), kjer je \(r\) razdalja od središča (polmer + višina).</p><div class="na-nalogi"><p>Na višini \(R\): \(r = 2R\).</p></div></li>
-              <li><p class="korak">Če ni podana masa Zemlje, uporabi razmerje z \(g_0\) na površju: \(g = g_0 R^2/r^2\).</p><div class="na-nalogi"><p>\(g = 9{,}81/4 = 2{,}45\ \text{m/s}^2\).</p></div></li>
-              <li><p class="korak">Za drug planet vstavi njegovo maso in polmer.</p><div class="na-nalogi"><p>\(g_M = \dfrac{6{,}67 \cdot 10^{-11} \cdot 6{,}4 \cdot 10^{23}}{(3{,}4 \cdot 10^{6})^2} = 3{,}7\ \text{m/s}^2\).</p></div></li>
+              <li><p class="korak">Zapiši \(g = GM/r^2\), kjer je \(r\) razdalja od središča (polmer + višina).</p><div class="na-nalogi"><p>na višini \(R\): \(r = 2R\)</p></div></li>
+              <li><p class="korak">Če ni podana masa Zemlje, uporabi razmerje z \(g_0\) na površju.</p><div class="na-nalogi"><p>\(g = g_0 \dfrac{R^2}{r^2} = \dfrac{9{,}81}{2^2}\ \text{m/s}^2 = 2{,}45\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Za drug planet vstavi njegovo maso in polmer.</p><div class="na-nalogi"><p>\(g_M = \dfrac{6{,}67 \cdot 10^{-11} \cdot 6{,}4 \cdot 10^{23}}{(3{,}4 \cdot 10^{6})^2}\ \text{m/s}^2 = 3{,}7\ \text{m/s}^2\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Na kateri višini je \(g\) enak polovici vrednosti na površju?</p><div class="na-nalogi"><p>\(r = \sqrt{2}R\), \(h = 0{,}41R = 2640\ \text{km}\).</p></div></li>
-              <li><p class="korak">Planet ima dvakrat večjo maso in dvakrat večji polmer od Zemlje. \(g\)?</p><div class="na-nalogi"><p>\(2/4 \cdot g_0 = 4{,}9\ \text{m/s}^2\).</p></div></li>
-              <li><p class="korak">Iz \(g_0\) in \(R\) izračunajte maso Zemlje.</p><div class="na-nalogi"><p>\(M = g_0 R^2/G = 6{,}0 \cdot 10^{24}\ \text{kg}\).</p></div></li>
+              <li><p class="korak">Težni pospešek na višini \(R/2\) nad Zemljo? Na Veneri (\(4{,}9 \cdot 10^{24}\ \text{kg}\), \(6{,}05 \cdot 10^{6}\ \text{m}\))?</p><div class="na-nalogi"><p>\(r = 1{,}5R\): \(g = \dfrac{9{,}81}{1{,}5^2}\ \text{m/s}^2 = 4{,}36\ \text{m/s}^2\)</p><p>\(g_V = \dfrac{6{,}67 \cdot 10^{-11} \cdot 4{,}9 \cdot 10^{24}}{(6{,}05 \cdot 10^{6})^2}\ \text{m/s}^2 = 8{,}9\ \text{m/s}^2\)</p></div></li>
+              <li><p class="korak">Težni pospešek na višini \(2R\) nad Zemljo? Na Jupitru (\(1{,}9 \cdot 10^{27}\ \text{kg}\), \(7{,}0 \cdot 10^{7}\ \text{m}\))?</p><div class="na-nalogi"><p>\(r = 3R\): \(g = \dfrac{9{,}81}{3^2}\ \text{m/s}^2 = 1{,}09\ \text{m/s}^2\)</p><p>\(g_J = \dfrac{6{,}67 \cdot 10^{-11} \cdot 1{,}9 \cdot 10^{27}}{(7{,}0 \cdot 10^{7})^2}\ \text{m/s}^2 = 26\ \text{m/s}^2\)</p></div></li>
               </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-9">
-              <h4>Naloga 9: Satelit ali planet na krožnem tiru <span class="badge-vr">PZ</span></h4>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Satelit ali planet na krožnem tiru <span class="badge-vr">PZ</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> telo kroži okoli planeta ali zvezde, sprašujejo po hitrosti, obhodnem času, polmeru tira ali masi osrednjega telesa.</p><ul class="kljucne"><li>„satelit kroži“</li><li>„obhodni čas“</li><li>„geostacionarni“</li><li>„Luna, planet okoli Sonca“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vesoljska postaja kroži na višini \(400\ \text{km}\) nad površjem Zemlje. Kolikšna je njena hitrost in obhodni čas?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Določi polmer tira od središča osrednjega telesa.</p><div class="na-nalogi"><p>\(r = 6370\ \text{km} + 400\ \text{km} = 6{,}77 \cdot 10^{6}\ \text{m}\).</p></div></li>
-              <li><p class="korak">Izenači gravitacijsko silo in radialno silo: \(GmM/r^2 = mv^2/r\).</p><div class="na-nalogi"><p>\(v = \sqrt{GM/r}\), \(GM = g_0 R^2 = 9{,}81 \cdot (6{,}37 \cdot 10^{6})^2 = 3{,}98 \cdot 10^{14}\ \text{m}^3/\text{s}^2\).</p></div></li>
-              <li><p class="korak">Izračunaj hitrost.</p><div class="na-nalogi"><p>\(v = \sqrt{3{,}98 \cdot 10^{14}/6{,}77 \cdot 10^{6}}\ \text{m/s} = 7{,}7\ \text{km/s}\).</p></div></li>
-              <li><p class="korak">Obhodni čas \(t_0 = 2\pi r/v\).</p><div class="na-nalogi"><p>\(t_0 = \dfrac{2\pi \cdot 6{,}77 \cdot 10^{6}}{7670}\ \text{s} = 5{,}5 \cdot 10^{3}\ \text{s} = 92\ \text{min}\).</p></div></li>
+              <li><p class="korak">Določi polmer tira od središča osrednjega telesa.</p><div class="na-nalogi"><p>\(r = 6370\ \text{km} + 400\ \text{km} = 6{,}77 \cdot 10^{6}\ \text{m}\)</p></div></li>
+              <li><p class="korak">Izenači gravitacijsko in radialno silo.</p><div class="na-nalogi"><p>\(\dfrac{GmM}{r^2} = \dfrac{mv^2}{r}\)</p><p>\(v = \sqrt{\dfrac{GM}{r}}\) <span class="nn-op">/ \(\cdot r : m\), koren</span></p><p>\(GM = g_0 R^2 = 9{,}81 \cdot (6{,}37 \cdot 10^{6})^2 = 3{,}98 \cdot 10^{14}\ \text{m}^3/\text{s}^2\)</p></div></li>
+              <li><p class="korak">Izračunaj hitrost.</p><div class="na-nalogi"><p>\(v = \sqrt{\dfrac{3{,}98 \cdot 10^{14}}{6{,}77 \cdot 10^{6}}}\ \text{m/s} = 7{,}7\ \text{km/s}\)</p></div></li>
+              <li><p class="korak">Obhodni čas \(t_0 = 2\pi r/v\).</p><div class="na-nalogi"><p>\(t_0 = \dfrac{2\pi \cdot 6{,}77 \cdot 10^{6}}{7670}\ \text{s} = 5{,}5 \cdot 10^{3}\ \text{s} = 92\ \text{min}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Na kateri oddaljenosti od središča Zemlje kroži geostacionarni satelit?</p><div class="na-nalogi"><p>\(r^3 = GM t_0^2/4\pi^2\), \(t_0 = 86\,400\ \text{s}\): \(r = 4{,}2 \cdot 10^{7}\ \text{m}\) (višina 36 000 km).</p></div></li>
-              <li><p class="korak">Zemlja kroži okoli Sonca na razdalji \(1{,}5 \cdot 10^{11}\ \text{m}\) v enem letu. Masa Sonca?</p><div class="na-nalogi"><p>\(M = 4\pi^2 r^3/(G t_0^2) = 2{,}0 \cdot 10^{30}\ \text{kg}\).</p></div></li>
-              <li><p class="korak">Kako se spremeni hitrost satelita, če se polmer tira poveča štirikrat?</p><div class="na-nalogi"><p>\(v \propto 1/\sqrt{r}\): dvakrat manjša.</p></div></li>
+              <li><p class="korak">Satelit kroži na višini 1000 km. Hitrost in obhodni čas?</p><div class="na-nalogi"><p>\(r = 7{,}37 \cdot 10^{6}\ \text{m}\)</p><p>\(v = \sqrt{\dfrac{3{,}98 \cdot 10^{14}}{7{,}37 \cdot 10^{6}}}\ \text{m/s} = 7{,}3\ \text{km/s}\)</p><p>\(t_0 = \dfrac{2\pi \cdot 7{,}37 \cdot 10^{6}}{7350}\ \text{s} = 105\ \text{min}\)</p></div></li>
+              <li><p class="korak">Satelit GPS kroži na višini 20 200 km. Hitrost in obhodni čas?</p><div class="na-nalogi"><p>\(r = 2{,}66 \cdot 10^{7}\ \text{m}\)</p><p>\(v = \sqrt{\dfrac{3{,}98 \cdot 10^{14}}{2{,}66 \cdot 10^{7}}}\ \text{m/s} = 3{,}9\ \text{km/s}\)</p><p>\(t_0 = \dfrac{2\pi \cdot 2{,}66 \cdot 10^{7}}{3870}\ \text{s} = 12\ \text{h}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Masa osrednjega telesa iz tira satelita <span class="badge-vr">PZ</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dana sta polmer tira in obhodni čas; iščeš maso telesa, okoli katerega kroži.</p><ul class="kljucne"><li>masa Sonca</li><li>masa planeta</li><li>obhodni čas</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zemlja kroži okoli Sonca na razdalji \(1{,}5 \cdot 10^{11}\ \text{m}\) z obhodnim časom eno leto. Kolikšna je masa Sonca?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izenači gravitacijsko silo in radialno silo z \(v = 2\pi r/t_0\).</p><div class="na-nalogi"><p>\(\dfrac{GmM}{r^2} = m\dfrac{4\pi^2 r}{t_0^2}\)</p><p>\(M = \dfrac{4\pi^2 r^3}{G t_0^2}\) <span class="nn-op">/ \(\cdot r^2 : Gm\)</span></p></div></li>
+              <li><p class="korak">Vstavi (čas v sekundah).</p><div class="na-nalogi"><p>\(t_0 = 365 \cdot 86\,400\ \text{s} = 3{,}16 \cdot 10^{7}\ \text{s}\)</p><p>\(M = \dfrac{4\pi^2 (1{,}5 \cdot 10^{11})^3}{6{,}67 \cdot 10^{-11} \cdot (3{,}16 \cdot 10^{7})^2}\ \text{kg} = 2{,}0 \cdot 10^{30}\ \text{kg}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Luna kroži okoli Zemlje na razdalji \(3{,}84 \cdot 10^{8}\ \text{m}\) z obhodnim časom 27,3 dneva. Masa Zemlje?</p><div class="na-nalogi"><p>\(t_0 = 27{,}3 \cdot 86\,400\ \text{s} = 2{,}36 \cdot 10^{6}\ \text{s}\)</p><p>\(M = \dfrac{4\pi^2 (3{,}84 \cdot 10^{8})^3}{6{,}67 \cdot 10^{-11} \cdot (2{,}36 \cdot 10^{6})^2}\ \text{kg} = 6{,}0 \cdot 10^{24}\ \text{kg}\)</p></div></li>
+              <li><p class="korak">Luna Io kroži okoli Jupitra na razdalji \(4{,}22 \cdot 10^{8}\ \text{m}\) z obhodnim časom 1,77 dneva. Masa Jupitra?</p><div class="na-nalogi"><p>\(t_0 = 1{,}77 \cdot 86\,400\ \text{s} = 1{,}53 \cdot 10^{5}\ \text{s}\)</p><p>\(M = \dfrac{4\pi^2 (4{,}22 \cdot 10^{8})^3}{6{,}67 \cdot 10^{-11} \cdot (1{,}53 \cdot 10^{5})^2}\ \text{kg} = 1{,}9 \cdot 10^{27}\ \text{kg}\)</p></div></li>
               </ol>
             </div>
           </div>
