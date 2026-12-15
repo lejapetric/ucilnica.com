@@ -1261,5 +1261,24 @@ risbe.galvanski_clen = () => {
   return c.svg("Daniellov člen: E = 0,34 − (−0,76) = 1,10 V");
 };
 
+risbe.cepitev_vezi = () => {
+  const c = platno("pr-cv", { x0: 0, x1: 20, y0: 0, y1: 7.6, u: 18, osi: false });
+  c.d(`<defs><marker id="pr-cv-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker><marker id="pr-cv-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5" stroke="#C2410C" stroke-width="2" fill="none"/></marker><marker id="pr-cv-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/></marker></defs>`);
+  const lok = (a, b, h, m) => c.d(`<path d="M${c.X(a[0])},${c.Y(a[1])} Q${c.X((a[0] + b[0]) / 2)},${c.Y(a[1] + h)} ${c.X(b[0])},${c.Y(b[1])}" fill="none" stroke="#C2410C" stroke-width="1.6" marker-end="url(#${m})"/>`);
+  const pus = (a, b) => c.d(`<line class="s-os" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-cv-q)"/>`);
+  const vrsta = (y, ime, desno, opis) => {
+    c.napis([0.3, y + 1.9], ime, "s-txt-k2", 0, 4, "start");
+    c.napis([1.4, y], "A", "s-txt-b", 0, 5, "middle"); c.napis([2.6, y], "••", "s-txt-b", 0, 3, "middle"); c.napis([3.8, y], "B", "s-txt-b", 0, 5, "middle");
+    pus([5.2, y], [7.6, y]);
+    c.napis([8.2, y], desno, "s-txt-b", 0, 5, "start");
+    c.napis([13.0, y], opis, "s-txt-k3", 0, 5, "start");
+  };
+  vrsta(5.0, "homolitska (svetloba, nepolarna vez)", "A•  +  •B", "→ radikala");
+  lok([2.4, 5.3], [1.6, 5.4], 0.9, "pr-cv-h"); lok([2.8, 5.3], [3.6, 5.4], 0.9, "pr-cv-h");
+  vrsta(1.4, "heterolitska (polarna vez)", "A⁺  +  :B⁻", "→ iona");
+  lok([2.6, 1.7], [3.7, 1.8], 0.9, "pr-cv-p");
+  return c.svg("Pri heterolitski cepitvi dobi par bolj elektronegativen atom");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
