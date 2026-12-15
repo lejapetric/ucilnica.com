@@ -1603,5 +1603,23 @@ risbe.regresija_ostanki = () => {
   return c.svg("Premica gre skozi (x̄, ȳ) in minimizira vsoto kvadratov ostankov εᵢ");
 };
 
+risbe.kriticno_obmocje = () => {
+  const c = platno("pr-ko2", { x0: -4.2, x1: 4.2, y0: -1.6, y1: 4.8, u: 34, osi: false });
+  const g = (x) => 4 * Math.exp(-x * x / 2);
+  const z = 1.645;
+  c.crta([-4, 0], [4, 0], "s-os");
+  const t = []; for (let i = 0; i <= 40; i++) { const x = z + (4 - z) * i / 40; t.push(`${c.X(x)},${c.Y(g(x))}`); }
+  c.d(`<path d="M${c.X(z)},${c.Y(0)}L${t.join("L")}L${c.X(4)},${c.Y(0)}Z" fill="#DC2626" fill-opacity="0.3" stroke="none"/>`);
+  c.krivulja(-4, 4, (x) => [x, g(x)], "s-k1");
+  c.crta([z, 0], [z, 3.4], "s-k2");
+  c.napis([z, 3.4], "zα = 1,645", "s-txt-k2", 4, -6, "start");
+  c.napis([2.6, 0.6], "α", "s-txt-k2", 0, 0, "middle");
+  c.napis([-2.4, 2.8], "H₀ ne zavrnemo", "s-txt-k1", 0, 0, "middle");
+  c.napis([3.1, 0], "zavrnemo H₀", "s-txt-k2", 0, 16, "middle");
+  c.napis([0, 0], "0", "s-txt-b", 0, 16, "middle");
+  c.tocka([2.61, 0]); c.napis([2.61, 0], "z = 2,61", "s-txt-b", 0, 34, "middle");
+  return c.svg("Desnostranski test (H₁: μ > μ₀): kritično območje je desni rep s ploščino α");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
