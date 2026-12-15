@@ -484,5 +484,17 @@ risbe.statistika_skatla = () => {
   return c.svg("Škatla z brki za 1, 3, 4, 6, 7, 8, 10, 12: škatla = srednja polovica podatkov");
 };
 
+risbe.kompleksna_ravnina = () => {
+  const c = platno("pr-kr", { x0: -4.4, x1: 6.6, y0: -3.0, y1: 3.0, u: 24 });
+  const z = [3, 2];
+  c.crta([0, 0], z, "s-k1"); c.crta(z, [3, -2], "s-pom"); c.crta([0, 0], [-3, -2], "s-pom");
+  c.tocka(z, "s-k1"); c.tocka([3, -2], "s-k2"); c.tocka([-3, -2], "s-k3");
+  c.napis(z, "z = 3 + 2i", "s-txt-k1", 6, -4, "start");
+  c.napis([3, -2], "z̄ = 3 − 2i", "s-txt-k2", 6, 14, "start");
+  c.napis([-3, -2], "−z", "s-txt-k3", -6, 14, "end");
+  c.napis([1.5, 1], "|z|", "s-txt-k1", -4, -4, "end");
+  return c.svg("z̄ zrcali čez realno os, −z čez izhodišče; |z| = razdalja od 0");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

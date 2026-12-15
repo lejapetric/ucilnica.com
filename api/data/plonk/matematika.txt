@@ -72,6 +72,7 @@ deli z \(b\), beri ostanke od spodaj :: iz desetiškega v osnovo \(b\) :: \(13 =
 ## Kompleksna števila
 \(z = a + bi,\ i^2 = -1\) :: realni in imaginarni del :: \(i^3 = -i,\ i^4 = 1\)
 \(\bar{z} = a - bi,\ |z| = \sqrt{a^2 + b^2}\) :: konjugirano, absolutna vrednost :: \(|3 + 4i| = 5\)
+@ kompleksna_ravnina :: z = a + bi je točka (a, b)
 \(\frac{z_1}{z_2} = \frac{z_1 \bar{z}_2}{|z_2|^2}\) :: deljenje: razširi s konjugiranim :: \(\frac{1}{1 + i} = \frac{1 - i}{2}\)
 \(x^2 + 1 = 0 \Rightarrow x = \pm i\) :: enačbe z \(D < 0\) :: \(x^2 + 2x + 5 = 0\): \(x = -1 \pm 2i\)
 ## Indukcija
