@@ -374,6 +374,9 @@ ničla sode stopnje: graf se dotakne osi :: ničla lihe stopnje: graf jo seka ::
 \(p(x) = a_n(x - x_1)\cdots(x - x_n)\) :: osnovni izrek algebre: \(n\) kompleksnih ničel :: \(x^2 + 1 = (x - i)(x + i)\)
 ## Neenačbe
 ničle + predznak med njimi :: tabela predznakov ali skica :: \((x - 1)(x + 2) > 0\): \(x < -2\) ali \(x > 1\)
+## Skica grafa
+ničle z večkratnostjo, \(p(0)\), robova :: iz tega nariši graf :: \(\frac12(x + 1)^2(x - 2)\): \(p(0) = -1\)
+@ polinomska_nicle :: \(p(x) = \frac12(x + 1)^2(x - 2)\): dotik v \(-1\), sekanje v \(2\)
 ! Pri dvojni ničli predznak ne zamenja.
 
 === funkcije/racionalna

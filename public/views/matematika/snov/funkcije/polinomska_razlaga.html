@@ -27,7 +27,7 @@
           <p>Polinomi so vsote potenc z naravnimi eksponenti. Linearna in kvadratna funkcija sta njuna posebna primera. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>11</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>11</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>18</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>60 min</strong><span>Branja</span></div>
           </div>
         </header>
@@ -149,14 +149,27 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za polinom \(p(x) = -2x^4 + 3x^3 - x + 5\) zapišite stopnjo, vodilni koeficient, začetno vrednost in kako se obnaša, ko gre \(x \to \pm\infty\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Uredi polinom po padajočih potencah in odčitaj najvišjo potenco in njen koeficient.</p><div class="na-nalogi"><p>Stopnja 4, vodilni koeficient \(-2\).</p></div></li>
-              <li><p class="korak">Začetna vrednost je prosti člen.</p><div class="na-nalogi"><p>\(p(0) = 5\).</p></div></li>
-              <li><p class="korak">Iz parnosti stopnje in predznaka \(a_n\) določi obnašanje na robovih.</p><div class="na-nalogi"><p>Sod \(n\), \(a_n &lt; 0\): za \(x \to \pm\infty\) gre \(p(x) \to -\infty\) (oba konca dol).</p></div></li>
+              <li><p class="korak">Uredi polinom po padajočih potencah ter odčitaj najvišjo potenco in njen koeficient.</p><div class="na-nalogi"><p>\(p(x) = -2x^4 + 3x^3 - x + 5\)</p><p>stopnja \(n = 4\), vodilni koeficient \(a_4 = -2\)</p></div></li>
+              <li><p class="korak">Začetna vrednost je prosti člen.</p><div class="na-nalogi"><p>\(p(0) = 5\)</p></div></li>
+              <li><p class="korak">Iz parnosti stopnje in predznaka \(a_n\) določi obnašanje na robovih.</p><div class="na-nalogi"><p>\(n\) sod, \(a_n \lt 0\)</p><p>\(x \to \pm\infty\): \(p(x) \to -\infty\) (oba konca dol)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(p(x) = (2 - x)(x + 1)^2\).</p><div class="na-nalogi"><p>Vodilni člen \(-x^3\): stopnja 3, levo gor, desno dol; \(p(0) = 2\).</p></div></li>
-              <li><p class="korak">\(p(x) = x^5 - 4x\). Koliko ničel ima lahko največ?</p><div class="na-nalogi"><p>Največ 5 (tu \(0, \pm\sqrt{2}\): tri realne).</p></div></li>
-              <li><p class="korak">Graf pride od zgoraj in na desni gre gor. Kakšna je stopnja in predznak \(a_n\)?</p><div class="na-nalogi"><p>Soda stopnja, \(a_n &gt; 0\).</p></div></li>
+              <li><p class="korak">Za polinom \(p(x) = (2 - x)(x + 1)^2\) zapišite stopnjo, vodilni koeficient, začetno vrednost in kako se obnaša, ko gre \(x \to \pm\infty\).</p><div class="na-nalogi"><p>vodilni člen: \(-x \cdot x^2 = -x^3\)</p><p>stopnja 3, vodilni koeficient \(-1\)</p><p>\(p(0) = 2 \cdot 1^2 = 2\)</p><p>\(n\) lih, \(a_n \lt 0\): levo gor, desno dol</p></div></li>
+              <li><p class="korak">Za polinom \(p(x) = 3x^5 - x^2 + 7\) zapišite stopnjo, vodilni koeficient, začetno vrednost in kako se obnaša, ko gre \(x \to \pm\infty\).</p><div class="na-nalogi"><p>stopnja 5, vodilni koeficient 3</p><p>\(p(0) = 7\)</p><p>\(n\) lih, \(a_n \gt 0\): levo dol, desno gor</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Naloga 2: Stopnja in predznak \(a_n\) iz oblike grafa</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je opis ali skica grafa; sprašujejo, ali je stopnja soda ali liha in kakšen je predznak vodilnega koeficienta.</p><ul class="kljucne"><li>„graf pride od zgoraj“</li><li>„na desni gre gor“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf polinoma pride od zgoraj in na desni gre gor. Ali je stopnja soda ali liha in kakšen je predznak \(a_n\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Desni konec pove predznak \(a_n\) (gor: \(a_n \gt 0\), dol: \(a_n \lt 0\)).</p><div class="na-nalogi"><p>desno gor: \(a_n \gt 0\)</p></div></li>
+              <li><p class="korak">Primerjaj konca: ista smer pomeni sodo, nasprotna liho stopnjo.</p><div class="na-nalogi"><p>oba konca gor: stopnja je soda</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Graf polinoma pride od spodaj in na desni gre gor. Ali je stopnja soda ali liha in kakšen je predznak \(a_n\)?</p><div class="na-nalogi"><p>desno gor: \(a_n \gt 0\)</p><p>konca v nasprotnih smereh: stopnja je liha</p></div></li>
+              <li><p class="korak">Graf polinoma pride od spodaj in na desni gre dol. Ali je stopnja soda ali liha in kakšen je predznak \(a_n\)?</p><div class="na-nalogi"><p>desno dol: \(a_n \lt 0\)</p><p>oba konca dol: stopnja je soda</p></div></li>
               </ol>
             </div>
           </div>
@@ -178,20 +191,34 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-2">
-              <h4>Naloga 2: Računanje s polinomi in enakost polinomov</h4>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Enakost polinomov (neznani koeficienti)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izraz s polinomi je treba poenostaviti, ali pa sta dana dva polinoma, ki morata biti enaka, in iščeš koeficiente.</p><ul class="kljucne"><li>„poenostavite“</li><li>„določite koeficienta, da bosta polinoma enaka“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite \(a\) in \(b\), da bo veljalo \((x - 1)(x^2 + ax + b) = x^3 - 2x^2 - 5x + 6\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Zmnoži in uredi levo stran po potencah.</p><div class="na-nalogi"><p>\(x^3 + (a - 1)x^2 + (b - a)x - b\).</p></div></li>
-              <li><p class="korak">Izenači koeficiente pri istih potencah.</p><div class="na-nalogi"><p>\(a - 1 = -2\), \(b - a = -5\), \(-b = 6\).</p></div></li>
-              <li><p class="korak">Reši in preveri, da ustrezajo vse enačbe.</p><div class="na-nalogi"><p>\(a = -1\), \(b = -6\); \(b - a = -5\). Drži.</p></div></li>
+              <li><p class="korak">Zmnoži in uredi levo stran po potencah.</p><div class="na-nalogi"><p>\(x^3 + ax^2 + bx - x^2 - ax - b\)</p><p>\(x^3 + (a - 1)x^2 + (b - a)x - b\)</p></div></li>
+              <li><p class="korak">Izenači koeficiente pri istih potencah.</p><div class="na-nalogi"><p>\(x^2\): \(a - 1 = -2\)</p><p>\(x^1\): \(b - a = -5\)</p><p>\(x^0\): \(-b = 6\)</p></div></li>
+              <li><p class="korak">Reši in preveri, da ustrezajo vse enačbe.</p><div class="na-nalogi"><p>\(a = -1\), \(b = -6\)</p><p>preizkus: \(b - a = -6 + 1 = -5\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Poenostavite \((2x^2 - 3x + 1)(x + 2) - (x^3 - 4)\).</p><div class="na-nalogi"><p>\(x^3 + x^2 - 5x + 6\).</p></div></li>
-              <li><p class="korak">Poenostavite \((x^2 + 1)^2 - (x^2 - 1)^2\).</p><div class="na-nalogi"><p>\(4x^2\).</p></div></li>
-              <li><p class="korak">Stopnja produkta polinomov stopnje 3 in 4?</p><div class="na-nalogi"><p>7.</p></div></li>
+              <li><p class="korak">Določite \(a\) in \(b\), da bo veljalo \((x + 2)(x^2 + ax + b) = x^3 + 5x^2 + 2x - 8\).</p><div class="na-nalogi"><p>\(x^3 + (a + 2)x^2 + (b + 2a)x + 2b\)</p><p>\(a + 2 = 5\), \(b + 2a = 2\), \(2b = -8\)</p><p>\(a = 3\), \(b = -4\)</p><p>preizkus: \(-4 + 6 = 2\)</p></div></li>
+              <li><p class="korak">Določite \(a\), \(b\) in \(c\), da bo veljalo \(a(x - 1)^2 + b(x - 1) + c = 2x^2 - x + 3\).</p><div class="na-nalogi"><p>\(ax^2 + (b - 2a)x + (a - b + c)\)</p><p>\(a = 2\), \(b - 2a = -1\), \(a - b + c = 3\)</p><p>\(a = 2\), \(b = 3\), \(c = 4\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Računanje s polinomi</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> polinome je treba zmnožiti, sešteti ali odšteti in rezultat urediti.</p><ul class="kljucne"><li>„poenostavite“</li><li>„zapišite urejeno“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite \((2x^2 - 3x + 1)(x + 2) - (x^3 - 4)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zmnoži vsak člen z vsakim.</p><div class="na-nalogi"><p>\(2x^3 + 4x^2 - 3x^2 - 6x + x + 2\)</p><p>\(= 2x^3 + x^2 - 5x + 2\)</p></div></li>
+              <li><p class="korak">Odštej (minus pred oklepajem obrne vse predznake).</p><div class="na-nalogi"><p>\(2x^3 + x^2 - 5x + 2 - x^3 + 4\)</p></div></li>
+              <li><p class="korak">Združi podobne člene.</p><div class="na-nalogi"><p>\(x^3 + x^2 - 5x + 6\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Poenostavite \((x^2 + 1)^2 - (x^2 - 1)^2\).</p><div class="na-nalogi"><p>\(x^4 + 2x^2 + 1 - (x^4 - 2x^2 + 1)\)</p><p>\(x^4 + 2x^2 + 1 - x^4 + 2x^2 - 1\)</p><p>\(4x^2\)</p></div></li>
+              <li><p class="korak">Poenostavite \((x - 2)(x^2 + 2x + 4) - x(x^2 - 3)\).</p><div class="na-nalogi"><p>\(x^3 + 2x^2 + 4x - 2x^2 - 4x - 8 - x^3 + 3x\)</p><p>\(x^3 - 8 - x^3 + 3x\)</p><p>\(3x - 8\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -218,21 +245,20 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-3">
-              <h4>Naloga 3: Deli polinoma</h4>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Deli polinoma</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „delite polinom“, „količnik in ostanek“.</p><ul class="kljucne"><li>„delite polinoma“</li><li>„določite količnik in ostanek“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Delite \((2x^3 - 3x^2 + 4x - 5) : (x^2 + 1)\) in zapišite rezultat v obliki \(p = k \cdot q + r\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Uredi oba polinoma po padajočih potencah (manjkajoče potence zapiši z 0).</p><div class="na-nalogi"><p>Že urejena.</p></div></li>
-              <li><p class="korak">Deli vodilna člena, rezultat pomnoži z deliteljem in odštej.</p><div class="na-nalogi"><p>\(\frac{2x^3}{x^2} = 2x\); \(2x(x^2 + 1) = 2x^3 + 2x\); ostane \(-3x^2 + 2x - 5\).</p></div></li>
-              <li><p class="korak">Ponavljaj, dokler stopnja ostanka ni manjša od stopnje delitelja.</p><div class="na-nalogi"><p>\(\frac{-3x^2}{x^2} = -3\); \(-3(x^2 + 1) = -3x^2 - 3\); ostane \(2x - 2\).</p></div></li>
-              <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>\(2x^3 - 3x^2 + 4x - 5 = (2x - 3)(x^2 + 1) + (2x - 2)\).</p></div></li>
+              <li><p class="korak">Uredi oba polinoma po padajočih potencah (manjkajoče potence zapiši z 0).</p><div class="na-nalogi"><p>\((2x^3 - 3x^2 + 4x - 5) : (x^2 + 0x + 1)\)</p></div></li>
+              <li><p class="korak">Deli vodilna člena, rezultat pomnoži z deliteljem in odštej.</p><div class="na-nalogi"><p>\(2x^3 : x^2 = 2x\)</p><p>\(2x(x^2 + 1) = 2x^3 + 2x\)</p><p>\((2x^3 - 3x^2 + 4x - 5) - (2x^3 + 2x) = -3x^2 + 2x - 5\)</p></div></li>
+              <li><p class="korak">Ponavljaj, dokler stopnja ostanka ni manjša od stopnje delitelja.</p><div class="na-nalogi"><p>\(-3x^2 : x^2 = -3\)</p><p>\(-3(x^2 + 1) = -3x^2 - 3\)</p><p>\((-3x^2 + 2x - 5) - (-3x^2 - 3) = 2x - 2\)</p></div></li>
+              <li><p class="korak">Zapiši rezultat.</p><div class="na-nalogi"><p>\(k(x) = 2x - 3\), \(r(x) = 2x - 2\)</p><p>\(2x^3 - 3x^2 + 4x - 5 = (2x - 3)(x^2 + 1) + (2x - 2)\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\((x^3 - 8) : (x - 2)\).</p><div class="na-nalogi"><p>\(x^2 + 2x + 4\), ostanek 0.</p></div></li>
-              <li><p class="korak">\((6x^2 + x - 2) : (2x - 1)\).</p><div class="na-nalogi"><p>\(3x + 2\), ostanek 0.</p></div></li>
-              <li><p class="korak">\((x^4 + 1) : (x^2 - x)\).</p><div class="na-nalogi"><p>\(x^2 + x + 1\), ostanek \(x + 1\).</p></div></li>
+              <li><p class="korak">Delite \((x^4 + 1) : (x^2 - x)\) in zapišite rezultat v obliki \(p = k \cdot q + r\).</p><div class="na-nalogi"><p>\(x^4 : x^2 = x^2\); \(x^4 + 1 - (x^4 - x^3) = x^3 + 1\)</p><p>\(x^3 : x^2 = x\); \(x^3 + 1 - (x^3 - x^2) = x^2 + 1\)</p><p>\(x^2 : x^2 = 1\); \(x^2 + 1 - (x^2 - x) = x + 1\)</p><p>\(x^4 + 1 = (x^2 + x + 1)(x^2 - x) + (x + 1)\)</p></div></li>
+              <li><p class="korak">Delite \((3x^3 + 2x^2 - x + 4) : (x^2 + 2)\) in zapišite rezultat v obliki \(p = k \cdot q + r\).</p><div class="na-nalogi"><p>\(3x^3 : x^2 = 3x\); \(3x^3 + 2x^2 - x + 4 - (3x^3 + 6x) = 2x^2 - 7x + 4\)</p><p>\(2x^2 : x^2 = 2\); \(2x^2 - 7x + 4 - (2x^2 + 4) = -7x\)</p><p>\(3x^3 + 2x^2 - x + 4 = (3x + 2)(x^2 + 2) - 7x\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -254,20 +280,48 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Ostanek pri deljenju z \(x - a\) in parameter</h4>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Parameter iz ostanka pri deljenju z \(x - a\)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> deljenje z linearnim polinomom, sprašujejo po ostanku ali deljivosti, pogosto s parametrom.</p><ul class="kljucne"><li>„ostanek pri deljenju z \(x - 1\)“</li><li>„je deljiv z“</li><li>„je faktor“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za kateri \(m\) je polinom \(p(x) = x^3 + mx^2 - 4x + 3\) deljiv z \(x + 3\)?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Iz delitelja \(x - a\) odčitaj \(a\).</p><div class="na-nalogi"><p>\(x + 3 = x - (-3)\): \(a = -3\).</p></div></li>
-              <li><p class="korak">Ostanek je \(p(a)\); zapiši pogoj (deljivost: \(p(a) = 0\)).</p><div class="na-nalogi"><p>\(p(-3) = -27 + 9m + 12 + 3 = 9m - 12 = 0\).</p></div></li>
-              <li><p class="korak">Reši.</p><div class="na-nalogi"><p>\(m = \frac{4}{3}\).</p></div></li>
+              <li><p class="korak">Iz delitelja \(x - a\) odčitaj \(a\).</p><div class="na-nalogi"><p>\(x + 3 = x - (-3)\): \(a = -3\)</p></div></li>
+              <li><p class="korak">Ostanek je \(p(a)\); zapiši pogoj (deljivost pomeni \(p(a) = 0\)).</p><div class="na-nalogi"><p>\(p(-3) = (-3)^3 + m(-3)^2 - 4(-3) + 3\)</p><p>\(= -27 + 9m + 12 + 3 = 9m - 12\)</p><p>\(9m - 12 = 0\)</p></div></li>
+              <li><p class="korak">Reši.</p><div class="na-nalogi"><p>\(9m = 12\) <span class="nn-op">/ \(: 9\)</span></p><p>\(m = \frac{4}{3}\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Ostanek \(x^{10} - 2x + 3\) pri deljenju z \(x - 1\)?</p><div class="na-nalogi"><p>\(p(1) = 2\).</p></div></li>
-              <li><p class="korak">Ali je \(x - 2\) faktor polinoma \(x^3 - 3x^2 + 4\)?</p><div class="na-nalogi"><p>\(p(2) = 8 - 12 + 4 = 0\): da.</p></div></li>
-              <li><p class="korak">Pri deljenju z \(x - 1\) da polinom ostanek 3, z \(x + 1\) ostanek 5. Ostanek pri deljenju z \(x^2 - 1\)?</p><div class="na-nalogi"><p>\(r = ax + b\): \(a + b = 3\), \(-a + b = 5\): \(r = -x + 4\).</p></div></li>
+              <li><p class="korak">Za kateri \(m\) je polinom \(p(x) = x^4 + mx^2 - 3\) deljiv z \(x - 1\)?</p><div class="na-nalogi"><p>\(a = 1\)</p><p>\(p(1) = 1 + m - 3 = m - 2\)</p><p>\(m - 2 = 0\), \(m = 2\)</p></div></li>
+              <li><p class="korak">Za kateri \(a\) da polinom \(p(x) = x^3 - ax + 2\) pri deljenju z \(x - 2\) ostanek 4?</p><div class="na-nalogi"><p>\(p(2) = 8 - 2a + 2 = 10 - 2a\)</p><p>\(10 - 2a = 4\) <span class="nn-op">/ \(- 10\)</span></p><p>\(-2a = -6\), \(a = 3\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Ostanek pri deljenju z \(x - a\) brez deljenja</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po ostanku pri deljenju z linearnim polinomom ali ali je \(x - a\) faktor.</p><ul class="kljucne"><li>„ostanek pri deljenju z“</li><li>„ali je \(x - 2\) faktor“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte ostanek pri deljenju polinoma \(p(x) = x^{10} - 2x + 3\) z \(x - 1\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz delitelja odčitaj \(a\).</p><div class="na-nalogi"><p>\(x - 1\): \(a = 1\)</p></div></li>
+              <li><p class="korak">Izračunaj \(p(a)\): to je ostanek (0 pomeni, da je \(x - a\) faktor).</p><div class="na-nalogi"><p>\(p(1) = 1 - 2 + 3 = 2\)</p><p>ostanek je 2</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ali je \(x - 2\) faktor polinoma \(p(x) = x^3 - 3x^2 + 4\)?</p><div class="na-nalogi"><p>\(a = 2\)</p><p>\(p(2) = 8 - 12 + 4 = 0\)</p><p>ostanek 0: \(x - 2\) je faktor</p></div></li>
+              <li><p class="korak">Izračunajte ostanek pri deljenju polinoma \(p(x) = 2x^3 + x - 5\) z \(x + 2\).</p><div class="na-nalogi"><p>\(a = -2\)</p><p>\(p(-2) = -16 - 2 - 5 = -23\)</p><p>ostanek je \(-23\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Ostanek pri deljenju s kvadratnim polinomom <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> znana sta ostanka pri deljenju z dvema linearnima polinomoma, iskan je ostanek pri deljenju z njunim produktom.</p><ul class="kljucne"><li>„da ostanek 3, pri deljenju z“</li><li>„ostanek pri deljenju z \(x^2 - 1\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Polinom da pri deljenju z \(x - 1\) ostanek 3, pri deljenju z \(x + 1\) pa ostanek 5. Kolikšen je ostanek pri deljenju z \(x^2 - 1\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Ostanek pri deljenju s polinomom 2. stopnje je največ 1. stopnje.</p><div class="na-nalogi"><p>\(p(x) = (x^2 - 1)k(x) + ax + b\)</p></div></li>
+              <li><p class="korak">Vstavi ničli delitelja; tam je \(p\) enak danemu ostanku.</p><div class="na-nalogi"><p>\(p(1) = a + b = 3\)</p><p>\(p(-1) = -a + b = 5\)</p></div></li>
+              <li><p class="korak">Reši sistem.</p><div class="na-nalogi"><p>seštej: \(2b = 8\), \(b = 4\)</p><p>\(a = 3 - 4 = -1\)</p><p>\(r(x) = -x + 4\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Polinom da pri deljenju z \(x - 2\) ostanek 5, pri deljenju z \(x + 1\) pa ostanek \(-1\). Kolikšen je ostanek pri deljenju z \((x - 2)(x + 1)\)?</p><div class="na-nalogi"><p>\(p(x) = (x - 2)(x + 1)k(x) + ax + b\)</p><p>\(p(2) = 2a + b = 5\), \(p(-1) = -a + b = -1\)</p><p>odštej: \(3a = 6\), \(a = 2\), \(b = 1\)</p><p>\(r(x) = 2x + 1\)</p></div></li>
+              <li><p class="korak">Polinom da pri deljenju z \(x - 1\) ostanek 2, pri deljenju z \(x - 3\) pa ostanek 6. Kolikšen je ostanek pri deljenju z \((x - 1)(x - 3)\)?</p><div class="na-nalogi"><p>\(p(x) = (x - 1)(x - 3)k(x) + ax + b\)</p><p>\(p(1) = a + b = 2\), \(p(3) = 3a + b = 6\)</p><p>odštej: \(2a = 4\), \(a = 2\), \(b = 0\)</p><p>\(r(x) = 2x\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -293,20 +347,20 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Polinom z danimi ničlami</h4>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Polinom z danimi ničlami</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dane so ničle (z večkratnostjo) in še en podatek; iščeš predpis.</p><ul class="kljucne"><li>„zapišite polinom z ničlami“</li><li>„dvojna ničla“</li><li>„graf gre skozi“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite polinom tretje stopnje z dvojno ničlo \(-1\) in enojno ničlo \(2\), katerega graf gre skozi \((0, 4)\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Zapiši faktorizirano obliko z neznanim vodilnim koeficientom.</p><div class="na-nalogi"><p>\(p(x) = a(x + 1)^2(x - 2)\).</p></div></li>
-              <li><p class="korak">Vstavi dano točko in izračunaj \(a\).</p><div class="na-nalogi"><p>\(p(0) = a \cdot 1 \cdot (-2) = 4\), \(a = -2\).</p></div></li>
-              <li><p class="korak">Zapiši polinom (po potrebi razmnoži).</p><div class="na-nalogi"><p>\(p(x) = -2(x + 1)^2(x - 2) = -2x^3 + 6x + 4\).</p></div></li>
+              <li><p class="korak">Zapiši faktorizirano obliko z neznanim vodilnim koeficientom.</p><div class="na-nalogi"><p>\(p(x) = a(x + 1)^2(x - 2)\)</p></div></li>
+              <li><p class="korak">Vstavi dano točko in izračunaj \(a\).</p><div class="na-nalogi"><p>\(p(0) = a \cdot 1^2 \cdot (-2) = 4\)</p><p>\(-2a = 4\) <span class="nn-op">/ \(: (-2)\)</span></p><p>\(a = -2\)</p></div></li>
+              <li><p class="korak">Zapiši polinom (po potrebi razmnoži).</p><div class="na-nalogi"><p>\(p(x) = -2(x + 1)^2(x - 2)\)</p><p>\(= -2(x^3 - 3x - 2)\)</p><p>\(= -2x^3 + 6x + 4\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Ničle 1, 2, 3, vodilni koeficient 1.</p><div class="na-nalogi"><p>\(x^3 - 6x^2 + 11x - 6\).</p></div></li>
-              <li><p class="korak">Ničle \(0\), \(\pm 2\), \(p(1) = -6\).</p><div class="na-nalogi"><p>\(a x(x^2 - 4)\), \(-3a = -6\): \(p(x) = 2x^3 - 8x\).</p></div></li>
-              <li><p class="korak">Koliko realnih ničel ima lahko polinom 5. stopnje?</p><div class="na-nalogi"><p>Vsaj eno in največ pet.</p></div></li>
+              <li><p class="korak">Zapišite polinom tretje stopnje z ničlami \(0\), \(2\) in \(-2\), katerega graf gre skozi \((1, -6)\).</p><div class="na-nalogi"><p>\(p(x) = ax(x - 2)(x + 2) = a(x^3 - 4x)\)</p><p>\(p(1) = -3a = -6\)</p><p>\(a = 2\)</p><p>\(p(x) = 2x^3 - 8x\)</p></div></li>
+              <li><p class="korak">Zapišite polinom tretje stopnje z ničlami \(1\), \(2\) in \(3\), katerega graf gre skozi \((0, 12)\).</p><div class="na-nalogi"><p>\(p(x) = a(x - 1)(x - 2)(x - 3)\)</p><p>\(p(0) = a(-1)(-2)(-3) = -6a = 12\)</p><p>\(a = -2\)</p><p>\(p(x) = -2(x - 1)(x - 2)(x - 3)\)</p></div></li>
+              <li><p class="korak">Graf polinoma četrte stopnje seka os \(x\) v \(-2\) in \(1\), dotakne se je v \(3\) in seka os \(y\) v \(9\). Zapišite predpis.</p><div class="na-nalogi"><p>\(p(x) = a(x + 2)(x - 1)(x - 3)^2\)</p><p>\(p(0) = a \cdot 2 \cdot (-1) \cdot 9 = -18a = 9\)</p><p>\(a = -\frac12\)</p><p>\(p(x) = -\frac12(x + 2)(x - 1)(x - 3)^2\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -358,21 +412,35 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Naloga 6: Ničle s Hornerjevim algoritmom</h4>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Ničle s Hornerjevim algoritmom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> polinom stopnje 3 ali več, ki se ne da razcepiti z izpostavljanjem; iščejo ničle, razcep ali vrednost v točki.</p><ul class="kljucne"><li>„poiščite vse ničle“</li><li>„razcepite polinom“</li><li>„s Hornerjevim algoritmom“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poiščite vse ničle polinoma \(p(x) = x^3 - 2x^2 - 5x + 6\) in ga razcepite.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Zapiši kandidate za cele ničle: delitelje prostega člena.</p><div class="na-nalogi"><p>\(\pm 1, \pm 2, \pm 3, \pm 6\).</p></div></li>
-              <li><p class="korak">S Hornerjem preizkušaj kandidate, dokler ne dobiš ostanka 0.</p><div class="na-nalogi"><p>\(a = 1\): koeficienti \(1, -1, -6\), ostanek 0 (tabela zgoraj).</p></div></li>
-              <li><p class="korak">Količnik je polinom za eno stopnjo nižji; nadaljuj z njim (pri stopnji 2 reši kvadratno enačbo).</p><div class="na-nalogi"><p>\(x^2 - x - 6 = (x - 3)(x + 2)\).</p></div></li>
-              <li><p class="korak">Zapiši vse ničle in razcep.</p><div class="na-nalogi"><p>Ničle \(1, -2, 3\); \(p(x) = (x - 1)(x + 2)(x - 3)\).</p></div></li>
+              <li><p class="korak">Zapiši kandidate za cele ničle: delitelje prostega člena.</p><div class="na-nalogi"><p>\(\pm 1, \pm 2, \pm 3, \pm 6\)</p></div></li>
+              <li><p class="korak">S Hornerjem preizkušaj kandidate, dokler ne dobiš ostanka 0.</p><div class="na-nalogi"><p>koeficienti \(1, -2, -5, 6\), \(a = 1\)</p><p>\(1,\ 1 \cdot 1 - 2 = -1,\ 1 \cdot (-1) - 5 = -6,\ 1 \cdot (-6) + 6 = 0\)</p><p>ostanek 0: \(x = 1\) je ničla</p></div></li>
+              <li><p class="korak">Količnik je polinom za eno stopnjo nižji; nadaljuj z njim (pri stopnji 2 reši kvadratno enačbo).</p><div class="na-nalogi"><p>\(k(x) = x^2 - x - 6\)</p><p>\(x^2 - x - 6 = (x - 3)(x + 2)\)</p></div></li>
+              <li><p class="korak">Zapiši vse ničle in razcep.</p><div class="na-nalogi"><p>ničle \(1, -2, 3\)</p><p>\(p(x) = (x - 1)(x + 2)(x - 3)\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(x^3 - 3x - 2\).</p><div class="na-nalogi"><p>\(a = -1\): količnik \(x^2 - x - 2\); \(p(x) = (x + 1)^2(x - 2)\).</p></div></li>
-              <li><p class="korak">\(2x^3 - 3x^2 - 3x + 2\).</p><div class="na-nalogi"><p>\(a = 2\): količnik \(2x^2 + x - 1 = (2x - 1)(x + 1)\); ničle \(2, \frac{1}{2}, -1\).</p></div></li>
-              <li><p class="korak">S Hornerjem izračunajte \(p(3)\) za \(p(x) = x^4 - 2x^3 + x - 5\).</p><div class="na-nalogi"><p>Koeficienti \(1, -2, 0, 1, -5\): vrstica \(1, 1, 3, 10, 25\); \(p(3) = 25\).</p></div></li>
+              <li><p class="korak">Poiščite vse ničle polinoma \(p(x) = x^3 - 3x - 2\) in ga razcepite.</p><div class="na-nalogi"><p>kandidati \(\pm 1, \pm 2\)</p><p>\(a = -1\): \(1, 0, -3, -2 \to 1, -1, -2, 0\)</p><p>\(k(x) = x^2 - x - 2 = (x - 2)(x + 1)\)</p><p>ničli \(-1\) (dvojna) in \(2\); \(p(x) = (x + 1)^2(x - 2)\)</p></div></li>
+              <li><p class="korak">Poiščite vse ničle polinoma \(p(x) = 2x^3 - 3x^2 - 3x + 2\) in ga razcepite.</p><div class="na-nalogi"><p>kandidati \(\pm 1, \pm 2, \pm \frac12\)</p><p>\(a = 2\): \(2, -3, -3, 2 \to 2, 1, -1, 0\)</p><p>\(k(x) = 2x^2 + x - 1 = (2x - 1)(x + 1)\)</p><p>ničle \(2, \frac12, -1\); \(p(x) = (x - 2)(2x - 1)(x + 1)\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Vrednost polinoma s Hornerjem</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izračunati je treba \(p(a)\) za polinom višje stopnje (ali ostanek pri deljenju z \(x - a\)).</p><ul class="kljucne"><li>„s Hornerjevim algoritmom izračunajte“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>S Hornerjevim algoritmom izračunajte \(p(3)\) za \(p(x) = x^4 - 2x^3 + x - 5\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši vse koeficiente, tudi 0 za manjkajoče potence.</p><div class="na-nalogi"><p>\(1, -2, 0, 1, -5\)</p></div></li>
+              <li><p class="korak">Prvi koeficient prepiši, nato vsakič pomnoži z \(a\) in prištej naslednji koeficient.</p><div class="na-nalogi"><p>\(1\)</p><p>\(3 \cdot 1 - 2 = 1\)</p><p>\(3 \cdot 1 + 0 = 3\)</p><p>\(3 \cdot 3 + 1 = 10\)</p><p>\(3 \cdot 10 - 5 = 25\)</p></div></li>
+              <li><p class="korak">Zadnje število je \(p(a)\).</p><div class="na-nalogi"><p>\(p(3) = 25\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">S Hornerjevim algoritmom izračunajte \(p(-2)\) za \(p(x) = 2x^4 + 3x^3 - x^2 + 5\).</p><div class="na-nalogi"><p>koeficienti \(2, 3, -1, 0, 5\)</p><p>\(2,\ -2 \cdot 2 + 3 = -1,\ -2 \cdot (-1) - 1 = 1,\ -2 \cdot 1 + 0 = -2,\ -2 \cdot (-2) + 5 = 9\)</p><p>\(p(-2) = 9\)</p></div></li>
+              <li><p class="korak">S Hornerjevim algoritmom izračunajte \(p(2)\) za \(p(x) = x^5 - 3x^3 + 4x - 1\).</p><div class="na-nalogi"><p>koeficienti \(1, 0, -3, 0, 4, -1\)</p><p>\(1,\ 2,\ 1,\ 2,\ 8,\ 15\)</p><p>\(p(2) = 15\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -429,21 +497,20 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-7">
-              <h4>Naloga 7: Skica grafa polinoma in predpis iz grafa</h4>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Skica grafa polinoma</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> polinom v razcepljeni obliki (ali ga je mogoče razcepiti), zahtevajo skico; ali pa je dan graf in iščeš predpis.</p><ul class="kljucne"><li>„skicirajte graf“</li><li>„zapišite predpis polinoma s slike“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skicirajte graf polinoma \(p(x) = (x + 1)^2(x - 2)\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Odčitaj ničle in njihove večkratnosti.</p><div class="na-nalogi"><p>\(-1\) dvojna (dotik), \(2\) enojna (sekanje).</p></div></li>
-              <li><p class="korak">Izračunaj začetno vrednost.</p><div class="na-nalogi"><p>\(p(0) = 1 \cdot (-2) = -2\).</p></div></li>
-              <li><p class="korak">Iz vodilnega člena določi robova.</p><div class="na-nalogi"><p>Vodilni člen \(x^3\): levo dol, desno gor.</p></div></li>
-              <li><p class="korak">Poveži: od leve spodaj do dotika v \(-1\), dol skozi \((0, -2)\), gor skozi \(2\).</p><div class="na-nalogi"><p>Graf je na sliki zgoraj (levo).</p></div></li>
+              <li><p class="korak">Odčitaj ničle in njihove večkratnosti.</p><div class="na-nalogi"><p>\(x = -1\): dvojna (graf se osi dotakne)</p><p>\(x = 2\): enojna (graf os seka)</p></div></li>
+              <li><p class="korak">Izračunaj začetno vrednost.</p><div class="na-nalogi"><p>\(p(0) = 1^2 \cdot (-2) = -2\)</p></div></li>
+              <li><p class="korak">Iz vodilnega člena določi robova.</p><div class="na-nalogi"><p>vodilni člen \(x^3\): levo dol, desno gor</p></div></li>
+              <li><p class="korak">Poveži vse v skico.</p><div class="na-nalogi"><p>od leve spodaj gor do dotika v \(-1\), dol skozi \((0, -2)\), gor skozi \(2\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(p(x) = -x(x - 2)^2\).</p><div class="na-nalogi"><p>Seka v 0, dotik v 2; levo gor, desno dol.</p></div></li>
-              <li><p class="korak">\(p(x) = x^4 - 5x^2 + 4\).</p><div class="na-nalogi"><p>\((x^2 - 1)(x^2 - 4)\): seka v \(\pm 1\), \(\pm 2\); \(p(0) = 4\); oba konca gor.</p></div></li>
-              <li><p class="korak">Graf seka os \(x\) v \(-2\) in \(1\), dotakne se je v \(3\), \(p(0) = 9\), stopnja 4. Predpis?</p><div class="na-nalogi"><p>\(a(x + 2)(x - 1)(x - 3)^2\), \(-18a = 9\): \(a = -\frac{1}{2}\).</p></div></li>
+              <li><p class="korak">Skicirajte graf polinoma \(p(x) = -x(x - 2)^2\).</p><div class="na-nalogi"><p>ničli: \(0\) enojna (seka), \(2\) dvojna (dotik)</p><p>\(p(0) = 0\)</p><p>vodilni člen \(-x^3\): levo gor, desno dol</p><p>od zgoraj skozi \(0\) navzdol, gor do dotika v \(2\), nato dol</p></div></li>
+              <li><p class="korak">Skicirajte graf polinoma \(p(x) = x^4 - 5x^2 + 4\).</p><div class="na-nalogi"><p>\(p(x) = (x^2 - 1)(x^2 - 4)\)</p><p>ničle \(\pm 1, \pm 2\), vse enojne (seka)</p><p>\(p(0) = 4\)</p><p>vodilni člen \(x^4\): oba konca gor</p></div></li>
               </ol>
             </div>
           </div>
@@ -464,20 +531,20 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-8">
-              <h4>Naloga 8: Reši polinomsko enačbo</h4>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Reši polinomsko enačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enačba s potencami \(x^3\) ali višjimi.</p><ul class="kljucne"><li>„rešite enačbo“ tretje ali višje stopnje</li><li>„ničle polinoma“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(x^3 + 2x^2 - 9x - 18 = 0\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Vse prestavi na eno stran.</p><div class="na-nalogi"><p>Že urejena.</p></div></li>
-              <li><p class="korak">Razcepi: izpostavljanje, združevanje, formule ali Horner.</p><div class="na-nalogi"><p>Združevanje: \(x^2(x + 2) - 9(x + 2) = (x + 2)(x^2 - 9) = (x + 2)(x - 3)(x + 3)\).</p></div></li>
-              <li><p class="korak">Vsak faktor izenači z 0.</p><div class="na-nalogi"><p>\(x = -2\), \(x = 3\), \(x = -3\).</p></div></li>
+              <li><p class="korak">Vse prestavi na eno stran.</p><div class="na-nalogi"><p>\(x^3 + 2x^2 - 9x - 18 = 0\)</p></div></li>
+              <li><p class="korak">Razcepi: izpostavljanje, združevanje, formule ali Horner.</p><div class="na-nalogi"><p>\(x^2(x + 2) - 9(x + 2) = 0\)</p><p>\((x + 2)(x^2 - 9) = 0\)</p><p>\((x + 2)(x - 3)(x + 3) = 0\)</p></div></li>
+              <li><p class="korak">Vsak faktor izenači z 0.</p><div class="na-nalogi"><p>\(x_1 = -2\), \(x_2 = 3\), \(x_3 = -3\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\(x^4 - 16 = 0\).</p><div class="na-nalogi"><p>\((x^2 - 4)(x^2 + 4) = 0\): \(x = \pm 2\).</p></div></li>
-              <li><p class="korak">\(x^3 = 4x\).</p><div class="na-nalogi"><p>\(x(x^2 - 4) = 0\): \(0, \pm 2\).</p></div></li>
-              <li><p class="korak">\(2x^3 - 3x^2 - 3x + 2 = 0\).</p><div class="na-nalogi"><p>Horner z \(a = 2\): \(x = 2, \frac{1}{2}, -1\).</p></div></li>
+              <li><p class="korak">Rešite enačbo \(x^3 = 4x\).</p><div class="na-nalogi"><p>\(x^3 - 4x = 0\)</p><p>\(x(x^2 - 4) = 0\)</p><p>\(x(x - 2)(x + 2) = 0\)</p><p>\(x_1 = 0\), \(x_{2,3} = \pm 2\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(x^4 - 16 = 0\).</p><div class="na-nalogi"><p>\((x^2 - 4)(x^2 + 4) = 0\)</p><p>\((x - 2)(x + 2)(x^2 + 4) = 0\)</p><p>\(x = \pm 2\) (\(x^2 + 4 \gt 0\))</p></div></li>
+              <li><p class="korak">Rešite enačbo \(2x^3 - 3x^2 - 3x + 2 = 0\).</p><div class="na-nalogi"><p>Horner, \(a = 2\): \(2, 1, -1, 0\)</p><p>\((x - 2)(2x^2 + x - 1) = 0\)</p><p>\((x - 2)(2x - 1)(x + 1) = 0\)</p><p>\(x_1 = 2\), \(x_2 = \frac12\), \(x_3 = -1\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -520,20 +587,20 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-9">
-              <h4>Naloga 9: Reši polinomsko neenačbo</h4>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Reši polinomsko neenačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neenačba s polinomom stopnje 3 ali več.</p><ul class="kljucne"><li>„rešite neenačbo“</li><li>„kje je polinom pozitiven“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(x^3 - 2x^2 - 5x + 6 &gt; 0\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Razcepi polinom in poišči ničle.</p><div class="na-nalogi"><p>\((x - 1)(x + 2)(x - 3)\): ničle \(-2, 1, 3\).</p></div></li>
-              <li><p class="korak">Skrajno desno je predznak enak predznaku \(a_n\); proti levi ga v ničlah lihe stopnje menjaj.</p><div class="na-nalogi"><p>\((3, \infty)\): \(+\); \((1, 3)\): \(-\); \((-2, 1)\): \(+\); \((-\infty, -2)\): \(-\).</p></div></li>
-              <li><p class="korak">Izberi intervale z ustreznim predznakom (ničle vključi pri \(\le, \ge\)).</p><div class="na-nalogi"><p>\(x \in (-2, 1) \cup (3, \infty)\).</p></div></li>
+              <li><p class="korak">Razcepi polinom in poišči ničle.</p><div class="na-nalogi"><p>\(x^3 - 2x^2 - 5x + 6 = (x - 1)(x + 2)(x - 3)\)</p><p>ničle \(-2, 1, 3\) (vse enojne)</p></div></li>
+              <li><p class="korak">Skrajno desno je predznak enak predznaku \(a_n\); proti levi ga v ničlah lihe stopnje menjaj.</p><div class="na-nalogi"><p>\((3, \infty)\): \(+\)</p><p>\((1, 3)\): \(-\)</p><p>\((-2, 1)\): \(+\)</p><p>\((-\infty, -2)\): \(-\)</p></div></li>
+              <li><p class="korak">Izberi intervale z ustreznim predznakom (ničle vključi pri \(\le, \ge\)).</p><div class="na-nalogi"><p>\(x \in (-2, 1) \cup (3, \infty)\)</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">\((x + 1)^2(x - 2) \le 0\).</p><div class="na-nalogi"><p>\(x \in (-\infty, 2]\) (\(-1\) je dotik, a vključen zaradi \(\le\)).</p></div></li>
-              <li><p class="korak">\(x^3 - 4x &lt; 0\).</p><div class="na-nalogi"><p>\(x(x - 2)(x + 2) &lt; 0\): \((-\infty, -2) \cup (0, 2)\).</p></div></li>
-              <li><p class="korak">\(x^4 - 5x^2 + 4 \le 0\).</p><div class="na-nalogi"><p>\([-2, -1] \cup [1, 2]\).</p></div></li>
+              <li><p class="korak">Rešite neenačbo \(x^3 - 4x \lt 0\).</p><div class="na-nalogi"><p>\(x(x - 2)(x + 2) \lt 0\)</p><p>ničle \(-2, 0, 2\)</p><p>predznaki od desne: \(+, -, +, -\)</p><p>\(x \in (-\infty, -2) \cup (0, 2)\)</p></div></li>
+              <li><p class="korak">Rešite neenačbo \((x + 1)^2(x - 2) \le 0\).</p><div class="na-nalogi"><p>ničli \(-1\) (dvojna), \(2\) (enojna)</p><p>\((2, \infty)\): \(+\); \((-1, 2)\): \(-\); \((-\infty, -1)\): \(-\)</p><p>\(x \in (-\infty, 2]\)</p></div></li>
+              <li><p class="korak">Rešite neenačbo \(x^4 - 5x^2 + 4 \le 0\).</p><div class="na-nalogi"><p>\((x - 1)(x + 1)(x - 2)(x + 2) \le 0\)</p><p>ničle \(-2, -1, 1, 2\)</p><p>predznaki od desne: \(+, -, +, -, +\)</p><p>\(x \in [-2, -1] \cup [1, 2]\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -579,21 +646,33 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-10">
-              <h4>Naloga 10: Ničla z bisekcijo <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-15">
+              <h4>Naloga 15: Ničla z bisekcijo <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „z bisekcijo“, „na … decimalk natančno“, ničle ni mogoče izračunati algebraično.</p><ul class="kljucne"><li>„bisekcija“</li><li>„na eno decimalko“</li><li>„približek ničle“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Z bisekcijo poiščite ničlo polinoma \(p(x) = x^3 - 3x + 1\) na intervalu \([0, 1]\) na eno decimalko natančno.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Preveri različna predznaka v krajiščih.</p><div class="na-nalogi"><p>\(p(0) = 1 &gt; 0\), \(p(1) = -1 &lt; 0\).</p></div></li>
-              <li><p class="korak">Izračunaj \(p\) v razpolovišču in obdrži polovico s spremembo predznaka.</p><div class="na-nalogi"><p>\(p(0{,}5) = -0{,}375\): \([0;\ 0{,}5]\). \(p(0{,}25) \approx 0{,}266\): \([0{,}25;\ 0{,}5]\).</p></div></li>
-              <li><p class="korak">Ponavljaj, dokler interval ni krajši od zahtevane natančnosti.</p><div class="na-nalogi"><p>\(p(0{,}375) \approx -0{,}072\): \([0{,}25;\ 0{,}375]\). \(p(0{,}3125) \approx 0{,}093\): \([0{,}3125;\ 0{,}375]\), dolžina \(0{,}0625 &lt; 0{,}1\).</p></div></li>
-              <li><p class="korak">Zapiši približek.</p><div class="na-nalogi"><p>Ničla \(x \approx 0{,}3\) (natančneje \(0{,}347\)).</p></div></li>
+              <li><p class="korak">Preveri različna predznaka v krajiščih.</p><div class="na-nalogi"><p>\(p(0) = 1 \gt 0\)</p><p>\(p(1) = 1 - 3 + 1 = -1 \lt 0\)</p></div></li>
+              <li><p class="korak">Izračunaj \(p\) v razpolovišču in obdrži polovico s spremembo predznaka.</p><div class="na-nalogi"><p>\(p(0{,}5) = -0{,}375 \lt 0\): \([0;\ 0{,}5]\)</p><p>\(p(0{,}25) \approx 0{,}266 \gt 0\): \([0{,}25;\ 0{,}5]\)</p></div></li>
+              <li><p class="korak">Ponavljaj, dokler interval ni krajši od zahtevane natančnosti.</p><div class="na-nalogi"><p>\(p(0{,}375) \approx -0{,}072 \lt 0\): \([0{,}25;\ 0{,}375]\)</p><p>\(p(0{,}3125) \approx 0{,}093 \gt 0\): \([0{,}3125;\ 0{,}375]\)</p><p>dolžina \(0{,}0625 \lt 0{,}1\)</p></div></li>
+              <li><p class="korak">Zapiši približek.</p><div class="na-nalogi"><p>\(x \approx 0{,}3\) (natančneje \(0{,}347\))</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko korakov potrebujemo na \([0, 1]\) za natančnost \(0{,}001\)?</p><div class="na-nalogi"><p>\(2^{-n} &lt; 0{,}001\): \(n = 10\).</p></div></li>
-              <li><p class="korak">Dva koraka bisekcije za \(x^3 + x - 1\) na \([0, 1]\).</p><div class="na-nalogi"><p>\(p(0{,}5) &lt; 0\): \([0{,}5;\ 1]\); \(p(0{,}75) \approx 0{,}17 &gt; 0\): \([0{,}5;\ 0{,}75]\).</p></div></li>
-              <li><p class="korak">Poiščite začetni interval dolžine 1 za ničlo \(x^3 - 2x - 5\).</p><div class="na-nalogi"><p>\(p(2) = -1\), \(p(3) = 16\): \([2, 3]\).</p></div></li>
+              <li><p class="korak">Z bisekcijo poiščite ničlo polinoma \(p(x) = x^3 + x - 1\) na intervalu \([0, 1]\) na eno decimalko natančno.</p><div class="na-nalogi"><p>\(p(0) = -1 \lt 0\), \(p(1) = 1 \gt 0\)</p><p>\(p(0{,}5) = -0{,}375\): \([0{,}5;\ 1]\)</p><p>\(p(0{,}75) \approx 0{,}172\): \([0{,}5;\ 0{,}75]\)</p><p>\(p(0{,}625) \approx -0{,}131\): \([0{,}625;\ 0{,}75]\)</p><p>\(p(0{,}6875) \approx 0{,}012\): \([0{,}625;\ 0{,}6875]\)</p><p>\(x \approx 0{,}7\) (natančneje \(0{,}682\))</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-16">
+              <h4>Naloga 16: Število korakov bisekcije <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo, koliko korakov bisekcije zagotovi dano natančnost.</p><ul class="kljucne"><li>„koliko korakov“</li><li>„na natančnost“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko korakov bisekcije potrebujemo na intervalu \([0, 1]\) za natančnost \(0{,}001\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Po \(n\) korakih je dolžina intervala \(\frac{b - a}{2^n}\).</p><div class="na-nalogi"><p>\(\frac{1}{2^n} \lt 0{,}001\)</p></div></li>
+              <li><p class="korak">Reši neenačbo (z logaritmom ali s poskušanjem).</p><div class="na-nalogi"><p>\(2^n \gt 1000\)</p><p>\(2^9 = 512\), \(2^{10} = 1024\)</p><p>\(n = 10\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koliko korakov bisekcije potrebujemo na intervalu \([2, 3]\) za natančnost \(0{,}01\)?</p><div class="na-nalogi"><p>\(\frac{1}{2^n} \lt 0{,}01\)</p><p>\(2^n \gt 100\)</p><p>\(2^6 = 64\), \(2^7 = 128\): \(n = 7\)</p></div></li>
+              <li><p class="korak">Koliko korakov bisekcije potrebujemo na intervalu \([0, 4]\) za natančnost \(0{,}1\)?</p><div class="na-nalogi"><p>\(\frac{4}{2^n} \lt 0{,}1\)</p><p>\(2^n \gt 40\)</p><p>\(2^5 = 32\), \(2^6 = 64\): \(n = 6\)</p></div></li>
               </ol>
             </div>
           </div>
@@ -634,21 +713,35 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-11">
-              <h4>Naloga 11: Modeliranje s polinomom <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-17">
+              <h4>Naloga 17: Modeliranje s polinomom <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo, kjer količina nastane kot produkt več izrazov z isto spremenljivko (prostornina, dobiček).</p><ul class="kljucne"><li>„prostornina škatle“</li><li>„za katere \(x\) je“</li><li>„največja prostornina“</li></ul></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kvader ima kvadratno osnovno ploskev z robom \(x\) in višino \(10 - x\) (v cm). Za katere \(x\) je njegova prostornina \(128\,\mathrm{cm^3}\)?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Zapiši model in smiselno območje.</p><div class="na-nalogi"><p>\(V(x) = x^2(10 - x)\), \(0 &lt; x &lt; 10\).</p></div></li>
-              <li><p class="korak">Zapiši enačbo in jo uredi.</p><div class="na-nalogi"><p>\(x^3 - 10x^2 + 128 = 0\).</p></div></li>
-              <li><p class="korak">Reši (Horner, kandidati delitelji 128).</p><div class="na-nalogi"><p>\(x = 8\): \(512 - 640 + 128 = 0\). Količnik \(x^2 - 2x - 16\): \(x = 1 \pm \sqrt{17}\).</p></div></li>
-              <li><p class="korak">Izberi smiselne rešitve.</p><div class="na-nalogi"><p>\(x = 8\) cm ali \(x = 1 + \sqrt{17} \approx 5{,}12\) cm (\(1 - \sqrt{17} &lt; 0\) ne ustreza).</p></div></li>
+              <li><p class="korak">Zapiši model in smiselno območje.</p><div class="na-nalogi"><p>\(V(x) = x^2(10 - x)\), \(0 \lt x \lt 10\)</p></div></li>
+              <li><p class="korak">Zapiši enačbo in jo uredi.</p><div class="na-nalogi"><p>\(x^2(10 - x) = 128\)</p><p>\(10x^2 - x^3 - 128 = 0\) <span class="nn-op">/ \(\cdot (-1)\)</span></p><p>\(x^3 - 10x^2 + 128 = 0\)</p></div></li>
+              <li><p class="korak">Reši (Horner, kandidati so delitelji 128).</p><div class="na-nalogi"><p>\(a = 8\): \(1, -10, 0, 128 \to 1, -2, -16, 0\)</p><p>\(x^2 - 2x - 16 = 0\): \(x = 1 \pm \sqrt{17}\)</p></div></li>
+              <li><p class="korak">Izberi smiselne rešitve.</p><div class="na-nalogi"><p>\(x = 8\) cm ali \(x = 1 + \sqrt{17} \approx 5{,}12\) cm</p><p>\(1 - \sqrt{17} \lt 0\) ne ustreza</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Iz kartona \(20 \times 30\) cm izrežemo v vogalih kvadrate s stranico \(x\) in zložimo škatlo. Prostornina?</p><div class="na-nalogi"><p>\(V(x) = x(20 - 2x)(30 - 2x)\), \(0 &lt; x &lt; 10\); največ \(\approx 1056\,\mathrm{cm^3}\) pri \(x \approx 3{,}92\) (slika zgoraj).</p></div></li>
-              <li><p class="korak">Dobiček \(P(x) = -x^3 + 12x^2 - 20x\). Kdaj je pozitiven (\(x &gt; 0\))?</p><div class="na-nalogi"><p>\(-x(x - 2)(x - 10) &gt; 0\): \(x \in (2, 10)\).</p></div></li>
-              <li><p class="korak">Tabela \((0, 0), (1, 1), (2, 8), (3, 27)\). Kateri model?</p><div class="na-nalogi"><p>\(y = x^3\).</p></div></li>
+              <li><p class="korak">Kvader ima kvadratno osnovno ploskev z robom \(x\) in višino \(6 - x\) (v cm). Za katere \(x\) je njegova prostornina \(32\,\mathrm{cm^3}\)?</p><div class="na-nalogi"><p>\(x^2(6 - x) = 32\), \(0 \lt x \lt 6\)</p><p>\(x^3 - 6x^2 + 32 = 0\)</p><p>\(a = 4\): \(1, -6, 0, 32 \to 1, -2, -8, 0\)</p><p>\(x^2 - 2x - 8 = (x - 4)(x + 2)\)</p><p>\(x = 4\) cm (\(x = -2\) ne ustreza)</p></div></li>
+              <li><p class="korak">Iz kartona \(12 \times 12\) cm v vogalih izrežemo kvadrate s stranico \(x\) in zložimo škatlo brez pokrova. Za kateri \(x\) je prostornina \(128\,\mathrm{cm^3}\)?</p><div class="na-nalogi"><p>\(V(x) = x(12 - 2x)^2\), \(0 \lt x \lt 6\)</p><p>\(4x^3 - 48x^2 + 144x - 128 = 0\) <span class="nn-op">/ \(: 4\)</span></p><p>\(x^3 - 12x^2 + 36x - 32 = 0\)</p><p>\(a = 2\): \(1, -10, 16, 0\); \(x^2 - 10x + 16 = (x - 2)(x - 8)\)</p><p>\(x = 2\) cm (\(x = 8\) ne ustreza)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-18">
+              <h4>Naloga 18: Kdaj je polinomski model pozitiven <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilna naloga s polinomskim modelom; sprašujejo, kdaj je količina (dobiček, temperatura) pozitivna.</p><ul class="kljucne"><li>„kdaj je dobiček pozitiven“</li><li>„za katere \(x\) je“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dobiček podjetja je \(P(x) = -x^3 + 12x^2 - 20x\) (\(x\) v tisočih kosov). Pri kateri proizvodnji je dobiček pozitiven?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši neenačbo in smiselno območje.</p><div class="na-nalogi"><p>\(-x^3 + 12x^2 - 20x \gt 0\), \(x \gt 0\)</p></div></li>
+              <li><p class="korak">Razcepi.</p><div class="na-nalogi"><p>\(-x(x^2 - 12x + 20) \gt 0\)</p><p>\(-x(x - 2)(x - 10) \gt 0\)</p></div></li>
+              <li><p class="korak">Določi predznake in izberi smiselne intervale.</p><div class="na-nalogi"><p>ničle \(0, 2, 10\); \(a_n \lt 0\): od desne \(-, +, -, +\)</p><p>\(x \in (2, 10)\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Dobiček podjetja je \(P(x) = -x^3 + 9x^2 - 8x\). Pri kateri proizvodnji je pozitiven?</p><div class="na-nalogi"><p>\(-x^3 + 9x^2 - 8x \gt 0\), \(x \gt 0\)</p><p>\(-x(x - 1)(x - 8) \gt 0\)</p><p>ničle \(0, 1, 8\); od desne \(-, +, -, +\)</p><p>\(x \in (1, 8)\)</p></div></li>
+              <li><p class="korak">Temperatura v poskusu je \(T(t) = t^3 - 9t^2 + 18t\) (\(0 \lt t \lt 7\), \(t\) v urah). Kdaj je pozitivna?</p><div class="na-nalogi"><p>\(t^3 - 9t^2 + 18t \gt 0\)</p><p>\(t(t - 3)(t - 6) \gt 0\)</p><p>ničle \(0, 3, 6\); od desne \(+, -, +, -\)</p><p>\(t \in (0, 3) \cup (6, 7)\)</p></div></li>
               </ol>
             </div>
           </div>

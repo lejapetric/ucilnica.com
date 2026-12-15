@@ -308,5 +308,15 @@ risbe.logaritemska_grafi = () => {
   return c.svg("Grafa log₂x (narašča) in log½x (pada) gresta skozi (1, 0), asimptota x = 0");
 };
 
+risbe.polinomska_nicle = () => {
+  const c = platno("pr-pn", { x0: -2.8, x1: 5.2, y0: -2.8, y1: 1.6, u: 24 });
+  c.krivulja(-2.15, 2.55, (x) => [x, (x + 1) ** 2 * (x - 2) / 2], "s-k1");
+  c.tocka([-1, 0]); c.tocka([2, 0]); c.tocka([0, -1], "s-tocka-2");
+  c.napis([-1, 0], "dvojna: dotik", "s-txt-k1", 0, -10, "middle");
+  c.napis([2, 0], "enojna: seka", "s-txt-k1", 10, 16, "start");
+  c.napis([0, -1], "p(0)", "s-txt-k2", -7, 5, "end");
+  return c.svg("Graf (x + 1)²(x − 2)/2: v dvojni ničli se dotakne osi, v enojni jo seka");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
