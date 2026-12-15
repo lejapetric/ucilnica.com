@@ -119,7 +119,8 @@
               <li><p class="korak">Preberi tabelo z besedami.</p><div class="na-nalogi"><p>Npr. \(F_2 = 22\): 22 strojev je imelo največ 2 okvari; \(H_2 = 0{,}846\): 84,6 % strojev je imelo največ 2 okvari.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Izobrazba 40 oseb: 5 manj kot srednja, 12 srednja, 16 univerzitetna, 5 magisterij, 2 doktorat. Relativne frekvence?</p><div class="na-nalogi"><p>\(p = 5/40, 12/40, 16/40, 5/40, 2/40 = 0{,}125;\ 0{,}3;\ 0{,}4;\ 0{,}125;\ 0{,}05\). Ker je spremenljivka ordinalna, ima smisel tudi \(F\): \(5, 17, 33, 38, 40\).</p></div></li>
+              <li><p class="korak">Število otrok v 20 družinah: 1, 2, 0, 2, 3, 1, 2, 2, 1, 0, 4, 2, 1, 3, 2, 1, 0, 2, 1, 2. Sestavi frekvenčno tabelo.</p><div class="na-nalogi"><p>vrednosti: 0, 1, 2, 3, 4 <span class="nn-op">/ po velikosti</span></p><p>\(f\): 3, 6, 8, 2, 1; vsota 20 ✓ <span class="nn-op">/ preštej</span></p><p>\(p\): 0,15; 0,30; 0,40; 0,10; 0,05 <span class="nn-op">/ \(f_i / n\)</span></p><p>\(F\): 3, 9, 17, 19, 20 <span class="nn-op">/ sproti seštevaj</span></p><p>\(H\): 0,15; 0,45; 0,85; 0,95; 1 <span class="nn-op">/ \(F_k / n\)</span></p></div></li>
+              <li><p class="korak">Ocene 12 dijakov: 3, 4, 5, 2, 3, 4, 4, 3, 5, 3, 2, 4. Sestavi frekvenčno tabelo.</p><div class="na-nalogi"><p>vrednosti: 2, 3, 4, 5 <span class="nn-op">/ po velikosti</span></p><p>\(f\): 2, 4, 4, 2; vsota 12 ✓ <span class="nn-op">/ preštej</span></p><p>\(p\): 0,167; 0,333; 0,333; 0,167 <span class="nn-op">/ \(f_i / n\)</span></p><p>\(F\): 2, 6, 10, 12 <span class="nn-op">/ sproti seštevaj</span></p><p>\(H\): 0,167; 0,5; 0,833; 1 <span class="nn-op">/ \(F_k / n\)</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -163,7 +164,8 @@
               <li><p class="korak">Preveri, da je \(\sum f_i = n\) in \(\sum p_i = 1\).</p><div class="na-nalogi"><p>\(11 + 4 + 3 + 3 + 1 + 3 = 25\). ✓</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">750 podatkov na intervalu \([15, 28]\). Optimalno število razredov in širina? <span class="primer-vir">(zbirka 1.4)</span></p><div class="na-nalogi"><p>\(K = 1 + 3{,}3 \log 750 = 1 + 3{,}3 \cdot 2{,}875 = 10{,}49 \Rightarrow K = 11\); \(\Delta x = \dfrac{28 - 15}{11} = 1{,}18\).</p></div></li>
+              <li><p class="korak">750 podatkov leži na intervalu \([15, 28]\). Optimalno število razredov in širina razreda?</p><div class="na-nalogi"><p>\(K = 1 + 3{,}3 \log 750 = 1 + 3{,}3 \cdot 2{,}875 = 10{,}49\) <span class="nn-op">/ Sturges</span></p><p>\(K = 11\) <span class="nn-op">/ zaokroži navzgor</span></p><p>\(\Delta x = \frac{28 - 15}{11} = 1{,}18\) <span class="nn-op">/ \(\frac{x_{\max} - x_{\min}}{K}\)</span></p></div></li>
+              <li><p class="korak">40 meritev leži na intervalu \([2{,}3;\ 9{,}8]\). Optimalno število razredov in širina razreda?</p><div class="na-nalogi"><p>\(K = 1 + 3{,}3 \log 40 = 1 + 3{,}3 \cdot 1{,}602 = 6{,}29\) <span class="nn-op">/ Sturges</span></p><p>\(K = 7\) <span class="nn-op">/ zaokroži navzgor</span></p><p>\(\Delta x = \frac{9{,}8 - 2{,}3}{7} = 1{,}07\) <span class="nn-op">/ \(\frac{x_{\max} - x_{\min}}{K}\)</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -289,6 +291,10 @@
               <li><p class="korak">Nariši (kotomer) in označi izseke z vrednostmi ali legendo.</p><div class="na-nalogi"><p>Glej sliko zgoraj.</p></div></li>
               </ol>
               <div class="pazi"><strong>Pazi:</strong> pri histogramu stolpci <strong>stojijo drug ob drugem</strong>, pri stolpčnem diagramu so razmaknjeni. Na os \(x\) histograma zapiši meje razredov, na os poligona pa sredine razredov.</div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Krvne skupine 50 oseb: A 20, B 5, AB 5, 0 20. Izračunaj kote za strukturni krog.</p><div class="na-nalogi"><p>opisna spremenljivka: krog <span class="nn-op">/ izbira prikaza</span></p><p>\(p\): 0,4; 0,1; 0,1; 0,4 <span class="nn-op">/ \(f_i / n\)</span></p><p>koti: \(144^\circ\), \(36^\circ\), \(36^\circ\), \(144^\circ\) <span class="nn-op">/ \(p_i \cdot 360^\circ\)</span></p><p>vsota \(360^\circ\) ✓</p></div></li>
+              <li><p class="korak">Prevoz 60 dijakov: avtobus 24, avto 18, kolo 12, peš 6. Izračunaj kote za strukturni krog.</p><div class="na-nalogi"><p>opisna spremenljivka: krog <span class="nn-op">/ izbira prikaza</span></p><p>\(p\): 0,4; 0,3; 0,2; 0,1 <span class="nn-op">/ \(f_i / n\)</span></p><p>koti: \(144^\circ\), \(108^\circ\), \(72^\circ\), \(36^\circ\) <span class="nn-op">/ \(p_i \cdot 360^\circ\)</span></p><p>vsota \(360^\circ\) ✓</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -341,12 +347,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Točke 15 maturantov: 25, 20, 32, 24, 34, 28, 16, 19, 21, 23, 24, 25, 27, 29, 25.</p><p class="izjave-seznam">(a) Koliko maturantov je doseglo 23 točk ali manj?<br>(b) Kolikšen je delež maturantov z več kot 23 točkami?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Podatke uredi v ranžirno vrsto.</p><div class="na-nalogi"><p>16, 19, 20, 21, 23, 24, 24, 25, 25, 25, 27, 28, 29, 32, 34.</p></div></li>
-              <li><p class="korak">Določi rang vrednosti (mesto; pri ponovitvah zadnje mesto za „\(\le\)“ ali povprečje mest).</p><div class="na-nalogi"><p>23 je na 5. mestu: \(R_{23} = 5\). (a) <strong>5 maturantov</strong> je doseglo 23 točk ali manj.</p></div></li>
-              <li><p class="korak">Izberi pravo formulo za delež: \(\le x\): \(R_x/n\); \(&lt; x\): \((R_x - 0{,}5)/n\); \(&gt; x\): \(1 - R_x/n\).</p><div class="na-nalogi"><p>(b) \(1 - P_{23} = 1 - \dfrac{5}{15} = 0{,}667\): <strong>66,7 %</strong> maturantov je doseglo več kot 23 točk.</p></div></li>
+              <li><p class="korak">Podatke uredi v ranžirno vrsto.</p><div class="na-nalogi"><p>16, 19, 20, 21, 23, 24, 24, 25, 25, 25, 27, 28, 29, 32, 34 <span class="nn-op">/ po velikosti</span></p></div></li>
+              <li><p class="korak">Določi rang vrednosti (pri ponovitvah za „\(\le\)“ zadnje mesto).</p><div class="na-nalogi"><p>\(R_{23} = 5\) <span class="nn-op">/ 23 je 5. podatek</span></p><p>(a) 5 maturantov je doseglo 23 točk ali manj</p></div></li>
+              <li><p class="korak">Izberi formulo: \(\le x\): \(\frac{R_x}{n}\); \(\lt x\): \(\frac{R_x - 0{,}5}{n}\); \(\gt x\): \(1 - \frac{R_x}{n}\).</p><div class="na-nalogi"><p>(b) \(1 - \frac{5}{15} = 0{,}667\) <span class="nn-op">/ „več kot“</span></p><p>66,7 % maturantov je doseglo več kot 23 točk</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Poraba za telefon 15 dijakov (ranžirna vrsta 0, 5, 5, 8, 10, 10, 12, 15, 15, 18, 20, 22, 23, 28, 34). Delež, ki je porabil kvečjemu 12 €? Delež, ki je porabil več kot 20 €?</p><div class="na-nalogi"><p>\(R_{12} = 7\): \(P_{12} = 7/15 = 46{,}7\,\%\). \(R_{20} = 11\): \(1 - 11/15 = 26{,}7\,\%\).</p></div></li>
+              <li><p class="korak">Poraba za telefon 15 dijakov: 0, 5, 5, 8, 10, 10, 12, 15, 15, 18, 20, 22, 23, 28, 34. Delež, ki je porabil kvečjemu 12 €, in delež, ki je porabil več kot 20 €?</p><div class="na-nalogi"><p>\(R_{12} = 7\) <span class="nn-op">/ 7. podatek</span></p><p>\(\frac{7}{15} = 46{,}7\,\%\) <span class="nn-op">/ „kvečjemu“: \(\frac{R_x}{n}\)</span></p><p>\(R_{20} = 11\) <span class="nn-op">/ 11. podatek</span></p><p>\(1 - \frac{11}{15} = 26{,}7\,\%\) <span class="nn-op">/ „več kot“: \(1 - \frac{R_x}{n}\)</span></p></div></li>
+              <li><p class="korak">Višine 10 dijakov (cm): 160, 165, 168, 170, 172, 172, 175, 178, 180, 185. Delež visokih kvečjemu 172 cm in delež višjih od 178 cm?</p><div class="na-nalogi"><p>\(R_{172} = 6\) <span class="nn-op">/ zadnje mesto pri ponovitvi</span></p><p>\(\frac{6}{10} = 60\,\%\) <span class="nn-op">/ „kvečjemu“: \(\frac{R_x}{n}\)</span></p><p>\(R_{178} = 8\) <span class="nn-op">/ 8. podatek</span></p><p>\(1 - \frac{8}{10} = 20\,\%\) <span class="nn-op">/ „več kot“: \(1 - \frac{R_x}{n}\)</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-5">
@@ -355,12 +362,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za točke istih 15 maturantov izračunajte kvantil \(x_{0,4}\) in tretji kvartil ter obrazložite njun pomen.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Besedilo prevedi v \(x_p\) in izračunaj \(np\).</p><div class="na-nalogi"><p>\(x_{0,4}\): \(np = 15 \cdot 0{,}4 = 6\). \(q_3 = x_{0,75}\): \(np = 15 \cdot 0{,}75 = 11{,}25\).</p></div></li>
-              <li><p class="korak">Če je \(np\) celo število \(k\), vzemi povprečje \(k\)-tega in \((k+1)\)-ega podatka. Če ni celo, zaokroži navzgor na \(k = \lceil np \rceil\) in vzemi \(k\)-ti podatek.</p><div class="na-nalogi"><p>\(x_{0,4} = \tfrac12(x_{(6)} + x_{(7)}) = \tfrac12(24 + 24) = 24\). \(q_3\): \(k = \lceil 11{,}25 \rceil = 12\), \(q_3 = x_{(12)} = 28\).</p></div></li>
-              <li><p class="korak">Pomen zapiši z besedami.</p><div class="na-nalogi"><p>40 % maturantov je doseglo največ 24 točk, 60 % več. 75 % maturantov je doseglo največ 28 točk, četrtina več kot 28.</p></div></li>
+              <li><p class="korak">Besedilo prevedi v \(x_p\) in izračunaj \(np\).</p><div class="na-nalogi"><p>\(x_{0,4}\): \(np = 15 \cdot 0{,}4 = 6\) <span class="nn-op">/ celo</span></p><p>\(q_3 = x_{0,75}\): \(np = 15 \cdot 0{,}75 = 11{,}25\) <span class="nn-op">/ ni celo</span></p></div></li>
+              <li><p class="korak">Celo \(np = k\): povprečje \(k\)-tega in \((k+1)\)-ega. Necelo: \(k = \lceil np \rceil\).</p><div class="na-nalogi"><p>\(x_{0,4} = \frac{x_{(6)} + x_{(7)}}{2} = \frac{24 + 24}{2} = 24\) <span class="nn-op">/ povprečje</span></p><p>\(q_3 = x_{(12)} = 28\) <span class="nn-op">/ \(\lceil 11{,}25 \rceil = 12\)</span></p></div></li>
+              <li><p class="korak">Pomen zapiši z besedami.</p><div class="na-nalogi"><p>40 % je doseglo največ 24 točk; 75 % največ 28 točk</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Poraba za telefon (15 dijakov). Največ koliko je porabilo 25 % najbolj varčnih? Najmanj koliko 20 % najbolj klepetavih?</p><div class="na-nalogi"><p>\(x_{0,25}\): \(np = 3{,}75 \Rightarrow k = 4\), \(x_{(4)} = 8\) €. \(x_{0,8}\): \(np = 12\) (celo) \(\Rightarrow \tfrac12(x_{(12)} + x_{(13)}) = \tfrac12(22 + 23) = 22{,}5\) €.</p></div></li>
+              <li><p class="korak">Poraba za telefon 15 dijakov: 0, 5, 5, 8, 10, 10, 12, 15, 15, 18, 20, 22, 23, 28, 34. Največ koliko je porabilo 25 % najbolj varčnih? Najmanj koliko 20 % najbolj klepetavih?</p><div class="na-nalogi"><p>\(x_{0,25}\): \(np = 3{,}75\) <span class="nn-op">/ ni celo</span></p><p>\(x_{(4)} = 8\) € <span class="nn-op">/ \(k = 4\)</span></p><p>\(x_{0,8}\): \(np = 12\) <span class="nn-op">/ celo</span></p><p>\(\frac{x_{(12)} + x_{(13)}}{2} = \frac{22 + 23}{2} = 22{,}5\) € <span class="nn-op">/ povprečje</span></p></div></li>
+              <li><p class="korak">Višine 10 dijakov: 160, 165, 168, 170, 172, 172, 175, 178, 180, 185. Izračunaj \(x_{0,3}\) in \(q_1\).</p><div class="na-nalogi"><p>\(x_{0,3}\): \(np = 3\) <span class="nn-op">/ celo</span></p><p>\(\frac{x_{(3)} + x_{(4)}}{2} = \frac{168 + 170}{2} = 169\) cm <span class="nn-op">/ povprečje</span></p><p>\(q_1\): \(np = 2{,}5\) <span class="nn-op">/ ni celo</span></p><p>\(x_{(3)} = 168\) cm <span class="nn-op">/ \(k = 3\)</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-6">
@@ -369,9 +377,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Točke 80 študentov: [0, 20): 10, [20, 40): 19, [40, 60): 25, [60, 80): 21, [80, 100]: 5.</p><p class="izjave-seznam">(a) Koliko odstotkov študentov je doseglo manj kot 35 točk?<br>(b) Koliko odstotkov je doseglo več kot 80 točk?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izračunaj kumulativne frekvence \(F_i\).</p><div class="na-nalogi"><p>\(F = 10, 29, 54, 75, 80\).</p></div></li>
-              <li><p class="korak">Poišči razred, v katerem leži \(x\), in vstavi v \(R_x = F_{k-1} + f_k \frac{x - r_{k-1}}{\Delta x}\).</p><div class="na-nalogi"><p>(a) 35 je v [20, 40): \(R_{35} = 10 + 19 \cdot \dfrac{35 - 20}{20} = 24{,}25\). (b) 80 je na meji, v razredu [80, 100]: \(R_{80} = 75 + 5 \cdot \dfrac{80 - 80}{20} = 75\).</p></div></li>
-              <li><p class="korak">Izberi formulo za delež glede na besedilo.</p><div class="na-nalogi"><p>(a) „manj kot“: \(P_{35} = \dfrac{24{,}25 - 0{,}5}{80} = 0{,}297 = 29{,}7\,\%\). (b) „več kot“: \(1 - \dfrac{75}{80} = 0{,}0625 = 6{,}3\,\%\).</p></div></li>
+              <li><p class="korak">Izračunaj kumulativne frekvence \(F_i\).</p><div class="na-nalogi"><p>\(F = 10, 29, 54, 75, 80\) <span class="nn-op">/ sproti seštevaj</span></p></div></li>
+              <li><p class="korak">Poišči razred z \(x\) in vstavi v \(R_x = F_{k-1} + f_k \frac{x - r_{k-1}}{\Delta x}\).</p><div class="na-nalogi"><p>(a) 35 v \([20, 40)\): \(R_{35} = 10 + 19 \cdot \frac{35 - 20}{20} = 24{,}25\) <span class="nn-op">/ \(F_{k-1} + f_k\frac{x - r_{k-1}}{\Delta x}\)</span></p><p>(b) 80 v \([80, 100]\): \(R_{80} = 75 + 5 \cdot 0 = 75\) <span class="nn-op">/ na meji</span></p></div></li>
+              <li><p class="korak">Izberi formulo za delež.</p><div class="na-nalogi"><p>(a) \(\frac{24{,}25 - 0{,}5}{80} = 29{,}7\,\%\) <span class="nn-op">/ „manj kot“</span></p><p>(b) \(1 - \frac{75}{80} = 6{,}3\,\%\) <span class="nn-op">/ „več kot“</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Plače 50 delavcev: \([500, 700)\): 8, \([700, 900)\): 15, \([900, 1100)\): 17, \([1100, 1300]\): 10. Delež s plačo manj kot 800 € in delež s plačo več kot 1000 €?</p><div class="na-nalogi"><p>\(F = 8, 23, 40, 50\) <span class="nn-op">/ sproti seštevaj</span></p><p>\(R_{800} = 8 + 15 \cdot \frac{100}{200} = 15{,}5\) <span class="nn-op">/ razred \([700, 900)\)</span></p><p>\(\frac{15{,}5 - 0{,}5}{50} = 30\,\%\) <span class="nn-op">/ „manj kot“</span></p><p>\(R_{1000} = 23 + 17 \cdot \frac{100}{200} = 31{,}5\) <span class="nn-op">/ razred \([900, 1100)\)</span></p><p>\(1 - \frac{31{,}5}{50} = 37\,\%\) <span class="nn-op">/ „več kot“</span></p></div></li>
+              <li><p class="korak">Časi 40 tekačev (min): \([0, 10)\): 6, \([10, 20)\): 14, \([20, 30)\): 12, \([30, 40]\): 8. Delež s časom manj kot 15 min in delež s časom več kot 30 min?</p><div class="na-nalogi"><p>\(F = 6, 20, 32, 40\) <span class="nn-op">/ sproti seštevaj</span></p><p>\(R_{15} = 6 + 14 \cdot \frac{5}{10} = 13\) <span class="nn-op">/ razred \([10, 20)\)</span></p><p>\(\frac{13 - 0{,}5}{40} = 31{,}3\,\%\) <span class="nn-op">/ „manj kot“</span></p><p>\(R_{30} = 32 + 8 \cdot 0 = 32\) <span class="nn-op">/ na meji</span></p><p>\(1 - \frac{32}{40} = 20\,\%\) <span class="nn-op">/ „več kot“</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-7">
@@ -380,10 +392,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za istih 80 študentov: (c) Največ koliko točk je doseglo 30 % najslabših? (d) Najmanj koliko točk je doseglo 20 % najboljših?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Prevedi v \(x_p\) in izračunaj \(np\).</p><div class="na-nalogi"><p>(c) \(x_{0,3}\): \(np = 0{,}3 \cdot 80 = 24\). (d) \(x_{0,8}\): \(np = 0{,}8 \cdot 80 = 64\).</p></div></li>
-              <li><p class="korak">Kvantilni razred je prvi razred, katerega \(F_k \ge np\) (velja \(F_{k-1} &lt; np \le F_k\)).</p><div class="na-nalogi"><p>(c) \(10 &lt; 24 \le 29\): 2. razred [20, 40). (d) \(54 &lt; 64 \le 75\): 4. razred [60, 80).</p></div></li>
-              <li><p class="korak">Vstavi v \(x_p = r_{k-1} + \frac{np - F_{k-1}}{f_k}\Delta x\).</p><div class="na-nalogi"><p>(c) \(x_{0,3} = 20 + \dfrac{24 - 10}{19} \cdot 20 = 34{,}74 \approx 35\) točk. (d) \(x_{0,8} = 60 + \dfrac{64 - 54}{21} \cdot 20 = 69{,}52 \approx 70\) točk.</p></div></li>
-              <li><p class="korak">Odgovori z besedami.</p><div class="na-nalogi"><p>30 % najslabših je doseglo največ približno 35 točk; 20 % najboljših je doseglo najmanj približno 70 točk.</p></div></li>
+              <li><p class="korak">Prevedi v \(x_p\) in izračunaj \(np\).</p><div class="na-nalogi"><p>(c) \(x_{0,3}\): \(np = 0{,}3 \cdot 80 = 24\) <span class="nn-op">/ 30 % najslabših</span></p><p>(d) \(x_{0,8}\): \(np = 0{,}8 \cdot 80 = 64\) <span class="nn-op">/ 20 % najboljših</span></p></div></li>
+              <li><p class="korak">Kvantilni razred je prvi z \(F_k \ge np\).</p><div class="na-nalogi"><p>(c) \(10 \lt 24 \le 29\): \([20, 40)\) <span class="nn-op">/ \(F_{k-1} \lt np \le F_k\)</span></p><p>(d) \(54 \lt 64 \le 75\): \([60, 80)\) <span class="nn-op">/ \(F_{k-1} \lt np \le F_k\)</span></p></div></li>
+              <li><p class="korak">Vstavi v \(x_p = r_{k-1} + \frac{np - F_{k-1}}{f_k}\Delta x\).</p><div class="na-nalogi"><p>(c) \(x_{0,3} = 20 + \frac{24 - 10}{19} \cdot 20 = 34{,}7\) <span class="nn-op">/ formula</span></p><p>(d) \(x_{0,8} = 60 + \frac{64 - 54}{21} \cdot 20 = 69{,}5\) <span class="nn-op">/ formula</span></p></div></li>
+              <li><p class="korak">Odgovori z besedami.</p><div class="na-nalogi"><p>30 % najslabših ima največ 35 točk; 20 % najboljših najmanj 70</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Plače 50 delavcev: \([500, 700)\): 8, \([700, 900)\): 15, \([900, 1100)\): 17, \([1100, 1300]\): 10. Največ koliko zasluži 25 % najslabše plačanih? Najmanj koliko 10 % najbolje plačanih?</p><div class="na-nalogi"><p>\(x_{0,25}\): \(np = 12{,}5\); \(8 \lt 12{,}5 \le 23\) <span class="nn-op">/ razred \([700, 900)\)</span></p><p>\(x_{0,25} = 700 + \frac{12{,}5 - 8}{15} \cdot 200 = 760\) € <span class="nn-op">/ formula</span></p><p>\(x_{0,9}\): \(np = 45\); \(40 \lt 45 \le 50\) <span class="nn-op">/ razred \([1100, 1300]\)</span></p><p>\(x_{0,9} = 1100 + \frac{45 - 40}{10} \cdot 200 = 1200\) € <span class="nn-op">/ formula</span></p></div></li>
+              <li><p class="korak">Časi 40 tekačev: \([0, 10)\): 6, \([10, 20)\): 14, \([20, 30)\): 12, \([30, 40]\): 8. Izračunaj \(x_{0,5}\) in \(x_{0,75}\).</p><div class="na-nalogi"><p>\(x_{0,5}\): \(np = 20\); \(6 \lt 20 \le 20\) <span class="nn-op">/ razred \([10, 20)\)</span></p><p>\(x_{0,5} = 10 + \frac{20 - 6}{14} \cdot 10 = 20\) min <span class="nn-op">/ formula</span></p><p>\(x_{0,75}\): \(np = 30\); \(20 \lt 30 \le 32\) <span class="nn-op">/ razred \([20, 30)\)</span></p><p>\(x_{0,75} = 20 + \frac{30 - 20}{12} \cdot 10 = 28{,}3\) min <span class="nn-op">/ formula</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -412,14 +428,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Točke 15 maturantov (ranžirna vrsta 16, 19, 20, 21, 23, 24, 24, 25, 25, 25, 27, 28, 29, 32, 34). Izračunajte vse mere srednje vrednosti in jih komentirajte.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Modus: vrednost, ki se pojavi največkrat (lahko jih je več).</p><div class="na-nalogi"><p>25 se pojavi trikrat: \(M_o = 25\). Največ maturantov je doseglo 25 točk.</p></div></li>
-              <li><p class="korak">Mediana: ali je \(n\) lih ali sod? Poišči srednji podatek oz. povprečje srednjih dveh.</p><div class="na-nalogi"><p>\(n = 15 = 2 \cdot 7 + 1\): \(M_e = x_{(8)} = 25\). Polovica maturantov je dosegla manj kot 25 točk, polovica vsaj 25.</p></div></li>
-              <li><p class="korak">Povprečje: seštej in deli z \(n\).</p><div class="na-nalogi"><p>\(\bar x = \dfrac{372}{15} = 24{,}8\). V povprečju so maturanti dosegli 24,8 točke.</p></div></li>
-              <li><p class="korak">Komentar: primerjaj mere.</p><div class="na-nalogi"><p>Vse tri so blizu (24,8; 25; 25), porazdelitev je približno simetrična.</p></div></li>
+              <li><p class="korak">Modus: vrednost, ki se pojavi največkrat.</p><div class="na-nalogi"><p>25 se pojavi trikrat: \(M_o = 25\) <span class="nn-op">/ preštej</span></p></div></li>
+              <li><p class="korak">Mediana: \(n\) lih: srednji podatek; \(n\) sod: povprečje srednjih dveh.</p><div class="na-nalogi"><p>\(n = 15\): \(M_e = x_{(8)} = 25\) <span class="nn-op">/ \(\frac{n + 1}{2} = 8\)</span></p></div></li>
+              <li><p class="korak">Povprečje: seštej in deli z \(n\).</p><div class="na-nalogi"><p>\(\bar x = \frac{372}{15} = 24{,}8\) <span class="nn-op">/ \(\frac{\sum x_i}{n}\)</span></p></div></li>
+              <li><p class="korak">Primerjaj mere.</p><div class="na-nalogi"><p>24,8; 25; 25: približno simetrična porazdelitev</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Poraba za telefon: 0, 5, 5, 8, 10, 10, 12, 15, 15, 18, 20, 22, 23, 28, 34.</p><div class="na-nalogi"><p>Trije modusi: 5, 10 in 15 € (vsak dvakrat). \(M_e = x_{(8)} = 15\) €. \(\bar x = 225/15 = 15\) €.</p></div></li>
-              <li><p class="korak">Število otrok 0–5 s frekvencami 9, 35, 31, 22, 13, 4 (\(n = 114\)). <span class="primer-vir">(frekvenčna tabela)</span></p><div class="na-nalogi"><p>\(M_o = 1\) (35 družin). \(n/2 = 57\): \(x_{(57)}\) in \(x_{(58)}\) sta oba 2 (\(F_2 = 44 &lt; 57 \le 75 = F_3\)), \(M_e = 2\). \(\bar x = \frac{0 \cdot 9 + 1 \cdot 35 + 2 \cdot 31 + 3 \cdot 22 + 4 \cdot 13 + 5 \cdot 4}{114} = \frac{235}{114} = 2{,}06\).</p></div></li>
+              <li><p class="korak">Poraba za telefon: 0, 5, 5, 8, 10, 10, 12, 15, 15, 18, 20, 22, 23, 28, 34. Izračunaj vse mere srednje vrednosti.</p><div class="na-nalogi"><p>\(M_o\): 5, 10 in 15 € <span class="nn-op">/ vsak dvakrat</span></p><p>\(M_e = x_{(8)} = 15\) € <span class="nn-op">/ \(n = 15\), lih</span></p><p>\(\bar x = \frac{225}{15} = 15\) € <span class="nn-op">/ \(\frac{\sum x_i}{n}\)</span></p></div></li>
+              <li><p class="korak">Število otrok 0–5 s frekvencami 9, 35, 31, 22, 13, 4 (\(n = 114\)). Izračunaj vse mere srednje vrednosti.</p><div class="na-nalogi"><p>\(M_o = 1\) <span class="nn-op">/ 35 družin</span></p><p>\(F = 9, 44, 75, \dots\); \(x_{(57)} = x_{(58)} = 2\) <span class="nn-op">/ \(44 \lt 57 \le 75\)</span></p><p>\(M_e = 2\) <span class="nn-op">/ \(n\) sod</span></p><p>\(\bar x = \frac{0 + 35 + 62 + 66 + 52 + 20}{114} = \frac{235}{114} = 2{,}06\) <span class="nn-op">/ \(\frac{\sum f_i x_i}{n}\)</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-9">
@@ -428,10 +444,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Točke 80 študentov: [0, 20): 10, [20, 40): 19, [40, 60): 25, [60, 80): 21, [80, 100]: 5. Izračunajte vse mere srednje vrednosti.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Modus: poišči modalni razred in vstavi frekvence razreda pred njim, njega in za njim.</p><div class="na-nalogi"><p>Modalni razred [40, 60) (\(f = 25\)), \(f_{k-1} = 19\), \(f_{k+1} = 21\): \(M_o = 40 + \dfrac{25 - 19}{(25 - 19) + (25 - 21)} \cdot 20 = 40 + \dfrac{6}{10} \cdot 20 = 52\).</p></div></li>
-              <li><p class="korak">Mediana: \(n/2\), medianin razred (\(F_{k-1} &lt; n/2 \le F_k\)), formula za kvantil.</p><div class="na-nalogi"><p>\(n/2 = 40\), \(29 &lt; 40 \le 54\): razred [40, 60). \(M_e = 40 + \dfrac{40 - 29}{25} \cdot 20 = 48{,}8\).</p></div></li>
-              <li><p class="korak">Povprečje: sredine razredov pomnoži s frekvencami, seštej, deli z \(n\).</p><div class="na-nalogi"><p>\(x_{si} = 10, 30, 50, 70, 90\): \(\sum f_i x_{si} = 100 + 570 + 1250 + 1470 + 450 = 3840\), \(\bar x = \dfrac{3840}{80} = 48\).</p></div></li>
-              <li><p class="korak">Interpretiraj.</p><div class="na-nalogi"><p>Najpogostejši dosežek je okrog 52 točk, polovica študentov je dosegla manj kot 48,8 točke, povprečje je 48 točk.</p></div></li>
+              <li><p class="korak">Modus: modalni razred in sosednji frekvenci.</p><div class="na-nalogi"><p>\([40, 60)\): \(f = 25\), \(f_{k-1} = 19\), \(f_{k+1} = 21\) <span class="nn-op">/ največja \(f\)</span></p><p>\(M_o = 40 + \frac{6}{6 + 4} \cdot 20 = 52\) <span class="nn-op">/ \(r_{k-1} + \frac{f_k - f_{k-1}}{(f_k - f_{k-1}) + (f_k - f_{k+1})}\Delta x\)</span></p></div></li>
+              <li><p class="korak">Mediana: \(n/2\) in medianin razred.</p><div class="na-nalogi"><p>\(\frac n2 = 40\); \(29 \lt 40 \le 54\): \([40, 60)\) <span class="nn-op">/ \(F_{k-1} \lt \frac n2 \le F_k\)</span></p><p>\(M_e = 40 + \frac{40 - 29}{25} \cdot 20 = 48{,}8\) <span class="nn-op">/ formula za kvantil</span></p></div></li>
+              <li><p class="korak">Povprečje iz sredin razredov.</p><div class="na-nalogi"><p>\(x_{si} = 10, 30, 50, 70, 90\) <span class="nn-op">/ sredine</span></p><p>\(\sum f_i x_{si} = 100 + 570 + 1250 + 1470 + 450 = 3840\) <span class="nn-op">/ \(f_i \cdot x_{si}\)</span></p><p>\(\bar x = \frac{3840}{80} = 48\) <span class="nn-op">/ \(: n\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Plače 50 delavcev: \([500, 700)\): 8, \([700, 900)\): 15, \([900, 1100)\): 17, \([1100, 1300]\): 10. Izračunaj modus, mediano in povprečje.</p><div class="na-nalogi"><p>\(M_o = 900 + \frac{2}{2 + 7} \cdot 200 = 944\) € <span class="nn-op">/ modalni \([900, 1100)\)</span></p><p>\(\frac n2 = 25\); \(23 \lt 25 \le 40\) <span class="nn-op">/ medianin \([900, 1100)\)</span></p><p>\(M_e = 900 + \frac{25 - 23}{17} \cdot 200 = 924\) € <span class="nn-op">/ formula za kvantil</span></p><p>\(\bar x = \frac{8 \cdot 600 + 15 \cdot 800 + 17 \cdot 1000 + 10 \cdot 1200}{50} = \frac{45800}{50} = 916\) € <span class="nn-op">/ sredine razredov</span></p></div></li>
+              <li><p class="korak">Časi 40 tekačev: \([0, 10)\): 6, \([10, 20)\): 14, \([20, 30)\): 12, \([30, 40]\): 8. Izračunaj modus, mediano in povprečje.</p><div class="na-nalogi"><p>\(M_o = 10 + \frac{8}{8 + 2} \cdot 10 = 18\) min <span class="nn-op">/ modalni \([10, 20)\)</span></p><p>\(\frac n2 = 20\); \(6 \lt 20 \le 20\) <span class="nn-op">/ medianin \([10, 20)\)</span></p><p>\(M_e = 10 + \frac{20 - 6}{14} \cdot 10 = 20\) min <span class="nn-op">/ formula za kvantil</span></p><p>\(\bar x = \frac{6 \cdot 5 + 14 \cdot 15 + 12 \cdot 25 + 8 \cdot 35}{40} = \frac{820}{40} = 20{,}5\) min <span class="nn-op">/ sredine razredov</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -462,10 +481,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poraba za telefon 15 dijakov (v €): 15, 22, 5, 10, 15, 34, 28, 0, 10, 8, 23, 12, 5, 20, 18. Izračunajte vse mere razpršenosti in jih komentirajte.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Variacijski razmik: največji minus najmanjši podatek.</p><div class="na-nalogi"><p>\(R_v = 34 - 0 = 34\) €. Najbolj klepetav je porabil 34 € več od najbolj varčnega.</p></div></li>
-              <li><p class="korak">Izračunaj \(\bar x\), \(\sum x_i^2\) in vstavi v formulo za vzorčno varianco.</p><div class="na-nalogi"><p>\(\bar x = 15\), \(\sum x_i^2 = 4585\): \(s^2 = \dfrac{1}{14}(4585 - 15 \cdot 15^2) = \dfrac{1210}{14} = 86{,}43\).</p></div></li>
-              <li><p class="korak">Standardni odklon je koren variance.</p><div class="na-nalogi"><p>\(s = \sqrt{86{,}43} = 9{,}30\) €. Poraba se od povprečja 15 € v povprečju razlikuje za približno 9,30 €.</p></div></li>
-              <li><p class="korak">Variacijski koeficient in komentar.</p><div class="na-nalogi"><p>\(K_v = \dfrac{9{,}30}{15} \cdot 100\,\% = 62\,\%\). Razpršenost je velika: poraba se med dijaki zelo razlikuje.</p></div></li>
+              <li><p class="korak">Variacijski razmik.</p><div class="na-nalogi"><p>\(R_v = 34 - 0 = 34\) € <span class="nn-op">/ \(x_{\max} - x_{\min}\)</span></p></div></li>
+              <li><p class="korak">Izračunaj \(\bar x\), \(\sum x_i^2\) in vzorčno varianco.</p><div class="na-nalogi"><p>\(\bar x = 15\), \(\sum x_i^2 = 4585\) <span class="nn-op">/ vsoti</span></p><p>\(s^2 = \frac{4585 - 15 \cdot 15^2}{14} = \frac{1210}{14} = 86{,}43\) <span class="nn-op">/ \(\frac{\sum x_i^2 - n\bar x^2}{n - 1}\)</span></p></div></li>
+              <li><p class="korak">Standardni odklon.</p><div class="na-nalogi"><p>\(s = \sqrt{86{,}43} = 9{,}30\) € <span class="nn-op">/ \(\sqrt{s^2}\)</span></p></div></li>
+              <li><p class="korak">Variacijski koeficient in komentar.</p><div class="na-nalogi"><p>\(K_v = \frac{9{,}30}{15} \cdot 100\,\% = 62\,\%\): velika razpršenost <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Podatki: 2, 4, 4, 4, 5, 5, 7, 9. Izračunaj vse mere razpršenosti.</p><div class="na-nalogi"><p>\(R_v = 9 - 2 = 7\) <span class="nn-op">/ \(x_{\max} - x_{\min}\)</span></p><p>\(\bar x = 5\), \(\sum x_i^2 = 232\) <span class="nn-op">/ vsoti</span></p><p>\(s^2 = \frac{232 - 8 \cdot 25}{7} = 4{,}57\), \(s = 2{,}14\) <span class="nn-op">/ \(\frac{\sum x_i^2 - n\bar x^2}{n - 1}\)</span></p><p>\(K_v = \frac{2{,}14}{5} = 42{,}8\,\%\) <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p></div></li>
+              <li><p class="korak">Podatki: 10, 12, 14, 16, 18. Izračunaj vse mere razpršenosti.</p><div class="na-nalogi"><p>\(R_v = 18 - 10 = 8\) <span class="nn-op">/ \(x_{\max} - x_{\min}\)</span></p><p>\(\bar x = 14\), \(\sum x_i^2 = 1020\) <span class="nn-op">/ vsoti</span></p><p>\(s^2 = \frac{1020 - 5 \cdot 196}{4} = 10\), \(s = 3{,}16\) <span class="nn-op">/ \(\frac{\sum x_i^2 - n\bar x^2}{n - 1}\)</span></p><p>\(K_v = \frac{3{,}16}{14} = 22{,}6\,\%\) <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p></div></li>
               </ol>
             </div>
             <div class="tip-naloge" id="tip-11">
@@ -474,9 +497,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Točke 80 študentov (razredi širine 20, frekvence 10, 19, 25, 21, 5, \(\bar x = 48\)). Izračunajte mere razpršenosti.</p></div>
               <ol class="postopek">
-              <li><p class="korak">\(R_v\) ni mogoče izračunati (ne poznamo posamičnih podatkov).</p><div class="na-nalogi"><p>Zapišeš: „za \(R_v\) bi potrebovali posamične podatke“.</p></div></li>
-              <li><p class="korak">Za vsak razred izračunaj \(f_i (x_{si} - \bar x)^2\) (ali \(f_i x_{si}^2\)) in seštej.</p><div class="na-nalogi"><p>\(10 \cdot (-38)^2 + 19 \cdot (-18)^2 + 25 \cdot 2^2 + 21 \cdot 22^2 + 5 \cdot 42^2 = 14440 + 6156 + 100 + 10164 + 8820 = 39680\).</p></div></li>
-              <li><p class="korak">Deli z \(n - 1\), koreni, izračunaj \(K_v\).</p><div class="na-nalogi"><p>\(s^2 = \dfrac{39680}{79} = 502{,}28\), \(s = 22{,}41\) točke, \(K_v = \dfrac{22{,}41}{48} \cdot 100\,\% = 46{,}7\,\%\): precejšnja razpršenost, dosežki študentov se zelo razlikujejo.</p></div></li>
+              <li><p class="korak">\(R_v\) iz razredov ne moremo izračunati.</p><div class="na-nalogi"><p>za \(R_v\) potrebujemo posamične podatke</p></div></li>
+              <li><p class="korak">Za vsak razred izračunaj \(f_i(x_{si} - \bar x)^2\) in seštej.</p><div class="na-nalogi"><p>odmiki: −38, −18, 2, 22, 42 <span class="nn-op">/ \(x_{si} - 48\)</span></p><p>\(14440 + 6156 + 100 + 10164 + 8820 = 39680\) <span class="nn-op">/ \(f_i \cdot\) odmik\(^2\)</span></p></div></li>
+              <li><p class="korak">Deli z \(n - 1\), koreni, izračunaj \(K_v\).</p><div class="na-nalogi"><p>\(s^2 = \frac{39680}{79} = 502{,}28\) <span class="nn-op">/ \(: (n - 1)\)</span></p><p>\(s = 22{,}41\) točke <span class="nn-op">/ \(\sqrt{\ }\)</span></p><p>\(K_v = \frac{22{,}41}{48} = 46{,}7\,\%\): precejšnja <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Plače 50 delavcev (sredine 600, 800, 1000, 1200; \(f\): 8, 15, 17, 10; \(\bar x = 916\)). Izračunaj \(s\) in \(K_v\).</p><div class="na-nalogi"><p>odmiki: −316, −116, 84, 284 <span class="nn-op">/ \(x_{si} - 916\)</span></p><p>\(798848 + 201840 + 119952 + 806560 = 1927200\) <span class="nn-op">/ \(f_i \cdot\) odmik\(^2\)</span></p><p>\(s^2 = \frac{1927200}{49} = 39331\), \(s = 198{,}3\) € <span class="nn-op">/ \(: (n - 1)\), \(\sqrt{\ }\)</span></p><p>\(K_v = \frac{198{,}3}{916} = 21{,}6\,\%\) <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p></div></li>
+              <li><p class="korak">Časi 40 tekačev (sredine 5, 15, 25, 35; \(f\): 6, 14, 12, 8; \(\bar x = 20{,}5\)). Izračunaj \(s\) in \(K_v\).</p><div class="na-nalogi"><p>odmiki: −15,5; −5,5; 4,5; 14,5 <span class="nn-op">/ \(x_{si} - 20{,}5\)</span></p><p>\(1441{,}5 + 423{,}5 + 243 + 1682 = 3790\) <span class="nn-op">/ \(f_i \cdot\) odmik\(^2\)</span></p><p>\(s^2 = \frac{3790}{39} = 97{,}18\), \(s = 9{,}86\) min <span class="nn-op">/ \(: (n - 1)\), \(\sqrt{\ }\)</span></p><p>\(K_v = \frac{9{,}86}{20{,}5} = 48{,}1\,\%\) <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -508,9 +535,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Starost ob prvi zaposlitvi (\(n = 180\)): Mean 23,78; Median 24; Mode 25; Std. Deviation 3,685; Variance 13,579; Range 15; Percentiles 25: 21, 50: 24, 75: 27. Razredi 15–17: 6 (3,3 %), 18–20: 28 (15,6 %, kumulativno 18,9 %), 21–23: 53 (29,4 %, 48,3 %), 24–26: 44, 27–29: 38, 30–32: 11.</p><p class="izjave-seznam">(a) Povprečna starost?<br>(b) Mere razpršenosti?<br>(c) Pomen 2. razreda in \(F_2\)?<br>(d) Delež starejših od 23 let?<br>(e) Ali je več kot 43 takih, ki so bili stari največ 21 let?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Poišči ustrezno vrstico in jo prevedi.</p><div class="na-nalogi"><p>(a) Mean: povprečna starost ob prvi zaposlitvi je 23,78 leta. (b) Range 15, Variance 13,579, Std. Deviation 3,685: starost se od povprečja v povprečju razlikuje za približno 3,7 leta. (\(K_v = 3{,}685 / 23{,}78 = 15{,}5\,\%\), majhna razpršenost.)</p></div></li>
-              <li><p class="korak">Frekvenčna tabela: Frequency je \(f_i\), Percent je \(p_i\), Cumulative Percent je \(H_i\). \(F_k\) dobiš s seštevanjem frekvenc.</p><div class="na-nalogi"><p>(c) 28 anketiranih je bilo ob prvi zaposlitvi starih 18 do 20 let, to je 15,6 %; 18,9 % jih je bilo starih največ 20 let. \(F_2 = 6 + 28 = 34\).</p></div></li>
-              <li><p class="korak">Za deleže uporabi kumulativne odstotke ali kvartile.</p><div class="na-nalogi"><p>(d) Do vključno 23 let: 48,3 %, starejših od 23 let je \(100 - 48{,}3 = 51{,}7\,\%\). (e) \(q_1 = 21\): 25 % anketiranih je bilo starih največ 21 let, to je \(0{,}25 \cdot 180 = 45 &gt; 43\). Da, takih je več kot 43.</p></div></li>
+              <li><p class="korak">Poišči ustrezno vrstico izpisa in jo prevedi.</p><div class="na-nalogi"><p>(a) Mean: povprečna starost je 23,78 leta</p><p>(b) Std. Deviation 3,685: odmik od povprečja je približno 3,7 leta</p><p>\(K_v = \frac{3{,}685}{23{,}78} = 15{,}5\,\%\): majhna razpršenost <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p></div></li>
+              <li><p class="korak">Frequency je \(f_i\), Percent je \(p_i\), Cumulative Percent je \(H_i\).</p><div class="na-nalogi"><p>(c) 28 jih je bilo starih 18–20 let (15,6 %)</p><p>\(F_2 = 6 + 28 = 34\); 18,9 % največ 20 let <span class="nn-op">/ sproti seštevaj</span></p></div></li>
+              <li><p class="korak">Za deleže uporabi kumulativne odstotke ali kvartile.</p><div class="na-nalogi"><p>(d) \(100 - 48{,}3 = 51{,}7\,\%\) starejših od 23 let <span class="nn-op">/ nasprotni delež</span></p><p>(e) \(q_1 = 21\): \(0{,}25 \cdot 180 = 45 \gt 43\): da <span class="nn-op">/ kvartil</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Višina (\(n = 200\)): Mean 172,4; Median 172; Std. Deviation 8,6; Percentiles 25: 166, 75: 178. (a) Povprečje, (b) razpršenost, (c) koliko jih je visokih največ 166 cm?</p><div class="na-nalogi"><p>(a) povprečna višina je 172,4 cm <span class="nn-op">/ Mean</span></p><p>(b) \(K_v = \frac{8{,}6}{172{,}4} = 5{,}0\,\%\): majhna <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p><p>(c) \(q_1 = 166\): \(0{,}25 \cdot 200 = 50\) oseb <span class="nn-op">/ Percentile 25</span></p></div></li>
+              <li><p class="korak">Mesečni stroški (\(n = 120\)): Mean 410; Median 380; Std. Deviation 150; Percentiles 25: 300, 75: 500. (a) Primerjaj povprečje in mediano, (b) razpršenost, (c) koliko jih ima več kot 500 € stroškov?</p><div class="na-nalogi"><p>(a) \(410 \gt 380\): porazdelitev je asimetrična v desno <span class="nn-op">/ Mean > Median</span></p><p>(b) \(K_v = \frac{150}{410} = 36{,}6\,\%\): precejšnja <span class="nn-op">/ \(\frac{s}{\bar x}\)</span></p><p>(c) \(q_3 = 500\): \(0{,}25 \cdot 120 = 30\) oseb <span class="nn-op">/ nad Percentile 75</span></p></div></li>
               </ol>
             </div>
           </div>

@@ -24,6 +24,7 @@ razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
 \(Mo\) :: najpogostejša vrednost :: 2, 3, 3, 7: \(Mo = 3\)
 \(Me = x_0 + \frac{n/2 - F_{-1}}{f_{Me}} \cdot d\) :: mediana razvrščenih podatkov :: \(F_{-1}\) kumulativa pred razredom
 \(Mo = x_0 + \frac{f_1 - f_0}{(f_1 - f_0) + (f_1 - f_2)} \cdot d\) :: modus razvrščenih podatkov :: \(f_0, f_2\) sosednja razreda
+@ histogram_mere :: Histogram z modusom in mediano (80 študentov)
 ## Razpršenost
 \(s^2 = \frac{\sum (x_i - \bar x)^2}{n - 1}\) :: vzorčna varianca (deljeno z \(n - 1\)) :: \(s = \sqrt{s^2}\)
 \(KV = \frac{s}{\bar x} \cdot 100\,\%\) :: koeficient variabilnosti :: primerja razpršenost različnih enot
