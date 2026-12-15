@@ -483,6 +483,7 @@ vstavi premico v stožnico :: \(D\) kvadratne enačbe: 2, 1 (tangenta), 0 :: \(x
 ## Uporaba
 \(S = \int_a^b |f(x)|\,dx\) :: ploščina pod krivuljo :: \(\int_0^\pi \sin x\,dx = 2\)
 \(S = \int_a^b (f(x) - g(x))\,dx\) :: med krivuljama, \(f \ge g\) :: \(x\) in \(x^2\) na \([0, 1]\): \(\frac16\)
+@ integral_med_krivuljama :: \(S = \int_{-1}^{2} (x + 2 - x^2)\,dx = \frac92\): meji sta presečišči, zgornja krivulja minus spodnja
 \(V = \pi \int_a^b f^2(x)\,dx\) :: vrtenina okoli osi \(x\) :: \(f = \sqrt{x}\) na \([0, 2]\): \(V = 2\pi\)
 ! Ploščino pod osjo \(x\) štej pozitivno (razdeli pri ničlah).
 ! Pri nedoločenem integralu dopiši \(+ C\).

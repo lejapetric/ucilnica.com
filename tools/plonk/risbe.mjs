@@ -380,5 +380,19 @@ risbe.liki_vrtenina = () => {
   return c.svg("Pravokotni trikotnik, zavrten okoli katete v, da stožec s polmerom r in stranico s");
 };
 
+risbe.integral_med_krivuljama = () => {
+  const c = platno("pr-im", { x0: -2.6, x1: 4.6, y0: -0.8, y1: 4.8, u: 30 });
+  for (let x = -0.9; x < 2; x += 0.2) c.crta([x, x * x], [x, x + 2], "s-pom");
+  c.crta([-1, 0], [-1, 1], "s-asim"); c.crta([2, 0], [2, 4], "s-asim");
+  c.krivulja(-2.15, 2.15, (x) => [x, x * x], "s-k1");
+  c.krivulja(-2.4, 2.6, (x) => [x, x + 2], "s-k2");
+  c.tocka([-1, 1]); c.tocka([2, 4]);
+  c.napis([-2.15, 4.6], "y = x²", "s-txt-k1", 8, 6, "start");
+  c.napis([2.6, 4.6], "y = x + 2", "s-txt-k2", 4, 6, "start");
+  c.napis([-1, 0], "−1", "s-txt-b", 0, 16, "middle");
+  c.napis([2, 0], "2", "s-txt-b", 0, 16, "middle");
+  return c.svg("Lik med premico y = x + 2 (zgoraj) in parabolo y = x² med presečiščema −1 in 2");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
