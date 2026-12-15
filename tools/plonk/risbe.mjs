@@ -2138,5 +2138,17 @@ risbe.monsun = () => {
   return c.svg("Monsun: veter piha od visokega (V) k nizkemu (N) tlaku");
 };
 
+risbe.yerkes_dodson = () => {
+  const c = platno("pr-yd", { x0: -1.4, x1: 18.6, y0: -1.6, y1: 5.4, u: 24, osi: false });
+  c.crta([0, 0], [17, 0], "s-os"); c.crta([0, 0], [0, 5], "s-os");
+  c.napis([17, 0], "vzburjenje", "s-txt-b", 0, 18, "end"); c.napis([0, 5], "uspešnost", "s-txt-b", 6, 4, "start");
+  c.krivulja(0.5, 16.5, (x) => [x, 0.4 + 4.1 * Math.exp(-Math.pow((x - 8.5) / 4.2, 2))], "s-k1");
+  c.tocka([8.5, 4.5], "s-tocka");
+  c.napis([8.5, 4.5], "srednje: najbolje", "s-txt-k1", 0, -10, "middle");
+  c.napis([2.2, 2.0], "dolgčas", "s-txt-k2", 0, -6, "middle");
+  c.napis([15.0, 2.0], "panika, blokada", "s-txt-k2", 0, -6, "middle");
+  return c.svg("Yerkes–Dodson: pri težki nalogi je optimum nižji");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
