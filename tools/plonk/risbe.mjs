@@ -3938,5 +3938,28 @@ risbe.onjegin_zrcalo = () => {
   return c.svg("Zrcalna zgradba Jevgenija Onjegina");
 };
 
+risbe.glasovi_drevo = () => {
+  const c = platno("pr-gd", { x0: 0, x1: 20, y0: 0, y1: 7.0, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, f, t, k) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.5)}" width="${w * U}" height="${1.0 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t, k, 0, 5, "middle");
+  };
+  const pus = (a, b) => c.d(`<line class="s-pom" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-gd-p)"/>`);
+  box(10, 6.3, 4.6, "#F1F5F9", "glasovi", "s-txt-b");
+  pus([10, 5.8], [4.2, 5.0]); pus([10, 5.8], [14.0, 5.0]);
+  box(4.2, 4.5, 7.4, "#FEF3C7", "samoglasniki (8)", "s-txt-k4");
+  c.napis([4.2, 3.5], "i, é, ê, a, ó, ô, u, ə", "s-txt-k4", 0, 5, "middle");
+  box(14.0, 4.5, 6.0, "#E0E7FF", "soglasniki", "s-txt-k1");
+  pus([14.0, 4.0], [11.3, 3.0]); pus([14.0, 4.0], [16.8, 3.0]);
+  box(11.3, 2.5, 4.8, "#DCFCE7", "zvočniki", "s-txt-k3");
+  c.napis([11.3, 1.5], "m, n, r, l, v, j", "s-txt-k3", 0, 5, "middle");
+  box(16.8, 2.5, 5.6, "#FEE2E2", "nezvočniki", "s-txt-k2");
+  c.napis([16.8, 1.5], "b–p, d–t, g–k", "s-txt-k2", 0, 5, "middle"); c.napis([16.8, 0.8], "z–s, ž–š, dž–č", "s-txt-k2", 0, 5, "middle");
+  c.napis([0.3, 2.3], "nezveneči:", "s-txt-muted", 0, 5, "start"); c.napis([0.3, 1.6], "»pTiČKa SuŠeC Fant Hoče«", "s-txt-muted", 0, 5, "start");
+  c.napis([0.3, 0.6], "sladko [slatko]", "s-txt-muted", 0, 5, "start");
+  return c.svg("Razvrstitev glasov");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
