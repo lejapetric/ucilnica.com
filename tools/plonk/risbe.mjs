@@ -2734,5 +2734,19 @@ risbe.veljavnost_resnicnost = () => {
   return c.svg("Veljavnost in resničnost argumenta");
 };
 
+risbe.tri_etike = () => {
+  const c = platno("pr-te", { x0: 0, x1: 20, y0: 0, y1: 7.2, u: 24, osi: false });
+  const U = 24;
+  c.d(`<rect x="${c.X(7.4)}" y="${c.Y(4.4)}" width="${5.2 * U}" height="${1.6 * U}" rx="6" fill="#F3F4F6" stroke="#5B6178"/>`);
+  c.napis([10, 3.6], "dejanje", "s-txt-b", 0, 5, "middle");
+  const b = [[0.2, 5.2, "#E0E7FF", "Kant: namen", "dolžnost, imperativ", [6.4, 5.6], [7.6, 4.4]], [13.6, 5.2, "#DCFCE7", "utilitarizem", "posledice, korist", [13.6, 5.6], [12.4, 4.4]], [6.9, 0.2, "#FEF3C7", "Aristotel: značaj", "vrline, navada", [10, 2.0], [10, 2.8]]];
+  b.forEach(([x, y, f, t, d, a1, a2]) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 1.8)}" width="${6.2 * U}" height="${1.8 * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 3.1, y + 0.9], t, "s-txt-b", 0, -1, "middle"); c.napis([x + 3.1, y + 0.9], d, "s-txt-k3", 0, 13, "middle");
+    c.crta(a1, a2, "s-k1");
+  });
+  return c.svg("Kaj presojajo tri etike");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
