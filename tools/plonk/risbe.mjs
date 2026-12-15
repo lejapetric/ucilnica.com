@@ -4159,5 +4159,24 @@ risbe.trak_reformacija = () => {
   return c.svg("Ključne knjige slovenske reformacije");
 };
 
+risbe.sonet_zgradba = () => {
+  const c = platno("pr-son", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24;
+  const k = [[6.3, 4, "kvartina", "abba", "#E0E7FF", "s-txt-k1"], [4.6, 4, "kvartina", "abba", "#E0E7FF", "s-txt-k1"], [2.9, 3, "tercina", "cdc", "#FEF3C7", "s-txt-k4"], [1.45, 3, "tercina", "dcd", "#FEF3C7", "s-txt-k4"]];
+  k.forEach(([y, n, a, r, f, kl]) => {
+    const h = n * 0.33;
+    c.d(`<rect x="${c.X(0.3)}" y="${c.Y(y)}" width="${8.6 * U}" height="${h * U}" rx="4" fill="${f}" stroke="#5B6178"/>`);
+    for (let i = 0; i < n; i++) c.crta([0.8, y - 0.17 - i * 0.33], [6.4, y - 0.17 - i * 0.33], "s-pom");
+    c.napis([7.0, y - h / 2], r, kl, 0, 5, "start");
+    c.napis([9.4, y - h / 2], a, "s-txt-b", 0, 5, "start");
+  });
+  c.napis([13.2, 5.6], "14 verzov (4 + 4 + 3 + 3)", "s-txt-b", 0, 5, "start");
+  c.napis([13.2, 4.6], "kvartini: zasnova", "s-txt-k1", 0, 5, "start");
+  c.napis([13.2, 3.8], "tercini: razrešitev", "s-txt-k4", 0, 5, "start");
+  c.napis([13.2, 2.8], "Petrarca → Prešeren", "s-txt-k2", 0, 5, "start");
+  c.napis([13.2, 2.0], "jamb, 11-zložnica", "s-txt-muted", 0, 5, "start");
+  return c.svg("Zgradba soneta");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
