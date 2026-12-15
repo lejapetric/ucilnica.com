@@ -720,5 +720,23 @@ risbe.zaporedje_ag = () => {
   return c.svg("Aritmetično zaporedje leži na premici (enaki koraki d), geometrijsko raste vedno hitreje (faktor q)");
 };
 
+risbe.satelit_tir = () => {
+  const c = platno("pr-st", { x0: -4.4, x1: 6.2, y0: -3.6, y1: 3.8, u: 24, osi: false });
+  const kr = (r, cls) => c.d(`<circle class="${cls}" cx="${c.X(0)}" cy="${c.Y(0)}" r="${r * 24}" fill="none"/>`);
+  kr(1.6, "s-k1"); kr(3.2, "s-pom");
+  c.d(`<defs><marker id="pr-st-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-st-q)"/>`);
+  const S = [3.2, 0];
+  c.tocka([0, 0]); c.tocka(S, "s-tocka-2");
+  c.crta([0, 0], [0, -1.6], "s-k1"); c.napis([0, -0.8], "R", "s-txt-k1", 6, 4, "start");
+  c.crta([0, -1.6], [0, -3.2], "s-k2"); c.napis([0, -2.4], "h", "s-txt-k2", 6, 4, "start");
+  c.crta([0, 0], [-2.26, 2.26], "s-k3"); c.napis([-1.6, 1.6], "r = R + h", "s-txt-k3", -10, -6, "end");
+  vek(S, [3.2, 2.2], "s-k2"); c.napis([3.2, 2.2], "v", "s-txt-k2", 8, 4, "start");
+  vek(S, [2.0, 0], "s-k3"); c.napis([2.3, 0], "F<tspan baseline-shift=\"sub\" font-size=\"70%\">g</tspan>", "s-txt-k3", 0, 16, "middle");
+  c.napis([0, 0], "M", "s-txt-b", -8, -6, "end");
+  c.napis(S, "m", "s-txt-b", 8, 16, "start");
+  return c.svg("Krožni tir: gravitacijska sila kaže v središče in je radialna sila, hitrost je tangentna");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
