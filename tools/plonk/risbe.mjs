@@ -877,5 +877,22 @@ risbe.krozenje_naboja = () => {
   return c.svg("Pozitiven delec kroži v polju B: magnetna sila je centripetalna, evB = mv²/r, zato r = mv/(eB)");
 };
 
+risbe.skripec_vozicek = () => {
+  const c = platno("pr-sv", { x0: -0.6, x1: 11.0, y0: -4.6, y1: 3.0, u: 24, osi: false });
+  c.d(`<defs><marker id="pr-sv-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-sv-q)"/>`);
+  c.crta([0, 0], [7.6, 0], "s-k1"); c.crta([7.6, 0], [7.6, -4.4], "s-k1");
+  c.krivulja(0, 2 * Math.PI, (t) => [7.6 + 0.5 * Math.cos(t), 0.5 + 0.5 * Math.sin(t)]);
+  c.d(`<rect class="s-k2" fill="none" x="${c.X(1.0)}" y="${c.Y(1.4)}" width="${2.8 * 24}" height="${1.2 * 24}"/>`);
+  c.napis([2.4, 0.7], "m₁", "s-txt-k2", 0, 5, "middle");
+  c.crta([3.8, 0.8], [7.6, 0.8], "s-k3"); c.crta([8.1, 0.5], [8.1, -1.6], "s-k3");
+  c.d(`<rect class="s-k2" fill="none" x="${c.X(7.5)}" y="${c.Y(-1.6)}" width="${1.2 * 24}" height="${1.2 * 24}"/>`);
+  c.napis([8.1, -2.2], "m₂", "s-txt-k2", 0, 5, "middle");
+  vek([3.8, 1.9], [5.6, 1.9], "s-k3"); c.napis([5.6, 1.9], "F", "s-txt-k3", 6, 5, "start");
+  vek([8.9, -1.8], [8.9, -0.6], "s-k3"); c.napis([8.9, -0.6], "F", "s-txt-k3", 6, 5, "start");
+  vek([8.9, -2.6], [8.9, -4.2], "s-k2"); c.napis([8.9, -3.6], "m₂g", "s-txt-k2", 6, 5, "start");
+  return c.svg("Voziček in utež na vrvici čez škripec: sistem poganja teža uteži; vrvica vleče voziček s silo F = m₁a");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
