@@ -943,5 +943,23 @@ risbe.vodoravni_met = () => {
   return c.svg("Vodoravni met: vodoravno enakomerno, navpično prosti pad; t = √(2h/g)");
 };
 
+risbe.klanec_sile = () => {
+  const c = platno("pr-ks", { x0: -0.6, x1: 11.4, y0: -0.8, y1: 7.0, u: 22, osi: false });
+  c.d(`<defs><marker id="pr-ks-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-ks-q)"/>`);
+  const a = Math.PI / 6, ca = Math.cos(a), sa = Math.sin(a);
+  c.crta([0, 0], [9.5, 0], "s-k1"); c.crta([9.5, 0], [9.5, 9.5 * Math.tan(a)], "s-k1"); c.crta([0, 0], [9.5, 9.5 * Math.tan(a)], "s-k1");
+  c.krivulja(0, a, (t) => [1.6 * Math.cos(t), 1.6 * Math.sin(t)]);
+  c.napis([1.6, 0.4], "α", "s-txt-b", 6, 2, "start");
+  const T = [5.0 * ca - 0.5 * sa, 5.0 * sa + 0.5 * ca];
+  const kv = [[-0.7, 0], [0.7, 0], [0.7, 1.0], [-0.7, 1.0]].map(([u, v]) => [5.0 * ca + u * ca - v * sa, 5.0 * sa + u * sa + v * ca]);
+  c.d(`<polygon class="s-k2" fill="none" points="${kv.map(([x, y]) => `${c.X(x)},${c.Y(y)}`).join(" ")}"/>`);
+  vek(T, [T[0], T[1] - 3.0], "s-k2"); c.napis([T[0], T[1] - 3.0], "Fg", "s-txt-k2", 4, 14, "start");
+  vek(T, [T[0] - 3.0 * sa * ca, T[1] - 3.0 * sa * sa], "s-k3"); c.napis([T[0] - 3.0 * sa * ca, T[1] - 3.0 * sa * sa], "Fg sin α", "s-txt-k3", -6, 4, "end");
+  vek(T, [T[0] + 3.0 * ca * sa, T[1] - 3.0 * ca * ca], "s-k3"); c.napis([T[0] + 3.0 * ca * sa, T[1] - 3.0 * ca * ca], "Fg cos α", "s-txt-k3", 6, 10, "start");
+  vek(T, [T[0] - 2.6 * sa, T[1] + 2.6 * ca], "s-k1"); c.napis([T[0] - 2.6 * sa, T[1] + 2.6 * ca], "Fn", "s-txt-k1", -6, 0, "end");
+  return c.svg("Telo na klancu: teža razpade na Fg sin α vzdolž klanca in Fg cos α pravokotno nanj; Fn = Fg cos α");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
