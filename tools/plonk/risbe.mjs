@@ -3661,5 +3661,22 @@ risbe.oraciones_si = () => {
   return c.svg("Pogojni stavki s si");
 };
 
+risbe.delezi_izpita_es = () => {
+  const c = platno("pr-die", { x0: 0, x1: 20, y0: 0, y1: 4.4, u: 24, osi: false });
+  const U = 24, k = 19.4 / 100;
+  const d = [[20, "#E0E7FF", "1A", "lectura"], [15, "#DBEAFE", "1B", "uso lengua"], [15, "#DCFCE7", "2", "auditiva"], [10, "#FEF3C7", "3A", "krajši"], [20, "#FDE68A", "3B", "daljši"], [20, "#FEE2E2", "ustni", "izpit"]];
+  let x = 0.3;
+  d.forEach(([p, f, t, o]) => {
+    const w = p * k;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(3.8)}" width="${w * U}" height="${1.8 * U}" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + w / 2, 3.2], t, "s-txt-b", 0, 5, "middle");
+    c.napis([x + w / 2, 2.45], p + " %", "s-txt-k1", 0, 5, "middle");
+    c.napis([x + w / 2, 1.3], o, "s-txt-muted", 0, 5, "middle");
+    x += w;
+  });
+  c.napis([10, 0.35], "pisni del 80 % · ustni del 20 %", "s-txt-k3", 0, 5, "middle");
+  return c.svg("Deleži delov izpita iz španščine");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
