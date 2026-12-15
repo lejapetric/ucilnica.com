@@ -4220,5 +4220,20 @@ risbe.smole_antigona = () => {
   return c.svg("Smoletova Antigona: odsotna junakinja");
 };
 
+risbe.kacur_pot = () => {
+  const c = platno("pr-kac", { x0: 0, x1: 20, y0: 0, y1: 6.0, u: 24, osi: false });
+  const U = 24;
+  const st = [[0.3, 5.6, "Zapolje", "poln idealov", "#DCFCE7", "s-txt-k3"], [6.8, 4.0, "Blatni Dol", "kazen, nesrečen zakon", "#FEF3C7", "s-txt-k4"], [13.3, 2.4, "Laz", "star, pije, brez idealov", "#FEE2E2", "s-txt-k2"]];
+  st.forEach(([x, y, a, b, f, k], i) => {
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${6.4 * U}" height="${1.6 * U}" rx="6" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x + 3.2, y - 0.5], a, "s-txt-b", 0, 5, "middle"); c.napis([x + 3.2, y - 1.15], b, k, 0, 5, "middle");
+    if (i < 2) c.d(`<line class="s-pom" x1="${c.X(x + 6.4)}" y1="${c.Y(y - 0.8)}" x2="${c.X(x + 6.9)}" y2="${c.Y(y - 1.8)}" marker-end="url(#pr-kac-p)"/>`);
+  });
+  c.napis([0.3, 1.6], "Martin Kačur – življenjepis idealista:", "s-txt-b", 0, 5, "start");
+  c.napis([0.3, 0.9], "idealist propade v hlapčevskem okolju", "s-txt-k1", 0, 5, "start");
+  c.napis([0.3, 0.25], "nasprotje: Ferjan, karierist, napreduje", "s-txt-muted", 0, 5, "start");
+  return c.svg("Kačurjeva pot navzdol");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
