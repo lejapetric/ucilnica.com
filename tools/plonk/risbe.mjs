@@ -1794,5 +1794,24 @@ risbe.tipi_izbora = () => {
   return c.svg("Tipi naravnega izbora: siva krivulja pred izborom, modra po njem");
 };
 
+risbe.menstrualni_cikel = () => {
+  const c = platno("pr-mc", { x0: -1.2, x1: 30.4, y0: -2.0, y1: 6.4, u: 17, osi: false });
+  c.crta([0, 0], [28.6, 0], "s-os");
+  const gs = (m, s, a) => (x) => a * Math.exp(-Math.pow((x - m) / s, 2) / 2);
+  const lh = (x) => 0.5 + gs(14, 0.8, 4.8)(x);
+  const fsh = (x) => 0.9 + gs(3, 2.5, 0.6)(x) + gs(14, 0.9, 1.6)(x);
+  const est = (x) => 0.4 + gs(12.5, 2.0, 2.6)(x) + gs(21, 3.0, 1.2)(x);
+  const pro = (x) => 0.2 + gs(21, 3.0, 3.2)(x);
+  c.krivulja(0, 28, (x) => [x, lh(x)], "s-k2"); c.krivulja(0, 28, (x) => [x, fsh(x)], "s-k3");
+  c.krivulja(0, 28, (x) => [x, est(x)], "s-k1"); c.d(`<path d="M${Array.from({ length: 141 }, (_, i) => { const x = i / 5; return c.X(x) + "," + c.Y(pro(x)); }).join("L")}" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 3"/>`);
+  c.crta([14, 0], [14, 6], "s-pom");
+  c.napis([14, 6], "ovulacija", "s-txt-b", 0, -4, "middle");
+  c.napis([15, 5], "LH", "s-txt-k2", 4, 0, "start"); c.napis([9.5, 2.9], "estrogen", "s-txt-k1", 0, 0, "end");
+  c.d(`<text x="${c.X(21)}" y="${c.Y(3.4) - 6}" text-anchor="middle" fill="#7C3AED" font-weight="600" font-size="13">progesteron</text>`); c.napis([3, 1.5], "FSH", "s-txt-k3", 0, -6, "middle");
+  for (const d of [0, 7, 14, 21, 28]) c.napis([d, 0], String(d), "s-txt-b", 0, 15, "middle");
+  c.napis([0, 0], "menstruacija", "s-txt-b", -4, 30, "start"); c.napis([10, 0], "folikel zori", "s-txt-b", 0, 30, "middle"); c.napis([21, 0], "rumeno telesce", "s-txt-b", 0, 30, "middle");
+  return c.svg("Hormoni menstruacijskega cikla: vrh LH sproži ovulacijo, progesteron rumenega telesca vzdržuje sluznico");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
