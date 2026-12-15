@@ -27,7 +27,7 @@
           <p>Korelacija pove, kako močno sta spremenljivki povezani; regresija pove, kako. Odvisno spremenljivko \(Y\) izrazimo z neodvisno \(X\) s premico \(y = \hat a + \hat b x\) in z njo napovedujemo.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>4</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>5</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>6</strong><span>Tipov nalog</span></div>
             <div class="page-meta-item"><strong>3</strong><span>Rešenih nalog iz zbirke</span></div>
             <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
@@ -112,6 +112,10 @@
 <text x="444" y="250" text-anchor="end" class="s-txt-muted">čas učenja (h)</text><text x="56" y="26" class="s-txt-muted">uspeh (%)</text>
 </svg><figcaption>Razsevni diagram z regresijsko premico.</figcaption></figure></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(x\): 1, 2, 3, 4, 5; \(y\): 3, 5, 6, 8, 8. Zapiši regresijsko premico in jo razloži.</p><div class="na-nalogi"><p>\(\sum x = 15\), \(\sum y = 30\), \(\sum xy = 103\), \(\sum x^2 = 55\) <span class="nn-op">/ tabela</span></p><p>\(\bar x = 3\), \(\bar y = 6\) <span class="nn-op">/ \(: n\)</span></p><p>\(S_{xy} = 103 - 5 \cdot 3 \cdot 6 = 13\), \(S_{xx} = 55 - 45 = 10\) <span class="nn-op">/ \(\sum xy - n\bar x\bar y\)</span></p><p>\(\hat b = \frac{13}{10} = 1{,}3\) <span class="nn-op">/ \(\frac{S_{xy}}{S_{xx}}\)</span></p><p>\(\hat a = 6 - 1{,}3 \cdot 3 = 2{,}1\) <span class="nn-op">/ \(\bar y - \hat b\bar x\)</span></p><p>\(y = 2{,}1 + 1{,}3x\): na enoto \(x\) se \(y\) poveča za 1,3</p></div></li>
+              <li><p class="korak">\(x\): 2, 4, 6, 8; \(y\): 10, 8, 7, 3. Zapiši regresijsko premico in jo razloži.</p><div class="na-nalogi"><p>\(\sum x = 20\), \(\sum y = 28\), \(\sum xy = 118\), \(\sum x^2 = 120\) <span class="nn-op">/ tabela</span></p><p>\(\bar x = 5\), \(\bar y = 7\) <span class="nn-op">/ \(: n\)</span></p><p>\(S_{xy} = 118 - 4 \cdot 5 \cdot 7 = -22\), \(S_{xx} = 120 - 100 = 20\) <span class="nn-op">/ \(\sum xy - n\bar x\bar y\)</span></p><p>\(\hat b = \frac{-22}{20} = -1{,}1\) <span class="nn-op">/ \(\frac{S_{xy}}{S_{xx}}\)</span></p><p>\(\hat a = 7 + 1{,}1 \cdot 5 = 12{,}5\) <span class="nn-op">/ \(\bar y - \hat b\bar x\)</span></p><p>\(y = 12{,}5 - 1{,}1x\): na enoto \(x\) se \(y\) zmanjša za 1,1</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -135,12 +139,28 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za čas učenja in uspeh izračunaj \(D\) in ga razloži.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Skupna varianca \(s_y^2 = \frac{S_{yy}}{n-1}\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{4752{,}4}{9} = 528{,}04\).</p></div></li>
-              <li><p class="korak">Nepojasnjena varianca \(s_\varepsilon^2 = \frac{S_{yy} - \hat b S_{xy}}{n-2}\).</p><div class="na-nalogi"><p>\(s_\varepsilon^2 = \frac{4752{,}4 - 3{,}4707 \cdot 1305}{8} = \frac{223{,}1}{8} = 27{,}88\), \(s_\varepsilon = 5{,}28\).</p></div></li>
-              <li><p class="korak">\(D\) in razlaga.</p><div class="na-nalogi"><p>\(D = 1 - \frac{27{,}88}{528{,}04} = 0{,}947\): 94,7 % razlik v uspehu pojasni čas učenja, 5,3 % drugi dejavniki.</p></div></li>
+              <li><p class="korak">Izračunaj skupno varianco \(s_y^2 = \frac{S_{yy}}{n-1}\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{4752{,}4}{9} = 528{,}04\) <span class="nn-op">/ \(\frac{S_{yy}}{n-1}\)</span></p></div></li>
+              <li><p class="korak">Izračunaj nepojasnjeno varianco \(s_\varepsilon^2 = \frac{S_{yy} - \hat b S_{xy}}{n-2}\).</p><div class="na-nalogi"><p>\(S_{yy} - \hat b S_{xy} = 4752{,}4 - 3{,}4707 \cdot 1305 = 223{,}1\) <span class="nn-op">/ števec</span></p><p>\(s_\varepsilon^2 = \frac{223{,}1}{8} = 27{,}88\), \(s_\varepsilon = 5{,}28\) <span class="nn-op">/ \(: (n - 2)\)</span></p></div></li>
+              <li><p class="korak">Izračunaj \(D\) in ga razloži.</p><div class="na-nalogi"><p>\(D = 1 - \frac{27{,}88}{528{,}04} = 0{,}947\) <span class="nn-op">/ \(1 - \frac{s_\varepsilon^2}{s_y^2}\)</span></p><p>94,7 % razlik v uspehu pojasni čas učenja</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Življenjska doba naprave (h) in temperatura (°C): R Square 0,919; Coefficients: (Constant) 18811,982, temperatura −292,125. (a) Enačba, odvisna in neodvisna spremenljivka. (b) Napoved pri 23 °C. (c) \(D\). <span class="primer-vir">(kolokvij, SPSS)</span></p><div class="na-nalogi"><p>(a) \(y = 18811{,}98 - 292{,}125x\); \(X\) temperatura (neodvisna), \(Y\) življenjska doba (odvisna). Na vsako stopinjo višjo temperaturo naprava v povprečju živi 292 ur manj. (b) \(y(23) = 18811{,}98 - 292{,}125 \cdot 23 = 12093\) ur. (c) \(D = 0{,}919\): 91,9 % variabilnosti življenjske dobe pojasni temperatura.</p></div></li>
+              <li><p class="korak">Za \(x\): 1, 2, 3, 4, 5; \(y\): 3, 5, 6, 8, 8 (\(S_{xy} = 13\), \(S_{yy} = 18\), \(\hat b = 1{,}3\)) izračunaj \(D\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{18}{4} = 4{,}5\) <span class="nn-op">/ \(\frac{S_{yy}}{n-1}\)</span></p><p>\(s_\varepsilon^2 = \frac{18 - 1{,}3 \cdot 13}{3} = \frac{1{,}1}{3} = 0{,}367\) <span class="nn-op">/ \(\frac{S_{yy} - \hat b S_{xy}}{n-2}\)</span></p><p>\(D = 1 - \frac{0{,}367}{4{,}5} = 0{,}918\): 91,8 % pojasnjeno <span class="nn-op">/ \(1 - \frac{s_\varepsilon^2}{s_y^2}\)</span></p></div></li>
+              <li><p class="korak">Za \(x\): 2, 4, 6, 8; \(y\): 10, 8, 7, 3 (\(S_{xy} = -22\), \(S_{yy} = 26\), \(\hat b = -1{,}1\)) izračunaj \(D\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{26}{3} = 8{,}67\) <span class="nn-op">/ \(\frac{S_{yy}}{n-1}\)</span></p><p>\(s_\varepsilon^2 = \frac{26 - 1{,}1 \cdot 22}{2} = \frac{1{,}8}{2} = 0{,}9\) <span class="nn-op">/ \(\frac{S_{yy} - \hat b S_{xy}}{n-2}\)</span></p><p>\(D = 1 - \frac{0{,}9}{8{,}67} = 0{,}896\): 89,6 % pojasnjeno <span class="nn-op">/ \(1 - \frac{s_\varepsilon^2}{s_y^2}\)</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Regresija iz izpisa SPSS</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dan je izpis z »R Square« in tabelo »Coefficients«.</p><ul class="kljucne"><li>„R Square“</li><li>„Coefficients“</li><li>„(Constant)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Življenjska doba naprave (h) in temperatura (°C): R Square 0,919; Coefficients: (Constant) 18811,982, temperatura −292,125. (a) Enačba, odvisna in neodvisna spremenljivka. (b) Napoved pri 23 °C. (c) \(D\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">(Constant) je \(\hat a\), koeficient ob spremenljivki je \(\hat b\).</p><div class="na-nalogi"><p>(a) \(y = 18811{,}98 - 292{,}125x\) <span class="nn-op">/ \(\hat a + \hat b x\)</span></p><p>\(X\) temperatura (neodvisna), \(Y\) življenjska doba (odvisna)</p><p>na stopinjo več živi naprava 292 ur manj <span class="nn-op">/ pomen \(\hat b\)</span></p></div></li>
+              <li><p class="korak">Napoved: vstavi \(x\).</p><div class="na-nalogi"><p>(b) \(y(23) = 18811{,}98 - 292{,}125 \cdot 23 = 12093\) ur <span class="nn-op">/ vstavi</span></p></div></li>
+              <li><p class="korak">R Square je \(D\).</p><div class="na-nalogi"><p>(c) \(D = 0{,}919\): 91,9 % pojasnjeno <span class="nn-op">/ R Square</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">R Square 0,64; Coefficients: (Constant) 12,5, oglaševanje 2,3 (prodaja v 1000 €, oglaševanje v 100 €). Enačba, napoved pri \(x = 10\) in \(D\).</p><div class="na-nalogi"><p>\(y = 12{,}5 + 2{,}3x\) <span class="nn-op">/ \(\hat a + \hat b x\)</span></p><p>\(y(10) = 12{,}5 + 23 = 35{,}5\) tisoč € <span class="nn-op">/ vstavi</span></p><p>\(D = 0{,}64\): 64 % pojasnjeno <span class="nn-op">/ R Square</span></p></div></li>
+              <li><p class="korak">R Square 0,36; Coefficients: (Constant) 80, cena −1,5 (prodani kosi, cena v €). Enačba, napoved pri \(x = 20\) in \(D\).</p><div class="na-nalogi"><p>\(y = 80 - 1{,}5x\) <span class="nn-op">/ \(\hat a + \hat b x\)</span></p><p>\(y(20) = 80 - 30 = 50\) kosov <span class="nn-op">/ vstavi</span></p><p>\(D = 0{,}36\): 36 % pojasnjeno <span class="nn-op">/ R Square</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -158,26 +178,34 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-3">
-              <h4>Naloga 3: Intervala zaupanja za \(a\) in \(b\)</h4>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Intervala zaupanja za \(a\) in \(b\)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „interval zaupanja za regresijska koeficienta“.</p></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Čas učenja: 95 % intervala za \(a\) in \(b\).</p></div>
               <ol class="postopek">
-              <li><p class="korak">\(t_{\alpha/2;\,n-2}\) in \(s_\varepsilon\).</p><div class="na-nalogi"><p>\(t_{0{,}025;8} = 2{,}306\), \(s_\varepsilon = 5{,}281\).</p></div></li>
-              <li><p class="korak">Za \(a\): \(TS = t \cdot s_\varepsilon\sqrt{\frac1n + \frac{\bar x^2}{S_{xx}}}\).</p><div class="na-nalogi"><p>\(\sqrt{0{,}1 + \frac{100}{376}} = 0{,}605\); \(TS = 2{,}306 \cdot 5{,}281 \cdot 0{,}605 = 7{,}37\); \(a \in [14{,}33;\ 29{,}06]\).</p></div></li>
-              <li><p class="korak">Za \(b\): \(TS = t \cdot \frac{s_\varepsilon}{\sqrt{S_{xx}}}\).</p><div class="na-nalogi"><p>\(TS = 2{,}306 \cdot \frac{5{,}281}{19{,}39} = 0{,}628\); \(b \in [2{,}84;\ 4{,}10]\). Interval ne vsebuje 0: vpliv časa učenja je statistično značilen.</p></div></li>
+              <li><p class="korak">Poišči \(t_{\alpha/2;\,n-2}\) in \(s_\varepsilon\).</p><div class="na-nalogi"><p>\(t_{0{,}025;8} = 2{,}306\), \(s_\varepsilon = 5{,}281\) <span class="nn-op">/ \(df = n - 2\)</span></p></div></li>
+              <li><p class="korak">Za \(a\): \(TS = t \cdot s_\varepsilon\sqrt{\frac1n + \frac{\bar x^2}{S_{xx}}}\).</p><div class="na-nalogi"><p>\(\sqrt{0{,}1 + \frac{100}{376}} = 0{,}605\) <span class="nn-op">/ koren</span></p><p>\(TS = 2{,}306 \cdot 5{,}281 \cdot 0{,}605 = 7{,}37\) <span class="nn-op">/ pomnoži</span></p><p>\(a \in [14{,}33;\ 29{,}06]\) <span class="nn-op">/ \(21{,}69 \mp 7{,}37\)</span></p></div></li>
+              <li><p class="korak">Za \(b\): \(TS = t \cdot \frac{s_\varepsilon}{\sqrt{S_{xx}}}\).</p><div class="na-nalogi"><p>\(TS = 2{,}306 \cdot \frac{5{,}281}{19{,}39} = 0{,}628\) <span class="nn-op">/ \(\sqrt{376} = 19{,}39\)</span></p><p>\(b \in [2{,}84;\ 4{,}10]\): ne vsebuje 0 <span class="nn-op">/ \(3{,}471 \mp 0{,}628\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(n = 5\), \(\bar x = 3\), \(S_{xx} = 10\), \(\hat a = 2{,}1\), \(\hat b = 1{,}3\), \(s_\varepsilon = 0{,}606\). 95 % intervala za \(a\) in \(b\).</p><div class="na-nalogi"><p>\(t_{0{,}025;3} = 3{,}182\) <span class="nn-op">/ \(df = 3\)</span></p><p>\(\sqrt{0{,}2 + \frac{9}{10}} = 1{,}049\), \(TS_a = 3{,}182 \cdot 0{,}606 \cdot 1{,}049 = 2{,}02\) <span class="nn-op">/ za \(a\)</span></p><p>\(a \in [0{,}08;\ 4{,}12]\) <span class="nn-op">/ \(2{,}1 \mp 2{,}02\)</span></p><p>\(TS_b = 3{,}182 \cdot \frac{0{,}606}{\sqrt{10}} = 0{,}61\) <span class="nn-op">/ za \(b\)</span></p><p>\(b \in [0{,}69;\ 1{,}91]\) <span class="nn-op">/ \(1{,}3 \mp 0{,}61\)</span></p></div></li>
+              <li><p class="korak">\(n = 4\), \(\bar x = 5\), \(S_{xx} = 20\), \(\hat a = 12{,}5\), \(\hat b = -1{,}1\), \(s_\varepsilon = 0{,}949\). 95 % intervala za \(a\) in \(b\).</p><div class="na-nalogi"><p>\(t_{0{,}025;2} = 4{,}303\) <span class="nn-op">/ \(df = 2\)</span></p><p>\(\sqrt{0{,}25 + \frac{25}{20}} = 1{,}225\), \(TS_a = 4{,}303 \cdot 0{,}949 \cdot 1{,}225 = 5{,}0\) <span class="nn-op">/ za \(a\)</span></p><p>\(a \in [7{,}5;\ 17{,}5]\) <span class="nn-op">/ \(12{,}5 \mp 5{,}0\)</span></p><p>\(TS_b = 4{,}303 \cdot \frac{0{,}949}{\sqrt{20}} = 0{,}91\) <span class="nn-op">/ za \(b\)</span></p><p>\(b \in [-2{,}01;\ -0{,}19]\) <span class="nn-op">/ \(-1{,}1 \mp 0{,}91\)</span></p></div></li>
               </ol>
             </div>
-            <div class="tip-naloge" id="tip-4">
-              <h4>Naloga 4: Testa \(a = 0\) in \(b = 0\)</h4>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Testa \(a = 0\) in \(b = 0\)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „testirajte hipotezi o regresijskih koeficientih“, „ali je naklon značilen“.</p></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Starost \(x\): 40, 28, 34, 27, 21, 38, 19, 55, 31, 35; dni odsotnosti \(y\): 1, 6, 6, 9, 12, 4, 13, 2, 5, 3. Testiraj, da sta \(a\) in \(b\) različna od 0 (\(\alpha = 0{,}05\)).</p></div>
               <ol class="postopek">
-              <li><p class="korak">Premica in \(s_\varepsilon\).</p><div class="na-nalogi"><p>\(\bar x = 32{,}8\), \(\bar y = 6{,}1\), \(S_{xy} = -324{,}8\), \(S_{xx} = 967{,}6\), \(S_{yy} = 148{,}9\). \(\hat b = -0{,}3357\), \(\hat a = 17{,}11\). \(s_\varepsilon^2 = \frac{148{,}9 - 0{,}3357 \cdot 324{,}8}{8} = 4{,}984\), \(s_\varepsilon = 2{,}233\).</p></div></li>
-              <li><p class="korak">Test za \(b\).</p><div class="na-nalogi"><p>\(H_0: b = 0\), \(H_1: b \ne 0\). \(t = \frac{-0{,}3357}{2{,}233}\sqrt{967{,}6} = -4{,}68\); \(|t| \ge 2{,}306\): \(H_0\) zavrnemo, starost značilno vpliva na odsotnost.</p></div></li>
-              <li><p class="korak">Test za \(a\).</p><div class="na-nalogi"><p>\(H_0: a = 0\), \(H_1: a \ne 0\). \(t = \frac{17{,}11\sqrt{10 \cdot 967{,}6}}{2{,}233\sqrt{967{,}6 + 10 \cdot 32{,}8^2}} = \frac{1683{,}1}{241{,}8} = 6{,}96 \ge 2{,}306\): \(H_0\) zavrnemo, konstanta je različna od 0.</p></div></li>
+              <li><p class="korak">Izračunaj premico in \(s_\varepsilon\).</p><div class="na-nalogi"><p>\(\bar x = 32{,}8\), \(\bar y = 6{,}1\), \(S_{xy} = -324{,}8\), \(S_{xx} = 967{,}6\), \(S_{yy} = 148{,}9\) <span class="nn-op">/ vsote</span></p><p>\(\hat b = \frac{-324{,}8}{967{,}6} = -0{,}3357\), \(\hat a = 6{,}1 + 0{,}3357 \cdot 32{,}8 = 17{,}11\) <span class="nn-op">/ premica</span></p><p>\(s_\varepsilon^2 = \frac{148{,}9 - 0{,}3357 \cdot 324{,}8}{8} = 4{,}984\), \(s_\varepsilon = 2{,}233\) <span class="nn-op">/ \(\frac{S_{yy} - \hat b S_{xy}}{n-2}\)</span></p></div></li>
+              <li><p class="korak">Test za \(b\).</p><div class="na-nalogi"><p>\(H_0: b = 0\), \(H_1: b \ne 0\)</p><p>\(t = \frac{-0{,}3357}{2{,}233}\sqrt{967{,}6} = -4{,}68\) <span class="nn-op">/ \(\frac{\hat b}{s_\varepsilon}\sqrt{S_{xx}}\)</span></p><p>\(|t| \ge 2{,}306\): \(H_0\) zavrnemo <span class="nn-op">/ \(t_{0{,}025;8}\)</span></p></div></li>
+              <li><p class="korak">Test za \(a\).</p><div class="na-nalogi"><p>\(H_0: a = 0\), \(H_1: a \ne 0\)</p><p>\(t = \frac{17{,}11\sqrt{10 \cdot 967{,}6}}{2{,}233\sqrt{967{,}6 + 10 \cdot 32{,}8^2}} = \frac{1683{,}1}{241{,}8} = 6{,}96\) <span class="nn-op">/ \(\frac{\hat a\sqrt{nS_{xx}}}{s_\varepsilon\sqrt{S_{xx} + n\bar x^2}}\)</span></p><p>\(6{,}96 \ge 2{,}306\): \(H_0\) zavrnemo</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(n = 12\), \(\bar x = 5\), \(\bar y = 20\), \(S_{xx} = 40\), \(S_{xy} = 60\), \(S_{yy} = 100\). Testiraj \(a = 0\) in \(b = 0\) (\(\alpha = 0{,}05\)).</p><div class="na-nalogi"><p>\(\hat b = 1{,}5\), \(\hat a = 20 - 7{,}5 = 12{,}5\) <span class="nn-op">/ premica</span></p><p>\(s_\varepsilon^2 = \frac{100 - 1{,}5 \cdot 60}{10} = 1\), \(s_\varepsilon = 1\) <span class="nn-op">/ \(\frac{S_{yy} - \hat b S_{xy}}{n-2}\)</span></p><p>\(t_b = \frac{1{,}5}{1}\sqrt{40} = 9{,}49 \ge 2{,}228\): \(H_0\) zavrnemo <span class="nn-op">/ \(t_{0{,}025;10}\)</span></p><p>\(t_a = \frac{12{,}5\sqrt{480}}{1 \cdot \sqrt{40 + 300}} = 14{,}85 \ge 2{,}228\): \(H_0\) zavrnemo <span class="nn-op">/ \(\frac{\hat a\sqrt{nS_{xx}}}{s_\varepsilon\sqrt{S_{xx} + n\bar x^2}}\)</span></p></div></li>
+              <li><p class="korak">\(n = 8\), \(\bar x = 4\), \(\bar y = 3\), \(S_{xx} = 20\), \(S_{xy} = -6\), \(S_{yy} = 10\). Testiraj \(a = 0\) in \(b = 0\) (\(\alpha = 0{,}05\)).</p><div class="na-nalogi"><p>\(\hat b = -0{,}3\), \(\hat a = 3 + 1{,}2 = 4{,}2\) <span class="nn-op">/ premica</span></p><p>\(s_\varepsilon^2 = \frac{10 - 0{,}3 \cdot 6}{6} = 1{,}367\), \(s_\varepsilon = 1{,}169\) <span class="nn-op">/ \(\frac{S_{yy} - \hat b S_{xy}}{n-2}\)</span></p><p>\(t_b = \frac{-0{,}3}{1{,}169}\sqrt{20} = -1{,}15\), \(|t| \lt 2{,}447\): \(H_0\) ne zavrnemo <span class="nn-op">/ \(t_{0{,}025;6}\)</span></p><p>\(t_a = \frac{4{,}2\sqrt{160}}{1{,}169\sqrt{20 + 128}} = 3{,}74 \ge 2{,}447\): \(H_0\) zavrnemo <span class="nn-op">/ \(\frac{\hat a\sqrt{nS_{xx}}}{s_\varepsilon\sqrt{S_{xx} + n\bar x^2}}\)</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -195,17 +223,21 @@
           </div>
           <div class="sklop-naloge naloge-v2 kljucne--brez">
             <h3>Vrste nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Naloga 5: Napoved z intervalom zaupanja</h4>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Napoved z intervalom zaupanja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „ocenite / napovejte \(y\) za \(x = \dots\)“ s stopnjo zaupanja ali tveganja.</p></div>
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>IQ \(x\): 95, 85, 80, 70, 60; izpit \(y\): 85, 95, 70, 65, 70. (a) Regresijska premica. (b) \(D\). (c) 99 % interval za rezultat izpita študenta z IQ 80 %.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Premica.</p><div class="na-nalogi"><p>\(\bar x = 78\), \(\bar y = 77\); \(S_{xy} = 30500 - 5 \cdot 78 \cdot 77 = 470\), \(S_{xx} = 31150 - 30420 = 730\), \(S_{yy} = 30275 - 29645 = 630\). \(\hat b = 0{,}644\), \(\hat a = 77 - 0{,}644 \cdot 78 = 26{,}78\). (a) \(y = 26{,}78 + 0{,}644x\).</p></div></li>
-              <li><p class="korak">\(D\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{630}{4} = 157{,}5\); \(s_\varepsilon^2 = \frac{630 - 0{,}644 \cdot 470}{3} = 109{,}13\), \(s_\varepsilon = 10{,}45\). (b) \(D = 1 - \frac{109{,}13}{157{,}5} = 0{,}307\): IQ pojasni le 30,7 % razlik v rezultatu izpita.</p></div></li>
-              <li><p class="korak">Točkasta napoved \(y_0\).</p><div class="na-nalogi"><p>\(y_0 = 26{,}78 + 0{,}644 \cdot 80 = 78{,}3\,\%\).</p></div></li>
-              <li><p class="korak">\(TS = t_{\alpha/2;\,n-2} \cdot s_\varepsilon\sqrt{\frac{n+1}{n} + \frac{(x_0 - \bar x)^2}{S_{xx}}}\).</p><div class="na-nalogi"><p>\(t_{0{,}005;3} = 5{,}841\); \(\sqrt{1{,}2 + \frac{4}{730}} = 1{,}098\); \(TS = 5{,}841 \cdot 10{,}45 \cdot 1{,}098 = 67{,}0\).</p></div></li>
-              <li><p class="korak">Interval in razlaga.</p><div class="na-nalogi"><p>(c) \([11{,}3;\ 145{,}3]\), smiselno omejeno na \([11{,}3;\ 100]\,\%\). Interval je zelo širok, ker je vzorec majhen (\(n = 5\)) in povezanost šibka: napoved je nezanesljiva.</p></div></li>
+              <li><p class="korak">Izračunaj premico.</p><div class="na-nalogi"><p>\(\bar x = 78\), \(\bar y = 77\) <span class="nn-op">/ povprečji</span></p><p>\(S_{xy} = 30500 - 5 \cdot 78 \cdot 77 = 470\), \(S_{xx} = 31150 - 30420 = 730\), \(S_{yy} = 630\) <span class="nn-op">/ vsote</span></p><p>(a) \(\hat b = \frac{470}{730} = 0{,}644\), \(\hat a = 77 - 0{,}644 \cdot 78 = 26{,}78\) <span class="nn-op">/ premica</span></p></div></li>
+              <li><p class="korak">Izračunaj \(D\).</p><div class="na-nalogi"><p>\(s_y^2 = \frac{630}{4} = 157{,}5\) <span class="nn-op">/ \(\frac{S_{yy}}{n-1}\)</span></p><p>\(s_\varepsilon^2 = \frac{630 - 0{,}644 \cdot 470}{3} = 109{,}13\), \(s_\varepsilon = 10{,}45\) <span class="nn-op">/ \(\frac{S_{yy} - \hat b S_{xy}}{n-2}\)</span></p><p>(b) \(D = 1 - \frac{109{,}13}{157{,}5} = 0{,}307\) <span class="nn-op">/ \(1 - \frac{s_\varepsilon^2}{s_y^2}\)</span></p></div></li>
+              <li><p class="korak">Točkasta napoved \(y_0\).</p><div class="na-nalogi"><p>\(y_0 = 26{,}78 + 0{,}644 \cdot 80 = 78{,}3\) <span class="nn-op">/ vstavi \(x_0 = 80\)</span></p></div></li>
+              <li><p class="korak">\(TS = t_{\alpha/2;\,n-2} \cdot s_\varepsilon\sqrt{\frac{n+1}{n} + \frac{(x_0 - \bar x)^2}{S_{xx}}}\).</p><div class="na-nalogi"><p>\(t_{0{,}005;3} = 5{,}841\) <span class="nn-op">/ \(df = 3\)</span></p><p>\(\sqrt{1{,}2 + \frac{4}{730}} = 1{,}098\) <span class="nn-op">/ koren</span></p><p>\(TS = 5{,}841 \cdot 10{,}45 \cdot 1{,}098 = 67{,}0\) <span class="nn-op">/ pomnoži</span></p></div></li>
+              <li><p class="korak">Zapiši interval in ga razloži.</p><div class="na-nalogi"><p>(c) \([11{,}3;\ 145{,}3]\), smiselno \([11{,}3;\ 100]\) <span class="nn-op">/ \(78{,}3 \mp 67{,}0\)</span></p><p>interval je zelo širok: majhen \(n\), šibka povezanost</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(y = 2{,}1 + 1{,}3x\), \(n = 5\), \(\bar x = 3\), \(S_{xx} = 10\), \(s_\varepsilon = 0{,}606\). 95 % interval za napoved pri \(x_0 = 4\).</p><div class="na-nalogi"><p>\(y_0 = 2{,}1 + 1{,}3 \cdot 4 = 7{,}3\) <span class="nn-op">/ vstavi</span></p><p>\(t_{0{,}025;3} = 3{,}182\) <span class="nn-op">/ \(df = 3\)</span></p><p>\(\sqrt{1{,}2 + \frac{1}{10}} = 1{,}140\) <span class="nn-op">/ koren</span></p><p>\(TS = 3{,}182 \cdot 0{,}606 \cdot 1{,}140 = 2{,}20\) <span class="nn-op">/ pomnoži</span></p><p>\([5{,}1;\ 9{,}5]\) <span class="nn-op">/ \(7{,}3 \mp 2{,}2\)</span></p></div></li>
+              <li><p class="korak">\(y = 12{,}5 - 1{,}1x\), \(n = 4\), \(\bar x = 5\), \(S_{xx} = 20\), \(s_\varepsilon = 0{,}949\). 95 % interval za napoved pri \(x_0 = 5\).</p><div class="na-nalogi"><p>\(y_0 = 12{,}5 - 1{,}1 \cdot 5 = 7\) <span class="nn-op">/ vstavi</span></p><p>\(t_{0{,}025;2} = 4{,}303\) <span class="nn-op">/ \(df = 2\)</span></p><p>\(\sqrt{1{,}25 + 0} = 1{,}118\) <span class="nn-op">/ \(x_0 = \bar x\)</span></p><p>\(TS = 4{,}303 \cdot 0{,}949 \cdot 1{,}118 = 4{,}56\) <span class="nn-op">/ pomnoži</span></p><p>\([2{,}44;\ 11{,}56]\) <span class="nn-op">/ \(7 \mp 4{,}56\)</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -218,7 +250,7 @@
           </div>
           <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
             <p>Čas učenja in uspeh (podatki v nalogi 1). (a) Razsevni diagram. (b) Regresijska premica. (c) \(D\). (d) 95 % intervala za \(a\) in \(b\). (e) Koliko točk doseže študent, ki se uči 18 ur (\(\alpha = 0{,}05\))?</p>
-            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a), (b) <a href="#tip-1">Naloga 1</a>: \(y = 21{,}69 + 3{,}471x\). (c) <a href="#tip-2">Naloga 2</a>: \(D = 0{,}947\). (d) <a href="#tip-3">Naloga 3</a>: \(a \in [14{,}33;\ 29{,}06]\), \(b \in [2{,}84;\ 4{,}10]\).</p><p>(e) \(y_0 = 21{,}69 + 3{,}471 \cdot 18 = 84{,}2\,\%\). \(TS = 2{,}306 \cdot 5{,}281 \cdot \sqrt{1{,}1 + \frac{64}{376}} = 2{,}306 \cdot 5{,}281 \cdot 1{,}127 = 13{,}72\). \(y(18) \in [70{,}4;\ 97{,}9]\,\%\).</p></details></article>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a), (b) <a href="#tip-1">Naloga 1</a>: \(y = 21{,}69 + 3{,}471x\). (c) <a href="#tip-2">Naloga 2</a>: \(D = 0{,}947\). (d) <a href="#tip-4">Naloga 4</a>: \(a \in [14{,}33;\ 29{,}06]\), \(b \in [2{,}84;\ 4{,}10]\).</p><p>(e) \(y_0 = 21{,}69 + 3{,}471 \cdot 18 = 84{,}2\,\%\). \(TS = 2{,}306 \cdot 5{,}281 \cdot \sqrt{1{,}1 + \frac{64}{376}} = 2{,}306 \cdot 5{,}281 \cdot 1{,}127 = 13{,}72\). \(y(18) \in [70{,}4;\ 97{,}9]\,\%\).</p></details></article>
           <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
             <p>Starost in absentizem (podatki v nalogi 4). (a) Razsevni diagram. (b) Premica. (c) \(D\). (d) Testa za \(a\) in \(b\) (\(\alpha = 0{,}05\)). (e) 95 % interval za število dni odsotnosti 42-letnega delavca.</p>
             <details class="st-resitev"><summary>Rešitev po korakih</summary><figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Starost in dnevi odsotnosti z regresijsko premico" xmlns="http://www.w3.org/2000/svg">
@@ -245,7 +277,7 @@
 <circle cx="191.7" cy="143.8" r="4" class="s-tocka"/>
 <circle cx="229.2" cy="171.6" r="4" class="s-tocka"/>
 <text x="444" y="250" text-anchor="end" class="s-txt-muted">starost (let)</text><text x="56" y="26" class="s-txt-muted">dni odsotnosti</text>
-</svg><figcaption>(a) Padajoč oblak točk.</figcaption></figure><p>(b) \(y = 17{,}11 - 0{,}336x\): vsako leto starosti v povprečju pomeni 0,34 dneva manj odsotnosti. (c) \(s_y^2 = \frac{148{,}9}{9} = 16{,}54\), \(s_\varepsilon^2 = 4{,}984\): \(D = 1 - \frac{4{,}984}{16{,}54} = 0{,}699\); starost pojasni 69,9 % razlik v odsotnosti. (d) <a href="#tip-4">Naloga 4</a>: oba koeficienta sta značilno različna od 0.</p><p>(e) \(y_0 = 17{,}11 - 0{,}3357 \cdot 42 = 3{,}0\) dni. \(TS = 2{,}306 \cdot 2{,}233 \cdot \sqrt{1{,}1 + \frac{(42 - 32{,}8)^2}{967{,}6}} = 2{,}306 \cdot 2{,}233 \cdot 1{,}090 = 5{,}61\). \([-2{,}6;\ 8{,}6]\); ker odsotnost ne more biti negativna: \([0;\ 8{,}6]\) dni.</p></details></article>
+</svg><figcaption>(a) Padajoč oblak točk.</figcaption></figure><p>(b) \(y = 17{,}11 - 0{,}336x\): vsako leto starosti v povprečju pomeni 0,34 dneva manj odsotnosti. (c) \(s_y^2 = \frac{148{,}9}{9} = 16{,}54\), \(s_\varepsilon^2 = 4{,}984\): \(D = 1 - \frac{4{,}984}{16{,}54} = 0{,}699\); starost pojasni 69,9 % razlik v odsotnosti. (d) <a href="#tip-5">Naloga 5</a>: oba koeficienta sta značilno različna od 0.</p><p>(e) \(y_0 = 17{,}11 - 0{,}3357 \cdot 42 = 3{,}0\) dni. \(TS = 2{,}306 \cdot 2{,}233 \cdot \sqrt{1{,}1 + \frac{(42 - 32{,}8)^2}{967{,}6}} = 2{,}306 \cdot 2{,}233 \cdot 1{,}090 = 5{,}61\). \([-2{,}6;\ 8{,}6]\); ker odsotnost ne more biti negativna: \([0;\ 8{,}6]\) dni.</p></details></article>
           <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
             <p>Letni prihodek \(x\) (1000 €): 14, 18, 22, 28, 35, 39, 42; delež za hrano \(y\) (%): 35, 33, 32, 29, 23, 19, 17. (a) Razsevni diagram. (b) Premica. (c) \(D\). (d) Napoved, koliko denarja porabi družina s 20 000 € prihodka za hrano, in 95 % interval.</p>
             <details class="st-resitev"><summary>Rešitev po korakih</summary><figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Prihodek in delež za hrano z regresijsko premico" xmlns="http://www.w3.org/2000/svg">

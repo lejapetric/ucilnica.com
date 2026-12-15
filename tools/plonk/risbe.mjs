@@ -1587,5 +1587,21 @@ risbe.drevo_verjetnosti = () => {
   return c.svg("P(A) = 0,012 + 0,020 = 0,032; P(H₂ | A) = 0,020 / 0,032 = 0,625");
 };
 
+risbe.regresija_ostanki = () => {
+  const c = platno("pr-ro", { x0: -0.8, x1: 9.6, y0: -0.9, y1: 10.2, u: 21, osi: false });
+  c.crta([0, 0], [6.6, 0], "s-os"); c.crta([0, 0], [0, 9.8], "s-os");
+  for (let x = 1; x <= 5; x++) c.napis([x, 0], String(x), "s-txt-b", 0, 14, "middle");
+  for (const y of [2, 4, 6, 8]) { c.crta([-0.12, y], [0, y], "s-os"); c.napis([0, y], String(y), "s-txt-b", -5, 4, "end"); }
+  const y = [3, 5, 6, 8, 8];
+  c.krivulja(0, 5.8, (x) => [x, 2.1 + 1.3 * x], "s-k1");
+  y.forEach((v, i) => { const x = i + 1; c.crta([x, v], [x, 2.1 + 1.3 * x], "s-k2"); c.tocka([x, v], "s-tocka-2"); });
+  c.tocka([3, 6]);
+  c.napis([3, 6], "(x̄, ȳ)", "s-txt-k1", -8, -6, "end");
+  c.napis([5, 8], "εᵢ", "s-txt-k2", 8, 12, "start");
+  c.napis([5.8, 2.1 + 1.3 * 5.8], "ŷ = 2,1 + 1,3x", "s-txt-k1", 8, 6, "start");
+  c.napis([0, 2.1], "â", "s-txt-k1", 8, 4, "start");
+  return c.svg("Premica gre skozi (x̄, ȳ) in minimizira vsoto kvadratov ostankov εᵢ");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
