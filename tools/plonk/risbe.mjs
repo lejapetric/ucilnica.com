@@ -2492,5 +2492,21 @@ risbe.perspektive = () => {
   return c.svg("Teoretske perspektive v sociologiji");
 };
 
+risbe.stratificirani_vzorec = () => {
+  const c = platno("pr-sv", { x0: 0, x1: 20, y0: -1.2, y1: 4.2, u: 24, osi: false });
+  const U = 24;
+  const pl = [["gimn.", 0.35, "#E0E7FF"], ["strok.", 0.45, "#DCFCE7"], ["pokl.", 0.20, "#FEF3C7"]];
+  let x = 0.2;
+  pl.forEach(([t, d, f]) => { const w = 8 * d; c.d(`<rect x="${c.X(x)}" y="${c.Y(3.6)}" width="${w * U}" height="${1.4 * U}" fill="${f}" stroke="#5B6178"/>`); const p = `${Math.round(d * 100)} %`; if (d < 0.3) { c.napis([x + w / 2, 2.9], t, "s-txt-b", 0, -2, "middle"); c.napis([x + w / 2, 2.9], p, "s-txt-b", 0, 12, "middle"); } else c.napis([x + w / 2, 2.9], `${t} ${p}`, "s-txt-b", 0, 5, "middle"); x += w; });
+  c.napis([4.2, 3.6], "populacija", "s-txt-k2", 0, -6, "middle");
+  x = 11.6;
+  pl.forEach(([t, d, f]) => { const w = 8 * d; c.d(`<rect x="${c.X(x)}" y="${c.Y(3.6)}" width="${w * U}" height="${1.4 * U}" fill="${f}" stroke="#5B6178"/>`); c.napis([x + w / 2, 2.9], `${Math.round(d * 400)}`, "s-txt-b", 0, 5, "middle"); x += w; });
+  c.napis([15.6, 3.6], "vzorec 400", "s-txt-k2", 0, -6, "middle");
+  c.crta([8.5, 2.9], [11.3, 2.9], "s-k1"); c.d(`<path d="M${c.X(11.3)},${c.Y(2.9)} l-9,-5 l0,10 Z" fill="#2563EB"/>`);
+  c.napis([10, 0.9], "vsaka plast v vzorcu v enakem deležu kot v populaciji", "s-txt-k1", 0, 5, "middle");
+  c.napis([10, 0], "35 % · 400 = 140; 45 % · 400 = 180; 20 % · 400 = 80", "s-txt-b", 0, 5, "middle");
+  return c.svg("Stratificirani vzorec");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
