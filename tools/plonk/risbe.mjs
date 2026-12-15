@@ -2297,5 +2297,18 @@ risbe.vzgojni_stili = () => {
   return c.svg("Vzgojni stili: toplina × zahteve");
 };
 
+risbe.kohlberg = () => {
+  const c = platno("pr-kb", { x0: 0, x1: 20, y0: -1.0, y1: 4.0, u: 24, osi: false });
+  const U = 24;
+  const st = [["predkonvencionalna", "kazen, korist", "#FEE2E2", 0.2], ["konvencionalna", "drugi, zakon", "#FEF9C3", 1.4], ["postkonvencionalna", "načela, pravice", "#DCFCE7", 2.6]];
+  st.forEach(([t, o, f, y], i) => {
+    const x = 0.4 + i * 6.4;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 1.2)}" width="${6.2 * U}" height="${1.2 * U}" rx="3" fill="${f}" stroke="#5B6178" stroke-width="1"/>`);
+    c.napis([x + 3.1, y + 0.6], t, "s-txt-b", 0, 5, "middle");
+    c.napis([x + 3.1, y], o, "s-txt-k1", 0, 16, "middle");
+  });
+  return c.svg("Kohlberg: zakaj je prav, ne kaj je prav, določa raven");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
