@@ -2778,5 +2778,21 @@ risbe.svobodna_volja = () => {
   return c.svg("Svobodna volja in determinizem");
 };
 
+risbe.casovni_trak_19 = () => {
+  const c = platno("pr-ct19", { x0: 0, x1: 20, y0: -3.4, y1: 4.6, u: 24, osi: false });
+  const sx = (l) => 0.6 + (l - 1770) / 150 * 18.8;
+  const d = [[1776, "neodvisnost ZDA", 1], [1789, "franc. revolucija", -1], [1804, "Napoleon cesar", 2], [1815, "dunajski kongres", -2], [1848, "pomlad narodov", 1], [1861, "Italija", -1], [1867, "dualizem", 3], [1871, "Nemčija", -2], [1878, "berlinski kongres", 2], [1885, "delitev Afrike", -1], [1914, "1. sv. vojna", 1]];
+  c.crta([0.3, 0], [19.7, 0], "s-k1");
+  d.forEach(([l, t, s]) => {
+    const x = sx(l), y = s * 1.15;
+    c.crta([x, 0], [x, y], "s-pom");
+    c.tocka([x, 0]);
+    const an = l === 1776 ? "start" : l === 1914 ? "end" : "middle", dx = l === 1776 ? -6 : l === 1914 ? 6 : 0;
+    c.napis([x, y], `${l}`, "s-txt-k2", dx, s > 0 ? -16 : 12, an);
+    c.napis([x, y], t, "s-txt-b", dx, s > 0 ? -3 : 25, an);
+  });
+  return c.svg("Časovni trak 1776–1914");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
