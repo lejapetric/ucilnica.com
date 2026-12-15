@@ -89,6 +89,10 @@
               <li><p class="korak">Omrežje.</p><div class="na-nalogi"><p>77 leži v bloku 64–95 → 192.168.10.64.</p></div></li>
               <li><p class="korak">Razpršeni in obseg.</p><div class="na-nalogi"><p>192.168.10.95; gostitelji .65–.94 (30).</p></div></li>
               </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">10.0.5.130/26</p><div class="na-nalogi"><p>/26 → maska .192 → blok 64 <span class="nn-op">/ velikost bloka</span></p><p>130 leži v bloku 128–191 → 10.0.5.128 <span class="nn-op">/ omrežje</span></p><p>10.0.5.191; gostitelji .129–.190 (62) <span class="nn-op">/ razpršeni, obseg</span></p></div></li>
+              <li><p class="korak">172.16.4.45/28</p><div class="na-nalogi"><p>/28 → maska .240 → blok 16 <span class="nn-op">/ velikost bloka</span></p><p>45 leži v bloku 32–47 → 172.16.4.32 <span class="nn-op">/ omrežje</span></p><p>172.16.4.47; gostitelji .33–.46 (14) <span class="nn-op">/ razpršeni, obseg</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -118,6 +122,10 @@
               <li><p class="korak">Odstrani vodilne ničle.</p><div class="na-nalogi"><p>2001:db8:0:0:1:0:0:1.</p></div></li>
               <li><p class="korak">Najdaljše zaporedje ničel nadomesti s ::.</p><div class="na-nalogi"><p>Dve enako dolgi: izberi prvo.</p></div></li>
               <li><p class="korak">Rezultat.</p><div class="na-nalogi"><p>2001:db8::1:0:0:1.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">fe80:0000:0000:0000:0204:61ff:fe9d:f156</p><div class="na-nalogi"><p>fe80:0:0:0:204:61ff:fe9d:f156 <span class="nn-op">/ vodilne ničle</span></p><p>tri zaporedne ničle → :: <span class="nn-op">/ najdaljše zaporedje</span></p><p>fe80::204:61ff:fe9d:f156 <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">2001:0db8:0000:0001:0000:0000:0000:0abc</p><div class="na-nalogi"><p>2001:db8:0:1:0:0:0:abc <span class="nn-op">/ vodilne ničle</span></p><p>tri zaporedne ničle na koncu → :: (posamezna ničla ostane) <span class="nn-op">/ najdaljše zaporedje</span></p><p>2001:db8:0:1::abc <span class="nn-op">/ rezultat</span></p></div></li>
               </ol>
             </div>
           </div>
