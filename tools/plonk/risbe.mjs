@@ -2524,5 +2524,28 @@ risbe.verske_organizacije = () => {
   return c.svg("Vrste verskih organizacij");
 };
 
+risbe.reprodukcija_neenakosti = () => {
+  const c = platno("pr-rn", { x0: 0, x1: 20, y0: 0, y1: 6.4, u: 24, osi: false });
+  const U = 24;
+  const box = (x, y, w, t1, t2, f) => {
+    c.d(`<rect x="${c.X(x - w / 2)}" y="${c.Y(y + 0.7)}" width="${w * U}" height="${1.4 * U}" rx="5" fill="${f}" stroke="#5B6178"/>`);
+    c.napis([x, y], t1, "s-txt-b", 0, -1, "middle"); c.napis([x, y], t2, "s-txt-k3", 0, 13, "middle");
+  };
+  const pus = (a, b) => {
+    c.crta(a, b, "s-k1");
+    const dx = c.X(b[0]) - c.X(a[0]), dy = c.Y(b[1]) - c.Y(a[1]), L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    const X = c.X(b[0]), Y = c.Y(b[1]);
+    c.d(`<path d="M${X},${Y} L${X - 9 * ux - 5 * uy},${Y - 9 * uy + 5 * ux} L${X - 9 * ux + 5 * uy},${Y - 9 * uy - 5 * ux} Z" fill="#2563EB"/>`);
+  };
+  box(4, 5, 6.4, "poreklo staršev", "izobrazba, dohodek", "#E0E7FF");
+  box(16, 5, 6.4, "kulturni kapital", "jezik, knjige, navade", "#DCFCE7");
+  box(16, 1.4, 6.4, "šolski uspeh", "ocene, vpis na študij", "#FEF3C7");
+  box(4, 1.4, 6.4, "poklic in sloj otroka", "isti položaj kot starši", "#FCE7F3");
+  pus([7.3, 5], [12.7, 5]); pus([16, 4.3], [16, 2.15]); pus([12.7, 1.4], [7.3, 1.4]); pus([4, 2.1], [4, 4.25]);
+  c.napis([10, 3.2], "šola reproducira neenakosti", "s-txt-k2", 0, 0, "middle");
+  c.napis([10, 3.2], "(Bourdieu)", "s-txt-k2", 0, 14, "middle");
+  return c.svg("Reprodukcija neenakosti v šoli");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
