@@ -2366,5 +2366,18 @@ risbe.muller_lyer = () => {
   return c.svg("Müller-Lyerjeva iluzija: dražljaj obstaja, zaznava je napačna");
 };
 
+risbe.aktivno_prebivalstvo = () => {
+  const c = platno("pr-akt", { x0: 0, x1: 20, y0: -0.4, y1: 5.0, u: 24, osi: false });
+  const U = 24;
+  const sk = (x, y, w, t, f) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 1.1)}" width="${w * U}" height="${1.1 * U}" rx="4" fill="${f}" stroke="#5B6178" stroke-width="1.1"/>`); c.napis([x + w / 2, y + 0.55], t, "s-txt-b", 0, 5, "middle"); };
+  sk(5, 3.6, 10, "delovno sposobno prebivalstvo", "#F3F4F6");
+  sk(1, 1.8, 8, "aktivni", "#E0E7FF"); sk(11, 1.8, 8, "neaktivni (dijaki, upokojenci)", "#fff");
+  sk(0.2, 0, 4.6, "delovno aktivni", "#DCFCE7"); sk(5.2, 0, 4.6, "brezposelni", "#FEE2E2");
+  c.crta([10, 3.6], [5, 2.9], "s-pom"); c.crta([10, 3.6], [15, 2.9], "s-pom");
+  c.crta([5, 1.8], [2.5, 1.1], "s-pom"); c.crta([5, 1.8], [7.5, 1.1], "s-pom");
+  c.napis([15, 0.55], "stopnja = brezposelni : aktivni · 100", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Stopnja brezposelnosti se računa od aktivnih, ne od vseh prebivalcev");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
