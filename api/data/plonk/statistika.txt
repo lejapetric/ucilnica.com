@@ -13,6 +13,7 @@ nominalna :: samo enako ali različno :: krvna skupina
 ordinalna :: kategorije imajo vrstni red :: izobrazba, ocena zadovoljstva
 intervalna :: razlike imajo pomen, ničla je dogovorjena :: temperatura v °C
 razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
+@ merske_lestvice :: Kako določiš mersko lestvico
 ! Šifre (1 = moški, 2 = ženska) ne naredijo spremenljivke številske.
 ! Intervalna lestvica nima smiselnih razmerij: 20 °C ni »dvakrat topleje« kot 10 °C.
 

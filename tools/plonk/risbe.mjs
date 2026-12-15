@@ -1621,5 +1621,19 @@ risbe.kriticno_obmocje = () => {
   return c.svg("Desnostranski test (H₁: μ > μ₀): kritično območje je desni rep s ploščino α");
 };
 
+risbe.merske_lestvice = () => {
+  const c = platno("pr-ml", { x0: 0, x1: 25.6, y0: 0, y1: 7.6, u: 19, osi: false });
+  const sk = (p, t, cls, w) => { c.d(`<rect x="${c.X(p[0] - w / 2)}" y="${c.Y(p[1] + 0.65)}" width="${w * 19}" height="${1.3 * 19}" rx="6" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>`); c.napis(p, t, cls, 0, 5, "middle"); };
+  const q = [[3.2, 6.4, "vrstni red?"], [10.4, 6.4, "enake razlike?"], [17.6, 6.4, "prava ničla?"]];
+  const k = [[3.2, 1.2, "nominalna"], [10.4, 1.2, "ordinalna"], [17.6, 1.2, "intervalna"], [22.8, 3.8, "razmernostna"]];
+  c.crta([5.4, 6.4], [7.5, 6.4], "s-k1"); c.crta([13.3, 6.4], [15.4, 6.4], "s-k1"); c.crta([19.8, 6.1], [22.0, 4.45], "s-k1");
+  for (const [x] of q) c.crta([x, 5.75], [x, 1.85], "s-k2");
+  q.forEach(([x, y, t]) => sk([x, y], t, "s-txt-b", x === 10.4 ? 5.8 : 4.4));
+  k.forEach(([x, y, t], i) => sk([x, y], t, i === 3 ? "s-txt-k1" : "s-txt-k2", i === 3 ? 5.2 : 4.2));
+  c.napis([6.45, 6.4], "da", "s-txt-k1", 0, -6, "middle"); c.napis([14.35, 6.4], "da", "s-txt-k1", 0, -6, "middle"); c.napis([21.0, 5.4], "da", "s-txt-k1", 8, 0, "start");
+  for (const [x] of q) c.napis([x, 3.8], "ne", "s-txt-k2", 6, 4, "start");
+  return c.svg("Merske lestvice: odgovarjaj na vprašanja od leve proti desni");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
