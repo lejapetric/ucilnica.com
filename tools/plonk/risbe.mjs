@@ -1316,5 +1316,26 @@ risbe.pse_bloki = () => {
   return c.svg("Stopničasta črta loči kovine od nekovin; ob njej so polkovine");
 };
 
+risbe.polimeri_mreze = () => {
+  const c = platno("pr-pm", { x0: -0.4, x1: 18.4, y0: -1.8, y1: 5.0, u: 18, osi: false });
+  const verige = (x, fazni) => {
+    const ys = [0.6, 1.8, 3.0, 4.2];
+    ys.forEach((y0, i) => c.krivulja(0, 5, (t) => [x + t, y0 + 0.25 * Math.sin(2.2 * t + fazni[i])], "s-k1"));
+    return ys;
+  };
+  const most = (x, y0, y1, fz) => {
+    const a = y0 + 0.25 * Math.sin(2.2 * (x.t) + fz[0]), b = y1 + 0.25 * Math.sin(2.2 * (x.t) + fz[1]);
+    c.crta([x.x + x.t, a], [x.x + x.t, b], "s-k2");
+  };
+  const fz = [0, 1.3, 2.6, 0.7];
+  const ys1 = verige(0, fz); const ys2 = verige(6.5, fz); const ys3 = verige(13, fz);
+  for (const t of [1.2, 3.6]) most({ x: 6.5, t }, ys2[1], ys2[2], [fz[1], fz[2]]);
+  for (const [t, i] of [[0.7, 0], [2.0, 1], [3.1, 2], [4.3, 0], [1.4, 2], [3.8, 1], [2.6, 0], [4.6, 2]]) most({ x: 13, t }, ys3[i], ys3[i + 1], [fz[i], fz[i + 1]]);
+  c.napis([2.5, -0.2], "termoplast", "s-txt-b", 0, 12, "middle"); c.napis([2.5, -0.2], "linearne verige", "s-txt-k3", 0, 27, "middle");
+  c.napis([9.0, -0.2], "elastomer", "s-txt-b", 0, 12, "middle"); c.napis([9.0, -0.2], "redki mostički", "s-txt-k3", 0, 27, "middle");
+  c.napis([15.5, -0.2], "duroplast", "s-txt-b", 0, 12, "middle"); c.napis([15.5, -0.2], "gosto zamrežen", "s-txt-k3", 0, 27, "middle");
+  return c.svg("Termoplast se pri segrevanju zmehča, duroplast razpade");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
