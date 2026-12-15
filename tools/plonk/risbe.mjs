@@ -1108,5 +1108,23 @@ risbe.halogenoalkan_reakcije = () => {
   return c.svg("Halogenoalkan: v vodni raztopini baze substitucija (alkohol), z amoniakom amin, z bazo v etanolu eliminacija (alken)");
 };
 
+risbe.energijski_diagram_kat = () => {
+  const c = platno("pr-ek", { x0: -1.4, x1: 12.4, y0: -0.8, y1: 7.0, u: 20, osi: false });
+  c.d(`<defs><marker id="pr-ek-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const dvo = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-start="url(#pr-ek-q)" marker-end="url(#pr-ek-q)"/>`);
+  c.crta([0, 0], [11.6, 0], "s-os"); c.crta([0, 0], [0, 6.6], "s-os");
+  c.napis([0, 6.6], "H", "s-txt-b", 6, 4, "start"); c.napis([11.6, 0], "potek reakcije", "s-txt-b", 0, 15, "end");
+  const R = 3.0, P = 1.2;
+  const krivulja = (vrh, cls) => c.krivulja(0, 1, (t) => [1 + 9.6 * t, t < 0.5 ? R + (vrh - R) * Math.sin(Math.PI * t) ** 2 : P + (vrh - P) * Math.sin(Math.PI * t) ** 2], cls);
+  krivulja(6.0, "s-k1"); krivulja(4.4, "s-k2");
+  c.napis([5.8, 6.0], "brez katalizatorja", "s-txt-k1", 8, -4, "start");
+  c.napis([5.8, 4.4], "s katalizatorjem", "s-txt-k2", 8, -2, "start");
+  dvo([2.2, R], [2.2, 6.0], "s-k1"); c.napis([2.2, 4.5], "Eₐ", "s-txt-k1", -5, 4, "end");
+  dvo([3.6, R], [3.6, 4.4], "s-k2"); c.napis([3.6, 3.7], "Eₐ′", "s-txt-k2", 5, 4, "start");
+  dvo([10.8, R], [10.8, P], "s-k3"); c.napis([10.8, 2.1], "ΔH", "s-txt-k3", 5, 4, "start");
+  c.crta([1, R], [10.8, R], "s-os");
+  return c.svg("Katalizator zniža aktivacijsko energijo, ΔH ostane enaka (eksotermna reakcija)");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
