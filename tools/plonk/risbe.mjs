@@ -3427,5 +3427,27 @@ risbe.famiglia_parole = () => {
   return c.svg("Besedna družina v italijanščini");
 };
 
+risbe.preposizioni_articolate = () => {
+  const c = platno("pr-pa", { x0: 0, x1: 20, y0: 0, y1: 6.6, u: 24, osi: false });
+  const U = 24, w = 2.45, h = 0.92;
+  const gl = ["", "il", "lo", "l'", "la", "i", "gli", "le"];
+  const vr = [["di", "del", "dello", "dell'", "della", "dei", "degli", "delle"], ["a", "al", "allo", "all'", "alla", "ai", "agli", "alle"], ["da", "dal", "dallo", "dall'", "dalla", "dai", "dagli", "dalle"], ["in", "nel", "nello", "nell'", "nella", "nei", "negli", "nelle"], ["su", "sul", "sullo", "sull'", "sulla", "sui", "sugli", "sulle"]];
+  gl.forEach((t, i) => {
+    const x = 0.3 + i * w;
+    c.d(`<rect x="${c.X(x)}" y="${c.Y(6.4)}" width="${w * U}" height="${h * U}" fill="#F1F5F9" stroke="#C9CCD6"/>`);
+    c.napis([x + w / 2, 6.4 - h / 2], t, "s-txt-b", 0, 5, "middle");
+  });
+  vr.forEach((r, j) => {
+    const y = 6.4 - (j + 1) * h;
+    r.forEach((t, i) => {
+      const x = 0.3 + i * w;
+      c.d(`<rect x="${c.X(x)}" y="${c.Y(y)}" width="${w * U}" height="${h * U}" fill="${i === 0 ? "#F1F5F9" : "#FFFFFF"}" stroke="#C9CCD6"/>`);
+      c.napis([x + w / 2, y - h / 2], t, i === 0 ? "s-txt-b" : "s-txt-k1", 0, 5, "middle");
+    });
+  });
+  c.napis([10, 0.2], "con, per, tra/fra se ne združujejo: con il, per la", "s-txt-muted", 0, 5, "middle");
+  return c.svg("Členkovani predlogi");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
