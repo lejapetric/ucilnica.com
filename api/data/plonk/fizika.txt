@@ -158,6 +158,8 @@ influenca :: prerazporeditev naboja v prevodniku :: elektroskop
 zaporedno \(R = R_1 + R_2\) :: isti tok :: \(2\ \Omega + 3\ \Omega = 5\ \Omega\)
 vzporedno \(\frac1R = \frac1{R_1} + \frac1{R_2}\) :: ista napetost :: \(6\ \Omega \parallel 3\ \Omega = 2\ \Omega\)
 \(\sum I_{v} = \sum I_{iz}\) :: Kirchhoff: razvejišče :: 3 A noter: 1 A + 2 A ven
+@ vezje_mesano :: \(I = \frac{U}{R_1 + R_{23}}\), \(U_{23} = I R_{23}\), \(I_2 = \frac{U_{23}}{R_2}\)
+
 ## Delo in moč
 \(P = UI = I^2 R = \frac{U^2}{R}\) :: moč :: \(230\ \text{V}, 2\ \text{A}\): \(460\ \text{W}\)
 \(A = Pt\) :: delo (kWh) :: 2 kW 3 h: 6 kWh

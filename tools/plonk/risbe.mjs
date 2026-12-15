@@ -800,5 +800,20 @@ risbe.ploscni_kondenzator = () => {
   return c.svg("Homogeno polje med ploščama kaže od + proti −; sila na elektron kaže nasproti polju");
 };
 
+risbe.vezje_mesano = () => {
+  const c = platno("pr-vm", { x0: -1.0, x1: 10.0, y0: -1.2, y1: 5.2, u: 24, osi: false });
+  const up = (x, y, w, h, t) => { c.d(`<rect class="s-k1" x="${c.X(x)}" y="${c.Y(y + h / 2)}" width="${w * 24}" height="${h * 24}" fill="#fff"/>`); c.napis([x + w / 2, y], t, "s-txt-k1", 0, 4, "middle"); };
+  c.crta([0, 0], [0, 1.9], "s-k3"); c.crta([0, 2.3], [0, 4], "s-k3"); c.crta([0, 4], [9, 4], "s-k3"); c.crta([9, 4], [9, 0], "s-k3");
+  c.crta([0, 0], [4, 0], "s-k3"); c.crta([4, 0], [4, 1.2], "s-k3"); c.crta([4, 0], [4, -0.0], "s-k3");
+  c.crta([4, 1.2], [9, 1.2], "s-k3"); c.crta([4, -0.6], [9, -0.6], "s-k3"); c.crta([4, 1.2], [4, -0.6], "s-k3"); c.crta([9, 1.2], [9, -0.6], "s-k3");
+  up(1.8, 4, 2.0, 0.8, "R₁");
+  up(5.5, 1.2, 2.0, 0.8, "R₂"); up(5.5, -0.6, 2.0, 0.8, "R₃");
+  c.d(`<line class="s-k2" x1="${c.X(-0.3)}" y1="${c.Y(2.3)}" x2="${c.X(0.3)}" y2="${c.Y(2.3)}"/>`);
+  c.d(`<line class="s-k2" x1="${c.X(-0.15)}" y1="${c.Y(1.9)}" x2="${c.X(0.15)}" y2="${c.Y(1.9)}"/>`);
+  c.napis([0, 2.1], "U", "s-txt-k2", -10, 4, "end");
+  c.napis([6.2, 2.5], "R₂₃ = R₂R₃/(R₂+R₃)", "s-txt-b", 0, 4, "middle");
+  return c.svg("Sestavljeno vezje: najprej nadomesti vzporedni del, nato prištej zaporedni upor; R = R₁ + R₂₃");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
