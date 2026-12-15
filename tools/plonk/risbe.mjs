@@ -2023,5 +2023,23 @@ risbe.drevo_kode = () => {
   return c.svg("Koda s predpono kot drevo: levo 0, desno 1; najpogostejši znak ima najkrajšo kodo");
 };
 
+risbe.raster_vektor = () => {
+  const c = platno("pr-rv", { x0: 0, x1: 20, y0: -1.0, y1: 6.0, u: 24, osi: false });
+  const U = 24, n = 10, a = 0.5, x0 = 1, y0 = 0.4, cx = 2.5, cy = 2.5, R = 2.1;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const px = (i + 0.5) * a, py = (j + 0.5) * a, in_ = Math.hypot(px - cx, py - cy) <= R;
+    c.d(`<rect x="${c.X(x0 + i * a)}" y="${c.Y(y0 + (j + 1) * a)}" width="${a * U}" height="${a * U}" fill="${in_ ? "#4F46E5" : "#fff"}" stroke="#CBD5E1" stroke-width="0.6"/>`);
+  }
+  c.napis([x0 + 2.5, 0.4], "rastrska: mreža točk", "s-txt-b", 0, 16, "middle");
+  c.napis([x0 + 2.5, 0.4], "povečava → nazobčano", "s-txt-k2", 0, 32, "middle");
+  c.d(`<circle cx="${c.X(10.5)}" cy="${c.Y(2.9)}" r="${2.1 * U}" fill="#4F46E5"/>`);
+  c.napis([10.5, 0.4], "vektorska: krog (x, y, r)", "s-txt-b", 0, 16, "middle");
+  c.napis([10.5, 0.4], "povečava → ostro", "s-txt-k1", 0, 32, "middle");
+  c.napis([14.4, 4.4], "V = š · v · b", "s-txt-k2", 0, 0, "start");
+  c.napis([14.4, 4.4], "(bitov)", "s-txt-b", 0, 18, "start");
+  c.napis([14.4, 2.4], "raster: JPG, PNG", "s-txt-b", 0, 0, "start"); c.napis([14.4, 2.4], "vektor: SVG, PDF", "s-txt-b", 0, 18, "start");
+  return c.svg("Rastrska in vektorska slika");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

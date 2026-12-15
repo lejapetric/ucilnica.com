@@ -109,13 +109,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pretvori desetiško število 214 v dvojiški in šestnajstiški zapis. Koliko je \(1011\,0011_2\) desetiško?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Iz desetiškega v dvojiško: deli z 2 in zapisuj ostanke; preberi jih od zadnjega proti prvemu.</p><div class="na-nalogi"><p>214 : 2 = 107 (0), 107 : 2 = 53 (1), 53 : 2 = 26 (1), 26 : 2 = 13 (0), 13 : 2 = 6 (1), 6 : 2 = 3 (0), 3 : 2 = 1 (1), 1 : 2 = 0 (1). Torej \(214 = 1101\,0110_2\).</p></div></li>
-              <li><p class="korak">Iz dvojiškega v šestnajstiško: bite od desne razdeli v skupine po štiri in vsako zapiši z eno števko.</p><div class="na-nalogi"><p>\(1101 = 13 = \text{D}\), \(0110 = 6\), torej \(214 = \text{D6}_{16}\).</p></div></li>
-              <li><p class="korak">Iz dvojiškega v desetiško: seštej vrednosti mest (128, 64, 32, 16, 8, 4, 2, 1), kjer je enica.</p><div class="na-nalogi"><p>\(1011\,0011_2 = 128 + 32 + 16 + 2 + 1 = 179\).</p></div></li>
+              <li><p class="korak">Iz desetiškega v dvojiško: deli z 2, ostanke beri od spodaj navzgor.</p><div class="na-nalogi"><p>214 : 2 = 107, ostanek 0 <span class="nn-op">/ 1. ostanek</span></p><p>107 : 2 = 53, ostanek 1</p><p>53 : 2 = 26 (1), 26 : 2 = 13 (0)</p><p>13 : 2 = 6 (1), 6 : 2 = 3 (0)</p><p>3 : 2 = 1 (1), 1 : 2 = 0 (1) <span class="nn-op">/ zadnji ostanek</span></p><p>\(214 = 1101\,0110_2\) <span class="nn-op">/ beri navzgor</span></p></div></li>
+              <li><p class="korak">Iz dvojiškega v šestnajstiško: skupine po 4 bite.</p><div class="na-nalogi"><p>\(1101 = 13 = \text{D}\), \(0110 = 6\) <span class="nn-op">/ skupini</span></p><p>\(214 = \text{D6}_{16}\) <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">Iz dvojiškega v desetiško: seštej vrednosti mest z enico.</p><div class="na-nalogi"><p>\(1011\,0011_2 = 128 + 32 + 16 + 2 + 1\) <span class="nn-op">/ mesta z 1</span></p><p>\(= 179\) <span class="nn-op">/ vsota</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Katera barva je #FF8000?</p><div class="na-nalogi"><p>R = FF = 255, G = 80 = 128, B = 00 = 0: oranžna.</p></div></li>
-              <li><p class="korak">Koliko je največje število, ki ga zapišemo z 8 biti?</p><div class="na-nalogi"><p>\(1111\,1111_2 = 255\) (vseh vrednosti je 256).</p></div></li>
+              <li><p class="korak">Pretvori 75 v dvojiško in šestnajstiško.</p><div class="na-nalogi"><p>75 : 2 = 37 (1), 37 : 2 = 18 (1), 18 : 2 = 9 (0) <span class="nn-op">/ ostanki</span></p><p>9 : 2 = 4 (1), 4 : 2 = 2 (0), 2 : 2 = 1 (0), 1 : 2 = 0 (1) <span class="nn-op">/ ostanki</span></p><p>\(75 = 100\,1011_2\) <span class="nn-op">/ beri navzgor</span></p><p>\(0100 = 4\), \(1011 = \text{B}\): \(4\text{B}_{16}\) <span class="nn-op">/ skupine po 4</span></p></div></li>
+              <li><p class="korak">Koliko je \(\text{3F}_{16}\) desetiško in dvojiško?</p><div class="na-nalogi"><p>\(3 \cdot 16 + 15 = 63\) <span class="nn-op">/ desetiško</span></p><p>\(3 = 0011\), \(\text{F} = 1111\) <span class="nn-op">/ vsaka števka 4 biti</span></p><p>\(0011\,1111_2\) <span class="nn-op">/ dvojiško</span></p></div></li>
               </ol>
             </div>
 
@@ -130,8 +130,8 @@
               <li><p class="korak">Izberi obliko in jo utemelji.</p><div class="na-nalogi"><p>(a) opis, vektorsko (SVG, PDF); (b) posnetek, JPEG; (c) opis, MIDI; (d) PDF, po možnosti z elektronskim podpisom.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Katera zvrst MIME je spletna stran?</p><div class="na-nalogi"><p><code class="k">text/html</code>.</p></div></li>
-              <li><p class="korak">Zakaj je odprti standard boljša izbira za dolgoročno hrambo?</p><div class="na-nalogi"><p>Opis zapisa je javen, zato ga bodo programi znali brati tudi, ko izvirnega programa ne bo več.</p></div></li>
+              <li><p class="korak">Posnetek ali opis: a) zemljevid poti za tisk v velikem formatu, b) posnetek predavanja, c) tabela ocen za oddajo.</p><div class="na-nalogi"><p>a) opis: vektorsko (SVG, PDF) <span class="nn-op">/ povečevanje</span></p><p>b) posnetek: MP4 <span class="nn-op">/ resnični svet</span></p><p>c) opis: PDF <span class="nn-op">/ nespremenljivost</span></p></div></li>
+              <li><p class="korak">Posnetek ali opis: a) fotografija dogodka za splet, b) shema vezja, c) zvonjenje telefona iz not.</p><div class="na-nalogi"><p>a) posnetek: JPEG <span class="nn-op">/ resnični prizor</span></p><p>b) opis: SVG <span class="nn-op">/ liki</span></p><p>c) opis: MIDI <span class="nn-op">/ note</span></p></div></li>
               </ol>
             </div>
 
@@ -141,13 +141,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vrstica črno-bele slike je <code class="k">BBBBBBBBCCCBBBBBBBBBBBBB</code> (B bela, C črna točka). Zapiši jo s kodiranjem ponovitev in izračunaj razmerje stiskanja, če vsak znak zavzame en bajt. Ali je to zgoščevanje izgubno?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Poišči zaporedja enakih znakov in vsako zapiši kot število ponovitev in znak.</p><div class="na-nalogi"><p>8 B, 3 C, 13 B: <code class="k">8B3C13B</code>.</p></div></li>
-              <li><p class="korak">Preštej velikost pred in po stiskanju ter izračunaj razmerje.</p><div class="na-nalogi"><p>Pred: 24 B, po: 7 B; razmerje \(24 : 7 \approx 3{,}4 : 1\).</p></div></li>
-              <li><p class="korak">Ugotovi, ali se izvirnik da natančno obnoviti.</p><div class="na-nalogi"><p>Da, zato je brezizgubno.</p></div></li>
+              <li><p class="korak">Poišči zaporedja enakih znakov.</p><div class="na-nalogi"><p>8 B, 3 C, 13 B <span class="nn-op">/ čete</span></p><p><code class="k">8B3C13B</code> <span class="nn-op">/ zapis</span></p></div></li>
+              <li><p class="korak">Izračunaj razmerje stiskanja.</p><div class="na-nalogi"><p>pred: 24 B, po: 7 B <span class="nn-op">/ velikosti</span></p><p>\(24 : 7 \approx 3{,}4 : 1\) <span class="nn-op">/ razmerje</span></p></div></li>
+              <li><p class="korak">Ugotovi, ali se izvirnik obnovi natančno.</p><div class="na-nalogi"><p>da: brezizgubno <span class="nn-op">/ vrsta</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Fotografija ima nestisnjena 24 MB, kot JPEG 3 MB. Kolikšno je razmerje stiskanja?</p><div class="na-nalogi"><p>\(8 : 1\).</p></div></li>
-              <li><p class="korak">Zakaj RLE slabo stisne fotografijo?</p><div class="na-nalogi"><p>V fotografiji se sosednje točke skoraj vedno razlikujejo, zato ni dolgih ponovitev.</p></div></li>
+              <li><p class="korak">Vrstica CCCCCBBBBBBBBBBBBBBBCCCC. Zapiši s ponovitvami in razmerje.</p><div class="na-nalogi"><p>5 C, 15 B, 4 C <span class="nn-op">/ čete</span></p><p><code class="k">5C15B4C</code>: 7 B <span class="nn-op">/ zapis</span></p><p>\(24 : 7 \approx 3{,}4 : 1\) <span class="nn-op">/ razmerje</span></p></div></li>
+              <li><p class="korak">Fotografija ima nestisnjena 24 MB, kot JPEG 3 MB. Razmerje?</p><div class="na-nalogi"><p>\(\frac{24}{3} = 8\) <span class="nn-op">/ izvirna : stisnjena</span></p><p>\(8 : 1\), izgubno <span class="nn-op">/ razmerje, vrsta</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -196,13 +196,12 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko bajtov zavzame beseda „Čebelica“ v kodni tabeli Windows-1250, v UTF-8 in v UTF-16? Ali jo lahko zapišemo v ASCII?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Preštej znake (tudi presledke in ločila) in posebej znake zunaj ASCII.</p><div class="na-nalogi"><p>8 znakov, od tega en (Č) zunaj ASCII.</p></div></li>
-              <li><p class="korak">Določi velikost vsakega znaka v izbrani tabeli.</p><div class="na-nalogi"><p>Windows-1250: vsi po 1 B. UTF-8: znaki ASCII 1 B, Č 2 B. UTF-16: vsi po 2 B.</p></div></li>
-              <li><p class="korak">Seštej.</p><div class="na-nalogi"><p>Windows-1250: 8 B; UTF-8: \(7 + 2 = 9\) B; UTF-16: 16 B. V ASCII ni mogoče, ker ASCII nima črke Č.</p></div></li>
+              <li><p class="korak">Preštej znake in znake zunaj ASCII.</p><div class="na-nalogi"><p>„Čebelica“: 8 znakov <span class="nn-op">/ vsi znaki</span></p><p>Č zunaj ASCII <span class="nn-op">/ poseben znak</span></p></div></li>
+              <li><p class="korak">Seštej po tabelah.</p><div class="na-nalogi"><p>Windows-1250: \(8 \cdot 1 = 8\) B <span class="nn-op">/ 1 B na znak</span></p><p>UTF-8: \(7 \cdot 1 + 2 = 9\) B <span class="nn-op">/ Č 2 B</span></p><p>UTF-16: \(8 \cdot 2 = 16\) B <span class="nn-op">/ 2 B na znak</span></p><p>ASCII: ni mogoče, nima Č <span class="nn-op">/ ASCII</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko prostora potrebuje 2000 znakov angleškega besedila v ASCII?</p><div class="na-nalogi"><p>2000 B (vsak znak v 1 B).</p></div></li>
-              <li><p class="korak">Na spletni strani se namesto „š“ pokaže „Å¡“. Zakaj?</p><div class="na-nalogi"><p>Besedilo je zapisano v UTF-8, brskalnik pa ga bere kot drugo kodno tabelo; v glavi strani je treba navesti <code class="k">&lt;meta charset="UTF-8"&gt;</code>.</p></div></li>
+              <li><p class="korak">Koliko bajtov zavzame „Žabica“ v Windows-1250, UTF-8, UTF-16?</p><div class="na-nalogi"><p>6 znakov, Ž zunaj ASCII <span class="nn-op">/ štetje</span></p><p>Windows-1250: 6 B <span class="nn-op">/ 1 B</span></p><p>UTF-8: \(5 + 2 = 7\) B <span class="nn-op">/ Ž 2 B</span></p><p>UTF-16: 12 B <span class="nn-op">/ 2 B</span></p></div></li>
+              <li><p class="korak">Koliko bajtov zavzame „šolski čas“ v UTF-8?</p><div class="na-nalogi"><p>10 znakov s presledkom <span class="nn-op">/ štetje</span></p><p>š in č zunaj ASCII <span class="nn-op">/ posebna</span></p><p>\(8 \cdot 1 + 2 \cdot 2 = 12\) B <span class="nn-op">/ UTF-8</span></p></div></li>
               </ol>
             </div>
 
@@ -218,8 +217,8 @@
               <li><p class="korak">Za množična osebna pisma uporabi spajanje: vzorčni dopis + seznam podatkov.</p><div class="na-nalogi"><p>Vabilo z oznakami polj (ime, priimek), seznam staršev v preglednici, spajanje izdela 150 pisem.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Ali je „pisava Arial 12 pt“ logična ali fizična sestavina?</p><div class="na-nalogi"><p>Fizična.</p></div></li>
-              <li><p class="korak">Zakaj podjetje uporablja predlogo za dopise?</p><div class="na-nalogi"><p>Vsi dopisi so enotni (logotip, glava, slogi) in hitreje izdelani.</p></div></li>
+              <li><p class="korak">Dijak piše diplomsko s 50 slikami; vse napise slik želi oštevilčiti in imeti seznam slik. Postopek?</p><div class="na-nalogi"><p>logična zgradba: napisi slik <span class="nn-op">/ sestavina</span></p><p>vstavi napis (samodejna številka) <span class="nn-op">/ napisi</span></p><p>seznam slik iz napisov <span class="nn-op">/ samodejno</span></p></div></li>
+              <li><p class="korak">Društvo pošlje 300 članom potrdilo o plačilu članarine z zneskom. Postopek?</p><div class="na-nalogi"><p>vzorčni dopis s polji ime, znesek <span class="nn-op">/ dopis</span></p><p>seznam članov v preglednici <span class="nn-op">/ podatki</span></p><p>spajanje izdela 300 potrdil <span class="nn-op">/ spajanje</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -280,14 +279,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko prostora zavzame nestisnjena slika z ločljivostjo 1920 × 1080 in 24-bitno barvno globino? Koliko bi zavzela, če bi bila v 256 sivinah? Shranjena kot JPEG zavzame 0,8 MB; kolikšno je razmerje stiskanja?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izračunaj število točk.</p><div class="na-nalogi"><p>\(1920 \cdot 1080 = 2\,073\,600\) točk.</p></div></li>
-              <li><p class="korak">Določi bite na točko. Iz števila barv \(n\) dobiš \(k = \log_2 n\) (zaokroženo navzgor).</p><div class="na-nalogi"><p>24 bitov = 3 B; 256 sivin: \(\log_2 256 = 8\) bitov = 1 B.</p></div></li>
-              <li><p class="korak">Pomnoži in pretvori v ustrezno enoto.</p><div class="na-nalogi"><p>\(2\,073\,600 \cdot 3\ \text{B} = 6\,220\,800\ \text{B} \approx 6{,}2\ \text{MB}\); v sivinah \(2{,}1\ \text{MB}\).</p></div></li>
-              <li><p class="korak">Razmerje stiskanja: izvirna velikost proti stisnjeni.</p><div class="na-nalogi"><p>\(6{,}2/0{,}8 \approx 7{,}8 : 1\).</p></div></li>
+              <li><p class="korak">Izračunaj število točk.</p><div class="na-nalogi"><p>\(1920 \cdot 1080 = 2\,073\,600\) točk <span class="nn-op">/ š · v</span></p></div></li>
+              <li><p class="korak">Določi bajte na točko.</p><div class="na-nalogi"><p>24 bitov = 3 B <span class="nn-op">/ barve</span></p><p>256 sivin: \(\log_2 256 = 8\) bitov = 1 B <span class="nn-op">/ sivine</span></p></div></li>
+              <li><p class="korak">Pomnoži.</p><div class="na-nalogi"><p>\(2\,073\,600 \cdot 3 \approx 6{,}2\ \text{MB}\) <span class="nn-op">/ barvna</span></p><p>\(2\,073\,600 \cdot 1 \approx 2{,}1\ \text{MB}\) <span class="nn-op">/ sivinska</span></p></div></li>
+              <li><p class="korak">Razmerje stiskanja.</p><div class="na-nalogi"><p>\(\frac{6{,}2}{0{,}8} \approx 7{,}8 : 1\) <span class="nn-op">/ izvirna : JPEG</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko barv omogoča 16-bitna barvna globina?</p><div class="na-nalogi"><p>\(2^{16} = 65\,536\).</p></div></li>
-              <li><p class="korak">Ikona 32 × 32 točk s 16 barvami?</p><div class="na-nalogi"><p>4 biti na točko: \(32 \cdot 32 \cdot 4 = 4096\) bitov = 512 B.</p></div></li>
+              <li><p class="korak">Ikona 32 × 32 točk s 16 barvami.</p><div class="na-nalogi"><p>\(32 \cdot 32 = 1024\) točk <span class="nn-op">/ š · v</span></p><p>\(\log_2 16 = 4\) biti <span class="nn-op">/ biti na točko</span></p><p>\(1024 \cdot 4 = 4096\) bitov = 512 B <span class="nn-op">/ velikost</span></p></div></li>
+              <li><p class="korak">Slika 800 × 600, 24-bitna barva.</p><div class="na-nalogi"><p>\(800 \cdot 600 = 480\,000\) točk <span class="nn-op">/ š · v</span></p><p>3 B na točko <span class="nn-op">/ 24 bitov</span></p><p>\(480\,000 \cdot 3 = 1\,440\,000\ \text{B} \approx 1{,}4\ \text{MB}\) <span class="nn-op">/ velikost</span></p></div></li>
               </ol>
             </div>
 
@@ -297,13 +296,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fotografija ima 3000 × 2000 točk. Kako velika bo natisnjena pri 300 dpi? Ali je primerna za plakat velikosti 60 × 40 cm?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Število točk deli z dpi, da dobiš dolžino v palcih.</p><div class="na-nalogi"><p>\(3000/300 = 10\) palcev, \(2000/300 = 6{,}67\) palca.</p></div></li>
-              <li><p class="korak">Pretvori v centimetre (krat 2,54).</p><div class="na-nalogi"><p>\(25{,}4\ \text{cm} \times 16{,}9\ \text{cm}\).</p></div></li>
-              <li><p class="korak">Za drugo velikost izračunaj, koliko dpi ostane, in presodi.</p><div class="na-nalogi"><p>60 cm = 23,6 palca: \(3000/23{,}6 = 127\ \text{dpi}\). Za plakat, ki ga gledamo z razdalje, je to še sprejemljivo, od blizu bodo točke vidne.</p></div></li>
+              <li><p class="korak">Točke deli z dpi.</p><div class="na-nalogi"><p>\(\frac{3000}{300} = 10\) palcev <span class="nn-op">/ širina</span></p><p>\(\frac{2000}{300} = 6{,}67\) palca <span class="nn-op">/ višina</span></p></div></li>
+              <li><p class="korak">Pretvori v cm.</p><div class="na-nalogi"><p>\(10 \cdot 2{,}54 = 25{,}4\) cm, \(6{,}67 \cdot 2{,}54 = 16{,}9\) cm <span class="nn-op">/ · 2,54</span></p></div></li>
+              <li><p class="korak">Za plakat izračunaj dpi.</p><div class="na-nalogi"><p>\(\frac{60}{2{,}54} = 23{,}6\) palca <span class="nn-op">/ širina plakata</span></p><p>\(\frac{3000}{23{,}6} \approx 127\) dpi <span class="nn-op">/ premalo od blizu</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko točk potrebuje slika za tisk 10 × 15 cm pri 300 dpi?</p><div class="na-nalogi"><p>\(3{,}94 \cdot 300 \approx 1181\) in \(5{,}91 \cdot 300 \approx 1772\) točk.</p></div></li>
-              <li><p class="korak">Zakaj logotipa ne povečamo iz majhne rastrske slike?</p><div class="na-nalogi"><p>Robovi postanejo nazobčani; logotip naj bo vektorski.</p></div></li>
+              <li><p class="korak">Slika 2400 × 1800 točk pri 300 dpi. Velikost odtisa?</p><div class="na-nalogi"><p>\(\frac{2400}{300} = 8\), \(\frac{1800}{300} = 6\) palcev <span class="nn-op">/ : dpi</span></p><p>\(8 \cdot 2{,}54 = 20{,}3\) cm, \(6 \cdot 2{,}54 = 15{,}2\) cm <span class="nn-op">/ · 2,54</span></p></div></li>
+              <li><p class="korak">Koliko točk za tisk 10 × 15 cm pri 300 dpi?</p><div class="na-nalogi"><p>\(\frac{10}{2{,}54} = 3{,}94\), \(\frac{15}{2{,}54} = 5{,}91\) palca <span class="nn-op">/ cm v palce</span></p><p>\(3{,}94 \cdot 300 \approx 1181\), \(5{,}91 \cdot 300 \approx 1772\) <span class="nn-op">/ · dpi</span></p></div></li>
               </ol>
             </div>
 
@@ -318,8 +317,8 @@
               <li><p class="korak">Izberi barvni model: zaslon RGB, tisk CMYK; za tisk še dovolj dpi.</p><div class="na-nalogi"><p>Splet RGB; za letak pretvori v CMYK, fotografije s 300 dpi, logotip vektorsko (PDF).</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Zakaj ni dobro fotografije shraniti kot GIF?</p><div class="na-nalogi"><p>GIF ima največ 256 barv, fotografija pa jih ima mnogo več.</p></div></li>
-              <li><p class="korak">Kolikšne so vrednosti RGB za rumeno?</p><div class="na-nalogi"><p>(255, 255, 0), #FFFF00.</p></div></li>
+              <li><p class="korak">Za letak šole potrebuješ logotip, fotografijo stavbe in shemo urnika.</p><div class="na-nalogi"><p>logotip: vektorsko, PDF <span class="nn-op">/ povečljiv</span></p><p>fotografija: JPEG, 300 dpi <span class="nn-op">/ tisk</span></p><p>vse v CMYK <span class="nn-op">/ tisk</span></p></div></li>
+              <li><p class="korak">Za spletno trgovino potrebuješ fotografije izdelkov, ikone s prosojnim ozadjem in logotip.</p><div class="na-nalogi"><p>fotografije: JPEG <span class="nn-op">/ fotografija</span></p><p>ikone: PNG <span class="nn-op">/ prosojnost</span></p><p>logotip: SVG, RGB <span class="nn-op">/ splet</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -415,14 +414,14 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skladba traja 3 minute. Koliko prostora zavzame nestisnjen stereo posnetek s frekvenco vzorčenja 44,1 kHz in 16 biti na vzorec? Koliko zavzame kot MP3 z bitno hitrostjo 128 kb/s?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Čas pretvori v sekunde, frekvenco v Hz.</p><div class="na-nalogi"><p>\(t = 180\ \text{s}\), \(f = 44\,100\ \text{Hz}\).</p></div></li>
-              <li><p class="korak">Pomnoži frekvenco, bite na vzorec, kanale in čas; dobiš bite.</p><div class="na-nalogi"><p>\(44\,100 \cdot 16 \cdot 2 \cdot 180 = 254\,016\,000\ \text{b}\).</p></div></li>
-              <li><p class="korak">Deli z 8 za bajte in pretvori v MB.</p><div class="na-nalogi"><p>\(31\,752\,000\ \text{B} \approx 31{,}8\ \text{MB}\).</p></div></li>
-              <li><p class="korak">Pri stisnjenem zapisu pomnoži bitno hitrost s časom.</p><div class="na-nalogi"><p>\(128\,000 \cdot 180/8 = 2\,880\,000\ \text{B} \approx 2{,}9\ \text{MB}\), okoli 11-krat manj.</p></div></li>
+              <li><p class="korak">Čas v sekunde, frekvenca v Hz.</p><div class="na-nalogi"><p>\(t = 180\ \text{s}\), \(f = 44\,100\ \text{Hz}\) <span class="nn-op">/ enote</span></p></div></li>
+              <li><p class="korak">Pomnoži frekvenco, bite, kanale, čas.</p><div class="na-nalogi"><p>\(44\,100 \cdot 16 \cdot 2 \cdot 180 = 254\,016\,000\ \text{b}\) <span class="nn-op">/ \(f \cdot b \cdot k \cdot t\)</span></p></div></li>
+              <li><p class="korak">Deli z 8.</p><div class="na-nalogi"><p>\(31\,752\,000\ \text{B} \approx 31{,}8\ \text{MB}\) <span class="nn-op">/ bajti</span></p></div></li>
+              <li><p class="korak">Za MP3 pomnoži bitno hitrost s časom.</p><div class="na-nalogi"><p>\(\frac{128\,000 \cdot 180}{8} = 2\,880\,000\ \text{B} \approx 2{,}9\ \text{MB}\) <span class="nn-op">/ stisnjeno</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko ur govora (mono, 8 kHz, 8 bitov) gre na 1 GB?</p><div class="na-nalogi"><p>\(8000\ \text{B/s}\): \(10^9/8000 = 125\,000\ \text{s} \approx 35\ \text{h}\).</p></div></li>
-              <li><p class="korak">Zakaj je datoteka MIDI tako majhna?</p><div class="na-nalogi"><p>Vsebuje le opis not, ne posnetka zvoka.</p></div></li>
+              <li><p class="korak">Posnetek 2 min, mono, 22,05 kHz, 8 bitov. Velikost?</p><div class="na-nalogi"><p>\(t = 120\ \text{s}\) <span class="nn-op">/ enote</span></p><p>\(22\,050 \cdot 8 \cdot 1 \cdot 120 = 21\,168\,000\ \text{b}\) <span class="nn-op">/ \(f \cdot b \cdot k \cdot t\)</span></p><p>\(\frac{21\,168\,000}{8} = 2\,646\,000\ \text{B} \approx 2{,}6\ \text{MB}\) <span class="nn-op">/ bajti</span></p></div></li>
+              <li><p class="korak">Podkast 40 min v MP3 s 64 kb/s. Velikost?</p><div class="na-nalogi"><p>\(t = 2400\ \text{s}\) <span class="nn-op">/ enote</span></p><p>\(64\,000 \cdot 2400 = 153\,600\,000\ \text{b}\) <span class="nn-op">/ hitrost · čas</span></p><p>\(\frac{153\,600\,000}{8} = 19{,}2\ \text{MB}\) <span class="nn-op">/ bajti</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -461,13 +460,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko prostora zavzame minuta nestisnjenega videa z ločljivostjo 1920 × 1080, 24-bitnimi barvami in 25 sličicami na sekundo (brez zvoka)? Koliko zavzame, če ga stisnemo na bitno hitrost 8 Mb/s?</p></div>
               <ol class="postopek">
-              <li><p class="korak">Izračunaj velikost ene sličice (kot pri sliki).</p><div class="na-nalogi"><p>\(1920 \cdot 1080 \cdot 3\ \text{B} = 6{,}22\ \text{MB}\).</p></div></li>
-              <li><p class="korak">Pomnoži s številom sličic: fps × čas v sekundah.</p><div class="na-nalogi"><p>\(25 \cdot 60 = 1500\) sličic; \(6{,}22\ \text{MB} \cdot 1500 = 9330\ \text{MB} \approx 9{,}3\ \text{GB}\).</p></div></li>
-              <li><p class="korak">Pri stisnjenem videu pomnoži bitno hitrost s časom in deli z 8.</p><div class="na-nalogi"><p>\(8 \cdot 10^6 \cdot 60/8 = 6 \cdot 10^7\ \text{B} = 60\ \text{MB}\), razmerje stiskanja okoli 155 : 1.</p></div></li>
+              <li><p class="korak">Velikost ene sličice.</p><div class="na-nalogi"><p>\(1920 \cdot 1080 \cdot 3\ \text{B} \approx 6{,}22\ \text{MB}\) <span class="nn-op">/ š · v · B</span></p></div></li>
+              <li><p class="korak">Pomnoži s številom sličic.</p><div class="na-nalogi"><p>\(25 \cdot 60 = 1500\) sličic <span class="nn-op">/ fps · t</span></p><p>\(6{,}22 \cdot 1500 \approx 9330\ \text{MB} \approx 9{,}3\ \text{GB}\) <span class="nn-op">/ velikost</span></p></div></li>
+              <li><p class="korak">Stisnjeni video.</p><div class="na-nalogi"><p>\(\frac{8 \cdot 10^6 \cdot 60}{8} = 60\ \text{MB}\) <span class="nn-op">/ hitrost · t : 8</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko minut videa z bitno hitrostjo 5 Mb/s gre na 4,7 GB velik DVD?</p><div class="na-nalogi"><p>\(\dfrac{4{,}7 \cdot 10^9 \cdot 8}{5 \cdot 10^6} = 7520\ \text{s} \approx 125\ \text{min}\).</p></div></li>
-              <li><p class="korak">Zakaj se video s hitrim gibanjem slabše stisne?</p><div class="na-nalogi"><p>Zaporedne sličice se bolj razlikujejo, zato je treba zapisati več sprememb.</p></div></li>
+              <li><p class="korak">10 s videa 1280 × 720, 24 bitov, 30 fps, nestisnjeno.</p><div class="na-nalogi"><p>\(1280 \cdot 720 \cdot 3 = 2\,764\,800\ \text{B}\) <span class="nn-op">/ sličica</span></p><p>\(30 \cdot 10 = 300\) sličic <span class="nn-op">/ fps · t</span></p><p>\(2\,764\,800 \cdot 300 \approx 829\ \text{MB}\) <span class="nn-op">/ velikost</span></p></div></li>
+              <li><p class="korak">Koliko minut videa s 5 Mb/s gre na 4,7 GB?</p><div class="na-nalogi"><p>\(4{,}7 \cdot 10^9 \cdot 8 = 3{,}76 \cdot 10^{10}\ \text{b}\) <span class="nn-op">/ v bite</span></p><p>\(\frac{3{,}76 \cdot 10^{10}}{5 \cdot 10^6} = 7520\ \text{s}\) <span class="nn-op">/ : hitrost</span></p><p>\(\approx 125\) min <span class="nn-op">/ pretvorba</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -520,8 +519,8 @@
               <li><p class="korak">Predlagaj izboljšave in enoten videz prek vodilne prosojnice.</p><div class="na-nalogi"><p>Razdeli na dve prosojnici z največ šestimi ključnimi besedami, pisava 24 pt ali več, temno besedilo na svetlem ozadju, ena enotna animacija brez zvoka. Logotip in pisavo nastavi na vodilni prosojnici.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kaj sodi na naslovno prosojnico?</p><div class="na-nalogi"><p>Naslov, avtor, datum in priložnost.</p></div></li>
-              <li><p class="korak">Kdaj je smiselno v prosojnico vstaviti tabelo in kdaj grafikon?</p><div class="na-nalogi"><p>Tabelo za natančne vrednosti, grafikon za prikaz razmerij ali trendov.</p></div></li>
+              <li><p class="korak">Prosojnica: temno modro besedilo na črnem ozadju, ena fotografija čez vse besedilo.</p><div class="na-nalogi"><p>slab kontrast <span class="nn-op">/ barve</span></p><p>slika prekriva besedilo <span class="nn-op">/ slike</span></p><p>svetlo ozadje, slika ob besedilu <span class="nn-op">/ izboljšava</span></p></div></li>
+              <li><p class="korak">Prosojnica: 15 vrstic tabele s številkami v 10 pt.</p><div class="na-nalogi"><p>preveč podatkov, premajhna pisava <span class="nn-op">/ besedilo</span></p><p>grafikon namesto tabele <span class="nn-op">/ prikaz</span></p><p>pisava vsaj 24 pt, največ 6 vrstic <span class="nn-op">/ izboljšava</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -623,8 +622,8 @@
 &lt;a href="https://www.sola.si"&gt;Šolska stran&lt;/a&gt;</code></pre></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kaj je narobe: <code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/p&gt;&lt;/strong&gt;</code>?</p><div class="na-nalogi"><p>Značke se prekrivajo; pravilno je <code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/strong&gt;&lt;/p&gt;</code>.</p></div></li>
-              <li><p class="korak">Čemu služi atribut <code class="k">alt</code> pri sliki?</p><div class="na-nalogi"><p>Nadomestno besedilo, ki ga prebere bralnik zaslona ali se prikaže, če se slika ne naloži.</p></div></li>
+              <li><p class="korak">Zapiši kodo: odstavek „Dobrodošli“, slika logo.png z alt „Logo“, neoštevilčen seznam z dvema elementoma.</p><div class="na-nalogi"><p><code class="k">&lt;p&gt;Dobrodošli&lt;/p&gt;</code> <span class="nn-op">/ odstavek</span></p><p><code class="k">&lt;img src="logo.png" alt="Logo"&gt;</code> <span class="nn-op">/ slika</span></p><p><code class="k">&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code> <span class="nn-op">/ seznam</span></p></div></li>
+              <li><p class="korak">Popravi: <code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/p&gt;&lt;/strong&gt;</code>.</p><div class="na-nalogi"><p>značke se prekrivajo <span class="nn-op">/ gnezdenje</span></p><p>najprej zapri notranjo <span class="nn-op">/ pravilo</span></p><p><code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/strong&gt;&lt;/p&gt;</code> <span class="nn-op">/ popravek</span></p></div></li>
               </ol>
             </div>
 
@@ -640,8 +639,8 @@
               <li><p class="korak">Za tuje vsebine preveri licenco in navedi vir.</p><div class="na-nalogi"><p>Sliko uporabi le, če licenca to dovoljuje (na primer CC BY), in navedi avtorja ter vir.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kaj pomeni licenca CC BY-NC?</p><div class="na-nalogi"><p>Uporaba je dovoljena z navedbo avtorja, a ne v komercialne namene.</p></div></li>
-              <li><p class="korak">Navedi dve značilnosti dobre spletne navigacije.</p><div class="na-nalogi"><p>Enotna na vseh straneh; vedno je jasno, kje si, in povezava na domačo stran.</p></div></li>
+              <li><p class="korak">Članek na https://www.arso.gov.si/vreme/napovedi/index.html. Deli naslova in zanesljivost?</p><div class="na-nalogi"><p>protokol https <span class="nn-op">/ protokol</span></p><p>domena www.arso.gov.si <span class="nn-op">/ domena</span></p><p>pot /vreme/napovedi/, datoteka index.html <span class="nn-op">/ pot</span></p><p>uradna državna ustanova: zanesljiv <span class="nn-op">/ vrednotenje</span></p></div></li>
+              <li><p class="korak">Video na neznanem kanalu brez virov trdi, da 5G širi bolezni. Je vir zanesljiv?</p><div class="na-nalogi"><p>avtor neznan, brez virov <span class="nn-op">/ preverba</span></p><p>ni neodvisne potrditve <span class="nn-op">/ preverba</span></p><p>ni zanesljiv; poišči strokovne vire <span class="nn-op">/ vrednotenje</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -691,13 +690,13 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Osembitni register vsebuje 10101110. a) Katero število je to nepredznačeno? b) Katero v dvojiškem komplementu? c) Zapiši −20 v osembitnem dvojiškem komplementu.</p></div>
               <ol class="postopek">
-              <li><p class="korak">Seštej vrednosti enic: 128, 64, 32, 16, 8, 4, 2, 1.</p><div class="na-nalogi"><p>\(128 + 32 + 8 + 4 + 2 = 174\).</p></div></li>
-              <li><p class="korak">V dvojiškem komplementu ima levi bit vrednost \(-2^{k-1}\).</p><div class="na-nalogi"><p>\(-128 + 32 + 8 + 4 + 2 = -82\) (ali \(174 - 256\)).</p></div></li>
-              <li><p class="korak">Za −x: zapiši x, obrni bite, prištej 1.</p><div class="na-nalogi"><p>20 = 00010100 → 11101011 → <strong>11101100</strong>. Preverba: \(-128 + 64 + 32 + 8 + 4 = -20\).</p></div></li>
+              <li><p class="korak">Nepredznačeno: seštej vrednosti enic.</p><div class="na-nalogi"><p>\(1010\,1110_2 = 128 + 32 + 8 + 4 + 2\) <span class="nn-op">/ mesta</span></p><p>\(= 174\) <span class="nn-op">/ vsota</span></p></div></li>
+              <li><p class="korak">Dvojiški komplement: levi bit je \(-128\).</p><div class="na-nalogi"><p>\(-128 + 32 + 8 + 4 + 2 = -82\) <span class="nn-op">/ ali \(174 - 256\)</span></p></div></li>
+              <li><p class="korak">Za \(-20\): zapiši 20, obrni bite, prištej 1.</p><div class="na-nalogi"><p>\(20 = 0001\,0100\) <span class="nn-op">/ dvojiško</span></p><p>\(1110\,1011\) <span class="nn-op">/ obrni</span></p><p>\(1110\,1100\) <span class="nn-op">/ + 1</span></p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Kateri obseg ima 16-bitni predznačeni zapis v dvojiškem komplementu?</p><div class="na-nalogi"><p>Od \(-2^{15} = -32\,768\) do \(2^{15} - 1 = 32\,767\).</p></div></li>
-              <li><p class="korak">Senzor meri odmik gladine od 0 cm v obe smeri od −100 do +100 cm na 1 cm natančno. Koliko bitov potrebujemo?</p><div class="na-nalogi"><p>201 vrednost, \(2^8 = 256 \ge 201\), torej 8 bitov (dvojiški komplement pokrije −128 do 127).</p></div></li>
+              <li><p class="korak">Zapiši \(-45\) v osembitnem dvojiškem komplementu.</p><div class="na-nalogi"><p>\(45 = 0010\,1101\) <span class="nn-op">/ dvojiško</span></p><p>\(1101\,0010\) <span class="nn-op">/ obrni</span></p><p>\(1101\,0011\) <span class="nn-op">/ + 1</span></p><p>preverba: \(-128 + 64 + 16 + 2 + 1 = -45\) <span class="nn-op">/ preverba</span></p></div></li>
+              <li><p class="korak">Katero število je \(1111\,0110\) v dvojiškem komplementu?</p><div class="na-nalogi"><p>\(-128 + 64 + 32 + 16 + 4 + 2\) <span class="nn-op">/ mesta</span></p><p>\(= -10\) <span class="nn-op">/ vsota</span></p></div></li>
               </ol>
             </div>
 
@@ -712,8 +711,8 @@
               <li><p class="korak">Predlagaj rešitev: cela števila, stalna vejica ali drug vrstni red računanja.</p><div class="na-nalogi"><p>S celim številom <code class="k">10**17</code> je rezultat natančno 1.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Koliko je 0101,1100 v zapisu s stalno vejico (4 biti za vejico)?</p><div class="na-nalogi"><p>\(5 + 0{,}5 + 0{,}25 = 5{,}75\).</p></div></li>
-              <li><p class="korak">Zakaj je pogoj <code class="k">0.1 + 0.2 == 0.3</code> neresničen?</p><div class="na-nalogi"><p>0,1 in 0,2 dvojiško nista zapisani natančno; vsota se od 0,3 razlikuje v zadnjem mestu. Primerjamo z <code class="k">abs(a - b) &lt; 1e-9</code>.</p></div></li>
+              <li><p class="korak">Program izpiše <code class="k">1e16 + 1 - 1e16</code> in dobi 0. Zakaj?</p><div class="na-nalogi"><p><code class="k">1e16</code> je float <span class="nn-op">/ vrsta števila</span></p><p>\(10^{16} + 1\) potrebuje 17 mest, mantisa ima okoli 16 <span class="nn-op">/ natančnost</span></p><p>enica se izgubi <span class="nn-op">/ zaokrožitev</span></p></div></li>
+              <li><p class="korak">Koliko je 0011,1010 s stalno vejico (4 biti za vejico)?</p><div class="na-nalogi"><p>\(0011 = 3\) <span class="nn-op">/ celi del</span></p><p>\(1010 = 0{,}5 + 0{,}125\) <span class="nn-op">/ decimalni del</span></p><p>\(3{,}625\) <span class="nn-op">/ vsota</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -785,8 +784,8 @@
               <li><p class="korak">Pri dani poti hodi obratno: vsak <code class="k">../</code> je ena mapa višje od trenutne strani.</p><div class="na-nalogi"><p>Iz sestavek dve mapi višje: logo.gif je v mapi <strong>projekt</strong>.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Absolutni naslov slike na strežniku sola.si v mapi /projekt/slike?</p><div class="na-nalogi"><p><code class="k">https://sola.si/projekt/slike/slika1.jpg</code>; ostane pravilen, če stran premaknemo, ne pa, če premaknemo sliko.</p></div></li>
-              <li><p class="korak">Katera datoteka se odpre pri <code class="k">https://gimnazija.si/predstavitev/</code>?</p><div class="na-nalogi"><p>index.html v mapi predstavitev.</p></div></li>
+              <li><p class="korak">Stran je v projekt/a/b/index.html, slika v projekt/slike/x.png. Relativna pot?</p><div class="na-nalogi"><p>skupna mapa: projekt <span class="nn-op">/ skupna mapa</span></p><p>b → a → projekt: <code class="k">../../</code> <span class="nn-op">/ navzgor</span></p><p><code class="k">../../slike/x.png</code> <span class="nn-op">/ navzdol</span></p></div></li>
+              <li><p class="korak">Stran je v projekt/strani/index.html, slog v projekt/strani/css/s.css. Relativna pot?</p><div class="na-nalogi"><p>skupna mapa: strani <span class="nn-op">/ skupna mapa</span></p><p>ni korakov navzgor <span class="nn-op">/ brez ../</span></p><p><code class="k">css/s.css</code> <span class="nn-op">/ navzdol</span></p></div></li>
               </ol>
             </div>
 
@@ -810,8 +809,8 @@
               <li><p class="korak">Preveri zapiranje značk, gnezdenje in poti.</p><div class="na-nalogi"><p>Vsaka odprta značka (razen praznih <code class="k">input</code>, <code class="k">br</code>, <code class="k">img</code>) je zaprta v obratnem vrstnem redu.</p></div></li>
               </ol>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
-              <li><p class="korak">Naslov strani je le v <code class="k">&lt;title&gt;</code>, na strani pa se ne prikaže. Popravek?</p><div class="na-nalogi"><p>V <code class="k">&lt;body&gt;</code> dodaj <code class="k">&lt;h1&gt;Izdelki dijakov&lt;/h1&gt;</code>; seznama ne gnezdi v <code class="k">&lt;h2&gt;</code>.</p></div></li>
-              <li><p class="korak">Zapiši neokrajšani imeni HTML in XML. Kaj v XML razširjamo?</p><div class="na-nalogi"><p>HyperText Markup Language, eXtensible Markup Language; razširjamo nabor značk (sami določimo značke in zgradbo podatkov).</p></div></li>
+              <li><p class="korak">Obrazec: e-pošta, sporočilo v večvrstičnem polju, gumb Pošlji.</p><div class="na-nalogi"><p><code class="k">&lt;form action="poslji.php" method="post"&gt;</code> <span class="nn-op">/ obrazec</span></p><p><code class="k">&lt;input type="email" name="posta"&gt;</code> <span class="nn-op">/ e-pošta</span></p><p><code class="k">&lt;textarea name="sporocilo"&gt;&lt;/textarea&gt;</code> <span class="nn-op">/ večvrstično</span></p><p><code class="k">&lt;input type="submit" value="Pošlji"&gt;&lt;/form&gt;</code> <span class="nn-op">/ gumb, zapri</span></p></div></li>
+              <li><p class="korak">Video posnetek.mp4 s kontrolami.</p><div class="na-nalogi"><p><code class="k">&lt;video src="posnetek.mp4" controls&gt;</code> <span class="nn-op">/ značka, atribut</span></p><p><code class="k">&lt;/video&gt;</code> <span class="nn-op">/ zapri</span></p></div></li>
               </ol>
             </div>
           </div>
