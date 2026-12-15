@@ -1963,5 +1963,38 @@ risbe.er_mn = () => {
   return c.svg("Razmerje M : N razrešimo z vmesno entiteto: tuja ključa sta na strani N");
 };
 
+risbe.von_neumann = () => {
+  const c = platno("pr-vn", { x0: 0, x1: 20, y0: -0.4, y1: 6.2, u: 24, osi: false });
+  const U = 24;
+  const sk = (x, y, w, h, t, f, cls) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(y + h)}" width="${w * U}" height="${h * U}" rx="4" fill="${f}" stroke="#5B6178" stroke-width="1.3"/>`); c.napis([x + w / 2, y + h / 2], t, cls || "s-txt-b", 0, 5, "middle"); };
+  c.d(`<rect x="${c.X(4.4)}" y="${c.Y(5.9)}" width="${11.2 * U}" height="${2.9 * U}" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>`);
+  c.napis([10, 5.9], "CPE", "s-txt-k1", 0, -6, "middle");
+  sk(4.8, 3.4, 5.0, 1.6, "krmilna enota", "#fff"); sk(10.2, 3.4, 5.0, 1.6, "ALE + registri", "#fff");
+  sk(0.0, 3.4, 3.8, 1.6, "vhod", "#F0FDF4"); sk(16.2, 3.4, 3.8, 1.6, "izhod", "#FEF2F2");
+  sk(4.4, 0.2, 11.2, 1.6, "pomnilnik: program + podatki", "#FFFBEB");
+  c.crta([3.8, 4.2], [4.4, 4.2], "s-k2"); c.crta([15.6, 4.2], [16.2, 4.2], "s-k2");
+  c.crta([7.3, 3.0], [7.3, 1.8], "s-k2"); c.crta([12.7, 3.0], [12.7, 1.8], "s-k2");
+  c.napis([10, 2.4], "vodila", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Von Neumannov model: program in podatki sta v istem pomnilniku");
+};
+
+risbe.topologije = () => {
+  const c = platno("pr-top", { x0: 0, x1: 20, y0: -0.8, y1: 4.6, u: 24, osi: false });
+  const r = (p, cls) => c.d(`<rect x="${c.X(p[0] - 0.35)}" y="${c.Y(p[1] + 0.3)}" width="${0.7 * 24}" height="${0.6 * 24}" rx="2" fill="#fff" stroke="#5B6178" stroke-width="1.2"/>`);
+  const sred = [3, 2.2];
+  const okoli = [[1, 3.8], [5, 3.8], [1, 0.6], [5, 0.6], [3, 4.1]];
+  okoli.forEach((p) => { c.crta(sred, p, "s-k1"); r(p); });
+  c.d(`<rect x="${c.X(2.4)}" y="${c.Y(2.6)}" width="${1.2 * 24}" height="${0.8 * 24}" rx="3" fill="#FEF3C7" stroke="#5B6178" stroke-width="1.2"/>`);
+  c.napis(sred, "stikalo", "s-txt-b", 0, 4, "middle"); c.napis([3, 0], "zvezda", "s-txt-k2", 0, 18, "middle");
+  c.crta([7.6, 2.2], [12.4, 2.2], "s-k1");
+  for (const x of [8.2, 9.4, 10.6, 11.8]) { c.crta([x, 2.2], [x, 3.2], "s-k1"); r([x, 3.5]); }
+  c.napis([10, 0], "vodilo", "s-txt-k2", 0, 18, "middle");
+  const ob = [[17, 3.8], [18.8, 2.2], [17, 0.6], [15.2, 2.2]];
+  for (let i = 0; i < 4; i++) c.crta(ob[i], ob[(i + 1) % 4], "s-k1");
+  ob.forEach((p) => r(p));
+  c.napis([17, 0], "obroč", "s-txt-k2", 0, 18, "middle");
+  return c.svg("Topologije: zvezda (okvara stikala ustavi vse), vodilo (malo kabla), obroč");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);

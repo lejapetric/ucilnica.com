@@ -22,6 +22,7 @@ zbiranje, obdelava, shranjevanje, prenos :: vloge :: e-bančništvo
 ## Zgradba računalnika
 von Neumannova arhitektura :: CPE, pomnilnik, V/I, vodila :: program in podatki v istem pomnilniku
 CPE :: krmilna enota, ALE, registri :: takt v GHz
+@ von_neumann :: Von Neumannov model
 ## Strojna oprema
 RAM (hlapni) / ROM, SSD (obstojni) :: pomnilniki :: ob izklopu RAM izgubi podatke
 vhodne / izhodne enote :: tipkovnica / zaslon :: zaslon na dotik: obe
@@ -31,6 +32,7 @@ odprtokodna / lastniška :: licence :: Linux / macOS
 ## Omrežja
 LAN, WAN, internet :: velikost :: šolsko omrežje: LAN
 topologije :: zvezda, vodilo, obroč :: stikalo v zvezdi
+@ topologije :: Topologije omrežij
 ## Naslovi in protokoli
 IP-naslov, MAC-naslov :: logični / fizični :: 192.168.1.10
 TCP/IP plasti :: aplikacijska, transportna, omrežna, povezavna :: HTTP, TCP, IP, Ethernet
