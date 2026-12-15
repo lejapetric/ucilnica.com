@@ -4338,5 +4338,19 @@ risbe.preobrazba_deli = () => {
   return c.svg("Trije deli Kafkove Preobrazbe");
 };
 
+risbe.dramski_trikotnik = () => {
+  const c = platno("pr-drt", { x0: 0, x1: 20, y0: 0, y1: 6.8, u: 24, osi: false });
+  const P = [[1.5, 1.9], [6.0, 3.3], [10.0, 4.8], [14.0, 3.3], [18.5, 1.9]];
+  c.d(`<polyline points="${P.map(([x, y]) => c.X(x) + "," + c.Y(y)).join(" ")}" fill="none" class="s-k1" stroke-width="2"/>`);
+  const L = [["zasnova", "osebe, okolje", 1.5, 1.2, "middle"], ["zaplet", "spor se začne", 5.4, 4.7, "end"], ["vrh", "odločilni trenutek", 10.0, 6.3, "middle"], ["razplet", "posledice", 14.6, 4.7, "start"], ["razsnova", "konec", 18.5, 1.2, "middle"]];
+  P.forEach((p) => c.tocka(p, "s-tocka"));
+  L.forEach(([a, b, x, y, an]) => {
+    c.napis([x, y], a, "s-txt-b", 0, 5, an);
+    c.napis([x, y - 0.6], b, "s-txt-muted", 0, 5, an);
+  });
+  c.napis([10, 0.3], "klasična drama: 5 dejanj (Antigona, Hamlet)", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Dramski trikotnik");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
