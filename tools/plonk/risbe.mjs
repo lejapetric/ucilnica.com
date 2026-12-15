@@ -2180,5 +2180,19 @@ risbe.asertivnost = () => {
   return c.svg("Asertivnost: jasno in spoštljivo zagovarjam sebe, ne napadam drugega");
 };
 
+risbe.eksperiment = () => {
+  const c = platno("pr-eks", { x0: 0, x1: 20, y0: -0.6, y1: 5.0, u: 24, osi: false });
+  const U = 24;
+  const sk = (x, y, w, t, f, cls) => { c.d(`<rect x="${c.X(x)}" y="${c.Y(y + 1.2)}" width="${w * U}" height="${1.2 * U}" rx="4" fill="${f}" stroke="#5B6178" stroke-width="1.2"/>`); c.napis([x + w / 2, y + 0.6], t, cls || "s-txt-b", 0, 5, "middle"); };
+  sk(0.2, 1.8, 4.2, "udeleženci", "#F3F4F6");
+  sk(5.8, 3.4, 7.0, "eksperimentalna: NS", "#E0E7FF"); sk(5.8, 0.2, 7.0, "kontrolna: brez", "#F3F4F6");
+  sk(14.6, 3.4, 5.2, "merimo OS", "#FEF3C7"); sk(14.6, 0.2, 5.2, "merimo OS", "#FEF3C7");
+  c.crta([4.4, 2.4], [5.8, 4.0], "s-k1"); c.crta([4.4, 2.4], [5.8, 0.8], "s-k1");
+  c.napis([2.3, 1.8], "naključno", "s-txt-k1", 0, 16, "middle");
+  c.crta([12.8, 4.0], [14.6, 4.0], "s-k1"); c.crta([12.8, 0.8], [14.6, 0.8], "s-k1");
+  c.napis([17.2, 2.4], "primerjava", "s-txt-k2", 0, 5, "middle");
+  return c.svg("Eksperiment: skupini se razlikujeta le v NS, zato razlika v OS kaže vzrok");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
