@@ -1079,5 +1079,19 @@ risbe.peptidna_vez = () => {
   return c.svg("Dipeptid: peptidna vez –CO–NH– nastane iz COOH prve in NH₂ druge aminokisline, izstopi voda");
 };
 
+risbe.kisline_postopki = () => {
+  const c = platno("pr-kp", { x0: -0.4, x1: 21.4, y0: -3.6, y1: 3.6, u: 18, osi: false });
+  c.d(`<defs><marker id="pr-kp-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>`);
+  const vek = (a, b, cls) => c.d(`<line class="${cls}" x1="${c.X(a[0])}" y1="${c.Y(a[1])}" x2="${c.X(b[0])}" y2="${c.Y(b[1])}" marker-end="url(#pr-kp-q)"/>`);
+  const d = 6.6;
+  const vrsta = (y, snovi, gor, dol, cls) => {
+    snovi.forEach((t, i) => c.napis([1.2 + i * d, y], t, cls, 0, 5, "middle"));
+    gor.forEach((t, i) => { vek([2.6 + i * d, y], [6.4 + i * d, y], "s-os"); c.napis([4.5 + i * d, y], t, "s-txt-b", 0, -7, "middle"); if (dol[i]) c.napis([4.5 + i * d, y], dol[i], "s-txt-b", 0, 16, "middle"); });
+  };
+  vrsta(1.8, ["S", "SO₂", "SO₃", "H₂SO₄"], ["+ O₂", "+ O₂, V₂O₅", "v H₂SO₄"], ["", "450 °C", "+ H₂O"], "s-txt-k2");
+  vrsta(-2.0, ["NH₃", "NO", "NO₂", "HNO₃"], ["+ O₂, Pt", "+ O₂", "+ H₂O, O₂"], ["", "", ""], "s-txt-k1");
+  return c.svg("Kontaktni (zgoraj) in Ostwaldov postopek (spodaj): 1 atom S → 1 H₂SO₄, 1 atom N → 1 HNO₃");
+};
+
 for (const [ime, f] of Object.entries(risbe)) writeFileSync(join(izhod, `${ime}.svg`), f());
 console.log(`Ustvarjenih risb: ${Object.keys(risbe).length}`);
