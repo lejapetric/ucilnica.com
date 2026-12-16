@@ -6,12 +6,12 @@ export default function ({ serija, pojmi, vprasanja }) {
   serija("pH-mocna-kislina", 7, (r, i) => {
     const e = r.int(1, 6), m = r.izberi([1, 2, 5]), c = m * 10 ** -e, pH = -lg(c);
     const [k, ime] = r.izberi([["HCl", "klorovodikove kisline"], ["HNO3", "dušikove(V) kisline"]]);
-    return kolicina({ tezavnost: 1, vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Kolikšen je pH raztopine ${ime} s koncentracijo \\(${sci(c)}\\) mol/L?`, rezultat: `pH = ${T(pH, 2)}`, postopek: `<p>Močna kislina popolnoma protolizira: \\([\\text{H}_3\\text{O}^+] = ${sci(c)}\\ \\text{mol/L}\\).</p><p>\\(\\text{pH} = -\\log[\\text{H}_3\\text{O}^+] \\approx ${L(pH, 2)}\\)</p>` });
+    return kolicina({ tezavnost: 1, vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Kolikšen je pH raztopine ${ime} s koncentracijo \\(${sci(c)}\\) mol/L?`, rezultat: `pH = ${pH.toFixed(2).replace(".", ",")}`, postopek: `<p>Močna kislina popolnoma protolizira: \\([\\text{H}_3\\text{O}^+] = ${sci(c)}\\ \\text{mol/L}\\).</p><p>\\(\\text{pH} = -\\log[\\text{H}_3\\text{O}^+] \\approx ${L(pH, 2)}\\)</p>` });
   });
   serija("pH-mocna-baza", 6, (r, i) => {
     const e = r.int(1, 5), m = r.izberi([1, 2, 5]), c = m * 10 ** -e, z = i % 3 === 2 ? 2 : 1, pOH = -lg(c * z), pH = 14 - pOH;
     const [b, ime] = z === 2 ? ["Ba(OH)2", "barijevega hidroksida"] : r.izberi([["NaOH", "natrijevega hidroksida"], ["KOH", "kalijevega hidroksida"]]);
-    return kolicina({ tezavnost: z === 2 ? 3 : 2, vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Kolikšen je pH raztopine ${ime} (${F(b)}) s koncentracijo \\(${sci(c)}\\) mol/L?`, rezultat: `pH = ${T(pH, 2)}`, postopek: `<p>\\([\\text{OH}^-] = ${z === 2 ? "2 \\cdot " : ""}${sci(c)} = ${sci(c * z)}\\ \\text{mol/L}\\), \\(\\text{pOH} \\approx ${L(pOH, 2)}\\)</p><p>\\(\\text{pH} = 14 - \\text{pOH} \\approx ${L(pH, 2)}\\)</p>` });
+    return kolicina({ tezavnost: z === 2 ? 3 : 2, vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Kolikšen je pH raztopine ${ime} (${F(b)}) s koncentracijo \\(${sci(c)}\\) mol/L?`, rezultat: `pH = ${pH.toFixed(2).replace(".", ",")}`, postopek: `<p>\\([\\text{OH}^-] = ${z === 2 ? "2 \\cdot " : ""}${sci(c)} = ${sci(c * z)}\\ \\text{mol/L}\\), \\(\\text{pOH} \\approx ${L(pOH, 2)}\\)</p><p>\\(\\text{pH} = 14 - \\text{pOH} \\approx ${L(pH, 2)}\\)</p>` });
   });
   serija("konc-iz-pH", 6, (r, i) => {
     const pH = r.int(10, 130) / 10;
@@ -20,14 +20,21 @@ export default function ({ serija, pojmi, vprasanja }) {
   });
   serija("sibka-kislina", 6, (r, i) => {
     const [ime, Ka] = r.izberi([["ocetna kislina", 1.8e-5], ["mravljinčna kislina", 1.8e-4], ["fluorovodikova kislina", 6.8e-4], ["cianovodikova kislina", 6.2e-10], ["benzojska kislina", 6.3e-5]]);
-    const c = r.izberi([0.01, 0.05, 0.1, 0.2, 0.5, 1]), x = Math.sqrt(Ka * c), pH = -lg(x);
-    if (i % 2) return kolicina({ tezavnost: 3, vrednost: (x / c) * 100, tol: 0.03, enota: "%", besedilo: `Kolikšna je stopnja protolize ${ime === "ocetna kislina" ? "ocetne kisline" : ime.replace("na kislina", "ne kisline")} (\\(K_a = ${sci(Ka)}\\)) s koncentracijo ${T(c, 2)} mol/L?`, rezultat: `${T((x / c) * 100, 2)} %`, postopek: `<p>\\([\\text{H}_3\\text{O}^+] \\approx \\sqrt{K_ac} = ${sci(x)}\\ \\text{mol/L}\\)</p><p>\\(\\alpha = \\frac{${sci(x)}}{${L(c, 2)}} \\approx ${L((x / c) * 100, 2)}\\,\\%\\)</p>` });
-    return kolicina({ tezavnost: 3, vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Kolikšen je pH raztopine šibke kisline (${ime}, \\(K_a = ${sci(Ka)}\\)) s koncentracijo ${T(c, 2)} mol/L?`, rezultat: `pH = ${T(pH, 2)}`, postopek: `<p>Za šibko kislino: \\([\\text{H}_3\\text{O}^+] \\approx \\sqrt{K_a c} = \\sqrt{${sci(Ka)} \\cdot ${L(c, 2)}} \\approx ${sci(x)}\\)</p><p>\\(\\text{pH} \\approx ${L(pH, 2)}\\)</p>` });
+    const c = r.izberi([0.01, 0.05, 0.1, 0.2, 0.5, 1]);
+    // približek √(K_a c) velja, ko je protolizirano pod 5 %; sicer rešimo kvadratno enačbo x² + K_a x − K_a c = 0
+    const priblizek = Math.sqrt(Ka * c) / c <= 0.05;
+    const x = priblizek ? Math.sqrt(Ka * c) : (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2, pH = -lg(x);
+    const rodilnik = ime.replace(/a kislina$/, "e kisline");
+    const izracunH = priblizek
+      ? `\\([\\text{H}_3\\text{O}^+] \\approx \\sqrt{K_a c} = \\sqrt{${sci(Ka)} \\cdot ${L(c, 2)}} \\approx ${sci(x)}\\ \\text{mol/L}\\)`
+      : `Protolizirano je več kot 5 %, zato približek \\(\\sqrt{K_a c}\\) ni dovolj natančen. Iz \\(K_a = \\frac{x^2}{c - x}\\) dobimo \\(x^2 + K_a x - K_a c = 0\\) in \\([\\text{H}_3\\text{O}^+] = x = \\frac{-K_a + \\sqrt{K_a^2 + 4K_a c}}{2} \\approx ${sci(x)}\\ \\text{mol/L}\\)`;
+    if (i % 2) return kolicina({ tezavnost: 3, vrednost: (x / c) * 100, tol: 0.03, enota: "%", besedilo: `Kolikšna je stopnja protolize ${rodilnik} (\\(K_a = ${sci(Ka)}\\)) s koncentracijo ${T(c, 2)} mol/L?`, rezultat: `${T((x / c) * 100, 2)} %`, postopek: `<p>${izracunH}</p><p>\\(\\alpha = \\frac{${sci(x)}}{${L(c, 2)}} \\approx ${L((x / c) * 100, 2)}\\,\\%\\)</p>` });
+    return kolicina({ tezavnost: 3, vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Kolikšen je pH raztopine šibke kisline (${ime}, \\(K_a = ${sci(Ka)}\\)) s koncentracijo ${T(c, 2)} mol/L?`, rezultat: `pH = ${pH.toFixed(2).replace(".", ",")}`, postopek: `<p>Za šibko kislino: ${izracunH}</p><p>\\(\\text{pH} = -\\log ${sci(x)} \\approx ${L(pH, 2)}\\)</p>` });
   });
   serija("pufer", 5, (r) => {
     const [ime, Ka] = r.izberi([["ocetna kislina / acetat", 1.8e-5], ["amonijev ion / amoniak", 5.6e-10], ["dihidrogenfosfat / hidrogenfosfat", 6.2e-8]]);
     const ca = r.int(1, 10) / 10, cb = r.int(1, 10) / 10, pH = -lg(Ka) + lg(cb / ca);
-    return kolicina({ tezavnost: 4, raven: "visja", vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Pufer (${ime}) vsebuje kislino s koncentracijo ${T(ca, 1)} mol/L in konjugirano bazo s koncentracijo ${T(cb, 1)} mol/L. \\(K_a = ${sci(Ka)}\\). Kolikšen je pH?`, rezultat: `pH = ${T(pH, 2)}`, postopek: `<p>Henderson-Hasselbalchova enačba: \\(\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{baza}]}{[\\text{kislina}]}\\)</p><p>\\(\\text{pH} = ${L(-lg(Ka), 2)} + \\log\\frac{${L(cb, 1)}}{${L(ca, 1)}} \\approx ${L(pH, 2)}\\)</p>` });
+    return kolicina({ tezavnost: 4, raven: "visja", vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Pufer (${ime}) vsebuje kislino s koncentracijo ${T(ca, 1)} mol/L in konjugirano bazo s koncentracijo ${T(cb, 1)} mol/L. \\(K_a = ${sci(Ka)}\\). Kolikšen je pH?`, rezultat: `pH = ${pH.toFixed(2).replace(".", ",")}`, postopek: `<p>Henderson-Hasselbalchova enačba: \\(\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{baza}]}{[\\text{kislina}]}\\)</p><p>\\(\\text{pH} = ${L(-lg(Ka), 2)} + \\log\\frac{${L(cb, 1)}}{${L(ca, 1)}} \\approx ${L(pH, 2)}\\)</p>` });
   });
   serija("Ksp", 5, (r, i) => {
     const [f, ime, Ksp, a, b] = r.izberi([["AgCl", "srebrov klorid", 1.8e-10, 1, 1], ["BaSO4", "barijev sulfat", 1.1e-10, 1, 1], ["CaF2", "kalcijev fluorid", 3.9e-11, 1, 2], ["PbI2", "svinčev(II) jodid", 7.1e-9, 1, 2], ["AgBr", "srebrov bromid", 5.0e-13, 1, 1]]);
@@ -43,7 +50,7 @@ export default function ({ serija, pojmi, vprasanja }) {
     const ca = 0.1, Va = r.int(10, 40), cb = 0.1, Vb = r.int(5, 60);
     if (Va === Vb) return null;
     const n = Math.abs(ca * Va - cb * Vb) / 1000, c = n / ((Va + Vb) / 1000), pH = Va > Vb ? -lg(c) : 14 + lg(c);
-    return kolicina({ tezavnost: 4, raven: "visja", vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Zmešamo ${Va} mL HCl in ${Vb} mL NaOH, obe s koncentracijo 0,1 mol/L. Kolikšen je pH dobljene raztopine?`, rezultat: `pH = ${T(pH, 2)}`, postopek: `<p>V presežku je ${Va > Vb ? "kislina" : "baza"}: \\(n = |${Va} - ${Vb}| \\cdot 10^{-4} = ${sci(n)}\\ \\text{mol}\\) v \\(${Va + Vb}\\) mL.</p><p>\\(c = ${sci(c)}\\ \\text{mol/L}\\), pH \\(\\approx ${L(pH, 2)}\\)</p>` });
+    return kolicina({ tezavnost: 4, raven: "visja", vrednost: zaokrozi(pH, 4), tol: 0.02, enota: "", besedilo: `Zmešamo ${Va} mL HCl in ${Vb} mL NaOH, obe s koncentracijo 0,1 mol/L. Kolikšen je pH dobljene raztopine?`, rezultat: `pH = ${pH.toFixed(2).replace(".", ",")}`, postopek: `<p>V presežku je ${Va > Vb ? "kislina" : "baza"}: \\(n = |${Va} - ${Vb}| \\cdot 10^{-4} = ${sci(n)}\\ \\text{mol}\\) v \\(${Va + Vb}\\) mL.</p><p>\\(c = ${sci(c)}\\ \\text{mol/L}\\), pH \\(\\approx ${L(pH, 2)}\\)</p>` });
   });
   serija("konjugirani", 5, (r) => {
     const [k, b] = r.izberi([["HCl", "Cl^-"], ["H2O", "OH^-"], ["NH4^+", "NH3"], ["H2SO4", "HSO4^-"], ["HSO4^-", "SO4^2-"], ["H3O^+", "H2O"], ["CH3COOH", "CH3COO^-"], ["H2CO3", "HCO3^-"]]);

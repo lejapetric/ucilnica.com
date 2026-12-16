@@ -10,6 +10,8 @@
 // (stevilo: { vrednost, toleranca, enota }). Pri ostalih delih (besedilo, več vrednosti,
 // izraz) dijak dobi rešitev tega dela in jo primerja s svojim odgovorom.
 
+import { razdeliVnos, faktorEnote, enakPrikazanemu } from "./preveri-odgovor.js";
+
 const MINUS = /[−–]/g;
 
 // ---------- pravilni odgovor iz rezultata ----------
@@ -212,19 +214,21 @@ export function oblikaOdgovora(naloga, predmet) {
 
 // ---------- dijakov vnos ----------
 
-// "3,5", "-1/2", "7,9e-5", "7,9·10^-5", "7.9*10^(-5)", "2,5 m" → število ali NaN
+// "3,5", "-1/2", "7,9e-5", "7,9·10^-5", "7.9*10^(-5)", "2,5 m", "45 360", "100π" → število ali NaN
 export function parseVnos(niz) {
-  let s = String(niz ?? "").trim().replace(MINUS, "-").replace(/\s+/g, "");
-  s = s.replace(/^[A-Za-zα-ωΑ-Ω](?:_?\w+)?=(?=[-+\d.,])/, ""); // "x=4" → "4"
-  const m = s.match(/^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?:\/(\d+(?:[.,]\d+)?)|[·*x×]10\^\(?([+-]?\d+)\)?|[eE]([+-]?\d+))?(.*)$/);
-  if (!m) return NaN;
-  const [, st, imenovalec, eksp10, ekspE, ostanek] = m;
-  // za številom sme biti samo enota (m, kJ, m/s^2, %), ne še ena številka
-  if (ostanek && (!/^[A-Za-zčšžµμΩ°%‰][A-Za-zčšžµμΩ°%‰/·.\-^\d()]*$/.test(ostanek))) return NaN;
-  const x = Number(st.replace(",", "."));
-  if (imenovalec !== undefined) return x / Number(imenovalec.replace(",", "."));
-  const e = eksp10 ?? ekspE;
-  return e !== undefined ? x * 10 ** Number(e) : x;
+  const r = razdeliVnos(niz);
+  return r ? r.vrednost : NaN;
+}
+
+// Število iz vnosa, pretvorjeno v enoto rezultata (»144760 J«, ko je rezultat v kJ → 144,76)
+function vrednostVEnoti(vnos, enota) {
+  const r = razdeliVnos(vnos);
+  if (!r) return NaN;
+  if (r.enota && enota) {
+    const f = faktorEnote(r.enota, enota);
+    if (f !== null) return r.vrednost * f;
+  }
+  return r.vrednost;
 }
 
 // odgovori: izbira → "B" ali ["B", "D"]; deli → ["…", "…"] (po vrsti delov)
@@ -244,8 +248,8 @@ export function preveriMaturitetni(naloga, predmet, odgovori) {
     if (d.besede) pravilno = enakaBeseda(vnos, d.besede);
     else if (d.crka) pravilno = vnos.trim().toUpperCase() === d.crka;
     else if (d.stevilo) {
-      const x = parseVnos(vnos);
-      pravilno = Number.isFinite(x) && Math.abs(x - d.stevilo.vrednost) <= d.stevilo.toleranca;
+      const x = vrednostVEnoti(vnos, d.stevilo.enota);
+      pravilno = (Number.isFinite(x) && Math.abs(x - d.stevilo.vrednost) <= d.stevilo.toleranca) || enakPrikazanemu(vnos, d.rezultat);
     }
     // prazna vrzel pri tujih jezikih: ni ne pravilna ne napačna, rešitve ne izdamo
     if (d.besede && !vnos.trim()) return { oznaka: d.oznaka, pravilno: false, prazno: true };

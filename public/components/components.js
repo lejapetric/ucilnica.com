@@ -76,6 +76,22 @@ function initTema() {
 // 1. MATHJAX — naloži se samo na straneh, ki vsebujejo formule
 //    (ali imajo data-math, ker formule naložijo kasneje, npr. naloge)
 // ============================================================
+// Formula v besedilu (ne v svoji vrstici), ki je širša od odstavka, bi na telefonu raztegnila
+// stran čez rob zaslona. Taka dobi razred mjx-siroka (snov.css, style.css): svojo vrstico z drsnikom.
+function oznaciSirokeFormule() {
+  document.querySelectorAll('mjx-container:not([display="true"])').forEach((f) => {
+    const okvir = f.parentElement;
+    if (!okvir) return;
+    f.classList.remove("mjx-siroka");
+    if (f.getBoundingClientRect().width > okvir.clientWidth + 1) f.classList.add("mjx-siroka");
+  });
+}
+let casSirokih;
+window.addEventListener("resize", () => {
+  clearTimeout(casSirokih);
+  casSirokih = setTimeout(oznaciSirokeFormule, 200);
+});
+
 function loadMathJax() {
   const text = document.body.textContent;
   const hasMath = text.includes("\\(") || text.includes("\\[") || text.includes("$$");
@@ -91,6 +107,15 @@ function loadMathJax() {
     },
     options: {
       skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+    },
+    startup: {
+      // po vsakem izrisu (tudi nalog, ki se naložijo pozneje) označi preširoke formule v besedilu
+      ready() {
+        window.MathJax.startup.defaultReady();
+        const izrisi = window.MathJax.typesetPromise;
+        window.MathJax.typesetPromise = (...args) => izrisi(...args).then((r) => (oznaciSirokeFormule(), r));
+        window.MathJax.startup.promise.then(oznaciSirokeFormule);
+      },
     },
   };
 

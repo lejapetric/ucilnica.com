@@ -160,6 +160,22 @@ export function popraviSZ(html) {
   });
 }
 
+// Če naloga zahteva »na dve decimalki« (ali »na cent natančno«), rezultat pokaže vse zahtevane decimalke: 5,2 → 5,20
+const ZAHTEVANE_DECIMALKE = [[/na (?:eno|1) decimalk/i, 1], [/na (?:dve|2) decimalk|na cent natančno|na stotinko/i, 2], [/na (?:tri|3) decimalk|na tisočinko/i, 3]];
+export function decimalkeKotZahtevano(besedilo, rezultat) {
+  if (typeof rezultat !== "string") return rezultat;
+  const zahteva = ZAHTEVANE_DECIMALKE.find(([re]) => re.test(besedilo ?? ""));
+  if (!zahteva) return rezultat;
+  const d = zahteva[1];
+  // samo rezultat z enim številom (z enoto ali »x ≈«), npr. »5,2 cm«, »\\(b \\approx 5{,}2\\) cm«
+  const stevila = rezultat.match(/\d+(?:,|\{,\})?\d*/g) ?? [];
+  if (stevila.length !== 1 || /\^|10\^|\\frac|\\sqrt|°/.test(rezultat)) return rezultat;
+  return rezultat.replace(/(\d+)(?:(,|\{,\})(\d*))?/, (m, cela, vejica, dec = "") => {
+    if (dec.length >= d) return m;
+    return `${cela}${vejica ?? (rezultat.includes("\\(") ? "{,}" : ",")}${dec.padEnd(d, "0")}`;
+  });
+}
+
 // Zbirka nalog enega predmeta
 export function zbirka(predmet) {
   const naloge = [];
@@ -172,6 +188,7 @@ export function zbirka(predmet) {
         if (naloga[k] === undefined || naloga[k] === "") throw new Error(`${predmet}/${poglavje}: manjka ${k} (${naloga.besedilo})`);
       for (const k of ["besedilo", "rezultat", "postopek", "namig"]) if (typeof naloga[k] === "string") naloga[k] = popraviSZ(popraviVejice(naloga[k]));
       if (naloga.moznosti) naloga.moznosti = naloga.moznosti.map((m) => popraviSZ(popraviVejice(m)));
+      naloga.rezultat = decimalkeKotZahtevano(naloga.besedilo, naloga.rezultat);
       stevci[poglavje] = (stevci[poglavje] ?? 0) + 1;
       naloge.push({
         id: `${predmet}-${poglavje}-v${stevci[poglavje]}`,

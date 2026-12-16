@@ -19,6 +19,7 @@ vklopiš jo z `NAROCNINA=1`, zaklep rešitev starejših pol pa poleg tega z `ZAK
 Admin stran (`/admin.html`: obiski, uporabniki, blokiranje) vidijo računi z e-naslovi v `ADMIN_EMAIL` (ločeni z vejico).
 
 `npm test` zažene teste (preverjanje odgovorov, pravila dostopa, prijava).
+Po spremembi nalog ali poglavij uskladi številke na naslovnici in straneh predmetov z `node tools/stevila-strani.mjs` (test preveri, da se ujemajo).
 
 ## Struktura
 

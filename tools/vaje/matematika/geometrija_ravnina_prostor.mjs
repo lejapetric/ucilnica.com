@@ -20,7 +20,7 @@ export default function ({ z, slug, serija }) {
     const a1 = r.int(20, 80), a2 = r.int(5, 55), b1 = r.int(10, 60), b2 = r.int(10, 55);
     const vs = (a1 + b1) * 60 + a2 + b2;
     const st = Math.floor(vs / 60), mi = vs % 60;
-    return stevilo({ tezavnost: 1, vrednost: mi, besedilo: `Seštej kota \\(${a1}°\\,${a2}'\\) in \\(${b1}°\\,${b2}'\\). Rezultat zapiši v stopinjah in minutah. Koliko minut ima rezultat?`, rezultat: `\\(${st}°\\,${mi}'\\)`, postopek: `<p>Stopinje: \\(${a1 + b1}°\\), minute: \\(${a2 + b2}'\\).${a2 + b2 >= 60 ? ` Ker je \\(${a2 + b2}' = 1°\\,${a2 + b2 - 60}'\\), prenesemo 1° k stopinjam.` : ""}</p><p>\\(${st}°\\,${mi}'\\)</p>` });
+    return stevilo({ tezavnost: 1, vrednost: st + mi / 60, toleranca: 1 / 120, besedilo: `Seštej kota \\(${a1}°\\,${a2}'\\) in \\(${b1}°\\,${b2}'\\). Rezultat zapiši v stopinjah in minutah (npr. 45°30').`, rezultat: `\\(${st}°\\,${mi}'\\)`, postopek: `<p>Stopinje: \\(${a1 + b1}°\\), minute: \\(${a2 + b2}'\\).${a2 + b2 >= 60 ? ` Ker je \\(${a2 + b2}' = 1°\\,${a2 + b2 - 60}'\\), prenesemo 1° k stopinjam.` : ""}</p><p>\\(${st}°\\,${mi}'\\)</p>` });
   });
 
   // 2. Koti v trikotniku in večkotniku

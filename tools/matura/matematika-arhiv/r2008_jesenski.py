@@ -232,7 +232,7 @@ v1 = naloga(
     [
         (V("a") + " = (0, 2, 3),  " + V("b") + " = (−5, −1, 2),  " + V("a") + " · " + V("b") + " = −2 + 6 = 4", ""),
         ("|" + V("a") + "| = " + K("13") + ",  |" + V("b") + "| = " + K("30"), ""),
-        ("cos φ = " + U("4", K("390")) + " ≈ 0,2026", "Kot med vektorjema prek skalarnega produkta."),
+        ("cos φ = " + U("4", K("390")) + " ≈ 0,2025", "Kot med vektorjema prek skalarnega produkta."),
         ("!a) φ ≈ 78,31° ≈ 78°19'", ""),
         (V("a") + " · " + V("b") + " = x<sup>3</sup> − 2x<sup>2</sup> − 5x + x<sup>2</sup> + x − 2 + 6 = x<sup>3</sup> − x<sup>2</sup> − 4x + 4", ""),
         ("x<sup>2</sup>(x − 1) − 4(x − 1) = (x − 1)(x − 2)(x + 2) = 0", "Pravokotna vektorja: skalarni produkt je 0; združevanje členov."),
