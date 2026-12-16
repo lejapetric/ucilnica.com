@@ -44,7 +44,7 @@
                     <div data-matura-del="poklicna">
                     <h1>Vse za <span class="accent">poklicno maturo</span> na enem mestu.</h1>
                     <p class="hero-lead">
-                        Slovenščina, matematika in kemija za poklicno maturo: razlage snovi po predmetnih izpitnih katalogih, tipi nalog z rešitvami po korakih, naloge za vajo in pole z rešitvami.
+                        Slovenščina, kemija in matematika za poklicno maturo: razlage snovi po predmetnih izpitnih katalogih, tipi nalog z rešitvami po korakih, naloge za vajo in pole z rešitvami.
                     </p>
                     <div class="hero-cta">
                         <a href="#predmeti" class="btn btn-primary">Izberi predmet</a>
@@ -227,22 +227,23 @@
                 <div data-matura-del="poklicna">
                 <div class="chapters">
                     <!-- POKLICNA MATURA: PREDMETI -->
-                    <a href="/views/poklicna_slovenscina/poklicna_slovenscina.html" class="chapter-card">
+                    <!-- skupine kot na ric.si: 1. predmet (materinščina), 2. predmet (strokovni), 3. predmet (matematika ali tuji jezik) -->
+                    <a href="/views/poklicna_slovenscina/poklicna_slovenscina.html" class="chapter-card" data-skupina="1. predmet">
                         <span class="chapter-num">15 poglavij</span>
                         <h3>Slovenščina</h3>
                         <p>Razčlemba neumetnostnega besedila, tvorba krajšega besedila, jezik, interpretacija in literarnozgodovinski sklopi.</p>
                         <div class="chapter-meta"><span>Snov, naloge, matura</span><span class="arrow">→</span></div>
                     </a>
-                    <a href="/views/poklicna_matematika/poklicna_matematika.html" class="chapter-card">
-                        <span class="chapter-num">17 poglavij</span>
-                        <h3>Matematika</h3>
-                        <p>Števila, geometrija, funkcije, zaporedja, statistika, odvod, kombinatorika in verjetnost po katalogu 2026.</p>
-                        <div class="chapter-meta"><span>Snov, naloge, matura</span><span class="arrow">→</span></div>
-                    </a>
-                    <a href="/views/poklicna_kemija/poklicna_kemija.html" class="chapter-card">
+                    <a href="/views/poklicna_kemija/poklicna_kemija.html" class="chapter-card" data-skupina="2. predmet">
                         <span class="chapter-num">18 poglavij</span>
                         <h3>Kemija</h3>
                         <p>Drugi predmet za kemijske tehnike: splošna, anorganska, fizikalna in organska kemija ter kemijsko računstvo.</p>
+                        <div class="chapter-meta"><span>Snov, naloge, matura</span><span class="arrow">→</span></div>
+                    </a>
+                    <a href="/views/poklicna_matematika/poklicna_matematika.html" class="chapter-card" data-skupina="3. predmet">
+                        <span class="chapter-num">17 poglavij</span>
+                        <h3>Matematika</h3>
+                        <p>Števila, geometrija, funkcije, zaporedja, statistika, odvod, kombinatorika in verjetnost po katalogu 2026.</p>
                         <div class="chapter-meta"><span>Snov, naloge, matura</span><span class="arrow">→</span></div>
                     </a>
                     <!-- /POKLICNA MATURA: PREDMETI -->
