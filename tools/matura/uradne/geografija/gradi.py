@@ -118,8 +118,10 @@ def naloga(st, razdelek, n, raz, ime):
 def zgradi(pot, poglavja):
     ns = runpy.run_path(pot, init_globals={"Q": Q, "R": R, **{k: k for k in KRATICE}})
     leto, rok, datum, ric = ns["LETO"], ns["ROK"], ns["DATUM"], ns["RIC"]
+    izvedba = ns.get("IZVEDBA", 1)  # jeseni sta pogosto dva izpitna dneva (r<leto>_jesenski_2.py ima IZVEDBA = 2)
+    pripona = "" if izvedba == 1 else f"-{izvedba}"
     ime = os.path.basename(pot)
-    opis_roka = f"{rok} rok {leto}"
+    opis_roka = f"{rok} rok {leto}" + (f", {izvedba}. izpitni dan" if izvedba > 1 else "")
     pole = []
     for st in (1, 2):
         naloge, i = [], 0
@@ -133,8 +135,8 @@ def zgradi(pot, poglavja):
         assert vsota == 50, f"{ime}: pola {st} ima {vsota} točk"
         assert set(ns[f"RAZ{st}"]) == set(range(1, i + 1)), f"{ime}: razlage pole {st} se ne ujemajo z nalogami"
         pole.append({
-            "id": f"ric-geografija-{leto}-{rok}-{st}", "predmet": "geografija", "raven": "enotna", "leto": leto,
-            "rok": rok, "izvedba": 1, "stevilka": st, "datum": datum, "pdf": ric[f"pola{st}"],
+            "id": f"ric-geografija-{leto}-{rok}{pripona}-{st}", "predmet": "geografija", "raven": "enotna",
+            "leto": leto, "rok": rok, "izvedba": izvedba, "stevilka": st, "datum": datum, "pdf": ric[f"pola{st}"],
             "ocenjevanje": ric["ocenjevanje"],
             "naslov": f"Geografija, {opis_roka}, izpitna pola {st}",
             "navodilo": f"{NASLOVI[st]}. " + NAVODILO.format(n=i) + " " + SPLOSNO,
@@ -154,7 +156,7 @@ if __name__ == "__main__":
     pole = []
     for pot in sorted(glob.glob(os.path.join(TU, "r*.py"))):
         pole += zgradi(pot, poglavja)
-    pole.sort(key=lambda p: (-p["leto"], ROK_RED[p["rok"]], p["stevilka"]))
+    pole.sort(key=lambda p: (-p["leto"], ROK_RED[p["rok"]], p["izvedba"], p["stevilka"]))
     assert len({p["id"] for p in pole}) == len(pole)
     with open(IZHOD, "w", encoding="utf-8") as f:
         json.dump(pole, f, ensure_ascii=False, indent=1)
