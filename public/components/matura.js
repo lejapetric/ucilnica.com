@@ -21,6 +21,11 @@ const OSNOVA = `/views/${predmet}/matura${VRSTA === "vadbena" ? "/vaja" : ""}`;
 const URL_VAJE = `/views/${predmet}/matura/vaja/pole/pole.html`;
 
 const SKLOPI_PREDMETA = {
+  geografija: {
+    1: "Obča geografija",
+    2: "Regionalna geografija sveta in Evrope",
+    3: "Geografija Slovenije",
+  },
   sociologija: {
     1: "Obvezni del",
     2: "Izbirne teme",
@@ -137,7 +142,7 @@ const SKLOPI = SKLOPI_PREDMETA[predmet] ?? {};
 // Fizika, kemija, biologija, informatika in slovenščina imajo eno samo raven ("enotna"): izbire ravni in oznake ravni takrat ne prikažemo
 const RAVNI = { osnovna: "Osnovna raven", visja: "Višja raven", enotna: "Splošna matura" };
 // Poklicna matura (poklicna_<predmet>) ima eno raven.
-const ENA_RAVEN = ["fizika", "kemija", "biologija", "informatika", "slovenscina", "ekonomija", "psihologija", "sociologija"].includes(predmet) || predmet.startsWith("poklicna_");
+const ENA_RAVEN = ["fizika", "kemija", "biologija", "informatika", "slovenscina", "ekonomija", "psihologija", "sociologija", "geografija"].includes(predmet) || predmet.startsWith("poklicna_");
 const imeRavni = (raven) => (raven === "enotna" ? "" : RAVNI[raven]?.toLowerCase() ?? raven);
 const ROKI = { predmaturitetni: "Predmaturitetni preizkus", spomladanski: "Spomladanski rok", jesenski: "Jesenski rok", zimski: "Zimski rok" };
 

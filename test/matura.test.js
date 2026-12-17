@@ -179,6 +179,18 @@ test("sociologija, prave pole RIC: 4 strukturirane naloge po 20 točk in 5 eseje
   assert.ok(pola2.naloge.every((n) => n.tip === "esej" && n.razlaga && n.rezultat && n.poglavje.length > 0));
 });
 
+test("geografija, prave pole RIC: dve poli po 50 točk s kratkimi nalogami", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "geografija", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.length % 2 === 0);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-geografija-") && p.raven === "enotna"));
+  for (const p of uradne) {
+    const pola = poklici(ctrl.maturaReadOne, { params: { maturaId: p.id }, uporabnik: { paket: "premium" } }).body;
+    assert.equal(pola.naloge.reduce((s, n) => s + n.tocke, 0), 50, p.id);
+    assert.ok(pola.pdf.startsWith("https://www.ric.si/") && pola.vir.includes("z dovoljenjem RIC"), p.id);
+    assert.ok(pola.naloge.every((n) => n.razlaga && n.rezultat && n.poglavje.length > 0), p.id);
+  }
+});
+
 test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
   assert.equal(uradne.length, 58);
