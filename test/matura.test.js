@@ -191,6 +191,18 @@ test("geografija, prave pole RIC: dve poli po 50 točk s kratkimi nalogami", () 
   }
 });
 
+test("zgodovina, prave pole RIC: dve poli po 60 točk z nalogami na podlagi virov", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "zgodovina", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2 && uradne.length % 2 === 0);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-zgodovina-") && p.raven === "enotna"));
+  for (const p of uradne) {
+    const pola = poklici(ctrl.maturaReadOne, { params: { maturaId: p.id }, uporabnik: { paket: "premium" } }).body;
+    assert.equal(pola.naloge.reduce((s, n) => s + n.tocke, 0), 60, p.id);
+    assert.ok(pola.pdf.startsWith("https://www.ric.si/") && pola.vir.includes("z dovoljenjem RIC"), p.id);
+    assert.ok(pola.naloge.every((n) => n.razlaga && n.rezultat && n.poglavje.length > 0), p.id);
+  }
+});
+
 test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
   assert.equal(uradne.length, 58);
@@ -318,7 +330,7 @@ test("število nalog po snovi se ujema s stranjo poglavja (naloga v več snoveh 
     const naloge = poklici(ctrl.maturaNaloge, { query: { predmet: "fizika", poglavje: slug } }).body;
     assert.equal(body[slug], naloge.length);
   }
-  assert.deepEqual(poklici(ctrl.maturaStevilo, { query: { predmet: "zgodovina" } }).body, {});
+  assert.deepEqual(poklici(ctrl.maturaStevilo, { query: { predmet: "poklicna_frizerstvo" } }).body, {});
 });
 
 test("angleščina: 3 pole na izpitni dan za obe ravni, pola 1 z delom A in B, pola 2 s posnetki, zadnji rok javen", () => {
