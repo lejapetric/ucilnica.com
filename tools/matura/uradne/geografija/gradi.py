@@ -43,7 +43,8 @@ KRATICE = {"OBCA": "obca_geografija", "SVET": "regionalna_geografija_sveta", "EV
            "SLO": "geografija_slovenije", "POK": "slovenske_pokrajine"}
 
 NASLOVI = {1: "Obča geografija – Regionalna geografija sveta in Evrope", 2: "Obča geografija – Geografija Slovenije"}
-NAVODILO = ("90 minut, {n} nalog, skupaj 50 točk. Kandidat prinese nalivno pero ali kemični svinčnik, izpitni poli je "
+NASLOVI_STARI = {1: "Obča geografija – Izbrane regije", 2: "Geografija Slovenije"}
+NAVODILO = ("{cas} minut, {n} nalog, skupaj {v} točk. Kandidat prinese nalivno pero ali kemični svinčnik, izpitni poli je "
             "priložena barvna priloga. Rešitve so povzete po navodilih za ocenjevanje RIC; kjer je "
             "naštetih več možnosti (»ena od«, »dve od«), je dovolj toliko pravilnih, kot jih zahteva naloga, in "
             "pravilen je tudi vsak drug smiseln odgovor, ki ustreza merilom.")
@@ -132,14 +133,14 @@ def zgradi(pot, poglavja):
                     assert KRATICE[p] in poglavja, f"{ime}: neznano poglavje {p}"
                 naloge.append(naloga(i, razdelek["naslov"], n, ns[f"RAZ{st}"], f"{ime} pola {st}"))
         vsota = sum(n["tocke"] for n in naloge)
-        assert vsota == 50, f"{ime}: pola {st} ima {vsota} točk"
+        assert vsota == 50 or leto < 2012, f"{ime}: pola {st} ima {vsota} točk"
         assert set(ns[f"RAZ{st}"]) == set(range(1, i + 1)), f"{ime}: razlage pole {st} se ne ujemajo z nalogami"
         pole.append({
             "id": f"ric-geografija-{leto}-{rok}{pripona}-{st}", "predmet": "geografija", "raven": "enotna",
             "leto": leto, "rok": rok, "izvedba": izvedba, "stevilka": st, "datum": datum, "pdf": ric[f"pola{st}"],
             "ocenjevanje": ric["ocenjevanje"],
             "naslov": f"Geografija, {opis_roka}, izpitna pola {st}",
-            "navodilo": f"{NASLOVI[st]}. " + NAVODILO.format(n=i) + " " + SPLOSNO,
+            "navodilo": f"{(NASLOVI if leto >= 2012 else NASLOVI_STARI)[st]}. " + NAVODILO.format(n=i, v=vsota, cas=90 if leto >= 2012 else (100 if st == 1 else 80)) + " " + SPLOSNO,
             "vir": VIR.format(opis=f"geografija, {opis_roka}, izpitna pola {st}"),
             "naloge": naloge,
         })
