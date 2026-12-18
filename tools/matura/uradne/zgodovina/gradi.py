@@ -124,6 +124,8 @@ def zgradi(pot, poglavja):
     opis_roka = f"{rok} rok {leto}" + (f", {izvedba}. izpitni dan" if izvedba > 1 else "")
     pole = []
     for st in (1, 2):
+        if f"POLA{st}" not in ns:  # npr. jesen 2012: RIC je objavil le del navodil za ocenjevanje
+            continue
         naloge, i = [], 0
         for razdelek in ns[f"POLA{st}"]:
             for n in razdelek["naloge"]:

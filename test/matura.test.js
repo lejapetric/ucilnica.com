@@ -193,7 +193,8 @@ test("geografija, prave pole RIC: dve poli po 50 točk s kratkimi nalogami", () 
 
 test("zgodovina, prave pole RIC: dve poli po 60 točk z nalogami na podlagi virov", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "zgodovina", vrsta: "uradna" } }).body;
-  assert.ok(uradne.length >= 2 && uradne.length % 2 === 0);
+  // jesen 2012 (1. dan) ima le polo 1: RIC je za polo 2 objavil napačna (italijanska) navodila
+  assert.ok(uradne.length >= 2 && uradne.filter((p) => p.stevilka === 2).length >= uradne.length / 2 - 1);
   assert.ok(uradne.every((p) => p.id.startsWith("ric-zgodovina-") && p.raven === "enotna"));
   for (const p of uradne) {
     const pola = poklici(ctrl.maturaReadOne, { params: { maturaId: p.id }, uporabnik: { paket: "premium" } }).body;
