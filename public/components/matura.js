@@ -141,6 +141,11 @@ const SKLOPI_PREDMETA = {
     2: "Bralno in slušno razumevanje",
     3: "Pisno sporočanje",
   },
+  spanscina: {
+    1: "Poznavanje in raba jezika",
+    2: "Bralno in slušno razumevanje",
+    3: "Pisno sporočanje",
+  },
   italijanscina: {
     1: "Poznavanje in raba jezika",
     2: "Bralno in slušno razumevanje",

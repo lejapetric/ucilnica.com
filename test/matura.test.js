@@ -228,6 +228,17 @@ test("umetnostna zgodovina, prave pole RIC: do 2011 ena pola z 9 nalogami, od 20
   }
 });
 
+test("španščina, prave pole RIC: pola 1 in 2 na obeh ravneh z rešitvami RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "spanscina", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 4);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-spanscina-") && ["osnovna", "visja"].includes(p.raven)));
+  for (const p of uradne) {
+    const pola = poklici(ctrl.maturaReadOne, { params: { maturaId: p.id }, uporabnik: { paket: "premium" } }).body;
+    assert.ok(pola.naloge.length > 0 && pola.naloge.every((n) => n.rezultat && n.poglavje.length > 0), p.id);
+    assert.ok([1, 2].includes(pola.stevilka) && pola.vir.includes("z dovoljenjem RIC"), p.id);
+  }
+});
+
 test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
   assert.equal(uradne.length, 58);
