@@ -239,6 +239,17 @@ test("španščina, prave pole RIC: pola 1 in 2 na obeh ravneh z rešitvami RIC"
   }
 });
 
+test("glasba, prave pole RIC: izpitna pola B z rešitvami RIC", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "glasba", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-glasba-") && p.raven === "enotna"));
+  for (const p of uradne) {
+    const pola = poklici(ctrl.maturaReadOne, { params: { maturaId: p.id }, uporabnik: { paket: "premium" } }).body;
+    assert.ok(pola.naloge.length >= 10 && pola.naloge.every((n) => n.rezultat && n.poglavje.length > 0), p.id);
+    assert.ok(pola.pdf.startsWith("https://www.ric.si/") && pola.vir.includes("z dovoljenjem RIC"), p.id);
+  }
+});
+
 test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
   assert.equal(uradne.length, 58);
