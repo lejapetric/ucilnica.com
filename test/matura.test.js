@@ -216,6 +216,18 @@ test("filozofija, prave pole RIC: komentar besedila in esej po 22 točk, izbira 
   }
 });
 
+test("umetnostna zgodovina, prave pole RIC: do 2011 ena pola z 9 nalogami, od 2012 dve poli z 8 nalogami", () => {
+  const uradne = poklici(ctrl.maturaList, { query: { predmet: "umetnostna_zgodovina", vrsta: "uradna" } }).body;
+  assert.ok(uradne.length >= 2);
+  assert.ok(uradne.every((p) => p.id.startsWith("ric-umetnostna_zgodovina-") && p.raven === "enotna"));
+  for (const p of uradne) {
+    const pola = poklici(ctrl.maturaReadOne, { params: { maturaId: p.id }, uporabnik: { paket: "premium" } }).body;
+    assert.equal(pola.naloge.length, p.leto >= 2012 ? 8 : 9, p.id);
+    assert.ok(pola.naloge.every((n) => n.rezultat && n.razlaga && n.poglavje.length > 0), p.id);
+    assert.ok(pola.pdf.startsWith("https://www.ric.si/") && pola.vir.includes("z dovoljenjem RIC"), p.id);
+  }
+});
+
 test("psihologija, prave pole RIC: 4 strukturirane naloge po 12 točk ter 14 izbirnih in 4 eseji po 15 točk", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "psihologija", vrsta: "uradna" } }).body;
   assert.equal(uradne.length, 58);
