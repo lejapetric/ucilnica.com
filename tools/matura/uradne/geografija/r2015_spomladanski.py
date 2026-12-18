@@ -52,7 +52,7 @@ RAZ1 = {
     4: '2. 1 in 2 / 1, 2. 0.',
     5: 'Led je razširil doline, zato je več prostora.',
     6: 'polarno območje Arktika. Severno ledeno (morje).',
-    7: 'Pravilni sta C in D.',
+    7: 'Pravilni sta C in D. Pampe so stepska pokrajina, ki na jugu prehaja v Patagonijo (C), na zahodu pa prejmejo manj padavin kakor ob Atlantiku na vzhodu (D). So nižavje (ne alpidsko gorovje) v zmerno toplem pasu.',
     8: '4. Zaradi bočnih pritiskov / premikanja / stikanja dveh litosferskih plošč se je površje nagubalo / nastalo je nagubano gorovje.',
     9: 'visok (zračni tlak / pritisk).',
     10: 'Gangeško nižavje. Zaradi reke (Ganges), ki omogoča namakanje za kmetijskih površin / oskrbo z vodo.',

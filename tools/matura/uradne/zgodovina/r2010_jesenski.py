@@ -61,7 +61,7 @@ RAZ1 = {
     21: 'Prvi element: Vsesplošno pomanjkanje živil in drugih proizvodov, upori v provincah, državljanska vojna, rojalistična vstaja (Vandea), vojna, vojaški neuspehi … Za dve navedbi 1 točka. Drugi element: Odbor za javno blaginjo (odbor za javno varnost). Tretji element: Ustava, novi kult razuma, odpravljanje krščanske vere, novi republikanski koledar, reforma vojske (splošni nabor), podreditev gospodarstva vojaškim namenom … Za dva navedena ukrepa 2 točki, za enega 1 točka. Četrti element: Politični sodni procesi in usmrtitve (300 000 zaprtih in 17 000 usmrčenih), aretacije in zapiranja brez obtožbe, prepoved zagovora na sojenju .',
     22: 'Proti Robespierru je prišlo do zarote, sledi prijetje Robespierra in njegovih privržencev in nato giljotiniranje. Zadošča ena navedba.',
     23: 'Prvo vprašanje: Direktorij. in nato konzulat. Drugo vprašanje: V času direktorija ima izvršilno oblast (pet) direktorjev, v času konzulata pa (trije) konzuli.',
-    24: 'Pravilni sta C in D.',
+    24: 'Pravilni sta C in D. Leta 1797 je Francija zavzela in ukinila Beneško republiko (C), leta 1805 pa je Napoleon pri Slavkovu (Austerlitzu) premagal avstrijsko-rusko vojsko (D). Napoleona ni imenoval Ludvik XVI., ki je bil takrat že usmrčen, Italije in Finske kot držav v koaliciji pa ni bilo.',
     25: 'razglasitev prve francoske republike – 1792, Francija postane cesarstvo – 1804, oblast v državi prevzame direktorij – 1795, sprejetje prve francoske ustave – 1791, uvedba jakobinske diktature – 1793, Napoleon Bonaparte izvede državni udar – 1799.',
 }
 

@@ -13,19 +13,19 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 POLA1 = [
-    M(PED, "Česa vzgojitelj ne sme početi?", ["Predlagati in spodbujati.", "Usmerjati, preverjati in popravljati.", "Urejati in sankcionirati.", "Zastraševati, poniževati in telesno kaznovati."], "D", ""),
+    M(PED, "Česa vzgojitelj ne sme početi?", ["Predlagati in spodbujati.", "Usmerjati, preverjati in popravljati.", "Urejati in sankcionirati.", "Zastraševati, poniževati in telesno kaznovati."], "D", "Zastraševanje, poniževanje in telesno kaznovanje so prepovedani in kršijo otrokove pravice."),
     M(RAZ, "Otrok, ki se blago in počasi odziva, počasi prilagaja spremembam in razmeroma težko sprejema novosti, je najverjetneje", ["težaven tip temperamenta.", "kaotičen tip temperamenta.", "počasen tip temperamenta.", "lahko vzgojljiv tip temperamenta."], "C",
       "Thomas in Chess: lahek, težaven in počasen (počasi se ogreje) tip temperamenta."),
     M(KUR, "Največ koliko otrok je po veljavnem zakonu lahko v oddelku 2. starostnega obdobja?", ["17 otrok.", "19 otrok.", "22 otrok.", "24 otrok."], "D",
       "Homogeni oddelek 2. obdobja: 22 otrok, s fleksibilnim normativom do 24."),
-    M(KUR, "Pravnoformalni okvir za delovanje vrtca", ["so zapisi in predlogi.", "so zakoni in pravilniki.", "je Kurikulum za vrtce.", "je Bela knjiga o vzgoji in izobraževanju."], "B", ""),
+    M(KUR, "Pravnoformalni okvir za delovanje vrtca", ["so zapisi in predlogi.", "so zakoni in pravilniki.", "je Kurikulum za vrtce.", "je Bela knjiga o vzgoji in izobraževanju."], "B", "Pravnoformalni okvir delovanja vrtca določajo zakoni in pravilniki (npr. Zakon o vrtcih); kurikulum je strokovni dokument."),
     M(KUR, "Katero načelo uresničevanja ciljev Kurikula za vrtce poudarja povezanost med družino in vrtcem?", ["Načelo sodelovanja z okoljem.", "Načelo vertikalne povezanosti.", "Načelo horizontalne povezanosti.", "Načelo razvojno-procesnega pristopa."], "B",
       "Vertikalna povezanost: družina–vrtec–šola (prim. jesenski rok 2019)."),
-    M(PED, "Kako imenujemo proces, v katerem vsi udeleženci sprejemajo, pošiljajo in interpretirajo sporočila?", ["Komunikacija.", "Karakterizacija.", "Konzervacija.", "Konkretizacija."], "A", ""),
+    M(PED, "Kako imenujemo proces, v katerem vsi udeleženci sprejemajo, pošiljajo in interpretirajo sporočila?", ["Komunikacija.", "Karakterizacija.", "Konzervacija.", "Konkretizacija."], "A", "Komunikacija je proces, v katerem udeleženci pošiljajo, sprejemajo in razlagajo sporočila."),
     M(RAZ, "Jasna ali specifična navezanost je", ["stopnja v razvoju navezanosti.", "tip navezanosti.", "strategija odzivanja pri izbruhu togote.", "stopnja razvoja v razvoju čustev."], "A",
       "Tipi navezanosti so varna, izogibajoča, ambivalentna, dezorganizirana; jasna navezanost je stopnja (3.)."),
-    M(ZDR, "Ograja, ki obdaja igrišče vrtca, mora biti visoka vsaj", ["1,00 m.", "1,20 m.", "1,50 m.", "2,00 m."], "B", ""),
-    M(PED, "Otrokovo učenje je odvisno od interakcije med odraslim in otrokom. Ta interakcija mora biti", ["posebna.", "pozitivna.", "nedosledna.", "negativna."], "B", ""),
+    M(ZDR, "Ograja, ki obdaja igrišče vrtca, mora biti visoka vsaj", ["1,00 m.", "1,20 m.", "1,50 m.", "2,00 m."], "B", "Po normativih mora biti ograja igrišča vrtca visoka vsaj 1,20 m."),
+    M(PED, "Otrokovo učenje je odvisno od interakcije med odraslim in otrokom. Ta interakcija mora biti", ["posebna.", "pozitivna.", "nedosledna.", "negativna."], "B", "Za uspešno učenje mora biti interakcija med odraslim in otrokom pozitivna: spoštljiva, spodbudna in topla."),
     K(KUR, 7, "DA ali NE? (1) Poldnevni program v vrtcu traja od 4 do 6 ur. (2) Ustrezna vlažnost igralnice v vrtcu je med 40 % in 60 %. "
       "(3) V vrtčevski skupini ustvarjamo vzdušje, v katerem vlada tekmovalna napetost. (4) Kadar se novorojenčkovi refleksi pojavljajo dlje, kot je pričakovano, lahko nakazujejo zastoj v razvoju. "
       "(5) Eno od načel razvoja pozornosti je od pasivne k aktivni pozornosti. (6) Starši so pri izbiri vrtca vezani na vrtec v občini stalnega ali začasnega prebivališča. "

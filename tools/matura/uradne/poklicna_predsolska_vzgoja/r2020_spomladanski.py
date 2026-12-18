@@ -12,16 +12,16 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 DEL1 = [
-    M(PED, "Kdo vodi roditeljski/starševski sestanek oddelka?", ["Ravnateljica.", "Pedagoški vodja.", "Pomočnica vzgojiteljice.", "Vzgojiteljica."], "D", ""),
-    M(KUR, "Z načrtovanjem življenja in dela v vrtcu uresničujemo", ["sredstva šolske vzgoje.", "sredstva predšolske vzgoje.", "cilje predšolske vzgoje.", "cilje družinske vzgoje."], "C", ""),
-    M(RAZ, "Kako imenujemo težnjo majhnega otroka, ki se kaže v želji, da bi se vse vrtelo okoli njega?", ["Ranljivost.", "Egocentričnost.", "Sugestibilnost.", "Egometričnost."], "B", ""),
+    M(PED, "Kdo vodi roditeljski/starševski sestanek oddelka?", ["Ravnateljica.", "Pedagoški vodja.", "Pomočnica vzgojiteljice.", "Vzgojiteljica."], "D", "Roditeljski sestanek oddelka vodi vzgojiteljica."),
+    M(KUR, "Z načrtovanjem življenja in dela v vrtcu uresničujemo", ["sredstva šolske vzgoje.", "sredstva predšolske vzgoje.", "cilje predšolske vzgoje.", "cilje družinske vzgoje."], "C", "Z načrtovanjem življenja in dela v vrtcu uresničujemo cilje predšolske vzgoje, ki jih določa kurikulum."),
+    M(RAZ, "Kako imenujemo težnjo majhnega otroka, ki se kaže v želji, da bi se vse vrtelo okoli njega?", ["Ranljivost.", "Egocentričnost.", "Sugestibilnost.", "Egometričnost."], "B", "Egocentričnost je težnja majhnega otroka, da vse doživlja s svojega zornega kota in v središče postavlja sebe."),
     M(RAZ, "Miselna nepovratnost pomeni, da", ["otroci niso sposobni ločiti misli od dejanj.", "otroci ne morejo narediti miselne akcije nazaj na izhodiščno stanje.",
                                           "otroci še ne razumejo, da se količina ne spremeni, če se spremeni oblika.", "otroci ne morejo razlikovati med sanjami in fizičnim svetom."], "B", "C opisuje neohranjanje količine."),
-    M(PED, "Kako imenujemo vzgojni slog, ki verjame v moč kazni in preprečevanja?", ["Represivni vzgojni slog.", "Popustljivi vzgojni slog.", "Permisivni vzgojni slog.", "Demokratični vzgojni slog."], "A", ""),
+    M(PED, "Kako imenujemo vzgojni slog, ki verjame v moč kazni in preprečevanja?", ["Represivni vzgojni slog.", "Popustljivi vzgojni slog.", "Permisivni vzgojni slog.", "Demokratični vzgojni slog."], "A", "Represivni slog temelji na kaznovanju in preprečevanju, popustljivi in permisivni pa skoraj ne postavljata omejitev."),
     M(RAZ, "Razliko med tem, katere miselne probleme lahko otrok reši samostojno in katere ob pomoči odraslega, imenujemo", ["deduktivno mišljenje.", "egocentrizem.", "območje bližnjega razvoja.", "artificializem."], "C", "Pojem je uvedel Vigotski."),
-    M(PED, "Kako imenujemo pedagoški proces, v katerem si oblikujemo moralne vrednote, prepričanja in stališča?", ["Vzgoja v ožjem pomenu besede.", "Vzgajanje.", "Izobraževanje.", "Vzgoja v širšem pomenu besede."], "A", ""),
+    M(PED, "Kako imenujemo pedagoški proces, v katerem si oblikujemo moralne vrednote, prepričanja in stališča?", ["Vzgoja v ožjem pomenu besede.", "Vzgajanje.", "Izobraževanje.", "Vzgoja v širšem pomenu besede."], "A", "Vzgoja v ožjem pomenu je oblikovanje moralnih vrednot, prepričanj in stališč; v širšem pomenu vključuje tudi izobraževanje."),
     M(ZDR, "Previsoka zračna vlaga (70 % in več)", ["povzroča ohlajanje telesa.", "nima vpliva na telesno temperaturo.", "zmanjšuje potenje.", "preprečuje ohlajanje telesa."], "D", "Znoj z vlažne kože ne izhlapeva, zato se telo ne ohlaja."),
-    M(KUR, "Program, ki ga izvaja javni vrtec in traja 4–6 ur, imenujemo", ["krajši program.", "dnevni program.", "skrajšani program.", "poldnevni program."], "D", ""),
+    M(KUR, "Program, ki ga izvaja javni vrtec in traja 4–6 ur, imenujemo", ["krajši program.", "dnevni program.", "skrajšani program.", "poldnevni program."], "D", "Poldnevni program traja 4–6 ur, dnevni 6–9 ur, krajši program pa 240–720 ur na leto."),
     K(KUR, 7, "DA ali NE? (1) Ustanoviteljica zasebnega vrtca je občina. (2) Tujke iz nosnice izvlečemo s pomočjo pincete ali podobnega pripomočka. (3) Opisovanje je ena izmed oblik učne metode razlaganja. "
       "(4) Pri prečnem raziskovanju proučujemo različne starostne skupine ob približno enakem času. (5) Otrok lahko vrtec obiskuje od enajstega meseca starosti. (6) Cefalokavdalna smer razvoja pomeni, da razvoj telesa poteka od glave proti nogam. "
       "(7) V vrtcu najpogosteje uporabljamo namerno – načrtno opazovanje.",

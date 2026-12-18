@@ -55,7 +55,7 @@ RAZ1 = {
     15: '15.1: krajša pričakovana življenjska doba. 15.2: nizka stopnja pismenosti pri nerazvitih.',
     16: '16.1: Severna Amerika, Evropa (Avstralija) so bogate, Afrika in Azija najrevnejše. 16.2: zaradi cenene delovne sile.',
     17: 'dogovor (kartela OPEC) za dvig cene nafte.',
-    18: 'Pravilni sta C in D.',
+    18: 'Pravilni sta C in D. Komunistične države so uvedle centralno državno načrtovanje gospodarstva (C), države tretjega sveta pa so se povezale v gibanje neuvrščenih, ki je zahtevalo pravičnejše razmerje med severom in jugom (D). Mednarodna valuta je bil ameriški dolar (bretonwoodski sistem).',
     19: '19.1: Nemčija in Francija. 19.2: Evropa si mora v bipolarnem svetu izbojevati svoj prostor.',
     20: 'Španija – včlanitev do leta 1990, Nizozemska – 1, Grčija – včlanitev do leta 1990, Slovenija – včlanitev v 21. stoletju, Francija – 1, Poljska – včlanitev v 21. stoletju.',
     21: 'Bruselj.',

@@ -14,11 +14,11 @@ PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_
 DEL1 = [
     M(KUR, "Program predšolske vzgoje, ki traja 240–600 ur na leto, je", ["dnevni program.", "poldnevni program.", "krajši program.", "vzgojnovarstvena družina."], "C", "Dnevni program traja 6–9 ur na dan, poldnevni 4–6 ur, krajši pa se meri v urah na leto."),
     M(RAZ, "Kaj je socialna zmožnost ali kompetenca?", ["Skupek pravil za obnašanje v socialnem okolju.", "Skupek moralnih vrednot, ki otroku pomagajo vključiti se v družbo.",
-                                                     "Skupek vedenj in veščin, ki otroku pomagajo vključiti se v socialno okolje.", "Skupek vedenj in veščin, ki otroka ovirajo pri vključevanju v družbo."], "C", ""),
+                                                     "Skupek vedenj in veščin, ki otroku pomagajo vključiti se v socialno okolje.", "Skupek vedenj in veščin, ki otroka ovirajo pri vključevanju v družbo."], "C", "Socialna kompetenca je skupek vedenj in veščin, ki otroku pomagajo vključiti se v socialno okolje."),
     M(RAZ, "Regresivne razvojne spremembe pomenijo", ["premik vedenja od bolj učinkovitega k manj učinkovitemu.", "povečanje količine ali pogostosti določenega vedenja.",
                                                      "zmanjšanje pogostosti ali količine določenega vedenja.", "spremembe v kakovosti govora ali telesnih gibov."], "A",
       "Regresija = nazadovanje (npr. otrok ob rojstvu sorojenca spet zmoči hlačke). Nasprotje so progresivne spremembe."),
-    M(PED, "Kako imenujemo proces, v katerem otrok negativna sporočila, ki jih dobi od drugih, ponotranji?", ["Stereotipiziranje.", "Stigmatizacija.", "Socializacija.", "Motivacija."], "B", ""),
+    M(PED, "Kako imenujemo proces, v katerem otrok negativna sporočila, ki jih dobi od drugih, ponotranji?", ["Stereotipiziranje.", "Stigmatizacija.", "Socializacija.", "Motivacija."], "B", "Stigmatizacija pomeni, da otrok ponotranji negativne oznake, ki mu jih pripisujejo drugi."),
     M(PED, "Zakonsko zvezo opredeljujemo kot", ["naravno potrjeno zvezo moškega in ženske.", "družbeno potrjeno zvezo moškega in ženske.",
                                                "naravno potrjeno zvezo neke osebe z eno ali več osebami.", "družbeno potrjeno zvezo neke osebe z eno ali več osebami."], "D",
       "Sociološka opredelitev je splošna (zajema tudi poligamijo in istospolne zveze), bistvo je družbena potrditev."),
@@ -26,7 +26,7 @@ DEL1 = [
     M(RAZ, "Telegrafski govor pomeni", ["govor, ki ga sestavlja nekaj ključnih (pivot) besed.", "zaostanek v razvoju govora, ki se kaže v napačnem spreganju.",
                                         "stopnjo v predjezikovnem obdobju.", "nezmožnost uporabe prispodob."], "A", "Npr. »Mama papa.« okoli drugega leta: le nosilne besede, brez veznikov in končnic."),
     M(PED, "Kaj so vrednote?", ["Osebna prepričanja, ki jim vsakodnevno sledimo.", "S strani družbe postavljeni cilji, o katerih ne dvomimo.",
-                               "Posplošeni cilji, ki jih cenimo, želimo in se zanje zavzemamo.", "Sistem prepričanj in sodb glede tega, kaj je prav."], "C", ""),
+                               "Posplošeni cilji, ki jih cenimo, želimo in se zanje zavzemamo.", "Sistem prepričanj in sodb glede tega, kaj je prav."], "C", "Vrednote so posplošeni cilji, ki jih cenimo in si zanje prizadevamo (npr. poštenost, svoboda)."),
     M(ZDR, "Ko opazimo pritrjenega klopa, ga je treba", ["čim prej namazati s kremo.", "čim prej odstraniti s pinceto.", "čim manj premikati in odpade sam.", "čim bolj zavrteti v smeri urinega kazalca."], "B",
       "Klopa primemo s pinceto čim bliže koži in ga izvlečemo; mazanje ga draži, da izloči več slin (večje tveganje okužbe)."),
     K(KUR, 7, "DA ali NE? (1) Ustanoviteljica javnega vrtca je država. (2) Vrednotenje vzgojnega dela mora biti subjektivno in kritično. (3) Tip navezanosti otroka je odvisen od genetskih dejavnikov. "

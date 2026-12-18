@@ -47,7 +47,7 @@ RAZ1 = {
     5: '5.1: Alzacija in Lorena. 5.2: Danska in Avstrijsko cesarstvo (Avstrija). 5.3: Nemčija postane velesila (v srednji Evropi).',
     6: '6.1: Versailles (Pariz). 6.2: (Otto von) Bismarck. 6.3: neenakomerna gospodarska razvitost.',
     7: '7.1: kancler. 7.2: manjše možnosti odločanja. 7.3: sprejem zakonov proti cerkvi.',
-    8: 'Pravilni sta A in C.',
+    8: 'Pravilni sta A in C. Britansko politično življenje 19. stoletja sta obvladovali stranki torijcev (konservativci) in whigov (liberalci) (A, C). Nacionalsocialisti so nemška stranka 20. stoletja.',
     9: '9.1: splošna (moška) volilna pravica. 9.2: zaradi napovedanih socialnih reform.',
     10: 'Pravilne so A, C in F.',
     11: '(zahteva po reviziji) Sanstefanske mirovne pogodbe. Turško cesarstvo/Osmanska država. Srbija. s Sanstefansko mirovno pogodbo (1878) je predvidena samostojna Bolgarija. Odnosi med Nemčijo in Rusijo se zaostrijo.',
@@ -101,7 +101,7 @@ POLA2 = [
 RAZ2 = {
     1: '1.1: (trgovec) Samo, ki je bil frankovskega rodu. 1.2: Samova plemenska zveza.',
     2: '2.1: ustoličevanje (karantanskih knezov/koroških vojvod). 2.2: kosezi. 2.3: oboroženi knezovi spremljevalci.',
-    3: 'Pravilni sta A in C.',
+    3: 'Pravilni sta A in C. Knez Pribina je ob Blatnem jezeru zgradil prestolnico Blatenski kostel (A), v Spodnji Panoniji pa sta Ciril (Konstantin) in Metod uvajala slovansko bogoslužje (C). Kocelj se ni upiral Avarom (Avarov takrat ni bilo več), Metod pa je sestavil glagolico, ne cirilice.',
     4: 'Velika Karantanija.',
     5: '5.1: Savinjska krajina. 5.2: Ime je dobila po gradu Steyr (sedežu rodbine Traungavcev).',
     6: '6.1: ravninska območja (nižine). 6.2: Novine. 6.3: Sorško polje.',

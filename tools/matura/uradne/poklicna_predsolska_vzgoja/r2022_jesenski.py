@@ -12,19 +12,19 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 DEL1 = [
-    M(PED, "Kako v vrtcu imenujemo socialno enoto, ki jo sestavlja vnaprej in od zunaj določeno omejeno število posameznikov?", ["Načrtovana skupina.", "Neformalna skupina.", "Frontalna skupina.", "Formalna skupina."], "D", ""),
+    M(PED, "Kako v vrtcu imenujemo socialno enoto, ki jo sestavlja vnaprej in od zunaj določeno omejeno število posameznikov?", ["Načrtovana skupina.", "Neformalna skupina.", "Frontalna skupina.", "Formalna skupina."], "D", "Formalna skupina je vnaprej in od zunaj določena (npr. oddelek v vrtcu), neformalna pa nastane spontano."),
     M(KUR, "Področja dejavnosti po Kurikulu za vrtce so", ["gibanje, jezik, umetnost, družba, naravoslovje in matematika.", "gibanje, jezik, umetnost, družboslovje, naravoslovje in matematika.",
-                                                          "gibanje, jezik, umetnost, družba, narava in matematika.", "gibanje, jezik, glasba, okolje, narava in matematika."], "C", ""),
-    M(KUR, "Kdo vodi vzgojno-varstveno družino?", ["Vzgojitelj ali pomočnik vzgojitelja.", "Vzgojitelj in pomočnik vzgojitelja.", "Vzgojitelj in svetovalni delavec.", "Vzgojitelj ali svetovalni delavec."], "A", ""),
-    M(PED, "Kako imenujemo didaktično načelo, ki poudarja vlogo in pomen čutnega zaznavanja?", ["Načelo zaznavanja.", "Načelo čutenja.", "Načelo individualizacije.", "Načelo nazornosti."], "D", ""),
+                                                          "gibanje, jezik, umetnost, družba, narava in matematika.", "gibanje, jezik, glasba, okolje, narava in matematika."], "C", "Kurikulum za vrtce določa področja gibanje, jezik, umetnost, družba, narava in matematika."),
+    M(KUR, "Kdo vodi vzgojno-varstveno družino?", ["Vzgojitelj ali pomočnik vzgojitelja.", "Vzgojitelj in pomočnik vzgojitelja.", "Vzgojitelj in svetovalni delavec.", "Vzgojitelj ali svetovalni delavec."], "A", "Vzgojno-varstveno družino vodi vzgojitelj ali pomočnik vzgojitelja."),
+    M(PED, "Kako imenujemo didaktično načelo, ki poudarja vlogo in pomen čutnega zaznavanja?", ["Načelo zaznavanja.", "Načelo čutenja.", "Načelo individualizacije.", "Načelo nazornosti."], "D", "Načelo nazornosti poudarja učenje z neposrednim čutnim zaznavanjem."),
     M(RAZ, "Katera od značilnosti pozornosti otroka ne drži?", ["Pozornost se razvija od nesistematičnega iskanja k sistematičnemu iskanju.", "Otroke v prvih mesecih pritegnejo nekontrastne pastelne barve, ki umirjajo.",
                                                                "Otrokovo pozornost v zgodnjem obdobju pritegnejo koti in robovi figur.", "Novorojenčki raje opazujejo človeške obraze kot druge dražljaje."], "B",
       "Dojenčke pritegnejo močni kontrasti (črno-belo), ne pastelne barve."),
-    M(PED, "S katero metodo socialnega učenja iščemo alternativno rešitev spora?", ["Z restitucijo.", "Z mediacijo.", "Z nagrado.", "S spodbujanjem."], "B", ""),
-    M(ZDR, "Ob oteženem dihanju zaradi oslovskega kašlja otroka namestimo", ["v sedeč položaj.", "v ležeč položaj.", "v polsedeč položaj.", "na trebuh."], "C", ""),
+    M(PED, "S katero metodo socialnega učenja iščemo alternativno rešitev spora?", ["Z restitucijo.", "Z mediacijo.", "Z nagrado.", "S spodbujanjem."], "B", "Mediacija je alternativno reševanje sporov s pomočjo nevtralne tretje osebe."),
+    M(ZDR, "Ob oteženem dihanju zaradi oslovskega kašlja otroka namestimo", ["v sedeč položaj.", "v ležeč položaj.", "v polsedeč položaj.", "na trebuh."], "C", "Pri oteženem dihanju zaradi kašlja otroka namestimo v polsedeči položaj, ki olajša dihanje."),
     M(RAZ, "Katera od značilnosti mišljenja se razvije na formalnologični ravni mišljenja?", ["Miselno ohranjanje količin.", "Finalizem.", "Deduktivno mišljenje.", "Hipotetično mišljenje."], "D",
       "Ohranjanje količin je konkretnologično, finalizem predoperativen; hipotetično sklepanje je značilno za formalnologično raven."),
-    M(PED, "Katere so osnovne naloge družine?", ["Biološke, ekonomske in socialno-psihološke.", "Biološke, ergonomske in duhovne.", "Pedagoške, psihološke in sociološke.", "Biološke, ekološke in psihološke."], "A", ""),
+    M(PED, "Katere so osnovne naloge družine?", ["Biološke, ekonomske in socialno-psihološke.", "Biološke, ergonomske in duhovne.", "Pedagoške, psihološke in sociološke.", "Biološke, ekološke in psihološke."], "A", "Osnovne naloge družine so biološke (rojstvo, skrb), ekonomske (preskrba) in socialno-psihološke (vzgoja, čustvena opora)."),
     K(KUR, 7, "DA ali NE? (1) Starši so pri izbiri vrtca vezani na občino stalnega prebivališča. (2) Regresivne razvojne spremembe pomenijo premik od bolj kompleksnega k enostavnejšemu vedenju. "
       "(3) Sklenitev prijateljstva kratkoročno pripomore k otrokovi pozitivni samopodobi. (4) Vsakodnevna sterilizacija igralnice je obvezna. (5) V kombiniranem oddelku je največ sedem otrok prvega starostnega obdobja. "
       "(6) Teratogeni dejavniki najmočneje vplivajo na razvoj otroka v embrionalnem obdobju predrojstvenega razvoja. (7) Na prvem roditeljskem sestanku vzgojiteljica staršem predstavi letni delovni načrt skupine.",

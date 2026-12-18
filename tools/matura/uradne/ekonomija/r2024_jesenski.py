@@ -25,7 +25,7 @@ POLA1 = [
     ]),
     N([OP], "Povežite proizvodne dejavnike s primeri.", [
         P(None, povezi(["narava", "delo", "kapital", "podjetništvo"], ["Proizvodni dejavnik, ki ga izdeluje, predeluje in oblikuje človek.", "Sposobnost posameznika, da organizira ostale proizvodne dejavnike in prevzema tveganje.", "Učinkovitost posameznika je odvisna od izobrazbe, znanja, sposobnosti in spretnosti.", "Prst razlikujemo glede na rodovitnost, rude glede na vsebnost kovin."])),
-        P(2, "Vpišite črke.", "C, D, B, A", ""),
+        P(2, "Vpišite črke.", "C, D, B, A", "Proizvodni dejavnik, ki ga ustvari človek, je kapital (C); organiziranje dejavnikov in prevzemanje tveganja je podjetništvo (D); izobrazba in znanje določata učinkovitost dela (B); prst in rude so del narave (A)."),
     ]),
     N([OP], "Slika prikazuje osnovni model ekonomskega krožnega toka (gospodinjstva, podjetja, trg potrošnih dobrin, trg proizvodnih dejavnikov).", [
         P(1, "S polno črto vrišite stvarne, s črtkano denarne tokove.", "stvarni: dejavniki od gospodinjstev k podjetjem, dobrine od podjetij h gospodinjstvom; denarni tokovi v nasprotni smeri", ""),
@@ -54,7 +54,7 @@ POLA1 = [
     ]),
     N([TS], "Povežite dejavnike tržne konkurence s primeri.", [
         P(None, povezi(["število ponudnikov", "razlikovanje izdelkov", "mobilnost proizvodnih dejavnikov", "racionalno ravnanje"], ["Ustanovitev podjetja za proizvodnjo čipov zahteva več milijard evrov začetnega kapitala.", "Družina Novak spremlja spletno mesto Primerjaj cene.", "Spletna stran ponuja 89 različnih blagovnih znamk oblačil.", "Lestvica 50 največjih in 50 najboljših gradbenih podjetij."])),
-        P(2, "Vpišite črke.", "C, D, B, A", ""),
+        P(2, "Vpišite črke.", "C, D, B, A", "Visok začetni kapital omejuje vstop v panogo, torej mobilnost proizvodnih dejavnikov (C); primerjanje cen je racionalno ravnanje kupcev (D); 89 blagovnih znamk pomeni razlikovanje izdelkov (B); lestvica 50 največjih podjetij kaže število ponudnikov (A)."),
     ]),
     N([TS], "Tržne strukture se med seboj razlikujejo.", [
         P(1, "DA ali NE: v monopolistični konkurenci ponudniki proizvajajo istovrstne izdelke.", "NE", ""),
@@ -110,7 +110,7 @@ POLA1 = [
     ]),
     N([POL], "Povežite cilje ekonomske politike z izjavami predstavnika IMF.", [
         P(None, povezi(["stabilna raven cen", "nizka stopnja brezposelnosti", "gospodarska rast oz. razvoj"], ["Slovenija bi si morala prizadevati za visoke investicije za nadaljnjo rast.", "IMF pričakuje, da se bo inflacija znižala.", "Poudaril je pomen aktivne politike zaposlovanja."])),
-        P(2, "Vpišite črke.", "C, A, B", ""),
+        P(2, "Vpišite črke.", "C, A, B", "Visoke investicije za rast so cilj gospodarske rasti (C); nižja inflacija pomeni stabilno raven cen (A); aktivna politika zaposlovanja zmanjšuje brezposelnost (B)."),
     ]),
     N([DEN], "ECB je ugotovila, da je količina denarja v obtoku prevelika.", [
         P(2, "ECB je sprejela ukrepe ekspanzivne / restriktivne politike. Obrestno mero je znižala / zvišala na 3,5 %, da bi znižala / zvišala inflacijo.", "restriktivne; zvišala; znižala", ""),

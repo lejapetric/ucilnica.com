@@ -21,7 +21,7 @@ DEL1 = [
     M(INT, "Kako imenujemo popolno ohromitev desne polovice telesa?", ["Desnostranska parapareza.", "Desnostranska paraplegija.", "Desnostranska hemipareza.", "Desnostranska hemiplegija."], "D",
       "Hemi pomeni polovica telesa, plegija popolna ohromitev."),
     M(ZA, "Po čem prepoznamo sindrom nemirnih nog?", ["Med spanjem čuti napetost, mravljinčenje in trganje v nogah.", "Med spanjem težko diha, govori in hodi.", "Čez dan je preveč aktiven, zvečer težko zaspi.",
-                                                     "Čez dan zaspi zaradi bolečin in otečenih nog."], "A", ""),
+                                                     "Čez dan zaspi zaradi bolečin in otečenih nog."], "A", "Pri sindromu nemirnih nog pacient v mirovanju in med spanjem čuti napetost, mravljinčenje in trganje v nogah, ki ga sili k premikanju."),
     M(POS, "Katera farmacevtska oblika je predpisana z okrajšavo ung.?", ["Pasta.", "Mazilo.", "Emulzija.", "Kapljice."], "B", "Unguentum je mazilo."),
     M(PP, "Kateri znaki se pojavijo pri subduralnem hematomu zaradi hude poškodbe glave?", [
         "Nezavest nad 30 minut, motnje govora, zmedenost, amnezija.", "Ves čas nezavest, razširjena zenica na strani poškodbe, hemipareza na nasprotni strani.",
@@ -36,8 +36,8 @@ DEL1 = [
         "Aholično blato, odsoten sesalni refleks, globoko dihanje.", "Zlatorumeno kašasto blato, dobro razvita refleksa, nagnjenost k regurgitaciji."], "B",
       "Nezreli živčevje in pljuča povzročita slabe reflekse in apneje. A opisuje donošenega novorojenčka."),
     M(ZO, "V kateri položaj namestimo otroka med vročinskimi krči?", ["V bočni položaj.", "V hrbtni z dvignjenimi nogami.", "V polsedeči položaj.", "V hrbtni položaj."], "A", "Bočni položaj prepreči aspiracijo sline ali izbruhane vsebine."),
-    M(STA, "Kako imenujemo starost glede na to, kako starega se človek počuti?", ["Kronološka.", "Biološka.", "Psihološka.", "Sociološka."], "C", ""),
-    M(KIR, "Robovi kirurške rane so bili v prvih urah približani, rana se je zacelila v 10 dneh z minimalno brazgotino. Katero celjenje je to?", ["Odloženo sekundarno.", "Sekundarno.", "Odloženo primarno.", "Primarno."], "D", ""),
+    M(STA, "Kako imenujemo starost glede na to, kako starega se človek počuti?", ["Kronološka.", "Biološka.", "Psihološka.", "Sociološka."], "C", "Psihološka starost pove, kako starega se človek počuti; kronološka je starost po letih."),
+    M(KIR, "Robovi kirurške rane so bili v prvih urah približani, rana se je zacelila v 10 dneh z minimalno brazgotino. Katero celjenje je to?", ["Odloženo sekundarno.", "Sekundarno.", "Odloženo primarno.", "Primarno."], "D", "Pri primarnem celjenju so robovi rane približani (šivi), rana se zaceli v približno 7–10 dneh z minimalno brazgotino."),
     K(ZA, 1, "Povežite ukrepe s stanjem (1 tusis, 2 hipotermija, 3 hipertenzija, 4 hipertermija): merimo temperaturo, antipiretik, tekočina; topla oblačila in napitki; merimo tlak, manj soli in maščob; "
              "opazujemo dihanje in izmeček, mikroklima, inhalacije.", "4, 2, 3, 1", "Tusis je kašelj."),
     K(ZA, 1, "Povežite (1 hipotenzija, 2 Cheyne-Stokesovo dihanje, 3 Kussmaulovo dihanje, 4 hipoksija): enakomerno, nenormalno globoko dihanje; omotica, žeja, temnenje pred očmi, hladna bleda koža; "

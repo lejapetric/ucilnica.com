@@ -13,18 +13,18 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 POLA1 = [
-    M(RAZ, "V skladu z zakonitostmi razvoja poteka razvoj telesa od glave proti nogam. Kako imenujemo to smer razvoja?", ["Proksimodistalna smer.", "Cefalokavdalna smer.", "Kontinuirana smer.", "Procesna smer."], "B", ""),
-    M(PED, "Za kateri model moralne vzgoje je značilno, da spodbuja otrokovo razmišljanje?", ["Kulturno-transmisijski model.", "Permisivni model.", "Permanentni model.", "Procesno-razvojni model."], "D", ""),
+    M(RAZ, "V skladu z zakonitostmi razvoja poteka razvoj telesa od glave proti nogam. Kako imenujemo to smer razvoja?", ["Proksimodistalna smer.", "Cefalokavdalna smer.", "Kontinuirana smer.", "Procesna smer."], "B", "Cefalokavdalna smer pomeni razvoj od glave (cephalon) proti repu oz. nogam (cauda): otrok najprej obvlada glavo, nato trup in noge. Proksimodistalna smer gre od središča telesa navzven."),
+    M(PED, "Za kateri model moralne vzgoje je značilno, da spodbuja otrokovo razmišljanje?", ["Kulturno-transmisijski model.", "Permisivni model.", "Permanentni model.", "Procesno-razvojni model."], "D", "Procesno-razvojni model moralne vzgoje spodbuja otroka, da sam razmišlja o moralnih dilemah in razvija lastno presojo, namesto da le prevzema vnaprej dana pravila."),
     M(ZDR, "Kakšen je pravilni položaj glave pri krvavitvi iz nosu?", ["Glava je nagnjena nazaj.", "Glave ne nagibamo.", "Glava je nagnjena naprej.", "Glava je nagnjena na stran."], "C",
       "Glava naprej, da kri ne teče v žrelo in želodec; stisnemo nosnici."),
     M(KUR, "Katero načelo mora vzgojiteljica upoštevati pri organizaciji počitka za otroke?", ["Načelo procesno-razvojnega učenja.", "Načelo sodelovanja s starši.", "Načelo spoštovanja zasebnosti in intimnosti.", "Načelo omogočanja izbire in drugačnosti."], "D",
       "Otrok izbere, ali bo spal (prim. zimski rok 2018, 2.3)."),
-    M(KUR, "Kateri javno veljavni nacionalni dokument predstavlja strokovno podlago za delo v vrtcu?", ["Kodeks etičnega ravnanja v vrtcih.", "Kurikulum za vrtce.", "Zakon o organizaciji in financiranju vzgoje in izobraževanja.", "Zakon o vrtcih."], "B", ""),
+    M(KUR, "Kateri javno veljavni nacionalni dokument predstavlja strokovno podlago za delo v vrtcu?", ["Kodeks etičnega ravnanja v vrtcih.", "Kurikulum za vrtce.", "Zakon o organizaciji in financiranju vzgoje in izobraževanja.", "Zakon o vrtcih."], "B", "Kurikulum za vrtce (1999) je nacionalni dokument, ki določa cilje, načela in področja dejavnosti; zakoni dajejo pravni okvir, ne strokovne podlage za delo."),
     M(RAZ, "Centrizem je značilnost mišljenja, pri kateri otrok:", ["vsem naravnim pojavom pripisuje končni namen.", "razlaga naravne pojave kot produkt človeške aktivnosti.", "pripisuje lastnosti nežive narave živi.", "lahko svojo pozornost usmeri le na en vidik problema."], "D",
       "A je finalizem, B artificializem."),
     M(PED, "Pripovedovanje je ena od oblik učne metode:", ["razlaganja.", "razgovora.", "opazovanja.", "eksperimenta."], "A", "Oblike razlaganja: pripovedovanje, opisovanje, obrazložitev, pojasnitev."),
-    M(KUR, "Kako imenujemo skupino, v kateri so otroci prvega in drugega starostnega obdobja?", ["Homogena skupina.", "Heterogena skupina.", "Kombinirana skupina.", "Mešana skupina."], "C", ""),
-    M(RAZ, "Kako imenujemo obdobja, ki so najprimernejša za učenje in v katerih otrok pokaže največ sposobnosti?", ["Kritična obdobja.", "Aktivna obdobja.", "Nekritična obdobja.", "Individualna obdobja."], "A", ""),
+    M(KUR, "Kako imenujemo skupino, v kateri so otroci prvega in drugega starostnega obdobja?", ["Homogena skupina.", "Heterogena skupina.", "Kombinirana skupina.", "Mešana skupina."], "C", "Kombinirani oddelek združuje otroke prvega (1–3 leta) in drugega (3–6 let) starostnega obdobja."),
+    M(RAZ, "Kako imenujemo obdobja, ki so najprimernejša za učenje in v katerih otrok pokaže največ sposobnosti?", ["Kritična obdobja.", "Aktivna obdobja.", "Nekritična obdobja.", "Individualna obdobja."], "A", "Kritična (občutljiva) obdobja so časovna okna, v katerih se otrok določenih spretnosti (npr. govora) uči najlaže."),
     K(PED, 7, "DA ali NE? (1) Altruizem je vedenje, katerega namen je pomagati drugim, ne da bi za to pričakovali nagrado. (2) Postopno uvajanje v vrtec mora trajati več kot en mesec. "
       "(3) Predšolska vzgoja poteka samo v vrtcu. (4) Pedagogika je znanstvena disciplina, ki se ukvarja z raziskovanjem vzgoje. (5) Stopnja moralne vzajemnosti je tretja stopnja moralnega presojanja po Piagetu. "
       "(6) Otroka v vrtcu preoblečemo vsakič, ko se umaže. (7) Starost otroka je pomemben dejavnik pri vstopu otroka v vrtec.",

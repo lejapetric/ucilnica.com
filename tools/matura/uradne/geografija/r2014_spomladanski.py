@@ -125,7 +125,7 @@ RAZ2 = {
     11: 'Od: V (slovenskih) mestih živi 65 % prebivalstva. se.',
     12: 'Za slovensko poselitev je značilna velika razpršenost naselij. – DA, V podeželskih naseljih se večina prebivalstva ukvarja s kmetijstvom. – NE, Po dolinah in hribovjih Predalpskih pokrajin so najbolj razširjene dolge obcestne vasi. – NE, Suburbanizirana naselja v okolici mest so ohranila svoje prvotne funkcije in videz. – NE.',
     13: 'zaselek. manj strma pobočja / manjši naklon pobočij.',
-    14: 'B. D.',
+    14: 'B. D. Murska Sobota je središče Prekmurja (B), Ptuj pa ima terme (D).',
     15: 'stanovanjska / bivalna / bivanje.',
     16: 'Pojasnitev Mesto so zgradili kot protiutež Gorici, ki je po spremembi meje ostala v Italiji. Opis urbanistično načrtovana gradnja / ureditev.',
     17: 'Zahodno predalpsko hribovje – Idrija, Vzhodno predalpsko hribovje – Laško, Severovzhodno predalpsko hribovje – A.',

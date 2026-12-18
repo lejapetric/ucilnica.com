@@ -53,7 +53,7 @@ POLA1 = [
     ]),
 ]
 RAZ1 = {
-    1: 'B',
+    1: 'B. Kontinentalna skorja je debela 30–70 km, oceanska le 5–10 km (B). Litosfera obsega skorjo in vrhnji del plašča, plašč pa gradijo silikati železa in magnezija.',
     2: 'Tektonski premiki /premiki litosferskih plošč',
     3: 'Opis vzroka: razmikanje litosferskih ali tektonskih plošč',
     4: 'Priloga 2: zaradi razpadanja, drobljenja in brušenja kamnin',
@@ -117,7 +117,7 @@ POLA2 = [
     ]),
 ]
 RAZ2 = {
-    1: 'C',
+    1: 'C. Kraško površje pokriva skoraj polovico Slovenije, zato je najbolj razširjeno (C).',
     2: 'Ledeniško površje',
     3: 'Ledenik se je skrčil zaradi globalnega segrevanja ozračja',
     4: 'Površje na območju Triglavskega ledenika je kraško (zakraselo)',

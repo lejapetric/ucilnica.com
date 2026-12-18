@@ -13,19 +13,19 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 POLA1 = [
-    M(PED, "Kdo vodi roditeljski sestanek oddelka?", ["Ravnateljica.", "Pedagoška vodja.", "Vzgojiteljica.", "Pomočnica vzgojiteljice."], "C", ""),
+    M(PED, "Kdo vodi roditeljski sestanek oddelka?", ["Ravnateljica.", "Pedagoška vodja.", "Vzgojiteljica.", "Pomočnica vzgojiteljice."], "C", "Roditeljski sestanek oddelka vodi vzgojiteljica, ki je za oddelek odgovorna."),
     M(ZDR, "Simptomi okužbe z rotavirusom so", ["glavobol, izcedek iz nosu in boleče grlo.", "bolečine v trebuhu, bruhanje in driska.", "drobni rdeči izpuščaji, povišana telesna temperatura in glavobol.", "pogosto solzenje, vnete in srbeče oči."], "B",
       "Rotavirus je najpogostejši povzročitelj črevesnih okužb pri majhnih otrocih."),
-    M(PED, "Kako imenujemo motivacijo, pri kateri težnja po učenju prihaja iz otroka samega?", ["Notranja motivacija.", "Negativna motivacija.", "Natančna motivacija.", "Zunanja motivacija."], "A", ""),
+    M(PED, "Kako imenujemo motivacijo, pri kateri težnja po učenju prihaja iz otroka samega?", ["Notranja motivacija.", "Negativna motivacija.", "Natančna motivacija.", "Zunanja motivacija."], "A", "Notranja (intrinzična) motivacija izvira iz otroka samega (radovednost, veselje); zunanja izhaja iz nagrad ali pohval."),
     M(RAZ, "Kateri od novorojenčkovih refleksov ne izgine v nekaj mesecih?", ["Refleks Babinskega.", "Objemalni refleks.", "Refleks kihanja.", "Prijemalni refleks."], "C",
       "Kihanje je zaščitni refleks, ki ostane vse življenje; primitivni refleksi (Babinski, Moro, prijemalni) izginejo."),
-    M(PED, "Kadar vzgojitelj dela le z enim otrokom, to učno obliko imenujemo", ["enojna učna oblika.", "individualna učna oblika.", "indiferentna učna oblika.", "delo v dvojicah."], "B", ""),
+    M(PED, "Kadar vzgojitelj dela le z enim otrokom, to učno obliko imenujemo", ["enojna učna oblika.", "individualna učna oblika.", "indiferentna učna oblika.", "delo v dvojicah."], "B", "Individualna učna oblika pomeni delo z enim samim otrokom."),
     M(PED, "Za kateri model moralne vzgoje je značilno discipliniranje otrok?", ["Kulturno-transmisijski model moralne vzgoje.", "Permanentni model moralne vzgoje.", "Permisivni model moralne vzgoje.", "Procesno-razvojni model moralne vzgoje."], "A",
       "Kulturno-transmisijski model prenaša pravila odraslih, ki se o njih ne razpravlja."),
     M(RAZ, "Erik Erikson se je ukvarjal", ["s psihoseksualnim razvojem.", "s psihosocialnim razvojem.", "z moralnim razvojem.", "s spoznavnim razvojem."], "B", "Psihoseksualni razvoj = Freud, moralni = Kohlberg, spoznavni = Piaget."),
     M(PED, "Kako imenujemo sprotno pripravo vzgojitelja, ki je namenjena posamezni temi oz. načrtovani dejavnosti?", ["Mezo nivo načrtovanja.", "Mikro nivo načrtovanja.", "Makro nivo načrtovanja.", "Nano nivo načrtovanja."], "B",
       "Makro = letni delovni načrt, mezo = tematski sklop, mikro = posamezna dejavnost."),
-    M(KUR, "Področja dejavnosti po Kurikulumu v vrtcu so", ["vzgoja, jezik, umetnost, družba, narava in matematika.", "gibanje, jezik, glasba, družba, narava in matematika.", "gibanje, jezik, umetnost, okolje, narava in matematika.", "gibanje, jezik, umetnost, družba, narava in matematika."], "D", ""),
+    M(KUR, "Področja dejavnosti po Kurikulumu v vrtcu so", ["vzgoja, jezik, umetnost, družba, narava in matematika.", "gibanje, jezik, glasba, družba, narava in matematika.", "gibanje, jezik, umetnost, okolje, narava in matematika.", "gibanje, jezik, umetnost, družba, narava in matematika."], "D", "Kurikulum za vrtce določa šest področij: gibanje, jezik, umetnost, družba, narava in matematika."),
     K(KUR, 7, "DA ali NE? (1) Dnevni program v vrtcu traja od 6 do 10 ur. (2) Krožne reakcije imenujemo zgodnja obdobja v razvoju otrokovega mišljenja. "
       "(3) Pincetni prijem se običajno dokončno razvije okrog četrtega leta starosti. (4) Pri vzgojnem delu moramo biti strpni, saj se otroci med seboj razlikujejo. "
       "(5) Vsi otroci morajo v vrtcu med počitkom spati. (6) Lutka pomaga otroku pri pridobivanju negativne samopodobe. (7) V kombiniranem oddelku mora biti najmanj 7 otrok prvega starostnega obdobja.",

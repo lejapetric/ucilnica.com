@@ -48,7 +48,7 @@ POLA1 = [
 RAZ1 = {
     1: 'tundrsko rastlinstvo. iglasti gozd.',
     2: 'puščavsko / puščava. savansko rastlinstvo / savana.',
-    3: 'Pravilni sta A in D.',
+    3: 'Pravilni sta A in D. Tekstura prsti vpliva na zrak, vodo, hranila in obdelovanje (A), prst pa sestavljajo mineralni delci, organska snov, voda in zrak (D). Navpični prerez prsti je profil (horizont je posamezna plast), pri visokih temperaturah pa je razkroj hitrejši.',
     4: 'Zaradi (dolgotrajnega) spiranja hranilnih snovi in humusa je horizont sivkast.',
     5: 'mešani gozd: Zaradi bolj rodovitnih (rjavih) / kmetijsko bolj primernih prsti so velika območja (listopadnega, mešanega) gozda skrčili za kmetijske površine. iglasti gozd:.',
     6: 'A Osrednje nižavje. B: Apalači.',
@@ -58,7 +58,7 @@ RAZ1 = {
     10: 'Zaradi premikanja / stikanja litosferskih (tektonskih) plošč se je površje nagubalo / je nastalo nagubano gorovje / se je površje dvignil.',
     11: 'Antarktika. raziskovanje.',
     12: 'Ime države: Indija.',
-    13: 'Pravilni sta A in C.',
+    13: 'Pravilni sta A in C. Napačni sta A in C: stopnja urbanizacije v Severni Ameriki ne upada, med ilegalnimi priseljenci v ZDA pa je največ Mehičanov in drugih Latinskoameričanov, ne Kitajcev.',
     14: 'poplavitev kmetijskih površin / izguba obdelovalnih zemljišč.',
     15: 'Zaradi velike odvisnosti od izvoza nafte se bo državni proračun zmanjševal.',
     16: 'morje Severno morje. ožina Rokavski (preliv).',
@@ -116,7 +116,7 @@ POLA2 = [
 RAZ2 = {
     1: 'ekstenzivna. specializirana.',
     2: 'pogozdovanje. preprečuje hitro odtekanje vode.',
-    3: 'Pravilni sta B in E.',
+    3: 'Pravilni sta B in E. Primernost za kmetijstvo je odvisna predvsem od naravnih dejavnikov: nadmorske višine (B) in geografske širine, ki določa podnebje (E).',
     4: 'gozd / tropski (deževni) gozd. požigalništvo.',
     5: 'pojasnitev Zaradi dviga povprečne temperature / globalnega segrevanja ozračja / višjih temperatur / manjše količine padavin / pomanjkanja padavin / neenakomerne razporeditve padavin so pogostejše suše. opis namakanje kmetijskih površin.',
     6: 'Pravilna je B.',
@@ -140,6 +140,6 @@ RAZ2 = {
     24: 'Suha krajina.',
     25: 'udor / zrušitev jamskega stropa.',
     26: 'slika 10. Metlika leži na vzhodu Dinarskokraških pokrajin, zato ima manjšo letno količino padavin.',
-    27: 'Pravilni sta A in C.',
+    27: 'Pravilni sta A in C. Belokranjski kraški ravnik je valovita vrtačasta pokrajina, večinoma poraščena z gozdom (A), Bela krajina pa je bila vključena v policentrično razmeščanje industrije (C). Kolpa je turistično privlačna, avtocesta pa ne poteka skozi Belo krajino.',
     28: 'Z: Zaradi avtocestne povezave prebivalci lahko z dnevno hitro pridejo do kraja zaposlitve / 1 izobraževanja.',
 }

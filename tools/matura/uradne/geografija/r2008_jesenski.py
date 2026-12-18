@@ -69,7 +69,7 @@ RAZ1 = {
     13: 'Hladni (Benguelski) morski tok. Prevladujoči vzhodni vetrovi',
     14: 'C (odseljevanje): Pomanjkanje padavin. Povečana sušnost. Pogosta lakota. Ohranjanje tradicionalnega življenja. Primanjkuje delovnih mest. Politična nestabilnost. Odgovora "klimatske spremembe" ne upoštevamo. D (priseljevanje): Milo sredozemsko podnebje. Delovna mesta v različnih gospodarskih dejavno',
     15: 'Jezero: Viktorijino jezero Pojasnitev: Možnost ribolova v jezeru, ki daje zaslužek oziroma delovna mesta prebivalstvu. Rodovitna vulkanska prst omogoča kmetovanje. Višja nadmorska višina jezera ustvarja ob ekvatorju primernejše podnebje za življenje prebivalstva.',
-    16: 'B',
+    16: 'B. Avstralija leži med Indijskim in Tihim oceanom (B).',
     17: 'Graf 1: 1947 Graf 2: 2001 Celina: Azija Za pravilno navedbo obeh letnic 1 točka, za navedbo celine 1 točka, skupaj',
     18: 'Modra: železova ruda Črna: premog',
     19: 'Kazalec za visoko razvitost: Avstralija ima visok BDP.',

@@ -99,7 +99,7 @@ RAZ2 = {
     2: 'Krnski grad.',
     3: 'Kosezi so bili verjetno knezovo oboroženo spremstvo (pravica do nošenja orožja).',
     4: '4.1: ustoličevanje (karantanskih knezov, pozneje koroških vojvod). 4.2: sodna oblast. 4.3: knežji kamen.',
-    5: 'Pravilni sta C in D.',
+    5: 'Pravilni sta C in D. Karantanski pokrajinski škof Modest je vodil pokristjanjevanje in posvetil cerkev Gospe Svete (C), cerkveno mejo med Oglejem in Salzburgom pa je leta 811 določil Karel Veliki ob Dravi (D). Trditvi A in B metodi pokristjanjevanja opisujeta netočno.',
     6: '6.1: Karantanija Je izgubila samoupravo (avtonomijo, samostojnost). 6.2: frankovski (zahodni) tip fevdalizma.',
     7: '7.1: Pokristjanjevanje je potekalo v domačem jeziku. 7.2: Odnos salzburške duhovščine je bil negativen (zaničujoč, poniževalen …).',
     8: 'Velika Karantanija.',

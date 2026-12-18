@@ -42,7 +42,7 @@ RAZ1 = {
     2: 'S šadufom (palica z vedrom in protiutežjo, ki izlije vodo) in sakije (vodno kolo, ki so ga poganjali voli) so črpali vodo na polja.',
     3: 'Najpomembnejša gospodarska panoga je bilo poljedelstvo (priznamo tudi kmetijstvo) .',
     4: 'Prvo vprašanje: navedba Tira.',
-    5: 'Pravilni sta B in C.',
+    5: 'Pravilni sta B in C. Feničani so uporabljali ladje z gredljem (kobilico) (B) ter pluli po vsem Sredozemlju, do Kanarskih otokov in Britanije, po Herodotu pa naj bi obpluli Afriko (C). Kompas so poznali šele Kitajci veliko pozneje.',
     6: 'Prvo vprašanje: stara egipčanska država je nastala z združitvijo Spodnjega (Severnega) in Zgornjega (Južnega) Egipta. Obe kraljestvi je združil faraon Menes. Drugo vprašanje: oblika vladavine je bila despotovina.',
     7: 'Irigacijsko poljedelstvo ali trgovina.Upošteva se tudi druge strokovno sprejemljive navedbe (politični razlogi, družbena razslojenost ...).',
     8: 'Prvo vprašanje: središče mesta (države) so predstavljali templji (zigurati), ki so predstavljali versko in upravno središče, kjer so bivali kralji, posvetni in verski poglavarji (vodilno vlogo v državi so imeli svečeniki). Drugo vprašanje: Ur, Uruk, Kiš, Lagaš, Nipur, Umma in Babilon.',

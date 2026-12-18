@@ -12,16 +12,16 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 DEL1 = [
-    M(RAZ, "Pojem binokularna občutljivost pomeni", ["da dojenček ob rojstvu vse predmete vidi dvojno.", "da sta sliki iz obeh očes združeni v tridimenzionalno sliko.", "drug izraz za globinsko občutljivost.", "da je otrok slaboviden."], "B", ""),
-    M(PED, "Kako imenujemo učno obliko, pri kateri vzgojitelj dela hkrati s celotno skupino?", ["Frontna.", "Frontalna.", "Frekventna.", "Formalna."], "B", ""),
-    M(PED, "Kako imenujemo znanstveno disciplino, ki se ukvarja z raziskovanjem vzgoje predšolskega otroka v vrtcu?", ["Specialna pedagogika.", "Obča pedagogika.", "Predšolska pedagogika.", "Družinska pedagogika."], "C", ""),
-    M(PED, "Kdo vodi roditeljski sestanek oddelka v vrtcu?", ["Svetovalna delavka.", "Vzgojiteljica.", "Pomočnica vzgojiteljice.", "Ravnateljica."], "B", ""),
+    M(RAZ, "Pojem binokularna občutljivost pomeni", ["da dojenček ob rojstvu vse predmete vidi dvojno.", "da sta sliki iz obeh očes združeni v tridimenzionalno sliko.", "drug izraz za globinsko občutljivost.", "da je otrok slaboviden."], "B", "Binokularna občutljivost pomeni, da možgani sliki obeh očes združijo v eno, tridimenzionalno podobo."),
+    M(PED, "Kako imenujemo učno obliko, pri kateri vzgojitelj dela hkrati s celotno skupino?", ["Frontna.", "Frontalna.", "Frekventna.", "Formalna."], "B", "Pri frontalni obliki vzgojitelj dela hkrati s celotno skupino."),
+    M(PED, "Kako imenujemo znanstveno disciplino, ki se ukvarja z raziskovanjem vzgoje predšolskega otroka v vrtcu?", ["Specialna pedagogika.", "Obča pedagogika.", "Predšolska pedagogika.", "Družinska pedagogika."], "C", "Predšolska pedagogika proučuje vzgojo predšolskih otrok v vrtcu in družini."),
+    M(PED, "Kdo vodi roditeljski sestanek oddelka v vrtcu?", ["Svetovalna delavka.", "Vzgojiteljica.", "Pomočnica vzgojiteljice.", "Ravnateljica."], "B", "Roditeljski sestanek oddelka vodi vzgojiteljica."),
     M(ZDR, "Pred oživljanjem", ["poškodovanca pregledamo, ali nima dodatnih poškodb.", "poškodovanca namestimo v bočni položaj.",
                               "preverimo odzivnost poškodovanca, sprostimo dihalno pot in preverimo dihanje.", "preverimo odzivnost poškodovanca in hitro začnemo masažo srca."], "C",
       "Najprej odzivnost, nato sprostitev dihalne poti in preverjanje dihanja; oživljamo le, če ne diha normalno."),
     M(RAZ, "Pojem območje bližnjega razvoja je uvedel", ["Piaget.", "Vigotski.", "Freud.", "Erikson."], "B", "Območje bližnjega razvoja je razlika med tem, kar otrok zmore sam, in tem, kar zmore s pomočjo odraslega."),
     M(PED, "Za katero obliko opazovanja gre pri opazovanju slik, filmov?", ["Neposredno.", "Postopno.", "Posredno.", "Nezanimivo."], "C", "Predmet opazujemo prek posrednika (slike, filma), ne v resnici."),
-    M(RAZ, "Katera razvojna značilnost otroka se kaže v pripravljenosti, da sprejme mnenje drugega?", ["Sugestibilnost.", "Gnetljivost.", "Čutnost.", "Čustvenost."], "A", ""),
+    M(RAZ, "Katera razvojna značilnost otroka se kaže v pripravljenosti, da sprejme mnenje drugega?", ["Sugestibilnost.", "Gnetljivost.", "Čutnost.", "Čustvenost."], "A", "Sugestibilnost je dovzetnost otroka za mnenje in vpliv drugih."),
     M(KUR, "Kako se imenuje skupina otrok, v katero so vključeni otroci od 2. do 4. leta starosti?", ["Homogena skupina.", "Mešana skupina.", "Heterogena skupina.", "Kombinirana skupina."], "D",
       "Kombinirani oddelek združuje otroke obeh starostnih obdobij (prvo do 3 let, drugo od 3 let)."),
     K(KUR, 7, "DA ali NE? (1) Apgarjev test izvedejo eno uro po rojstvu. (2) Pomočnica vzgojiteljice lahko vodi poldnevni program. (3) Ob odkritju uši okuženega otroka odstranimo iz igralnice. "

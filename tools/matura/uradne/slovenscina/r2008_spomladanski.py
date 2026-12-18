@@ -220,7 +220,7 @@ POLA2 = [
     N(["zacetnica"],
       "Zakaj je //Narava// v 1. odstavku z veliko začetnico? a) začetek navedka · b) alegorična poosebitev · c) začetek "
       "nesamostojne povedi · č) zaznamuje osebo · d) zemljepisno lastno ime",
-      [P(2, "", [("![[b]]", "")])]),
+      [P(2, "", [("![[b]]", "Narava je tu poosebljena kot alegorično bitje (alegorična poosebitev), zato jo pišemo z veliko začetnico, kot lastno ime.")])]),
     N(["odprta", "uradna"],
       "S sošolci ste se vrnili s strokovne ekskurzije na Irskem in ste zdaj pripravili razstavo. Otvoritev bo spremljalo "
       "predavanje z diapozitivi, kratkim filmom in značilnimi irskimi etnološkimi predmeti. Še posebej želite povabiti župana "

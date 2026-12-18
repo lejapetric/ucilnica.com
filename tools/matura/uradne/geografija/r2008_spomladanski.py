@@ -133,7 +133,7 @@ RAZ2 = {
     13: 'Rečni režim: Mešani',
     14: 'Sava je širša: zaradi HE Mavčiče in Medvode',
     15: 'Jama: Dolga',
-    16: 'B in E.',
+    16: 'B in E. Najmanj zamejskih Slovencev živi na Madžarskem (Porabje) (B), v mestih pa je narodnostna sestava bolj raznolika kot na podeželju (E).',
     17: 'Kraj A: industrija, odprtje železarne',
     18: 'Hrvaška.',
     19: 'C, E Avstrija A, D Italija B Madžarska Za pet pravilnih odgovorov 2 točki, za štiri ali tri',

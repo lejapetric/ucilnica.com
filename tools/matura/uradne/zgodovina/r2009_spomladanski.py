@@ -108,7 +108,7 @@ RAZ2 = {
     11: 'Volili so lahko vsi prebivalci, starejši od 18 let (splošna volilna pravica ), volilno pravico so imele tudi ženske.',
     12: 'Razdeljevali so zemljo, katere lastniki so bili okupatorji ali narodni izdajalci, zemljo so tudi podržavljali, izvajali določila o plačevanju narodnega davka in posojila svobode, skrbeli za oskrbo partizanske vojske in civilnega prebivalstva, skrbeli za gospodarstvo, šolstvo.',
     13: 'Prvo vprašanje: Ljubljano so obdali z bodečo žico.',
-    14: 'Pravilni sta A in D.',
+    14: 'Pravilni sta A in D. Med partizanske uspehe spomladi 1943 sodi razbitje bataljona divizije Macerata v Jelenovem žlebu (A), januarja 1943 pa so Nemci pri Osankarici na Pohorju obkolili in uničili Pohorski bataljon (D).',
     15: 'Prvo vprašanje: Dolomitska izjava. Drugo vprašanje: Ta položaj ji je pripadel zaradi njenega programa, organizacijske sestave, zaradi vodenja in organizacije NOB. Tretje vprašanje: KPS se je imela za zastopnico interesov delavskega razreda (proletariata). Četrto vprašanje: S to izjavo je bila po vojni zagotovljena prevlada KPS, zagotovljen je enostrankarski sistem.',
     16: 'Številčna rast partizanske vojske je bila največja jeseni 1943 (po kapitulaciji Italije). Rast je bila največja na Primorskem. Ker so Italijani prej tu četrt stoletja zatirali slovensko narodno življenje.',
     17: 'prihod partizanov v Trst – 6, nemška zasedba Ljubljanske pokrajine – 3, prvo zasedanje Slovenskega narodnoosvobodilnega sveta – 4, nacistični napad na Slovenijo – 1, nastanek prvih štirih slovenskih udarnih brigad – 2, domobranska prisega v Ljubljani – 5.',
@@ -118,6 +118,6 @@ RAZ2 = {
     21: 'Leon Rupnik. Status pomožnih policijskih enot pod nemškim vodstvom. Domobranci so varovali prometne objekte, lovili aktiviste OF, po vaseh opravljali policijske naloge, se spopadali s partizani.',
     22: 'pesnik – Karel Destovnik - Kajuh, slikar – Božidar Jakac, pisatelj – Edvard Kocbek, glasbenik – Marjan Kozina.',
     23: 'France Balantič, Odon Peterka, Mitja Šarabon, Ivan Hribovšek .',
-    24: 'Pravilni sta A in B.',
+    24: 'Pravilni sta A in B. Zaključni boji druge svetovne vojne v Evropi so potekali 13. in 14. maja 1945 na Poljani pri Prevaljah (A), general Löhr pa je v Topolšici podpisal vdajo nemške skupine armad E (B). Trst so osvobodile jugoslovanske (partizanske) enote, ne anglo-ameriške.',
     25: 'Pravilen odgovor je A.',
 }

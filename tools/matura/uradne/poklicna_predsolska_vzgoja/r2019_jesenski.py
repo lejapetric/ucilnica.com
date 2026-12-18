@@ -29,7 +29,7 @@ POLA1 = [
       "Zračenje redči kužne kapljice v zraku, umivanje rok prekine prenos prek rok in predmetov."),
     M(PED, "Katero didaktično načelo zahteva, da vsebine obravnavamo v določenem logičnem zaporedju?", ["Načelo sistematičnosti.", "Načelo nazornosti.", "Načelo postopnosti.", "Načelo ekonomičnosti."], "A",
       "Sistematičnost = logično zaporedje in povezanost vsebin; postopnost pa pomeni od lažjega k težjemu."),
-    M(RAZ, "Kaj je socialna zmožnost ali kompetenca?", ["Skupek vedenj, veščin, ki otroku pomagajo vključiti se v materialno okolje.", "Skupek vedenj, veščin, ki otroku pomagajo vključiti se v socialno okolje.", "Skupek vedenj, veščin, ki otroku pomagajo vključiti se v svetovalno okolje.", "Skupek vedenj, veščin, ki otroku omejujejo vključitev v socialno okolje."], "B", ""),
+    M(RAZ, "Kaj je socialna zmožnost ali kompetenca?", ["Skupek vedenj, veščin, ki otroku pomagajo vključiti se v materialno okolje.", "Skupek vedenj, veščin, ki otroku pomagajo vključiti se v socialno okolje.", "Skupek vedenj, veščin, ki otroku pomagajo vključiti se v svetovalno okolje.", "Skupek vedenj, veščin, ki otroku omejujejo vključitev v socialno okolje."], "B", "Socialna kompetenca je skupek veščin, s katerimi se otrok vključi v socialno okolje: sodeluje, se dogovarja in rešuje spore."),
     K(RAZ, 7, "DA ali NE? (1) Stres ob vstopu otroka v vrtec lahko zmanjša njegovo telesno odpornost. (2) Stranskost je lastnost, ki jo podedujemo. "
       "(3) Razgovor vedno sestavljata vprašanje in odgovor. (4) Vzgoja vedno poteka le namerno ali intencionalno. "
       "(5) Kurikulum za vrtce je strokovna podlaga za delo v vseh javnih vrtcih v Sloveniji. (6) Otrokove pravice so zapisane v Splošni deklaraciji človekovih pravic. "

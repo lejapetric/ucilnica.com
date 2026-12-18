@@ -12,7 +12,7 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 DEL1 = [
-    M(PED, "Kako imenujemo proces, v katerem si udeleženci izmenjujejo različna sporočila?", ["Komunikacija.", "Konflikt.", "Konstrukcija.", "Kreativnost."], "A", ""),
+    M(PED, "Kako imenujemo proces, v katerem si udeleženci izmenjujejo različna sporočila?", ["Komunikacija.", "Konflikt.", "Konstrukcija.", "Kreativnost."], "A", "Komunikacija je proces izmenjave sporočil med udeleženci."),
     M(RAZ, "Teratogeni dejavniki najbolj vplivajo na razvoj ploda v", ["terminalnem obdobju predrojstvenega razvoja.", "embrionalnem obdobju.", "fetalnem odboju.", "kolateralnem obdobju."], "B",
       "V embrionalnem obdobju se oblikujejo organi, zato so okvare takrat najhujše."),
     M(KUR, "Kurikulum za vrtce je", ["pravno-formalna podlaga za delo v vseh vrtcih v Republiki Sloveniji.", "pravno-formalna podlaga za delo v javnih vrtcih v Republiki Sloveniji.",
@@ -21,14 +21,14 @@ DEL1 = [
     M(RAZ, "Katera trditev je napačna?", ["Otroci postanejo boljši bralci, če njihovi starši uporabljajo bogat besedni zaklad.", "Socialni govor je tiho govorjenje s samim seboj.",
                                          "Otroci, pri katerih se pojavi odloženi razvoj govora, so lahko tudi povprečno ali nadpovprečno inteligentni.", "Pri treh letih povprečen malček uporablja od 900 do 1000 različnih besed."], "B",
       "Socialni govor je namenjen drugim; govorjenje s seboj je egocentrični (zasebni) govor."),
-    M(PED, "Kako imenujemo primarno skupnost najmanj dveh generacij, katere člani so med seboj tesno socialno in čustveno povezani?", ["Ekipa.", "Družina.", "Vrtec.", "Razred."], "B", ""),
+    M(PED, "Kako imenujemo primarno skupnost najmanj dveh generacij, katere člani so med seboj tesno socialno in čustveno povezani?", ["Ekipa.", "Družina.", "Vrtec.", "Razred."], "B", "Družina je primarna skupnost vsaj dveh generacij, ki so tesno socialno in čustveno povezane."),
     M(KUR, "Katero načelo uresničevanja ciljev Kurikula za vrtce poudarja, da je v ospredju predšolske vzgoje otrokov vsesplošni razvoj?",
       ["Načelo vertikalne povezanosti.", "Načelo omogočanja izbire in drugačnosti.", "Načelo demokratičnosti in pluralizma.", "Načelo razvojno-procesnega pristopa."], "D",
       "Razvojno-procesni pristop: pomemben je proces učenja in celostni razvoj otroka, ne končni izdelek."),
     M(ZDR, "Ob oteženem dihanju zaradi oslovskega kašlja otroka namestimo", ["v sedeč položaj.", "v ležeč položaj.", "v polsedeč položaj.", "na trebuh."], "C", "Polsedeč položaj razbremeni prepono in olajša dihanje."),
     M(PED, "Med katere oblike sodelovanja sodijo pikniki, kulturne prireditve s starši, športni popoldnevi?", ["Formalne.", "Frontalne.", "Neformalne.", "Nenačrtovane."], "C",
       "Formalne oblike so roditeljski sestanki in govorilne ure, neformalne pa druženja."),
-    M(PED, "Kako imenujemo opazovanje, ki je usmerjeno k posameznemu otroku in z njim otroku namenimo posebno pozornost?", ["Nepozorno opazovanje.", "Naključno opazovanje.", "Napačno opazovanje.", "Načrtno opazovanje."], "D", ""),
+    M(PED, "Kako imenujemo opazovanje, ki je usmerjeno k posameznemu otroku in z njim otroku namenimo posebno pozornost?", ["Nepozorno opazovanje.", "Naključno opazovanje.", "Napačno opazovanje.", "Načrtno opazovanje."], "D", "Načrtno opazovanje je vnaprej pripravljeno in usmerjeno na določenega otroka ali vedenje."),
     K(PED, 7, "DA ali NE? (1) Otrokove pravice so pravice otrok od rojstva do petnajstega leta. (2) Otrokova telesna masa je ob koncu prvega leta glede na porodno podvojena. "
       "(3) Ob času kapljično nalezljive bolezni v vrtcu pogosteje prezračujemo prostor. (4) Krajši program je namenjen otrokom, ki redno obiskujejo vrtec. (5) Postopno uvajanje otroku oteži vstop v vrtec. "
       "(6) Socializacija je proces vraščanja posameznika v družbo. (7) Altruizem pomeni nudenje pomoči drugemu brez pričakovanja plačila ali povratne usluge.",

@@ -67,7 +67,7 @@ RAZ1 = {
     16: 'Mešanje, stapljanje priseljenega prebivalstva. Upoštevamo smi: Govoriti začnejo angleški jezik. rešitve.',
     17: 'slum. To so najstarejši (nevarni) deli velemest, zato so najemnine nizke.',
     18: 'Islandija. Norveška.',
-    19: 'Pravilni sta A in D.',
+    19: 'Pravilni sta A in D. Zahodni del Skandinavskega polotoka (kaledonsko gorovje) je mlajši od vzhodnega (Baltski ščit) (A), Finska pa je dežela tisočerih ledeniških jezer (D). Na Danskem prevladujejo ledeniški nanosi.',
     20: 'A Evropa.',
     21: 'ledeniški relief. Za Julijske Alpe je bila značilna gorska poledenitev, za Skandinavsko gorovje pa celinska.',
     22: 'Za d: Dostop do fjordov po strmih pobočjih je zelo za e težaven in zahteven.',

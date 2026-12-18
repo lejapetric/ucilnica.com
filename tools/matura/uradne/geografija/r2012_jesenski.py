@@ -60,7 +60,7 @@ RAZ1 = {
     10: 'tektonski jarek. Tektonski jarek je nastal zaradi tektonskega grezanja, dviganja in razlamljanja v Vzhodnoafriškem višavju (na Afriškem ščitu).',
     11: 'Reka Jangce teče v spodnjem toku po manj razgibanem površju, zato je plovba lažja kakor na reki Kongo.',
     12: 'Rešitev po ključu: 3; 1; 2.',
-    13: 'Pravilni sta B in C.',
+    13: 'Pravilni sta B in C. V razvitih državah so pri razvoju kmetijstva pomembnejši družbeni dejavniki (tehnologija, trg) (B); v kmetijstvu je zaposlenih vedno manj ljudi, ki pridelajo vedno več (C).',
     14: 'Prst se hitro izčrpa.',
     15: 'pšenični pas.',
     16: 'S terasami pridobijo ravne obdelovalne površine. Prevladujejo majhne posesti (agrarna prenaseljenost), ki kljub intenzivnemu obdelovanju ne omogočajo pridelave velikih (tržnih) presežkov hrane.',

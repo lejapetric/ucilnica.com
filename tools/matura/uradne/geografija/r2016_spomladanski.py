@@ -62,7 +62,7 @@ RAZ1 = {
     14: 'Severna Latinska Obe Amerika Amerika celini Na obrobju živijo revnejši sloji. + Stopnja urbanizacije je nad svetovnim povprečjem. +.',
     15: 'Za popolno: Zaradi lege ob povratniku prevladujejo puščave za samo opis / je manj padavin.',
     16: 'Bolgarija. Budimpešta.',
-    17: 'Pravilni sta B in E.',
+    17: 'Pravilni sta B in E. Skandinavsko gorovje je staro kaledonsko gorovje, zgrajeno iz magmatskih in metamorfnih kamnin, kot sta granit in gnajs (B, E).',
     18: 'Ardeni 1 starejši paleozoik – 2, Škotsko višavje 2 mlajši paleozoik – 1, Pireneji 3 kenozoik – 3, Nemško sredogorje – 2.',
     19: 'Zaradi ledeniškega preoblikovanja / delovanja / za erozije je veliko ledeniških reliefnih oblik / krn ledeniških dolin (U-dolin, koritastih dolin) / jezer .',
     20: 'Naravna bogastva so bila potisnjena proti površju / so bila lažje dostopna, zato se je začela zgodnja industrializacija / zgoden (hiter) razvoj industrije.',
@@ -115,7 +115,7 @@ POLA2 = [
 RAZ2 = {
     1: '2. manjše onesnaževanje.',
     2: 'premog (črni / rjavi). učinek tople grede / segrevanje ozračja.',
-    3: 'Pravilni sta B in C.',
+    3: 'Pravilni sta B in C. V Afriki se v večini držav največ ljudi ukvarja s primarnimi dejavnostmi (B), več kot 25 % zaposlenih v industriji pa imajo tudi nekatere države na drugih celinah (C).',
     4: 'energijski vir / premog (črni / rjavi) / voda. Energijski vir Pogonski vir je bil premog / voda, zato so obrate nameščali v njihovi bližini.',
     5: 'Pristanišča Industrija je čedalje bolj vezana na uvoz surovin / energijskih virov, zato s tem zmanjšajo stroške prevoza.',
     6: 'žled / žledolom.',

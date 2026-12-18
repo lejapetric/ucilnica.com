@@ -63,7 +63,7 @@ RAZ1 = {
     22: 'Krizo povzroči grožnja vlad ZDA in Velike Britanije, da bosta umaknili svojo vojsko iz cone A STO in jo dodeli Italiji (usoda cone B STO je bila nejasna). Kriza je rešena s podpisom londonskega memoranduma (leta 1954) in razdelitvijo STO, cona A STO je dodeljena Italiji, cona B STO pa Jugoslaviji.',
     23: 'Drugo vprašanje: 1961, Beograd.',
     24: 'začetek korejske vojne – 4, ustanovitev Nata – 3, začetek prve berlinske krize – 2, Trumanova doktrina – 1, sueška kriza – 5, kubanska kriza – 6.',
-    25: 'Pravilni sta A in B.',
+    25: 'Pravilni sta A in B. Detant pomeni popuščanje napetosti (A); prvo popuščanje se je začelo v šestdesetih letih po kubanski krizi (vroča linija, sporazum o prepovedi jedrskih poskusov) (B). Oboroževanje se tudi med detantom ni ustavilo.',
 }
 
 POLA2 = [
@@ -96,7 +96,7 @@ POLA2 = [
     ]),
 ]
 RAZ2 = {
-    1: 'Pravilni sta A in F.',
+    1: 'Pravilni sta A in F. Na današnjem slovenskem ozemlju so živeli Karni (zahod, okolica Ogleja) in Tavriski (osrednja Slovenija, Noriško kraljestvo) (A, F). Skiti so živeli v črnomorskih stepah, Dalmati in Liburni na vzhodni jadranski obali, Vandali pa so bili germansko ljudstvo.',
     2: 'Aquileia (Oglej).',
     3: 'Upravne enote: 1. 10. rimska regija (Venecija in Histri(j)a), 2. Norik, 3. Panonija.',
     4: 'Prvo vprašanje: Meščani kolonije so imeli državljanske pravice, meščani municipija niso imeli oz. niso imeli vsi državljanskih pravic. Kolonije upravljajo rimski državljani, municipij upravlja domača mestna aristokracija. Drugo vprašanje: Status kolonije sta pri nas imeli mesti Emona in Poetovio, status municipija pa Celeia Neviodunum, Virunum … (upoštevamo tudi današnje slovenske zapise mest).',
@@ -109,7 +109,7 @@ RAZ2 = {
     11: 'Veliko prebivalcev je zapustilo domove in se selilo v varnejše kraje, prebivalstvo je gradilo zatočišča refugije, prebivalstvo se je umikalo v više ležeče predele.',
     12: 'Rešitev po ključu: 5; 4; 3; 6; 1; 2.',
     13: 'Prvo vprašanje: Prva slovanska plemena prihajajo na ta prostor v 6. stoletju, upoštevamo tudi na začetku 7. stoletja. Drugo vprašanje: Vzrok za ustanovitev Samove plemenske zveze je upor proti avarskemu gospostvu. Tretje vprašanje: Samo je bil frankovski trgovec, ki se je izkazal v boju proti Avarom, zato ga ustoličijo za kralja. Četrto vprašanje: Zveza razpade leta 658 (po njegovi smrti).',
-    14: 'Pravilni sta B in D.',
+    14: 'Pravilni sta B in D. Karniola je obsegala prostor današnje osrednje Slovenije (B), središče Karantanije pa je bil Krnski grad na Gosposvetskem polju (D). Ustoličevanje na knežjem kamnu je bil karantanski obred, ne karniolski.',
     15: 'Prvo vprašanje: za kratek opis ustoličevanja 1 točka. Drugo vprašanje: Prvi znani knez po imenu je bil Valuk. Drugi omenjeni knezi so še Borut, Gorazd in Hotimir. Tretje vprašanje: Kosezi so poseben sloj karantanske družbe, ki ima več posebnosti. Posebnosti kosezov so pravica do sodelovanja pri ustoličevanju knezov, posebno sodstvo, pravica do nošenje orožja, osebna svoboda. Četrto vprašanje: Najnižji položaj v družbi so imeli sužnji. Bili so potomci premaganih staroselcev in vojni ujetniki. Bili so člani velike družine in podrejeni gospodarju družine.',
     16: 'Posledica je bila, da je Karantanija izgubila del svoje suverenosti, priznati je morala Bavarsko nadoblast, Karantanija je morala na Bavarsko poslati talce, začne se uvajati krščanstvo.',
     17: 'Imenujejo se Brižinski spomeniki. Pisava se imenuje karolinška minuskula.',

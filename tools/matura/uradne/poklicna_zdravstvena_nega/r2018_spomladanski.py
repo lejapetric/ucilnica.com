@@ -27,7 +27,7 @@ POLA1 = [
       "Če bolečina po nitroglicerinu ne popusti, sumimo na srčni infarkt (B). A opisuje angino v grlu (tonzilitis)."),
     M(INT, "Katera prehrana je primerna za pacienta po možganski kapi z motnjo požiranja?", ["Zelena solata, telečji zrezek.", "Pečen piščanec, krompirjeva solata.", "Čista kokošja juha, kuhana govedina.", "Gosta kremna juha, puding."], "D",
       "Redke tekočine (čista juha) najlažje zaidejo v dihala, trda hrana pa se težko prežveči. Najvarnejša je gosta, gladka hrana."),
-    M(VAR, "Kako se najpogosteje prenaša beta hemolitični streptokok, ki povzroča škrlatinko?", ["Po krvi.", "Kapljično.", "Transmisivno.", "Aerogeno."], "B", ""),
+    M(VAR, "Kako se najpogosteje prenaša beta hemolitični streptokok, ki povzroča škrlatinko?", ["Po krvi.", "Kapljično.", "Transmisivno.", "Aerogeno."], "B", "Streptokok, ki povzroča škrlatinko, se najpogosteje prenaša kapljično, s kašljanjem, kihanjem in govorjenjem."),
     M(ZO, "Katere so telesne značilnosti nedonošenčka takoj po rojstvu?", ["Tanka prosojna koža z malo maščevja, kratki nohti, kratek in ozek vrat.",
                                                                         "Rožnata koža s kazeoznim verniksom, dobro razvito podkožno maščevje.",
                                                                         "Suha, luščeča se koža, dobro razvito maščevje.", "Pomodrela koža, nohti preraščajo konice prstov."], "A",

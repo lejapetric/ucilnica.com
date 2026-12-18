@@ -28,7 +28,7 @@ DEL1 = [
                                                                   "Goveja juha, kuhana govedina, kuhan krompir, jabolčna čežana.", "Gobova juha, ocvrt oslič, krompirjeva solata, hruška."], "C",
       "Pacient z malo nevtrofilcev je dovzeten za okužbe, zato je samo toplotno obdelana hrana; surova zelenjava, zelišča, plesnivi siri in surova jajca (tiramisu) niso dovoljeni."),
     M(INT, "Katere intervencije izvajamo pri arterijski hipertenziji?", ["Merimo tlak in sladkor, omejimo tekočino, povijamo noge.", "Merimo tlak in sladkor, omejimo beljakovine.",
-                                                                        "Merimo tlak, omejimo maščobe in beljakovine, počiva z dvignjenimi nogami.", "Merimo tlak, omejimo maščobe in sol, opusti razvade, redno se giblje."], "D", ""),
+                                                                        "Merimo tlak, omejimo maščobe in beljakovine, počiva z dvignjenimi nogami.", "Merimo tlak, omejimo maščobe in sol, opusti razvade, redno se giblje."], "D", "Pri arterijski hipertenziji merimo tlak, omejimo sol in maščobe, pacient opusti razvade (kajenje, alkohol) in se redno giblje."),
     M(ZO, "S katerim testom ocenjujemo vitalnost novorojenčka?", ["Denver II.", "APGAR.", "Guthriejev test.", "TSH."], "B", "Ocenjujemo barvo, srčni utrip, odzivnost, mišični tonus in dihanje."),
     M(ZO, "Kako imenujemo hitro, nenadno in močno vračanje želodčne vsebine skozi usta?", ["Navzea.", "Ruminacija.", "Regurgitacija.", "Eksplozivno bruhanje."], "D", "Značilno je npr. za pilorostenozo."),
     M(ZO, "Kateri dodatek naj ženska uživa pred zanositvijo in v prvem trimesečju za preprečevanje okvar živčevja ploda?", ["Železo.", "Magnezij.", "Folno kislino.", "Vitamin K."], "C",

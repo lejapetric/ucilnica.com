@@ -53,7 +53,7 @@ RAZ1 = {
     3: 'Pomanjkanje rastlinstva vpliva na pomanjkanje humusa.',
     4: 'Tip naravnega rastlinstva iglasti gozd.',
     5: 'Na posekanih površinah je močnejše izpiranje hranljivih snovi iz prsti, zato se rodovitnost (kakovost) prsti zmanjša.',
-    6: 'Pravilni sta A in C.',
+    6: 'Pravilni sta A in C. Hladni Benguelski tok ohlaja zrak ob obali in onemogoča padavine (puščava Namib) (A), v Avstraliji pa je na jugovzhodu tudi oceansko podnebje (C). V Amazoniji se zrak dviga, sredozemsko podnebje je tudi v Kaliforniji, Čilu in Avstraliji.',
     7: 'ekvatorialno. temperature so vse leto visoke.',
     8: 'D. od vseh je le klimogram D za kraj na južni polobli (kjer leži Avstralija).',
     9: 'taljenje polarnega ledu (polarnih ledenih pokrovov).',

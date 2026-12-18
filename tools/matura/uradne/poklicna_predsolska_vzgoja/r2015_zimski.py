@@ -13,12 +13,12 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 POLA1 = [
-    M(PED, "Kako imenujemo vzgojo, pri kateri odnos med učiteljem in učencem temelji na medsebojni delovni disciplini in odgovornosti?", ["Anarhična vzgoja.", "Specialna vzgoja.", "Avtoritarna vzgoja.", "Demokratična vzgoja."], "D", ""),
+    M(PED, "Kako imenujemo vzgojo, pri kateri odnos med učiteljem in učencem temelji na medsebojni delovni disciplini in odgovornosti?", ["Anarhična vzgoja.", "Specialna vzgoja.", "Avtoritarna vzgoja.", "Demokratična vzgoja."], "D", "Demokratična vzgoja temelji na sodelovanju, medsebojnem spoštovanju, delovni disciplini in odgovornosti obeh strani."),
     M(ZDR, "Katere hranilne snovi otrokom zagotavljajo največ energije?", ["Beljakovine.", "Ogljikovi hidrati.", "Maščobe.", "Vitamini."], "B",
       "RIC prizna B ali C: ogljikovi hidrati dajo največji delež dnevne energije, maščobe pa največ energije na gram (37 kJ/g proti 17 kJ/g)."),
     M(RAZ, "Katero izmed navedenih čustev se pri otroku pojavi najpozneje?", ["Ljubosumje.", "Jeza.", "Strah.", "Žalost."], "A", "Ljubosumje je sekundarno čustvo (samozavedanja)."),
     M(KUR, "Kako se imenuje skupina otrok, v katero so vključeni otroci od 3. do 4. leta starosti?", ["Homogena skupina.", "Heterogena skupina.", "Kombinirana skupina.", "Mešana skupina."], "A", "En letnik = homogena skupina."),
-    M(PED, "Kaj je pedagogika?", ["Proces o vzgoji in izobraževanju.", "Znanost o vzgoji in izobraževanju.", "Proces učenja in izobraževanja.", "Znanost o vzgoji in izobraževanju pedagogov."], "B", ""),
+    M(PED, "Kaj je pedagogika?", ["Proces o vzgoji in izobraževanju.", "Znanost o vzgoji in izobraževanju.", "Proces učenja in izobraževanja.", "Znanost o vzgoji in izobraževanju pedagogov."], "B", "Pedagogika je znanost o vzgoji in izobraževanju; vzgoja in izobraževanje sama sta procesa, ki ju proučuje."),
     M(PED, "Kako imenujemo proces, po katerem si v družini oblikujemo stališča, čustva in moralna vrednotenja?", ["Racionalizacija.", "Mediacija.", "Substitucija.", "Identifikacija."], "D",
       "Otrok se poistoveti s starši in prevzame njihove vrednote."),
     M(PED, "Kdaj je bila v Generalni skupščini OZN sprejeta Konvencija o otrokovih pravicah?", ["Leta 1969.", "Leta 1986.", "Leta 1989.", "Leta 1990."], "C", "Sprejeta 20. novembra 1989, veljati je začela 1990."),

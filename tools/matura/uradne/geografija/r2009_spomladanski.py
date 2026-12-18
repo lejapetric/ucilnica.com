@@ -126,7 +126,7 @@ RAZ2 = {
     5: 'Vzrok za izsuševanje: Velika potreba po novih kmetijskih, obdelovalnih površinah.',
     6: 'Družba: postindustrijska',
     7: 'Živilska industrija: velik trg',
-    8: 'B, C, D in A.',
+    8: 'B, C, D in A. 1848–1918: počasen razvoj industrije (B); 1918–1945: nastanek industrijskega polmeseca (C); 1945–1991: policentrični razvoj (D); 1991–2007: prehod na tržno gospodarstvo (A).',
     9: 'Gospodarska panoga: trgovina Utemeljitev: Smo del razvitega sveta, za katerega je značilno potrošništvo.',
     10: 'S staranjem prebivalstva bo manj aktivno zaposlenih.',
     11: '0 °C.',

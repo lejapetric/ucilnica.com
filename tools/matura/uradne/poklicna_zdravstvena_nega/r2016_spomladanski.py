@@ -36,7 +36,7 @@ POLA1 = [
     M(KIR, "Kateri zaplet vnetja slepiča je nevaren?", ["Gastritis.", "Endometrioza.", "Perforacija slepiča.", "Dimeljska kila."], "C", "Predrtje povzroči vnetje potrebušnice (peritonitis)."),
     M(VAR, "Kateri je značilen znak lymske borelioze?", ["Koplikove pege.", "Erythema migrans.", "Vezikule.", "Ikterus."], "B", "Rdeč kolobar, ki se širi okoli mesta vboda klopa."),
     M(ZO, "Kakšna je barva kože pri hiperbilirubinemiji novorojenčka?", ["Porumenela.", "Bleda.", "Pomodrela.", "Pordela."], "A", "Bilirubin je rumeno barvilo; govorimo o zlatenici."),
-    M(ZO, "Katero žito je dovoljeno otroku s celiakijo?", ["Ječmen in rž.", "Pšenica in riž.", "Oves in pira.", "Ajda in koruza."], "D", ""),
+    M(ZO, "Katero žito je dovoljeno otroku s celiakijo?", ["Ječmen in rž.", "Pšenica in riž.", "Oves in pira.", "Ajda in koruza."], "D", "Ajda in koruza ne vsebujeta glutena, zato sta primerni pri celiakiji. Pšenica, ječmen, rž in pira vsebujejo gluten."),
     M(ZO, "Kateri ukrep potrebuje triletni otrok s hemofilijo?", ["Več tekočine.", "Zaščita pred padci in poškodbami.", "Hrana z veliko železa.", "Zaščita pred okužbami."], "B",
       "Pri hemofiliji kri slabo strjuje, zato že majhna poškodba povzroči dolgotrajno krvavitev."),
     K(ZA, 1, "Povežite (1 35,6 °C, 2 36,7 °C, 3 37,4 °C, 4 38,8 °C): normalna temperatura ovoja; normalna temperatura jedra; povišana temperatura ovoja; znižana temperatura ovoja.", "2, 3, 4, 1",

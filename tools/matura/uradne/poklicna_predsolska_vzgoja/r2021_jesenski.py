@@ -12,16 +12,16 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 DEL1 = [
-    M(KUR, "V kombiniranem oddelku je", ["največ 7 otrok prvega starostnega obdobja.", "najmanj 7 otrok prvega starostnega obdobja.", "največ 7 otrok drugega starostnega obdobja.", "najmanj 7 otrok drugega starostnega obdobja."], "A", ""),
+    M(KUR, "V kombiniranem oddelku je", ["največ 7 otrok prvega starostnega obdobja.", "najmanj 7 otrok prvega starostnega obdobja.", "največ 7 otrok drugega starostnega obdobja.", "najmanj 7 otrok drugega starostnega obdobja."], "A", "Po normativih je v kombiniranem oddelku lahko največ 7 otrok prvega starostnega obdobja, da je mlajšim zagotovljena ustrezna skrb."),
     M(RAZ, "Otrok je donošen pri (gestacijski) starosti", ["37 tednov.", "42 tednov.", "40 tednov.", "9 tednov."], "A", "Donošen je otrok, rojen od 37. tedna naprej; po 42. tednu je prenošen."),
-    M(KUR, "Kateri javno veljavni nacionalni dokument predstavlja strokovno podlago za delo v vrtcu?", ["Kodeks etičnega ravnanja v vrtcih.", "Kurikulum za vrtce.", "Zakon o organizaciji in financiranju vzgoje in izobraževanja.", "Zakon o vrtcih."], "B", ""),
+    M(KUR, "Kateri javno veljavni nacionalni dokument predstavlja strokovno podlago za delo v vrtcu?", ["Kodeks etičnega ravnanja v vrtcih.", "Kurikulum za vrtce.", "Zakon o organizaciji in financiranju vzgoje in izobraževanja.", "Zakon o vrtcih."], "B", "Strokovna podlaga za delo v vrtcu je Kurikulum za vrtce; zakoni dajejo pravni okvir."),
     M(ZDR, "Vzgojitelj otroku, pri katerem se pojavijo znaki vnetja oči,", ["ne nameni dodatne pozornosti.", "nudi umirjene dejavnosti do prihoda staršev.", "izpira oči s kamiličnim čajem.", "uredi varstvo izven igralnice do prihoda staršev."], "D",
       "Vnetje oči je nalezljivo, zato otroka ločimo od skupine do prihoda staršev."),
-    M(RAZ, "Predšolski otrok se uči/dojema svet", ["celovito.", "ciklično.", "celostno.", "centrirano."], "C", ""),
-    M(RAZ, "Ročnost ali stranskost je", ["prevlada roke, s katero pišemo.", "spretnost pri domačih opravilih.", "izvajanje ročni del.", "drugi izraz za priročnost."], "A", ""),
+    M(RAZ, "Predšolski otrok se uči/dojema svet", ["celovito.", "ciklično.", "celostno.", "centrirano."], "C", "Predšolski otrok svet dojema celostno: telesni, čustveni, socialni in spoznavni razvoj so med seboj prepleteni."),
+    M(RAZ, "Ročnost ali stranskost je", ["prevlada roke, s katero pišemo.", "spretnost pri domačih opravilih.", "izvajanje ročni del.", "drugi izraz za priročnost."], "A", "Ročnost (lateralnost) pomeni prevlado ene roke, s katero otrok riše in piše."),
     M(PED, "Kdo velja za ustanovitelja prvega otroškega vrtca?", ["Jean Jacques Rousseau.", "Friderich Fröbel.", "Jan Amos Komensky.", "Johann Heinrich Pestalozzi."], "B", "Fröbel je leta 1840 ustanovil prvi »Kindergarten«."),
-    M(PED, "Otrokove pravice so zapisane v", ["Ustavi Republike Slovenije.", "Beli knjigi o vzgoji in izobraževanju v RS.", "Kurikulu za vrtce.", "Konvenciji o otrokovih pravicah."], "D", ""),
-    M(PED, "Družino, v kateri živijo oče ali mati in otroci, imenujemo", ["enostarševska družina.", "razširjena družina.", "tradicionalna družina.", "reorganizirana družina."], "A", ""),
+    M(PED, "Otrokove pravice so zapisane v", ["Ustavi Republike Slovenije.", "Beli knjigi o vzgoji in izobraževanju v RS.", "Kurikulu za vrtce.", "Konvenciji o otrokovih pravicah."], "D", "Otrokove pravice so zapisane v Konvenciji o otrokovih pravicah."),
+    M(PED, "Družino, v kateri živijo oče ali mati in otroci, imenujemo", ["enostarševska družina.", "razširjena družina.", "tradicionalna družina.", "reorganizirana družina."], "A", "Enostarševsko družino sestavljata en starš (oče ali mati) in otroci."),
     K(PED, 7, "DA ali NE? (1) Starši so pri izbiri vrtca vezani na občino stalnega prebivališča. (2) Vsi otrokovi strahovi so naučeni. (3) Načrtovanje je teoretična podlaga za izvajanje pedagoškega procesa. "
       "(4) Dojenčki raje gledajo vzorčaste kot »prazne« slike. (5) Nohti vzgojiteljice morajo biti krajši in nelakirani. (6) Otrokove pravice so pravice otrok od rojstva do polnoletnosti. (7) Vrtec otroku povsem nadomesti toplino in skrb staršev.",
       "(1) NE, (2) NE, (3) DA, (4) DA, (5) DA, (6) DA, (7) NE",

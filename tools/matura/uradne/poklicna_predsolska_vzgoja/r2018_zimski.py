@@ -23,9 +23,9 @@ POLA1 = [
       "Kaj = vsebinska priprava; kako = metodična."),
     M(ZDR, "Z Apgarjevo lestvico ocenimo", ["novorojenčkovo telesno maso ob rojstvu.", "novorojenčkovo pripravljenost za govorni razvoj.", "novorojenčkovo psihofizično stanje takoj po rojstvu.", "novorojenčkov potencial za miselni razvoj."], "C",
       "Ocenjuje srčni utrip, dihanje, mišični tonus, odzivnost in barvo kože (0–10 točk)."),
-    M(PED, "Kako imenujemo metodo socialnega učenja, kjer otroka vnaprej seznanimo s posledicami neustreznih in ustreznih vedenj?", ["Socializiranje.", "Discipliniranje.", "Kaznovanje.", "Nagrajevanje."], "B", ""),
+    M(PED, "Kako imenujemo metodo socialnega učenja, kjer otroka vnaprej seznanimo s posledicami neustreznih in ustreznih vedenj?", ["Socializiranje.", "Discipliniranje.", "Kaznovanje.", "Nagrajevanje."], "B", "Pri discipliniranju otroka vnaprej seznanimo s pravili ter s posledicami ustreznega in neustreznega vedenja."),
     M(KUR, "Kdaj je bil sprejet Kurikulum za vrtce?", ["1980.", "1989.", "1991.", "1999."], "D", "1989 je bila sprejeta Konvencija o otrokovih pravicah."),
-    M(RAZ, "Kako imenujemo obdobja, ki so najprimernejša za učenje in v katerih otrok pokaže največ sposobnosti?", ["Kritična obdobja.", "Individualna obdobja.", "Interakcijska obdobja.", "Miselna obdobja."], "A", ""),
+    M(RAZ, "Kako imenujemo obdobja, ki so najprimernejša za učenje in v katerih otrok pokaže največ sposobnosti?", ["Kritična obdobja.", "Individualna obdobja.", "Interakcijska obdobja.", "Miselna obdobja."], "A", "Kritična (občutljiva) obdobja so najugodnejša za učenje določenih spretnosti."),
     M(ZDR, "Za žejo otrokom ponudimo:", ["100 % sadni sok.", "vodo ali nesladkan čaj.", "vodo z okusom.", "vedno vodo iz plastenke."], "B",
       "Sokovi in vode z okusom vsebujejo sladkor."),
     K(PED, 7, "DA ali NE? (1) Pomočnica vzgojiteljice lahko vodi poldnevni program. (2) Izražanje strahu lahko pri novorojenčku zaznamo že v prvih dneh po rojstvu. "

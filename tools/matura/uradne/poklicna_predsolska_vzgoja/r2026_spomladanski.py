@@ -19,7 +19,7 @@ DEL1 = [
       "Horizontalna povezanost = povezovanje področij (gibanje, jezik, umetnost …) med seboj; vertikalna = povezanost vrtca z družino in šolo."),
     M(RAZ, "Katero vrsto agresivnosti ponazarja izjava: »Odrinila sem jo, ker sem jaz hotela zmagati!«?", ["Sovražno.", "Instrumentalno.", "Reaktivno.", "Efektivno."], "B",
       "Instrumentalna agresivnost je sredstvo za dosego cilja (zmaga, igrača), sovražna pa ima namen prizadeti drugega."),
-    M(PED, "Kako imenujemo komunikacijo, pri kateri je v ospredju govorjena beseda?", ["Pisna komunikacija.", "Neverbalna ali nebesedna komunikacija.", "Verbalna ali besedna komunikacija.", "Neverjetna komunikacija."], "C", ""),
+    M(PED, "Kako imenujemo komunikacijo, pri kateri je v ospredju govorjena beseda?", ["Pisna komunikacija.", "Neverbalna ali nebesedna komunikacija.", "Verbalna ali besedna komunikacija.", "Neverjetna komunikacija."], "C", "Verbalna (besedna) komunikacija poteka z jezikom; pisna je le ena od njenih oblik."),
     M(ZDR, "Da bi čim bolj preprečili širjenje uši med spanjem, ležalnike namestimo tako, da", ["so glave otrok čim bolj razmaknjene.", "so noge otrok čim bolj razmaknjene.",
                                                                                             "se vzgojitelj čim laže sprehaja.", "se otroci ne morejo pogovarjati."], "A",
       "Uši se prenašajo z neposrednim stikom las, zato ležalnike postavimo tako, da so glave narazen (npr. glava ob nogah sosednjega otroka)."),
@@ -27,7 +27,7 @@ DEL1 = [
       "V embrionalnem obdobju (približno 3.–8. teden) se oblikujejo organi, zato so takrat okvare (alkohol, zdravila, virusi) najhujše."),
     M(PED, "Kako imenujemo didaktično načelo, ki poudarja vlogo in pomen čutnega zaznavanja?", ["Načelo zaznavanja.", "Načelo nazornosti.", "Načelo čutenja.", "Načelo individualizacije."], "B",
       "Načelo nazornosti: otrok se uči z neposrednim zaznavanjem (videti, prijeti, slišati) predmetov in pojavov."),
-    M(PED, "Kako imenujemo posplošene in vnaprej postavljene sodbe o drugih?", ["Spoznanja.", "Spretnosti.", "Stereotipi.", "Socializacija."], "C", ""),
+    M(PED, "Kako imenujemo posplošene in vnaprej postavljene sodbe o drugih?", ["Spoznanja.", "Spretnosti.", "Stereotipi.", "Socializacija."], "C", "Stereotipi so posplošene, vnaprej oblikovane sodbe o drugih."),
     M(KUR, "Program predšolske vzgoje, ki traja 4–6 ur, je", ["dnevni program.", "poldnevni program.", "krajši program.", "vzgojnovarstvena družina."], "B",
       "Dnevni program traja 6–9 ur, poldnevni 4–6 ur, krajši program 240–720 ur na leto."),
     K(KUR, 7, "DA ali NE? (1) Stari starši imajo pravico sodelovati pri načrtovanju življenja in dela v vrtcu in oddelku. (2) Sposobnost ugotavljanja, od kod izvira zvok, lahko opazimo že pri novorojenčkih. "

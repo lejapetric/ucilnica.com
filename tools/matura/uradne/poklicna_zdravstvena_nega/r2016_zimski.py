@@ -20,7 +20,7 @@ POLA1 = [
     M(POS, "Kaj merimo s pulznim oksimetrom?", ["Nasičenost arterijske krvi s kisikom in frekvenco dihanja.", "Nasičenost venske krvi s kisikom in frekvenco dihanja.",
                                               "Nasičenost arterijske krvi s kisikom in frekvenco pulza.", "Nasičenost venske krvi s kisikom in frekvenco pulza."], "C",
       "Naprava zaznava utripanje arterijske krvi v prstu, zato izmeri tudi pulz, dihanja pa ne."),
-    M(INT, "Kateri so možni zapleti pri motnjah požiranja?", ["Aspiracija, debelost, kolcanje.", "Aspiracija, dehidracija, nedohranjenost.", "Aspiracija, tenezem, anoreksija.", "Aspiracija, krvavitev iz prebavil, bulimija."], "B", ""),
+    M(INT, "Kateri so možni zapleti pri motnjah požiranja?", ["Aspiracija, debelost, kolcanje.", "Aspiracija, dehidracija, nedohranjenost.", "Aspiracija, tenezem, anoreksija.", "Aspiracija, krvavitev iz prebavil, bulimija."], "B", "Pri motnjah požiranja grozijo aspiracija, dehidracija in nedohranjenost, ker pacient ne zaužije dovolj hrane in tekočine."),
     M(ZA, "Kako prepoznamo tretjo stopnjo razjede zaradi pritiska?", ["Poškodba vseh tkiv od kože do kosti.", "Poškodba vseh plasti kože in podkožja.", "Rdečina, ki po razbremenitvi ne izgine.", "Povrhnja poškodba z odrgnino ali mehurjem."], "B",
       "A je četrta, C prva in D druga stopnja."),
     M(VAR, "Kaj je sterilizacija?", ["Postopek, ki uniči vse mikroorganizme in njihove spore.", "Postopek, ki uniči do 99 % mikroorganizmov.", "Postopek, ki odstrani umazanijo.", "Prekuhavanje pri 100 °C in razkužila."], "A",

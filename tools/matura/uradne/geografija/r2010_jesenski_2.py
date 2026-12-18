@@ -124,7 +124,7 @@ RAZ2 = {
     2: 'Zaradi strmega reliefa padavinska voda ob nalivih hitro odteče. Ker so struge ozke in ne morejo odvesti vse vode, hudourniki prestopijo bregove.',
     3: 'Jesenske visoke vode in poplave so povezane z viškom padavin.',
     4: 'Ukrepi: gradnja nasipov',
-    5: 'B',
+    5: 'B. Morje poplavlja, ko sovpadejo nizek zračni tlak, jugo, ki potiska vodo proti obali, in visoka plima (B).',
     6: 'Opis: Območje na prehodu, ki združuje značilnosti vodnih in kopnih površin.',
     7: 'Trditev pomeni, da se je leta 2007 v Sloveniji na 1000 prebivalcev rodilo 0,6 prebivalca več kakor jih je umrlo',
     8: 'NE, DA, NE Za tri pravilne odgovore 2 točki, za dva',

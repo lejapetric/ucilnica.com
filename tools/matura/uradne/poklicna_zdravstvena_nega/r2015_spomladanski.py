@@ -14,11 +14,11 @@ VAR, ZA, POS, PP, INT, KIR, DUS, ZO, STA = ("zdn_varnost", "zdn_zivljenjske", "z
                                            "zdn_kirurska", "zdn_dusevno", "zdn_zena_otrok", "zdn_starostnik")
 
 POLA1 = [
-    M(ZA, "Kakšna je normalna frekvenca dihanja pri odrasli zdravi osebi?", ["10–16/min.", "14–18/min.", "19–25/min.", "25–30/min."], "B", ""),
+    M(ZA, "Kakšna je normalna frekvenca dihanja pri odrasli zdravi osebi?", ["10–16/min.", "14–18/min.", "19–25/min.", "25–30/min."], "B", "Normalna frekvenca dihanja pri zdravem odraslem je 14–18 vdihov na minuto."),
     M(ZA, "Kaj je hipoksija?", ["Nezadostna oskrba celic in tkiv s kisikom.", "Zadostna oskrba tkiv s kisikom.", "Piskajoče dihanje pri zoženih dihalnih poteh.", "Nenormalno globoko, hitro dihanje."], "A",
       "C je stridor, D Kussmaulovo dihanje."),
     M(INT, "Nevarnost pri motnji požiranja je", ["želodčna razjeda.", "sinusitis.", "aspiracija.", "disfagija."], "C", "Disfagija je motnja požiranja sama, ne njena nevarnost."),
-    M(ZA, "Tenezem je", ["boleče siljenje na blato z minimalnim odvajanjem.", "odstranjevanje blata iz debelega črevesa.", "pogosto tekoče blato s krči.", "neredno izločanje trdega blata."], "A", ""),
+    M(ZA, "Tenezem je", ["boleče siljenje na blato z minimalnim odvajanjem.", "odstranjevanje blata iz debelega črevesa.", "pogosto tekoče blato s krči.", "neredno izločanje trdega blata."], "A", "Tenezem je boleče siljenje na blato, pri katerem se izloči malo ali nič blata."),
     M(KIR, "Kateri so zgodnji znaki tromboze?", ["Bolečina, hladna otekla noga, mravljinčenje.", "Bolečina, izpuščaj na podplatih, pomodrelost.", "Bolečina, hladna otekla noga, izpuščaj.", "Bolečina, lokalna vročina, rdečina in oteklina noge."], "D",
       "Strdek ovira odtok krvi iz noge, zato ta oteče; okolica je vneta, zato topla in rdeča. Hladna noga je znak zapore arterije."),
     M(VAR, "Kakšen je namen ultravijolične svetilke v zdravstvu?", ["Čiščenje površin in zraka.", "Dezinsekcija.", "Dezinfekcija površin in zraka.", "Sterilizacija."], "C", "UV svetloba uniči večino mikroorganizmov, ne pa vseh spor."),
@@ -26,7 +26,7 @@ POLA1 = [
     M(PP, "Poškodovanec močno krvavi iz rane na levi podlakti. Kako ustavimo krvavitev?", ["Pritisk na a. femoralis in kompresijska obveza.", "Pritisk na a. carotis in obveza.", "Pritisk na a. radialis in obveza.", "Pritisk na a. brachialis in kompresijska obveza."], "D",
       "Pritisnemo arterijo med rano in srcem; a. radialis je za rano na podlakti že prepozno (je pod njo)."),
     M(INT, "Kateri je akutni zaplet sladkorne bolezni?", ["Retinopatija.", "Hipoglikemija.", "Bolečine v prsih.", "Diabetična noga."], "B", "Retinopatija in diabetična noga sta kronična zapleta."),
-    M(VAR, "Kateri so značilni znaki škrlatinke?", ["Vročina, bolečina pri požiranju, trikotnik Filatova.", "Vročina, boleč izpuščaj v pasu, krvava driska.", "Vročina, bolečine v sklepih, gnojni mehurček.", "Vročina, luščenje kože obraza, hemipareza."], "A", ""),
+    M(VAR, "Kateri so značilni znaki škrlatinke?", ["Vročina, bolečina pri požiranju, trikotnik Filatova.", "Vročina, boleč izpuščaj v pasu, krvava driska.", "Vročina, bolečine v sklepih, gnojni mehurček.", "Vročina, luščenje kože obraza, hemipareza."], "A", "Za škrlatinko so značilni vročina, boleče žrelo in izpuščaj, ki ne zajame predela okoli ust (bled trikotnik Filatova)."),
     M(ZO, "Kdaj začnemo zdravemu dojenčku dajati med?", ["Po 2. mesecu.", "Po 6. mesecu.", "Po 9. mesecu.", "Po 12. mesecu."], "D", "Zaradi nevarnosti botulizma."),
     M(ZO, "Kateri je nevaren zaplet vročinskih krčev?", ["Krvavitev.", "Zadušitev.", "Hipotermija.", "Infekcija."], "B", "Otrok med krči ne požira in lahko vdihne slino ali izbruhano vsebino, zato ga položimo na bok."),
     M(ZO, "Kaj je amenoreja?", ["Menstruacija krajša od dveh dni.", "Močna menstruacija več kot sedem dni.", "Izostanek menstruacije za več kot tri mesece.", "Boleča menstruacija."], "C", "D je dismenoreja, B menoragija."),

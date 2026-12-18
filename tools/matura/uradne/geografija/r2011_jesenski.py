@@ -61,7 +61,7 @@ RAZ1 = {
     3: 'Zelo rodovitna prst na preperelih vulkanskih kamninah.',
     4: 'Kjer so se celine nekoč stikale, najdemo: podobno starost in vrsto kamnin',
     5: 'A Pojasnitev: V osrednjem delu Atlantskega oceana prevladujejo mlajše kamnine, ker se litosferski plošči razmikata in iz nastale razpoke prodira lava (magma).',
-    6: 'A',
+    6: 'A. Manj razvito državo prikazuje piramida s široko osnovo (A), ki kaže visoko rodnost in velik delež mladih.',
     7: 'Velik delež mladega prebivalstva',
     8: '32 % (upoštevamo vrednosti od 29 do 35 %).',
     9: 'Gradnja bolnišnic. Reforme pokojninskega sistema.',
@@ -123,10 +123,10 @@ POLA2 = [
     ]),
 ]
 RAZ2 = {
-    1: 'B',
+    1: 'B. Vulkanskih jezer v Sloveniji ni (B), ker na našem ozemlju ni mladih vulkanov; imamo pa ledeniška, kraška in barjanska jezera.',
     2: 'Podobnost: podoben nastanek',
     3: 'Kraj: Velenje',
-    4: 'C',
+    4: 'C. Slovensko morje je zelo plitvo, globoko le do 38 m, zato spada med plitva morja (C).',
     5: 'A pristaniška dejavnost',
     6: 'Tržaški zaliv je majhen in plitev.',
     7: 'Hiše v vasi stojijo razmetane brez reda: gručasta vas. Kmečki domovi so daleč drug od drugega: samotna kmetija. Je značilno za slemena vinorodnih gričevij: razloženo naselje.',

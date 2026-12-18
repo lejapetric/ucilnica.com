@@ -126,7 +126,7 @@ RAZ2 = {
     14: 'Zaradi prisojne lege / kmetijsko primerne prsti na flišu / submediteranskega podnebja se je razvilo vinogradništvo / sadjarstvo.',
     15: 'Ker je izdelek prepoznan na tržišču, se bo povečalo povpraševanje / prodaja / zaposlovanje zaradi lokalne predelave.',
     16: 'B: Škofja Loka. C: Savinja.',
-    17: 'Pravilni sta A in B.',
+    17: 'Pravilni sta A in B. Južna železnica (1849) je povečala prometni pomen Ljubljane (A), univerza pa privablja veliko mladih (B). Turistični obisk Ljubljane narašča, gospodarstvo pa je usmerjeno predvsem v terciarne dejavnosti.',
     18: 'Ime pokrajine: Kamniško-.',
     19: 'poletni višek padavin / manj padavin jeseni / razporeditev padavin (subkontinentalni padavinski režim).',
     20: 'Zaradi izkopavanja premoga / lignita se je površje nad rudnikom ugrezalo.',

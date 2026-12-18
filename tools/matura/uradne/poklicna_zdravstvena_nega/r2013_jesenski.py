@@ -16,10 +16,10 @@ VAR, ZA, POS, PP, INT, KIR, DUS, ZO, STA = ("zdn_varnost", "zdn_zivljenjske", "z
 POLA1 = [
     M(INT, "Ekspiratorna dispneja se pojavi pri", ["diabetični komi.", "uremiji.", "astmi.", "hipoglikemiji."], "C",
       "Pri astmi so dihalne poti zožene; zrak gre noter, izdih pa je otežen in podaljšan s piskanjem."),
-    M(ZO, "Regurgitacija pomeni", ["psihogeno bruhanje.", "bruhanje v loku.", "nenadno vračanje večjih količin želodčne vsebine.", "vračanje majhnih količin hrane takoj po hranjenju."], "D", ""),
+    M(ZO, "Regurgitacija pomeni", ["psihogeno bruhanje.", "bruhanje v loku.", "nenadno vračanje večjih količin želodčne vsebine.", "vračanje majhnih količin hrane takoj po hranjenju."], "D", "Regurgitacija pomeni vračanje majhnih količin hrane takoj po hranjenju (pogosto pri dojenčkih), brez napora bruhanja."),
     M(VAR, "Katero masko uporabimo pri kapljični izolaciji, če se pacientu približamo na manj kot 1 meter?", ["Kirurško masko.", "FFP1.", "FFP2.", "FFP3."], "C",
       "RIC kot pravilno upošteva B ali C. Po današnjih smernicah za kapljično izolacijo običajno zadošča kirurška maska."),
-    M(POS, "Na nastajanje in izločanje urina vplivamo z zdravili, ki jih imenujemo", ["analgetiki.", "diuretiki.", "antipiretiki.", "spazmolitiki."], "B", ""),
+    M(POS, "Na nastajanje in izločanje urina vplivamo z zdravili, ki jih imenujemo", ["analgetiki.", "diuretiki.", "antipiretiki.", "spazmolitiki."], "B", "Diuretiki povečajo nastajanje in izločanje urina. Analgetiki lajšajo bolečino, antipiretiki znižujejo vročino, spazmolitiki sproščajo krče gladkih mišic."),
     M(INT, "Kateri je drugi stadij stomatitisa?", ["Rdečina in oteklina s posameznimi razjedami, pekoča bolečina, težave pri žvečenju in požiranju.", "Rahla rdečina in oteklina, rahlo pekoča bolečina.",
                                                  "Huda rdečina z obsežnimi razjedami, ne more žvečiti.", "Globoke krvaveče razjede, ne more se hraniti skozi usta."], "A", "B je prvi, C tretji, D četrti stadij."),
     M(KIR, "Kdaj odstranimo dlake z britjem pri pripravi operativnega polja?", ["Kadarkoli pred posegom.", "Dve uri pred posegom.", "Tri ure pred posegom.", "En dan pred posegom."], "B",

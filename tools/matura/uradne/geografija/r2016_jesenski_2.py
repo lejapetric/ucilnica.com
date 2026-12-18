@@ -60,7 +60,7 @@ RAZ1 = {
     11: 'Večina prebivalcev Latinske Amerike zato govori: španski. V največji južnoameriški državi pa prevladuje: portugalski.',
     12: 'razvoj rudarstva v kolonijah / poceni naravna bogastva.',
     13: 'Primer odgovora za A: Črka celine z enim kolonizatorjem: C; Črka celine z največ kolonizatorji: A.',
-    14: 'Pravilni sta A in D.',
+    14: 'Pravilni sta A in D. Nekdanje kolonije so še vedno odvisne od plantažnega kmetijstva in rudarstva (A), razvoj pa pogosto ovirajo podpihovana etnična nasprotja (D). Industrija se zaradi neokolonializma ne razvija hitro.',
     15: 'Z: Prihod kolonizatorjev z drugih celin je prinesel z izmenjavo kulturnih rastlin. o.',
     16: 'Finska.',
     17: 'NE. DA.',
@@ -112,7 +112,7 @@ POLA2 = [
     ]),
 ]
 RAZ2 = {
-    1: 'Pravilni sta B in D.',
+    1: 'Pravilni sta B in D. Japonska ima zelo nizek naravni prirastek in visoko pričakovano življenjsko dobo (B), piramida pa kaže velik delež starejšega prebivalstva (D).',
     2: 'eksplozija prebivalstva / demografska eksplozija. manjša smrtnost.',
     3: 'Evropa.',
     4: 'nedemokratična ureditev.',

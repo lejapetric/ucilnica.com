@@ -13,16 +13,16 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 POLA1 = [
-    M(KUR, "Kurikulum za vrtce je", ["nacionalni zakon.", "nacionalni priročnik.", "nacionalni pravilnik.", "nacionalni dokument."], "D", ""),
+    M(KUR, "Kurikulum za vrtce je", ["nacionalni zakon.", "nacionalni priročnik.", "nacionalni pravilnik.", "nacionalni dokument."], "D", "Kurikulum za vrtce je nacionalni dokument, ne zakon ali pravilnik."),
     M(PED, "Restitucija kot vzgojna metoda je", ["prostovoljno posredovanje v primeru spora.", "obvezno posredovanje v primeru spora.", "poravnava oziroma nadomestitev škode.", "vzgajanje z dobrim vzgledom."], "C", "A opisuje mediacijo."),
     M(ZDR, "Roke si v vrtcu razkužimo", ["čim večkrat.", "pred kosilom.", "po dejavnosti.", "po previjanju otroka."], "D",
       "Razkuževanje je namenjeno stiku s kužnim materialom; sicer roke umivamo z milom."),
-    M(RAZ, "V raziskavi razvoja govora so raziskovalci 5 let spremljali skupino otrok, rojenih v istem mesecu. Pristop, ki so ga uporabili, imenujemo", ["longitudinalni.", "transverzalni.", "progresivni.", "regresivni."], "A", ""),
+    M(RAZ, "V raziskavi razvoja govora so raziskovalci 5 let spremljali skupino otrok, rojenih v istem mesecu. Pristop, ki so ga uporabili, imenujemo", ["longitudinalni.", "transverzalni.", "progresivni.", "regresivni."], "A", "Longitudinalni pristop isto skupino spremlja dalj časa; transverzalni (prečni) primerja različne starostne skupine v istem trenutku."),
     M(PED, "Katero delo je napisal Jan Amos Komensky?", ["Tabula rasa.", "Velika didaktika.", "Emil ali o vzgoji.", "Obča pedagogika."], "B", "Emil je Rousseaujev, Obča pedagogika Herbartova, tabula rasa je Lockov pojem."),
     M(KUR, "V kombiniranem oddelku sta strokovni delavki dnevno skupaj najmanj", ["4 ure.", "5 ur.", "6 ur.", "7 ur."], "B", "RIC prizna B ali A."),
-    M(PED, "Katera vzgojna sredstva so značilna za popustljivi vzgojni slog?", ["Utemeljene nagrade.", "Hude telesne kazni in zastraševanja.", "Nizke zahteve in nizka pričakovanja.", "Jasno postavljena pravila in posledice kršitev."], "C", ""),
-    M(RAZ, "Komponento temperamenta, ki opisuje rednost bioloških funkcij, imenujemo", ["odkrenljivost.", "moč odzivanja.", "prag odzivnosti.", "ritmičnost."], "D", ""),
-    M(PED, "Tina je uspešno končala srednjo šolo. Katero vrsto izobraževanja je zaključila?", ["Formalno izobraževanje.", "Informalno izobraževanje.", "Formativno izobraževanje.", "Neformalno izobraževanje."], "A", ""),
+    M(PED, "Katera vzgojna sredstva so značilna za popustljivi vzgojni slog?", ["Utemeljene nagrade.", "Hude telesne kazni in zastraševanja.", "Nizke zahteve in nizka pričakovanja.", "Jasno postavljena pravila in posledice kršitev."], "C", "Za popustljivi (permisivni) slog so značilni malo pravil, nizke zahteve in nizka pričakovanja do otroka."),
+    M(RAZ, "Komponento temperamenta, ki opisuje rednost bioloških funkcij, imenujemo", ["odkrenljivost.", "moč odzivanja.", "prag odzivnosti.", "ritmičnost."], "D", "Ritmičnost je komponenta temperamenta, ki opisuje rednost bioloških funkcij (spanje, hranjenje, izločanje)."),
+    M(PED, "Tina je uspešno končala srednjo šolo. Katero vrsto izobraževanja je zaključila?", ["Formalno izobraževanje.", "Informalno izobraževanje.", "Formativno izobraževanje.", "Neformalno izobraževanje."], "A", "Srednja šola je formalno izobraževanje, ker poteka po javno veljavnem programu in se konča z javno listino."),
     K(RAZ, 7, "DA ali NE? (1) Globinski vid se dobro razvije šele ob koncu drugega leta starosti. (2) Vigotsky pravi, da je mišljenje ponotranjeni govor. "
       "(3) Otrok mora imeti svoje ležišče označeno z imenom ali znakom. (4) Primeri dejavnosti se dopolnjujejo skozi celotno predšolsko obdobje. "
       "(5) V heterogenem oddelku so otroci obeh starostnih skupin. (6) Otroci v javnih vrtcih lahko izražajo svojo versko pripadnost. (7) Pri pohvali čakamo na izjemne rezultate in vzorno obnašanje.",

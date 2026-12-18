@@ -64,7 +64,7 @@ RAZ1 = {
     22: 'Primer odgovora za A: Država je bila razdeljena na Severno Korejo, ki je bila pod vplivom Sovjetske zveze in Kitajske, in na Južno Korejo pod vplivom ZDA; Meja je potekala po 38. vzporedniku; Varnostni svet OZN oblikuje mednarodne vojaške enote pod vodstvom ameriškega generala (MacArthurja); Koreja je po vojni ostala razdeljena na dve državi (po 38. vzporedniku).',
     23: 'Jaser Arafat, voditelj PLO – B, poraz v Prašičjem zalivu – K, sueška kriza – B, Fidel Castro – K, Gaza in Zahodni breg – B, rdeči telefon – K.',
     24: '24.1: To je gospodarsko izkoriščanje manj razvitih držav s strani nekdanjih kolonialnih velesil. 24.2: nerazvita infrastruktura.',
-    25: 'B. C.',
+    25: 'B. C. V šestdesetih letih je glasbo zaznamoval rock and roll in z njim množična mladinska kultura (B), komunistične države pa so ustvarjalnost nadzorovale s cenzuro (C). Filmska industrija se je najbolj razvila v ZDA (Hollywood), ZDA pa so razvijale predvsem množično, ne klasične kulture.',
 }
 
 POLA2 = [
@@ -100,7 +100,7 @@ POLA2 = [
 ]
 RAZ2 = {
     1: '1.1: Prvi val je s severa okoli leta 550/sredi 6. stoletja. 1.2: propad mest. 1.3: krajevna imena.',
-    2: 'Pravilni sta B in D.',
+    2: 'Pravilni sta B in D. Samova plemenska zveza (7. stoletje) se je upirala Avarom, s katerimi so se Slovani uprli, in Frankom, ki jih je Samo premagal pri Wogastisburgu (B, D). Huni in Rimljani v tem času niso več ogrožali Slovanov.',
     3: '3.1: Avstrija. 3.2: ker so pustošili/plenili/ubijali po sosednjih ozemljih.',
     4: '4.1: zgornji/višji sloj. 4.2: (Irska) misijonarska metoda ni bila prisilna, upoštevali so jezik ljudstva, starih običajev ni nasilno dušili, temveč so jim dajali novo, krščansko vsebino.',
     5: 'Weimar-Orlamünde – P, Eppenstein – P, Freising – Š, Spanheim – P, Salzburg – Š, Brixen – Š.',

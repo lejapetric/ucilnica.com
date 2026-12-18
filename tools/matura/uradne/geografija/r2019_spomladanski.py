@@ -48,7 +48,7 @@ POLA1 = [
 ]
 RAZ1 = {
     1: 'Pravilna je C.',
-    2: 'Pravilni sta B in D.',
+    2: 'Pravilni sta B in D. Nepravilni sta trditvi B in D. Ujeta podtalnica je pod pritiskom med neprepustnimi plastmi in je ni preprosto črpati (B), kmetijstvo pa z gnojili in pesticidi močno onesnažuje podtalnico (D).',
     3: 'povodje. razvodnica.',
     4: 'dežni (rečni režim). oceansko (podnebje). zahodna Francija.',
     5: 'Zaradi regulacije vodnih tokov / gradnje nasipo se poveča vodni pretok.',
@@ -57,11 +57,11 @@ RAZ1 = {
     8: 'B geografska širina. C relief.',
     9: 'Ker pade manj od 500 mm padavin / ni dovolj vode za rast kakovostne (bujne) trave, se je razvila (ekstenzivna) živinoreja / ovčereja.',
     10: 'morski tok Kanarski (tok). Kanarski tok Ker je tok hladen, je količina padavin majhna / je izhlapevanje manjše.',
-    11: 'Pravilni sta A in E.',
+    11: 'Pravilni sta A in E. Večina držav Podsaharske Afrike ima nizko pričakovano življenjsko dobo, pod 65 let (A), ženske pa imajo tam največ otrok na svetu (E). Ostarelega prebivalstva je malo, rodnost je visoka (okoli 35 ‰), države pa so večinoma kmetijske.',
     12: 'hinduizem.',
     13: 'ni prašičereje.',
     14: 'Zaradi nižje stopnje izobrazbe opravljajo slabš plačana dela / so težje zaposljivi / imajo višj brezposelnost / slabši socialni položaj / slabš kakovost življenja.',
-    15: 'Pravilni sta B in C.',
+    15: 'Pravilni sta B in C. Indijanci živijo večinoma v revnejših državah in imajo slabše možnosti za izobraževanje (B), potomci Inkov pa poseljujejo višje predele Andov (C). Rezervati so značilni za Severno Ameriko, v visokih Andih pa prevladuje samooskrbno kmetijstvo.',
     16: 'Zahod. Zaradi hitrega gospodarskega razvoja (industrij visoke tehnologije) se priseljujejo prebivalci drugih delov ZDA (visoko izobraženi).',
     17: 'savansko rastlinstvo. Evropa ne sega v tropski pas.',
     18: 'Švedska. Islandija.',
@@ -114,7 +114,7 @@ POLA2 = [
 ]
 RAZ2 = {
     1: 'intenzivno. tržno.',
-    2: 'Pravilni sta B in D.',
+    2: 'Pravilni sta B in D. Ozelenjevanje je načrtno spreminjanje poljedelskih površin v travnike in pašnike (B), deagrarizacija pa opuščanje kmetijstva in zmanjševanje deleža kmečkega prebivalstva (D).',
     3: 'Pampe. njive.',
     4: '(kulturne, namakalne, kmetijske) terase. potreba po hrani.',
     5: 'najpomembnejši dosežek Z uvajanjem novih visokorodnih vrst žita (pšenice, riža, koruze) / dviganjem odpornosti nekaterih kulturnih rastlin (zoper škodljivce, veter, sušo) / uvajanjem gensko spremenjenih rastlin / križanjem izbranih vrst riža / uporabo namakalnih sistemov / umetnih gnojil / fitofarmacevtskih sredstev so dosegli višji hektarski donos / večji pridelek / več letin. negativna posledica Zaradi pomanjkanja sredstev za nakup mehanizacije / strojev / tehnologije / fitofarmacevtskih sredstev / umetnih gnojil / namakalnih naprav so mali kmetje opuščali kmetovanje / so se zadolževali / prodajali kmetije večjim kmetom.',
@@ -135,7 +135,7 @@ RAZ2 = {
     20: 'Za povečano število turistov izdelujejo promocijsko gradivo / zemljevide / odpirajo informacijske točke / organizirajo vodenja po mestu / uvajajo izlete / degustacije (domačih pridelkov, izdelkov).',
     21: 'Mura.',
     22: 'sedimentne (kamnine) / sedimenti / (mehanske) usedline. rečni / fluvialni / normalni (relief).',
-    23: 'Pravilni sta B in E.',
+    23: 'Pravilni sta B in E. V zahodnem predalpskem hribovju je kmetijstvo usmerjeno v živinorejo (B), hudourniški Poljanska in Selška Sora pa ogrožata kraje s poplavami (E). V Idriji so kopali živo srebro, ne svinca in cinka.',
     24: 'Primer odgovora za A: C; Upo: kotlinska lega / kotlina / obdan z gorovji opi.',
     25: 'Za po: Na mokrotnih površinah (mokrišča, močvirja, za sa barja, šotna barja, pohorska barja ipd.) se zadržuje padavinska voda zaradi neprepustne podlage. zadrževanje vode / reguliranje vodnega odtoka (zmanjšanje učinka suš, poplav).',
 }

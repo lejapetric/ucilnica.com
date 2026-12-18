@@ -114,7 +114,7 @@ POLA2 = [
     ]),
 ]
 RAZ2 = {
-    1: 'C',
+    1: 'C. Vetrnega (eolskega) površja v Sloveniji ni (C), ker nimamo puščavskih območij z izrazito vetrno erozijo.',
     2: 'Vrsta kamnin: sedimentne kamnine',
     3: 'NE, DA, NE Za tri pravilne odgovore 2 točki, za dva',
     4: 'Hribovje: Pohorje Vrsta kamnin: magmatske kamnine',

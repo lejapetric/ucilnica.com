@@ -61,7 +61,7 @@ RAZ1 = {
     4: 'A – ciklon',
     5: 'Pojasnitev za vzhodne obale: Pasati prinašajo vzhodnim obalam padavine in vlažen zrak, ker pihajo preko toplega morja in se navlažijo. Pojasnitev za zahodne obale: Pasati prinašajo zahodnim obalam suh zrak, ker med pihanjem preko kopnega in gorskih pregrad izgubijo vlago, se osušijo.',
     6: 'Letni čas: poletje',
-    7: 'A',
+    7: 'A. Slika 3 prikazuje razporeditev prebivalstva po svetu (A).',
     8: '8 preb./km2 (Zapisana mora biti tudi merska enota.)',
     9: 'Presuha prst: 4 Zamrznjena prst: 1 Preplitva prst: 3 Pretežno rodovitna prst: 2 Za štiri pravilne odgovore 2 točki, za tri ali dva',
     10: 'Ekvatorialno podnebje: Značilne so visoke temperature in velika vlažnost zraka (zelo je soparno) skozi vse leto, zato je to podnebje za človeški organizem zelo obremenilno in manj primerno. Območja z ekvatorialnim podnebjem so večinoma redko poseljena. Rjave gozdne prsti: vsebujejo veliko mineralnih',

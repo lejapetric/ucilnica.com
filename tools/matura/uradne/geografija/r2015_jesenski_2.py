@@ -53,7 +53,7 @@ RAZ1 = {
     3: 'Panonska kotlina: B. Dinarsko gorstvo: C.',
     4: 'arteška voda. suha / polsuha območja.',
     5: 'podtalnica. Ker je voda v sipkih kamninah, se premika počasi.',
-    6: 'Pravilni sta A in E.',
+    6: 'Pravilni sta A in E. Na podnebje severa Avstralije vplivajo monsuni (A), na polsuhih območjih zahoda pa je razvita ekstenzivna ovčereja (E). Notranjost je puščavska, sredozemsko podnebje pa je na jugozahodu in jugu celine.',
     7: 'Florida višje temperature (letne, poletne, zimske).',
     8: 'Primer odgovora za A: C; polarno podnebje.',
     9: 'območje A relief. območje B (hladen) morski tok.',

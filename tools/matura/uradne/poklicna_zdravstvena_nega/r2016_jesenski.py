@@ -14,7 +14,7 @@ VAR, ZA, POS, PP, INT, KIR, DUS, ZO, STA = ("zdn_varnost", "zdn_zivljenjske", "z
                                            "zdn_kirurska", "zdn_dusevno", "zdn_zena_otrok", "zdn_starostnik")
 
 POLA1 = [
-    M(ZA, "Kolikšna je normalna vrednost pulza pri zdravi odrasli osebi?", ["50–60/min.", "60–80/min.", "90–110/min.", "110–130/min."], "B", ""),
+    M(ZA, "Kolikšna je normalna vrednost pulza pri zdravi odrasli osebi?", ["50–60/min.", "60–80/min.", "90–110/min.", "110–130/min."], "B", "Normalni pulz pri zdravem odraslem je 60–80 udarcev na minuto."),
     M(ZA, "Pri kateri temperaturi telesnega jedra govorimo o hipertermiji?", ["36,6 °C.", "37,2 °C.", "37,6 °C.", "38,2 °C."], "D", "Do 37,5 °C je temperatura jedra še normalna, nato subfebrilna."),
     M(ZA, "Kaj je retenca urina?", ["Nočno močenje postelje.", "Izločanje večjih količin urina ponoči.", "Zastoj urina v sečnem mehurju.", "Ostanek urina po spontani mikciji."], "C",
       "A je enureza, B nikturija, D rezidualni urin."),
@@ -36,7 +36,7 @@ POLA1 = [
     M(ZO, "Kaj ocenjujemo z lestvico Apgar?", ["Barvo kože, nasičenost s kisikom, odziv, tonus.", "Barvo kože, dihanje, pulz, mišični tonus in odziv na dražljaje.",
                                              "Barvo kože, pulz, krvni tlak, odziv, tonus.", "Barvo kože, dihanje, temperaturo, odziv, tonus."], "B", "Za vsak znak dobi novorojenček 0–2 točki, skupaj največ 10."),
     M(ZO, "Kateri so znaki dehidracije pri dojenčku?", ["Vdrta mečava, pogosto izločanje velikih količin urina.", "Vdrta mečava, suha usta, povišan tlak, primeren turgor.",
-                                                      "Vdrta mečava, slab turgor kože, suha usta in manj urina.", "Vdrta mečava, zvišan tonus, počasno globoko dihanje."], "C", ""),
+                                                      "Vdrta mečava, slab turgor kože, suha usta in manj urina.", "Vdrta mečava, zvišan tonus, počasno globoko dihanje."], "C", "Pri dehidraciji dojenčka so mečava vdrta, koža ima slab turgor, usta so suha, urina je manj."),
     K(ZA, 1, "Povežite (1 evpneja, 2 apneja, 3 bradipneja, 4 tahipneja): prenehanje dihanja; 10 vdihov/min; 16 vdihov/min; 26 vdihov/min.", "2, 3, 1, 4", ""),
     K(ZA, 1, "Povežite (1 predstopnja hipertenzije, 2 hipertenzija, 3 hipotenzija, 4 normotenzija): 95/55; 120/80; 135/90; 145/90 mm Hg.", "3, 4, 1, 2", ""),
     K(ZA, 1, "Povežite (1 hemohezija, 2 normalno blato, 3 diareja, 4 obstipacija): sveža kri v blatu; večkrat na dan tekoče blato; oteženo odvajanje trdega blata; mehko, čvrsto, oblikovano blato.", "1, 3, 4, 2", ""),

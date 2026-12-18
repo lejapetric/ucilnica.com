@@ -60,7 +60,7 @@ RAZ1 = {
     20: 'Prvo vprašanje: V Zahodni Evropi so se mladi uprli proti togosti institucij, porabništvu, izčrpanim možnostim parlamentarne demokracije. V Vzhodni Evropi pa se uprejo sovjetizaciji in nečloveškim režimom. Drugo vprašanje: Hipiji (otroci cvetja) mladinska subkultura z lastnimi vrednotami, normami in vzorci vedenja: javno prelamljanje spolnih tabujev (osvobajanje ženske, svobodna ljubezen, sprejemanje homoseksualnosti), jemanje mamil, sprejemanje indijskih verstev, zavračanje majhne meščanske družine, nasprotovanje vietnamski vojni.',
     21: 'Prvo vprašanje: SALT 1 in SALT 2. Drugo vprašanje: Konferenco o evropski varnosti in sodelovanju v Evropi (KVSE, helsinška konferenca).',
     22: 'Prvo vprašanje: Voditelj ameriškega gibanja za rasno enakopravnost črncev se je imenoval Martin Luther King. Drugo vprašanje: Oblika rasnega razlikovanja v Južni Afriki se imenuje apartheid.',
-    23: 'Pravilni sta B in D.',
+    23: 'Pravilni sta B in D. Teroristi skupine Črni september so leta 1972 na olimpijadi v Münchnu ubili izraelske športnike (B); drži tudi trditev D. IRA se je borila za združitev Irske, ne za francosko manjšino, Jaser Arafat pa je vodil PLO, ne Rdečih brigad.',
     24: 'LONDONSKI MEMORANDUM – 2, USTANOVITEV NATA – 1, PRAŠKA POMLAD – 4, 2. BERLINSKA KRIZA – 3, BUSH – 6, SKLEPNA LISTINA HELSINŠKE KONFERENCE – 5.',
     25: '(Osama) Bin Laden.',
 }

@@ -136,7 +136,7 @@ RAZ2 = {
     18: 'Velenje Celje Industrija se je razvila zaradi + zgraditve železnice. Nastalo je po 2. svetovni + vojni. Ima večji delež + neslovenskega prebivalstva. V zadnjih desetletjih je v njem pomembna sejemska + dejavnost.',
     19: 'suburbanizacija. Prometna gneča v Ljubljani.',
     20: 'Za: Ohranjanje premogovništva v Velenju in s tem vzroka ohranjanje delovnih mest. de.',
-    21: 'Pravilni sta A in C.',
+    21: 'Pravilni sta A in C. Dinarskokraške pokrajine so del mladonagubanega Dinarskega gorstva (A), visoke planote pa imajo večjo temperaturno amplitudo kakor nizke (C). Apnenec in dolomit sta nastala v Tetidi, ne v Panonskem morju, med kmetijskimi površinami pa prevladujejo travniki in pašniki.',
     22: 'A: Babno polje. B: Planinsko polje.',
     23: 'Veliki naravni most / Mali naravni most / dva naravna mostova / naravni most.',
     24: 'Kadar je večji pritok vode na polje, kot je lah ponikne (se je izgubi v podzemlje), se vodna gladina dviga, polje ojezeri.',

@@ -111,7 +111,7 @@ POLA1 = [
     ]),
     N([POL], "Povežite javnofinančne prihodke z značilnostmi.", [
         P(None, povezi(["davek na dodano vrednost", "dohodnina", "davek na dobiček"], ["Davek ima tri stopnje, 22 %, 9,5 % in 5 %.", "Podjetja plačajo davek, če prihodki presegajo stroške poslovanja.", "Davek plačajo zaposleni in samozaposleni po progresivni davčni stopnji.", "Davek plačajo vsi prebivalci ob nakupu blaga in storitev."])),
-        P(2, "Vpišite črke.", "A, C, B, A", ""),
+        P(2, "Vpišite črke.", "A, C, B, A", "Tri davčne stopnje ima DDV (A); davek na dobiček plačajo podjetja od razlike med prihodki in stroški (C); dohodnino po progresivni lestvici plačajo zaposleni in samozaposleni (B); DDV plačamo vsi ob nakupu blaga in storitev (A)."),
     ]),
     N([DEN], "Centralna banka povečuje količino denarja v obtoku s krediti. Razvrstite trditve o posledicah izdajanja primarnega denarja od 1 do 4. Izdaja primarnega denarja je označena z 1.", [
         P(2, "___ Z dodatnim izposojenim denarjem gospodinjstev in podjetij se bodo povečale potrošnja in investicije. 1 Izdaja primarnega denarja. ___ Agregatno povpraševanje se bo povečalo. ___ Poslovne banke posojajo več denarja gospodinjstvom in podjetjem.",

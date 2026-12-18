@@ -77,7 +77,7 @@ POLA1 = [
     ]),
     N([DEN], "Povežite oblike denarja s primeri.", [
         P(None, povezi(["kovanci", "bankovci", "knjižni denar"], ["Brezgotovinsko plačilo položnice na bankomatu.", "Andrej je časopis plačal z drobižem.", "ECB je konec leta 2021 prenehala izdajati petstotake.", "Uličnemu igralcu podarimo 1,00 EUR."])),
-        P(2, "Vpišite črke.", "C, A, B, A", ""),
+        P(2, "Vpišite črke.", "C, A, B, A", "Brezgotovinsko plačilo je knjižni (žiralni) denar (C); drobiž in 1 EUR sta kovanca (A); petstotak je bankovec (B)."),
     ]),
     N([PS], "Trditve se nanašajo na trge proizvodnih dejavnikov in dohodke. Vpišite DA ali NE.", [
         P(None, da_ne(["Neto plača je razlika med bruto plačo, prispevki za socialno varnost in dohodnino; delavec jo prejme na račun.", "Obresti so strošek izposoje kapitala in so izražene v odstotkih.", "Renta je cena za uporabo kapitala, s čimer se racionalizira uporaba kapitala.", "Podjetnik bo izposojene prihranke vložil v proizvodnjo ali drugo dejavnost, ki mu prinaša dobiček."])),
@@ -105,14 +105,14 @@ POLA1 = [
     ]),
     N([BDP], "Povežite dejavnike potencialnega BDP s primeri.", [
         P(None, povezi(["prebivalstvo", "naravno bogastvo", "proizvedeno bogastvo", "tehnološki napredek"], ["V gozdovih je bilo leta 2021 posekanega okoli 4 % manj lesa kot leto prej.", "Slovenija je šesto leto zapored povečala proračunsko financiranje raziskovalno-razvojne dejavnosti.", "Leta 2020 se je v Slovenijo priselilo 36.110 prebivalcev; podatki o njihovi starosti in izobrazbi.", "Investicije v osnovna sredstva so leta 2020 znašale 5,6 milijarde EUR."])),
-        P(2, "Vpišite črke.", "B, D, A, C", ""),
+        P(2, "Vpišite črke.", "B, D, A, C", "Gozd je naravno bogastvo (B); financiranje raziskav in razvoja je tehnološki napredek (D); priseljenci povečajo prebivalstvo in delovno silo (A); investicije v osnovna sredstva povečajo proizvedeno bogastvo (C)."),
     ]),
     N([POL], "Javnofinančni prihodki Slovenije oktobra 2022: tekoči prihodki 1.800.327.339 (davčni 1.720.159.398, nedavčni 80.167.941), kapitalski 26.676.927, donacije 167.861, transferni 814.181, sredstva iz EU 75.058.179, skupaj 1.903.044.488.", [
         P(2, "Davčni in ___ prihodki so tekoči prihodki; oktobra 2022 so obsegali ___ EUR, kar je ___ % vseh prihodkov.", "nedavčni; 1.800.327.339; 94,60 %", "1.800.327.339 / 1.903.044.488 · 100."),
     ]),
     N([POL], "Povežite funkcije fiskalne politike s trditvami.", [
         P(None, povezi(["alokacijska funkcija", "prerazdelitvena funkcija", "stabilizacijska in razvojna funkcija"], ["Vlada bo s 485 milijoni EUR krepila konkurenčnost in podpirala tehnološkorazvojna podjetja.", "Izredna denarna socialna pomoč države v finančni stiski.", "Delež javnih izdatkov za formalno izobraževanje je 5,4 % BDP."])),
-        P(2, "Vpišite črke.", "C, B, A", ""),
+        P(2, "Vpišite črke.", "C, B, A", "Krepitev konkurenčnosti in podpora razvojnim podjetjem je stabilizacijska in razvojna funkcija (C); socialna pomoč prerazdeljuje dohodek (B); izdatki za izobraževanje so alokacija sredstev za javne dobrine (A)."),
     ]),
     N([DEN, POL], "ECB je 15. 12. 2022 zvišala obrestno mero za 0,5 odstotne točke.", [
         P(1, "Zvišanje obrestne mere je ukrep" + izb(["ekspanzivne fiskalne politike.", "ekspanzivne denarne politike.", "restriktivne fiskalne politike.", "restriktivne denarne politike."]), "D", ""),

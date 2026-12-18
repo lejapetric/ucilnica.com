@@ -17,7 +17,7 @@ DEL1 = [
       "A je somnolenca, C koma, D delirij."),
     M(KIR, "Kako oskrbimo kolostomo, kadar je blato formirano?", ["Vrečko na izpust praznimo pri treh četrtinah.", "Vrečko praznimo pri dveh tretjinah.", "Zaprto vrečko menjamo, ko je polna do ene tretjine.", "Vrečko menjamo, ko je polna."], "C",
       "Pri formiranem blatu uporabljamo zaprte vrečke, ki jih zamenjamo, preden postanejo pretežke in odstopijo."),
-    M(VAR, "Katero izolacijo izvajamo pri MRSA na koži?", ["Zaščitno.", "Kontaktno.", "Kapljično.", "Aerogeno."], "B", ""),
+    M(VAR, "Katero izolacijo izvajamo pri MRSA na koži?", ["Zaščitno.", "Kontaktno.", "Kapljično.", "Aerogeno."], "B", "Pri MRSA na koži izvajamo kontaktno izolacijo, ker se bakterija prenaša z dotikom."),
     M(POS, "S katero preiskavo ugotavljamo krvno sliko in število trombocitov?", ["Koprokultura.", "Hemokultura.", "Hematest.", "Hemogram."], "D", "Hematest je test na prikrito kri v blatu."),
     M(INT, "Katera hrana je primerna pri akutni levkemiji?", ["Puranji zrezek v naravni omaki, kuhan ohrovt, puding.", "Svinjska pečenka, pražen krompir, paradižnikova solata.", "Kislo zelje s klobaso, presna tortica.", "Rižota z morskimi sadeži, zelena solata, sveže sadje."], "A",
       "Ker je pacient dovzeten za okužbe, se izogiba surovi hrani; hrana naj bo lahka in toplotno obdelana."),

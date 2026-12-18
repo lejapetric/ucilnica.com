@@ -116,7 +116,7 @@ RAZ2 = {
     15: '15.1: Bavarci. 15.2: Karantanci so izgubili del samostojnosti (politično).',
     16: '16.1: irska (metoda pokristjanjevanja). 16.2: verske navade (poganske navade). 16.3: razvoj fevdalne družbe, ki jo je podpiralo krščanstvo.',
     17: '17.1: Brižinski spomeniki. 17.2: verski namen.',
-    18: 'Pravilni sta A in C.',
+    18: 'Pravilni sta A in C. Prva velika zemljiška gospostva so prejele cerkvene ustanove, zlasti škofije (Salzburg, Freising, Brixen, Oglej) (A). Visoki fevdalci so posestva upravljali z ministeriali, nesvobodnimi vitezi, ki so opravljali upravne in vojaške naloge (C). Gospodarski razvoj se z gospostvi ni upočasnil, temveč pospešil (kolonizacija), posvetni gospodje pa so bili večinoma bavarskega in frankovskega izvora.',
     19: '19.1: Otokar II. je izkoristil čas brezvladja/ interregnuma v Rimsko-nemškem cesarstvu. 19.2: Rudolf I. Habsburški je zaustavil prodiranje Otokarja II. v slovenske dežele.',
     20: '20.1: Povečal se je ugled Celjskih. 20.2: dedni naslov jih je dvignil po fevdalni hierarhični lestvici.',
     21: 'Primer odgovora za A: so osebno svobodni; V statutih so bile zapisane globe, urejali so trgovino in tržne pravice ter celotno življenje meščanov …; obrt; Meščani so se v času turških vpadov zatekli za obzidja mest; V primorskih mestih prevladuje italijanščina, medtem ko v štajerskih mestih prevladuje nemščina.',

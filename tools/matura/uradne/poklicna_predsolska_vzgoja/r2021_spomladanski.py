@@ -12,17 +12,17 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 DEL1 = [
-    M(PED, "Za kateri model moralne vzgoje je značilno, da otrok le poslušno sledi vzgojiteljevim napotkom?", ["Kulturno-transmisijski model.", "Permisivni model.", "Permanentni model.", "Procesno-razvojni model."], "A", ""),
+    M(PED, "Za kateri model moralne vzgoje je značilno, da otrok le poslušno sledi vzgojiteljevim napotkom?", ["Kulturno-transmisijski model.", "Permisivni model.", "Permanentni model.", "Procesno-razvojni model."], "A", "Kulturno-transmisijski model zahteva, da otrok le posluša in sledi pravilom odraslega."),
     M(PED, "Jaka je uspešno končal tečaj drsanja. Katero vrsto izobraževanja je zaključil?", ["Formalno izobraževanje.", "Informalno izobraževanje.", "Formativno izobraževanje.", "Neformalno izobraževanje."], "D",
       "Tečaj je organiziran in nameren, a ne daje javno veljavne listine."),
-    M(ZDR, "Razkužilo v igralnici uporabimo, kadar", ["čistimo mize pred obrokom.", "čistimo garderobo.", "čistimo previjalno mizo po previjanju.", "čistimo umazana tla v igralnici."], "C", ""),
+    M(ZDR, "Razkužilo v igralnici uporabimo, kadar", ["čistimo mize pred obrokom.", "čistimo garderobo.", "čistimo previjalno mizo po previjanju.", "čistimo umazana tla v igralnici."], "C", "Previjalno mizo po vsakem previjanju razkužimo, ker se lahko prek izločkov širijo okužbe; mize in tla zadošča očistiti."),
     M(KUR, "V heterogenem oddelku, v katerem so otroci od tretjega do petega leta, sta strokovni delavki dnevno skupaj najmanj", ["4 ure.", "5 ur.", "6 ur.", "7 ur."], "A", "V oddelku drugega starostnega obdobja je sočasnost najmanj 4 ure."),
-    M(RAZ, "Izberite pravilni ciklus vedenja novorojenčka.", ["Spanje – zbujanje – vznemirjenost in jok", "Spanje – hranjenje – zbujanje", "Dremavost – budnost – hranjenje", "Spanje – hranjenje – spanje"], "A", ""),
-    M(PED, "Za katero učno obliko je značilno, da otroke razdelimo na manjše delovne skupine?", ["Frontalna učna oblika.", "Skupna učna oblika.", "Skupinska učna oblika.", "Formalna učna oblika."], "C", ""),
-    M(RAZ, "Na kateri stopnji osebnostnega razvoja po Freudu se pojavi Ojdipov kompleks?", ["Na oralni.", "Na analni.", "Na falični.", "Na genitalni."], "C", ""),
+    M(RAZ, "Izberite pravilni ciklus vedenja novorojenčka.", ["Spanje – zbujanje – vznemirjenost in jok", "Spanje – hranjenje – zbujanje", "Dremavost – budnost – hranjenje", "Spanje – hranjenje – spanje"], "A", "Po navodilih RIC je ciklus vedenja novorojenčka spanje – zbujanje – vznemirjenost in jok."),
+    M(PED, "Za katero učno obliko je značilno, da otroke razdelimo na manjše delovne skupine?", ["Frontalna učna oblika.", "Skupna učna oblika.", "Skupinska učna oblika.", "Formalna učna oblika."], "C", "Pri skupinski učni obliki otroke razdelimo v manjše delovne skupine."),
+    M(RAZ, "Na kateri stopnji osebnostnega razvoja po Freudu se pojavi Ojdipov kompleks?", ["Na oralni.", "Na analni.", "Na falični.", "Na genitalni."], "C", "Ojdipov kompleks se po Freudu pojavi na falični stopnji (približno 3.–6. leto)."),
     M(PED, "Katera didaktična metoda učenja prevladuje v vrtcu?", ["Metoda eksperimenta.", "Metoda pogovora.", "Igra.", "Delo z lutko."], "B",
       "Po ključu RIC metoda pogovora; igra je v drugih nalogah opredeljena kot prevladujoča dejavnost oz. način dela."),
-    M(KUR, "Krajši program vodi", ["vzgojiteljica ali pedagoška vodja.", "vzgojiteljica ali svetovalna delavka.", "vzgojiteljica ali pomočnica vzgojiteljice.", "vzgojiteljica ali pomočnica ravnateljice."], "C", ""),
+    M(KUR, "Krajši program vodi", ["vzgojiteljica ali pedagoška vodja.", "vzgojiteljica ali svetovalna delavka.", "vzgojiteljica ali pomočnica vzgojiteljice.", "vzgojiteljica ali pomočnica ravnateljice."], "C", "Krajši program lahko vodi vzgojiteljica ali pomočnica vzgojiteljice."),
     K(ZDR, 7, "DA ali NE? (1) Vzgojiteljica je dolžna poskrbeti za čistočo zob otrok v vrtcu. (2) Proces socializacije posameznika učloveči. (3) Intenzivna rast živčnega sistema poteka do 5. oziroma 6. leta. "
       "(4) Roditeljski sestanek oddelka vodi vzgojiteljica. (5) Restitucija kot vzgojna metoda je poravnava oziroma nadomestitev škode. (6) Otroci znajo že v prvem letu starosti oceniti količino, kadar gre za manjša števila. "
       "(7) Kurikulum za vrtce je formalnopravna podlaga za delo v vseh javnih vrtcih v Republiki Sloveniji.",

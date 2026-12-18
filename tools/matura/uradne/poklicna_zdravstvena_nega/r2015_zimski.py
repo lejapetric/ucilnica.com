@@ -29,7 +29,7 @@ POLA1 = [
     M(KIR, "Katere intervencije preprečujejo trombozo in trombembolijo?", ["Čim daljše ležanje, previdnost pri gibanju, kalorična hrana.", "Zgodnje vstajanje, razgibavanje v postelji in kompresija ven pri vstajanju.",
                                                                      "Ležanje z dvignjenimi povitimi nogami, razgibavanje.", "Zgodnje vstajanje, povijanje ni potrebno."], "B",
       "Gibanje mišic goleni poganja vensko kri; kompresija preprečuje zastoj krvi v venah."),
-    M(VAR, "Transmisivno se prenaša okužba", ["prek kože, sluznice ali ran.", "z okuženo hrano, predmeti ali umazanimi rokami.", "s kašljem, kihanjem ali prašnimi delci.", "z ugrizi ali piki žuželk."], "D", ""),
+    M(VAR, "Transmisivno se prenaša okužba", ["prek kože, sluznice ali ran.", "z okuženo hrano, predmeti ali umazanimi rokami.", "s kašljem, kihanjem ali prašnimi delci.", "z ugrizi ali piki žuželk."], "D", "Transmisivni prenos poteka z vektorji: ugrizi ali piki žuželk in klopov."),
     M(ZO, "Katere so značilnosti nedonošenčka, rojenega v 26. tednu?", ["Oslabljen sesalni refleks, nima težav z dihanjem.", "Nima težav s termoregulacijo, pojavijo se apneje.",
                                                                        "Ima težave s termoregulacijo in malo podkožnega maščevja.", "Moda so spuščena, iskalni refleks je razvit."], "C",
       "Brez maščevja hitro izgublja toploto, zato je v inkubatorju. Ima tudi težave z dihanjem."),

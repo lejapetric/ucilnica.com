@@ -178,7 +178,7 @@ POLA2 = [
       "ustrezno trditvijo.\n\nA … ker v teh mestih živijo Slovenci.\nB … ker so bili Slovenci s temi mesti zgodovinsko, "
       "kulturno in prostorsko povezani.\nC … ker se v takem zapisu pojavljajo v slovenski književnosti.\nČ Imena bi morali "
       "pisati v izvirnih jezikih (Trieste, Rijeka, Wien), saj mesta ne ležijo v Sloveniji.",
-      [P(2, "", [("!B", "")])]),
+      [P(2, "", [("!B", "Imena tujih krajev, s katerimi so Slovenci zgodovinsko, kulturno in prostorsko tesno povezani, pišemo v podomačeni obliki (Trst, Reka, Dunaj, Celovec).")])]),
     N(["besedotvorje", "zacetnica", "pridevnik"],
       "Iz lastnega imena //Trst// tvorite poimenovanje za prebivalca, iz lastnega imena //Srečko// pa svojilni pridevnik. "
       "Tvorjeni besedi uporabite v povedi, pri čemer naj se poved ne začne z besedama, ki ste ju tvorili.",

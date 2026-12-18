@@ -40,7 +40,7 @@ POLA1 = [
     ]),
 ]
 RAZ1 = {
-    1: 'Pravilni sta A in D.',
+    1: 'Pravilni sta A in D. Francozi so naseljevali območje ob reki Svetega Lovrenca (Quebec) (A), gospodarsko pa so se najhitreje razvijale britanske kolonije na vzhodni obali (D). Poseljevanje je potekalo od vzhoda proti zahodu, Šošoni pa so živeli daleč v notranjosti.',
     2: 'privilegiranost zgornjih dveh stanov/plemstva in duhovščine.',
     3: 'enakost ljudi po rojstvu. Ideje razsvetljencev vplivajo na nekatere absolutiste tako, da modernizirajo svoje države z izvajanjem reform .',
     4: 'Primer odgovora za A: kolonije gospodarsko postajajo konkurenca matični državi; bostonska čajanka; republika; ženske; ZDA postanejo zgled moderno urejene države (republika).',

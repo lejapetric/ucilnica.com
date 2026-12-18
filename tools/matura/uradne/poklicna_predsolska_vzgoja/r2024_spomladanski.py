@@ -12,16 +12,16 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 DEL1 = [
-    M(RAZ, "Kako imenujemo skupek vedenj in veščin, ki otroku pomagajo, da se vključi v socialno okolje?", ["Socialna igra.", "Socialna zmožnost ali kompetenca.", "Pozitivna komunikacija.", "Jezikovna zmožnost ali kompetenca."], "B", ""),
-    M(PED, "Za katero didaktično načelo je značilna prilagoditev poučevanja razvojni stopnji otroka?", ["Načelo postopnosti.", "Načelo sistematičnosti.", "Načelo pozitivne usmerjenosti.", "Načelo nazornosti."], "A", ""),
+    M(RAZ, "Kako imenujemo skupek vedenj in veščin, ki otroku pomagajo, da se vključi v socialno okolje?", ["Socialna igra.", "Socialna zmožnost ali kompetenca.", "Pozitivna komunikacija.", "Jezikovna zmožnost ali kompetenca."], "B", "Socialna kompetenca je skupek vedenj in veščin, s katerimi se otrok vključi v socialno okolje."),
+    M(PED, "Za katero didaktično načelo je značilna prilagoditev poučevanja razvojni stopnji otroka?", ["Načelo postopnosti.", "Načelo sistematičnosti.", "Načelo pozitivne usmerjenosti.", "Načelo nazornosti."], "A", "Načelo postopnosti zahteva, da poučevanje prilagodimo razvojni stopnji otroka in gremo od lažjega k težjemu."),
     M(KUR, "V heterogeni oddelek prvega starostnega obdobja je lahko vključenih največ", ["10 otrok.", "11 otrok.", "12 otrok.", "14 otrok."], "C", "Po ključu RIC 12 otrok (normativ za oddelek prvega starostnega obdobja)."),
     M(RAZ, "Cefalokavdalna smer razvoja pomeni", ["da telesni in gibalni razvoj poteka v smeri od glave proti spodnjim okončinam.", "da telesni in gibalni razvoj poteka od hrbtenice na obe strani.",
                                                 "zaostanek na področju razvoja centralnega živčevja.", "prehiter razvoj na področju razvoja centralnega živčevja."], "A",
       "Otrok najprej obvlada glavo, nato trup in nazadnje noge. B opisuje proksimodistalno smer."),
     M(RAZ, "Separacijska anksioznost oz. strah pred ločitvijo je", ["značilna za nespecifično stopnjo navezanosti.", "značilna za starost od dve do tri leta.", "značilna za stopnjo jasne navezanosti.", "značilna za stopnjo pred navezanostjo."], "C",
       "Strah pred ločitvijo se pojavi, ko je otrok jasno navezan na določeno osebo (okoli 8. meseca)."),
-    M(PED, "Kaj je značilno za primarno socializacijo?", ["Kriza identitete.", "Močan socialni nadzor.", "Vstop v šolo.", "Resocializacija."], "B", ""),
-    M(KUR, "Ustanoviteljica javnega vrtca je", ["fizična oseba.", "pravna oseba.", "občina.", "država."], "C", ""),
+    M(PED, "Kaj je značilno za primarno socializacijo?", ["Kriza identitete.", "Močan socialni nadzor.", "Vstop v šolo.", "Resocializacija."], "B", "Za primarno socializacijo v družini je značilen močan socialni nadzor."),
+    M(KUR, "Ustanoviteljica javnega vrtca je", ["fizična oseba.", "pravna oseba.", "občina.", "država."], "C", "Ustanoviteljica javnega vrtca je občina."),
     M(KUR, "Kateri način vzgojno-izobraževanega dela poteka po fazah?", ["Delo z lutko.", "Metoda pripovedovanja.", "Metoda opazovanja.", "Projektno delo."], "D",
       "Faze projekta: pobuda, načrtovanje, izvedba, evalvacija."),
     M(ZDR, "Vzgojiteljica ob pojavu bolezni pri otroku zbija povišano temperaturo (39 °C) z/s", ["zdravili za zbijanje povišane temperature.", "antibiotiki.", "obkladki in tuširanjem.", "čebulno oblogo na nogah."], "C",

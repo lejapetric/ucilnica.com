@@ -49,7 +49,7 @@ POLA1 = [
 RAZ1 = {
     1: 'dušik / N2.',
     2: 'odklonska ali Coriolisova sila. vpliv na (spreminjanje) smeri vetrov.',
-    3: 'Pravilni sta B in D.',
+    3: 'Pravilni sta B in D. Vetrovi nastajajo zaradi temperaturnih (in posledično tlačnih) razlik (B), ozračje pa se večinoma segreva posredno, z dolgovalovnim sevanjem Zemljinega površja (D). Proti notranjosti celin se temperaturne amplitude povečujejo.',
     4: 'B. Prisojna pobočja so podnevi bolj ogreta, zato se zrak dviga hitreje.',
     5: 'Z: V tropskem pasu pihajo vetrovi iz vzhodne z smeri (pasati), zato prinašajo nad vzhodne obale vlažen zrak iznad oceanov.',
     6: 'A Mezopotamija. B Kalaharska (kotlina).',
@@ -136,7 +136,7 @@ RAZ2 = {
     21: 'MURSKA SOBOTA PTUJ B, C, E A D.',
     22: 'A: Škofja Loka. B: Kanin.',
     23: 'apnenec / dolomit. paleozoik.',
-    24: 'Pravilni sta A in B.',
+    24: 'Pravilni sta A in B. Idrijsko-Cerkljansko hribovje prejme okoli 2000 mm padavin (A), Idrija pa je kraj neagrarnega (rudarskega) nastanka (B). Južna železnica je potekala drugje, hribovje pa ima slabe prometne povezave.',
     25: 'Ker so bili izpusti dimnih plinov na višini 360 je bila onesnaženost v dolini manjša / bolj razpršena.',
     26: 'Za: Zaradi uravnanega / še vedno ugrezajočega se za površja / ilovice in gline je površje redno poplavljeno.',
 }

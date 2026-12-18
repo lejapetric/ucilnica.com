@@ -26,7 +26,7 @@ DEL1 = [
     M(INT, "Kateri so vzroki hipoglikemije?", ["Izpuščeni obroki in prevelik odmerek inzulina.", "Veliko enostavnih ogljikovih hidratov in maščob.", "Premajhen odmerek inzulina.", "Telesna nedejavnost in obilni obroki."], "A",
       "B, C in D vodijo v hiperglikemijo."),
     M(INT, "Kateri so znaki akutnega miokardnega infarkta?", ["Bolečina za prsnico, ki v mirovanju popusti.", "Stiskajoča bolečina za prsnico, ki v mirovanju ne popusti, dispneja, tesnoba.",
-                                                            "Kljuvajoča bolečina v desno ramo.", "Levostranska hemipareza, motnje požiranja."], "B", ""),
+                                                            "Kljuvajoča bolečina v desno ramo.", "Levostranska hemipareza, motnje požiranja."], "B", "Pri akutnem miokardnem infarktu je bolečina za prsnico stiskajoča in v mirovanju ne popusti, pridružita se dispneja in tesnoba."),
     M(ZO, "Kateri hormon omogoči nastajanje mleka?", ["Oksitocin.", "Luteinizirajoči hormon.", "Prolaktin.", "Folikel stimulirajoči hormon."], "C", "Oksitocin pa sproži iztekanje mleka (refleks izločanja)."),
     M(ZO, "Kako je videti mekonij?", ["Rjav, kašast, fekulentnega vonja.", "Zlatorumen, kašast, kislega vonja.", "Zlatorumen, cilindričen.", "Črnozelen, lepljiv, brez vonja."], "D", "B je blato dojenega otroka."),
     M(ZO, "Katera živila so primerna za triletnika s sideropenično anemijo?", ["Goveje meso, špinača, borovnice.", "Poliran riž, korenček, hruška.", "Krompir, jabolko, rdeča pesa.", "Mleko, pšenični zdrob, kakav."], "A",

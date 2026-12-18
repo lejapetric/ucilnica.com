@@ -22,7 +22,7 @@ DEL1 = [
     M(INT, "Kako imenujemo delno ohromitev leve polovice telesa?", ["Levostranska hemipareza.", "Levostranska hemiplegija.", "Levostranska parapareza.", "Levostranska paraplegija."], "A",
       "Hemi- pomeni polovica telesa, para- obe nogi; pareza je delna, plegija popolna ohromitev."),
     M(ZA, "Po čem prepoznamo narkolepsijo?", ["Med spanjem za kratek čas preneha dihati.", "Med spanjem čuti mravljinčenje v nogah.", "Čez dan je prekomerno zaspan in za kratek čas zaspi ob neobičajnem času.",
-                                              "Čez dan je prekomerno aktiven, zvečer težko zaspi."], "C", ""),
+                                              "Čez dan je prekomerno aktiven, zvečer težko zaspi."], "C", "Narkolepsija je motnja spanja s prekomerno dnevno zaspanostjo in nenadnimi kratkimi epizodami spanja."),
     M(POS, "Katera farmacevtska oblika je predpisana z okrajšavo supp.?", ["Svečka.", "Kapljice.", "Emulzija.", "Suspenzija."], "A", "Suppositorium je svečka."),
     M(PP, "Kateri znaki se pojavijo pri obtolčenini možganov?", [
         "Zavest ni motena, motnje vida in sluha, iz nosu in ušesa izteka kri, očalni hematom.", "Nezavest ves čas, razširjena zenica na strani poškodbe, hemipareza na nasprotni strani.",

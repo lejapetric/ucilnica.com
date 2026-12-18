@@ -13,19 +13,19 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 POLA1 = [
-    M(PED, "Kaj so otrokove pravice?", ["Pravice otrok in mladostnikov do 12. leta.", "Pravice otrok in mladostnikov do 15. leta.", "Pravice otrok in mladostnikov do 18. leta.", "Pravice otrok in mladostnikov do 21. leta."], "C", ""),
+    M(PED, "Kaj so otrokove pravice?", ["Pravice otrok in mladostnikov do 12. leta.", "Pravice otrok in mladostnikov do 15. leta.", "Pravice otrok in mladostnikov do 18. leta.", "Pravice otrok in mladostnikov do 21. leta."], "C", "Konvencija o otrokovih pravicah velja za vse osebe do 18. leta."),
     M(PED, "Kateri alternativni vzgojni koncept poudarja pomen antropozofije?", ["Pedagogika Reggio Emilia.", "Pedagogika Marie Montessori.", "Program Soros – Korak za korakom.", "Waldorfska pedagogika."], "D",
       "Antropozofija je filozofija Rudolfa Steinerja, utemeljitelja waldorfske pedagogike."),
     M(RAZ, "Katera od navedenih zakonitosti razvoja je zapisana napačno?", ["Vsaka normalno razvijajoča se oseba preide skozi vse razvojne stopnje.", "Na razvoj vplivajo samo zunanji dejavniki.", "Tempo razvoja se pri posamezniku težko spreminja.", "Razvoj poteka v določenih smereh."], "B",
       "Na razvoj vplivajo dednost, okolje in lastna aktivnost."),
     M(KUR, "Največ koliko otrok je po veljavnem zakonu lahko v oddelku 1. starostnega obdobja?", ["16 otrok.", "14 otrok.", "12 otrok.", "10 otrok."], "B",
       "Homogeni oddelek 1. obdobja: 12 otrok, s fleksibilnim normativom do 14. RIC je štel 14."),
-    M(PED, "Družino, v kateri živijo oče, mama, otroci in stari starši, imenujemo", ["enostarševska družina.", "razširjena družina.", "tradicionalna družina.", "reorganizirana družina."], "B", ""),
+    M(PED, "Družino, v kateri živijo oče, mama, otroci in stari starši, imenujemo", ["enostarševska družina.", "razširjena družina.", "tradicionalna družina.", "reorganizirana družina."], "B", "Razširjena družina poleg staršev in otrok vključuje še druge sorodnike, npr. stare starše."),
     M(PED, "Za katero obliko sodelovanja vrtca (vzgojiteljice) s starši gre pri pogovorni uri?", ["Informalno.", "Neformalno.", "Formalno.", "Formativno."], "C",
       "Formalne oblike so vnaprej dogovorjene: pogovorne ure, roditeljski sestanki, pisna obvestila."),
     M(RAZ, "Regresivne spremembe v razvoju pomenijo", ["povečanje ali upadanje količine nekega vedenja.", "spremembo vrste, načina, strukture in organizacije vedenja.", "premik od enostavnejšega h kompleksnejšemu vedenju.", "premik od kompleksnejšega k enostavnejšemu vedenju."], "D",
       "A so kvantitativne, B kvalitativne, C progresivne spremembe."),
-    M(ZDR, "Ustrezna vlažnost v igralnici je", ["med 50 in 70 %.", "100 %.", "med 40 in 60 %.", "med 30 in 50 %."], "C", ""),
+    M(ZDR, "Ustrezna vlažnost v igralnici je", ["med 50 in 70 %.", "100 %.", "med 40 in 60 %.", "med 30 in 50 %."], "C", "Primerna relativna vlažnost zraka v igralnici je med 40 in 60 %."),
     M(PED, "Vzgojo, ki poteka v vrtcu in šoli, imenujemo", ["namerna.", "funkcionalna.", "nenamerna.", "osnovna."], "A",
       "Namerna (intencionalna) vzgoja je načrtovana; funkcionalna poteka spontano."),
     K(PED, 7, "DA ali NE? (1) Pomočnica vzgojiteljice vodi roditeljski sestanek. (2) Ob pojavu prebavne epidemije v vrtcu dnevno razkužujemo mize, kljuke in igrače, ki so v dnevni uporabi. "

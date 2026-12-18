@@ -105,7 +105,7 @@ RAZ2 = {
     8: 'Pravilne so B, E in F.',
     9: 'Prvo vprašanje: Rimljani so poskušali vdore preprečiti z gradnjo obrambnega zidu (Claustra Alpium Juliarum) med Alpami in Reškim zalivom. Zadošča že navedba gradnje obrambnega zidu oziroma opis tega obrambnega sistema: zgraditev dolinskih zapor, stolpov, trdnjav . Drugo vprašanje: Prebivalci so se pred barbari zatekli v obmorska mesta ali na više ležeča območja (kjer so postavljali zatočišča, gradce). Tretje vprašanje: Večina mest je bilo porušenih.',
     10: 'Vzroki za preseljevanje so prenaseljenost, preprost način obdelovanja zemlje, ekstenzivno poljedelstvo, prepričanje o bogastvu rimske države, pritiski drugih ljudstev … Za vsako smiselno navedbo 1 točka.',
-    11: 'Pravilni sta B in D.',
+    11: 'Pravilni sta B in D. Slovani so od staroselcev prevzeli antična krajevna, pokrajinska in rečna imena (B) ter rabo pluga (D). Hubni sistem in triletno kolobarjenje sta se razvila pozneje, v okviru fevdalnih zemljiških gospostev.',
     12: 'Prvo vprašanje: Najbolj se je spremenila etnična meja na severu. Drugo vprašanje: Prodor na zahod je ustavil langobardski limes.',
     13: 'Prvo vprašanje: Slovani so bili v vojaški zvezi z Avari (Obri). Drugo vprašanje: Nadoblasti Obrov so se znebili z medsebojno povezavo v (Samovo) plemensko zvezo (Samova) plemenska zveza je uspešno premagala obrsko nevarnost na vzhodu. Skupaj so se vojaško povezali in uspešno premagali Obre … Upoštevamo vsak strokovno sprejemljiv odgovor. Tretje vprašanje: Samo je postal (bil določen, izvoljen) njihov kralj (voditelj).',
     14: 'Prvo vprašanje: Ime te politične tvorbe je Karantanija. Drugo vprašanje: Svoje središče je imela na Gosposvetskem polju (Krnski grad).',

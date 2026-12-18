@@ -23,7 +23,7 @@ DEL1 = [
     M(ZA, "Kateri so stabilni deli telesa, ki se jih dotikamo pri premeščanju pacienta?", ["Vrat, ramena, roke, kolki in noge.", "Glava, vrat, prsni koš, pas in noge.",
                                                                                            "Vrat, prsni koš, pas, medenica in noge.", "Glava, prsni koš, medenica, roke in noge."], "D",
       "V kinestetiki primemo za mase (glava, prsni koš, medenica, roke, noge), ne za vmesne dele (vrat, ramena, pas, kolki)."),
-    M(ZA, "Kaj je narkolepsija?", ["Med spanjem za kratek čas preneha dihati.", "Težko zaspi in se ponoči prebuja.", "Čez dan za kratek čas zaspi ob neobičajnem času, na primer med jedjo.", "Ponoči ima mravljinčenje v nogah."], "C", ""),
+    M(ZA, "Kaj je narkolepsija?", ["Med spanjem za kratek čas preneha dihati.", "Težko zaspi in se ponoči prebuja.", "Čez dan za kratek čas zaspi ob neobičajnem času, na primer med jedjo.", "Ponoči ima mravljinčenje v nogah."], "C", "Pri narkolepsiji človek čez dan nenadoma za kratek čas zaspi, tudi med jedjo ali pogovorom. Prekinitve dihanja med spanjem so apneja, mravljinčenje v nogah pa sindrom nemirnih nog."),
     M(POS, "Pacient ima ascites. S katero punkcijo odstranimo tekočino?", ["S punkcijo vene.", "S torakalno.", "Z lumbalno.", "Z abdominalno."], "D", "Ascites je tekočina v trebušni votlini."),
     M(PP, "Gospodinjo je stresel tok zaradi poškodovanega kabla na aparatu. Kako ukrepamo?", [
         "Izklopimo varovalko, ocenimo stanje, pokličemo 112, izvajamo prvo pomoč.", "Primemo za kabel in ga izvlečemo, ocenimo stanje, pokličemo 112.",
@@ -32,9 +32,9 @@ DEL1 = [
     M(INT, "Kateri obrok je primeren za pacienta s stomatitisom?", ["Svaljki s pikantno omako z gorgonzolo, solata iz pese.", "Korenčkova juha, dušen piščančji zrezek v naravni omaki in pire krompir.",
                                                                   "Krompirjeva zloženka z mletim mesom, kislo zelje.", "Korenčkov pire, goveji zrezek v poprovi omaki, paradižnikova solata."], "B",
       "Hrana naj bo mehka in nedražeča: brez pikantnega, kislega in poprovega."),
-    M(STA, "Kateri vitamini in minerali so ključni pri osteoporozi?", ["Vitamin B in magnezij.", "Vitamin E in selen.", "Vitamin D in kalcij.", "Vitamin C in kalij."], "C", ""),
+    M(STA, "Kateri vitamini in minerali so ključni pri osteoporozi?", ["Vitamin B in magnezij.", "Vitamin E in selen.", "Vitamin D in kalcij.", "Vitamin C in kalij."], "C", "Pri osteoporozi sta ključna kalcij, gradnik kosti, in vitamin D, ki omogoča njegovo vsrkavanje."),
     M(ZO, "Kaj je značilno za hodilni refleks?", ["Ko se s stopali dotakne podlage in je ena noga obremenjena, naredi druga korak naprej.", "Čvrsto prime predmet v dlani.",
-                                                 "Ob hitrem spustu razširi roke in jih sklene v objem.", "Ob obratu glave se okončini na isti strani iztegneta."], "A", ""),
+                                                 "Ob hitrem spustu razširi roke in jih sklene v objem.", "Ob obratu glave se okončini na isti strani iztegneta."], "A", "Pri hodilnem refleksu novorojenček, ki se s stopali dotakne podlage, naredi korak z drugo nogo. B je prijemalni refleks, C Morojev refleks."),
     M(ZO, "Kateri obrok je primeren za predšolskega otroka z drisko?", ["Bučna juha s polnozrnatim kruhom, grozdje.", "Ričet s hrenovko, pečena jabolka z orehi in medom.",
                                                                      "Zelenjavna juha s prepečencem, jabolčna čežana.", "Skutne palačinke, kompot iz suhih sliv."], "C",
       "Prepečenec in jabolčna čežana (pektin) zapirata; polnozrnato, grozdje in suhe slive odvajajo."),
@@ -42,7 +42,7 @@ DEL1 = [
       "Rdečina, ki se širi od mesta vboda klopa, je značilna za boreliozo."),
     M(STA, "Katere spremembe dihal se pojavijo v starosti?", [
         "Povečata se elastičnost in število mešičkov, zmanjša se dihalna moč.", "Zmanjšata se elastičnost dihalnih poti in število mešičkov, poveča se delo dihalnih mišic.",
-        "Poveča se pretok krvi v pljučih, zmanjšata se delo mišic in dihalna moč.", "Zmanjša se pretok krvi, poveča se število mešičkov."], "B", ""),
+        "Poveča se pretok krvi v pljučih, zmanjšata se delo mišic in dihalna moč.", "Zmanjša se pretok krvi, poveča se število mešičkov."], "B", "V starosti se zmanjšata elastičnost dihalnih poti in število pljučnih mešičkov, zato morajo dihalne mišice opraviti več dela."),
     K(ZA, 2, "DA ali NE? (1) Ničelna bilanca tekočin je, ko sta vnos in izločanje enaka. (2) Parenteralno hranjenje je hranjenje po jejunostomi. "
              "(3) Pacient ima lahko v času karence predpisano parenteralno prehrano. (4) Pri motnjah požiranja pacienta hranimo s tekočo hrano.",
       "DA, NE, DA, NE", "Hranjenje po jejunostomi je enteralno. Pri disfagiji so primernejše zgoščene tekočine in kašasta hrana, ker se z redko tekočino laže zaleti."),

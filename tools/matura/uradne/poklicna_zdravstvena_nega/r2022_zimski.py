@@ -13,10 +13,10 @@ VAR, ZA, POS, PP, INT, KIR, DUS, ZO, STA = ("zdn_varnost", "zdn_zivljenjske", "z
                                            "zdn_kirurska", "zdn_dusevno", "zdn_zena_otrok", "zdn_starostnik")
 
 DEL1 = [
-    M(POS, "Kateri pripomoček izberemo za visoke koncentracije kisika?", ["Maska venturi.", "Dvorogi nosni kateter.", "Maska z rezervoarjem in nepovratnimi ventili.", "Maska z rezervoarjem brez nepovratnih ventilov."], "C", ""),
+    M(POS, "Kateri pripomoček izberemo za visoke koncentracije kisika?", ["Maska venturi.", "Dvorogi nosni kateter.", "Maska z rezervoarjem in nepovratnimi ventili.", "Maska z rezervoarjem brez nepovratnih ventilov."], "C", "Najvišje koncentracije kisika (do približno 90 %) dosežemo z masko z rezervoarjem in nepovratnimi ventili."),
     M(KIR, "Katera živila so primerna za pacienta s hemoroidi?", ["Zelenjavna juha, pirin kruh, rdeča pesa.", "Fižolova juha, čokoladno pecivo z mandlji.", "Zrezek v poprovi omaki, ocvrt krompir, korenčkov sok.",
                                                               "Enolončnica s pekočo papriko, lešnikov puding."], "A", "Vlaknine zmehčajo blato; ostre začimbe in mastna hrana dražijo."),
-    M(VAR, "Kam odvržemo obilno krvav in gnojen obvezilni material?", ["Mešani komunalni.", "Nenevarni patološki odpadki.", "Neinfektivni odpadki iz zdravstva.", "Nevarni infektivni odpadki iz zdravstva."], "D", ""),
+    M(VAR, "Kam odvržemo obilno krvav in gnojen obvezilni material?", ["Mešani komunalni.", "Nenevarni patološki odpadki.", "Neinfektivni odpadki iz zdravstva.", "Nevarni infektivni odpadki iz zdravstva."], "D", "Obilno krvav in gnojen obvezilni material je nevaren infektivni odpadek iz zdravstva."),
     M(POS, "Za kaj se uporabljajo antihistaminiki?", ["Za zniževanje temperature.", "Za zdravljenje alergičnih reakcij.", "Za zaviranje imunske odzivnosti.", "Za zdravljenje luskavice."], "B",
       "Zavirajo delovanje histamina, ki se sprošča pri alergiji. A so antipiretiki, C imunosupresivi."),
     M(ZO, "Kateri položaj je najprimernejši za celjenje epiziotomijske rane?", ["Na levem boku.", "Na desnem boku.", "Na hrbtu.", "Sede."], "A", "Na boku rana ni obremenjena; leva stran tudi razbremeni spodnjo votlo veno."),
@@ -34,7 +34,7 @@ DEL1 = [
                                                                                                    "Dvignjeno vzglavje, izmenjaje bočni in hrbtni.", "Trebušni z ravnim ležiščem."], "C",
       "Dvignjeno vzglavje olajša dihanje in delo srca; trebušnega položaja za spanje dojenčka ne uporabljamo (nevarnost nenadne smrti)."),
     M(ZO, "Kateri so znaki generaliziranega epileptičnega napada pri otroku?", ["Delirantna zavest, pena na ustih, apneja.", "Tonično-klonični krči, nezavest, cianoza, inkontinenca urina.",
-                                                                               "Močan jok, bradikardija.", "Zmedenost, rdečica, oligurija."], "B", ""),
+                                                                               "Močan jok, bradikardija.", "Zmedenost, rdečica, oligurija."], "B", "Za generaliziran epileptični napad so značilni tonično-klonični krči, nezavest, cianoza in nehoteno uhajanje urina."),
     K(ZA, 1, "Povežite (1 zmedenost, 2 somnolenca, 3 sopor, 4 normalna zavest): zbudijo ga fiziološki dražljaji, odgovarja na preprosta vprašanja; orientiran, kritično presoja; ne odgovarja, odziva se le na močne dražljaje; "
              "buden, a neorientiran.", "2, 4, 3, 1", ""),
     K(ZA, 1, "Povežite (1 evpneja, 2 bradipneja, 3 tahipneja, 4 apneja): 16 vdihov/min; 25 vdihov/min; prenehanje dihanja; 10 vdihov/min.", "1, 3, 4, 2", "Odrasel normalno vdihne 12- do 20-krat na minuto."),

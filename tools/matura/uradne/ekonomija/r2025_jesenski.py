@@ -97,7 +97,7 @@ POLA1 = [
     ]),
     N([BDP], "Povežite sestavine agregatnega povpraševanja s primeri.", [
         P(None, povezi(["osebna potrošnja (C)", "investicije (BI)", "potrošnja države (G)", "neto izvoz (X–M)"], ["Država je znižala davek na dobiček podjetij, s čimer so se povečale možnosti za akumulacijo in rast kapitala podjetij.", "Policist Brane je velik del plače porabil za šolske potrebščine sinov.", "Dom upokojencev Polzela je začel graditi prizidek; ministrstvi bosta prispevali 4,7 milijona evrov od 5,6 milijona.", "V primerjavi z letom 2022 se je znižala vrednost uvoza energentov in surovin."])),
-        P(2, "Vpišite črke.", "B, A, C, D", ""),
+        P(2, "Vpišite črke.", "B, A, C, D", "Nižji davek na dobiček podjetjem omogoči več vlaganj, torej investicij (B); nakup šolskih potrebščin je osebna potrošnja (A); gradnjo doma upokojencev financira država (C); manjši uvoz poveča neto izvoz (D)."),
     ]),
     N([BDP], "Preglednica prikazuje strukturo BDP Slovenije po metodi izdatkov za leto 2022. Vpišite DA ali NE.", [
         P(None, tabela(["", "mio EUR", "Letna sprememba obsega (%)"], [["Potrošnja gospodinjstev", "30.788", "2,4"], ["Potrošnja države", "11.109", "–0,5"], ["Bruto investicije", "13.849", "7,9"], ["Saldo menjave s tujino", "1.292", "–1,0"], ["BDP", "57.038", "2,5"]])),
@@ -114,7 +114,7 @@ POLA1 = [
     ]),
     N([BDP], "Povežite demografska gibanja z opisi.", [
         P(None, povezi(["rast prebivalstva", "nataliteta", "stopnja mortalitete", "stopnja emigracij"], ["število odseljenih ljudi na tisoč prebivalcev", "razlika med naravno rastjo in migracijami", "v državi je umrlo 25.000 ljudi na tisoč prebivalcev", "število živorojenih v državi"])),
-        P(2, "Vpišite črke.", "D, A, C, B", ""),
+        P(2, "Vpišite črke.", "D, A, C, B", "Število odseljenih na tisoč prebivalcev je stopnja emigracij (D); naravna rast skupaj z migracijami da rast prebivalstva (A); umrli na tisoč prebivalcev so stopnja mortalitete (C); število živorojenih je nataliteta (B)."),
     ]),
     N([BDP], "Sestavni del družbenega bogastva je naravno bogastvo države.", [
         P(1, "Za proizvodnjo hrane so najpomembnejši gozdovi / travniki / kmetijska zemljišča.", "kmetijska zemljišča", ""),
@@ -136,7 +136,7 @@ POLA1 = [
     ]),
     N([POL], "Povežite pokojninska sistema z značilnostmi.", [
         P(None, povezi(["dokladni sistem", "naložbeni sistem"], ["Zavarovanci individualno varčujejo prispevke za pokojnino.", "Sedanje generacije zavarovancev plačujejo prispevke za sedanje upokojence.", "Neugodna demografska gibanja izrazito vplivajo na pokojninski sistem.", "Pokojninski sistem je odvisen od političnih odločitev vlade in državnega zbora."])),
-        P(2, "Vpišite črke.", "B, A, A, A", ""),
+        P(2, "Vpišite črke.", "B, A, A, A", "Pri naložbenem sistemu vsak varčuje za svojo pokojnino (B). Pri dokladnem sistemu sedanji zavarovanci plačujejo za sedanje upokojence, zato nanj močno vplivajo demografska gibanja in politične odločitve (A, A, A)."),
     ]),
 ]
 

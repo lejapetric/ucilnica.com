@@ -48,7 +48,7 @@ RAZ1 = {
     8: 'Pravilni odgovori so Memphis – Keops.',
     9: 'Prvo vprašanje: Sargon (I). Drugo vprašanje: (Po prestolnici Akad se je imenovala) akadska država.',
     10: 'Prvo vprašanje: Plemstvo (dvorjaniki), svobodnjaki, polsvobodnjaki (muškeni) in sužnji. Drugo vprašanje: Kazni so bile zelo stroge (telesne), fizične, denarne ali v naturalijah, različne glede na družbene sloje. Taljonsko načelo, načelo zob za zob.',
-    11: 'Pravilni sta B in D.',
+    11: 'Pravilni sta B in D. Kralj Salomon je v Jeruzalemu zgradil tempelj, posvečen Jahveju (B), babilonski kralj Nebukadnezar pa je leta 587 pr. Kr. osvojil Jeruzalem in odpeljal prebivalce v babilonsko sužnost (D). Kraljestvo je po Salomonu razpadlo na Izrael (sever) in Judo (jug).',
     12: 'Kmetje plačujejo visoke davke, obdelujejo tempeljska, vojaška in kraljevska posestva. Delijo se na svobodne in odvisne. Vezani so na zemljo, plačujejo davke, opravljajo še javna dela. Sužnji so nesvobodni, lahko imajo svojo družino, delajo na poljih in v obrtnih delavnicah, lahko so tudi svetovalci.',
     13: 'Prvo vprašanje: Kasta je zaprta družbena skupina, ki se od drugih loči po družbenem izvoru, poklicu in veri. Drugo vprašanje: Inkarnacija je utelešenje. (Reinkarnacija je nauk o preseljevanju duš in ponovni utelesitvi). Brahmanizem (hinduizem).',
     14: 'klinopis – Sumerska civilizacija, hieroglifi – Egipčanska civilizacija, demotična pisava – Egipčanska civilizacija, devangari – Indijska civilizacija, brahmi – Indijska civilizacija, piktografska pisava – Sumerska civilizacija.',

@@ -102,7 +102,7 @@ RAZ2 = {
     2: '2.1: vpeljava slovenskega jezika v šole in urade/pisarne. 2.2: ker naj bi bil separatističen.',
     3: '3.1: Ljutomer, 9. avgust 1868. 3.2: poskus politične mobilizacije tudi kmečkega prebivalstva. 3.3: Slovenska matica.',
     4: '4.1: čitalnica. 4.2: ples. 4.3: ker (v Ljubljani) še ni bilo univerze.',
-    5: 'Pravilni sta B in C.',
+    5: 'Pravilni sta B in C. Liberalna Narodno napredna stranka je zagovarjala prosti gospodarski razvoj (B) in imela oporo v premožnejšem meščanstvu (C). Anton Mahnič je bil voditelj katoliškega tabora, liberalci pa so nasprotovali večji vlogi cerkve.',
     6: '6.1: zaradi napadov nemških nacionalistov. 6.2: ker je v vodstvu sodelovala duhovščina/kler.',
     7: 'zrušitev kapitalizma/pravičnejši družbeni red.',
     8: '8.1: Cene industrijskih izdelkov so nižje od cen obrtnih izdelkov. 8.2: železnice.',

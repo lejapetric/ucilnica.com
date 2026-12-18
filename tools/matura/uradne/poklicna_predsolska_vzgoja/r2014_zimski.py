@@ -13,15 +13,15 @@ RIC = {
 PED, RAZ, KUR, IGR, ZDR = "pvo_pedagogika", "pvo_razvoj", "pvo_kurikulum", "pvo_igra", "pvo_zdravje"
 
 POLA1 = [
-    M(PED, "Kaj je predmet proučevanja pedagogike?", ["Vzgoja v šoli.", "Vzgoja v družini.", "Zdravje in izobraževanje.", "Vzgoja in izobraževanje."], "D", ""),
+    M(PED, "Kaj je predmet proučevanja pedagogike?", ["Vzgoja v šoli.", "Vzgoja v družini.", "Zdravje in izobraževanje.", "Vzgoja in izobraževanje."], "D", "Pedagogika proučuje vzgojo in izobraževanje v vseh okoljih in obdobjih, ne le v šoli ali v družini."),
     M(ZDR, "Katere snovi ne sme uživati otrok s celiakijo?", ["Glutena.", "Glukoze.", "Kuhinjske soli.", "Kalcija."], "A", "Gluten je v pšenici, ječmenu, rži (in pogosto ovsu)."),
     M(RAZ, "Katera od naslednjih aktivnosti spodbuja razvoj velikih gibov ali grobe motorike?", ["Zapenjanje velikih gumbov.", "Skakanje čez kolebnico.", "Risanje.", "Zavezovanje vezalk."], "B", "Ostalo je fina motorika."),
     M(KUR, "Kako se imenuje skupina otrok, v katero so vključeni otroci od 2. do 5. leta starosti?", ["Homogena skupina.", "Heterogena skupina.", "Kombinirana skupina.", "Mešana skupina."], "C",
       "Skupina zajema otroke obeh starostnih obdobij (2 leti je prvo, 3–5 drugo)."),
-    M(PED, "Patricija je uspešno končala OŠ. Katero obliko izobraževanja je končala?", ["Formalno izobraževanje.", "Informalno izobraževanje.", "Formativno izobraževanje.", "Neformalno izobraževanje."], "A", ""),
-    M(PED, "Pri kateri metodi socialnega učenja se uporablja pohvala kot vzgojno sredstvo?", ["Pri metodi navajanja.", "Pri metodi spodbujanja.", "Pri metodi preprečevanja.", "Pri metodi prepričevanja."], "B", ""),
+    M(PED, "Patricija je uspešno končala OŠ. Katero obliko izobraževanja je končala?", ["Formalno izobraževanje.", "Informalno izobraževanje.", "Formativno izobraževanje.", "Neformalno izobraževanje."], "A", "Osnovna šola je formalno izobraževanje: poteka po javno veljavnem programu in se konča z javno listino (spričevalom)."),
+    M(PED, "Pri kateri metodi socialnega učenja se uporablja pohvala kot vzgojno sredstvo?", ["Pri metodi navajanja.", "Pri metodi spodbujanja.", "Pri metodi preprečevanja.", "Pri metodi prepričevanja."], "B", "Pri metodi spodbujanja z vzgojnimi sredstvi, kot sta pohvala in nagrada, krepimo zaželeno vedenje."),
     M(KUR, "Koliko mora biti otrok najmanj star, da ga lahko vključimo v vrtec?", ["10 mesecev.", "11 mesecev.", "12 mesecev.", "13 mesecev."], "B", "Ko se izteče starševski dopust, pri 11 mesecih."),
-    M(PED, "Kako imenujemo obliko dokumentiranja, ki vsebuje opazovanje otroka in zapisovanje opažanja?", ["Portfolio.", "Facebook.", "Spričevalo.", "Osebni album."], "A", ""),
+    M(PED, "Kako imenujemo obliko dokumentiranja, ki vsebuje opazovanje otroka in zapisovanje opažanja?", ["Portfolio.", "Facebook.", "Spričevalo.", "Osebni album."], "A", "Portfolio je zbirka dokumentov o otroku (zapisi opažanj, izdelki, fotografije), ki prikazuje njegov razvoj in napredek."),
     M(RAZ, "Pri katerem tednu nosečnosti je otrok donošen?", ["Pri 42. tednu.", "Pri 37. tednu.", "Pri 32. tednu.", "Pri 51. tednu."], "B", "Donošen je od dopolnjenega 37. tedna naprej."),
     K(PED, 7, "DA ali NE? (1) Za uspešno delo v vrtcu je treba upoštevati značilnosti celotnega okolja, v katerem otrok živi. (2) Faza pravega govora se začne takrat, ko otrok sestavi dve besedi v prvi stavek. "
       "(3) Inkubacijska doba je čas od vstopa bakterij v telo do izbruha bolezni. (4) Razvojna psihologija proučuje razvoj človeka od rojstva do smrti. (5) Letni delovni načrt vrtca je obvezen. "

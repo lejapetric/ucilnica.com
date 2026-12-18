@@ -54,7 +54,7 @@ POLA1 = [
     ]),
 ]
 RAZ1 = {
-    1: 'B',
+    1: 'B. Delujoči vulkani so na stikih litosferskih plošč, kjer nastajajo tudi mladonagubana gorstva (B).',
     2: 'Pozitivno sporočilo: Na vulkanskih izmečkih nastane zelo rodovitna prst.',
     3: 'Opis: Tektonski jarek nastane s spuščanjem kamninskih plasti ob prelomih.',
     4: 'Preoblikovalec: ledenik',
@@ -122,7 +122,7 @@ RAZ2 = {
     1: 'Relief (nadmorska višina, ekspozicija, tip reliefa ali reliefna izoblikovanost)',
     2: 'A: zmerno celinsko podnebje',
     3: 'Pojasnitev temperaturnih razmer: Temperature so nižje zaradi višje nadmorske višine.',
-    4: 'C',
+    4: 'C. Razlika med Portorožem (obala) in Kredarico (2514 m) je zaradi velike višinske razlike večja kot med Portorožem in Lendavo (C).',
     5: 'Povprečna letna temperaturna amplituda: 21,5 °C',
     6: 'Vodotoki imajo nizek vodostaj zaradi majhne količine padavin, ki pade v času poletnega padavinskega viška. V strugah je malo vode zaradi visokih temperatur in s tem povezanega visokega izhlapevanja. Veliko vode porabijo rastline, ker je poleti rastna doba na vrhuncu.',
     7: 'C, B, A, D Za štiri odgovore 2 točki, za tri ali dva',

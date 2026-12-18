@@ -80,7 +80,7 @@ RAZ1 = {
     18: 'Farme v notranjosti so večje, ekstenzivne, usmerjene v pridelavo volne ali mesa, bolj usmerjene v ovčerejo. Večja specializacija. Slabše prometne povezave. Farme na jugovzhodu so manjše, bolj intenzivne, bolj usmerjene v govedorejo ali pridelavo mleka in pšenice. Raznolika usmeritev.',
     19: '1 %.',
     20: 'Postindustrijske ali poindustrijske. Pojasnilo: Nenavadno je to, da pri tako dobro gospodarsko razviti državi izstopa v izvozu velik delež kmetijskih proizvodov ali naravnih bogastev.',
-    21: 'B in E.',
+    21: 'B in E. Zahodni in severni del Afrike pripadata Nizki Afriki (B), puščava Namib pa nastaja tudi zaradi hladnega Benguelskega toka (E). Kanarski tok je hladen, jedro celine pa gradijo predkambrijske kamnine.',
     22: 'Tektonski jarek, tektonski hrbet, hrbet, kotlina, vulkanski stožec, vulkan, planota, gorovje (gore), dolina, visokogorje (poleg visokogorja ne štejemo še gorovja)',
     23: 'Magmatske kamnine, vulkanske kamnine, predornine, prodornine, eruptivne kamnine Za pravilen odgovor dobi kandidat',
     24: 'N Afrika se na tem območju razlamlja, zato se nekateri deli ugrezajo in jih zalije voda. N Voda je zalila tektonski jarek zaradi tektonskih procesov. Premikanje litosferskih plošč. Kandidat mora nastanek jezer pojasniti s tektonskim delovanjem.',

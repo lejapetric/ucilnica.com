@@ -53,7 +53,7 @@ RAZ1 = {
     13: '13.1: Upošt: denarne špekulacije vodstva katoliške cerkve besed. 13.2: odkupnina, ki jo mora plačati grešnik, da so mu grehi odpuščeni .',
     14: '14.1: (Martin) Luter. 14.2: odprava redovništva in posvečanje duhovščine d. 14.3: deželni knez odloča o veroizpovedi prebivalcev svoje dežele (Cuius regio – eius religio).',
     15: '15.1: Nemčija. 15.2: kalvinizem.',
-    16: 'Pravilni sta C in D.',
+    16: 'Pravilni sta C in D. Tridentinski koncil je zasedal med letoma 1545 in 1563 v treh obdobjih (C) ter prepovedal zlorabe, kot sta trgovanje s cerkvenimi službami in prodaja odpustkov, in uvedel semenišča za izobrazbo duhovščine (D). Krščanskega sveta ni ponovno združil, jezuite pa je papež potrdil že leta 1540, pred koncilom.',
     17: 'tridesetletna vojna.',
     18: 'Evropa. Evropejcem sta bili neznani (Severna in Južna) Amerika. izpopolnjeni kompas. Portugalci in Španci so imeli prednost zaradi močnega ladjevja. Portugalci so pluli ob obalah Afrike proti Indiji.',
     19: '19.1: konkvistadorji. 19.2: (Hernandes) Cortez – azteško državo v Mehiki.',

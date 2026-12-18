@@ -100,7 +100,7 @@ POLA2 = [
 ]
 RAZ2 = {
     1: '1.1: V nekaj desetletjih je bilo ustanovljenih veliko kulturnih društev/ustanov. 1.2: Slovenska matica Z. 1.3: Z: žarišča narodne agitacije/narodnega gibanja/ krepitev narodne zavesti.',
-    2: 'Pravilni sta B in C.',
+    2: 'Pravilni sta B in C. Prvi slovenski tabor je bil 9. avgusta 1868 v Ljutomeru (B), tabore pa so organizirali po češkem zgledu (C). Govorniki so zahtevali Zedinjeno Slovenijo v okviru monarhije, ne samostojne države, Prekmurci pa so bili pod Ogrsko in se taborov niso udeleževali.',
     3: '3.1: Ker so se obiskovalci navadili uporabljati nemški jezik/»ker se doma tudi nemško kramlja«. 3.2: ker so obiskovali šole z nemškim učnim jezikom. 3.3: Dramatično društvo.',
     4: '4.1: Univerza (v Ljubljani). 4.2: Vlada ni prisluhnila zahtevam Slovencev.',
     5: 'Celje – E, Tržič – D, Izola – A, Štore – F, Radeče – B, Maribor – C.',

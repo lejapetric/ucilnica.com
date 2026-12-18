@@ -64,7 +64,7 @@ RAZ1 = {
     4: 'Priloga 2: kemična erozija ali korozija Priloga 3: vetrna akumulacija Priloga 4: morska erozija ali abrazija Za tri pravilne odgovore 2 točki, za dva',
     5: 'Valovi (morje) spodjedajo (erodirajo) obalo, pobočje mehansko prepereva, nato pa se zaradi lastne teže odlomi (odkruši) v morje. Kandidat mora opisati dva zunanja procesa: abrazijo, mehansko preperevanje ali denudacijo.',
     6: 'Ker voda hitro izgine v notranjost, je problem oskrbe z vodo.',
-    7: 'B',
+    7: 'B. Promet je terciarna dejavnost, ki obsega prevoz oseb in tovora ter prenos podatkov (B); druge definicije so ožje.',
     8: 'Cestni Železniški Morski (pomorski, vodni, ladijski) Zračni (letalski)',
     9: 'Povzroča velik hrup.',
     10: 'Notranjost Avstralije je zelo redko poseljena in večinoma ni drugih prometnic (cest, železnic), zato je za oskrbo ljudi najpomembnejši letalski promet',

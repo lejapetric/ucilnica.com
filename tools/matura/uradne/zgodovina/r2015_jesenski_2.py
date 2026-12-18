@@ -64,7 +64,7 @@ RAZ1 = {
     21: 'Velika Britanija – A, Nemčija – B, Avstro-Ogrska – B, Italija – B, Francija – A, Rusija – A.',
     22: 'Pacifizem je prizadevanje za mirno reševanje sporov med državami.',
     23: '23.1: širjenje kolonialne posesti. 23.2: poznavanje ozemlja.',
-    24: 'C.',
+    24: 'C. Sionizem je gibanje za ustanovitev samostojne judovske države v Palestini (C); njegov utemeljitelj je bil Theodor Herzl. Ne gre zgolj za povezovanje Judov in še manj za njihovo zatiranje.',
     25: '25.1: Nemčija. 25.2: vojna mornarica.',
 }
 
@@ -98,7 +98,7 @@ POLA2 = [
     ]),
 ]
 RAZ2 = {
-    1: 'Pravilni sta A in C.',
+    1: 'Pravilni sta A in C. Po vstopu Italije v vojno (londonski pakt) se je maja 1915 odprla soška fronta (A). Vpoklic moških je odvzel delovno silo, zato je gospodarstvo zastalo (C). Prebivalstvo se je s fronte izseljevalo, ne priseljevalo, tanke pa so prvič uporabili na zahodni fronti (1916).',
     2: 'Primer odgovora za A: Jugoslovanski klub; samostojna, demokratična država dem (monarhija) …; ozemlje Slovencev, Hrvatov in Srbov v Avstro-Ogrski; Habsburžani (Karel I.); Slovenci so izražali podporo z deklaracijskim gibanjem.',
     3: 'Prepričanje oz. strah Slovencev, da jih bodo ob razpadu Avstro-Ogrske razdelili oziroma žrtvovali za ozemeljske pridobitve drugih dr .',
     4: '4.1: Anton Korošec. 4.2: U: ozemlja Avstro-Ogrske, na katerih so živeli Slovenci, Hrvati, Srbi (in Bošnjaki). 4.3: Država je imela težave z mednarodnim priznanjem.',

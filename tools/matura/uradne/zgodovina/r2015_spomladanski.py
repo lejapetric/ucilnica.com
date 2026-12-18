@@ -49,7 +49,7 @@ RAZ1 = {
     7: 'odlok o prekinitvi vojskovanja.',
     8: '8.1: Finska. 8.2: utrditev na oblasti.',
     9: 'Demokraciji so ostale Češkoslovaška, Francija in Nizozemska; totalitarizmi so bili Nemčija, Sovjetska zveza in Italija; avtoritarne pa Grčija, Španija in Madžarska.',
-    10: 'Pravilni sta A in C.',
+    10: 'Pravilni sta A in C. Parlamentarna demokracija temelji na delitvi oblasti na zakonodajno, izvršno in sodno vejo (A), sodišča pa so pri odločanju neodvisna (C). Parlament je zakonodajna (ne izvršna) oblast, podkupovanje volivcev pa je z demokracijo nezdružljivo.',
     11: '11.1: velika brezposelnost. 11.2: (Franklin Delano) Roosevelt. 11.3: saniranje izbranih bank iz državnega proračuna, ki so omogočile ponovni zagon proizvodnje. 11.4: z javnimi deli (gradnja cest, železnic, jezov za hidroelektrarne …).',
     12: 'od države vsiljena socialna pomiritev med delavci in delodajalci – E, sovraštvo do Judov – D, poudarjanje večvrednosti lastnega naroda – B, nemška nacistična mladinska organizacija – F, fašistične bojne skupine – C, politični sistem med obema vojnama v Italiji – A.',
     13: '13.1: zmaga ljudske fronte. 13.2: nacionalisti / frankisti / pučisti. 13.3: obe sta razglasili nevtralnost.',

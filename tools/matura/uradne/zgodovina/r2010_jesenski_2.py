@@ -41,7 +41,7 @@ POLA1 = [
 RAZ1 = {
     1: 'Meščanstvo.',
     2: 'Prvo vprašanje: Kompas, karavele (boljše jadra in večje ladje), astrolab, sekstant, izpopolnjeni zemljevidi … Za dve navedbi 1 točka. Drugo vprašanje: Gospodarski (trgovski) vzroki, želja po raziskovanju neodkritih ozemelj, širitev osmanskega cesarstva, misijonarska gorečnost (verski razlogi), želja po bogastvu, avanturizem.',
-    3: 'Pravilni sta B in C.',
+    3: 'Pravilni sta B in C. Rt dobrega upanja je prvi obplul Bartolomeu Dias leta 1488 (B), Pedro Álvares Cabral pa je leta 1500 prvi pristal v Braziliji (C). Henrik Pomorščak je ustanovil pomorsko šolo v Sagresu (Cuzco je v Peruju), svet pa je prvi objadrala Magellanova odprava.',
     4: 'San Salvador (Watlingov otok ali pa Bahamsko otočje).',
     5: 'Prvo vprašanje: Španija in Portugalska sta se v Tordesillasu dogovorili o monopolu pri osvajanjih in sta si razdelili interesni sferi po dveh poldnevnikih. Drugo vprašanje: Brazilija.',
     6: 'Portugalci so šli na jug in okoli Afrike v Indijo.',
@@ -54,7 +54,7 @@ RAZ1 = {
     13: 'Prvo vprašanje: Reformacija. Drugo vprašanje: Martin Luter nastopi proti prodaji odpustkov za gradnjo cerkve sv. Petra v Rimu. Tretje vprašanje: Odkupnina, ki jo mora plačati grešnik, da so mu grehi odpuščeni, sprva je pomenil zmanjšanje pokore za greh, pozneje priprošnjo in molitev za skrajšanje kazni na onem svetu.',
     14: 'Prvo vprašanje: Papež je objavil bulo, ki obsoja Lutra kot krivoverca in mu grozi z izobčenjem. Zadošča samo navedba bule. Drugo vprašanje: Luter je papeževo bulo javno sežgal.',
     15: 'Prvo vprašanje: Martin Luter je užival podporo saškega kneza (Friderika III.). Drugo vprašanje: Nemška javnost je bila dobro obveščena o dogajanju v Wittenbergu predvsem zaradi tiska, tiskane besede v preprostem, razumljivem nemškem jeziku.',
-    16: 'Pravilni sta B in D.',
+    16: 'Pravilni sta B in D. Na zboru v Speyerju leta 1529 so luteranski knezi in mesta protestirali proti prepovedi luteranstva, od tod ime protestanti (B); augsburški verski mir iz leta 1555 je obe veri izenačil (načelo »čigar dežela, tega vera«) (D). V Wormsu so Luthra izobčili iz cesarstva, leta 1530 v Augsburgu pa luteranstva niso zatrli, ampak so luterani predstavili augsburško veroizpoved.',
     17: 'Prvo vprašanje: Kmetje so Lutrov nauk razumeli po svoje, z različnimi ljudskimi pobožnostmi, pri katerih niso sodelovali duhovniki, in ustanavljanjem verskih sekt, v okviru katerih bodo vsi enaki in bodo imeli skupno premoženje. Mislili so, da bo fevdalizem odpravljen ... Drugo vprašanje: Martin Luter kmečkega gibanja ni odobraval, s svojimi pridigami je ostro nastopil proti kmečkemu gibanju.',
     18: 'Pravilne so A, C in E.',
     19: 'Prvo vprašanje: Prezbiterij (konzistorij) je cerkveni svet (sestavljen iz pridigarjev in starešin). Drugo vprašanje: Calvin je učil, da je Bog ljudi še pred rojstvom določil za zveličanje in pogubljenje (predestinacija).',

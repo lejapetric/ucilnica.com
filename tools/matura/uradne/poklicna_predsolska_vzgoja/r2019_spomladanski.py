@@ -23,12 +23,12 @@ POLA1 = [
       "Osnovna čustva (veselje, žalost, jeza, strah, presenečenje, gnus) se pokažejo v prvem letu; ljubosumje in zavist sta sekundarni (samozavedajoči) čustvi."),
     M(ZDR, "Kako zmanjšamo možnost širjenja črevesnih okužb (infekcij) v vrtcu?", ["V vrtcu se črevesne okužbe ne pojavljajo.", "Otroci in zaposleni si pogosteje in temeljiteje umivajo roke.", "Otroci in zaposleni si roke razkužujejo.", "Umivanje rok ne vpliva na širjenje črevesnih okužb."], "B",
       "Črevesne okužbe se širijo fekalno-oralno, zato je ključno temeljito umivanje rok z milom (nekateri povzročitelji so odporni proti razkužilom)."),
-    M(PED, "S katero metodo socialnega učenja otroke usmerjamo, da kar najbolje opravijo, kar zmorejo?", ["S spodbujanjem.", "Z navajanjem.", "S seznanjanjem.", "Z grajo."], "A", ""),
+    M(PED, "S katero metodo socialnega učenja otroke usmerjamo, da kar najbolje opravijo, kar zmorejo?", ["S spodbujanjem.", "Z navajanjem.", "S seznanjanjem.", "Z grajo."], "A", "S spodbujanjem usmerjamo otroka, da po svojih zmožnostih kar najbolje opravi nalogo."),
     M(RAZ, "Če otrok doživi preveč in premočne čustvene travme, se lahko pojavijo tako imenovana", ["psihosocialna obolenja.", "psihokratska obolenja.", "psihosomatska obolenja.", "psihomatska obolenja."], "C",
       "Psihosomatska obolenja: duševne obremenitve se kažejo kot telesne težave (bolečine v trebuhu, glavobol)."),
     M(RAZ, "Pravilno zaporedje obdobij v predjezikovni stopnji razvoja govora je", ["glasovno krčenje, glasovno širjenje, bebljanje.", "bebljanje, gruljenje, vokalizacija.", "glasovno širjenje, glasovno krčenje, bebljanje.", "glasovno krčenje, bebljanje, prva beseda."], "C",
       "Dojenček najprej izgovarja mnogo glasov (širjenje), nato ohrani le glasove materinščine (krčenje), sledi bebljanje (ponavljanje zlogov)."),
-    M(KUR, "V heterogenem oddelku drugega starostnega obdobja sta strokovni delavki dnevno skupaj najmanj", ["9 ur.", "6 ur.", "5 ur.", "4 ur."], "D", ""),
+    M(KUR, "V heterogenem oddelku drugega starostnega obdobja sta strokovni delavki dnevno skupaj najmanj", ["9 ur.", "6 ur.", "5 ur.", "4 ur."], "D", "V oddelku drugega starostnega obdobja morata biti strokovni delavki skupaj najmanj 4 ure na dan."),
     K(PED, 7, "DA ali NE? (1) Sklenitev prijateljstva dolgoročno prispeva k otrokovi pozitivni samopodobi. (2) Starši pri izbiri vrtca niso vezani na vrtec v občini stalnega ali začasnega prebivališča. "
       "(3) Do konca prvega leta starosti se telesna teža glede na porodno podvoji. (4) Širjenje otroških nalezljivih bolezni v vrtcu lahko preprečimo. "
       "(5) Pri represivnem vzgojnem slogu so v ospredju zahteve staršev. (6) Krajši program vodita vzgojiteljica in pomočnica vzgojiteljice. "
