@@ -168,8 +168,16 @@ test("biologija, prave pole RIC: 40 izbirnih nalog in 7 strukturiranih po 10 to�
 
 test("sociologija, prave pole RIC: 4 strukturirane naloge po 20 točk in 5 esejev po 20 točk", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "sociologija", vrsta: "uradna" } }).body;
-  assert.equal(uradne.length, 56);
+  assert.ok(uradne.length >= 128);
   assert.ok(uradne.every((p) => p.id.startsWith("ric-sociologija-") && p.raven === "enotna"));
+  for (const p of uradne) {
+    const pola = poklici(ctrl.maturaReadOne, { params: { maturaId: p.id }, uporabnik: { paket: "premium" } }).body;
+    // do 2011: pola 1 so eseji, pola 2 štirje sklopi po 17,5 točke; od 2012 obratno in sklopi po 20 točk
+    const eseji = p.leto <= 2011 ? p.stevilka === 1 : p.stevilka === 2;
+    assert.equal(pola.naloge.length, eseji ? 5 : 4, p.id);
+    assert.ok(pola.naloge.every((n) => n.tocke === (eseji ? 20 : p.leto <= 2011 ? 17.5 : 20)), p.id);
+    assert.ok(pola.naloge.every((n) => n.razlaga && n.rezultat && n.poglavje.length > 0), p.id);
+  }
   const pola1 = poklici(ctrl.maturaReadOne, { params: { maturaId: "ric-sociologija-2025-spomladanski-1" }, uporabnik: { paket: "premium" } }).body;
   assert.deepEqual(pola1.naloge.map((n) => n.tocke), [20, 20, 20, 20]);
   assert.ok(pola1.pdf.startsWith("https://www.ric.si/") && pola1.vir.includes("z dovoljenjem RIC"));

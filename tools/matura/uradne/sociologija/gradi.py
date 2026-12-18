@@ -1,6 +1,8 @@
 # python3 tools/matura/uradne/sociologija/gradi.py [r2025_spomladanski.py ...]
 # Prave pole RIC iz sociologije (splošna matura, šifra 521) z rešitvami in razlagami → api/data/uradne/sociologija.json
 #
+# Do leta 2011 (STARA = True v datoteki roka) je bila pola 1 esejska (5 vprašanj, 120 minut), pola 2 pa 4 tematski sklopi
+# po 17,5 točke (TOCKE_NALOGE). Drugi izpitni dan jesenskega roka je v r<leto>_jesenski_2.py (IZVEDBA = 2).
 # Zgradba izpita (od 2012 enaka): izpitna pola 1 (90 minut) ima 4 strukturirane naloge po 20 točk, kandidat izbere 2
 # (40 točk); izpitna pola 2 (120 minut) ima 5 esejskih nalog po 20 točk, kandidat izbere 2 (40 točk, 300 do 500 besed).
 #
@@ -106,12 +108,18 @@ def _vir(b):
     return '<blockquote class="so-vir">' + "".join(deli) + "</blockquote>"
 
 
+def tocke(t):
+    if isinstance(t, float) and not t.is_integer():
+        return f"{t:g}".replace(".", ",") + " točke"
+    return g.tocke(int(t))
+
+
 def _kljuc(kljuc):
     vrstice = []
     for k in kljuc:
         m = re.match(r"^\((\d+)\)\s*(.*)$", k)
         if m:
-            vrstice.append(f"<em>{g.tocke(int(m[1]))}:</em> {_t(m[2])}")
+            vrstice.append(f"<em>{tocke(int(m[1]))}:</em> {_t(m[2])}")
         else:
             vrstice.append(_t(k))
     return "<br>".join(vrstice)
@@ -121,7 +129,7 @@ def _tocke_kljuca(kljuc):
     return sum(int(m[1]) for k in kljuc if (m := re.match(r"^\((\d+)\)", k)))
 
 
-def strukturirana(st, n, poglavja, raz, ime):
+def strukturirana(st, n, poglavja, raz, ime, vsota=20):
     besedilo = [f'<p class="pola-naslov-naloge"><strong>{_t(n["naslov"])}</strong></p>']
     rezultati, koraki, skupaj, k = [], [], 0, 0
     for b in n["bloki"]:
@@ -139,7 +147,7 @@ def strukturirana(st, n, poglavja, raz, ime):
         skupaj += b["t"]
         prvi, _, ostalo = b["b"].strip().partition("\n\n")
         besedilo.append(f'<p class="pola-vprasanje"><strong>{oznaka}</strong> {_odstavki(prvi)[3:-4]} '
-                        f'<em>({g.tocke(b["t"])})</em></p>' + (_odstavki(ostalo) if ostalo else ""))
+                        f'<em>({tocke(b["t"])})</em></p>' + (_odstavki(ostalo) if ostalo else ""))
         if b["izbire"]:
             li = "".join(f'<li><span class="izbira-crka">{c}</span><span>{_t(t)}</span></li>'
                          for c, t in zip("ABCDEF", b["izbire"]))
@@ -162,7 +170,7 @@ def strukturirana(st, n, poglavja, raz, ime):
                       f'<div class="rk-kom">{_t(r)}</div></div>')
         if b["dodatno"]:
             koraki.append(f'<div class="rk-kom rk-sam">Navodila RIC: {_t(b["dodatno"])}</div>')
-    assert skupaj == 20, f"{ime}: naloga {st} ima {skupaj} točk"
+    assert abs(skupaj - vsota) < 1e-9, f"{ime}: naloga {st} ima {skupaj} točk"
     return {"id": str(st), "oznaka": f"Naloga {st}", "poglavje": n["poglavja"], "tocke": skupaj,
             "besedilo": "".join(besedilo), "rezultat": "<br>".join(rezultati),
             "razlaga": '<div class="rokopis">' + "".join(koraki) + "</div>"}
@@ -196,20 +204,32 @@ def zgradi(pot, poglavja):
     leto, rok, datum, ric = ns["LETO"], ns["ROK"], ns["DATUM"], ns["RIC"]
     ime = os.path.basename(pot)
     assert len(ns["POLA1"]) == 4 and len(ns["ESEJI"]) == 5, ime
-    opis_roka = f"{rok} rok {leto}"
+    izvedba = ns.get("IZVEDBA", 1)  # jeseni sta pogosto dva izpitna dneva (r<leto>_jesenski_2.py ima IZVEDBA = 2)
+    pripona = "" if izvedba == 1 else f"-{izvedba}"
+    opis_roka = f"{rok} rok {leto}" + (f", {izvedba}. izpitni dan" if izvedba > 1 else "")
+    stara = ns.get("STARA", False)  # do 2011: pola 1 so eseji (120 minut), pola 2 strukturirane naloge (90 minut)
     naloge1 = []
     for i, n in enumerate(ns["POLA1"], 1):
         _preveri_poglavja(n["poglavja"], poglavja, f"{ime} naloga {i}")
-        naloge1.append(strukturirana(i, n, poglavja, ns["RAZ1"], ime))
+        naloge1.append(strukturirana(i, n, poglavja, ns["RAZ1"], ime, ns.get("TOCKE_NALOGE", 20)))
     naloge2 = []
     for i, n in enumerate(ns["ESEJI"], 1):
         _preveri_poglavja(n["poglavja"], poglavja, f"{ime} esej {i}")
         naloge2.append(esej(i, n, ns["RAZE"], ime))
     pole = []
-    for st, naloge, navodilo in ((1, naloge1, NAVODILO1), (2, naloge2, NAVODILO2)):
+    if stara:
+        tn = ns.get("TOCKE_NALOGE", 20)
+        nav1 = (f"90 minut, 4 tematski sklopi (strukturirana vprašanja) po {tocke(tn)}. Izberi in reši 2. Rešitve so "
+                "povzete po navodilih za ocenjevanje RIC; kjer piše »npr.« ali »itd.«, je pravilen tudi vsak drug ustrezen odgovor.")
+        nav2 = ("120 minut, 5 esejskih vprašanj po 20 točk. Izberi 2 in napiši vsak esej v obsegu od 300 do 350 besed "
+                "(40 točk). Pri rešitvi so vsebinska navodila za ocenjevanje RIC in naš načrt eseja.")
+        zaporedje = ((1, naloge2, nav2), (2, naloge1, nav1))
+    else:
+        zaporedje = ((1, naloge1, NAVODILO1), (2, naloge2, NAVODILO2))
+    for st, naloge, navodilo in zaporedje:
         pole.append({
-            "id": f"ric-sociologija-{leto}-{rok}-{st}", "predmet": "sociologija", "raven": "enotna", "leto": leto,
-            "rok": rok, "izvedba": 1, "stevilka": st, "datum": datum, "pdf": ric[f"pola{st}"],
+            "id": f"ric-sociologija-{leto}-{rok}{pripona}-{st}", "predmet": "sociologija", "raven": "enotna", "leto": leto,
+            "rok": rok, "izvedba": izvedba, "stevilka": st, "datum": datum, "pdf": ric[f"pola{st}"],
             "ocenjevanje": ric["ocenjevanje"], "naslov": f"Sociologija, {opis_roka}, izpitna pola {st}",
             "navodilo": navodilo, "vir": VIR.format(opis=f"sociologija, {opis_roka}, izpitna pola {st}"),
             "naloge": naloge,
@@ -227,7 +247,7 @@ if __name__ == "__main__":
     pole = []
     for pot in sorted(glob.glob(os.path.join(TU, "r*.py"))):
         pole += zgradi(pot, poglavja)
-    pole.sort(key=lambda p: (-p["leto"], ROK_RED[p["rok"]], p["stevilka"]))
+    pole.sort(key=lambda p: (-p["leto"], ROK_RED[p["rok"]], p["izvedba"], p["stevilka"]))
     assert len({p["id"] for p in pole}) == len(pole)
     with open(IZHOD, "w", encoding="utf-8") as f:
         json.dump(pole, f, ensure_ascii=False, indent=1)
