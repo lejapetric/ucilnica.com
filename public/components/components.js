@@ -80,7 +80,9 @@ function initTema() {
 // stran čez rob zaslona. Taka dobi razred mjx-siroka (snov.css, style.css): svojo vrstico z drsnikom.
 function oznaciSirokeFormule() {
   document.querySelectorAll('mjx-container:not([display="true"])').forEach((f) => {
-    const okvir = f.parentElement;
+    // okvir je najbližji blokovni element (vrstični, npr. <span> ali <p> z display: inline, ima širino 0)
+    let okvir = f.parentElement;
+    while (okvir && okvir.parentElement && getComputedStyle(okvir).display.startsWith("inline")) okvir = okvir.parentElement;
     if (!okvir) return;
     f.classList.remove("mjx-siroka");
     if (f.getBoundingClientRect().width > okvir.clientWidth + 1) f.classList.add("mjx-siroka");
@@ -263,6 +265,29 @@ async function napolniVideo(ovoj, oznaka = "Video razlaga") {
   if (idji.svetla === idji.temna) ovoj.replaceChildren(napis, slicicaVidea(ovoj, idji.svetla, "obe"));
   else ovoj.replaceChildren(napis, slicicaVidea(ovoj, idji.svetla, "svetla"), slicicaVidea(ovoj, idji.temna, "temna"));
   ovoj.hidden = false;
+}
+
+// Matematika: listek »Pazi« (predmeti/matematika.css) stoji ob besedilu, na katerega se nanaša:
+// za postopkom ob zadnjem koraku, za odstavkom ob tem odstavku (besedilo ga obteka).
+function initPaziListki() {
+  if (document.documentElement.dataset.predmet !== "matematika") return;
+  for (const pazi of document.querySelectorAll(".view .pazi")) {
+    // rdeč listek samo za »Pazi:«, nasveti (»Nasvet za maturo:«, »Hitrejša pot:« …) so modri
+    const oznaka = pazi.querySelector(":scope > strong:first-child")?.textContent.trim() ?? "";
+    if (!/^Pazi\b/i.test(oznaka)) pazi.classList.add("pazi--nasvet");
+    let prej = pazi.previousElementSibling;
+    // seznam v razlagi (ne koraki naloge): listek gre ob odstavek nad seznamom
+    if (prej?.matches("ul") && prej.previousElementSibling?.matches("p")) prej = prej.previousElementSibling;
+    if (prej?.matches("ol, ul") && prej.lastElementChild?.matches("li")) {
+      prej.lastElementChild.classList.add("ima-pazi");
+      prej.lastElementChild.prepend(pazi);
+      pazi.classList.add("pazi--ob");
+    } else if (prej?.matches("p") && getComputedStyle(pazi.parentElement).display === "block") {
+      prej.before(pazi);
+      pazi.classList.add("pazi--ob");
+      pazi.parentElement.classList.add("ima-pazi"); // okvir objame listek
+    }
+  }
 }
 
 function initVidei() {
@@ -1655,6 +1680,7 @@ async function init() {
   const kazalo = pripraviKazaloStrani();
   loadMathJax();
   lfPrilagodi();
+  initPaziListki();
   initVidei();
 
   await Promise.all([

@@ -92,6 +92,10 @@ html[data-predmet="matematika"] .sklop-num { color: var(--rdeca); letter-spacing
 html[data-predmet="matematika"] .sklop-header { border-bottom: 2px solid var(--platnica); }
 html[data-predmet="matematika"][data-theme="dark"] .sklop-header { border-bottom-color: var(--border-color); }
 html[data-predmet="matematika"] .sklop-header h2, html[data-predmet="matematika"] .subsection-head h2 { font-weight: 800; letter-spacing: -0.02em; }
+/* naslovi podpoglavij (»1. Izjave in povezave med njimi«) večji, da pridejo do izraza */
+html[data-predmet="matematika"] .sklop-header h2 { font-size: 34px; line-height: 1.15; }
+html[data-predmet="matematika"] .sklop-header { border-bottom-width: 3px; }
+@media (max-width: 640px) { html[data-predmet="matematika"] .sklop-header h2 { font-size: 27px; } }
 html[data-predmet="matematika"] .sklop-teorija > h3, html[data-predmet="matematika"] .sklop-naloge > h3 {
     margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-6)) var(--space-4);
     padding: 12px var(--space-6); border-bottom: 0;
@@ -107,3 +111,67 @@ html[data-predmet="matematika"] .tip-naloge ol.postopek > li::before { font-fami
 html[data-predmet="matematika"][data-theme="dark"] .tip-naloge ol.postopek > li::before { background: var(--primary); color: #16181D; }
 html[data-predmet="matematika"] .kazalo .kazalo-st { font-family: var(--font-oznake); color: var(--rdeca); }
 html[data-predmet="matematika"] .link-item .arrow { color: var(--rdeca); }
+
+/* Pazi: rdeč samolepilni listek z lepilnim trakom, skoraj kvadraten, na desnem robu
+   (kot listek »Pravilo«, snov.css .pravilo-okvir) */
+html[data-predmet="matematika"] .pazi {
+    --pazi-bg: transparent;
+    --pazi-fg: #3A1414;
+    position: relative;
+    width: 240px;
+    max-width: 100%;
+    margin: var(--space-5) 8px var(--space-4) auto;
+    padding: 20px 18px 14px;
+    border: 0;
+    border-radius: 2px 2px 16px 2px;
+    background: linear-gradient(180deg, #FFB4B4 0 80%, #F49393);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15), 0 12px 18px -8px rgba(0, 0, 0, 0.45);
+    transform: rotate(2deg);
+    font: 400 18px/1.35 var(--font-roka, 'Itim', 'Comic Sans MS', cursive);
+    letter-spacing: 0.01em;
+}
+html[data-predmet="matematika"] .pazi::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 56px;
+    height: 16px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+html[data-predmet="matematika"] .pazi,
+html[data-predmet="matematika"] .pazi strong,
+html[data-predmet="matematika"] .pazi li {
+    color: #3A1414;
+}
+/* »Pazi«, »Nasvet za maturo« … kot naslov »Pravilo«: v svoji vrstici, na roko */
+html[data-predmet="matematika"] .pazi > strong:first-child {
+    display: block;
+    margin-bottom: 6px;
+    font: 400 26px/1.1 var(--font-roka, 'Itim', 'Comic Sans MS', cursive);
+    color: #B3121B;
+}
+/* listek ob besedilu (components.js, initPaziListki): desno, besedilo ga obteka */
+html[data-predmet="matematika"] .pazi.pazi--ob {
+    float: right;
+    margin: 6px 8px 14px var(--space-5);
+}
+html[data-predmet="matematika"] .ima-pazi { display: flow-root; }
+@media (max-width: 760px) {
+    html[data-predmet="matematika"] .pazi.pazi--ob {
+        float: none;
+        margin: var(--space-4) 8px var(--space-4) auto;
+    }
+}
+/* nasvet (ne »Pazi:«): moder listek */
+html[data-predmet="matematika"] .pazi.pazi--nasvet {
+    background: linear-gradient(180deg, #C4DEFF 0 80%, #9FC4F2);
+}
+html[data-predmet="matematika"] .pazi.pazi--nasvet,
+html[data-predmet="matematika"] .pazi.pazi--nasvet strong,
+html[data-predmet="matematika"] .pazi.pazi--nasvet li {
+    color: #14223A;
+}
+html[data-predmet="matematika"] .pazi.pazi--nasvet > strong:first-child { color: #1F3FBF; }

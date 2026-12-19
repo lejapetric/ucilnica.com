@@ -22,7 +22,7 @@
       <div class="view">
 
         <header class="page-header">
-          <span class="page-eyebrow">Matematika · Snov · 4.1</span>
+          <span class="page-eyebrow">Matematika · Snov</span>
           <h1>Osnove logike</h1>
           <p>Izjave, logične povezave (negacija, konjunkcija, disjunkcija, implikacija, ekvivalenca), sestavljene izjave, vrstni red operacij, tavtologije in enakovredne izjave. Stran je razdeljena po podpoglavjih maturitetnega kataloga; pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
@@ -31,24 +31,6 @@
             <div class="page-meta-item"><strong>50 min</strong><span>Branja</span></div>
           </div>
         </header>
-
-        <!-- LIST-FORMUL -->
-        <section class="list-formul" aria-labelledby="lf-naslov">
-          <div class="lf-glava">
-            <div>
-              <h2 id="lf-naslov">List s formulami na maturi</h2>
-              <p>Ta list dobiš priložen izpitni poli. <span class="lf-legenda"><span class="lf-vzorec"></span>Označene</span> formule uporabljaš v tej snovi.</p>
-            </div>
-            <div class="lf-raven" role="radiogroup" aria-label="Raven">
-              <input type="radio" name="lf-raven" id="lf-or" checked><label for="lf-or">Osnovna raven</label>
-              <input type="radio" name="lf-raven" id="lf-vr"><label for="lf-vr">Višja raven</label>
-            </div>
-          </div>
-          <div class="lf-plosca lf-plosca-or"><p class="lf-prazno">Na listu za osnovno raven za to snov ni formul, zato si jih moraš zapomniti. Cel list: <a href="/images/formule-matura/or-03.webp" target="_blank" rel="noopener">odpri</a>.</p></div>
-          <div class="lf-plosca lf-plosca-vr"><p class="lf-prazno">Na listu za višjo raven za to snov ni formul, zato si jih moraš zapomniti. Cel list: <a href="/images/formule-matura/vr-03.webp" target="_blank" rel="noopener">1. stran</a>, <a href="/images/formule-matura/vr-04.webp" target="_blank" rel="noopener">2. stran</a>.</p></div>
-          <p class="lf-vir">Vir: izpitni poli Matematika, spomladanski rok 2026, © Državni izpitni center (RIC). PDF: <a href="https://www.ric.si/mma/M261-401-1-1.pdf/2026100708353389/?m=1791354933" target="_blank" rel="noopener">osnovna raven</a>, <a href="https://www.ric.si/mma/M261-402-1-1.pdf/2026100708353374/?m=1791354933" target="_blank" rel="noopener">višja raven</a></p>
-        </section>
-        <!-- /LIST-FORMUL -->
 
         <!-- ============ MATURA FORMULE ============ -->
         <div class="matura-formule matura-logika">
@@ -75,25 +57,12 @@
           </div>
         </div>
 
-        <!-- ============ KAZALO ============ -->
-        <nav class="kazalo" aria-label="Podpoglavja">
-          <h2>Podpoglavja</h2>
-          <ol>
-            <li><a href="#sklop-1"><span class="kazalo-st">4.1.1</span> Izjave in povezave med njimi</a></li>
-            <li><a href="#sklop-2"><span class="kazalo-st">4.1.2</span> Sestavljene izjave</a></li>
-            <li><a href="#sklop-3"><span class="kazalo-st">4.1.3</span> Vrstni red operacij</a></li>
-            <li><a href="#sklop-4"><span class="kazalo-st">4.1.4</span> Tavtologija</a></li>
-            <li><a href="#sklop-5"><span class="kazalo-st">4.1.5</span> Enakovredne izjave</a></li>
-          </ol>
-        </nav>
-
         <!-- ============================================================
              SKLOP 1: IZJAVE IN POVEZAVE MED NJIMI
              ============================================================ -->
         <section class="sklop" id="sklop-1">
           <header class="sklop-header">
-            <span class="sklop-num">4.1.1</span>
-            <h2>Izjave in povezave med njimi</h2>
+            <h2>1. Izjave in povezave med njimi</h2>
             <p>Kaj je izjava, logična vrednost in pet logičnih povezav (veznikov).</p>
           </header>
           <div class="sklop-video" data-yt="matematika/osnove_logike/sklop-1" hidden></div><!-- /sklop-video -->
@@ -257,7 +226,7 @@
 
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite vrednost izjave „Število 91 je praštevilo ali pa je 91 deljivo s 7.“</p></div>
               <ol class="postopek">
-              <li><p class="korak">Če je izjava sestavljena, jo razstavi na enostavne izjave.</p><div class="na-nalogi"><p>\(A\): „91 je praštevilo.“<br>\(B\): „91 je deljivo s 7.“<br>Izjava je \(A \lor B\).</p></div></li>
+              <li><p class="korak">Če je izjava sestavljena, jo razstavi na enostavne izjave.</p><div class="na-nalogi"><p>\(A\): „91 je praštevilo.“<br>\(B\): „91 je deljivo s 7.“</p><p>Izjavi povezuje beseda „ali“. To je disjunkcija, ki jo zapišemo z znakom \(\lor\).</p><p>Izjava je \(A \lor B\).</p></div></li>
               <li><p class="korak">Vsaki enostavni izjavi določi vrednost. Pri „za vsak“ išči protiprimer, pri „obstaja“ en primer.</p><div class="na-nalogi"><p>\(91 = 7 \cdot 13\), zato \(A = 0\) in \(B = 1\).</p></div></li>
               <li><p class="korak">Vrednosti združi s pravilnostno tabelo povezave.</p><div class="na-nalogi"><p>\(A \lor B = 0 \lor 1 = 1\). Izjava je pravilna.</p></div></li>
               </ol>
@@ -276,10 +245,9 @@
               <ol class="postopek">
               <li><p class="korak">Določi vrednost: pri \(\forall\) išči protiprimer, pri \(\exists\) en primer.</p><div class="na-nalogi"><p>Za \(n = 1\) je \(1^2 = 1\), kar ni večje od \(1\). Protiprimer obstaja, zato je izjava nepravilna (\(0\)).</p></div></li>
               <li><div class="korak-s-pravilom"><div class="korak-s-pravilom-besedilo"><p class="korak">Negacija: najprej zamenjaj kvantifikator (\(\forall \leftrightarrow \exists\)), nato negiraj izjavno formo za njim.</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>\(\forall n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 &gt; n\)</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>\(\exists n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 \le n\)</span></p><p>Pri negiranju izjavne forme se znak obrne: \(&gt;\) postane \(\le\), \(&lt;\) postane \(\ge\), \(=\) postane \(\ne\) (in obratno). Zato \(n^2 &gt; n\) postane \(n^2 \le n\) in ne \(n^2 &lt; n\).</p></div></div>
-              <aside class="pravilo-okvir"><p class="pravilo-okvir-naslov">Pravilo</p><p>\(\neg(\forall x: P(x)) \equiv \exists x: \neg P(x)\)</p><p>\(\neg(\exists x: P(x)) \equiv \forall x: \neg P(x)\)</p></aside></div></li>
+              <aside class="pravilo-okvir"><p class="pravilo-okvir-naslov">Pravilo</p><p class="pravilo-roka">¬(∀x: P(x)) ≡ ∃x: ¬P(x)</p><p class="pravilo-roka">¬(∃x: P(x)) ≡ ∀x: ¬P(x)</p></aside></div></li>
               <li><p class="korak">Preveri: negacija mora imeti nasprotno vrednost kot prvotna izjava.</p><div class="na-nalogi"><p>Negacija je pravilna (\(1\)), saj zanjo velja primer \(n = 1\). Prvotna je \(0\), negacija \(1\), torej se ujema.</p></div></li>
               </ol>
-              <div class="pazi"><strong>Pazi:</strong> negacija od „vsi dijaki so pisali 5“ ni „noben dijak ni pisal 5“, ampak „vsaj en dijak ni pisal 5“.</div>
               <h5>Še nekaj primerov</h5><ol class="postopek primeri">
               <li><p class="korak">Zapišite negacijo izjave \(\exists x \in \mathbb{R}: x^2 \lt 0\) in določite vrednost obeh.</p><div class="na-nalogi"><p>kvadrat realnega števila ni negativen, primera ni: izjava \(= 0\)</p><p>zamenjaj kvantifikator: \(\forall x \in \mathbb{R}\)</p><p>negiraj formo: \(x^2 \lt 0\) postane \(x^2 \ge 0\)</p><p>negacija: \(\forall x \in \mathbb{R}: x^2 \ge 0\), vrednost \(1\)</p></div></li>
               <li><p class="korak">Zapišite negacijo izjave \(\forall n \in \mathbb{N}: 2n \ne 10\) in določite vrednost obeh.</p><div class="na-nalogi"><p>za \(n = 5\) je \(2n = 10\): protiprimer, izjava \(= 0\)</p><p>zamenjaj kvantifikator: \(\exists n \in \mathbb{N}\)</p><p>negiraj formo: \(\ne\) postane \(=\)</p><p>negacija: \(\exists n \in \mathbb{N}: 2n = 10\), vrednost \(1\)</p></div></li>
@@ -293,8 +261,7 @@
              ============================================================ -->
         <section class="sklop" id="sklop-2">
           <header class="sklop-header">
-            <span class="sklop-num">4.1.2</span>
-            <h2>Sestavljene izjave</h2>
+            <h2>2. Sestavljene izjave</h2>
             <p>Zapis s simboli, računanje vrednosti in negiranje sestavljenih izjav.</p>
           </header>
           <div class="sklop-video" data-yt="matematika/osnove_logike/sklop-2" hidden></div><!-- /sklop-video -->
@@ -321,7 +288,7 @@
             <p>Primer:<br>\(A\): „Sonce sije.“<br>\(B\): „Grem na kopanje.“<br>Poved „Če sonce ne sije, ne grem na kopanje.“ zapišemo kot \(\neg A \Rightarrow \neg B\).</p>
 
             <h4>Vrednost sestavljene izjave</h4>
-            <p>Če poznaš vrednosti enostavnih izjav, vrednost sestavljene izračunaš <strong>od znotraj navzven</strong>, natanko tako kot račun s števili: najprej oklepaji, nato po vrstnem redu operacij (glej <a href="#sklop-3">4.1.3</a>).</p>
+            <p>Če poznaš vrednosti enostavnih izjav, vrednost sestavljene izračunaš <strong>od znotraj navzven</strong>, natanko tako kot račun s števili: najprej oklepaji, nato po vrstnem redu operacij (glej <a href="#sklop-3">podpoglavje 3</a>).</p>
             <p>Za \(A = 1\), \(B = 0\), \(C = 1\): \(\;(A \lor B) \Rightarrow (\neg C \land B) = (1 \lor 0) \Rightarrow (0 \land 0) = 1 \Rightarrow 0 = 0\).</p>
 
             <h4>Sklepanje nazaj: iz vrednosti sestavljene na vrednosti enostavnih</h4>
@@ -439,8 +406,7 @@
              ============================================================ -->
         <section class="sklop" id="sklop-3">
           <header class="sklop-header">
-            <span class="sklop-num">4.1.3</span>
-            <h2>Vrstni red operacij</h2>
+            <h2>3. Vrstni red operacij</h2>
             <p>Kako preberemo izjavo brez oklepajev in kje jih postavimo.</p>
           </header>
           <div class="sklop-video" data-yt="matematika/osnove_logike/sklop-3" hidden></div><!-- /sklop-video -->
@@ -449,7 +415,12 @@
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Tako kot pri računanju s števili (najprej potence, nato množenje, nato seštevanje) imajo tudi logične povezave določeno <strong>prednost</strong>. Od najmočnejše do najšibkejše:</p>
-            <div class="formula-card">\(1.\ \neg \qquad 2.\ \land \qquad 3.\ \lor \qquad 4.\ \Rightarrow \qquad 5.\ \Leftrightarrow\)</div>
+            <div class="pravilo pravilo--prednost">
+              <div class="pravilo-besedilo">
+                <div class="pravilo-vrh"><strong>Vrstni red povezav</strong></div>
+                <ol class="pravilo-vrstice prednost-seznam"><li><span class="prednost-st">1.</span><span class="kv-znak">\(\neg\)</span>negacija</li><li><span class="prednost-st">2.</span><span class="kv-znak">\(\land\)</span>konjunkcija</li><li><span class="prednost-st">3.</span><span class="kv-znak">\(\lor\)</span>disjunkcija</li><li><span class="prednost-st">4.</span><span class="kv-znak">\(\Rightarrow\)</span>implikacija</li><li><span class="prednost-st">5.</span><span class="kv-znak">\(\Leftrightarrow\)</span>ekvivalenca</li></ol>
+              </div>
+            </div>
             <p>Oklepaji imajo vedno prednost pred vsem. Negacija se nanaša samo na izjavo (ali oklepaj), ki stoji <strong>neposredno</strong> za njo.</p>
             <ul>
               <li>\(\neg A \land B\) pomeni \((\neg A) \land B\), ne \(\neg(A \land B)\).</li>
@@ -457,7 +428,6 @@
               <li>\(A \land B \Rightarrow C\) pomeni \((A \land B) \Rightarrow C\).</li>
               <li>\(A \Rightarrow B \Leftrightarrow \neg B \Rightarrow \neg A\) pomeni \((A \Rightarrow B) \Leftrightarrow (\neg B \Rightarrow \neg A)\).</li>
             </ul>
-            <p>Pomnilo: \(\land\) je „logično množenje“ (\(1 \cdot 1 = 1\), sicer \(0\)), \(\lor\) pa „logično seštevanje“ (\(0 + 0 = 0\), sicer \(1\)). Zato \(\land\) veže močneje kot \(\lor\).</p>
             <div class="pazi"><strong>Nasvet za maturo:</strong> tudi kadar oklepaji niso nujni, jih piši. Napačno prebrana izjava pomeni napačno tabelo, pa čeprav je postopek pravilen.</div>
           </div>
 
@@ -488,8 +458,7 @@
              ============================================================ -->
         <section class="sklop" id="sklop-4">
           <header class="sklop-header">
-            <span class="sklop-num">4.1.4</span>
-            <h2>Tavtologija</h2>
+            <h2>4. Tavtologija</h2>
             <p>Izjave, ki so vedno pravilne, in kako to preverimo s pravilnostno tabelo.</p>
           </header>
           <div class="sklop-video" data-yt="matematika/osnove_logike/sklop-4" hidden></div><!-- /sklop-video -->
@@ -498,16 +467,23 @@
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p><strong>Tavtologija</strong> je sestavljena izjava, ki je pravilna pri <strong>vseh</strong> možnih vrednostih enostavnih izjav. <strong>Protislovje</strong> (kontradikcija) je izjava, ki je vedno nepravilna.</p>
-            <div class="concept-list two-col">
-              <div class="concept">
-                <h4>Tavtologiji</h4>
-                <div class="concept-formula">\(A \lor \neg A\), \(\;(A \land B) \Rightarrow A\)</div>
-                <p class="concept-desc">Zadnji stolpec tabele so same enice.</p>
+            <div class="pravila">
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \lor \neg A\)</span><strong>Tavtologija</strong></div>
+                  <p class="pravilo-beri">vedno pravilna</p>
+                  <ul class="pravilo-vrstice"><li>Še ena: \((A \land B) \Rightarrow A\)</li></ul>
+                  <p class="pravilo-opis">Zadnji stolpec tabele so <strong>same</strong> <span class="pv lz-r">1</span>.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(\neg A\)</th><th>\(A \lor \neg A\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr></tbody></table>
               </div>
-              <div class="concept">
-                <h4>Protislovje</h4>
-                <div class="concept-formula">\(A \land \neg A\)</div>
-                <p class="concept-desc">Zadnji stolpec tabele so same ničle.</p>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \land \neg A\)</span><strong>Protislovje</strong></div>
+                  <p class="pravilo-beri">vedno nepravilno</p>
+                  <p class="pravilo-opis">Zadnji stolpec tabele so <strong>same</strong> <span class="pv lz-n">0</span>.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(\neg A\)</th><th>\(A \land \neg A\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-n">0</td></tr></tbody></table>
               </div>
             </div>
 
@@ -571,8 +547,7 @@
              ============================================================ -->
         <section class="sklop" id="sklop-5">
           <header class="sklop-header">
-            <span class="sklop-num">4.1.5</span>
-            <h2>Enakovredne izjave</h2>
+            <h2>5. Enakovredne izjave</h2>
             <p>Kdaj imata dve izjavi isti pomen, zakoni logike in obrat ter kontrapozicija implikacije.</p>
           </header>
           <div class="sklop-video" data-yt="matematika/osnove_logike/sklop-5" hidden></div><!-- /sklop-video -->
@@ -583,40 +558,44 @@
             <p>Izjavi \(X\) in \(Y\) sta <strong>enakovredni</strong> (\(X \equiv Y\)), če imata pri vseh vrednostih enostavnih izjav <strong>enako vrednost</strong>, torej enaka zadnja stolpca v tabeli. Enakovredno: izjava \(X \Leftrightarrow Y\) je tavtologija.</p>
 
             <h4>Najpomembnejše enakovrednosti (zakoni logike)</h4>
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>Ime</th><th>Enakovrednost</th></tr></thead>
-                <tbody>
-                  <tr><td>dvojna negacija</td><td>\(\neg\neg A \equiv A\)</td></tr>
-                  <tr><td>komutativnost</td><td>\(A \land B \equiv B \land A\), \(\;A \lor B \equiv B \lor A\)</td></tr>
-                  <tr><td>asociativnost</td><td>\((A \land B) \land C \equiv A \land (B \land C)\)</td></tr>
-                  <tr><td>distributivnost</td><td>\(A \land (B \lor C) \equiv (A \land B) \lor (A \land C)\)<br>\(A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)\)</td></tr>
-                  <tr><td>De Morganova zakona</td><td>\(\neg(A \land B) \equiv \neg A \lor \neg B\), \(\;\neg(A \lor B) \equiv \neg A \land \neg B\)</td></tr>
-                  <tr><td>implikacija z \(\lor\)</td><td>\(A \Rightarrow B \equiv \neg A \lor B\)</td></tr>
-                  <tr><td>kontrapozicija</td><td>\(A \Rightarrow B \equiv \neg B \Rightarrow \neg A\)</td></tr>
-                  <tr><td>ekvivalenca</td><td>\(A \Leftrightarrow B \equiv (A \Rightarrow B) \land (B \Rightarrow A)\)</td></tr>
-                  <tr><td>absorpcija</td><td>\(A \land (A \lor B) \equiv A\), \(\;A \lor (A \land B) \equiv A\)</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <ul class="zakoni">
+              <li><span class="zakon-ime">Dvojna negacija</span><span class="zakon-f">\(\neg\neg A \equiv A\)</span></li>
+              <li><span class="zakon-ime">Implikacija z \(\lor\)</span><span class="zakon-f">\(A \Rightarrow B \equiv \neg A \lor B\)</span></li>
+              <li><span class="zakon-ime">Kontrapozicija</span><span class="zakon-f">\(A \Rightarrow B \equiv \neg B \Rightarrow \neg A\)</span></li>
+              <li><span class="zakon-ime">Ekvivalenca</span><span class="zakon-f">\(A \Leftrightarrow B \equiv (A \Rightarrow B) \land (B \Rightarrow A)\)</span></li>
+              <li><span class="zakon-ime">Komutativnost</span><span class="zakon-f">\(A \land B \equiv B \land A\)</span><span class="zakon-f">\(A \lor B \equiv B \lor A\)</span></li>
+              <li><span class="zakon-ime">Asociativnost</span><span class="zakon-f">\((A \land B) \land C \equiv A \land (B \land C)\)</span><span class="zakon-f">\((A \lor B) \lor C \equiv A \lor (B \lor C)\)</span></li>
+              <li><span class="zakon-ime">Distributivnost</span><span class="zakon-f">\(A \land (B \lor C) \equiv (A \land B) \lor (A \land C)\)</span><span class="zakon-f">\(A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)\)</span></li>
+              <li><span class="zakon-ime">De Morganova zakona</span><span class="zakon-f">\(\neg(A \land B) \equiv \neg A \lor \neg B\)</span><span class="zakon-f">\(\neg(A \lor B) \equiv \neg A \land \neg B\)</span></li>
+              <li><span class="zakon-ime">Absorpcija</span><span class="zakon-f">\(A \land (A \lor B) \equiv A\)</span><span class="zakon-f">\(A \lor (A \land B) \equiv A\)</span></li>
+            </ul>
 
             <h4>Obrat, nasprotna in kontrapozicija implikacije</h4>
             <p>Iz implikacije \(A \Rightarrow B\) lahko naredimo tri nove implikacije. Samo ena je enakovredna prvotni:</p>
-            <div class="concept-list two-col">
-              <div class="concept">
-                <h4>Kontrapozicija (enakovredna)</h4>
-                <div class="concept-formula">\(\neg B \Rightarrow \neg A\)</div>
-                <p class="concept-desc"><strong>Enakovredna</strong> \(A \Rightarrow B\). „Če dežuje, so ceste mokre“ ≡ „Če ceste niso mokre, ne dežuje.“</p>
+            <div class="pravila">
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(\neg B \Rightarrow \neg A\)</span><strong>Kontrapozicija</strong></div>
+                  <p class="pravilo-beri">„če ne \(B\), potem ne \(A\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-r">\(\equiv\)</span> \(A \Rightarrow B\) &nbsp;<strong>enakovredna</strong></li></ul>
+                  <p class="pravilo-opis">„Če dežuje, so ceste mokre“ ≡ „Če ceste niso mokre, ne dežuje.“</p>
+                </div>
               </div>
-              <div class="concept">
-                <h4>Obrat (ni enakovreden)</h4>
-                <div class="concept-formula">\(B \Rightarrow A\)</div>
-                <p class="concept-desc">Ni enakovredna. „Če so ceste mokre, dežuje“ ne drži (cesto lahko pere cisterna).</p>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(B \Rightarrow A\)</span><strong>Obrat</strong></div>
+                  <p class="pravilo-beri">„če \(B\), potem \(A\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-n">\(\not\equiv\)</span> \(A \Rightarrow B\) &nbsp;ni enakovreden</li></ul>
+                  <p class="pravilo-opis">„Če so ceste mokre, dežuje“ ne drži (cesto lahko pere cisterna).</p>
+                </div>
               </div>
-              <div class="concept">
-                <h4>Nasprotna (ni enakovredna)</h4>
-                <div class="concept-formula">\(\neg A \Rightarrow \neg B\)</div>
-                <p class="concept-desc">Ni enakovredna prvotni, je pa enakovredna obratu.</p>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(\neg A \Rightarrow \neg B\)</span><strong>Nasprotna</strong></div>
+                  <p class="pravilo-beri">„če ne \(A\), potem ne \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-n">\(\not\equiv\)</span> \(A \Rightarrow B\) &nbsp;ni enakovredna</li><li><span class="pv lz-r">\(\equiv\)</span> \(B \Rightarrow A\) &nbsp;enakovredna obratu</li></ul>
+                  <p class="pravilo-opis">Nasprotna in obrat sta kontrapoziciji druga druge.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -689,17 +668,17 @@
           <div class="subsection-head">
             <h2>Pogoste napake</h2>
           </div>
-          <div class="info-card">
-            <ul>
-              <li>Implikacija \(0 \Rightarrow 0\) ali \(0 \Rightarrow 1\) je <strong>pravilna</strong>, ne nepravilna.</li>
-              <li>„Ali“ v logiki je vključujoči: \(1 \lor 1 = 1\).</li>
-              <li>Negacija \(A \Rightarrow B\) je \(A \land \neg B\), ne \(\neg A \Rightarrow \neg B\).</li>
-              <li>Pri De Morganu pozabiš zamenjati \(\land\) in \(\lor\).</li>
-              <li>Pri negaciji kvantifikatorja pozabiš zamenjati \(\forall\) in \(\exists\).</li>
-              <li>Pri negiranju izjavne forme \(&gt;\) zamenjaš z \(&lt;\) namesto z \(\le\) (in \(&lt;\) z \(&gt;\) namesto z \(\ge\)).</li>
-              <li>Tabela za 3 izjave ima 8 vrstic, ne 6.</li>
-              <li>\(\neg A \land B\) prebereš kot \(\neg(A \land B)\).</li>
-              <li>Obrat implikacije zamenjaš s kontrapozicijo.</li>
+          <div class="info-card napake-okvir">
+            <ul class="napake">
+              <li><span class="napaka-ime">Implikacija z 0 spredaj</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(0 \Rightarrow 1 = 0\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(0 \Rightarrow 0 = 1\), \(\;0 \Rightarrow 1 = 1\)</span></span></li>
+              <li><span class="napaka-ime">„Ali“ je vključujoči</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(1 \lor 1 = 0\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(1 \lor 1 = 1\)</span></span></li>
+              <li><span class="napaka-ime">Negacija implikacije</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(\neg(A \Rightarrow B) \equiv \neg A \Rightarrow \neg B\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(\neg(A \Rightarrow B) \equiv A \land \neg B\)</span></span></li>
+              <li><span class="napaka-ime">De Morgan: zamenjaj \(\land\) in \(\lor\)</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(\neg(A \land B) \equiv \neg A \land \neg B\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(\neg(A \land B) \equiv \neg A \lor \neg B\)</span></span></li>
+              <li><span class="napaka-ime">Negacija kvantifikatorja</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(\neg(\forall x: P(x)) \equiv \forall x: \neg P(x)\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(\neg(\forall x: P(x)) \equiv \exists x: \neg P(x)\)</span></span></li>
+              <li><span class="napaka-ime">Negacija neenakosti</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(\neg(x \gt 3)\) je \(x \lt 3\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(\neg(x \gt 3)\) je \(x \le 3\)</span></span></li>
+              <li><span class="napaka-ime">Število vrstic v tabeli</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>3 izjave: 6 vrstic</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>3 izjave: \(2^3 = 8\) vrstic</span></span></li>
+              <li><span class="napaka-ime">Negacija veže samo najbližjo izjavo</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(\neg A \land B\) je \(\neg(A \land B)\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(\neg A \land B\) je \((\neg A) \land B\)</span></span></li>
+              <li><span class="napaka-ime">Obrat ni kontrapozicija</span><span class="napaka-vrsta napaka-ne"><span class="pv lz-n">✗</span><span>\(A \Rightarrow B \equiv B \Rightarrow A\)</span></span><span class="napaka-vrsta napaka-da"><span class="pv lz-r">✓</span><span>\(A \Rightarrow B \equiv \neg B \Rightarrow \neg A\)</span></span></li>
             </ul>
           </div>
         </section>
@@ -710,14 +689,30 @@
             <h2>Vadi naprej</h2>
             <p>Ko predelaš razlago, preveri znanje z nalogami.</p>
           </div>
-          <div class="link-list">
-            <a class="link-item" href="/views/matematika/matura/matura.html">
-              <span class="link-item-text">
-                <strong>Maturitetne pole</strong>
-                <small>Rešuj prave izpitne pole</small>
-              </span>
-              <span class="arrow">→</span>
-            </a>
+          <div class="info-card vadi-okvir">
+            <div class="link-list">
+              <a class="link-item" href="/views/matematika/matura/po_snovi/naloge.html?poglavje=osnove_logike">
+                <span class="link-item-text">
+                  <strong>Maturitetne pole po snovi</strong>
+                  <small>Osnove logike · naloge z matur</small>
+                </span>
+                <span class="arrow">→</span>
+              </a>
+              <a class="link-item" href="/views/matematika/naloge/naloge.html?snov=osnove_logike">
+                <span class="link-item-text">
+                  <strong>Naloge po snovi</strong>
+                  <small>Osnove logike · od lažjih do težjih</small>
+                </span>
+                <span class="arrow">→</span>
+              </a>
+              <a class="link-item" href="/views/matematika/ustni/kviz.html?snov=osnove_logike">
+                <span class="link-item-text">
+                  <strong>Ustna matura po snovi</strong>
+                  <small>Osnove logike · kviz za ustni izpit</small>
+                </span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
           </div>
         </section>
 
