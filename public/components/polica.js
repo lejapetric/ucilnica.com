@@ -85,6 +85,26 @@
     poklicna_anglescina: { snov: ["izpit_pm_anglescina", "bralno_razumevanje_pm", "slusno_razumevanje_pm", "krajsi_sestavek_pm",
       "daljsi_sestavek_pm", "ustni_izpit_pm", "strokovna_anglescina_pm"] }
   };
+  // Police »Matura« in »Naloge« na strani predmeta, po predmetih:
+  // privzeto = pregled mature in naloge za vajo vzame, tudi če stran predmeta nanju ne kaže,
+  // brezPregleda = brez knjige za pregled mature (matura.html), naslovi = [pot, naslov knjige],
+  // vNaloge = strani, ki gredo s police Matura na polico Naloge, brezOpisa = knjige brez opisa pod polico.
+  var POLICA_MATURA = {
+    matematika: {
+      brezPregleda: true,
+      privzeto: true,
+      naslovi: [
+        [/\/matura\/pole\/pole\.html$/, "Maturitetne pole"],
+        [/\/matura\/po_snovi\/po_snovi\.html$/, "Maturitetne pole po snovi"],
+        [/\/ustni\/ustni\.html$/, "Ustni izpit"],
+        [/\/ustni\/kviz\.html$/, "Kviz za ustni izpit"]
+      ],
+      vNaloge: /\/matura\/po_snovi\/|\/ustni\/kviz\.html$/,
+      brezOpisa: /\/ustni\/ustni\.html$|\/naloge\/naloge\.html$/,
+      namigMatura: "Vse za maturo.",
+      namigNaloge: "Vaja dela mojstra."
+    }
+  };
   function slugPoglavja(href) {
     var m = /\/snov\/([a-z0-9_]+)\//.exec(pot(href));
     return m ? m[1] : null;
@@ -281,11 +301,17 @@
     }
 
     vrste.textContent = "";
+    // na telefonu (knjige ena pod drugo) je tablica z imenom na vrhu police
+    if (naTelefonu && ovoj._ime) {
+      var glava = el("div", "polica-glava");
+      glava.appendChild(el("span", "polica-tablica", ovoj._ime));
+      vrste.appendChild(glava);
+    }
     skupine.forEach(function (skupina, i) {
       var vrsta = el("div", "polica");
       skupina.forEach(function (k) { vrsta.appendChild(k); });
       var deska = el("div", "polica-deska");
-      if (i === skupine.length - 1 && ovoj._ime) {
+      if (!naTelefonu && i === skupine.length - 1 && ovoj._ime) {
         deska.appendChild(el("span", "polica-tablica", ovoj._ime));
       }
       vrste.appendChild(vrsta);
@@ -397,14 +423,15 @@
     else if (telefonMq.addListener) telefonMq.addListener(obMenjavi);
   }
 
-  // Oštevilčena poglavja iz seznamov .link-list / .two-col.
+  // Poglavja iz seznamov .link-list / .two-col: oštevilčena ali označena z data-poglavja
+  // (seznam poglavij brez številk v naslovih).
   function seznamiPoglavij(koren) {
     var out = [];
     koren.querySelectorAll(".link-list, .two-col").forEach(function (seznam) {
       var povezave = Array.prototype.slice.call(seznam.querySelectorAll(":scope > a.link-item"));
       if (!povezave.length) return;
       var stevilcene = povezave.filter(function (a) { return STEVILKA.test(besedilo(a, "strong")); });
-      if (stevilcene.length < povezave.length * 0.75) return;
+      if (!seznam.hasAttribute("data-poglavja") && stevilcene.length < povezave.length * 0.75) return;
       out.push({ seznam: seznam, povezave: povezave });
     });
     // kratki seznami (npr. »Izpit« z enim poglavjem) štejejo, če je poglavij skupaj vsaj 4
@@ -537,6 +564,10 @@
       });
     }
 
+    function brezOpisa(p) {
+      var b = (POLICA_MATURA[predmet] || {}).brezOpisa;
+      return !!(b && b.test(p));
+    }
     function knjigaStrani(x, i, oznaka, naslov) {
       var a = x.a;
       porabljene[x.pot] = true;
@@ -544,7 +575,7 @@
         oznaka: oznaka,
         naslov: naslov,
         znak: osnova(predmet),
-        opis: besedilo(a, "small") || besedilo(a.closest(".link-item") || a, "small"),
+        opis: brezOpisa(x.pot) ? "" : besedilo(a, "small") || besedilo(a.closest(".link-item") || a, "small"),
         barva: odtenek(BARVA[osnova(predmet)] || "#2F55D4", i + 1),
         sirina: 92,
         visina: [324, 306, 316, 296][i % 4]
@@ -581,8 +612,17 @@
       });
 
       // matura in naloge
-      var jeVaja = function (p) { return /\/naloge\//.test(p) || /\/matura\/vaja\//.test(p); };
-      var matura = strani.filter(function (x) { return !jeVaja(x.pot); });
+      var nm = POLICA_MATURA[predmet] || {};
+      var jeVaja = function (p) {
+        return /\/naloge\//.test(p) || /\/matura\/vaja\//.test(p) || !!(nm.vNaloge && nm.vNaloge.test(p));
+      };
+      var naslovStrani = function (x, naslov) {
+        (nm.naslovi || []).forEach(function (n) { if (n[0].test(x.pot)) naslov = n[1]; });
+        return naslov;
+      };
+      var matura = strani.filter(function (x) {
+        return !jeVaja(x.pot) && !(nm.brezPregleda && /\/matura\/matura\.html$/.test(x.pot));
+      });
       var naloge = strani.filter(function (x) { return jeVaja(x.pot); });
       var vrstni = function (p) {
         return /matura\.html$/.test(p) ? 0 : /pole/.test(p) ? 1 : /po_snovi/.test(p) ? 2 : /\/ustni\//.test(p) ? 3 : 4;
@@ -596,7 +636,16 @@
         var naslov = besedilo(x.a, "strong") || x.a.textContent.trim();
         if (/\/matura\/matura\.html$/.test(x.pot)) naslov = "Pregled mature";
         naslov = naslov.replace(/^Maturitetne naloge po snovi$/, "Naloge po snovi");
+        naslov = naslovStrani(x, naslov);
         return knjigaStrani(x, i, /\/ustni\//.test(x.pot) ? "Ustni" : "Matura", naslov);
+      });
+      // naloge pred pripravo: strani na polici Naloge ne pridejo še enkrat med dodatne
+      var nalogeKnjige = naloge.map(function (x, i) {
+        var naslov = besedilo(x.a, "strong") || x.a.textContent.trim();
+        if (/\/naloge\/naloge\.html$/.test(x.pot)) naslov = "Naloge za vajo";
+        naslov = naslovStrani(x, naslov);
+        return knjigaStrani(x, i + 2,
+          /\/ustni\//.test(x.pot) ? "Ustni" : /\/matura\/po_snovi\//.test(x.pot) ? "Matura" : "Vaja", naslov);
       });
       if (priprava) {
         // dodatne strani, ki so že med maturitetnimi (npr. zgradba izpita = matura.html), izpustimo
@@ -606,20 +655,15 @@
           maturaKnjige.push(k);
         });
       }
-      var nalogeKnjige = naloge.map(function (x, i) {
-        var naslov = besedilo(x.a, "strong") || x.a.textContent.trim();
-        if (/\/naloge\/naloge\.html$/.test(x.pot)) naslov = "Naloge za vajo";
-        return knjigaStrani(x, i + 2, "Vaja", naslov);
-      });
 
       if (maturaKnjige.length) {
         dodaj(polica(maturaKnjige, {
-          ime: "Matura", namig: "Pole, naloge po snovi in izpit.", razred: "polica--ozka"
+          ime: "Matura", namig: nm.namigMatura || "Pole, naloge po snovi in izpit.", razred: "polica--ozka"
         }));
       }
       if (nalogeKnjige.length) {
         dodaj(polica(nalogeKnjige, {
-          ime: "Naloge", namig: "Vaja in vadbene pole.", razred: "polica--ozka"
+          ime: "Naloge", namig: nm.namigNaloge || "Vaja in vadbene pole.", razred: "polica--ozka"
         }));
       }
       skrijPorabljene();
@@ -633,15 +677,30 @@
       }).catch(function () { return []; });
 
     // matura in naloge: s te strani in s pregleda mature (matura.html)
+    // Predmet s POLICA_MATURA.privzeto: če stran nanju ne kaže, vzamemo privzeti
+    // pregled mature in naloge za vajo predmeta.
+    var privzeto = !!(POLICA_MATURA[predmet] || {}).privzeto;
     var strani = maturaPovezave(document);
     var pregled = strani.filter(function (x) { return /\/matura\/matura\.html$/.test(x.pot); })[0];
-    var vse = !pregled ? Promise.resolve(strani) :
-      fetch(pregled.pot).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+    var pregledPot = pregled ? pregled.pot : "/views/" + predmet + "/matura/matura.html";
+    var nalogePot = "/views/" + predmet + "/naloge/naloge.html";
+    var zNalogami = !privzeto || strani.some(function (x) { return x.pot === nalogePot; }) ? Promise.resolve(strani) :
+      fetch(nalogePot, { method: "HEAD" }).then(function (r) {
+        if (!r.ok) return strani;
+        var a = el("a");
+        a.href = nalogePot;
+        a.appendChild(el("strong", "", "Naloge za vajo"));
+        return strani.concat([{ pot: nalogePot, a: a }]);
+      }).catch(function () { return strani; });
+    var vse = zNalogami.then(function (strani) {
+      if (!pregled && !privzeto) return strani;
+      return fetch(pregledPot).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
         var pod = html ? maturaPovezave(new DOMParser().parseFromString(html, "text/html")) : [];
         return strani.concat(pod.filter(function (x) {
           return !strani.some(function (y) { return y.pot === x.pot; });
         }));
       }).catch(function () { return strani; });
+    });
 
     Promise.all([snov, vse]).then(function (r) { postaviPolice(r[0], r[1]); });
   }
