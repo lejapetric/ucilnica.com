@@ -128,10 +128,10 @@ function loadMathJax() {
   document.head.appendChild(script);
 }
 
-// Matematika: listek »Pazi« (predmeti/matematika.css) stoji ob besedilu, na katerega se nanaša:
+// Listek »Pazi« (predmeti/osnova.css) stoji ob besedilu, na katerega se nanaša:
 // za postopkom ob zadnjem koraku, za odstavkom ob tem odstavku (besedilo ga obteka).
 function initPaziListki() {
-  if (document.documentElement.dataset.predmet !== "matematika") return;
+  if (!document.documentElement.dataset.predmet) return;
   for (const pazi of document.querySelectorAll(".view .pazi")) {
     // rdeč listek samo za »Pazi:«, nasveti (»Nasvet za maturo:«, »Hitrejša pot:« …) so modri
     const oznaka = pazi.querySelector(":scope > strong:first-child")?.textContent.trim() ?? "";

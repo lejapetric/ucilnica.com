@@ -51,8 +51,9 @@
   // Snov, razdeljena na več polic (po številki poglavja iz kataloga).
   var RAZDELITEV = {
     slovenscina: [
-      { ime: "Jezikoslovje", oznaka: /^1\./, namig: "Jezik: od sporazumevanja in glasov do besedila." },
-      { ime: "Književnost", oznaka: /^2\./, namig: "Književnost od antike do druge polovice 20. stoletja." }
+      { ime: "Jezikoslovje", poglavja: ["jezik_sporazumevanje", "jezikovne_zvrsti", "glasoslovje_pravorecje", "pravopis",
+        "besedje", "oblikoslovje", "skladnja", "besedilo"], namig: "Jezik: od sporazumevanja in glasov do besedila." },
+      { ime: "Književnost", namig: "Književnost od antike do druge polovice 20. stoletja." }
     ]
   };
   // Polica »Priprava na maturo«: strani, ki so samo za izpit (zgradba izpita,
@@ -89,6 +90,8 @@
   // privzeto = pregled mature in naloge za vajo vzame, tudi če stran predmeta nanju ne kaže,
   // brezPregleda = brez knjige za pregled mature (matura.html), naslovi = [pot, naslov knjige],
   // vNaloge = strani, ki gredo s police Matura na polico Naloge, brezOpisa = knjige brez opisa pod polico.
+  // Vsi predmeti imajo police urejene kot matematika (POLICA_MATURA.matematika); predmet lahko
+  // dobi svojo nastavitev s svojim ključem.
   var POLICA_MATURA = {
     matematika: {
       brezPregleda: true,
@@ -105,6 +108,9 @@
       namigNaloge: "Vaja dela mojstra."
     }
   };
+  function nastavitevPolice(predmet) {
+    return POLICA_MATURA[predmet] || POLICA_MATURA.matematika;
+  }
   function slugPoglavja(href) {
     var m = /\/snov\/([a-z0-9_]+)\//.exec(pot(href));
     return m ? m[1] : null;
@@ -127,7 +133,10 @@
     if (deli) {
       var ostanek = ostale.slice();
       deli.forEach(function (d) {
-        var tu = ostanek.filter(function (a) { return d.oznaka.test(besedilo(a, "strong")); });
+        // poglavja brez številk: polica po seznamu poglavij (slug); zadnja polica brez seznama vzame ostanek
+        var tu = ostanek.filter(function (a) {
+          return d.poglavja ? d.poglavja.indexOf(slugPoglavja(a.getAttribute("href"))) >= 0 : true;
+        });
         ostanek = ostanek.filter(function (a) { return tu.indexOf(a) < 0; });
         if (tu.length) police.push({ ime: d.ime, namig: d.namig, povezave: tu });
       });
@@ -565,7 +574,7 @@
     }
 
     function brezOpisa(p) {
-      var b = (POLICA_MATURA[predmet] || {}).brezOpisa;
+      var b = nastavitevPolice(predmet).brezOpisa;
       return !!(b && b.test(p));
     }
     function knjigaStrani(x, i, oznaka, naslov) {
@@ -612,7 +621,7 @@
       });
 
       // matura in naloge
-      var nm = POLICA_MATURA[predmet] || {};
+      var nm = nastavitevPolice(predmet);
       var jeVaja = function (p) {
         return /\/naloge\//.test(p) || /\/matura\/vaja\//.test(p) || !!(nm.vNaloge && nm.vNaloge.test(p));
       };
@@ -679,7 +688,7 @@
     // matura in naloge: s te strani in s pregleda mature (matura.html)
     // Predmet s POLICA_MATURA.privzeto: če stran nanju ne kaže, vzamemo privzeti
     // pregled mature in naloge za vajo predmeta.
-    var privzeto = !!(POLICA_MATURA[predmet] || {}).privzeto;
+    var privzeto = !!nastavitevPolice(predmet).privzeto;
     var strani = maturaPovezave(document);
     var pregled = strani.filter(function (x) { return /\/matura\/matura\.html$/.test(x.pot); })[0];
     var pregledPot = pregled ? pregled.pot : "/views/" + predmet + "/matura/matura.html";
