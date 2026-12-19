@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Načrtovanje baze</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> SQL</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,17 +74,22 @@
             </div>
             <p>Integriteta: primarni ključ enoličen in ne NULL, tuji ključ kaže na obstoječi zapis.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Od ER do tabel</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dijak se lahko vpiše v več krožkov, krožek ima več dijakov. Zapiši tabele.</p></div>
+              <h4>Naloga 1: Od ER do tabel</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »relacijski model«, »M:N«.</p><ul class="kljucne"><li>„ER“</li><li>„M:N“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dijak se lahko vpiše v več krožkov, krožek ima več dijakov. Zapiši tabele.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Entitete.</p><div class="na-nalogi"><p>Dijak(id, ime, priimek), Krozek(id, naziv).</p></div></li>
               <li><p class="korak">Povezava M:N.</p><div class="na-nalogi"><p>Vmesna tabela Vpis(dijak_id, krozek_id, datum).</p></div></li>
               <li><p class="korak">Ključi.</p><div class="na-nalogi"><p>PK v Vpis = (dijak_id, krozek_id), oba sta tudi FK.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Bralec si izposodi več knjig, knjigo si izposodi več bralcev.</p><div class="na-nalogi"><p>Bralec(id, ime), Knjiga(id, naslov) <span class="nn-op">/ entitete</span></p><p>Izposoja(bralec_id, knjiga_id, datum) <span class="nn-op">/ povezava M:N</span></p><p>PK = (bralec_id, knjiga_id, datum), bralec_id in knjiga_id sta FK <span class="nn-op">/ ključi</span></p></div></li>
+              <li><p class="korak">Zdravnik pregleda več pacientov, pacient obišče več zdravnikov.</p><div class="na-nalogi"><p>Zdravnik(id, ime), Pacient(id, ime) <span class="nn-op">/ entitete</span></p><p>Pregled(zdravnik_id, pacient_id, datum) <span class="nn-op">/ povezava M:N</span></p><p>PK = (zdravnik_id, pacient_id, datum), zdravnik_id in pacient_id sta FK <span class="nn-op">/ ključi</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -115,39 +119,27 @@
             </div>
             <p><strong>NoSQL</strong>: dokumentne (MongoDB, JSON), ključ-vrednost (Redis), stolpčne, grafne baze; prilagodljiva shema, horizontalno skaliranje.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Poizvedba z združevanjem</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izpiši naziv vsakega krožka in število vpisanih dijakov, samo krožke z vsaj 10 dijaki.</p></div>
+              <h4>Naloga 2: Poizvedba z združevanjem</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »število«, »za vsak«, »vsaj«.</p><ul class="kljucne"><li>„SQL“</li><li>„GROUP BY“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izpiši naziv vsakega krožka in število vpisanih dijakov, samo krožke z vsaj 10 dijaki.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Tabele in povezava.</p><div class="na-nalogi"><p>Krozek JOIN Vpis ON k.id = v.krozek_id.</p></div></li>
               <li><p class="korak">Združevanje.</p><div class="na-nalogi"><p>GROUP BY k.naziv, COUNT(v.dijak_id).</p></div></li>
               <li><p class="korak">Pogoj nad agregatom.</p><div class="na-nalogi"><p>HAVING COUNT(v.dijak_id) >= 10.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ime bralca in število izposoj, samo bralci z več kot 5 izposojami.</p><div class="na-nalogi"><p>Bralec b JOIN Izposoja i ON b.id = i.bralec_id <span class="nn-op">/ tabele, povezava</span></p><p>GROUP BY b.ime, COUNT(i.knjiga_id) <span class="nn-op">/ združevanje</span></p><p>HAVING COUNT(i.knjiga_id) &gt; 5 <span class="nn-op">/ pogoj nad agregatom</span></p></div></li>
+              <li><p class="korak">Ime zdravnika in število pregledov, samo zdravniki z vsaj 20 pregledi.</p><div class="na-nalogi"><p>Zdravnik z JOIN Pregled p ON z.id = p.zdravnik_id <span class="nn-op">/ tabele, povezava</span></p><p>GROUP BY z.ime, COUNT(p.pacient_id) <span class="nn-op">/ združevanje</span></p><p>HAVING COUNT(p.pacient_id) &gt;= 20 <span class="nn-op">/ pogoj nad agregatom</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Od ER do tabel</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Poizvedba z združevanjem</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -161,6 +153,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_racunalnistvo/snov/rac_naslavljanje/rac_naslavljanje_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>IP naslavljanje, podomrežja in VLAN</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_racunalnistvo/snov/rac_algoritmi_programiranje/rac_algoritmi_programiranje_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Algoritmi in programiranje</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

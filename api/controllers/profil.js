@@ -7,6 +7,7 @@ import Priprava from "../models/priprava.js";
 import Branje from "../models/branje.js";
 import Obisk from "../models/obisk.js";
 import { napakaGesla } from "./avtentikacija.js";
+import { napakaUporabniskegaImena, jeZasedeno } from "../utils/uporabnisko-ime.js";
 import { nastaviPrijavo, pobrisiPrijavo } from "../utils/zeton.js";
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -48,20 +49,26 @@ export const izbira = (v, ime, mozne) => {
   return v;
 };
 
-// PATCH /api/jaz  { ime?, priimek?, starost?, sola?, tipSole?, letnik?, letoMature?,
+// PATCH /api/jaz  { uporabniskoIme?, ime?, priimek?, starost?, sola?, tipSole?, letnik?, letoMature?,
 //                   ravenMatematike?, predmeti?: ["matematika", …], slika?,
 //                   nastavitve?: { novice?, opomniki? } }
 const posodobi = async (req, res) => {
   const p = req.body ?? {};
   const u = req.uporabnik;
   try {
-    if ("ime" in p) u.ime = besedilo(p.ime, "Ime", 100, true);
-    if ("priimek" in p) u.priimek = besedilo(p.priimek, "Priimek", 100, true);
+    if ("uporabniskoIme" in p) {
+      const napaka = napakaUporabniskegaImena(p.uporabniskoIme);
+      if (napaka) throw new Napaka(napaka);
+      if (await jeZasedeno(p.uporabniskoIme, u._id)) throw new Napaka("To uporabniško ime je že zasedeno. Izberi drugo.");
+      u.uporabniskoIme = p.uporabniskoIme.trim();
+    }
+    if ("ime" in p) u.ime = besedilo(p.ime, "Ime", 100);
+    if ("priimek" in p) u.priimek = besedilo(p.priimek, "Priimek", 100);
     if ("sola" in p) u.sola = besedilo(p.sola, "Šola", 120);
     if ("starost" in p) u.starost = celo(p.starost, "Starost", 10, 120);
     if ("letnik" in p) u.letnik = celo(p.letnik, "Letnik", 1, 4);
     if ("letoMature" in p) u.letoMature = celo(p.letoMature, "Leto mature", 2000, 2100);
-    if ("tipSole" in p) u.tipSole = izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "gimnazija";
+    if ("tipSole" in p) u.tipSole = izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "neznano";
     if ("ravenMatematike" in p) u.ravenMatematike = izbira(p.ravenMatematike, "Raven matematike", RAVNI);
     if ("predmeti" in p) {
       if (!Array.isArray(p.predmeti) || p.predmeti.length > MAX_PREDMETOV || !p.predmeti.every((x) => PREDMETI.has(x)))

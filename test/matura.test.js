@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import ctrl from "../api/controllers/matura.js";
 
 // Ti testi preverjajo pravila zaklepa, zato ga vklopimo (privzeto je začasno izklopljen).
+process.env.NAROCNINA = "1";
 process.env.ZAKLEP = "1";
 
 function poklici(handler, { params = {}, query = {}, uporabnik = null } = {}) {
@@ -55,7 +57,16 @@ test("pole leta: spomladanski rok pred jesenskim, z nalogami samo na zahtevo", (
 test("vrsta: prave pole RIC (uradna) in vadbene pole (vaja za maturo) sta ločeni", () => {
   const uradne = poklici(ctrl.maturaList, { query: { predmet: "matematika", vrsta: "uradna" } }).body;
   const vadbene = poklici(ctrl.maturaList, { query: { predmet: "matematika", vrsta: "vadbena" } }).body;
-  assert.ok(uradne.length > 0 && vadbene.length > 0);
+  assert.ok(vadbene.length > 0);
+  // Veja production nima pravih pol (api/data/uradne/), dokler dovoljenje RIC ni podpisano:
+  // takrat API ne sme vrniti nobene prave pole ali naloge.
+  if (!existsSync(new URL("../api/data/uradne/", import.meta.url))) {
+    assert.equal(uradne.length, 0);
+    assert.equal(poklici(ctrl.maturaNaloge, { query: { predmet: "matematika", vrsta: "uradna" } }).body.length, 0);
+    assert.ok(vadbene.every((p) => p.vrsta === "vadbena" && !p.id.startsWith("ric-")));
+    return;
+  }
+  assert.ok(uradne.length > 0);
   assert.ok(uradne.every((p) => p.vrsta === "uradna" && p.id.startsWith("ric-")));
   assert.ok(vadbene.every((p) => p.vrsta === "vadbena" && !p.id.startsWith("ric-")));
   // zadnja rešena prava pola je javna tudi, ko obstaja vadbena pola istega roka

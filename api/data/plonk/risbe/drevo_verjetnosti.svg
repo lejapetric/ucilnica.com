@@ -1,0 +1,20 @@
+<svg viewBox="0 0 468 204" width="468" height="204" role="img" aria-label="P(A) = 0,012 + 0,020 = 0,032; P(H₂ | A) = 0,020 / 0,032 = 0,625" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-dv-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<line class="s-k1" x1="34" y1="102" x2="154" y2="50"/>
+<line class="s-k1" x1="34" y1="102" x2="154" y2="154"/>
+<line class="s-k2" x1="154" y1="50" x2="284" y2="30"/>
+<line class="s-pom" x1="154" y1="50" x2="284" y2="70"/>
+<line class="s-k2" x1="154" y1="154" x2="284" y2="134"/>
+<line class="s-pom" x1="154" y1="154" x2="284" y2="174"/>
+<circle class="s-tocka" cx="34" cy="102" r="3.6"/>
+<text class="s-txt-b" x="158" y="42" text-anchor="middle">H₁</text>
+<text class="s-txt-b" x="158" y="170" text-anchor="middle">H₂</text>
+<text class="s-txt-k1" x="88" y="70" text-anchor="end">0,6</text>
+<text class="s-txt-k1" x="88" y="144" text-anchor="end">0,4</text>
+<text class="s-txt-k2" x="218" y="30" text-anchor="middle">0,02</text>
+<text class="s-txt-k2" x="218" y="132" text-anchor="middle">0,05</text>
+<text class="s-txt-k2" x="290" y="35" text-anchor="start">A: 0,6 · 0,02 = 0,012</text>
+<text class="s-txt-b" x="290" y="75" text-anchor="start">Ā</text>
+<text class="s-txt-k2" x="290" y="139" text-anchor="start">A: 0,4 · 0,05 = 0,020</text>
+<text class="s-txt-b" x="290" y="179" text-anchor="start">Ā</text>
+</svg>

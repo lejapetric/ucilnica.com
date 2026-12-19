@@ -7,6 +7,10 @@ import { zbirka } from "./lib.mjs";
 
 const koren = new URL("../../", import.meta.url);
 const snovi = JSON.parse(readFileSync(new URL("api/data/snovi.json", koren)));
+// Ročni popravki posameznih nalog (vsebina, slovnica, tolerance), ki jih predloge ne ustvarijo pravilno.
+// Popravek velja le, če generirana naloga z istim id še ima isto besedilo kot ob popravku (izvirnik).
+const popravki = JSON.parse(readFileSync(new URL("popravki.json", import.meta.url)));
+const uporabljeni = new Set();
 const izbrani = process.argv.slice(2);
 const moduli = readdirSync(new URL("predmeti/", import.meta.url))
   .filter((f) => f.endsWith(".mjs"))
@@ -33,7 +37,18 @@ for (const predmet of moduli) {
     if (skupaj < 50) napake++;
     console.log(`  ${skupaj < 50 ? "✗" : "✓"} ${slug.padEnd(40)} ${String(skupaj).padStart(3)}  (L ${st[1]}, S ${st[2]}, T ${st[3]}, ZT ${st[4]}; višja ${st[5]})`);
   }
+  z.naloge.forEach((n, i) => {
+    const p = popravki[n.id];
+    if (!p) return;
+    if (p.izvirnik !== n.besedilo) {
+      console.log(`  ! popravek ${n.id} ni uporabljen: besedilo naloge se je spremenilo`);
+      return;
+    }
+    z.naloge[i] = p.naloga;
+    uporabljeni.add(n.id);
+  });
   const json = "[\n" + z.naloge.map((n) => JSON.stringify(n)).join(",\n") + "\n]\n";
   writeFileSync(new URL(`api/data/vaje/${predmet}.json`, koren), json);
 }
+if (!izbrani.length) for (const id of Object.keys(popravki)) if (!uporabljeni.has(id)) console.log(`! popravek ${id} ni uporabljen`);
 if (napake) console.log(`\n${napake} snovi ima manj kot 50 nalog.`);

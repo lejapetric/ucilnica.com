@@ -50,11 +50,14 @@ export default function ({ serija, pojmi, vprasanja }) {
     const M = r.int(12, 30) / 10, fi = (Math.asin(1 / M) * 180) / Math.PI;
     return kolicina({ tezavnost: 4, raven: "visja", vrednost: zaokrozi(fi, 3), tol: 0.01, enota: "°", besedilo: `Letalo leti s hitrostjo ${L(M, 1)}-kratne hitrosti zvoka. Kolikšen je polovični kot udarnega (Machovega) stožca?`, rezultat: `${T(fi, 1)}°`, postopek: `<p>\\(\\sin\\alpha = \\frac{c}{v} = \\frac{1}{${L(M, 1)}}\\), \\(\\alpha \\approx ${L(fi, 1)}°\\)</p>` });
   });
-  serija("visja-interferenca", 3, (r) => {
+  serija("visja-interferenca", 3, (r, i) => {
+    // izmenično ojačitev (celo število valovnih dolžin) in oslabitev (liho število polovic)
     const lam = r.int(10, 100) / 100, d1 = r.int(2, 20);
-    const n = r.int(1, 4), d2 = d1 + n * lam;
-    return izbira({ r, tezavnost: 4, raven: "visja", besedilo: `Dva zvočnika v fazi oddajata ton z valovno dolžino ${L(lam, 2)} m. Poslušalec je ${d1} m od prvega in ${L(d2, 2)} m od drugega. Kaj sliši?`, pravilna: "ojačitev (konstruktivna interferenca)", napacne: ["oslabitev (destruktivna interferenca)", "utripanje", "nič, valova se izničita"], postopek: `<p>Razlika poti je \\(${L(d2 - d1, 2)}\\ \\text{m} = ${n}\\lambda\\), celo število valovnih dolžin: ojačitev.</p>` });
+    const n = r.int(1, 4), oslabitev = i % 2 === 1, d2 = d1 + (n + (oslabitev ? 0.5 : 0)) * lam;
+    const ojac = "ojačitev (konstruktivna interferenca)", oslab = "oslabitev (destruktivna interferenca)";
+    return izbira({ r, tezavnost: 4, raven: "visja", besedilo: `Dva zvočnika v fazi oddajata ton z valovno dolžino ${L(lam, 2)} m. Poslušalec je ${d1} m od prvega in ${L(d2, 3)} m od drugega. Kaj sliši?`, pravilna: oslabitev ? oslab : ojac, napacne: [oslabitev ? ojac : oslab, "utripanje", "zvok z dvojno frekvenco"], postopek: oslabitev ? `<p>Razlika poti je \\(${L(d2 - d1, 3)}\\ \\text{m} = ${L(n + 0.5, 1)}\\lambda\\), liho število polovic valovne dolžine: oslabitev.</p>` : `<p>Razlika poti je \\(${L(d2 - d1, 3)}\\ \\text{m} = ${n}\\lambda\\), celo število valovnih dolžin: ojačitev.</p>` });
   });
+
   pojmi([
     ["transverzalno valovanje", "Valovanje, pri katerem delci nihajo pravokotno na smer širjenja."],
     ["longitudinalno valovanje", "Valovanje, pri katerem delci nihajo v smeri širjenja, npr. zvok v zraku."],

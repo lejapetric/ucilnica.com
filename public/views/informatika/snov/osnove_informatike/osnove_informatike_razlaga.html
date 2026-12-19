@@ -24,11 +24,11 @@
 <header class="page-header">
           <span class="page-eyebrow">Informatika · Snov · 4.1</span>
           <h1>Osnove informatike</h1>
-          <p>Informatika se ukvarja s podatki in informacijami: kako jih zajamemo, zapišemo, obdelamo in posredujemo ljudem. Tu so temeljni pojmi, na katere se opirajo vsa nadaljnja poglavja, pomen informacij v družbi in njihovo varovanje ter komuniciranje. Pod razlago so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Informatika se ukvarja s podatki in informacijami: kako jih zajamemo, zapišemo, obdelamo in posredujemo ljudem. Tu so temeljni pojmi, na katere se opirajo vsa nadaljnja poglavja, pomen informacij v družbi in njihovo varovanje ter komuniciranje. Pod razlago so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>4</strong><span>Podpoglavja</span></div>
             <div class="page-meta-item"><strong>9</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~30 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>30 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -53,7 +53,6 @@
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Družbeni vidiki informatike</a></li>
             <li><a href="#sklop-3"><span class="kazalo-st">3</span> Komuniciranje</a></li>
             <li><a href="#sklop-4"><span class="kazalo-st">4</span> Kode in kodiranje</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -141,50 +140,55 @@
             <h4>Entiteta in atribut</h4>
             <p>Ko podatke opisujemo, jih razdelimo na <strong>entitete</strong> (enote), to so stvari, osebe ali dogodki, o katerih zbiramo podatke (dijak, knjiga, izposoja), in <strong>atribute</strong> (lastnosti), ki entiteto opisujejo (ime, priimek, datum rojstva). Konkretna vrednost atributa (Ana, Novak, 3. 5. 2008) je podatek. Ta delitev je osnova podatkovnih baz (glej <a href="/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html">4.4</a>).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Količina informacije in število bitov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V razredu je 32 dijakov. Učitelj naključno izbere enega. Koliko informacije dobimo, ko izvemo, kdo je bil izbran? Koliko bitov potrebujemo za zapis številke dijaka, če jih bo v razredu 33?</p></div>
+              <h4>Naloga 1: Količina informacije in število bitov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> našteto je število enako verjetnih možnosti (izbira, met, žreb, kartice), sprašujejo po količini informacije, po številu vprašanj da/ne ali po številu bitov za zapis.</p><ul class="kljucne"><li>„koliko informacije“</li><li>„enako verjetno“</li><li>„koliko vprašanj da/ne“</li><li>„koliko bitov potrebujemo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Preštej vse enako verjetne možnosti \(n\).</p><div class="na-nalogi"><p>\(n = 32\).</p></div></li>
-              <li><p class="korak">Količina informacije je \(I = \log_2 n\). Če je \(n\) potenca števila 2, poišči eksponent.</p><div class="na-nalogi"><p>\(32 = 2^5\), zato \(I = 5\) bitov.</p></div></li>
-              <li><p class="korak">Za zapis poišči najmanjši \(k\), da je \(2^k \ge n\) (zaokroži navzgor).</p><div class="na-nalogi"><p>Za 33 dijakov: \(2^5 = 32 &lt; 33\), \(2^6 = 64 \ge 33\), potrebujemo 6 bitov.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V razredu je 32 dijakov. Učitelj naključno izbere enega. Koliko informacije dobimo, ko izvemo, kdo je bil izbran? Koliko bitov potrebujemo za zapis številke dijaka, če jih bo v razredu 33?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preštej enako verjetne možnosti.</p><div class="na-nalogi"><p>\(n = 32\) <span class="nn-op">/ dijakov</span></p></div></li>
+              <li><p class="korak">Izračunaj količino informacije.</p><div class="na-nalogi"><p>\(32 = 2^5\) <span class="nn-op">/ potenca 2</span></p><p>\(I = \log_2 32 = 5\) bitov <span class="nn-op">/ \(I = \log_2 n\)</span></p></div></li>
+              <li><p class="korak">Za zapis poišči najmanjši \(k\), da je \(2^k \ge n\).</p><div class="na-nalogi"><p>\(2^5 = 32 \lt 33\) <span class="nn-op">/ premalo</span></p><p>\(2^6 = 64 \ge 33\) <span class="nn-op">/ dovolj</span></p><p>\(k = 6\) bitov <span class="nn-op">/ zaokroži navzgor</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko informacije nosi izid meta kocke?</p><p>\(\log_2 6 = 2{,}58\) bita.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Izmed kart (32 v kompletu) izvlečemo eno. Najprej izvemo le njeno barvo (4 enako zastopane barve). Koliko informacije smo dobili in koliko je še manjka?</p><p>\(\log_2 4 = 2\) bita; do celotnih \(\log_2 32 = 5\) bitov manjkajo še 3 biti.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Koliko različnih znakov lahko zapišemo s 7 biti?</p><p>\(2^7 = 128\) (toliko jih ima osnovna tabela ASCII).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Iz 64 polj šahovnice izberemo eno. Koliko informacije? Koliko bitov za 100 polj?</p><div class="na-nalogi"><p>\(64 = 2^6\), \(I = 6\) bitov <span class="nn-op">/ \(\log_2 n\)</span></p><p>\(2^6 = 64 \lt 100\) <span class="nn-op">/ premalo</span></p><p>\(2^7 = 128 \ge 100\): 7 bitov <span class="nn-op">/ dovolj</span></p></div></li>
+              <li><p class="korak">Koliko informacije nosi met kocke? Koliko bitov za zapis izida?</p><div class="na-nalogi"><p>\(I = \log_2 6 \approx 2{,}58\) bita <span class="nn-op">/ \(\log_2 n\)</span></p><p>\(2^2 = 4 \lt 6\), \(2^3 = 8 \ge 6\) <span class="nn-op">/ potenci</span></p><p>3 biti <span class="nn-op">/ zaokroži navzgor</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Podatek, informacija ali znanje; zvezno ali diskretno</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razvrsti: (a) „1,85“; (b) „Visok si 1,85 m.“; (c) „Ker si visok 1,85 m, boš za posteljo potreboval vsaj 2 m dolgo vzmetnico.“ Ali je višina človeka zvezna ali diskretna količina, in kakšen je njen zapis v računalniku?</p></div>
+              <h4>Naloga 2: Podatek, informacija ali znanje; zvezno ali diskretno</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani so primeri, ki jih je treba uvrstiti med pojme, ali pa naloga zahteva razliko med pojmoma, ponazorjeno s primerom.</p><ul class="kljucne"><li>„razvrsti“</li><li>„razloži razliko“</li><li>„ponazori s primerom“</li><li>„zvezna, diskretna“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razvrsti:</p><p class="izjave-seznam">(a) „1,85“<br>(b) „Visok si 1,85 m.“<br>(c) „Ker si visok 1,85 m, boš za posteljo potreboval vsaj 2 m dolgo vzmetnico.“ Ali je višina človeka zvezna ali diskretna količina, in kakšen je njen zapis v računalniku?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ali ima zapis pomen sam po sebi? Če ne (golo število, znak brez okvira), je podatek.</p><div class="na-nalogi"><p>(a) je podatek.</p></div></li>
               <li><p class="korak">Če zapis v okviru nekaj pove in zmanjša negotovost, je informacija. Če povezuje informacije in vodi k ravnanju ali sklepu, je znanje.</p><div class="na-nalogi"><p>(b) je informacija, (c) je znanje (sklep na podlagi informacije in izkušnje).</p></div></li>
               <li><p class="korak">Za zveznost se vprašaj: ali ima količina lahko katerokoli vrednost na intervalu? Zapis v računalniku je vedno diskreten.</p><div class="na-nalogi"><p>Višina je zvezna količina; v računalniku jo zapišemo diskretno, na primer na centimeter natančno.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Ali je število dijakov v razredu zvezna ali diskretna količina?</p><p>Diskretna (le cela števila).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> V čem se razlikujeta računalniška in informacijska pismenost?</p><p>Prva je spretnost uporabe računalnika, druga sposobnost poiskati, ovrednotiti in uporabiti informacije, tudi brez računalnika.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Razvrsti: a) 1,82, b) „Jan je visok 1,82 m“, c) „Jan bo dosegel koš brez skoka“.</p><div class="na-nalogi"><p>a) brez pomena <span class="nn-op">/ podatek</span></p><p>b) v okviru nekaj pove <span class="nn-op">/ informacija</span></p><p>c) sklep za ravnanje <span class="nn-op">/ znanje</span></p></div></li>
+              <li><p class="korak">Razvrsti: a) 37,9, b) „telesna temperatura je 37,9 °C“, c) „ostani doma, imaš vročino“.</p><div class="na-nalogi"><p>a) brez pomena <span class="nn-op">/ podatek</span></p><p>b) v okviru nekaj pove <span class="nn-op">/ informacija</span></p><p>c) sklep za ravnanje <span class="nn-op">/ znanje</span></p><p>temperatura je zvezna, zapis diskreten <span class="nn-op">/ zveznost</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Entitete in atributi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Knjižnica vodi podatke o članih (številka izkaznice, ime, naslov), knjigah (ISBN, naslov, avtor) in izposojah. Določi entitete in za vsako navedi atribute. Kaj je v tem primeru „Prešernova 5, Kranj“?</p></div>
+              <h4>Naloga 3: Entitete in atributi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je neki sistem ali zbirka podatkov, iščejo, o čem se zbirajo podatki (entitete) in katere lastnosti se zapisujejo (atributi).</p><ul class="kljucne"><li>„entiteta, enota“</li><li>„atribut, lastnost“</li><li>„določi, katere podatke“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Knjižnica vodi podatke o članih (številka izkaznice, ime, naslov), knjigah (ISBN, naslov, avtor) in izposojah. Določi entitete in za vsako navedi atribute. Kaj je v tem primeru „Prešernova 5, Kranj“?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči samostalnike, o katerih se zbira več podatkov: to so entitete. Tudi dogodek (izposoja, nakup) je entiteta.</p><div class="na-nalogi"><p>Entitete: član, knjiga, izposoja.</p></div></li>
               <li><p class="korak">Za vsako entiteto naštej lastnosti, ki jo opisujejo.</p><div class="na-nalogi"><p>Član: številka izkaznice, ime, naslov. Knjiga: ISBN, naslov, avtor. Izposoja: član, knjiga, datum izposoje, datum vrnitve.</p></div></li>
               <li><p class="korak">Konkretna vrednost atributa je podatek.</p><div class="na-nalogi"><p>„Prešernova 5, Kranj“ je vrednost atributa naslov entitete član, torej podatek.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Določi entitete pri spletni trgovini.</p><p>Kupec, izdelek, naročilo (in postavka naročila).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Ali je „barva“ entiteta ali atribut avtomobila?</p><p>Atribut.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določi entitete in atribute pri spletni trgovini.</p><div class="na-nalogi"><p>Kupec: ime, naslov, e-pošta <span class="nn-op">/ entiteta</span></p><p>Izdelek: šifra, naziv, cena <span class="nn-op">/ entiteta</span></p><p>Naročilo: kupec, izdelek, datum, količina <span class="nn-op">/ dogodek je entiteta</span></p></div></li>
+              <li><p class="korak">Določi entitete in atribute pri zdravstvenem domu.</p><div class="na-nalogi"><p>Pacient: ime, številka kartice, naslov <span class="nn-op">/ entiteta</span></p><p>Zdravnik: ime, specializacija <span class="nn-op">/ entiteta</span></p><p>Pregled: pacient, zdravnik, datum, diagnoza <span class="nn-op">/ dogodek</span></p><p>„Prešernova 5“: vrednost atributa naslov <span class="nn-op">/ podatek</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -216,21 +220,23 @@
           <h4>Sodobne digitalne tehnologije</h4>
 <ul><li><strong>Internet stvari (IoT)</strong>: naprave s senzorji, povezane v internet, ki si same izmenjujejo podatke (termostat, ki prilagodi ogrevanje, ko se bližamo domu; pametni števci, ure, avtomobili). Nevarnost: zbiranje osebnih podatkov in slabo zavarovane naprave.</li><li><strong>Veriženje blokov (blockchain)</strong>: zapis transakcij v bloke, ki so z zgoščevalnimi vrednostmi povezani v verigo in hranjeni pri mnogih udeležencih hkrati. Zapis je sledljiv in ga ni mogoče naknadno neopazno spremeniti (kriptovalute, sledenje izdelkom).</li><li><strong>Navidezna resničnost (VR)</strong>: popolnoma računalniško ustvarjeno okolje, v katerega vstopimo z očali (ogled muzeja na drugem koncu sveta brez potovanja, simulatorji). <strong>Obogatena resničnost (AR)</strong> resničnemu pogledu skozi kamero doda računalniške podatke.</li><li><strong>Umetna inteligenca in strojno učenje</strong>: programi, ki se iz velike količine podatkov naučijo prepoznavati vzorce (prepoznavanje govora in slik, priporočila, jezikovni modeli). Lahko se motijo in prevzamejo pristranskost podatkov.</li><li><strong>Računalništvo v oblaku</strong>: podatki in programi so na strežnikih ponudnika in dostopni od kjerkoli; odvisni smo od povezave in zaupamo ponudniku.</li></ul>
             </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Presoja varovanja podatkov in zasebnosti</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fitnes center hrani podatke o članih v preglednici na računalniku pri recepciji, ki ga uporabljajo vsi zaposleni z istim geslom. Za vpis zahteva tudi EMŠO in fotografijo. Oceni ravnanje in predlagaj izboljšave.</p></div>
+              <h4>Naloga 4: Presoja varovanja podatkov in zasebnosti</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je primer ravnanja s podatki, naloga zahteva oceno tveganj ali predloge za zaščito podatkov in zasebnosti.</p><ul class="kljucne"><li>„oceni ravnanje“</li><li>„kako bi zaščitil“</li><li>„osebni podatki“</li><li>„zasebnost“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fitnes center hrani podatke o članih v preglednici na računalniku pri recepciji, ki ga uporabljajo vsi zaposleni z istim geslom. Za vpis zahteva tudi EMŠO in fotografijo. Oceni ravnanje in predlagaj izboljšave.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi, kateri podatki so osebni in ali so za namen res potrebni.</p><div class="na-nalogi"><p>EMŠO za članstvo v fitnesu ni potreben; zbirajo preveč podatkov. Fotografija je smiselna za preverjanje izkaznice, če član privoli.</p></div></li>
               <li><p class="korak">Preveri zaščito pred izgubo: ali obstajajo varnostne kopije?</p><div class="na-nalogi"><p>Podatki so le na enem računalniku; ob okvari se izgubijo. Potrebne so redne varnostne kopije na drugem mestu.</p></div></li>
               <li><p class="korak">Preveri zaščito pred zlorabo: gesla, pravice dostopa, šifriranje.</p><div class="na-nalogi"><p>Skupno geslo ne omogoča sledenja, kdo je kaj spremenil. Vsak zaposleni naj ima svoje geslo in le potrebne pravice; disk naj bo šifriran.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Prejmeš e-pošto „banke“, ki zahteva, da prek povezave potrdiš geslo. Kaj storiš?</p><p>Gre za ribarjenje; povezave ne odpreš, gesla ne vpišeš, sporočilo prijaviš banki.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je pomembno, da so informacije za odločanje pravočasne?</p><p>Zamujena informacija (na primer o padcu cen) ne more več vplivati na odločitev.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Šola objavi seznam dijakov z ocenami na javni spletni strani. Oceni in izboljšaj.</p><div class="na-nalogi"><p>ocene so osebni podatki <span class="nn-op">/ občutljivost</span></p><p>javni dostop za vse <span class="nn-op">/ zloraba</span></p><p>dostop le z geslom, vsak vidi svoje <span class="nn-op">/ izboljšava</span></p></div></li>
+              <li><p class="korak">Podjetje hrani podatke strank na enem disku brez kopije, vsi uporabljajo isto geslo.</p><div class="na-nalogi"><p>ob okvari izguba <span class="nn-op">/ ni kopij</span></p><p>ni sledenja, kdo je kaj spremenil <span class="nn-op">/ skupno geslo</span></p><p>redne kopije, osebna gesla, šifriranje <span class="nn-op">/ izboljšava</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -269,49 +275,55 @@
 </figure>
             <p>Povratna zveza je bistvena, ker brez nje pošiljatelj ne ve, ali je bil razumljen, in ne more popraviti nesporazuma. V kibernetiki je povratna zveza osnova vodenja: sistem primerja dejansko stanje z želenim in ga popravlja.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Sestavine komuniciranja v primeru</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ravnateljica po šolskem ozvočenju sporoči, da bo pouk naslednji dan odpadel. V enem razredu zaradi hrupa obvestila ne slišijo. Določi sestavine komuniciranja. Ali je komuniciranje enosmerno ali dvosmerno? Kako bi ga izboljšal?</p></div>
+              <h4>Naloga 5: Sestavine komuniciranja v primeru</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je primer prenosa sporočila, iščejo pošiljatelja, prejemnika, kanal, šum in povratno zvezo, ali smer komuniciranja.</p><ul class="kljucne"><li>„določi sestavine“</li><li>„kanal, medij“</li><li>„šum“</li><li>„povratna zveza“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ravnateljica po šolskem ozvočenju sporoči, da bo pouk naslednji dan odpadel. V enem razredu zaradi hrupa obvestila ne slišijo. Določi sestavine komuniciranja. Ali je komuniciranje enosmerno ali dvosmerno? Kako bi ga izboljšal?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi pošiljatelja, sporočilo, kanal in prejemnika.</p><div class="na-nalogi"><p>Pošiljatelj ravnateljica, sporočilo „jutri ni pouka“, kanal šolsko ozvočenje, prejemniki dijaki in učitelji.</p></div></li>
               <li><p class="korak">Poišči šum: vse, kar je motilo prenos ali razumevanje.</p><div class="na-nalogi"><p>Hrup v razredu.</p></div></li>
               <li><p class="korak">Ugotovi, ali obstaja povratna zveza (enosmerno ali dvosmerno), in predlagaj izboljšavo.</p><div class="na-nalogi"><p>Enosmerno; ravnateljica ne ve, kdo je sporočilo slišal. Izboljšava: obvestilo še po e-pošti oziroma v e-dnevniku, razredniki potrdijo, da so ga prejeli.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Vodja oddelka pošlje direktorju mesečno poročilo. Katera smer komuniciranja je to?</p><p>Navpično navzgor.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kakšno razmerje komuniciranja je televizijsko poročilo?</p><p>Ena z mnogimi, enosmerno.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Učitelj na tablo napiše domačo nalogo, dijak na zadnji klopi je ne vidi. Sestavine komuniciranja?</p><div class="na-nalogi"><p>učitelj, naloga, tabla, dijaki <span class="nn-op">/ pošiljatelj, sporočilo, kanal, prejemnik</span></p><p>slaba vidljivost <span class="nn-op">/ šum</span></p><p>enosmerno; izboljšava: objava v e-učilnici <span class="nn-op">/ povratna zveza</span></p></div></li>
+              <li><p class="korak">Trgovina pošlje SMS o akciji, nekateri ga imajo za neželenega in ga izbrišejo. Sestavine?</p><div class="na-nalogi"><p>trgovina, akcija, SMS, stranke <span class="nn-op">/ sestavine</span></p><p>preveč sporočil, nezaupanje <span class="nn-op">/ šum</span></p><p>enosmerno; izboljšava: le prijavljenim <span class="nn-op">/ povratna zveza</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Učinkovitost in uspešnost komuniciranja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Društvo želi 200 članov obvestiti o spremembi termina srečanja. Primerjaj tri načine: osebni klic vsakemu članu, objavo na oglasni deski v prostorih društva in e-pošto s prošnjo za potrditev. Kateri je najbolj uspešen in kateri najbolj učinkovit?</p></div>
+              <h4>Naloga 6: Učinkovitost in uspešnost komuniciranja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> primerjajo se različni načini komuniciranja, sprašujejo po uspešnosti (doseženem cilju) in učinkovitosti (porabi sredstev).</p><ul class="kljucne"><li>„uspešnost“</li><li>„učinkovitost“</li><li>„primerjaj načine“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Društvo želi 200 članov obvestiti o spremembi termina srečanja. Primerjaj tri načine: osebni klic vsakemu članu, objavo na oglasni deski v prostorih društva in e-pošto s prošnjo za potrditev. Kateri je najbolj uspešen in kateri najbolj učinkovit?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Za vsak način oceni, ali sporočilo zanesljivo pride do vseh prejemnikov (uspešnost).</p><div class="na-nalogi"><p>Klic: skoraj vsi. Oglasna deska: le tisti, ki pridejo v prostore. E-pošta s potrditvijo: večina, za ostale vemo, da sporočila niso potrdili.</p></div></li>
               <li><p class="korak">Oceni porabo časa in denarja (učinkovitost).</p><div class="na-nalogi"><p>Klic: 200 klicev, več ur dela. Oglasna deska: skoraj nič. E-pošta: nekaj minut.</p></div></li>
               <li><p class="korak">Izberi in utemelji; pogosto je najboljša kombinacija.</p><div class="na-nalogi"><p>Najbolj uspešen je klic, najbolj učinkovita e-pošta s potrditvijo; klic le tistim, ki niso potrdili, združi obe prednosti.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Plakat je bil izdelan hitro in poceni, a ga nihče ni opazil. Je bilo komuniciranje uspešno ali učinkovito?</p><p>Ni bilo uspešno; brez uspešnosti tudi poceni izvedba nima smisla.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kako povratna zveza vpliva na uspešnost?</p><p>Pošiljatelj izve za nesporazum in ga lahko popravi.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Šola obvešča starše o roditeljskem: pismo po pošti, e-dnevnik, SMS. Uspešnost in učinkovitost?</p><div class="na-nalogi"><p>pismo: pride do vseh, drago, počasno <span class="nn-op">/ uspešno, neučinkovito</span></p><p>e-dnevnik: poceni, ne berejo vsi <span class="nn-op">/ učinkovito, manj uspešno</span></p><p>SMS: poceni, preberejo skoraj vsi <span class="nn-op">/ uspešno in učinkovito</span></p></div></li>
+              <li><p class="korak">Podjetje vabi 50 strank: osebni obisk, e-pošta, objava na spletu.</p><div class="na-nalogi"><p>obisk: zanesljivo, zelo drago <span class="nn-op">/ uspešno, neučinkovito</span></p><p>e-pošta s potrditvijo: hitro, večina <span class="nn-op">/ oboje</span></p><p>splet: poceni, malo jih opazi <span class="nn-op">/ neuspešno</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Povratna zveza v sistemu vodenja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razloži delovanje termostata pri centralnem ogrevanju kot primer povratne zveze. Katere podatke sistem zajema in kaj z njimi stori?</p></div>
+              <h4>Naloga 7: Povratna zveza v sistemu vodenja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je sistem, ki se sam uravnava (kibernetika), ali pa naloga sprašuje po pomenu povratne zveze.</p><ul class="kljucne"><li>„kibernetika“</li><li>„samodejno uravnava“</li><li>„povratna zveza“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Razloži delovanje termostata pri centralnem ogrevanju kot primer povratne zveze. Katere podatke sistem zajema in kaj z njimi stori?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi želeno stanje (cilj) in kako se meri dejansko stanje.</p><div class="na-nalogi"><p>Želena temperatura 21 °C; tipalo meri temperaturo v prostoru.</p></div></li>
               <li><p class="korak">Opiši primerjavo in odločitev.</p><div class="na-nalogi"><p>Termostat primerja izmerjeno temperaturo z želeno.</p></div></li>
               <li><p class="korak">Opiši ukrep in to, da ukrep spet vpliva na merjeno stanje (zanka).</p><div class="na-nalogi"><p>Če je prehladno, vklopi peč; ko se prostor segreje, jo izklopi. Izmerjena temperatura je povratna informacija, ki vodi naslednji ukrep.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Navedi primer povratne zveze v človeškem telesu.</p><p>Uravnavanje telesne temperature (potenje, drgetanje) ali ravnotežje pri hoji.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kaj je povratna zveza pri pouku?</p><p>Vprašanja dijakov, rezultati preverjanj, iz katerih učitelj izve, ali so snov razumeli.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Razloži delovanje tempomata v avtu kot povratno zvezo.</p><div class="na-nalogi"><p>želena hitrost 90 km/h <span class="nn-op">/ cilj</span></p><p>tipalo meri hitrost <span class="nn-op">/ dejansko stanje</span></p><p>primerjava: prepočasi doda plin, prehitro odvzame <span class="nn-op">/ odločitev</span></p><p>nova hitrost je spet izmerjena <span class="nn-op">/ zanka</span></p></div></li>
+              <li><p class="korak">Razloži delovanje hladilnika kot povratno zvezo.</p><div class="na-nalogi"><p>želena temperatura 4 °C <span class="nn-op">/ cilj</span></p><p>termostat meri temperaturo <span class="nn-op">/ dejansko stanje</span></p><p>pretoplo vklopi kompresor <span class="nn-op">/ odločitev</span></p><p>ohlajeno izklopi, meri naprej <span class="nn-op">/ zanka</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -340,7 +352,7 @@
               <tr><td>C</td><td>110</td><td>1</td></tr>
               <tr><td>D</td><td>111</td><td>10</td></tr>
             </tbody></table></div>
-            <p>Pri napačni kodi je 0 predpona kode 01 in 1 predpona kode 10: zaporedje 010 lahko pomeni ABA... ali AD ali BA. Pri pravilni kodi beremo od leve in takoj, ko prepoznamo kodo, zapišemo znak: 0110100 → 0|110|10|0 → ACBA.</p>
+            <p>Pri napačni kodi je 0 predpona kode 01 in 1 predpona kode 10: zaporedje 010 lahko pomeni ACA ali AD ali BA. Pri pravilni kodi beremo od leve in takoj, ko prepoznamo kodo, zapišemo znak: 0110100 → 0|110|10|0 → ACBA.</p>
             <p>Povprečna dolžina kode: \(\bar{k} = \sum p_i k_i\), kjer je \(p_i\) delež (verjetnost) znaka. Pri enako pogostih znakih koda različne dolžine ne prihrani nič. Štiri enako pogoste črke (A, C, G, T v genomu) zapišemo z 2 bitoma namesto z 8-bitno kodo ASCII, kar zmanjša zapis na četrtino.</p>
             <h4>Čete (RLE, kodiranje ponovitev)</h4>
             <p><strong>Četa</strong> je zaporedje enakih zaporednih vrednosti. Namesto vsake vrednosti zapišemo pare <em>dolžina × vrednost</em>: 0, 0, 2, 2, 2, 3 → 2 × 0, 3 × 2, 1 × 3. Zapis je krajši le, če so čete dolge (risbe z velikimi enobarvnimi ploskvami, faks, ikone); pri fotografijah ali pri zaporedju brez ponovitev je lahko celo daljši, ker vsak par zahteva bite za dolžino in za vrednost. To je stiskanje <strong>brez izgub</strong>.</p>
@@ -357,63 +369,43 @@
 <p><strong>Črtna koda</strong> (EAN) je enodimenzionalna: podatek je zapisan v širini črt in presledkov v eni smeri, običajno le kratko zaporedje števk (številka izdelka, številka naročnika). <strong>QR-koda</strong> je dvodimenzionalna (vzorec kvadratkov v obeh smereh), zato vsebuje veliko več podatkov in tudi poljubne znake (spletni naslov, geslo za brezžično omrežje); ima tudi popravljanje napak, zato jo preberemo, čeprav je delno poškodovana.</p>
 <p>Obe kodi podatka le <strong>kodirata</strong>: pravilo zapisa je javno, zato ga lahko prebere vsak, ki ima bralnik ali aplikacijo. <strong>Šifriranje</strong> pa podatek spremeni s skrivnim ključem, tako da ga brez ključa ni mogoče prebrati. Geslo, natisnjeno kot QR-koda, torej ni varno.</p>
             </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Kodna tabela in število bitov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Sporočila vsebujejo le znake A, B, C, D, E, F. a) Najmanj koliko bitov potrebujemo za kodo enake dolžine? b) Sestavi kodo različne dolžine, ki ustreza pravilu predpone, če je A najpogostejši. c) Dekodiraj 0101100 v svoji kodi.</p></div>
+              <h4>Naloga 8: Kodna tabela in število bitov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sestaviti je treba kode za znake, preveriti, ali je zapis enoličen, ali izračunati, koliko bitov porabi sporočilo.</p><ul class="kljucne"><li>„kodna tabela“</li><li>„koda enake dolžine“</li><li>„nobena koda ni predpona“</li><li>„enolično dekodiramo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Sporočila vsebujejo le znake A, B, C, D, E, F. a) Najmanj koliko bitov potrebujemo za kodo enake dolžine? b) Sestavi kodo različne dolžine, ki ustreza pravilu predpone, če je A najpogostejši. c) Dekodiraj 0101100 v svoji kodi.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preštej znake in poišči najmanjši \(k\) z \(2^k \ge n\).</p><div class="na-nalogi"><p>6 znakov: \(2^2 = 4 &lt; 6 \le 8 = 2^3\), torej 3 biti (A = 000, B = 001, …, F = 101).</p></div></li>
               <li><p class="korak">Za kodo različne dolžine daj najkrajšo kodo najpogostejšemu znaku in preveri, da nobena koda ni začetek druge.</p><div class="na-nalogi"><p>A = 0, B = 10, C = 110, D = 1110, E = 11110, F = 11111. Vsaka koda razen zadnjih se konča z 0, zato nobena ni predpona druge.</p></div></li>
               <li><p class="korak">Dekodiraj od leve: ko se začetek ujema s kodo, jo odreži.</p><div class="na-nalogi"><p>0|10|110|0 → A B C A.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Ali je koda {0, 01, 11} enolična?</p><p>Ne, 0 je predpona kode 01; zaporedje 011 je lahko 0|11 ali 01|1 (nedokončano).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> 4000 žrebanj ene od 52 kart, vsako zapisano z enakim številom bitov. Koliko bitov?</p><p>\(2^6 = 64 \ge 52\), 6 bitov na žrebanje, skupaj \(24\,000\) bitov = 3000 B.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Znaki A, B, C, D, E. Koda enake dolžine in koda s predpono (A najpogostejši). Dekodiraj 100110.</p><div class="na-nalogi"><p>\(2^2 = 4 \lt 5 \le 8\): 3 biti <span class="nn-op">/ enaka dolžina</span></p><p>A 0, B 10, C 110, D 1110, E 1111 <span class="nn-op">/ pravilo predpone</span></p><p>10|0|110 → B A C <span class="nn-op">/ dekodiranje</span></p></div></li>
+              <li><p class="korak">Znaki P, Q, R, S, koda P 0, Q 10, R 110, S 111. Dekodiraj 0101110.</p><div class="na-nalogi"><p>0 → P <span class="nn-op">/ odreži</span></p><p>10 → Q <span class="nn-op">/ odreži</span></p><p>111 → S, 0 → P <span class="nn-op">/ odreži</span></p><p>P Q S P <span class="nn-op">/ rezultat</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Zapis s četami (RLE)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vrstica slike ima barve 3, 3, 3, 3, 0, 0, 1, 3, 3, 3, 3, 3 (4 barve). Zapiši jo s četami in primerjaj velikost z navadnim zapisom, če dolžino čete zapišemo s 4 biti.</p></div>
+              <h4>Naloga 9: Zapis s četami (RLE)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v besedilu je zaporedje z veliko ponovitvami, zahtevajo krajši zapis s pari dolžina × vrednost ali oceno prihranka.</p><ul class="kljucne"><li>„četa“</li><li>„ponavljanje“</li><li>„okrajšani ukaz“</li><li>„stisni brez izgub“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Razdeli zaporedje na čete enakih zaporednih vrednosti.</p><div class="na-nalogi"><p>3333 | 00 | 1 | 33333 → 4 × 3, 2 × 0, 1 × 1, 5 × 3.</p></div></li>
-              <li><p class="korak">Izračunaj velikost navadnega zapisa: število vrednosti × biti za vrednost.</p><div class="na-nalogi"><p>12 vrednosti × 2 bita = 24 bitov.</p></div></li>
-              <li><p class="korak">Izračunaj velikost zapisa s četami: število čet × (biti za dolžino + biti za vrednost).</p><div class="na-nalogi"><p>4 čete × (4 + 2) = 24 bitov; prihranka ni, ker so čete kratke. Pri daljših četah (na primer 100 enakih pik) bi bil zapis precej krajši.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vrstica slike ima barve 3, 3, 3, 3, 0, 0, 1, 3, 3, 3, 3, 3 (4 barve). Zapiši jo s četami in primerjaj velikost z navadnim zapisom, če dolžino čete zapišemo s 4 biti.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Razdeli zaporedje na čete.</p><div class="na-nalogi"><p>3333 | 00 | 1 | 33333 <span class="nn-op">/ čete</span></p><p>4 × 3, 2 × 0, 1 × 1, 5 × 3 <span class="nn-op">/ zapis</span></p></div></li>
+              <li><p class="korak">Navadni zapis.</p><div class="na-nalogi"><p>\(12 \cdot 2 = 24\) bitov <span class="nn-op">/ vrednosti · biti</span></p></div></li>
+              <li><p class="korak">Zapis s četami.</p><div class="na-nalogi"><p>\(4 \cdot (4 + 2) = 24\) bitov <span class="nn-op">/ čete · (dolžina + vrednost)</span></p><p>prihranka ni, čete so kratke <span class="nn-op">/ primerjava</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kdaj je zapis s četami daljši od navadnega?</p><p>Ko se sosednje vrednosti skoraj nikoli ne ponovijo (vsaka četa ima dolžino 1), saj vsakemu podatku dodamo še dolžino.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kaj izpiše <code class="k">cete([0,0,2,2,2,1])</code>?</p><p>2 x 0, 3 x 2, 1 x 1 (vsako v svoji vrstici).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Vrstica 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2 (4 barve, dolžina 4 biti).</p><div class="na-nalogi"><p>8 × 0, 4 × 2 <span class="nn-op">/ čete</span></p><p>navadno \(12 \cdot 2 = 24\) bitov <span class="nn-op">/ vrednosti · biti</span></p><p>čete \(2 \cdot (4 + 2) = 12\) bitov <span class="nn-op">/ polovica</span></p></div></li>
+              <li><p class="korak">Vrstica 1, 2, 1, 2, 3, 3 (4 barve, dolžina 4 biti).</p><div class="na-nalogi"><p>1 × 1, 1 × 2, 1 × 1, 1 × 2, 2 × 3 <span class="nn-op">/ čete</span></p><p>navadno \(6 \cdot 2 = 12\) bitov <span class="nn-op">/ vrednosti · biti</span></p><p>čete \(5 \cdot 6 = 30\) bitov <span class="nn-op">/ daljše</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„koliko informacije“, „koliko bitov“, „vprašanja da/ne“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„podatek ali informacija“, „zvezno, diskretno“, „pismenost“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„entiteta“, „atribut“, „katere podatke zbiramo“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„osebni podatki“, „zaščita podatkov“, „zasebnost“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„sestavine komuniciranja“, „šum“, „smer komuniciranja“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„uspešnost“, „učinkovitost“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„kibernetika“, „samodejno uravnava“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                <tr><td>„kodna tabela“, „koda enake dolžine“, „nobena koda ni predpona“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„četa“, „ponavljanje“, „okrajšan zapis“, „stisni zaporedje“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -431,17 +423,16 @@
           </div>
         </section>
 
-        <section class="subsection">
-          <div class="subsection-head">
-            <h2>Naslednje poglavje</h2>
-          </div>
-          <div class="link-list">
-            <a class="link-item" href="/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html">
-              <span class="link-item-text"><strong>4.2 Informacijska tehnologija</strong><small>Zgradba računalnika, strojna in programska oprema, omrežja</small></span>
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <span></span>
+            <a class="link-item poglavja-nav-naprej" href="/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Informacijska tehnologija</strong></span>
               <span class="arrow">→</span>
             </a>
-          </div>
-        </section>
+        </nav>
+
+
 
       </div>
     </div>

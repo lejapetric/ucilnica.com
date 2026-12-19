@@ -44,6 +44,26 @@
               <h2><span class="pl-st">2</span>Algoritem</h2>
               <div class="pl-r"><div class="pl-f">končen, enoličen, natančen</div><div class="pl-o">lastnosti</div><div class="pl-p">recept</div></div>
               <div class="pl-r"><div class="pl-f">zaporedje, odločitev, ponavljanje</div><div class="pl-o">osnovne strukture</div><div class="pl-p">diagram poteka</div></div>
+              <figure class="slika pl-risba">
+<svg viewBox="0 0 508 119.2" width="508" height="119.2" role="img" aria-label="Simboli diagrama poteka" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-dps-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="21.2" y="28.4" width="81.6" height="28.799999999999997" rx="14.399999999999999" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="62" y="47.8" text-anchor="middle">začetek</text>
+<text class="s-txt-k1" x="62" y="81.4" text-anchor="middle">začetek, konec</text>
+<polygon points="131.6,28.4 213.2,28.4 203.6,57.2 122,57.2" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="167.6" y="47.8" text-anchor="middle">vnesi x</text>
+<text class="s-txt-k1" x="167.6" y="81.4" text-anchor="middle">vhod, izhod</text>
+<rect x="234.8" y="28.4" width="81.6" height="28.799999999999997" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="275.6" y="47.8" text-anchor="middle">s = s + x</text>
+<text class="s-txt-k1" x="275.6" y="81.4" text-anchor="middle">obdelava</text>
+<polygon points="383.6,21.2 431.6,42.8 383.6,64.4 335.6,42.8" fill="#FEF3C7" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="383.6" y="47.8" text-anchor="middle">x > 0 ?</text>
+<text class="s-txt-k1" x="383.6" y="81.4" text-anchor="middle">odločitev</text>
+<line class="s-k2" x1="436.4" y1="42.8" x2="484.4" y2="42.8"/>
+<text class="s-txt-k1" x="460.4" y="34.8" text-anchor="middle">tok</text>
+<text class="s-txt-k1" x="460.4" y="81.4" text-anchor="middle">puščica</text>
+</svg>
+<figcaption>Simboli diagrama poteka</figcaption></figure>
             </section>
 
             <section class="pl-sklop">
@@ -82,7 +102,27 @@
 
             <section class="pl-sklop">
               <h2><span class="pl-st">9</span>Diagram E-R</h2>
-              <div class="pl-r"><div class="pl-f">entiteta, atribut, relacija</div><div class="pl-o">1 : 1, 1 : N, M : N</div><div class="pl-p">dijak–predmet: M : N</div></div>
+              <div class="pl-r"><div class="pl-f">entiteta, atribut, razmerje</div><div class="pl-o">1 : 1, 1 : N, M : N</div><div class="pl-p">dijak–predmet: M : N</div></div>
+              <figure class="slika pl-risba">
+<svg viewBox="0 0 508 109.6" width="508" height="109.6" role="img" aria-label="Razmerje M : N razrešimo z vmesno entiteto: tuja ključa sta na strani N" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-ermn-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<rect x="18.8" y="28.4" width="105.60000000000001" height="33.599999999999994" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="71.6" y="50.2" text-anchor="middle">Dijak</text>
+<text class="s-txt-k1" x="71.6" y="76.6" text-anchor="middle">PK IdDijaka</text>
+<rect x="201.2" y="28.4" width="105.60000000000001" height="33.599999999999994" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="254" y="50.2" text-anchor="middle">Vpis</text>
+<text class="s-txt-k1" x="254" y="76.6" text-anchor="middle">FK IdDijaka, FK IdKrožka</text>
+<rect x="383.6" y="28.4" width="105.60000000000001" height="33.599999999999994" rx="3" fill="#fff" stroke="#5B6178" stroke-width="1.3"/>
+<text class="s-txt-b" x="436.4" y="50.2" text-anchor="middle">Krožek</text>
+<text class="s-txt-k1" x="436.4" y="76.6" text-anchor="middle">PK IdKrožka</text>
+<line class="s-k2" x1="124.4" y1="45.2" x2="201.2" y2="45.2"/>
+<line class="s-k2" x1="306.8" y1="45.2" x2="383.6" y2="45.2"/>
+<text class="s-txt-k2" x="130.4" y="39.2" text-anchor="start">1</text>
+<text class="s-txt-k2" x="195.2" y="39.2" text-anchor="end">N</text>
+<text class="s-txt-k2" x="312.8" y="39.2" text-anchor="start">N</text>
+<text class="s-txt-k2" x="377.6" y="39.2" text-anchor="end">1</text>
+</svg>
+<figcaption>Razrešitev razmerja M : N</figcaption></figure>
             </section>
 
             <section class="pl-sklop">
@@ -102,7 +142,7 @@
               </ul>
             </section>
           </div>
-          <footer class="pl-noga">piflar.si · plonk listek · Delo s podatki</footer>
+          <footer class="pl-noga">učilnica.com · plonk listek · Delo s podatki</footer>
         </article>
 
       </div>

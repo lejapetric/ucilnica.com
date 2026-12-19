@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tvorba zmesi, vžig in izpušni plini — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Tvorba zmesi, vžig in izpušni plini za poklicno maturo iz avtomehatronike: Vbrizg bencina in dizla, lambda, vžigalni sistem, katalizator, DPF, SCR, EGR.">
+  <meta name="description" content="Tvorba zmesi, vžig in izpušni plini za poklicno maturo iz avtomehatronike: vbrizg bencina in dizla, lambda, vžigalni sistem, katalizator, DPF, SCR, EGR.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Vbrizg in razmernik zraka</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Izpušni plini</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -61,7 +60,7 @@
           </header>
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
-            <p>Stehiometrično razmerje bencina: 14,7 kg zraka na 1 kg goriva → <strong>λ = 1</strong>. λ < 1 bogata zmes (več goriva), λ > 1 revna.</p>
+            <p>Stehiometrično razmerje bencina: 14,7 kg zraka na 1 kg goriva → <strong>λ = 1</strong>. λ &lt; 1 bogata zmes (več goriva), λ > 1 revna.</p>
             <ul>
               <li><strong>posredni vbrizg</strong> v sesalni kanal, <strong>neposredni</strong> (GDI) v valj, višji tlak,</li>
               <li><strong>common rail</strong> (dizel): skupni tlačni vod do 2500 bar, elektromagnetni ali piezo injektorji, več vbrizgov na takt,</li>
@@ -69,17 +68,22 @@
               <li>vžig: tuljava na vsaki svečki, kot predvžiga glede na vrtljaje in obremenitev, senzor detonacij.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Razloži odčitek lambde</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Diagnostika kaže λ = 0,85 v prostem teku. Kaj to pomeni in kje iščeš napako?</p></div>
+              <h4>Naloga 1: Razloži odčitek lambde</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »lambda«, »bogata zmes«.</p><ul class="kljucne"><li>„lambda“</li><li>„diagnostika“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Razloži vrednost.</p><div class="na-nalogi"><p>λ < 1: bogata zmes, preveč goriva.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Diagnostika kaže λ = 0,85 v prostem teku. Kaj to pomeni in kje iščeš napako?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Razloži vrednost.</p><div class="na-nalogi"><p>λ &lt; 1: bogata zmes, preveč goriva.</p></div></li>
               <li><p class="korak">Možni vzroki.</p><div class="na-nalogi"><p>Puščajoč injektor, previsok tlak goriva, napačen signal senzorja temperature ali MAF.</p></div></li>
               <li><p class="korak">Postopek.</p><div class="na-nalogi"><p>Odčitaj napake, preveri tlak, senzorje, injektorje.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Diagnostika kaže λ = 1,15 v prostem teku.</p><div class="na-nalogi"><p>λ &gt; 1: revna zmes, preveč zraka <span class="nn-op">/ vrednost</span></p><p>fals zrak (netesno sesanje), zamašen injektor, prenizek tlak goriva <span class="nn-op">/ vzroki</span></p><p>odčitaj napake, test netesnosti z dimom, tlak, injektorji <span class="nn-op">/ postopek</span></p></div></li>
+              <li><p class="korak">Diagnostika kaže λ = 1,25 pri polni obremenitvi.</p><div class="na-nalogi"><p>λ &gt; 1: revna zmes, premalo goriva <span class="nn-op">/ vrednost</span></p><p>šibka črpalka, zamašen filter goriva <span class="nn-op">/ vzroki</span></p><p>odčitaj napake, izmeri tlak in pretok črpalke, filter <span class="nn-op">/ postopek</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -107,39 +111,27 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Izberi sistem za NOx</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako dizelski motor zmanjša emisije NOx?</p></div>
+              <h4>Naloga 2: Izberi sistem za NOx</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »NOx«, »dizel«.</p><ul class="kljucne"><li>„NOx“</li><li>„SCR“</li><li>„EGR“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako dizelski motor zmanjša emisije NOx?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vzrok.</p><div class="na-nalogi"><p>Visoke temperature in presežek kisika.</p></div></li>
               <li><p class="korak">Ukrep v motorju.</p><div class="na-nalogi"><p>EGR: del izpušnih plinov nazaj v sesanje, nižja temperatura.</p></div></li>
               <li><p class="korak">Ukrep v izpuhu.</p><div class="na-nalogi"><p>SCR: vbrizg sečnine (AdBlue), NOx → N₂ + H₂O.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kako dizelski motor zmanjša saje?</p><div class="na-nalogi"><p>nepopolno zgorevanje, lokalno premalo kisika <span class="nn-op">/ vzrok</span></p><p>visok tlak vbrizga (common rail), več vbrizgov <span class="nn-op">/ ukrep v motorju</span></p><p>DPF filter, regeneracija pri ≈ 600 °C <span class="nn-op">/ ukrep v izpuhu</span></p></div></li>
+              <li><p class="korak">Kako bencinski motor zmanjša CO, HC in NOx?</p><div class="na-nalogi"><p>nepopolno zgorevanje (CO, HC), visoka temperatura (NOx) <span class="nn-op">/ vzrok</span></p><p>regulacija λ = 1 z lambda sondo <span class="nn-op">/ ukrep v motorju</span></p><p>trikomponentni katalizator: CO, HC → CO₂ + H₂O; NOx → N₂ <span class="nn-op">/ ukrep v izpuhu</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Razloži odčitek lambde</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Izberi sistem za NOx</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -148,11 +140,24 @@
           <div class="info-card">
             <ul>
               <li>λ > 1 imenuješ bogata zmes (je revna).</li>
-              <li>Tristezni katalizator deluje le okoli λ = 1.</li>
+              <li>Misliš, da tristezni katalizator deluje pri vsaki λ (učinkovito deluje le okoli λ = 1).</li>
               <li>DPF zamenjaš s SCR.</li>
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_avtomehatronika/snov/avm_motor_delovanje/avm_motor_delovanje_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Delovanje motorja z notranjim zgorevanjem</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_avtomehatronika/snov/avm_hibridni_elektricni/avm_hibridni_elektricni_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Hibridni in električni pogon</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

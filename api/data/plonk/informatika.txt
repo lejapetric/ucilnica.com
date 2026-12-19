@@ -9,11 +9,13 @@ avtorske pravice, licence :: intelektualna lastnina :: Creative Commons
 varstvo osebnih podatkov :: GDPR :: privolitev
 ## Komuniciranje
 pošiljatelj, kanal, prejemnik, šum :: model komuniciranja :: Shannon
+@ model_komuniciranja :: Model komuniciranja
 ## Kode in kodiranje
 \(n\) bitov da \(2^n\) kombinacij :: koliko stanj :: 8 bitov = 256 znakov
 ASCII (7 bitov), Unicode (UTF-8) :: kodiranje znakov :: »A« = 65
 paritetni bit :: zaznava napake :: sodo število enic
 \(I = \log_2 N\) :: količina informacije (bit) :: 8 enako verjetnih izidov: 3 biti
+@ drevo_kode :: Koda s predpono
 ! 1 B = 8 bitov; 1 KiB = 1024 B.
 
 === informacijska_tehnologija
@@ -22,6 +24,7 @@ zbiranje, obdelava, shranjevanje, prenos :: vloge :: e-bančništvo
 ## Zgradba računalnika
 von Neumannova arhitektura :: CPE, pomnilnik, V/I, vodila :: program in podatki v istem pomnilniku
 CPE :: krmilna enota, ALE, registri :: takt v GHz
+@ von_neumann :: Von Neumannov model
 ## Strojna oprema
 RAM (hlapni) / ROM, SSD (obstojni) :: pomnilniki :: ob izklopu RAM izgubi podatke
 vhodne / izhodne enote :: tipkovnica / zaslon :: zaslon na dotik: obe
@@ -31,10 +34,11 @@ odprtokodna / lastniška :: licence :: Linux / macOS
 ## Omrežja
 LAN, WAN, internet :: velikost :: šolsko omrežje: LAN
 topologije :: zvezda, vodilo, obroč :: stikalo v zvezdi
+@ topologije :: Topologije omrežij
 ## Naslovi in protokoli
-IP naslov, MAC naslov :: logični / fizični :: 192.168.1.10
+IP-naslov, MAC-naslov :: logični / fizični :: 192.168.1.10
 TCP/IP plasti :: aplikacijska, transportna, omrežna, povezavna :: HTTP, TCP, IP, Ethernet
-DNS :: ime → IP :: www.piflar.si → IP
+DNS :: ime → IP :: www.arnes.si → IP
 ## Varnost
 virusi, črvi, trojanci, phishing :: grožnje :: lažna e-pošta banke
 šifriranje, požarni zid, varnostne kopije :: zaščita :: HTTPS
@@ -52,6 +56,7 @@ pisave, oblikovanje, slogi :: berljivost :: naslovi s slogi
 rastrska / vektorska :: točke / matematični opis :: JPG / SVG
 \(V = š \cdot v \cdot b\) :: velikost bitne slike (bitov) :: 1000 × 1000, 24 bitov: 3 MB
 RGB / CMYK :: zaslon / tisk :: 24-bitna barva: 16,7 milijona
+@ raster_vektor :: Rastrska in vektorska slika
 ## Zvok
 vzorčenje (Hz), bitna globina :: digitalizacija :: CD: 44,1 kHz, 16 bitov
 \(V = f \cdot b \cdot t \cdot k\) :: velikost zvoka :: 44 100 · 16 · 60 · 2 ≈ 10,6 MB
@@ -76,6 +81,7 @@ vnos, obdelava, izpis :: model :: povprečje ocen
 ## Algoritem
 končen, enoličen, natančen :: lastnosti :: recept
 zaporedje, odločitev, ponavljanje :: osnovne strukture :: diagram poteka
+@ diagram_poteka_simboli :: Simboli diagrama poteka
 ## Programski jezik
 prevajalnik / tolmač :: celoten program / vrstico za vrstico :: C / Python
 ## Programiranje
@@ -93,7 +99,8 @@ ekspertni sistem, odločitveno drevo :: odločanje :: DEX
 def, return :: funkcije :: def kvadrat(x): return x * x
 seznami, nizi :: indeksi od 0 :: s[0], s[-1], len(s)
 ## Diagram E-R
-entiteta, atribut, relacija :: 1 : 1, 1 : N, M : N :: dijak–predmet: M : N
+entiteta, atribut, razmerje :: 1 : 1, 1 : N, M : N :: dijak–predmet: M : N
+@ er_mn :: Razrešitev razmerja M : N
 ## Funkcije v preglednicah
 =SUM, =AVERAGE, =IF, =VLOOKUP, =COUNTIF :: pogoste :: =IF(B2>=2;"pozitivno";"negativno")
 ## Odločitveno drevo

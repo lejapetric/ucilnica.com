@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Statika in trdnost — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Statika in trdnost za poklicno maturo iz strojništva: Sile, momenti, ravnotežje, napetosti: nateg, tlak, strig, upogib, torzija, varnost.">
+  <meta name="description" content="Statika in trdnost za poklicno maturo iz strojništva: sile, momenti, ravnotežje, napetosti: nateg, tlak, strig, upogib, torzija, varnost.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Ravnotežje sil</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Napetosti</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -64,17 +63,22 @@
             <div class="pazi"><strong>Ravnotežje:</strong> ΣF_x = 0, ΣF_y = 0, ΣM = 0. <strong>Moment:</strong> M = F · r (r = pravokotna ročica).</div>
             <p>Nosilec na dveh podporah: z momentno enačbo okoli ene podpore izračunaš reakcijo v drugi, nato iz ΣF_y še prvo.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Reakcije nosilca</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nosilec dolžine 4 m na podporah A in B, sila 6 kN na razdalji 1 m od A. Reakciji?</p></div>
+              <h4>Naloga 1: Reakcije nosilca</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »reakcije«, »nosilec«.</p><ul class="kljucne"><li>„ravnotežje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nosilec dolžine 4 m na podporah A in B, sila 6 kN na razdalji 1 m od A. Reakciji?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Momenti okoli A.</p><div class="na-nalogi"><p>F_B · 4 − 6 · 1 = 0 → F_B = 1,5 kN.</p></div></li>
               <li><p class="korak">Vsota sil.</p><div class="na-nalogi"><p>F_A = 6 − 1,5 = 4,5 kN.</p></div></li>
               <li><p class="korak">Preveri z momenti okoli B.</p><div class="na-nalogi"><p>4,5 · 4 = 6 · 3 ✓.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Nosilec 6 m, sila 9 kN na 2 m od A.</p><div class="na-nalogi"><p>F_B · 6 − 9 · 2 = 0 → F_B = 3 kN <span class="nn-op">/ ΣM_A = 0</span></p><p>F_A = 9 − 3 = 6 kN <span class="nn-op">/ ΣF = 0</span></p><p>6 · 6 = 9 · 4 ✓ <span class="nn-op">/ preverba ΣM_B</span></p></div></li>
+              <li><p class="korak">Nosilec 5 m, sila 10 kN na 4 m od A.</p><div class="na-nalogi"><p>F_B · 5 − 10 · 4 = 0 → F_B = 8 kN <span class="nn-op">/ ΣM_A = 0</span></p><p>F_A = 10 − 8 = 2 kN <span class="nn-op">/ ΣF = 0</span></p><p>2 · 5 = 10 · 1 ✓ <span class="nn-op">/ preverba ΣM_B</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -102,39 +106,27 @@
             </div>
             <p><strong>Hookov zakon</strong>: σ = E · ε (jeklo E ≈ 210 000 N/mm²). Iz natezne preizkušnje: meja tečenja R_e, natezna trdnost R_m. <strong>Dopustna napetost</strong> σ_dop = R_e/ν (ν = varnost).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Premer natezne palice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Palica iz S235 (R_e = 235 N/mm²), sila 40 kN, varnost 2. Najmanjši premer?</p></div>
+              <h4>Naloga 2: Premer natezne palice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »dimenzioniraj«, »premer«.</p><ul class="kljucne"><li>„nateg“</li><li>„dimenzioniranje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Palica iz S235 (R_e = 235 N/mm²), sila 40 kN, varnost 2. Najmanjši premer?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Dopustna napetost.</p><div class="na-nalogi"><p>σ_dop = 235/2 = 117,5 N/mm².</p></div></li>
               <li><p class="korak">Potrebna površina.</p><div class="na-nalogi"><p>A = 40 000/117,5 = 340 mm².</p></div></li>
               <li><p class="korak">Premer.</p><div class="na-nalogi"><p>d = √(4A/π) = 20,8 mm → izberi 22 mm.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">S355 (R_e = 355 N/mm²), sila 60 kN, varnost 2,5.</p><div class="na-nalogi"><p>σ_dop = 355 / 2,5 = 142 N/mm² <span class="nn-op">/ dopustna napetost</span></p><p>A = 60 000 / 142 ≈ 423 mm² <span class="nn-op">/ A = F / σ_dop</span></p><p>d = √(4A / π) ≈ 23,2 mm → izberi 24 mm <span class="nn-op">/ premer</span></p></div></li>
+              <li><p class="korak">S235 (R_e = 235 N/mm²), sila 25 kN, varnost 1,5.</p><div class="na-nalogi"><p>σ_dop = 235 / 1,5 ≈ 156,7 N/mm² <span class="nn-op">/ dopustna napetost</span></p><p>A = 25 000 / 156,7 ≈ 160 mm² <span class="nn-op">/ A = F / σ_dop</span></p><p>d = √(4A / π) ≈ 14,3 mm → izberi 16 mm <span class="nn-op">/ premer</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Reakcije nosilca</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Premer natezne palice</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -148,6 +140,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_strojnistvo/snov/str_tehnicna_dokumentacija/str_tehnicna_dokumentacija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Tehnična dokumentacija</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_strojnistvo/snov/str_strojni_elementi/str_strojni_elementi_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Strojni elementi</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

@@ -7,13 +7,42 @@ const MOBILE_BREAKPOINT = 768;
 const HIDE_HEADER_AFTER = 80; // px
 const TEMA_KLJUC = "piflar-tema-izbira";
 
+// Prijavljen uporabnik ali null za gosta. Na strani se vpraša samo enkrat (glava, kvadratki,
+// naslovnica, napredek pri nalogah), gost pa ne dobi napake 401 v konzoli.
+let jazObljuba = null;
+function piflarJaz() {
+  jazObljuba ??= fetch("/api/jaz?gost=1")
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+  return jazObljuba;
+}
+window.piflarJaz = piflarJaz;
+
+// Množica obstoječih plonk listkov (/api/plonk), da strani ne ugibajo z zahtevami, ki vrnejo 404
+let plonkObljuba = null;
+function piflarPlonk() {
+  plonkObljuba ??= fetch("/api/plonk")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((s) => new Set(s))
+    .catch(() => new Set());
+  return plonkObljuba;
+}
+window.piflarPlonk = piflarPlonk;
+
 // ============================================================
 // 0. TEMA — začetno temo nastavi tema.js v <head> (pred izrisom). Privzeto velja
-//    nastavitev sistema; svetli ali temni način se izbere samo v Nastavitvah
-//    (racun.js kliče nastaviTemo).
+//    nastavitev sistema; svetli ali temni način se izbere s stikalom v glavi
+//    (#temaPreklop) ali v Nastavitvah (racun.js kliče nastaviTemo). Obe zapišeta
+//    izbiro pod isti ključ.
 // ============================================================
 function nastaviTemo(tema) {
   document.documentElement.dataset.theme = tema;
+  const gumb = document.getElementById("temaPreklop");
+  if (!gumb) return;
+  const temna = tema === "dark";
+  gumb.setAttribute("aria-pressed", String(temna));
+  gumb.setAttribute("aria-label", temna ? "Vklopi svetli način" : "Vklopi temni način");
+  gumb.title = temna ? "Svetli način" : "Temni način";
 }
 
 function shranjenaTema() {
@@ -26,7 +55,17 @@ function shranjenaTema() {
 }
 
 function initTema() {
-  // Brez izbire v Nastavitvah stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
+  nastaviTemo(document.documentElement.dataset.theme);
+  document.getElementById("temaPreklop")?.addEventListener("click", () => {
+    const nova = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    nastaviTemo(nova);
+    try {
+      localStorage.setItem(TEMA_KLJUC, nova);
+    } catch {
+      /* zasebno okno: tema velja do osvežitve */
+    }
+  });
+  // Brez lastne izbire stran sledi sistemu tudi, ko se ta preklopi (npr. zvečer).
   const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
   mq?.addEventListener?.("change", (e) => {
     if (!shranjenaTema()) nastaviTemo(e.matches ? "dark" : "light");
@@ -37,6 +76,22 @@ function initTema() {
 // 1. MATHJAX — naloži se samo na straneh, ki vsebujejo formule
 //    (ali imajo data-math, ker formule naložijo kasneje, npr. naloge)
 // ============================================================
+// Formula v besedilu (ne v svoji vrstici), ki je širša od odstavka, bi na telefonu raztegnila
+// stran čez rob zaslona. Taka dobi razred mjx-siroka (snov.css, style.css): svojo vrstico z drsnikom.
+function oznaciSirokeFormule() {
+  document.querySelectorAll('mjx-container:not([display="true"])').forEach((f) => {
+    const okvir = f.parentElement;
+    if (!okvir) return;
+    f.classList.remove("mjx-siroka");
+    if (f.getBoundingClientRect().width > okvir.clientWidth + 1) f.classList.add("mjx-siroka");
+  });
+}
+let casSirokih;
+window.addEventListener("resize", () => {
+  clearTimeout(casSirokih);
+  casSirokih = setTimeout(oznaciSirokeFormule, 200);
+});
+
 function loadMathJax() {
   const text = document.body.textContent;
   const hasMath = text.includes("\\(") || text.includes("\\[") || text.includes("$$");
@@ -52,6 +107,15 @@ function loadMathJax() {
     },
     options: {
       skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+    },
+    startup: {
+      // po vsakem izrisu (tudi nalog, ki se naložijo pozneje) označi preširoke formule v besedilu
+      ready() {
+        window.MathJax.startup.defaultReady();
+        const izrisi = window.MathJax.typesetPromise;
+        window.MathJax.typesetPromise = (...args) => izrisi(...args).then((r) => (oznaciSirokeFormule(), r));
+        window.MathJax.startup.promise.then(oznaciSirokeFormule);
+      },
     },
   };
 
@@ -248,7 +312,7 @@ function dodajVajoVMeni(sidebar) {
     skupina.innerHTML = `
       <div class="nav-sub-sub-header">
         <a href="${vaja}/pole/pole.html" class="label">Vaja za maturo</a>
-        <button class="dropdown-toggle" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
+        <button type="button" class="dropdown-toggle" aria-expanded="false" data-target="${predmet}-matura-vaja" aria-label="Razširi vajo za maturo">${puscica}</button>
       </div>
       <div class="nav-sub-sub-list" id="${predmet}-matura-vaja">
         <a href="${vaja}/pole/pole.html">Vadbene pole</a>
@@ -352,7 +416,68 @@ function initHeader() {
 const NAZIVI_PAKETOV = { osnovni: "Osnovni", premium: "Premium" };
 const NAZIVI_SOL = { gimnazija: "Gimnazija", srednja_strokovna: "Srednja strokovna šola" };
 
+// Prikazno ime: uporabniško ime (starejši računi brez njega: ime in priimek)
+function prikaznoIme(u) {
+  return u.uporabniskoIme || [u.ime, u.priimek].filter(Boolean).join(" ");
+}
+window.piflarIme = prikaznoIme;
+
+// Sprotno preverjanje uporabniškega imena (registracija, Uredi podatke): med tipkanjem
+// vpraša strežnik, ali je ime prosto, in to izpiše pod poljem (<small data-ime-stanje>).
+// Vrne funkcijo, ki ob oddaji obrazca počaka na odgovor in vrne true, če je ime prosto.
+const UPORABNISKO_IME = /^[\p{L}\p{N}._-]{3,30}$/u;
+function preveriUporabniskoIme(vnos) {
+  const stanje = vnos.closest(".prijava-polje")?.querySelector("[data-ime-stanje]");
+  const navodilo = stanje?.textContent ?? "";
+  let zadnje = null; // { ime, obljuba }
+  let casovnik;
+  const pokazi = (besedilo, razred) => {
+    if (!stanje) return;
+    stanje.textContent = besedilo;
+    stanje.classList.toggle("ime-prosto", razred === "prosto");
+    stanje.classList.toggle("ime-zasedeno", razred === "zasedeno");
+  };
+  const preveri = () => {
+    const ime = vnos.value.trim();
+    if (zadnje?.ime === ime) return zadnje.obljuba;
+    let obljuba;
+    if (!ime) obljuba = Promise.resolve({ prosto: false, napaka: null });
+    else if (!UPORABNISKO_IME.test(ime))
+      obljuba = Promise.resolve({
+        prosto: false,
+        napaka: ime.length < 3 || ime.length > 30 ? "Uporabniško ime mora imeti od 3 do 30 znakov." : "Dovoljene so črke, številke, pike, vezaji in podčrtaji (brez presledkov).",
+      });
+    else
+      obljuba = fetch(`/api/uporabnisko-ime?ime=${encodeURIComponent(ime)}`)
+        .then((r) => (r.ok ? r.json() : { prosto: true, nepreverjeno: true }))
+        .catch(() => ({ prosto: true, nepreverjeno: true })); // brez povezave odloči strežnik ob oddaji
+    zadnje = { ime, obljuba };
+    obljuba.then((o) => {
+      if (vnos.value.trim() !== ime) return;
+      if (!ime) pokazi(navodilo);
+      else if (o.prosto) pokazi(o.nepreverjeno ? navodilo : "✓ Uporabniško ime je prosto.", o.nepreverjeno ? null : "prosto");
+      else pokazi(o.napaka || "To uporabniško ime je že zasedeno.", "zasedeno");
+    });
+    return obljuba;
+  };
+  vnos.addEventListener("input", () => {
+    clearTimeout(casovnik);
+    casovnik = setTimeout(preveri, 350);
+  });
+  vnos.addEventListener("blur", preveri);
+  return async () => (await preveri()).prosto;
+}
+window.piflarPreveriIme = preveriUporabniskoIme;
+
+// Inicialke iz uporabniškega imena: prva črka in prva naslednja velika črka
+// ("LejaPetrič" → LP, "bor.kos" → BK), sicer iz imena in priimka
 function inicialke(u) {
+  const ui = (u.uporabniskoIme ?? "").trim();
+  if (ui) {
+    const besede = ui.match(/\p{Lu}?[\p{Ll}\p{N}]*/gu)?.filter(Boolean) ?? [];
+    const deli = besede.length > 1 ? besede : ui.split(/[._-]+/).filter(Boolean);
+    return ((deli[0]?.charAt(0) ?? "") + (deli[1]?.charAt(0) ?? "")).toUpperCase() || "?";
+  }
   const crka = (s) => (s ?? "").trim().charAt(0).toUpperCase();
   return crka(u.ime) + crka(u.priimek) || "?";
 }
@@ -399,9 +524,8 @@ const ikona = (ime) =>
 async function initUporabnik() {
   const el = document.getElementById("uporabnik");
   if (!el) return;
-  const res = await fetch("/api/jaz").catch(() => null);
-  if (!res?.ok) return uskladiZUporabnikom(null); // gost: ostane povezava "Prijava"
-  const u = await res.json();
+  const u = await piflarJaz();
+  if (!u) return uskladiZUporabnikom(null); // gost: ostane povezava "Prijava"
   izrisiUporabnika(el, u);
   uskladiZUporabnikom(u);
   // Stran Uredi podatke ob shranjevanju osveži krogec v glavi, maturo in predmete
@@ -413,7 +537,7 @@ async function initUporabnik() {
 
 function izrisiUporabnika(el, u) {
   document.getElementById("headerNarocnina")?.setAttribute("hidden", "");
-  const polnoIme = [u.ime, u.priimek].filter(Boolean).join(" ");
+  const polnoIme = prikaznoIme(u);
 
   const gumb = document.createElement("button");
   gumb.type = "button";
@@ -622,7 +746,7 @@ function initIskanje() {
 
   vnos.addEventListener("input", () => {
     clearTimeout(casovnik);
-    casovnik = setTimeout(poisci, 160);
+    casovnik = setTimeout(poisci, 250);
   });
   vnos.addEventListener("focus", () => {
     if (seznam.childElementCount && vnos.value.trim().length >= 2) {
@@ -696,6 +820,28 @@ function nazajIzIskanja() {
 // 7. OBARVANJE ISKANE BESEDE NA CILJNI STRANI (?isci=…&k=…#sidro)
 // ============================================================
 const BREZ_ISKANJA = "svg, script, style, nav, template, noscript, textarea, mjx-container";
+
+// List s formulami v HTML: formula, širša od lista, se pomanjša, da je vidna v celoti
+// (brez drsenja). Ob spremembi širine okna se izračuna znova.
+function lfPrilagodi() {
+  const formule = document.querySelectorAll(".lf-papir-html .lf-f");
+  if (!formule.length) return;
+  const izracunaj = () => formule.forEach((f) => {
+    f.style.fontSize = "";
+    const vnos = f.closest(".lf-vnos");
+    if (!vnos || !f.offsetWidth) return;
+    const slog = getComputedStyle(vnos);
+    const prostor = vnos.clientWidth - parseFloat(slog.paddingLeft) - parseFloat(slog.paddingRight) - 8;
+    if (f.offsetWidth > prostor) f.style.fontSize = `${Math.floor((prostor / f.offsetWidth) * 100)}%`;
+  });
+  poMathJaxu().then(() => {
+    izracunaj();
+    let cas;
+    window.addEventListener("resize", () => { clearTimeout(cas); cas = setTimeout(izracunaj, 150); });
+    // ob preklopu ravni postane vidna druga plošča
+    document.querySelectorAll('.lf-raven input').forEach((i) => i.addEventListener("change", izracunaj));
+  });
+}
 
 function poMathJaxu() {
   return new Promise((resolve) => {
@@ -1055,12 +1201,8 @@ async function initPloscice() {
     stevilo(`/api/naloge/stevilo?predmet=${encodeURIComponent(predmet)}`),
     stevilo(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=uradna`),
     stevilo(`/api/matura/stevilo?predmet=${encodeURIComponent(predmet)}&vrsta=vadbena`),
-    fetch(`${osnova}_plonk.html`, { method: "HEAD" })
-      .then((r) => r.ok)
-      .catch(() => false),
-    fetch("/api/jaz")
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null),
+    piflarPlonk().then((s) => s.has(`${osnova}_plonk.html`)),
+    piflarJaz(),
   ]);
   const naslov = glava.querySelector("h1")?.textContent.trim() ?? "";
   const tabla = document.documentElement.dataset.videz === "tabla";
@@ -1251,14 +1393,17 @@ function initMaturaStikalo() {
 // ============================================================
 // PODATKI IZ PROFILA NA STRANI
 // - vrsta šole izbere maturo: srednja strokovna → poklicna, gimnazija → splošna
-//   (ob prvi prijavi in vsakič, ko se vrsta šole v profilu spremeni; vmes lahko
-//   uporabnik maturo prosto preklaplja s stikalom)
+//   (ob vsakem obisku strani, tj. novi seji brskalnika, in ko se vrsta šole v profilu
+//   spremeni; vmes lahko uporabnik maturo prosto preklaplja s stikalom). Če vrsta
+//   šole ni znana (neznano), velja zadnja izbira stikala.
 // - izbrani predmeti se pokažejo na vrhu naslovnice (razdelek Moji predmeti).
 //   Seznam se hrani tudi v brskalniku, da se razdelek izriše takoj, preden
 //   polica.js iz kart naredi knjige (glej konec datoteke).
 // ============================================================
 const MOJI_PREDMETI_KLJUC = "ucilnica-moji-predmeti";
 const MATURA_PROFIL_KLJUC = "ucilnica-matura-profil";
+// sessionStorage: vrsta šole, za katero je bila matura v tej seji že nastavljena
+const MATURA_SEJA_KLJUC = "ucilnica-matura-seja";
 
 function preberiShranjeno(kljuc) {
   try {
@@ -1292,15 +1437,23 @@ function uskladiZUporabnikom(u) {
     zapisiShranjeno(MOJI_PREDMETI_KLJUC, predmeti.length ? JSON.stringify(predmeti) : null);
     if (jeNaslovnica()) izrisiMojePredmete(predmeti, true);
   }
-  if (!u) return;
+  if (!u) {
+    zapisiShranjeno(MATURA_PROFIL_KLJUC, null);
+    return;
+  }
 
-  // vrsta šole → matura
-  const tip = u.tipSole || "gimnazija";
-  const prej = preberiShranjeno(MATURA_PROFIL_KLJUC);
-  if (tip === prej) return;
+  // vrsta šole → matura (tema.js jo nastavi že pred izrisom, če vrsto šole pozna)
+  const tip = u.tipSole || "neznano";
   zapisiShranjeno(MATURA_PROFIL_KLJUC, tip);
-  // ob prvem obisku po tej spremembi ne preklapljamo gimnazijcev, ki so si sami izbrali poklicno
-  if (prej === null && tip === "gimnazija") return;
+  if (tip !== "gimnazija" && tip !== "srednja_strokovna") return;
+  let seja = null;
+  try {
+    seja = sessionStorage.getItem(MATURA_SEJA_KLJUC);
+    sessionStorage.setItem(MATURA_SEJA_KLJUC, tip);
+  } catch {
+    /* zasebno okno */
+  }
+  if (seja === tip) return;
   const matura = tip === "srednja_strokovna" ? "poklicna" : "splosna";
   // na strani predmeta matura sledi strani; izbira velja od naslednje splošne strani naprej
   if (/^\/views\//.test(location.pathname)) zapisiShranjeno(MATURA_KLJUC, matura);
@@ -1442,12 +1595,66 @@ function naloziOglase() {
 }
 
 // ============================================================
+// ČAS NA STRANI: koliko časa je obiskovalec res na strani (za admin stran).
+// Šteje se samo, ko je zavihek viden in je obiskovalec v zadnjih 5 minutah premaknil miško,
+// pritisnil tipko ali se pomaknil po strani (stran, odprta čez noč, se ne šteje).
+// Nabran čas se pošlje vsako minuto in ob zaprtju ali skritju zavihka (samo število sekund).
+// ============================================================
+function merjenjeCasa() {
+  if (navigator.webdriver) return;
+  const NEDEJAVEN_MS = 5 * 60 * 1000;
+  const TIK_MS = 5000;
+  let dejavnost = Date.now();
+  let tik = Date.now();
+  let vidna = document.visibilityState === "visible";
+  let nabrano = 0; // ms
+
+  const zabelezi = () => {
+    const zdaj = Date.now();
+    // med dvema tikoma največ 2 tika (spanje računalnika ali zamrznjen zavihek se ne šteje)
+    if (vidna && zdaj - dejavnost < NEDEJAVEN_MS) nabrano += Math.min(zdaj - tik, 2 * TIK_MS);
+    tik = zdaj;
+  };
+  const poslji = () => {
+    zabelezi();
+    const sekunde = Math.round(nabrano / 1000);
+    if (sekunde < 1) return;
+    nabrano -= sekunde * 1000;
+    const telo = JSON.stringify({ sekunde });
+    const blob = new Blob([telo], { type: "application/json" });
+    if (!navigator.sendBeacon?.("/api/obisk/cas", blob))
+      fetch("/api/obisk/cas", { method: "POST", headers: { "Content-Type": "application/json" }, body: telo, keepalive: true }).catch(() => {});
+  };
+
+  const aktiven = () => {
+    dejavnost = Date.now();
+  };
+  for (const dogodek of ["pointerdown", "pointermove", "keydown", "scroll", "wheel", "touchstart"])
+    addEventListener(dogodek, aktiven, { passive: true, capture: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      tik = Date.now();
+      dejavnost = Date.now();
+      vidna = true;
+    } else {
+      poslji(); // šteje še čas do skritja
+      vidna = false;
+    }
+  });
+  addEventListener("pagehide", poslji);
+  setInterval(zabelezi, TIK_MS);
+  setInterval(poslji, 60 * 1000);
+}
+
+// ============================================================
 // ZAGON
 // ============================================================
 async function init() {
   sporociObisk();
+  merjenjeCasa();
   const kazalo = pripraviKazaloStrani();
   loadMathJax();
+  lfPrilagodi();
   initVidei();
 
   await Promise.all([

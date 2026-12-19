@@ -41,9 +41,13 @@ export function javneResenePole(pole) {
   return new Set(pole.filter((p) => jeResena(p) && vrstniRed(p) === najnovejse.get(kljucPole(p))).map((p) => p.id));
 }
 
-// Ali je zaklep plačljivih rešitev vklopljen? Bere se ob vsakem klicu, da ga
-// lahko testi vklopijo/izklopijo.
-export const zaklepVklopljen = () => process.env.ZAKLEP === "1";
+// Naročnina (plačila, stran Naročnina) je ZAČASNO izklopljena: vse vadbene pole z rešitvami
+// so odklenjene za vse. Vklopiš jo z NAROCNINA=1 v .env (in ponovnim zagonom).
+export const narocninaVklopljena = () => process.env.NAROCNINA === "1";
+
+// Ali je zaklep plačljivih rešitev vklopljen? Velja samo, ko je vklopljena tudi naročnina.
+// Bere se ob vsakem klicu, da ga lahko testi vklopijo/izklopijo.
+export const zaklepVklopljen = () => narocninaVklopljena() && process.env.ZAKLEP === "1";
 
 export function lahkoVidiResitve(uporabnik, pola, javne, zdaj = new Date()) {
   if (!zaklepVklopljen()) return true;

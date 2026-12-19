@@ -6,6 +6,9 @@
 //   ## Naslov sklopa              nov sklop (oštevilči se sam)
 //   formula :: pomen :: primer    vrstica; pomen in primer sta neobvezna
 //   ! past                        opozorilo v okvirčku »Pazi« na koncu
+//   + predmet:slug#1,2 -risbe     vključi sklope drugega listka brez njihovih risb
+//   @ <ime> :: napis              risba api/data/plonk/risbe/<ime>.svg (ustvari tools/plonk/risbe.mjs)
+//   | a | b | c                   vrstica tabele (prva zaporedna je glava), npr. resničnostna
 //   + <predmet>:<snov>[#1,3]      prevzame sklope (vse ali le naštete, od 1) in pasti
 //                                 druge snovi, npr. + matematika:funkcije/kvadratna#1,2
 // Besedilo se ubeži (<, >, &); **krepko** postane <strong>. Formule v \( … \).
@@ -46,6 +49,18 @@ function preberi(predmet) {
       sklop = null;
     } else if (v.startsWith("! ")) {
       snov.pasti.push(v.slice(2).trim());
+    } else if (v.startsWith("@ ")) {
+      if (!sklop) throw new Error(`${predmet}.txt:${i + 1}: risba brez sklopa`);
+      const [ime, napis = ""] = v.slice(2).split(" :: ").map((x) => x.trim());
+      const pot = join(virDir, "risbe", `${ime}.svg`);
+      if (!existsSync(pot)) throw new Error(`${predmet}.txt:${i + 1}: ni risbe ${ime}.svg`);
+      sklop.vrstice.push({ risba: readFileSync(pot, "utf8").trim(), napis });
+    } else if (v.startsWith("| ")) {
+      if (!sklop) throw new Error(`${predmet}.txt:${i + 1}: tabela brez sklopa`);
+      const celice = v.slice(2).split(" | ").map((x) => x.trim());
+      const zadnja = sklop.vrstice.at(-1);
+      if (zadnja?.tabela) zadnja.tabela.push(celice);
+      else sklop.vrstice.push({ tabela: [celice] });
     } else {
       if (!sklop) throw new Error(`${predmet}.txt:${i + 1}: vrstica brez sklopa`);
       const [f = "", o = "", p = ""] = v.split(" :: ").map((x) => x.trim());
@@ -57,6 +72,9 @@ function preberi(predmet) {
 
 const prebrani = {};
 function poisci(ref) {
+  // pripona » -risbe« vzame le besedilo sklopov (brez risb), da pregledni listek ostane na eni strani
+  const brezRisb = ref.endsWith(" -risbe");
+  if (brezRisb) ref = ref.slice(0, -7).trim();
   const [, predmet, slug, izbor] = ref.match(/^([a-z_]+):([^#]+)(?:#(.+))?$/) ?? [];
   if (!predmet) throw new Error(`napačna vključitev: ${ref}`);
   prebrani[predmet] ??= preberi(predmet);
@@ -65,7 +83,8 @@ function poisci(ref) {
   razresi(snov);
   const sklopi = izbor ? izbor.split(",").map((i) => snov.sklopi[Number(i) - 1]) : snov.sklopi;
   if (sklopi.some((s) => !s)) throw new Error(`vključitev ${ref}: ni sklopa`);
-  return { sklopi, pasti: izbor ? [] : snov.pasti };
+  const izbrani = brezRisb ? sklopi.map((s) => ({ ...s, vrstice: s.vrstice.filter((v) => !v.risba) })) : sklopi;
+  return { sklopi: izbrani, pasti: izbor ? [] : snov.pasti };
 }
 function razresi(snov) {
   if (!snov.vkljuci) return;
@@ -92,7 +111,22 @@ function stran(predmet, snov) {
   const vrh = `Plonk listek · ${[imePredmeta, stevilka].filter(Boolean).join(" ")}`;
 
   const sklopi = snov.sklopi.map((s, i) => {
-    const vrstice = s.vrstice.map(({ f, o, p }) => {
+    const vrstice = s.vrstice.map(({ f, o, p, tabela, risba, napis }) => {
+      if (risba) {
+        return `              <figure class="slika pl-risba">\n${risba}\n${napis ? `<figcaption>${ubezi(napis)}</figcaption>` : ""}</figure>`;
+      }
+      if (tabela) {
+        const [glava, ...telo] = tabela;
+        // resničnostna tabela (mreža iz snov.css): R/1 zeleno, N/0 rdeče, črta za vhodnimi stolpci
+        const vhod = glava.filter((c) => /^\\\([A-Z]\\\)$/.test(c)).length;
+        const razred = (c, i) => [i + 1 === vhod && "lz-meja", /^(R|1)$/.test(c) && "lz-r", /^(N|0)$/.test(c) && "lz-n"]
+          .filter(Boolean).join(" ");
+        const tr = (celice, oznaka) => `<tr>${celice.map((c, i) => {
+          const r = razred(c, i);
+          return `<${oznaka}${r ? ` class="${r}"` : ""}>${ubezi(c)}</${oznaka}>`;
+        }).join("")}</tr>`;
+        return `              <table class="pl-tabela lz-mreza"><thead>${tr(glava, "th")}</thead><tbody>${telo.map((r) => tr(r, "td")).join("")}</tbody></table>`;
+      }
       const dolga = dolzina(f) + dolzina(o) > 58 || (f && dolzina(f) > 34);
       const deli = [];
       if (f) deli.push(`<div class="pl-f">${ubezi(f)}</div>`);
@@ -153,7 +187,7 @@ ${snov.pasti.map((p) => `                <li>${ubezi(p)}</li>`).join("\n")}
           <div class="pl-vsebina">
 ${sklopi.join("\n\n")}
           </div>
-          <footer class="pl-noga">piflar.si · plonk listek · ${ubezi(naslov)}</footer>
+          <footer class="pl-noga">učilnica.com · plonk listek · ${ubezi(naslov)}</footer>
         </article>
 
       </div>

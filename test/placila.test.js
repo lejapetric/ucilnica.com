@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import mongoose from "mongoose";
 
 process.env.JWT_SECRET = "testna-skrivnost";
+process.env.NAROCNINA = "1";
 process.env.STRIPE_SECRET_KEY = "sk_test_nadomestek";
 process.env.STRIPE_WEBHOOK_SECRET = "whsec_test";
 process.env.STRIPE_CENA_OSNOVNI_MESECNO = "price_osnovni_mesecno";

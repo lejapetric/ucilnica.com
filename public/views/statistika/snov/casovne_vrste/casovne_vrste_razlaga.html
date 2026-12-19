@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Časovne vrste: indeksi in linearni trend — razlaga in rešene naloge | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: časovna vrsta, elementarni kazalci dinamike (bazni indeks, verižni indeks, tempo rasti, koeficient dinamike), tehnični čas, linearni trend in napoved. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 11</span>
+          <h1>Časovne vrste</h1>
+          <p>Podatki, urejeni po času (letna proizvodnja, število nočitev po mesecih). S kazalci dinamike opišemo spremembe med obdobji, z linearnim trendom pa splošno smer razvoja in napoved za prihodnost.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>3</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>4</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule z lista na izpitu</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th>Kazalec</th><th>Formula</th><th>Pomen</th></tr></thead>
+            <tbody>
+              <tr><td>Bazni indeks</td><td>\(I_{k/b} = \frac{y_k}{y_b} \cdot 100\)</td><td>\(y_k\) v primerjavi z izbrano bazo</td></tr>
+              <tr><td>Verižni indeks</td><td>\(I_k = \frac{y_k}{y_{k-1}} \cdot 100\)</td><td>v primerjavi s prejšnjim obdobjem</td></tr>
+              <tr><td>Tempo rasti</td><td>\(T_k = \frac{y_k - y_{k-1}}{y_{k-1}} \cdot 100 = I_k - 100\)</td><td>za koliko % se je spremenilo</td></tr>
+              <tr><td>Koeficient dinamike</td><td>\(K_k = \frac{y_k}{y_{k-1}} = \frac{I_k}{100}\)</td><td>kolikokratnik prejšnjega</td></tr>
+              <tr><td>Linearni trend</td><td>\(y(T) = \hat a + \hat b T\), \(\hat a = \frac{\sum y}{n}\), \(\hat b = \frac{\sum T y}{\sum T^2}\)</td><td>\(T\) tehnični čas</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">11.1</span> Elementarni kazalci dinamike</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">11.2</span> Tehnični čas in linearni trend</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">11.1</span>
+            <h2>Elementarni kazalci dinamike</h2>
+            <p>Primerjava z bazo in s prejšnjim obdobjem.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Časovna vrsta</strong> so vrednosti \(y_1, y_2, \dots, y_n\) iste spremenljivke v zaporednih (enako dolgih) obdobjih. Spremembe opišemo s kazalci:</p>
+            <ul>
+              <li><strong>Bazni indeks</strong> \(I_{k/b}\): vsako obdobje primerjamo z isto bazo \(y_b\) (prvo leto, izbrano leto ali povprečje \(\bar y\)). \(I = 113{,}9\) pomeni 13,9 % več kot v bazi.</li>
+              <li><strong>Verižni indeks</strong> \(I_k\): primerjava s prejšnjim obdobjem (obstaja od \(k = 2\) naprej).</li>
+              <li><strong>Tempo rasti</strong> \(T_k = I_k - 100\): odstotek spremembe glede na prejšnje obdobje (negativen pomeni padec).</li>
+              <li><strong>Koeficient dinamike</strong> \(K_k = I_k / 100\): kolikokrat je vrednost večja od prejšnje.</li>
+            </ul>
+            <p>Verižni indeks, tempo rasti in koeficient dinamike so definirani od drugega obdobja naprej (\(k = 2, \dots, n\)); \(T_2\) je torej sprememba iz 1. v 2. obdobje.</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Naloga 1: Kazalci dinamike</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „indeks“, „tempo rasti“, „koeficient dinamike“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Povprečna cena parcele (€/m²) v 7 letih: 23, 27, 25, 32, 33, 28, 35. Izračunaj (i) četrti bazni indeks, če je \(y_b = \bar y\), (ii) drugi tempo rasti, (iii) prvi koeficient dinamike, (iv) tretji verižni indeks.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi bazo.</p><div class="na-nalogi"><p>\(y_b = \bar y = \frac{203}{7} = 29\) <span class="nn-op">/ povprečje vseh let</span></p></div></li>
+              <li><p class="korak">Izračunaj bazni indeks.</p><div class="na-nalogi"><p>\(I_{4/b} = \frac{y_4}{y_b} \cdot 100 = \frac{32}{29} \cdot 100 = 110{,}3\) <span class="nn-op">/ \(I_{k/b} = \frac{y_k}{y_b} \cdot 100\)</span></p><p>v 4. letu je cena 10,3 % nad povprečjem</p></div></li>
+              <li><p class="korak">Izračunaj tempo rasti.</p><div class="na-nalogi"><p>\(T_2 = \frac{y_2 - y_1}{y_1} \cdot 100 = \frac{27 - 23}{23} \cdot 100 = 17{,}4\,\%\) <span class="nn-op">/ \(T_k = I_k - 100\)</span></p></div></li>
+              <li><p class="korak">Izračunaj koeficient dinamike.</p><div class="na-nalogi"><p>\(K_2 = \frac{y_2}{y_1} = \frac{27}{23} = 1{,}174\) <span class="nn-op">/ prvi je pri \(k = 2\)</span></p></div></li>
+              <li><p class="korak">Izračunaj verižni indeks.</p><div class="na-nalogi"><p>\(I_3 = \frac{y_3}{y_2} \cdot 100 = \frac{25}{27} \cdot 100 = 92{,}6\) <span class="nn-op">/ \(I_k = \frac{y_k}{y_{k-1}} \cdot 100\)</span></p><p>v 3. letu je cena 7,4 % nižja kot v 2.</p></div></li>
+              </ol>
+              <div class="pazi"><strong>Pazi:</strong> preveri, kako je oštevilčenje mišljeno. Če „drugi tempo rasti“ pomeni drugi izračunani, je to \(T_3 = -7{,}4\,\%\). Na izpitu zapiši formulo z indeksom (\(T_2\) ali \(T_3\)), da je jasno, kaj si izračunal.</div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Prodaja (v 1000 kosih) v 5 letih: 40, 44, 50, 45, 56. Izračunaj (i) tretji bazni indeks, če je \(y_b = \bar y\), (ii) drugi tempo rasti, (iii) prvi koeficient dinamike, (iv) četrti verižni indeks.</p><div class="na-nalogi"><p>\(y_b = \frac{235}{5} = 47\) <span class="nn-op">/ povprečje</span></p><p>(i) \(I_{3/b} = \frac{50}{47} \cdot 100 = 106{,}4\) <span class="nn-op">/ \(\frac{y_3}{y_b} \cdot 100\)</span></p><p>(ii) \(T_2 = \frac{44 - 40}{40} \cdot 100 = 10{,}0\,\%\) <span class="nn-op">/ \(\frac{y_2 - y_1}{y_1} \cdot 100\)</span></p><p>(iii) \(K_2 = \frac{44}{40} = 1{,}100\) <span class="nn-op">/ \(\frac{y_2}{y_1}\)</span></p><p>(iv) \(I_4 = \frac{45}{50} \cdot 100 = 90{,}0\) <span class="nn-op">/ \(\frac{y_4}{y_3} \cdot 100\)</span></p></div></li>
+              <li><p class="korak">Obiskovalci (v 100) v 6 letih: 60, 66, 63, 72, 69, 78. Izračunaj (i) drugi bazni indeks, če je \(y_b = \bar y\), (ii) tretji tempo rasti, (iii) prvi koeficient dinamike, (iv) četrti verižni indeks.</p><div class="na-nalogi"><p>\(y_b = \frac{408}{6} = 68\) <span class="nn-op">/ povprečje</span></p><p>(i) \(I_{2/b} = \frac{66}{68} \cdot 100 = 97{,}1\) <span class="nn-op">/ \(\frac{y_2}{y_b} \cdot 100\)</span></p><p>(ii) \(T_3 = \frac{63 - 66}{66} \cdot 100 = -4{,}5\,\%\) <span class="nn-op">/ \(\frac{y_3 - y_2}{y_2} \cdot 100\)</span></p><p>(iii) \(K_2 = \frac{66}{60} = 1{,}100\) <span class="nn-op">/ \(\frac{y_2}{y_1}\)</span></p><p>(iv) \(I_4 = \frac{72}{63} \cdot 100 = 114{,}3\) <span class="nn-op">/ \(\frac{y_4}{y_3} \cdot 100\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">11.2</span>
+            <h2>Tehnični čas in linearni trend</h2>
+            <p>Premica skozi časovno vrsto in napoved.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Linearni trend</strong> je regresijska premica, kjer je neodvisna spremenljivka čas. Da je račun preprost, leta prekodiramo v <strong>tehnični čas</strong> \(T\), za katerega je \(\sum T = 0\):</p>
+            <ul>
+              <li><strong>\(n\) lih</strong>: \(T = \dots, -2, -1, 0, 1, 2, \dots\) (sredinsko obdobje je 0, korak 1). Za \(n = 7\): \(-3, -2, -1, 0, 1, 2, 3\).</li>
+              <li><strong>\(n\) sod</strong>: \(T = \dots, -3, -1, 1, 3, \dots\) (liha števila, korak 2). Za \(n = 6\): \(-5, -3, -1, 1, 3, 5\).</li>
+            </ul>
+            <p>Ker je \(\sum T = 0\), se formuli za regresijo poenostavita: \(\hat a = \bar y\) in \(\hat b = \frac{\sum Ty}{\sum T^2}\). \(\hat b\) je sprememba na <strong>en korak \(T\)</strong>: pri lihem \(n\) na leto, pri sodem \(n\) na pol leta (ker je med zaporednima letoma korak 2, je letna sprememba \(2\hat b\)).</p>
+            <p><strong>Napoved:</strong> nadaljuj tehnični čas z istim korakom (lih \(n = 7\): 8. leto ima \(T = 4\); sod \(n = 6\): 7. obdobje ima \(T = 7\)) in vstavi v \(y(T)\).</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Naloga 2: Linearni trend, \(n\) lih</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „linearni trend“, „napovejte za naslednje leto“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (kolokvij)</span><p>Cena parcele: 23, 27, 25, 32, 33, 28, 35. (a) Enačba linearnega trenda. (b) Ali lahko v 9. letu pričakujemo ceno nad 37 €?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši tehnični čas (lih \(n\): \(T = 0\) na sredini).</p><div class="na-nalogi"><p>\(n = 7\): \(T = -3, -2, -1, 0, 1, 2, 3\)</p><p>\(\sum T^2 = 9 + 4 + 1 + 0 + 1 + 4 + 9 = 28\)</p></div></li>
+              <li><p class="korak">Izračunaj vsoti \(\sum y\) in \(\sum Ty\).</p><div class="na-nalogi"><p>\(\sum y = 203\) <span class="nn-op">/ seštej podatke</span></p><p>\(\sum Ty = -69 - 54 - 25 + 0 + 33 + 56 + 105 = 46\) <span class="nn-op">/ \(T \cdot y\) za vsako leto</span></p></div></li>
+              <li><p class="korak">Izračunaj \(\hat a\), \(\hat b\) in zapiši trend.</p><div class="na-nalogi"><p>\(\hat a = \frac{\sum y}{n} = \frac{203}{7} = 29\) <span class="nn-op">/ \(\hat a = \frac{\sum y}{n}\)</span></p><p>\(\hat b = \frac{\sum Ty}{\sum T^2} = \frac{46}{28} = 1{,}643\) <span class="nn-op">/ \(\hat b = \frac{\sum Ty}{\sum T^2}\)</span></p><p>(a) \(y(T) = 29 + 1{,}643T\) <span class="nn-op">/ \(T = 0\) v 4. letu</span></p></div></li>
+              <li><p class="korak">Napovej: vstavi \(T\) iskanega leta.</p><div class="na-nalogi"><p>9. leto: \(T = 5\) <span class="nn-op">/ 9 − 4 = 5</span></p><p>\(y(5) = 29 + 1{,}643 \cdot 5 = 37{,}21\) <span class="nn-op">/ vstavi v trend</span></p><p>(b) \(37{,}21 \gt 37\): da</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Prodaja v 5 letih: 40, 44, 50, 45, 56. (a) Enačba linearnega trenda. (b) Ali lahko v 7. letu pričakujemo prodajo nad 60?</p><div class="na-nalogi"><p>\(T = -2, -1, 0, 1, 2\); \(\sum T^2 = 10\)</p><p>\(\sum y = 235\); \(\sum Ty = -80 - 44 + 0 + 45 + 112 = 33\)</p><p>\(\hat a = \frac{235}{5} = 47\), \(\hat b = \frac{33}{10} = 3{,}3\) <span class="nn-op">/ \(\hat a = \frac{\sum y}{n}\), \(\hat b = \frac{\sum Ty}{\sum T^2}\)</span></p><p>(a) \(y(T) = 47 + 3{,}3T\) <span class="nn-op">/ \(T = 0\) v 3. letu</span></p><p>7. leto: \(T = 4\), \(y(4) = 47 + 3{,}3 \cdot 4 = 60{,}2\) <span class="nn-op">/ vstavi v trend</span></p><p>(b) \(60{,}2 \gt 60\): da</p></div></li>
+              <li><p class="korak">Število članov društva v 7 letih: 12, 15, 14, 18, 17, 20, 23. (a) Enačba linearnega trenda. (b) Ali lahko v 10. letu pričakujemo več kot 28 članov?</p><div class="na-nalogi"><p>\(T = -3, \dots, 3\); \(\sum T^2 = 28\)</p><p>\(\sum y = 119\); \(\sum Ty = -36 - 30 - 14 + 0 + 17 + 40 + 69 = 46\)</p><p>\(\hat a = \frac{119}{7} = 17\), \(\hat b = \frac{46}{28} = 1{,}643\) <span class="nn-op">/ \(\hat a = \frac{\sum y}{n}\), \(\hat b = \frac{\sum Ty}{\sum T^2}\)</span></p><p>(a) \(y(T) = 17 + 1{,}643T\) <span class="nn-op">/ \(T = 0\) v 4. letu</span></p><p>10. leto: \(T = 6\), \(y(6) = 17 + 1{,}643 \cdot 6 = 26{,}9\) <span class="nn-op">/ vstavi v trend</span></p><p>(b) \(26{,}9 \lt 28\): ne</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Linearni trend, \(n\) sod</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sodo število obdobij.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>Število nočitev v hotelu jan–jun: 297, 280, 315, 291, 322, 329. (a) Katero metodo uporabimo za napoved za jul–sep? (b) Tehnični čas. Dodatno: napoved.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izberi metodo.</p><div class="na-nalogi"><p>(a) linearni trend <span class="nn-op">/ napoved z ekstrapolacijo</span></p></div></li>
+              <li><p class="korak">Zapiši tehnični čas (sod \(n\): korak 2, brez ničle).</p><div class="na-nalogi"><p>(b) \(n = 6\): \(T = -5, -3, -1, 1, 3, 5\)</p><p>\(\sum T^2 = 25 + 9 + 1 + 1 + 9 + 25 = 70\)</p></div></li>
+              <li><p class="korak">Izračunaj \(\hat a\) in \(\hat b\).</p><div class="na-nalogi"><p>\(\sum y = 1834\), \(\hat a = \frac{1834}{6} = 305{,}67\) <span class="nn-op">/ \(\hat a = \frac{\sum y}{n}\)</span></p><p>\(\sum Ty = -1485 - 840 - 315 + 291 + 966 + 1645 = 262\) <span class="nn-op">/ \(T \cdot y\) za vsak mesec</span></p><p>\(\hat b = \frac{262}{70} = 3{,}743\) <span class="nn-op">/ \(\hat b = \frac{\sum Ty}{\sum T^2}\)</span></p><p>\(y(T) = 305{,}67 + 3{,}743T\) <span class="nn-op">/ mesečno \(2\hat b = 7{,}5\)</span></p></div></li>
+              <li><p class="korak">Napovej: \(T\) nadaljuj v korakih po 2.</p><div class="na-nalogi"><p>julij: \(T = 7\), \(y = 305{,}67 + 3{,}743 \cdot 7 = 332\) <span class="nn-op">/ vstavi v trend</span></p><p>avgust: \(T = 9\), \(y = 339\) <span class="nn-op">/ vstavi v trend</span></p><p>september: \(T = 11\), \(y = 347\) <span class="nn-op">/ vstavi v trend</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Prodaja v 4 četrtletjih: 50, 54, 53, 59. Zapiši trend in napovej naslednji dve četrtletji.</p><div class="na-nalogi"><p>\(T = -3, -1, 1, 3\); \(\sum T^2 = 20\)</p><p>\(\sum y = 216\), \(\hat a = 54\) <span class="nn-op">/ \(\hat a = \frac{\sum y}{n}\)</span></p><p>\(\sum Ty = -150 - 54 + 53 + 177 = 26\), \(\hat b = \frac{26}{20} = 1{,}3\) <span class="nn-op">/ \(\hat b = \frac{\sum Ty}{\sum T^2}\)</span></p><p>\(y(T) = 54 + 1{,}3T\)</p><p>5. četrtletje: \(T = 5\), \(y = 60{,}5\) <span class="nn-op">/ vstavi v trend</span></p><p>6. četrtletje: \(T = 7\), \(y = 63{,}1\) <span class="nn-op">/ vstavi v trend</span></p></div></li>
+              <li><p class="korak">Število reklamacij v 6 mesecih: 10, 12, 11, 15, 16, 18. Zapiši trend in napovej naslednja dva meseca.</p><div class="na-nalogi"><p>\(T = -5, -3, -1, 1, 3, 5\); \(\sum T^2 = 70\)</p><p>\(\sum y = 82\), \(\hat a = 13{,}67\) <span class="nn-op">/ \(\hat a = \frac{\sum y}{n}\)</span></p><p>\(\sum Ty = -50 - 36 - 11 + 15 + 48 + 90 = 56\), \(\hat b = \frac{56}{70} = 0{,}8\) <span class="nn-op">/ \(\hat b = \frac{\sum Ty}{\sum T^2}\)</span></p><p>\(y(T) = 13{,}67 + 0{,}8T\)</p><p>7. mesec: \(T = 7\), \(y = 19{,}3\) <span class="nn-op">/ vstavi v trend</span></p><p>8. mesec: \(T = 9\), \(y = 20{,}9\) <span class="nn-op">/ vstavi v trend</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 10. poglavja zbirke (Časovne vrste).</p>
+          </div>
+          <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
+            <p>Proizvodnja jekla (1000 ton), leta 1–9: 445; 452; 498; 500,1; 538,2; 588,3; 632,8; 642; 702,8. (a) Kazalci dinamike (baza \(\bar y\)). (b) Linearni trend. (c) Grafikon. (d) Napoved za naslednji dve leti.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\bar y = \frac{4999{,}2}{9} = 555{,}47\).</p>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>leto</th><th>\(y\)</th><th>\(I_{k/\bar y}\)</th><th>\(I_k\)</th><th>\(T_k\) (%)</th><th>\(K_k\)</th></tr></thead><tbody>
+            <tr><td>1</td><td>445</td><td>80,11</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>2</td><td>452</td><td>81,37</td><td>101,57</td><td>1,57</td><td>1,0157</td></tr>
+            <tr><td>3</td><td>498</td><td>89,65</td><td>110,18</td><td>10,18</td><td>1,1018</td></tr>
+            <tr><td>4</td><td>500,1</td><td>90,03</td><td>100,42</td><td>0,42</td><td>1,0042</td></tr>
+            <tr><td>5</td><td>538,2</td><td>96,89</td><td>107,62</td><td>7,62</td><td>1,0762</td></tr>
+            <tr><td>6</td><td>588,3</td><td>105,91</td><td>109,31</td><td>9,31</td><td>1,0931</td></tr>
+            <tr><td>7</td><td>632,8</td><td>113,92</td><td>107,56</td><td>7,56</td><td>1,0756</td></tr>
+            <tr><td>8</td><td>642</td><td>115,58</td><td>101,45</td><td>1,45</td><td>1,0145</td></tr>
+            <tr><td>9</td><td>702,8</td><td>126,52</td><td>109,47</td><td>9,47</td><td>1,0947</td></tr>
+            </tbody></table></div>
+            <p>(b) \(T = -4, \dots, 4\), \(\sum T^2 = 60\), \(\sum Ty = 1959\). \(\hat a = 555{,}47\), \(\hat b = 32{,}65\): \(y(T) = 555{,}47 + 32{,}65T\) (\(T = 0\) v 5. letu); proizvodnja v povprečju raste za 32 650 ton na leto.</p>
+            <figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Proizvodnja jekla z linearnim trendom" xmlns="http://www.w3.org/2000/svg">
+<line x1="52" y1="196.1" x2="444" y2="196.1" class="s-mreza"/><text x="46" y="200.1" text-anchor="end" class="s-os-txt">450</text>
+<line x1="52" y1="163.8" x2="444" y2="163.8" class="s-mreza"/><text x="46" y="167.8" text-anchor="end" class="s-os-txt">500</text>
+<line x1="52" y1="131.5" x2="444" y2="131.5" class="s-mreza"/><text x="46" y="135.5" text-anchor="end" class="s-os-txt">550</text>
+<line x1="52" y1="99.1" x2="444" y2="99.1" class="s-mreza"/><text x="46" y="103.1" text-anchor="end" class="s-os-txt">600</text>
+<line x1="52" y1="66.8" x2="444" y2="66.8" class="s-mreza"/><text x="46" y="70.8" text-anchor="end" class="s-os-txt">650</text>
+<line x1="52" y1="34.5" x2="444" y2="34.5" class="s-mreza"/><text x="46" y="38.5" text-anchor="end" class="s-os-txt">700</text>
+<text x="121.3" y="232" text-anchor="middle" class="s-os-txt">2</text>
+<text x="205.8" y="232" text-anchor="middle" class="s-os-txt">4</text>
+<text x="290.2" y="232" text-anchor="middle" class="s-os-txt">6</text>
+<text x="374.7" y="232" text-anchor="middle" class="s-os-txt">8</text>
+<line x1="52" y1="216" x2="444" y2="216" class="s-os"/><line x1="52" y1="16" x2="52" y2="216" class="s-os"/>
+<line x1="52.0" y1="225.9" x2="444.0" y2="30.0" class="s-k2"/>
+<circle cx="79.0" cy="199.3" r="4" class="s-tocka"/>
+<circle cx="121.3" cy="194.8" r="4" class="s-tocka"/>
+<circle cx="163.5" cy="165.1" r="4" class="s-tocka"/>
+<circle cx="205.8" cy="163.7" r="4" class="s-tocka"/>
+<circle cx="248.0" cy="139.1" r="4" class="s-tocka"/>
+<circle cx="290.2" cy="106.7" r="4" class="s-tocka"/>
+<circle cx="332.5" cy="77.9" r="4" class="s-tocka"/>
+<circle cx="374.7" cy="72.0" r="4" class="s-tocka"/>
+<circle cx="417.0" cy="32.7" r="4" class="s-tocka"/>
+<text x="444" y="250" text-anchor="end" class="s-txt-muted">leto</text><text x="56" y="26" class="s-txt-muted">1000 ton</text>
+</svg><figcaption>(c) Podatki in linearni trend.</figcaption></figure>
+            <p>(d) 10. leto (\(T = 5\)): 718,7; 11. leto (\(T = 6\)): 751,4 tisoč ton.</p></details></article>
+          <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
+            <p>Proizvodnja cigar (milijoni), leta 1–10: 98,2; 92,3; 80,0; 89,1; 83,5; 68,9; 69,2; 67,1; 58,3; 61,2. (a) Kazalci. (b) Trend. (c) Grafikon. (d) Napoved za dve leti. (e) Kdaj prvič pod 50 milijonov?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\bar y = 76{,}78\).</p>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>leto</th><th>\(y\)</th><th>\(I_{k/\bar y}\)</th><th>\(I_k\)</th><th>\(T_k\) (%)</th><th>\(K_k\)</th></tr></thead><tbody>
+            <tr><td>1</td><td>98,2</td><td>127,90</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>2</td><td>92,3</td><td>120,21</td><td>93,99</td><td>−6,01</td><td>0,9399</td></tr>
+            <tr><td>3</td><td>80,0</td><td>104,19</td><td>86,67</td><td>−13,33</td><td>0,8667</td></tr>
+            <tr><td>4</td><td>89,1</td><td>116,05</td><td>111,38</td><td>11,38</td><td>1,1138</td></tr>
+            <tr><td>5</td><td>83,5</td><td>108,75</td><td>93,71</td><td>−6,29</td><td>0,9371</td></tr>
+            <tr><td>6</td><td>68,9</td><td>89,74</td><td>82,51</td><td>−17,49</td><td>0,8251</td></tr>
+            <tr><td>7</td><td>69,2</td><td>90,13</td><td>100,44</td><td>0,44</td><td>1,0044</td></tr>
+            <tr><td>8</td><td>67,1</td><td>87,39</td><td>96,97</td><td>−3,03</td><td>0,9697</td></tr>
+            <tr><td>9</td><td>58,3</td><td>75,93</td><td>86,89</td><td>−13,11</td><td>0,8689</td></tr>
+            <tr><td>10</td><td>61,2</td><td>79,71</td><td>104,97</td><td>4,97</td><td>1,0497</td></tr>
+            </tbody></table></div>
+            <p>(b) \(n = 10\) sod: \(T = -9, -7, \dots, 9\), \(\sum T^2 = 330\), \(\sum Ty = -709{,}8\). \(\hat a = 76{,}78\), \(\hat b = -2{,}151\): \(y(T) = 76{,}78 - 2{,}151T\); letni padec \(2 \cdot 2{,}151 = 4{,}3\) milijona.</p>
+            <figure class="slika"><svg viewBox="0 0 460 260" role="img" aria-label="Proizvodnja cigar z linearnim trendom" xmlns="http://www.w3.org/2000/svg">
+<line x1="52" y1="192.2" x2="444" y2="192.2" class="s-mreza"/><text x="46" y="196.2" text-anchor="end" class="s-os-txt">60</text>
+<line x1="52" y1="150.5" x2="444" y2="150.5" class="s-mreza"/><text x="46" y="154.5" text-anchor="end" class="s-os-txt">70</text>
+<line x1="52" y1="108.7" x2="444" y2="108.7" class="s-mreza"/><text x="46" y="112.7" text-anchor="end" class="s-os-txt">80</text>
+<line x1="52" y1="66.9" x2="444" y2="66.9" class="s-mreza"/><text x="46" y="70.9" text-anchor="end" class="s-os-txt">90</text>
+<line x1="52" y1="25.1" x2="444" y2="25.1" class="s-mreza"/><text x="46" y="29.1" text-anchor="end" class="s-os-txt">100</text>
+<text x="116.6" y="232" text-anchor="middle" class="s-os-txt">2</text>
+<text x="191.7" y="232" text-anchor="middle" class="s-os-txt">4</text>
+<text x="266.8" y="232" text-anchor="middle" class="s-os-txt">6</text>
+<text x="341.9" y="232" text-anchor="middle" class="s-os-txt">8</text>
+<text x="417.0" y="232" text-anchor="middle" class="s-os-txt">10</text>
+<line x1="52" y1="216" x2="444" y2="216" class="s-os"/><line x1="52" y1="16" x2="52" y2="216" class="s-os"/>
+<line x1="52.0" y1="28.3" x2="444.0" y2="215.9" class="s-k2"/>
+<circle cx="79.0" cy="32.7" r="4" class="s-tocka"/>
+<circle cx="116.6" cy="57.3" r="4" class="s-tocka"/>
+<circle cx="154.1" cy="108.7" r="4" class="s-tocka"/>
+<circle cx="191.7" cy="70.7" r="4" class="s-tocka"/>
+<circle cx="229.2" cy="94.1" r="4" class="s-tocka"/>
+<circle cx="266.8" cy="155.1" r="4" class="s-tocka"/>
+<circle cx="304.3" cy="153.8" r="4" class="s-tocka"/>
+<circle cx="341.9" cy="162.6" r="4" class="s-tocka"/>
+<circle cx="379.4" cy="199.3" r="4" class="s-tocka"/>
+<circle cx="417.0" cy="187.2" r="4" class="s-tocka"/>
+<text x="444" y="250" text-anchor="end" class="s-txt-muted">leto</text><text x="56" y="26" class="s-txt-muted">milijonov cigar</text>
+</svg><figcaption>(c) Podatki in padajoč linearni trend.</figcaption></figure>
+            <p>(d) 11. leto \(T = 11\): 53,1; 12. leto \(T = 13\): 48,8 milijona. (e) \(76{,}78 - 2{,}151T &lt; 50 \Rightarrow T &gt; 12{,}45\); prvi tak \(T\) je 13, torej v 12. letu.</p></details></article>
+          <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
+            <p>Število smučarjev (1000) v 9 sezonah: 15,8; 16,3; 18,7; 18,2; 21,9; 22,5; 22,1; 23,2; 23,5. (a) Trend. (b) Grafikon. (c) Napoved za prihajajočo sezono.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(T = -4, \dots, 4\), \(\sum T^2 = 60\); \(\sum y = 182{,}2\), \(\hat a = 20{,}24\); \(\sum Ty = 62{,}6\), \(\hat b = 1{,}043\). \(y(T) = 20{,}24 + 1{,}043T\). (b) Točke in naraščajoča premica skozi \((0;\ 20{,}24)\). (c) \(T = 5\): \(20{,}24 + 5{,}22 = 25{,}46\), torej okoli 25 460 smučarjev.</p></details></article>
+          <article class="st-naloga" id="z4"><h3>Naloga 4</h3>
+            <p>Novorojenčki v 8 letih: 136, 134, 121, 113, 105, 92, 86, 85. (a) Trend. (b) Grafikon. (c) Napoved za naslednji 2 leti.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(n = 8\): \(T = -7, -5, -3, -1, 1, 3, 5, 7\), \(\sum T^2 = 168\); \(\hat a = \frac{872}{8} = 109\); \(\sum Ty = -692\), \(\hat b = -4{,}119\). \(y(T) = 109 - 4{,}119T\); letno manj \(8{,}24\) novorojenčka. (b) Padajoča premica. (c) 9. leto \(T = 9\): 71,9 ≈ 72; 10. leto \(T = 11\): 63,7 ≈ 64 novorojenčkov.</p></details></article>
+        </section>
+
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>Pri sodem \(n\) uporabiš korak 1 namesto 2 (in pri napovedi napačen \(T\)).</li>
+            <li>Pri napovedi vstaviš leto (npr. 9) namesto tehničnega časa.</li>
+            <li>Tempo rasti izračunaš glede na bazo namesto glede na prejšnje obdobje.</li>
+            <li>Verižni indeks izračunaš tudi za prvo obdobje.</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html">
+              <span class="link-item-text"><strong>Primeri kolokvijev in izpitov</strong><small>To poglavje je zadnje za 2. kolokvij</small></span><span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/statistika/snov/regresija/regresija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Linearna regresija</strong></span>
+            </a>
+        </nav>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 // Admin stran: statistika obiskov in uporabnikov, seznam uporabnikov, urejanje podatkov,
 // blokiranje, odjava z vseh naprav in izbris računa. Vse spremembe se zapišejo v dnevnik.
 // Dostop: samo e-naslovi v ADMIN_EMAIL (middleware zahtevajAdmina).
+import { napakaUporabniskegaImena, jeZasedeno } from "../utils/uporabnisko-ime.js";
 import mongoose from "mongoose";
 import Uporabnik, { TIPI_SOL, RAVNI } from "../models/uporabnik.js";
 import Obisk from "../models/obisk.js";
@@ -21,8 +22,8 @@ const CASOVNI_PAS = "Europe/Ljubljana";
 
 // Podatki, ki jih admin vidi v seznamu in podrobnostih (brez gesla, žetonov in slike)
 const POLJA =
-  "ime priimek email emailPotrjen starost tipSole letnik letoMature ravenMatematike sola " +
-  "paket paketVelja blokiran blokiranRazlog blokiranOb zadnjiObisk createdAt updatedAt";
+  "uporabniskoIme ime priimek email emailPotrjen starost tipSole letnik letoMature ravenMatematike sola " +
+  "paket paketVelja blokiran blokiranRazlog blokiranOb zadnjiObisk casNaStrani createdAt updatedAt";
 
 const SKRITO = [
   "gesloHash",
@@ -102,6 +103,7 @@ const statistika = async (req, res) => {
     novi7,
     novi30,
     paketi,
+    casVesCas,
   ] = await Promise.all([
     Obisk.aggregate([
       { $match: { dan: { $gte: dnevi[0] } } },
@@ -116,6 +118,9 @@ const statistika = async (req, res) => {
           ogledi: { $sum: { $cond: [{ $ne: ["$clovek", false] }, "$ogledi", 0] } },
           roboti: { $sum: { $cond: [{ $eq: ["$clovek", false] }, 1, 0] } },
           zahteve: { $sum: { $ifNull: ["$zahteve", 0] } },
+          // čas na strani v sekundah: vsi obiskovalci in samo prijavljeni
+          cas: { $sum: { $ifNull: ["$cas", 0] } },
+          casPrijavljeni: { $sum: { $cond: [{ $ifNull: ["$uporabnik", false] }, { $ifNull: ["$cas", 0] }, 0] } },
         },
       },
     ]),
@@ -141,6 +146,18 @@ const statistika = async (req, res) => {
       },
       { $group: { _id: "$paket", n: { $sum: 1 } } },
     ]),
+    // ves izmerjeni čas na strani (zapisi obiskov se hranijo 400 dni)
+    Obisk.aggregate([
+      { $match: { cas: { $gt: 0 } } },
+      {
+        $group: {
+          _id: null,
+          cas: { $sum: "$cas" },
+          casPrijavljeni: { $sum: { $cond: [{ $ifNull: ["$uporabnik", false] }, "$cas", 0] } },
+          od: { $min: "$dan" },
+        },
+      },
+    ]),
   ]);
 
   const obiski = new Map(obiskiPoDnevih.map((o) => [o._id, o]));
@@ -152,6 +169,8 @@ const statistika = async (req, res) => {
     ogledi: obiski.get(d)?.ogledi ?? 0,
     roboti: obiski.get(d)?.roboti ?? 0,
     zahteve: obiski.get(d)?.zahteve ?? 0,
+    cas: obiski.get(d)?.cas ?? 0,
+    casPrijavljeni: obiski.get(d)?.casPrijavljeni ?? 0,
     registracije: registracije.get(d) ?? 0,
   }));
   const zadnjih7 = poDnevih.slice(-7);
@@ -159,8 +178,17 @@ const statistika = async (req, res) => {
   const placljivi = Object.fromEntries(paketi.map((p) => [p._id, p.n]));
 
   res.status(200).json({
-    danes: poDnevih.at(-1) ?? { dan: danes, obiskovalci: 0, prijavljeni: 0, ogledi: 0, roboti: 0, zahteve: 0, registracije: 0 },
-    zadnjih7: { obiskovalci: vsota(zadnjih7, "obiskovalci"), ogledi: vsota(zadnjih7, "ogledi") },
+    danes: poDnevih.at(-1) ?? { dan: danes, obiskovalci: 0, prijavljeni: 0, ogledi: 0, roboti: 0, zahteve: 0, cas: 0, casPrijavljeni: 0, registracije: 0 },
+    zadnjih7: { obiskovalci: vsota(zadnjih7, "obiskovalci"), ogledi: vsota(zadnjih7, "ogledi"), cas: vsota(zadnjih7, "cas") },
+    // čas na strani v sekundah
+    cas: {
+      danes: poDnevih.at(-1)?.cas ?? 0,
+      zadnjih7: vsota(zadnjih7, "cas"),
+      zadnjih30: vsota(poDnevih, "cas"),
+      skupaj: casVesCas[0]?.cas ?? 0,
+      skupajPrijavljeni: casVesCas[0]?.casPrijavljeni ?? 0,
+      od: casVesCas[0]?.od ?? null,
+    },
     uporabniki: {
       skupaj,
       potrjeni: skupaj - nepotrjeni,
@@ -178,7 +206,7 @@ const statistika = async (req, res) => {
   });
 };
 
-// GET /api/admin/uporabniki?q=&filter=vsi|aktivni|blokirani|nepotrjeni|placljivi&razvrsti=novi|aktivni|ime&stran=1
+// GET /api/admin/uporabniki?q=&filter=vsi|aktivni|blokirani|nepotrjeni|placljivi&razvrsti=novi|aktivni|ime|cas&stran=1
 const FILTRI = {
   vsi: () => ({}),
   aktivni: () => ({ zadnjiObisk: { $gte: new Date(Date.now() - 30 * DAN_MS) } }),
@@ -189,7 +217,8 @@ const FILTRI = {
 const RAZVRSTI = {
   novi: { createdAt: -1 },
   aktivni: { zadnjiObisk: -1, createdAt: -1 },
-  ime: { priimek: 1, ime: 1 },
+  ime: { uporabniskoImeKljuc: 1, priimek: 1, ime: 1 },
+  cas: { casNaStrani: -1, zadnjiObisk: -1 },
 };
 
 const seznam = async (req, res) => {
@@ -197,11 +226,12 @@ const seznam = async (req, res) => {
   const filter = FILTRI[String(req.query.filter)] ?? FILTRI.vsi;
   const razvrsti = RAZVRSTI[String(req.query.razvrsti)] ?? RAZVRSTI.novi;
   const stran = Math.max(1, Math.min(10_000, Number.parseInt(req.query.stran, 10) || 1));
+  await izprazniObiske(); // da je čas na strani svež
 
   const pogoj = filter();
   if (q) {
     const izraz = new RegExp(ubezi(q), "i");
-    const ali = [{ email: izraz }, { ime: izraz }, { priimek: izraz }, { sola: izraz }];
+    const ali = [{ email: izraz }, { uporabniskoIme: izraz }, { ime: izraz }, { priimek: izraz }, { sola: izraz }];
     if (ID.test(q)) ali.push({ _id: q });
     // "Ana Novak": ime in priimek skupaj
     const [ime, ...ostalo] = q.split(/\s+/);
@@ -231,6 +261,7 @@ const seznam = async (req, res) => {
 const podrobnosti = async (req, res) => {
   const id = String(req.params.id);
   if (!ID.test(id)) return res.status(404).json({ message: "Uporabnik ne obstaja." });
+  await izprazniObiske(); // da je čas na strani svež
   const u = await Uporabnik.findById(id)
     .select(POLJA + " stripeKupec podatkiZaRacun placila")
     .lean();
@@ -242,7 +273,15 @@ const podrobnosti = async (req, res) => {
     Ustni.countDocuments({ uporabnik: oid }),
     Obisk.aggregate([
       { $match: { uporabnik: oid, dan: { $gte: zadnjiDnevi(30)[0] } } },
-      { $group: { _id: null, dni: { $sum: 1 }, ogledi: { $sum: "$ogledi" } } },
+      {
+        $group: {
+          _id: null,
+          dni: { $sum: 1 },
+          ogledi: { $sum: "$ogledi" },
+          cas: { $sum: { $ifNull: ["$cas", 0] } },
+          casDanes: { $sum: { $cond: [{ $eq: ["$dan", dan()] }, { $ifNull: ["$cas", 0] }, 0] } },
+        },
+      },
     ]),
     AdminDnevnik.find({ uporabnik: oid }).sort({ cas: -1 }).limit(20).lean(),
     Ogled.find({ uporabnik: oid, dogodek: { $in: ["prijava", "registracija"] } })
@@ -263,6 +302,10 @@ const podrobnosti = async (req, res) => {
       ustni,
       dniObiska30: obiski[0]?.dni ?? 0,
       ogledi30: obiski[0]?.ogledi ?? 0,
+      // čas na strani v sekundah
+      casDanes: obiski[0]?.casDanes ?? 0,
+      cas30: obiski[0]?.cas ?? 0,
+      casSkupaj: u.casNaStrani ?? 0,
     },
     dnevnik,
     prijave,
@@ -284,13 +327,19 @@ const uredi = async (req, res) => {
     u[polje] = vrednost;
   };
   try {
-    if ("ime" in p) nastavi("ime", besedilo(p.ime, "Ime", 100, true));
+    if ("uporabniskoIme" in p) {
+      const napaka = napakaUporabniskegaImena(p.uporabniskoIme);
+      if (napaka) throw new Napaka(napaka);
+      if (await jeZasedeno(p.uporabniskoIme, u._id)) throw new Napaka("To uporabniško ime je že zasedeno.");
+      nastavi("uporabniskoIme", p.uporabniskoIme.trim());
+    }
+    if ("ime" in p) nastavi("ime", besedilo(p.ime, "Ime", 100));
     if ("priimek" in p) nastavi("priimek", besedilo(p.priimek, "Priimek", 100));
     if ("sola" in p) nastavi("sola", besedilo(p.sola, "Šola", 120));
     if ("starost" in p) nastavi("starost", celo(p.starost, "Starost", 10, 120));
     if ("letnik" in p) nastavi("letnik", celo(p.letnik, "Letnik", 1, 4));
     if ("letoMature" in p) nastavi("letoMature", celo(p.letoMature, "Leto mature", 2000, 2100));
-    if ("tipSole" in p) nastavi("tipSole", izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "gimnazija");
+    if ("tipSole" in p) nastavi("tipSole", izbira(p.tipSole, "Tip šole", TIPI_SOL) ?? "neznano");
     if ("ravenMatematike" in p) nastavi("ravenMatematike", izbira(p.ravenMatematike, "Raven matematike", RAVNI));
     if ("paket" in p) nastavi("paket", izbira(p.paket, "Paket", PAKETI) ?? "brezplacno");
     if ("paketVelja" in p) {
@@ -416,7 +465,7 @@ const ogledi = async (req, res) => {
   ]);
   // Imena prijavljenih
   const ids = [...new Set(zapisi.filter((z) => z.uporabnik).map((z) => String(z.uporabnik)))];
-  const uporabniki = ids.length ? await Uporabnik.find({ _id: { $in: ids } }).select("ime priimek email").lean() : [];
+  const uporabniki = ids.length ? await Uporabnik.find({ _id: { $in: ids } }).select("uporabniskoIme ime priimek email").lean() : [];
   const imena = new Map(uporabniki.map((u) => [String(u._id), u]));
   res.status(200).json({
     zapisi: zapisi.map(({ _id, __v, ...z }) => {
@@ -424,7 +473,7 @@ const ogledi = async (req, res) => {
       return {
         ...z,
         id: String(_id),
-        oseba: u ? { id: String(u._id), ime: [u.ime, u.priimek].filter(Boolean).join(" "), email: u.email } : null,
+        oseba: u ? { id: String(u._id), ime: u.uporabniskoIme || [u.ime, u.priimek].filter(Boolean).join(" "), email: u.email } : null,
       };
     }),
     skupaj,

@@ -13,6 +13,9 @@ m \(10^{-3}\), µ \(10^{-6}\), n \(10^{-9}\) :: majhne predpone :: \(400\ \text{
 vsota, razlika: seštej abs. napake :: produkt, kvocient: seštej rel. napake :: \(S = ab\): \(\delta_S = \delta_a + \delta_b\)
 \(x^n\): \(\delta = n\,\delta_x\) :: potenca :: \(V = a^3\): \(\delta_V = 3\delta_a\)
 \(\bar x = \frac{\sum x_i}{n}\) :: povprečje večkratnih meritev :: napaka: največji odmik od povprečja
+## Graf meritev
+@ graf_strmina :: strmina \(= \frac{4{,}0\ \text{cm}}{4{,}0\ \text{N}} = 1{,}0\ \text{cm/N}\); pri \(x = F/k\) je \(k = \frac{1}{\text{strmina}}\)
+
 ! Rezultat zaokroži na toliko mest, kot jih dopušča napaka.
 
 === premo_krivo_gibanje
@@ -26,6 +29,8 @@ ploščina pod \(v(t)\) = pot :: naklon \(v(t)\) = pospešek :: trikotnik pod \(
 ## Prosti pad in met
 \(v = gt,\ h = \frac{gt^2}{2}\) :: prosti pad, \(g = 9{,}8\ \text{m/s}^2\) :: 2 s: \(h \approx 20\ \text{m}\)
 \(x = v_0 t,\ y = \frac{gt^2}{2}\) :: vodoravni met :: z višine 5 m: \(t = 1\ \text{s}\)
+@ vodoravni_met :: \(v = \sqrt{v_0^2 + (gt)^2}\), \(\tan\varphi = \frac{gt}{v_0}\)
+
 ## Kroženje
 \(v = \frac{2\pi r}{t_0} = \omega r\) :: obodna hitrost :: \(r = 2\ \text{m}, t_0 = 4\ \text{s}\): \(v = \pi\ \text{m/s}\)
 \(\nu = \frac{1}{t_0},\ \omega = 2\pi\nu\) :: frekvenca, kotna hitrost :: \(t_0 = 0{,}5\ \text{s}\): \(\nu = 2\ \text{Hz}\)
@@ -40,8 +45,10 @@ ploščina pod \(v(t)\) = pot :: naklon \(v(t)\) = pospešek :: trikotnik pod \(
 ## Prožnost in trenje
 \(F = k\,x\) :: Hookov zakon :: \(k = 200\ \text{N/m}, x = 0{,}05\ \text{m}\): \(F = 10\ \text{N}\)
 \(F_{tr} = k_{tr} F_n\) :: trenje (lepenje: \(F_l \le k_l F_n\)) :: \(F_n = 50\ \text{N}, k = 0{,}3\): \(15\ \text{N}\)
-\(F_n = mg\cos\alpha\) :: na klancu :: dolvzporedna \(mg\sin\alpha\)
+\(F_n = mg\cos\alpha\) :: na klancu :: vzporedna komponenta: \(mg\sin\alpha\)
 \(F_u = \frac12 c_u \rho S v^2\) :: upor sredstva :: dvakratna hitrost: 4-krat večji upor
+@ klanec_sile :: \(F_{tr} = k_{tr} F_g\cos\alpha\); drsenje: \(\tan\alpha = k_l\)
+
 ## Tlak
 \(p = \frac{F}{S}\) :: tlak, \(1\ \text{Pa} = 1\ \text{N/m}^2\) :: \(100\ \text{N}\) na \(0{,}01\ \text{m}^2\): \(10^4\ \text{Pa}\)
 ## Navor
@@ -55,6 +62,8 @@ težišče :: prijemališče teže :: palica: na sredini
 1. zakon :: brez rezultante: miruje ali enakomerno premo :: potnik v avtobusu ob zaviranju
 \(\vec F = m\vec a\) :: 2. zakon :: \(F = 10\ \text{N}, m = 2\ \text{kg}\): \(a = 5\ \text{m/s}^2\)
 \(\vec F_{12} = -\vec F_{21}\) :: 3. zakon: sila in nasprotna sila na različnih telesih :: odriv od stene
+@ skripec_vozicek :: \(a = \frac{m_2 g}{m_1 + m_2}\), \(F = m_1 a\)
+
 ## Masa, teža, gostota
 \(F_g = mg\) :: teža :: \(m = 60\ \text{kg}\): \(F_g \approx 590\ \text{N}\)
 \(\rho = \frac{m}{V}\) :: gostota :: voda \(1000\ \text{kg/m}^3\)
@@ -75,6 +84,9 @@ težišče :: prijemališče teže :: palica: na sredini
 neprožni trk :: telesi se sprimeta, \(W_k\) se ne ohrani :: \(2\ \text{kg}\) pri 3 m/s + mirujoči 1 kg: \(v = 2\ \text{m/s}\)
 prožni trk :: ohranita se \(G\) in \(W_k\) :: enaki masi: izmenjata hitrosti
 odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
+## Trk v ravnini
+@ trk_2d :: ohrani se vsaka komponenta posebej: \(G_x\) in \(G_y\)
+
 ! Gibalna količina je vektor: upoštevaj smer (predznak).
 
 === delo_energija
@@ -82,6 +94,8 @@ odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
 \(A = F s \cos\varphi\) :: delo sile :: \(F = 10\ \text{N}, s = 5\ \text{m}\): \(A = 50\ \text{J}\)
 \(P = \frac{A}{t} = F v\) :: moč :: \(500\ \text{J}\) v \(10\ \text{s}\): \(50\ \text{W}\)
 \(\eta = \frac{P_{kor}}{P_{vlož}}\) :: izkoristek :: 80 W od 100 W: 80 %
+@ delo_ploscina :: \(A = \frac12 kx^2\); pri stalni sili je ploščina pravokotnik \(Fs\)
+
 ## Energija
 \(W_k = \frac{mv^2}{2}\) :: kinetična :: \(m = 2, v = 3\): \(9\ \text{J}\)
 \(W_p = mgh\) :: potencialna :: \(m = 1, h = 10\): \(\approx 98\ \text{J}\)
@@ -97,6 +111,8 @@ odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
 \(p = \rho g h\) :: hidrostatični tlak :: 10 m vode: \(\approx 10^5\ \text{Pa}\)
 \(p = p_0 + \rho g h\) :: skupni tlak :: \(p_0 \approx 1{,}0 \cdot 10^5\ \text{Pa}\)
 \(\frac{F_1}{S_1} = \frac{F_2}{S_2}\) :: Pascalov zakon (hidravlična stiskalnica) :: \(S_2 = 10 S_1\): 10-krat večja sila
+@ u_cev :: \(\rho_1 g h_1 = \rho_2 g h_2\)
+
 ## Vzgon
 \(F_{vz} = \rho_{tek} g V_{pot}\) :: Arhimedov zakon :: \(1\ \text{dm}^3\) v vodi: \(\approx 9{,}8\ \text{N}\)
 \(\rho_{telo} < \rho_{tek}\) :: telo plava :: \(\frac{V_{pot}}{V} = \frac{\rho_{telo}}{\rho_{tek}}\): led 90 %
@@ -108,10 +124,11 @@ odriv :: \(m_1 v_1 = -m_2 v_2\) :: puška in krogla
 \(\Delta l = \alpha l \Delta T\) :: dolžinsko raztezanje :: jeklo \(\alpha = 1{,}2 \cdot 10^{-5}\ \text{K}^{-1}\)
 \(\Delta V = \beta V \Delta T,\ \beta \approx 3\alpha\) :: prostorninsko :: voda je najgostejša pri \(4\ ^\circ\text{C}\)
 ## Plini
-\(pV = \frac{m}{M}RT\) :: splošna plinska enačba, \(R = 8{,}31\ \text{J/(mol K)}\) :: 1 mol pri 273 K, \(10^5\) Pa: \(22{,}4\ \text{l}\)
+\(pV = \frac{m}{M}RT\) :: splošna plinska enačba, \(R = 8{,}31\ \text{J/(mol K)}\) :: 1 mol pri 273 K, \(1{,}013 \cdot 10^5\) Pa: \(22{,}4\ \text{l}\)
 \(\frac{pV}{T} = \text{konst.}\) :: stalna množina plina :: \(T\) podvojimo pri stalnem \(V\): \(p\) se podvoji
 izoterma, izobara, izohora :: \(T\), \(p\), \(V\) stalni :: Boyle: \(p_1V_1 = p_2V_2\)
 \(\bar W_k = \frac32 kT\) :: povprečna kinetična energija molekule :: \(k = 1{,}38 \cdot 10^{-23}\ \text{J/K}\)
+@ pv_diagram :: \(T_B = T_A \frac{V_B}{V_A}\), \(T_C = T_B \frac{p_C}{p_B}\)
 ! V plinsko enačbo vedno vstavi kelvine.
 
 === notranja_energija_toplota
@@ -120,6 +137,8 @@ izoterma, izobara, izohora :: \(T\), \(p\), \(V\) stalni :: Boyle: \(p_1V_1 = p_
 \(Q = mc\Delta T\) :: segrevanje :: 1 kg vode za 10 K: \(42\ \text{kJ}\)
 \(Q = m q_t\) :: taljenje (izparevanje: \(q_i\)) :: led \(q_t = 336\ \text{kJ/kg}\)
 \(A = -p\Delta V\) :: delo pri stalnem tlaku :: širjenje: plin oddaja delo
+@ segrevanje_led :: \(Q = Q_1 + Q_2 + Q_3 + \dots\): vsak del posebej
+
 ## Prevajanje toplote
 \(P = \lambda \frac{S\Delta T}{d}\) :: toplotni tok skozi steno :: dvakrat debelejša: pol manj
 sevanje \(j = \sigma T^4\) :: Stefanov zakon :: dvakratna \(T\): 16-krat več
@@ -137,6 +156,8 @@ sevanje \(j = \sigma T^4\) :: Stefanov zakon :: dvakratna \(T\): 16-krat več
 \(E = \frac{e}{4\pi\varepsilon_0 r^2}\) :: točkast naboj :: silnice od + proti −
 \(U = E d\) :: napetost v homogenem polju :: \(E = 1000, d = 0{,}01\): \(U = 10\ \text{V}\)
 \(A = e U\) :: delo polja na naboj :: elektron skozi 100 V: \(1{,}6 \cdot 10^{-17}\ \text{J}\)
+@ ploscni_kondenzator :: \(E = \frac{U}{d}\), \(F = eE\), \(W_k = eU\)
+
 ## Kondenzator
 \(C = \frac{e}{U}\) :: kapaciteta (F) :: \(10\ \text{µF}\) pri \(10\ \text{V}\): \(100\ \text{µAs}\)
 \(C = \frac{\varepsilon\varepsilon_0 S}{d}\) :: ploščati :: pol manjši razmik: dvakratna \(C\)
@@ -154,6 +175,8 @@ influenca :: prerazporeditev naboja v prevodniku :: elektroskop
 zaporedno \(R = R_1 + R_2\) :: isti tok :: \(2\ \Omega + 3\ \Omega = 5\ \Omega\)
 vzporedno \(\frac1R = \frac1{R_1} + \frac1{R_2}\) :: ista napetost :: \(6\ \Omega \parallel 3\ \Omega = 2\ \Omega\)
 \(\sum I_{v} = \sum I_{iz}\) :: Kirchhoff: razvejišče :: 3 A noter: 1 A + 2 A ven
+@ vezje_mesano :: \(I = \frac{U}{R_1 + R_{23}}\), \(U_{23} = I R_{23}\), \(I_2 = \frac{U_{23}}{R_2}\)
+
 ## Delo in moč
 \(P = UI = I^2 R = \frac{U^2}{R}\) :: moč :: \(230\ \text{V}, 2\ \text{A}\): \(460\ \text{W}\)
 \(A = Pt\) :: delo (kWh) :: 2 kW 3 h: 6 kWh
@@ -174,6 +197,7 @@ pravilo desne roke :: palec v smer toka, prsti kažejo silnice :: silnice okoli 
 \(r = \frac{mv}{eB}\) :: kroženje naboja :: večja hitrost: večji polmer
 \(M = N I S B \sin\varphi\) :: navor na zanko :: elektromotor
 ! Sila je pravokotna na \(\vec v\) in \(\vec B\).
+@ krozenje_naboja :: Kroženje nabitega delca v magnetnem polju
 
 === indukcija
 ## Indukcija
@@ -182,6 +206,8 @@ pravilo desne roke :: palec v smer toka, prsti kažejo silnice :: silnice okoli 
 \(U_i = l v B\) :: premikajoča palica :: \(l = 0{,}5, v = 4, B = 0{,}1\): \(0{,}2\ \text{V}\)
 Lenzovo pravilo :: inducirani tok nasprotuje spremembi :: magnet v tuljavi je zaviran
 \(U_i = N B S \omega \sin\omega t\) :: generator :: izmenična napetost
+@ indukcija_palica :: Inducirana napetost na drseči palici
+
 ## Transformator
 \(\frac{U_1}{U_2} = \frac{N_1}{N_2}\) :: napetosti kot ovoji :: \(230\ \text{V}\), \(N_1 : N_2 = 20 : 1\): \(11{,}5\ \text{V}\)
 \(U_1 I_1 = U_2 I_2\) :: idealni :: manjša napetost, večji tok
@@ -195,6 +221,8 @@ Lenzovo pravilo :: inducirani tok nasprotuje spremembi :: magnet v tuljavi je za
 \(x = x_0 \sin\omega t\) :: harmonično nihanje :: amplituda \(x_0\)
 \(\omega = \frac{2\pi}{t_0} = 2\pi\nu\) :: krožna frekvenca :: \(t_0 = 0{,}5\ \text{s}\): \(\omega = 4\pi\ \text{s}^{-1}\)
 \(v_0 = \omega x_0,\ a_0 = \omega^2 x_0\) :: največja hitrost, pospešek :: \(v\) največja v ravnovesju
+@ nihanje_graf :: \(\omega = \frac{2\pi}{t_0}\), \(v_0 = \omega x_0\), \(a_0 = \omega^2 x_0\)
+
 ## Dinamika
 \(t_0 = 2\pi\sqrt{\frac{m}{k}}\) :: nihalo na vzmeti :: 4-krat večja masa: dvakratni nihajni čas
 \(t_0 = 2\pi\sqrt{\frac{l}{g}}\) :: matematično nihalo :: \(l = 1\ \text{m}\): \(t_0 \approx 2\ \text{s}\)
@@ -216,6 +244,8 @@ transverzalno / longitudinalno :: odmik pravokoten / vzporeden s smerjo :: vrv /
 \(l = k\frac{\lambda}{2}\) :: stoječe valovanje (struna) :: osnovna: \(\lambda = 2l\)
 \(l = (2k - 1)\frac{\lambda}{4}\) :: cev, odprta na enem koncu :: osnovna: \(\lambda = 4l\)
 \(\nu_u = |\nu_1 - \nu_2|\) :: utripanje :: 440 Hz in 444 Hz: 4 Hz
+@ stojece_valovanje :: \(\nu_n = n\frac{c}{2l}\), \(c = \sqrt{F/\mu}\)
+
 ## Lom in uklon
 \(\frac{\sin\alpha}{\sin\beta} = \frac{c_1}{c_2}\) :: lomni zakon :: frekvenca se ne spremeni
 ## Doppler in zvok
@@ -239,6 +269,7 @@ tanka plast :: barve milnih mehurčkov :: ojačitev odvisna od debeline
 \(\frac{S}{P} = \frac{b}{a}\) :: povečava :: \(\frac{15}{30} = 0{,}5\)
 \(f = \frac{r}{2}\) :: zrcalo :: zbiralna \(f > 0\), razpršilna \(f < 0\)
 \(\omega = \frac{1}{f}\) :: lomnost (dioptrija) :: \(f = 0{,}5\ \text{m}\): 2 D
+@ leca_slika :: \(a \gt 2f\): pomanjšana; \(f \lt a \lt 2f\): povečana; \(a \lt f\): navidezna
 ! Pri lomu v gostejšo snov se žarek lomi k vpadni pravokotnici.
 
 === atom
@@ -250,6 +281,7 @@ tanka plast :: barve milnih mehurčkov :: ojačitev odvisna od debeline
 \(h\nu = A_i + W_k\) :: izstopno delo + kinetična energija :: \(h\nu = 3\ \text{eV}, A_i = 2\ \text{eV}\): \(W_k = 1\ \text{eV}\)
 \(eU_z = W_{k,max}\) :: zaporna napetost :: \(W_k = 1\ \text{eV}\): \(U_z = 1\ \text{V}\)
 ## Atom
+@ atom_nivoji :: \(\lambda = \frac{1240\ \text{eV nm}}{\Delta W}\); iz \(n\) je \(\frac{n(n-1)}{2}\) različnih črt
 \(h\nu = W_n - W_m\) :: prehod med stanji :: vodik: \(W_n = -\frac{13{,}6\ \text{eV}}{n^2}\)
 črtasti spekter :: emisijski / absorpcijski :: vsak element ima svoje črte
 \(\lambda = \frac{h}{mv}\) :: de Brogliejeva valovna dolžina :: uklon elektronov
@@ -268,6 +300,8 @@ izotopi :: enak \(Z\), različen \(A\) :: \(^{12}\text{C}\), \(^{14}\text{C}\)
 γ :: foton, \(A\) in \(Z\) ostaneta :: po razpadu α ali β
 \(N = N_0 2^{-\frac{t}{t_{1/2}}}\) :: razpadni zakon :: po 3 razpolovnih časih: \(\frac18\)
 \(A = \lambda N,\ \lambda = \frac{\ln 2}{t_{1/2}}\) :: aktivnost (Bq) :: razpadna konstanta
+@ razpadni_zakon :: \(N = N_0 \cdot 2^{-t/t_{1/2}}\); starost: \(t = t_{1/2} \cdot \frac{\ln(N_0/N)}{\ln 2}\)
+
 ## Reakcije
 ohranita se \(A\) in \(Z\) :: jedrska reakcija :: \(^{235}\text{U} + n \to {}^{141}\text{Ba} + {}^{92}\text{Kr} + 3n\)
 ! Pri β⁻ se \(Z\) poveča za 1, \(A\) ostane.
@@ -276,6 +310,10 @@ ohranita se \(A\) in \(Z\) :: jedrska reakcija :: \(^{235}\text{U} + n \to {}^{1
 ## Osončje
 Sonce, 8 planetov :: notranji kamniti, zunanji plinasti :: Merkur, Venera, Zemlja, Mars
 \(\frac{a^3}{t_0^2} = \text{konst.}\) :: 3. Keplerjev zakon :: dlje od Sonca: daljše leto
+
+## Krožni tir satelita
+@ satelit_tir :: \(\frac{GMm}{r^2} = \frac{mv^2}{r}\): \(v = \sqrt{\frac{GM}{r}}\), \(t_0 = \frac{2\pi r}{v}\), \(r^3 = \frac{GMt_0^2}{4\pi^2}\)
+- \(r\) merimo od središča: \(r = R + h\).
 ## Zvezde
 \(\lambda_{max} T = 2{,}9 \cdot 10^{-3}\ \text{m K}\) :: Wienov zakon :: Sonce \(\approx 500\ \text{nm}\): \(5800\ \text{K}\)
 \(P = \sigma S T^4\) :: izsevana moč (svetilnost) :: modre zvezde so vroče

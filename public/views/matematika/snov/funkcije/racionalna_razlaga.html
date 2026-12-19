@@ -27,8 +27,8 @@
           <p>Racionalna funkcija je količnik dveh polinomov. Njen graf ima navpične asimptote v polih in se daleč od izhodišča približa vodoravni ali poševni asimptoti. Pod razlago vsakega podpoglavja so vsi tipi nalog. Polinomi so na strani <a href="/views/matematika/snov/funkcije/polinomska_razlaga.html">4.10.7</a>.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>4</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>6</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~35 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>7</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>35 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -71,7 +71,6 @@
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Ničle, poli in asimptote</a></li>
             <li><a href="#sklop-3"><span class="kazalo-st">3</span> Racionalne enačbe</a></li>
             <li><a href="#sklop-4"><span class="kazalo-st">4</span> Racionalne neenačbe <span class="badge-vr">VR</span></a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -211,61 +210,86 @@
 </figure>
             <p>Graf vodoravno asimptoto lahko seka (asimptota opisuje le obnašanje daleč stran), navpične pa nikoli.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Ničle, poli in definicijsko območje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za funkcijo \(f(x) = \dfrac{x^2 - 1}{x^2 - 4}\) zapišite definicijsko območje, ničle, pole, začetno vrednost in vodoravno asimptoto.</p></div>
+              <h4>Naloga 1: Ničle, poli in definicijsko območje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je ulomek s polinomoma, sprašujejo po osnovnih lastnostih.</p><ul class="kljucne"><li>„ničle in poli“</li><li>„definicijsko območje racionalne funkcije“</li><li>„asimptote“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Razcepi števec in imenovalec ter okrajšaj (okrajšani faktor da luknjo).</p><div class="na-nalogi"><p>\(\dfrac{(x - 1)(x + 1)}{(x - 2)(x + 2)}\), ni skupnih faktorjev.</p></div></li>
-              <li><p class="korak">\(D_f\): izključi ničle prvotnega imenovalca.</p><div class="na-nalogi"><p>\(D_f = \mathbb{R} \setminus \{-2, 2\}\).</p></div></li>
-              <li><p class="korak">Ničle so ničle števca, poli ničle imenovalca (z večkratnostjo).</p><div class="na-nalogi"><p>Ničli \(\pm 1\), enojna pola \(\pm 2\).</p></div></li>
-              <li><p class="korak">Izračunaj \(f(0)\) in asimptoto iz stopenj.</p><div class="na-nalogi"><p>\(f(0) = \frac{-1}{-4} = \frac{1}{4}\). Stopnji enaki: \(y = \frac{1}{1} = 1\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za funkcijo \(f(x) = \dfrac{x^2 - 1}{x^2 - 4}\) zapišite definicijsko območje, ničle, pole, začetno vrednost in vodoravno asimptoto.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Razcepi števec in imenovalec ter okrajšaj (okrajšani faktor da luknjo).</p><div class="na-nalogi"><p>\(\dfrac{(x - 1)(x + 1)}{(x - 2)(x + 2)}\)</p><p>ni skupnih faktorjev</p></div></li>
+              <li><p class="korak">\(D_f\): izključi ničle prvotnega imenovalca.</p><div class="na-nalogi"><p>\(x^2 - 4 = 0\): \(x = \pm 2\)</p><p>\(D_f = \mathbb{R} \setminus \{-2, 2\}\)</p></div></li>
+              <li><p class="korak">Ničle so ničle števca, poli ničle imenovalca (z večkratnostjo).</p><div class="na-nalogi"><p>ničli \(x = \pm 1\)</p><p>enojna pola \(x = \pm 2\)</p></div></li>
+              <li><p class="korak">Izračunaj \(f(0)\) in asimptoto iz stopenj.</p><div class="na-nalogi"><p>\(f(0) = \dfrac{-1}{-4} = \dfrac14\)</p><p>stopnji enaki: \(y = \dfrac{1}{1} = 1\)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = \dfrac{x + 3}{x^2 - 9}\).</p><p>\(= \frac{1}{x - 3}\) za \(x \ne -3\): luknja pri \(-3\), pol 3, ni ničel, \(y = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = \dfrac{x}{x^2 + 1}\).</p><p>\(D_f = \mathbb{R}\), ničla 0, ni polov, \(y = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = \dfrac{2x - 6}{x + 1}\).</p><p>Ničla 3, pol \(-1\), \(f(0) = -6\), \(y = 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za funkcijo \(f(x) = \dfrac{2x - 6}{x + 1}\) zapišite definicijsko območje, ničle, pole, začetno vrednost in vodoravno asimptoto.</p><div class="na-nalogi"><p>\(\dfrac{2(x - 3)}{x + 1}\)</p><p>\(D_f = \mathbb{R} \setminus \{-1\}\)</p><p>ničla \(x = 3\), pol \(x = -1\)</p><p>\(f(0) = \dfrac{-6}{1} = -6\)</p><p>stopnji enaki: \(y = \dfrac{2}{1} = 2\)</p></div></li>
+              <li><p class="korak">Za funkcijo \(f(x) = \dfrac{x + 3}{x^2 - 9}\) zapišite definicijsko območje, ničle, pole, začetno vrednost in vodoravno asimptoto.</p><div class="na-nalogi"><p>\(\dfrac{x + 3}{(x - 3)(x + 3)} = \dfrac{1}{x - 3}\)</p><p>\(D_f = \mathbb{R} \setminus \{-3, 3\}\)</p><p>ni ničel; pol \(x = 3\), luknja pri \(x = -3\)</p><p>\(f(0) = -\frac13\)</p><p>stopnja števca manjša: \(y = 0\)</p></div></li>
+              <li><p class="korak">Za funkcijo \(f(x) = \dfrac{x}{x^2 + 1}\) zapišite definicijsko območje, ničle, pole, začetno vrednost in vodoravno asimptoto.</p><div class="na-nalogi"><p>\(x^2 + 1 \gt 0\): \(D_f = \mathbb{R}\)</p><p>ničla \(x = 0\), ni polov</p><p>\(f(0) = 0\)</p><p>stopnja števca manjša: \(y = 0\)</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Poševna asimptota</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite asimptote funkcije \(f(x) = \dfrac{x^2 + 1}{x - 1}\).</p></div>
+              <h4>Naloga 2: Poševna asimptota</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> stopnja števca je za ena večja od stopnje imenovalca, ali „poševna asimptota“.</p><ul class="kljucne"><li>„poševna asimptota“</li><li>„vse asimptote“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Navpične asimptote: poli.</p><div class="na-nalogi"><p>\(x = 1\).</p></div></li>
-              <li><p class="korak">Primerjaj stopnji. Če je stopnja števca za 1 večja, deli števec z imenovalcem.</p><div class="na-nalogi"><p>\((x^2 + 1) : (x - 1) = x + 1\), ostanek 2: \(f(x) = x + 1 + \frac{2}{x - 1}\).</p></div></li>
-              <li><p class="korak">Količnik je poševna asimptota (ostanek gre proti 0).</p><div class="na-nalogi"><p>\(y = x + 1\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite asimptote funkcije \(f(x) = \dfrac{x^2 + 1}{x - 1}\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Navpične asimptote so poli.</p><div class="na-nalogi"><p>\(x - 1 = 0\): \(x = 1\)</p></div></li>
+              <li><p class="korak">Primerjaj stopnji; če je stopnja števca za 1 večja, deli števec z imenovalcem.</p><div class="na-nalogi"><p>\((x^2 + 1) : (x - 1) = x + 1\), ostanek 2</p><p>\(f(x) = x + 1 + \dfrac{2}{x - 1}\)</p></div></li>
+              <li><p class="korak">Količnik je poševna asimptota (ostanek gre proti 0).</p><div class="na-nalogi"><p>\(y = x + 1\)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = \dfrac{3x^2 - x}{x^2 + 2}\).</p><p>Stopnji enaki: \(y = 3\); ni polov.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = \dfrac{x + 1}{x^2 - 4}\).</p><p>\(y = 0\); \(x = \pm 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = \dfrac{2x^2 - 3x + 1}{x}\).</p><p>\(2x - 3 + \frac{1}{x}\): \(y = 2x - 3\), \(x = 0\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite asimptote funkcije \(f(x) = \dfrac{2x^2 - 3x + 1}{x}\).</p><div class="na-nalogi"><p>pol: \(x = 0\)</p><p>\(f(x) = 2x - 3 + \dfrac{1}{x}\)</p><p>poševna: \(y = 2x - 3\)</p></div></li>
+              <li><p class="korak">Določite asimptote funkcije \(f(x) = \dfrac{x^2 - 3x + 4}{x - 1}\).</p><div class="na-nalogi"><p>pol: \(x = 1\)</p><p>\((x^2 - 3x + 4) : (x - 1) = x - 2\), ostanek 2</p><p>\(f(x) = x - 2 + \dfrac{2}{x - 1}\)</p><p>poševna: \(y = x - 2\)</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Skica grafa racionalne funkcije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skicirajte graf funkcije \(f(x) = \dfrac{x^2 - 1}{x^2 - 4}\).</p></div>
+              <h4>Naloga 3: Skica grafa racionalne funkcije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „skicirajte“ ali „narišite graf“ racionalne funkcije.</p><ul class="kljucne"><li>„skicirajte graf racionalne funkcije“</li><li>„narišite graf z asimptotami“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Nariši asimptote (pole in vodoravno ali poševno).</p><div class="na-nalogi"><p>\(x = -2\), \(x = 2\), \(y = 1\).</p></div></li>
-              <li><p class="korak">Označi ničle in začetno vrednost.</p><div class="na-nalogi"><p>\((-1, 0)\), \((1, 0)\), \((0; 0{,}25)\).</p></div></li>
-              <li><p class="korak">Določi predznak: skrajno desno je enak predznaku količnika vodilnih koeficientov; zamenja se v ničlah in polih lihe stopnje.</p><div class="na-nalogi"><p>\(x &gt; 2\): \(+\); \((1, 2)\): \(-\); \((-1, 1)\): \(+\); \((-2, -1)\): \(-\); \(x &lt; -2\): \(+\).</p></div></li>
-              <li><p class="korak">Nariši veje, ki se ob polih približajo navpičnim asimptotam, daleč stran pa vodoravni.</p><div class="na-nalogi"><p>Graf je na sliki zgoraj; je simetričen glede na os \(y\) (soda funkcija).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skicirajte graf funkcije \(f(x) = \dfrac{x^2 - 1}{x^2 - 4}\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Nariši asimptote (pole in vodoravno ali poševno).</p><div class="na-nalogi"><p>\(x = -2\), \(x = 2\), \(y = 1\)</p></div></li>
+              <li><p class="korak">Označi ničle in začetno vrednost.</p><div class="na-nalogi"><p>\((-1, 0)\), \((1, 0)\), \(\left(0, \frac14\right)\)</p></div></li>
+              <li><p class="korak">Določi predznak: skrajno desno je enak predznaku količnika vodilnih koeficientov; zamenja se v ničlah in polih lihe stopnje.</p><div class="na-nalogi"><p>\(x \gt 2\): \(+\)</p><p>\((1, 2)\): \(-\)</p><p>\((-1, 1)\): \(+\)</p><p>\((-2, -1)\): \(-\)</p><p>\(x \lt -2\): \(+\)</p></div></li>
+              <li><p class="korak">Nariši veje, ki se ob polih približajo navpičnim asimptotam, daleč stran pa vodoravni.</p><div class="na-nalogi"><p>graf je simetričen glede na os \(y\) (soda funkcija)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = \dfrac{1}{(x - 1)^2}\).</p><p>Pol sode stopnje v 1, vedno pozitivna, \(y = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = \dfrac{x}{x - 2}\).</p><p>Ničla 0, pol 2, \(y = 1\); hiperbola \(1 + \frac{2}{x - 2}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = \dfrac{(x - 1)^2}{x + 1}\).</p><p>Dotik v 1, pol \(-1\), \(f(0) = 1\), poševna asimptota \(y = x - 3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Skicirajte graf funkcije \(f(x) = \dfrac{x}{x - 2}\).</p><div class="na-nalogi"><p>asimptoti \(x = 2\), \(y = 1\)</p><p>ničla in začetna vrednost: \((0, 0)\)</p><p>\(x \gt 2\): \(+\); \((0, 2)\): \(-\); \(x \lt 0\): \(+\)</p><p>hiperbola \(f(x) = 1 + \dfrac{2}{x - 2}\)</p></div></li>
+              <li><p class="korak">Skicirajte graf funkcije \(f(x) = \dfrac{1}{(x - 1)^2}\).</p><div class="na-nalogi"><p>asimptoti \(x = 1\) (pol sode stopnje), \(y = 0\)</p><p>ni ničel, \(f(0) = 1\)</p><p>povsod \(+\): obe veji nad osjo \(x\)</p></div></li>
+              <li><p class="korak">Skicirajte graf funkcije \(f(x) = \dfrac{(x - 1)^2}{x + 1}\).</p><div class="na-nalogi"><p>pol \(x = -1\)</p><p>\((x^2 - 2x + 1) : (x + 1) = x - 3\), ostanek 4: poševna \(y = x - 3\)</p><p>dvojna ničla \(1\) (dotik), \(f(0) = 1\)</p><p>\(x \gt -1\): \(+\); \(x \lt -1\): \(-\)</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Predpis racionalne funkcije iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Racionalna funkcija ima ničlo 2, enojni pol \(-1\) in vodoravno asimptoto \(y = 3\). Zapišite njen predpis.</p></div>
+              <h4>Naloga 4: Predpis racionalne funkcije iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dane so ničle, poli, asimptote ali točke grafa; iščeš predpis.</p><ul class="kljucne"><li>„zapišite predpis racionalne funkcije“</li><li>„ima ničlo … in pol …“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Iz ničel zapiši števec, iz polov imenovalec, z neznanim faktorjem \(a\).</p><div class="na-nalogi"><p>\(f(x) = a \cdot \dfrac{x - 2}{x + 1}\).</p></div></li>
-              <li><p class="korak">Faktor določi iz asimptote ali dane točke.</p><div class="na-nalogi"><p>Stopnji enaki: asimptota \(y = a = 3\).</p></div></li>
-              <li><p class="korak">Zapiši in preveri.</p><div class="na-nalogi"><p>\(f(x) = \dfrac{3x - 6}{x + 1}\); ničla 2, pol \(-1\), \(y = 3\). Drži.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Racionalna funkcija ima ničlo 2, enojni pol \(-1\) in vodoravno asimptoto \(y = 3\). Zapišite njen predpis.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz ničel zapiši števec, iz polov imenovalec, z neznanim faktorjem \(a\).</p><div class="na-nalogi"><p>\(f(x) = a \cdot \dfrac{x - 2}{x + 1}\)</p></div></li>
+              <li><p class="korak">Faktor določi iz asimptote ali dane točke.</p><div class="na-nalogi"><p>stopnji enaki: asimptota \(y = a\)</p><p>\(a = 3\)</p></div></li>
+              <li><p class="korak">Zapiši in preveri.</p><div class="na-nalogi"><p>\(f(x) = \dfrac{3x - 6}{x + 1}\)</p><p>ničla 2, pol \(-1\), \(y = \frac{3}{1} = 3\)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Ničli \(\pm 1\), pola \(\pm 3\), \(f(0) = 1\).</p><p>\(a\frac{x^2 - 1}{x^2 - 9}\), \(\frac{a}{9} = 1\): \(f(x) = \frac{9(x^2 - 1)}{x^2 - 9}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Asimptoti \(x = 2\), \(y = -1\), graf gre skozi \((3, 1)\).</p><p>\(-1 + \frac{a}{x - 2}\), \(a = 2\): \(f(x) = \frac{-x + 4}{x - 2}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Dvojni pol 0, ničla 1, asimptota \(y = 0\), gre skozi \((-1, -2)\).</p><p>\(a\frac{x - 1}{x^2}\), \(-2a = -2\): \(f(x) = \frac{x - 1}{x^2}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Racionalna funkcija ima ničli \(\pm 1\), pola \(\pm 3\) in začetno vrednost \(f(0) = 1\). Zapišite njen predpis.</p><div class="na-nalogi"><p>\(f(x) = a \cdot \dfrac{x^2 - 1}{x^2 - 9}\)</p><p>\(f(0) = a \cdot \dfrac{-1}{-9} = \dfrac{a}{9} = 1\)</p><p>\(a = 9\)</p><p>\(f(x) = \dfrac{9(x^2 - 1)}{x^2 - 9}\)</p></div></li>
+              <li><p class="korak">Racionalna funkcija ima dvojni pol 0, ničlo 1, vodoravno asimptoto \(y = 0\) in gre skozi \((-1, -2)\). Zapišite njen predpis.</p><div class="na-nalogi"><p>\(f(x) = a \cdot \dfrac{x - 1}{x^2}\)</p><p>\(f(-1) = a \cdot \dfrac{-2}{1} = -2a = -2\)</p><p>\(a = 1\)</p><p>\(f(x) = \dfrac{x - 1}{x^2}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Predpis iz asimptot in točke grafa</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta navpična in vodoravna asimptota ter točka; graf je premaknjena hiperbola.</p><ul class="kljucne"><li>„asimptoti \(x = 2\) in \(y = -1\)“</li><li>„gre skozi točko“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf racionalne funkcije ima asimptoti \(x = 2\) in \(y = -1\) ter gre skozi točko \((3, 1)\). Zapišite predpis.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Asimptoti vstavi v obliko \(f(x) = d + \dfrac{a}{x - c}\).</p><div class="na-nalogi"><p>\(f(x) = -1 + \dfrac{a}{x - 2}\)</p></div></li>
+              <li><p class="korak">Vstavi dano točko in izračunaj \(a\).</p><div class="na-nalogi"><p>\(1 = -1 + \dfrac{a}{3 - 2}\) <span class="nn-op">/ \(+ 1\)</span></p><p>\(a = 2\)</p></div></li>
+              <li><p class="korak">Zapiši kot en ulomek.</p><div class="na-nalogi"><p>\(f(x) = -1 + \dfrac{2}{x - 2}\)</p><p>\(f(x) = \dfrac{-x + 4}{x - 2}\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Graf racionalne funkcije ima asimptoti \(x = -1\) in \(y = 2\) ter gre skozi točko \((0, 5)\). Zapišite predpis.</p><div class="na-nalogi"><p>\(f(x) = 2 + \dfrac{a}{x + 1}\)</p><p>\(5 = 2 + \dfrac{a}{1}\), \(a = 3\)</p><p>\(f(x) = 2 + \dfrac{3}{x + 1} = \dfrac{2x + 5}{x + 1}\)</p></div></li>
+              <li><p class="korak">Graf racionalne funkcije ima asimptoti \(x = 3\) in \(y = 0\) ter gre skozi točko \((1, 2)\). Zapišite predpis.</p><div class="na-nalogi"><p>\(f(x) = \dfrac{a}{x - 3}\)</p><p>\(2 = \dfrac{a}{-2}\), \(a = -4\)</p><p>\(f(x) = \dfrac{-4}{x - 3}\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -289,21 +313,24 @@
             </ol>
             <p>Enačba \(\frac{p(x)}{q(x)} = 0\) velja natanko takrat, ko je \(p(x) = 0\) in \(q(x) \ne 0\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Reši racionalno enačbo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(\dfrac{x}{x - 1} - \dfrac{2}{x + 1} = \dfrac{4}{x^2 - 1}\).</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Reši racionalno enačbo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enačba z neznanko v imenovalcu.</p><ul class="kljucne"><li>„rešite enačbo“ z ulomki</li><li>neznanka v imenovalcu</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Razcepi imenovalce in zapiši pogoje.</p><div class="na-nalogi"><p>\(x^2 - 1 = (x - 1)(x + 1)\): \(x \ne \pm 1\).</p></div></li>
-              <li><p class="korak">Pomnoži z najmanjšim skupnim imenovalcem.</p><div class="na-nalogi"><p>\(x(x + 1) - 2(x - 1) = 4\).</p></div></li>
-              <li><p class="korak">Reši dobljeno enačbo.</p><div class="na-nalogi"><p>\(x^2 - x - 2 = 0\): \(x = 2\), \(x = -1\).</p></div></li>
-              <li><p class="korak">Preveri pogoje.</p><div class="na-nalogi"><p>\(x = -1\) ni dovoljen. Rešitev \(x = 2\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(\dfrac{x}{x - 1} - \dfrac{2}{x + 1} = \dfrac{4}{x^2 - 1}\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Razcepi imenovalce in zapiši pogoje.</p><div class="na-nalogi"><p>\(x^2 - 1 = (x - 1)(x + 1)\)</p><p>\(x \ne \pm 1\)</p></div></li>
+              <li><p class="korak">Pomnoži z najmanjšim skupnim imenovalcem.</p><div class="na-nalogi"><p>\(x(x + 1) - 2(x - 1) = 4\)</p></div></li>
+              <li><p class="korak">Reši dobljeno enačbo.</p><div class="na-nalogi"><p>\(x^2 + x - 2x + 2 = 4\)</p><p>\(x^2 - x - 2 = 0\)</p><p>\((x - 2)(x + 1) = 0\): \(x = 2\), \(x = -1\)</p></div></li>
+              <li><p class="korak">Preveri pogoje.</p><div class="na-nalogi"><p>\(x = -1\) ni dovoljen, rešitev \(x = 2\)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\dfrac{3}{x} = \dfrac{6}{x + 2}\).</p><p>\(3x + 6 = 6x\), \(x = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\dfrac{x + 2}{x - 3} = 0\).</p><p>Števec 0: \(x = -2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\dfrac{1}{x - 2} + 1 = \dfrac{x - 1}{x - 2}\).</p><p>\(1 + x - 2 = x - 1\) velja vedno: rešitev je vsak \(x \ne 2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite enačbo \(\dfrac{3}{x} = \dfrac{6}{x + 2}\).</p><div class="na-nalogi"><p>pogoja \(x \ne 0\), \(x \ne -2\)</p><p>\(3(x + 2) = 6x\)</p><p>\(3x + 6 = 6x\)</p><p>\(x = 2\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(\dfrac{2}{x + 1} + \dfrac{1}{x} = 1\).</p><div class="na-nalogi"><p>pogoja \(x \ne 0\), \(x \ne -1\)</p><p>\(2x + (x + 1) = x(x + 1)\)</p><p>\(x^2 - 2x - 1 = 0\)</p><p>\(x = 1 \pm \sqrt{2}\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(\dfrac{1}{x - 2} + 1 = \dfrac{x - 1}{x - 2}\).</p><div class="na-nalogi"><p>pogoj \(x \ne 2\)</p><p>\(1 + (x - 2) = x - 1\)</p><p>\(x - 1 = x - 1\) velja vedno</p><p>rešitev je vsak \(x \ne 2\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -330,46 +357,27 @@
 <figcaption>Predznak \(\frac{x - 5}{x - 1}\): ničla 5 je vključena (\(\ge\)), pol 1 nikoli. Rešitev \(\frac{x - 5}{x - 1} \ge 0\) je \((-\infty, 1) \cup [5, \infty)\).</figcaption>
 </figure>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Reši racionalno neenačbo <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(\dfrac{x + 3}{x - 1} \le 2\).</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Reši racionalno neenačbo <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neenačba z neznanko v imenovalcu.</p><ul class="kljucne"><li>„rešite neenačbo“ z ulomkom</li><li>\(\frac{1}{x} &lt; 1\)</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Vse prestavi na eno stran in zapiši kot en ulomek.</p><div class="na-nalogi"><p>\(\dfrac{x + 3 - 2(x - 1)}{x - 1} \le 0\), \(\dfrac{5 - x}{x - 1} \le 0\), oziroma \(\dfrac{x - 5}{x - 1} \ge 0\).</p></div></li>
-              <li><p class="korak">Poišči ničle števca in imenovalca.</p><div class="na-nalogi"><p>Ničla 5, pol 1.</p></div></li>
-              <li><p class="korak">Določi predznak na intervalih.</p><div class="na-nalogi"><p>\(x &lt; 1\): \(+\); \(1 &lt; x &lt; 5\): \(-\); \(x &gt; 5\): \(+\).</p></div></li>
-              <li><p class="korak">Izberi intervale; ničlo vključi pri \(\ge\), pol nikoli.</p><div class="na-nalogi"><p>\(x \in (-\infty, 1) \cup [5, \infty)\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(\dfrac{x + 3}{x - 1} \le 2\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vse prestavi na eno stran in zapiši kot en ulomek.</p><div class="na-nalogi"><p>\(\dfrac{x + 3}{x - 1} - 2 \le 0\)</p><p>\(\dfrac{x + 3 - 2(x - 1)}{x - 1} \le 0\)</p><p>\(\dfrac{5 - x}{x - 1} \le 0\) <span class="nn-op">/ \(\cdot (-1)\)</span></p><p>\(\dfrac{x - 5}{x - 1} \ge 0\)</p></div></li>
+              <li><p class="korak">Poišči ničle števca in imenovalca.</p><div class="na-nalogi"><p>ničla \(5\), pol \(1\)</p></div></li>
+              <li><p class="korak">Določi predznak na intervalih.</p><div class="na-nalogi"><p>\(x \lt 1\): \(+\)</p><p>\(1 \lt x \lt 5\): \(-\)</p><p>\(x \gt 5\): \(+\)</p></div></li>
+              <li><p class="korak">Izberi intervale; ničlo vključi pri \(\ge\), pol nikoli.</p><div class="na-nalogi"><p>\(x \in (-\infty, 1) \cup [5, \infty)\)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\dfrac{x - 1}{x + 2} \ge 0\).</p><p>\((-\infty, -2) \cup [1, \infty)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\dfrac{1}{x} &lt; 1\).</p><p>\(\frac{x - 1}{x} &gt; 0\): \((-\infty, 0) \cup (1, \infty)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\dfrac{x^2 - 4}{x - 3} &gt; 0\).</p><p>\((-2, 2) \cup (3, \infty)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite neenačbo \(\dfrac{1}{x} \lt 1\).</p><div class="na-nalogi"><p>\(\dfrac{1}{x} - 1 \lt 0\)</p><p>\(\dfrac{1 - x}{x} \lt 0\), \(\dfrac{x - 1}{x} \gt 0\)</p><p>ničla 1, pol 0; predznaki \(+, -, +\)</p><p>\(x \in (-\infty, 0) \cup (1, \infty)\)</p></div></li>
+              <li><p class="korak">Rešite neenačbo \(\dfrac{x^2 - 4}{x - 3} \gt 0\).</p><div class="na-nalogi"><p>\(\dfrac{(x - 2)(x + 2)}{x - 3} \gt 0\)</p><p>ničli \(\pm 2\), pol 3</p><p>od desne: \(+, -, +, -\)</p><p>\(x \in (-2, 2) \cup (3, \infty)\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„ničle in poli“, „definicijsko območje“ ulomka</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„poševna asimptota“, „vse asimptote“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„skicirajte graf“ racionalne funkcije</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„zapišite predpis“ iz ničel, polov, asimptot</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>enačba z neznanko v imenovalcu</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>neenačba z neznanko v imenovalcu</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -408,6 +416,19 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/matematika/snov/funkcije/polinomska_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Polinomska funkcija</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/matematika/snov/funkcije/kotne_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Kotne funkcije</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

@@ -34,7 +34,9 @@ export default function ({ serija, pojmi, vprasanja }) {
     return kolicina({ tezavnost: 2, vrednost: (m / M) * Vm, enota: "L", besedilo: `Kolikšno prostornino zavzame ${m} g plina ${F(f)} (${ime}) pri normalnih pogojih? (\\(V_m = 22{,}4\\) L/mol)`, rezultat: `${T((m / M) * Vm, 2)} L`, postopek: `<p>\\(n = \\frac{${m}}{${L(M, 2)}} \\approx ${L(m / M, 4)}\\ \\text{mol}\\), \\(V = nV_m \\approx ${L((m / M) * Vm, 2)}\\ \\text{L}\\)</p>` });
   });
   serija("masni-delez", 7, (r) => {
-    const [f, ime] = r.izberi(SPOJINE), s = sestava(f), [el, k] = r.izberi(Object.entries(s)), M = molska(f), w = (k * E[el].Ar) / M;
+    const [f, ime] = r.izberi(SPOJINE), s = sestava(f), [el, k] = r.izberi(Object.entries(s)), M = molska(f);
+    // delež iz zaokroženih vrednosti, ki jih kaže postopek (A_r in M_r na 2 decimalki), da se zadnja števka ujema
+    const w = (k * Number(E[el].Ar.toFixed(2))) / Number(M.toFixed(2));
     return kolicina({ tezavnost: 2, vrednost: w * 100, tol: 0.005, enota: "%", besedilo: `Kolikšen je masni delež elementa ${E[el].ime} (${el}) v spojini ${F(f)}?`, rezultat: `${T(w * 100, 2)} %`, postopek: `<p>\\(w(${el}) = \\frac{${k} \\cdot A_r(${el})}{M_r} = \\frac{${k} \\cdot ${L(E[el].Ar, 2)}}{${L(M, 2)}} \\approx ${L(w, 4)} = ${L(w * 100, 2)}\\,\\%\\)</p>` });
   });
   serija("empiricna", 5, (r) => {

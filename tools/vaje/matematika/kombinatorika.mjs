@@ -1,4 +1,4 @@
-import { stevilo, izbira, T, L } from "../lib.mjs";
+import { stevilo, izbira, T, L, sklon } from "../lib.mjs";
 
 const fak = (n) => (n <= 1 ? 1 : n * fak(n - 1));
 const C = (n, k) => (k < 0 || k > n ? 0 : Math.round(fak(n) / (fak(k) * fak(n - k))));
@@ -20,7 +20,7 @@ export default function ({ serija }) {
   });
   serija("permutacije", 6, (r, i) => {
     const n = r.int(3, 8);
-    const t = [`Na koliko načinov se lahko ${n} oseb postavi v vrsto?`, `Koliko različnih ${n}-mestnih števil lahko sestavimo iz števk ${Array.from({ length: n }, (_, j) => j + 1).join(", ")}, če se nobena ne ponovi?`, `Na koliko načinov lahko na polico postavimo ${n} različnih knjig?`][i % 3];
+    const t = [`Na koliko načinov se lahko ${n} ${sklon(n, ["oseba postavi", "osebi postavita", "osebe postavijo", "oseb postavi"])} v vrsto?`, `Koliko različnih ${n}-mestnih števil lahko sestavimo iz števk ${Array.from({ length: n }, (_, j) => j + 1).join(", ")}, če se nobena ne ponovi?`, `Na koliko načinov lahko na polico postavimo ${n} ${sklon(n, ["različno knjigo", "različni knjigi", "različne knjige", "različnih knjig"])}?`][i % 3];
     return stevilo({ tezavnost: 1, vrednost: fak(n), besedilo: t, rezultat: `\\(${n}! = ${fak(n)}\\)`, postopek: `<p>To so permutacije ${n} elementov: \\(P_{${n}} = ${n}! = ${fak(n)}\\).</p>` });
   });
   serija("permutacije-ponav", 4, (r) => {

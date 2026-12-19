@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Obdelava in CNC — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Obdelava in CNC za poklicno maturo iz mehatronike: Postopki odrezovanja, rezalni parametri, zgradba CNC stroja, koordinatni sistem, G- in M-koda.">
+  <meta name="description" content="Obdelava in CNC za poklicno maturo iz mehatronike: postopki odrezovanja, rezalni parametri, zgradba CNC stroja, koordinatni sistem, G- in M-koda.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Rezalni parametri in stroj</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> CNC programiranje</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -64,17 +63,22 @@
             <div class="pazi"><strong>Rezalna hitrost:</strong> v_c = π · d · n / 1000 [m/min] → n = 1000 · v_c / (π · d).</div>
             <p>CNC stroj: krmilje, servo motorji z merilnimi sistemi (enkoderji, linearna merila), kroglično navojno vreteno, menjalnik orodja. <strong>Ničelne točke</strong>: M (strojna), W (obdelovanca), R (referenčna). Osi: Z v smeri vretena, X, Y pravokotno.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Vrtljaji pri struženju</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Struženje Ø50 mm z v_c = 180 m/min. Vrtljaji?</p></div>
+              <h4>Naloga 1: Vrtljaji pri struženju</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »vrtljaji«, »rezalna hitrost«.</p><ul class="kljucne"><li>„rezalni parametri“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Struženje Ø50 mm z v_c = 180 m/min. Vrtljaji?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Formula.</p><div class="na-nalogi"><p>n = 1000 · 180 / (π · 50).</p></div></li>
               <li><p class="korak">Izračun.</p><div class="na-nalogi"><p>n ≈ 1146 min⁻¹.</p></div></li>
               <li><p class="korak">Nastavitev.</p><div class="na-nalogi"><p>Na stroju G96 (konstantna v_c) ali G97 S1150.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Struženje Ø80 mm z v_c = 200 m/min.</p><div class="na-nalogi"><p>n = 1000 · 200 / (π · 80) <span class="nn-op">/ n = 1000 v_c / (π d)</span></p><p>n ≈ 796 min⁻¹ <span class="nn-op">/ izračun</span></p><p>G96 ali G97 S800 <span class="nn-op">/ nastavitev</span></p></div></li>
+              <li><p class="korak">Struženje Ø20 mm z v_c = 120 m/min.</p><div class="na-nalogi"><p>n = 1000 · 120 / (π · 20) <span class="nn-op">/ n = 1000 v_c / (π d)</span></p><p>n ≈ 1910 min⁻¹ <span class="nn-op">/ izračun</span></p><p>G96 ali G97 S1900 <span class="nn-op">/ nastavitev</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -106,39 +110,27 @@
             </div>
             <p>Programski stavek: N10 G01 X40 Z−20 F0.2.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Napiši odsek programa</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Frezaj ravno pot od (0,0) do (50,0) s podajanjem 200 mm/min na globini Z−2.</p></div>
+              <h4>Naloga 2: Napiši odsek programa</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »program«, »G01«.</p><ul class="kljucne"><li>„CNC“</li><li>„G-koda“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Frezaj ravno pot od (0,0) do (50,0) s podajanjem 200 mm/min na globini Z−2.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Hitri pomik nad začetek.</p><div class="na-nalogi"><p>G00 X0 Y0 Z2</p></div></li>
               <li><p class="korak">Pogrezanje.</p><div class="na-nalogi"><p>G01 Z−2 F100</p></div></li>
               <li><p class="korak">Rezanje in umik.</p><div class="na-nalogi"><p>G01 X50 F200 / G00 Z50</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Od (0,0) do (0,40), F150, globina Z−3.</p><div class="na-nalogi"><p>G00 X0 Y0 Z2 <span class="nn-op">/ hitri pomik</span></p><p>G01 Z−3 F100 <span class="nn-op">/ pogrezanje</span></p><p>G01 Y40 F150 / G00 Z50 <span class="nn-op">/ rezanje, umik</span></p></div></li>
+              <li><p class="korak">Od (10,10) do (60,30), F250, globina Z−1.</p><div class="na-nalogi"><p>G00 X10 Y10 Z2 <span class="nn-op">/ hitri pomik</span></p><p>G01 Z−1 F100 <span class="nn-op">/ pogrezanje</span></p><p>G01 X60 Y30 F250 / G00 Z50 <span class="nn-op">/ rezanje, umik</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Vrtljaji pri struženju</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Napiši odsek programa</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -147,11 +139,24 @@
           <div class="info-card">
             <ul>
               <li>Pri G02/G03 zamenjaš smer krožnega giba.</li>
-              <li>Rezalno hitrost vstaviš v m/min, premer v mm brez pretvorbe.</li>
+              <li>Pri n = 1000 · v_c/(π · d) pozabiš faktor 1000 (v_c je v m/min, premer v mm).</li>
               <li>Pozabiš na korekcijo radija orodja.</li>
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_mehatronika/snov/meh_dokumentacija_elementi/meh_dokumentacija_elementi_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Tehnična dokumentacija in strojni elementi</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_mehatronika/snov/meh_elektrotehnika_stroji/meh_elektrotehnika_stroji_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Elektrotehnika in električni stroji</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

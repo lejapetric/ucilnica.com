@@ -61,6 +61,12 @@
     /^\/views\/(biologija|fizika|geografija|informatika|kemija|matematika|slovenscina|zgodovina|anglescina|nemscina|francoscina|italijanscina|spanscina|psihologija|sociologija|filozofija|ekonomija|glasba|umetnostna_zgodovina)\//
   );
   if (m) slogPredmeta(m[1]);
+  // Statistika (za fakulteto, zaenkrat pod gimnazijo) si videz izposodi pri matematiki;
+  // data-slug ohrani ime predmeta za polico (polica.js) in barvo/znak (PM_OSNOVA spodaj).
+  if (/^\/views\/statistika\//.test(pot)) {
+    html.dataset.slug = "statistika";
+    slogPredmeta("matematika");
+  }
 
   // Splošna ali poklicna matura: na straneh predmeta velja matura predmeta
   // (poklicna_<predmet>), drugje zadnja izbira (stikalo v meniju, glavi in na
@@ -96,6 +102,7 @@
     zivilstvo: "kemija",
     /* /PM_OSNOVA */
   };
+  PM_OSNOVA.statistika = "matematika"; // ni poklicni predmet; videz matematike
   window.piflarPmOsnova = PM_OSNOVA;
   var pm = pot.match(/^\/views\/poklicna_([a-z_]+)\//);
   var matura = null;
@@ -107,7 +114,20 @@
     matura = "splosna";
   }
   if (matura) shrani("ucilnica-matura", matura);
-  else matura = preberi("ucilnica-matura");
+  else {
+    matura = preberi("ucilnica-matura");
+    // Prijavljen uporabnik z znano vrsto šole: ob prvi strani obiska (seja brskalnika)
+    // se odpre njegova matura; vmes jo lahko prosto preklaplja (components.js).
+    var tip = preberi("ucilnica-matura-profil");
+    var seja = null;
+    try {
+      seja = sessionStorage.getItem("ucilnica-matura-seja");
+    } catch (e) {
+      /* zasebno okno */
+    }
+    if (seja !== tip && (tip === "gimnazija" || tip === "srednja_strokovna"))
+      matura = tip === "srednja_strokovna" ? "poklicna" : "splosna";
+  }
   html.dataset.matura = matura === "poklicna" ? "poklicna" : "splosna";
 
   // Videz »Tabla in polica« (preizkus): privzeto vklopljen. Primerjava s

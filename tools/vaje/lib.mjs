@@ -134,6 +134,48 @@ export function popraviVejice(html) {
   return String(html).split(/(\\\(.*?\\\))/s).map((del, i) => (i % 2 ? del : del.replaceAll("{,}", ","))).join("");
 }
 
+// Predlog s/z pred številom se ravna po izgovoru števila: z 1 (ena), s 4 (štiri), s 500 (petsto), z 72 (dvainsedemdeset)
+const ENICE = ["nič", "ena", "dva", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet"];
+const DESETICE = { 10: "deset", 11: "enajst", 12: "dvanajst", 13: "trinajst", 14: "štirinajst", 15: "petnajst", 16: "šestnajst", 17: "sedemnajst", 18: "osemnajst", 19: "devetnajst", 20: "dvajset", 30: "trideset", 40: "štirideset", 50: "petdeset", 60: "šestdeset", 70: "sedemdeset", 80: "osemdeset", 90: "devetdeset" };
+const STOTICE = ["", "sto", "dvesto", "tristo", "štiristo", "petsto", "šeststo", "sedemsto", "osemsto", "devetsto"];
+function besedaStevila(n) {
+  if (n < 10) return ENICE[n];
+  if (n < 20) return DESETICE[n];
+  if (n < 100) return n % 10 ? ENICE[n % 10] : DESETICE[n];
+  if (n < 1000) return STOTICE[Math.floor(n / 100)];
+  if (n < 2000) return "tisoč";
+  if (n < 1e6) return besedaStevila(Math.floor(n / 1000));
+  if (n < 2e6) return "milijon";
+  return besedaStevila(Math.floor(n / 1e6));
+}
+export function predlogSZ(stevilo) {
+  const n = Number(String(stevilo).replace(/[\s.\u00a0\u202f]/g, "").match(/^\d+/)[0]);
+  return "ptksšcčfh".includes(besedaStevila(n)[0]) ? "s" : "z";
+}
+const SZ = /(?<![\p{L}\p{N}\\])([sz]|^Z|(?<=\. )Z) ((?:\\\(\s*)?)(\d[\d ]*(?:[,.]\d+)?)/gu;
+export function popraviSZ(html) {
+  return String(html).replace(SZ, (m, p, latex, st) => {
+    const prav = predlogSZ(st);
+    return (p === p.toUpperCase() ? prav.toUpperCase() : prav) + " " + latex + st;
+  });
+}
+
+// Če naloga zahteva »na dve decimalki« (ali »na cent natančno«), rezultat pokaže vse zahtevane decimalke: 5,2 → 5,20
+const ZAHTEVANE_DECIMALKE = [[/na (?:eno|1) decimalk/i, 1], [/na (?:dve|2) decimalk|na cent natančno|na stotinko/i, 2], [/na (?:tri|3) decimalk|na tisočinko/i, 3]];
+export function decimalkeKotZahtevano(besedilo, rezultat) {
+  if (typeof rezultat !== "string") return rezultat;
+  const zahteva = ZAHTEVANE_DECIMALKE.find(([re]) => re.test(besedilo ?? ""));
+  if (!zahteva) return rezultat;
+  const d = zahteva[1];
+  // samo rezultat z enim številom (z enoto ali »x ≈«), npr. »5,2 cm«, »\\(b \\approx 5{,}2\\) cm«
+  const stevila = rezultat.match(/\d+(?:,|\{,\})?\d*/g) ?? [];
+  if (stevila.length !== 1 || /\^|10\^|\\frac|\\sqrt|°/.test(rezultat)) return rezultat;
+  return rezultat.replace(/(\d+)(?:(,|\{,\})(\d*))?/, (m, cela, vejica, dec = "") => {
+    if (dec.length >= d) return m;
+    return `${cela}${vejica ?? (rezultat.includes("\\(") ? "{,}" : ",")}${dec.padEnd(d, "0")}`;
+  });
+}
+
 // Zbirka nalog enega predmeta
 export function zbirka(predmet) {
   const naloge = [];
@@ -144,8 +186,9 @@ export function zbirka(predmet) {
     dodaj(poglavje, naloga) {
       for (const k of ["besedilo", "odgovor", "rezultat", "postopek", "tezavnost"])
         if (naloga[k] === undefined || naloga[k] === "") throw new Error(`${predmet}/${poglavje}: manjka ${k} (${naloga.besedilo})`);
-      for (const k of ["besedilo", "rezultat", "postopek", "namig"]) if (typeof naloga[k] === "string") naloga[k] = popraviVejice(naloga[k]);
-      if (naloga.moznosti) naloga.moznosti = naloga.moznosti.map(popraviVejice);
+      for (const k of ["besedilo", "rezultat", "postopek", "namig"]) if (typeof naloga[k] === "string") naloga[k] = popraviSZ(popraviVejice(naloga[k]));
+      if (naloga.moznosti) naloga.moznosti = naloga.moznosti.map((m) => popraviSZ(popraviVejice(m)));
+      naloga.rezultat = decimalkeKotZahtevano(naloga.besedilo, naloga.rezultat);
       stevci[poglavje] = (stevci[poglavje] ?? 0) + 1;
       naloge.push({
         id: `${predmet}-${poglavje}-v${stevci[poglavje]}`,
@@ -205,4 +248,15 @@ export function sci(x, d = 3) {
 // Fizikalna naloga z vpisom števila: toleranca 1 % (ali 2 %, če je tako podano)
 export function kolicina({ vrednost, enota, tol = 0.01, ...n }) {
   return stevilo({ ...n, vrednost, enota, toleranca: Math.abs(vrednost) * tol || 1e-9 });
+}
+
+// Slovnično število za število n: sklon(n, ["element", "elementa", "elementi", "elementov"])
+// → 1 element, 2 elementa, 3 elementi, 5 elementov (ednina, dvojina, množina 3–4, rodilnik 5+).
+// Enako pravilo kot sklon() v public/components/domov.js.
+export function sklon(n, [ednina, dvojina, mnozina, rodilnik]) {
+  const s = Math.abs(n) % 100;
+  if (s === 1) return ednina;
+  if (s === 2) return dvojina;
+  if (s === 3 || s === 4) return mnozina;
+  return rodilnik;
 }

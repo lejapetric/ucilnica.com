@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Električno in magnetno polje — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Električno in magnetno polje za poklicno maturo iz elektrotehnike: Kondenzator, kapacitivnost, magnetno polje toka, indukcija, tuljava, sila na vodnik.">
+  <meta name="description" content="Električno in magnetno polje za poklicno maturo iz elektrotehnike: kondenzator, kapacitivnost, magnetno polje toka, indukcija, tuljava, sila na vodnik.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Električno polje in kondenzator</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Magnetno polje in indukcija</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -73,17 +72,22 @@
             </div>
             <p>Polnjenje prek upora: časovna konstanta <strong>τ = R · C</strong>; po 5τ je kondenzator praktično poln.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Vezava kondenzatorjev</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>C₁ = 4 µF in C₂ = 12 µF zaporedno na 32 V. Izračunaj skupno C, naboj in napetost na C₁.</p></div>
+              <h4>Naloga 1: Vezava kondenzatorjev</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »zaporedno«, »naboj«.</p><ul class="kljucne"><li>„kondenzator“</li><li>„vezava“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>C₁ = 4 µF in C₂ = 12 µF zaporedno na 32 V. Izračunaj skupno C, naboj in napetost na C₁.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Skupna kapacitivnost.</p><div class="na-nalogi"><p>C = 4·12/16 = 3 µF.</p></div></li>
               <li><p class="korak">Naboj.</p><div class="na-nalogi"><p>Q = 3 µF · 32 V = 96 µC.</p></div></li>
               <li><p class="korak">Napetost na C₁.</p><div class="na-nalogi"><p>U₁ = 96/4 = 24 V.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">C₁ = 6 µF in C₂ = 3 µF zaporedno na 18 V.</p><div class="na-nalogi"><p>C = 6 · 3 / 9 = 2 µF <span class="nn-op">/ C = C₁C₂ / (C₁ + C₂)</span></p><p>Q = 2 µF · 18 V = 36 µC <span class="nn-op">/ Q = C U</span></p><p>U₁ = 36 / 6 = 6 V <span class="nn-op">/ U₁ = Q / C₁</span></p></div></li>
+              <li><p class="korak">C₁ = 2 µF in C₂ = 8 µF zaporedno na 50 V.</p><div class="na-nalogi"><p>C = 2 · 8 / 10 = 1,6 µF <span class="nn-op">/ C = C₁C₂ / (C₁ + C₂)</span></p><p>Q = 1,6 µF · 50 V = 80 µC <span class="nn-op">/ Q = C U</span></p><p>U₁ = 80 / 2 = 40 V <span class="nn-op">/ U₁ = Q / C₁</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -105,39 +109,27 @@
               <li><strong>induktivnost</strong>: L = N Φ / I [H]; energija W = ½ L I²; samoindukcija u = −L · Δi/Δt.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Inducirana napetost</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tuljava z 200 ovoji, fluks se v 0,02 s spremeni za 4 mWb. Inducirana napetost?</p></div>
+              <h4>Naloga 2: Inducirana napetost</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »inducirana napetost«, »sprememba fluksa«.</p><ul class="kljucne"><li>„indukcija“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Tuljava z 200 ovoji, fluks se v 0,02 s spremeni za 4 mWb. Inducirana napetost?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši zakon.</p><div class="na-nalogi"><p>u = N ΔΦ/Δt.</p></div></li>
               <li><p class="korak">Vstavi v osnovnih enotah.</p><div class="na-nalogi"><p>200 · 0,004 / 0,02.</p></div></li>
               <li><p class="korak">Rezultat.</p><div class="na-nalogi"><p>u = 40 V.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">N = 500, ΔΦ = 2 mWb, Δt = 0,05 s.</p><div class="na-nalogi"><p>u = N ΔΦ / Δt <span class="nn-op">/ zakon</span></p><p>500 · 0,002 / 0,05 <span class="nn-op">/ osnovne enote</span></p><p>u = 20 V <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">N = 100, ΔΦ = 6 mWb, Δt = 0,01 s.</p><div class="na-nalogi"><p>u = N ΔΦ / Δt <span class="nn-op">/ zakon</span></p><p>100 · 0,006 / 0,01 <span class="nn-op">/ osnovne enote</span></p><p>u = 60 V <span class="nn-op">/ rezultat</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Vezava kondenzatorjev</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Inducirana napetost</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -151,6 +143,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_elektrotehnika/snov/elt_enosmerna_vezja/elt_enosmerna_vezja_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Enosmerna vezja</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_elektrotehnika/snov/elt_izmenicna_vezja/elt_izmenicna_vezja_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Izmenična vezja</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

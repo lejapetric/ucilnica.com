@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Transformator in električni stroji — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Transformator in električni stroji za poklicno maturo iz elektrotehnike: Prestava, izgube, preizkus prostega teka in kratkega stika, motorji, prehodni pojav.">
+  <meta name="description" content="Transformator in električni stroji za poklicno maturo iz elektrotehnike: prestava, izgube, preizkus prostega teka in kratkega stika, motorji, prehodni pojav.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Transformator</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Motorji in prehodni pojav</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -69,17 +68,22 @@
               <li>vrste: energetski, merilni, ločilni (varnost), avtotransformator.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Prestava transformatorja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Transformator 230/24 V, N₁ = 920 ovojev, na sekundarju 4 A. Izračunaj N₂ in I₁.</p></div>
+              <h4>Naloga 1: Prestava transformatorja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »prestava«, »število ovojev«.</p><ul class="kljucne"><li>„transformator“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Transformator 230/24 V, N₁ = 920 ovojev, na sekundarju 4 A. Izračunaj N₂ in I₁.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prestava.</p><div class="na-nalogi"><p>p = 230/24 ≈ 9,58.</p></div></li>
               <li><p class="korak">Ovoji.</p><div class="na-nalogi"><p>N₂ = 920/9,58 = 96.</p></div></li>
               <li><p class="korak">Primarni tok.</p><div class="na-nalogi"><p>I₁ = 4/9,58 ≈ 0,42 A.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Transformator 230/12 V, N₁ = 1150, I₂ = 5 A.</p><div class="na-nalogi"><p>p = 230 / 12 ≈ 19,17 <span class="nn-op">/ p = U₁ / U₂</span></p><p>N₂ = 1150 / 19,17 = 60 <span class="nn-op">/ N₂ = N₁ / p</span></p><p>I₁ = 5 / 19,17 ≈ 0,26 A <span class="nn-op">/ I₁ = I₂ / p</span></p></div></li>
+              <li><p class="korak">Transformator 400/230 V, N₁ = 800, I₂ = 10 A.</p><div class="na-nalogi"><p>p = 400 / 230 ≈ 1,739 <span class="nn-op">/ p = U₁ / U₂</span></p><p>N₂ = 800 / 1,739 = 460 <span class="nn-op">/ N₂ = N₁ / p</span></p><p>I₁ = 10 / 1,739 ≈ 5,75 A <span class="nn-op">/ I₁ = I₂ / p</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -94,42 +98,30 @@
           </header>
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
-            <p>Trifazni tok ustvari <strong>vrtilno magnetno polje</strong>: n_s = 60 f / p (p = število polovih parov; 2-polni motor 3000 min⁻¹). Rotor asinhronskega motorja se vrti nekoliko počasneje: <strong>slip</strong> s = (n_s − n)/n_s. Zagon zvezda-trikot zmanjša zagonski tok.</p>
+            <p>Trifazni tok ustvari <strong>vrtilno magnetno polje</strong>: n_s = 60 f / p (p = število parov polov; 2-polni motor 3000 min⁻¹). Rotor asinhronskega motorja se vrti nekoliko počasneje: <strong>slip</strong> s = (n_s − n)/n_s. Zagon zvezda-trikot zmanjša zagonski tok.</p>
             <p><strong>Prehodni pojav</strong>: pri vklopu RC vezja u_C = U(1 − e^(−t/τ)), τ = RC; pri RL vezju i = (U/R)(1 − e^(−t/τ)), τ = L/R. Po 5τ je pojav končan.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Slip motorja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Štiripolni motor na 50 Hz ima 1440 min⁻¹. Izračunaj slip.</p></div>
+              <h4>Naloga 2: Slip motorja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »slip«, »sinhronski vrtljaji«.</p><ul class="kljucne"><li>„asinhronski motor“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Polovi pari.</p><div class="na-nalogi"><p>4 poli → p = 2.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Štiripolni motor na 50 Hz ima 1440 min⁻¹. Izračunaj slip.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Število parov polov.</p><div class="na-nalogi"><p>4 poli → p = 2.</p></div></li>
               <li><p class="korak">Sinhronski vrtljaji.</p><div class="na-nalogi"><p>n_s = 60 · 50 / 2 = 1500 min⁻¹.</p></div></li>
               <li><p class="korak">Slip.</p><div class="na-nalogi"><p>s = (1500 − 1440)/1500 = 0,04 = 4 %.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Dvopolni motor na 50 Hz ima 2900 min⁻¹.</p><div class="na-nalogi"><p>2 pola → p = 1 <span class="nn-op">/ pari polov</span></p><p>n_s = 60 · 50 / 1 = 3000 min⁻¹ <span class="nn-op">/ n_s = 60 f / p</span></p><p>s = (3000 − 2900) / 3000 ≈ 0,033 = 3,3 % <span class="nn-op">/ s = (n_s − n) / n_s</span></p></div></li>
+              <li><p class="korak">Šestpolni motor na 50 Hz ima 970 min⁻¹.</p><div class="na-nalogi"><p>6 polov → p = 3 <span class="nn-op">/ pari polov</span></p><p>n_s = 60 · 50 / 3 = 1000 min⁻¹ <span class="nn-op">/ n_s = 60 f / p</span></p><p>s = (1000 − 970) / 1000 = 0,03 = 3 % <span class="nn-op">/ s = (n_s − n) / n_s</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Prestava transformatorja</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Slip motorja</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -143,6 +135,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_elektrotehnika/snov/elt_izmenicna_vezja/elt_izmenicna_vezja_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Izmenična vezja</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_elektrotehnika/snov/elt_digitalna_tehnika/elt_digitalna_tehnika_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Številski sistemi in logične funkcije</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

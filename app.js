@@ -42,7 +42,8 @@ app.use("/api", preveriIzvor, express.json({ limit: "200kb" }), apiRouter);
 
 // Za iskalnike: robots.txt, sitemap.xml (vse javne strani, preberejo se ob zagonu) in naslovnica
 // z absolutnimi naslovi (kanonični naslov, Open Graph, strukturirani podatki). Domena je iz JAVNI_URL.
-const straniZemljevida = straniZaZemljevid(publicDir);
+// Naročnina je lahko izklopljena (stran preusmeri na naslovnico): takrat je ni v zemljevidu
+const straniZemljevida = straniZaZemljevid(publicDir).filter((pot) => process.env.NAROCNINA === "1" || pot !== "/narocnina.html");
 const naslovnica = readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
 app.get("/robots.txt", (req, res) => {
   res.type("text/plain").send(robotsTxt(javniNaslov(req)));
@@ -57,6 +58,12 @@ app.get("/sitemap.xml", (req, res) => {
 app.get(["/", "/index.html"], (req, res) => {
   res.setHeader("Cache-Control", "no-cache");
   res.type("html").send(naslovnicaHtml(naslovnica, javniNaslov(req)));
+});
+
+// Naročnina je začasno izklopljena (NAROCNINA=1 jo vklopi): stran Naročnina preusmeri na naslovnico
+app.get(["/narocnina.html", "/components/narocnina.js"], (req, res, next) => {
+  if (process.env.NAROCNINA === "1") return next();
+  res.redirect(302, "/");
 });
 
 // Statične datoteke iz public/. Strani, skripte, slogi in podatki (HTML, JS, CSS, JSON) se

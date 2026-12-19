@@ -162,3 +162,30 @@ html[data-theme="dark"] .plonk-kartica { filter: brightness(.9) saturate(.9); }
     .pl-o { font-size: 9.5pt; }
     .pl-noga { margin-top: 6px; font-size: 7.5pt; }
 }
+
+/* Risba na plonk listku (vrstica »@ ime :: napis« v viru, SVG iz api/data/plonk/risbe/).
+   Barve črt in napisov da .slika iz snov.css (tudi v temni temi). */
+html .plonk .pl-risba {
+    break-inside: avoid; margin: 4px 0 8px; padding: 0;
+    background: transparent; border: 0; border-radius: 0;
+}
+.plonk .pl-risba svg { display: block; margin: 0; width: auto; max-width: 100%; height: auto; }
+.plonk .pl-risba text { stroke: var(--pl-bg); }
+.plonk .pl-risba figcaption {
+    margin-top: 0; font-family: var(--pl-roka); font-size: 15px; color: var(--pl-soft); text-align: left;
+}
+html[data-theme="dark"] .plonk .pl-risba, html[data-predmet] .plonk .pl-risba { background: transparent; }
+@media print {
+    .plonk .pl-risba { margin: 2px 0 4px; background: transparent !important; }
+    .plonk .pl-risba svg { max-width: 50mm !important; }
+    .plonk .pl-risba figcaption { font-size: 9pt; }
+}
+
+/* Tabela na plonk listku (npr. resničnostna tabela): vrstica »| a | b« v viru.
+   Mrežo in barve (R zeleno, N rdeče) da razred .lz-mreza iz snov.css. */
+.pl-tabela { break-inside: avoid; margin: 6px 0 4px; max-width: 100%; }
+.plonk .pl-tabela mjx-container { font-size: 95% !important; }
+.plonk table.lz-mreza th, .plonk table.lz-mreza td { min-width: 2.6em; height: 2em; padding: 1px 5px; }
+@media (max-width: 640px) {
+    .plonk table.lz-mreza th, .plonk table.lz-mreza td { min-width: 1.9em; padding: 1px 3px; }
+}

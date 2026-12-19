@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korelacija — plonk listek | Učilnica.com</title>
+  <meta name="description" content="Plonk listek za maturo: Korelacija na enem listu A4, vsaka formula ali pojem s kratkim primerom.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+  <link rel="stylesheet" href="/style/plonk.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <!-- Ustvari tools/plonk/plonk.mjs iz api/data/plonk/statistika.txt; ne urejaj ročno. -->
+        <article class="plonk">
+          <header class="pl-glava">
+            <div>
+              <span class="pl-oznaka">Plonk listek · Statistika 9</span>
+              <h1>Korelacija</h1>
+            </div>
+            <div class="pl-gumbi">
+              <a class="pl-gumb pl-gumb--tiho" href="korelacija_razlaga.html">Cela razlaga</a>
+              <button type="button" class="pl-gumb" onclick="window.print()">Natisni</button>
+            </div>
+          </header>
+
+          <div class="pl-vsebina">
+            <section class="pl-sklop">
+              <h2><span class="pl-st">1</span>Pearsonov koeficient</h2>
+              <div class="pl-r"><div class="pl-f">\(r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\)</div><div class="pl-o">linearna povezanost, \(-1 \le r \le 1\) ::</div></div>
+              <div class="pl-r"><div class="pl-f">\(S_{xy} = \sum xy - n\bar x\bar y\)</div><div class="pl-o">vsote za izračun</div><div class="pl-p">\(S_{xx} = \sum x^2 - n\bar x^2\)</div></div>
+              <div class="pl-r"><div class="pl-f">\(t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\)</div><div class="pl-o">test \(\rho = 0\), \(df = n - 2\) ::</div></div>
+              <figure class="slika pl-risba">
+<svg viewBox="0 0 469 191.8" width="469" height="191.8" role="img" aria-label="Smer oblaka da predznak r, ožina oblaka pa moč povezanosti" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pr-ko-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<line class="s-os" x1="20.3" y1="148.4" x2="146.3" y2="148.4"/>
+<line class="s-os" x1="20.3" y1="148.4" x2="20.3" y2="35"/>
+<circle class="s-tocka-2" cx="38.7" cy="146.6" r="3.6"/>
+<circle class="s-tocka-2" cx="51.8" cy="126" r="3.6"/>
+<circle class="s-tocka-2" cx="67.6" cy="118.2" r="3.6"/>
+<circle class="s-tocka-2" cx="80.7" cy="88.6" r="3.6"/>
+<circle class="s-tocka-2" cx="93.8" cy="86.1" r="3.6"/>
+<circle class="s-tocka-2" cx="109.6" cy="60.2" r="3.6"/>
+<circle class="s-tocka-2" cx="120.1" cy="60" r="3.6"/>
+<circle class="s-tocka-2" cx="133.2" cy="33.4" r="3.6"/>
+<circle class="s-tocka-2" cx="46.6" cy="118.6" r="3.6"/>
+<circle class="s-tocka-2" cx="101.7" cy="85.1" r="3.6"/>
+<circle class="s-tocka-2" cx="59.7" cy="113.1" r="3.6"/>
+<circle class="s-tocka-2" cx="125.3" cy="49.3" r="3.6"/>
+<text class="s-txt-k1" x="83.3" y="166.4" text-anchor="middle">r ≈ 0,9</text>
+<line class="s-os" x1="169.4" y1="148.4" x2="295.4" y2="148.4"/>
+<line class="s-os" x1="169.4" y1="148.4" x2="169.4" y2="35"/>
+<circle class="s-tocka-2" cx="187.8" cy="68" r="3.6"/>
+<circle class="s-tocka-2" cx="200.9" cy="70.6" r="3.6"/>
+<circle class="s-tocka-2" cx="216.7" cy="90.5" r="3.6"/>
+<circle class="s-tocka-2" cx="229.8" cy="84" r="3.6"/>
+<circle class="s-tocka-2" cx="242.9" cy="104.5" r="3.6"/>
+<circle class="s-tocka-2" cx="258.7" cy="106.4" r="3.6"/>
+<circle class="s-tocka-2" cx="269.2" cy="124.6" r="3.6"/>
+<circle class="s-tocka-2" cx="282.3" cy="121.2" r="3.6"/>
+<circle class="s-tocka-2" cx="195.7" cy="54" r="3.6"/>
+<circle class="s-tocka-2" cx="250.8" cy="117.5" r="3.6"/>
+<circle class="s-tocka-2" cx="208.8" cy="71.5" r="3.6"/>
+<circle class="s-tocka-2" cx="274.4" cy="123.3" r="3.6"/>
+<text class="s-txt-k2" x="232.4" y="166.4" text-anchor="middle">r ≈ −0,9</text>
+<line class="s-os" x1="318.5" y1="148.4" x2="444.5" y2="148.4"/>
+<line class="s-os" x1="318.5" y1="148.4" x2="318.5" y2="35"/>
+<circle class="s-tocka-2" cx="336.9" cy="125.9" r="3.6"/>
+<circle class="s-tocka-2" cx="350" cy="47.8" r="3.6"/>
+<circle class="s-tocka-2" cx="365.8" cy="104.2" r="3.6"/>
+<circle class="s-tocka-2" cx="378.9" cy="129.4" r="3.6"/>
+<circle class="s-tocka-2" cx="392" cy="135.8" r="3.6"/>
+<circle class="s-tocka-2" cx="407.8" cy="107.7" r="3.6"/>
+<circle class="s-tocka-2" cx="418.3" cy="131" r="3.6"/>
+<circle class="s-tocka-2" cx="431.4" cy="89.4" r="3.6"/>
+<circle class="s-tocka-2" cx="344.8" cy="57.5" r="3.6"/>
+<circle class="s-tocka-2" cx="399.9" cy="48.8" r="3.6"/>
+<circle class="s-tocka-2" cx="357.9" cy="130.8" r="3.6"/>
+<circle class="s-tocka-2" cx="423.5" cy="133.8" r="3.6"/>
+<text class="s-txt-b" x="381.5" y="166.4" text-anchor="middle">r ≈ 0</text>
+</svg>
+<figcaption>Razsevni diagrami za različne r</figcaption></figure>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">2</span>Fisherjeva transformacija</h2>
+              <div class="pl-r"><div class="pl-f">\(z = \frac{\sqrt{n-3}}{2}\ln\frac{(1+r)(1-\rho_0)}{(1-r)(1+\rho_0)}\)</div><div class="pl-o">test \(\rho = \rho_0\) ::</div></div>
+              <div class="pl-r pl-r--dolga"><div class="pl-f">\(k = \frac{2z_{\alpha/2}}{\sqrt{n-3}}\), \(\rho_\mp = \frac{1+r-(1-r)e^{\pm k}}{1+r+(1-r)e^{\pm k}}\)</div><div class="pl-o">interval zaupanja za \(\rho\) ::</div></div>
+            </section>
+
+            <section class="pl-sklop">
+              <h2><span class="pl-st">3</span>Spearman</h2>
+              <div class="pl-r"><div class="pl-f">\(r_S = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\)</div><div class="pl-o">korelacija rangov</div><div class="pl-p">vezani rangi: povprečje mest</div></div>
+              <div class="pl-r"><div class="pl-f">\(r_S \ge r_{krit}\)</div><div class="pl-o">\(H_0\) zavrnemo (tabela po Zarju) ::</div></div>
+            </section>
+
+            <section class="pl-sklop pl-pasti">
+              <h2><span class="pl-st">!</span>Pazi</h2>
+              <ul>
+                <li>Korelacija ne pomeni vzročnosti.</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="pl-noga">učilnica.com · plonk listek · Korelacija</footer>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

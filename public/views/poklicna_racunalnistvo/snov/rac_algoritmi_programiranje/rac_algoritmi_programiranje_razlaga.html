@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Algoritmi in programiranje — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Algoritmi in programiranje za poklicno maturo iz računalništva: Diagram poteka, spremenljivke, pogoji, zanke, funkcije, tabele, iskanje in urejanje, OOP.">
+  <meta name="description" content="Algoritmi in programiranje za poklicno maturo iz računalništva: diagram poteka, spremenljivke, pogoji, zanke, funkcije, tabele, iskanje in urejanje, OOP.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Osnove programiranja</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Objektno programiranje</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -67,7 +66,7 @@
                 <tbody>
                   <tr><td>pogoj</td><td>if x > 0: … elif x == 0: … else: …</td></tr>
                   <tr><td>zanka s štetjem</td><td>for i in range(1, 11):</td></tr>
-                  <tr><td>zanka s pogojem</td><td>while vsota < 100:</td></tr>
+                  <tr><td>zanka s pogojem</td><td>while vsota &lt; 100:</td></tr>
                   <tr><td>funkcija</td><td>def ploscina(a, b): return a * b</td></tr>
                   <tr><td>seznam (tabela)</td><td>t = [3, 7, 1]; t[0] je prvi element</td></tr>
                 </tbody>
@@ -75,17 +74,22 @@
             </div>
             <p><strong>Sledenje kodi</strong>: tabela vrednosti spremenljivk po vsakem koraku. Iskanje: <strong>linearno</strong> O(n), <strong>dvojiško</strong> O(log n) na urejeni tabeli. Urejanje: mehurčno, z vstavljanjem, izbiranjem O(n²), quicksort/mergesort O(n log n).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Sledi kodi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kaj izpiše: s = 0; for i in range(1, 6): if i % 2 == 1: s += i; print(s)?</p></div>
+              <h4>Naloga 1: Sledi kodi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »kaj izpiše«, »sledenje«.</p><ul class="kljucne"><li>„zanka“</li><li>„pogoj“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kaj izpiše: s = 0; for i in range(1, 6): if i % 2 == 1: s += i; print(s)?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vrednosti i.</p><div class="na-nalogi"><p>1, 2, 3, 4, 5.</p></div></li>
               <li><p class="korak">Liha i prištej.</p><div class="na-nalogi"><p>s = 1 + 3 + 5.</p></div></li>
               <li><p class="korak">Izpis.</p><div class="na-nalogi"><p>9.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">s = 0; for i in range(1, 10): if i % 3 == 0: s += i; print(s)</p><div class="na-nalogi"><p>1, 2, …, 9 <span class="nn-op">/ vrednosti i</span></p><p>s = 3 + 6 + 9 <span class="nn-op">/ deljivi s 3</span></p><p>18 <span class="nn-op">/ izpis</span></p></div></li>
+              <li><p class="korak">s = 1; for i in range(1, 5): if i % 2 == 0: s *= i; print(s)</p><div class="na-nalogi"><p>1, 2, 3, 4 <span class="nn-op">/ vrednosti i</span></p><p>s = 1 · 2 · 4 <span class="nn-op">/ sodi i množi</span></p><p>8 <span class="nn-op">/ izpis</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -109,39 +113,27 @@
             </ul>
             <p>Primer: razred Racun z atributom stanje in metodama polog(znesek) ter dvig(znesek), ki preveri, ali je stanja dovolj.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Načrtuj razred</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši razred Pravokotnik z atributoma a, b in metodo ploscina.</p></div>
+              <h4>Naloga 2: Načrtuj razred</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »razred«, »metoda«.</p><ul class="kljucne"><li>„OOP“</li><li>„razred“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši razred Pravokotnik z atributoma a, b in metodo ploscina.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Konstruktor.</p><div class="na-nalogi"><p>def __init__(self, a, b): self.a = a; self.b = b</p></div></li>
               <li><p class="korak">Metoda.</p><div class="na-nalogi"><p>def ploscina(self): return self.a * self.b</p></div></li>
               <li><p class="korak">Uporaba.</p><div class="na-nalogi"><p>p = Pravokotnik(3, 4); p.ploscina() → 12.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Razred Kvadrat z atributom a in metodo ploscina.</p><div class="na-nalogi"><p>def __init__(self, a): self.a = a <span class="nn-op">/ konstruktor</span></p><p>def ploscina(self): return self.a * self.a <span class="nn-op">/ metoda</span></p><p>k = Kvadrat(5); k.ploscina() → 25 <span class="nn-op">/ uporaba</span></p></div></li>
+              <li><p class="korak">Razred Dijak z atributoma ime, ocene in metodo povprecje.</p><div class="na-nalogi"><p>def __init__(self, ime, ocene): self.ime = ime; self.ocene = ocene <span class="nn-op">/ konstruktor</span></p><p>def povprecje(self): return sum(self.ocene) / len(self.ocene) <span class="nn-op">/ metoda</span></p><p>d = Dijak("Ana", [4, 5, 3]); d.povprecje() → 4.0 <span class="nn-op">/ uporaba</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Sledi kodi</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Načrtuj razred</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -155,6 +147,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_racunalnistvo/snov/rac_podatkovne_baze/rac_podatkovne_baze_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Podatkovne baze in SQL</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_racunalnistvo/snov/rac_splet/rac_splet_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Spletne tehnologije</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

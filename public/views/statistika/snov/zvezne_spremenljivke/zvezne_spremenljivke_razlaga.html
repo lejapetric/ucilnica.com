@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zvezne slučajne spremenljivke — razlaga in rešene naloge | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: gostota verjetnosti, enakomerna zvezna, eksponentna in normalna porazdelitev, standardizacija, tabela Φ(z), iskanje vrednosti za dani delež, centralni limitni izrek in aproksimacija binomske porazdelitve z normalno. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 5</span>
+          <h1>Zvezne slučajne spremenljivke</h1>
+          <p>Spremenljivke, ki zavzamejo katerokoli vrednost na intervalu: čas, teža, višina. Verjetnost je tu ploščina pod krivuljo gostote. Najpomembnejša je normalna porazdelitev, ki jo z enim trikom (standardizacijo) prevedemo na tabelo \(\Phi(z)\).</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>6</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>9</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>9</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>15 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule, ki jih potrebuješ</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th></th><th>Formula</th><th>Pomen</th></tr></thead>
+            <tbody>
+              <tr><td>Gostota verjetnosti</td><td>\(p(x) \ge 0\), \(\int p(x)\,dx = 1\); \(P(a \le X \le b) = \int_a^b p(x)\,dx = F(b) - F(a)\)</td><td>verjetnost = ploščina pod krivuljo</td></tr>
+              <tr><td>Enakomerna na \([a, b]\)</td><td>\(p(x) = \frac{1}{b-a}\); \(M(X) = \frac{a+b}{2}\), \(V(X) = \frac{(b-a)^2}{12}\)</td><td>vse vrednosti na intervalu „enako verjetne“</td></tr>
+              <tr><td>Eksponentna \(\mathrm{Exp}(\lambda)\)</td><td>\(p(x) = \lambda e^{-\lambda x}\), \(F(x) = 1 - e^{-\lambda x}\), \(x \ge 0\); \(M(X) = \frac1\lambda\), \(V(X) = \frac{1}{\lambda^2}\)</td><td>čas do okvare, čas med prihodi</td></tr>
+              <tr><td>Normalna \(N(\mu, \sigma)\)</td><td>\(p(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}\); \(M(X) = \mu\), \(V(X) = \sigma^2\)</td><td>zvonasta krivulja, simetrična okoli \(\mu\)</td></tr>
+              <tr><td>Standardizacija</td><td>\(Z = \frac{X - \mu}{\sigma} \sim N(0, 1)\), \(x = \mu + z\sigma\)</td><td>vsako normalno prevedemo na \(N(0,1)\)</td></tr>
+              <tr><td>Tabela</td><td>\(\Phi(z) = P(0 \le Z \le z)\), \(\Phi(-z) = -\Phi(z)\)</td><td>ploščina od 0 do \(z\)</td></tr>
+              <tr><td>Centralni limitni izrek</td><td>\(S_n = X_1 + \dots + X_n \approx N(n\mu, \sigma\sqrt n)\)</td><td>za velik \(n\)</td></tr>
+              <tr><td>Binomska ≈ normalna</td><td>\(B(n, p) \approx N(np, \sqrt{npq})\)</td><td>ko \(npq &gt; 9\)</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">5.1</span> Gostota verjetnosti</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">5.2</span> Enakomerna zvezna porazdelitev</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">5.3</span> Eksponentna porazdelitev</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">5.4</span> Normalna porazdelitev in standardizacija</a></li>
+            <li><a href="#sklop-5"><span class="kazalo-st">5.5</span> Tabela v nasprotno smer: vrednost za dani delež</a></li>
+            <li><a href="#sklop-6"><span class="kazalo-st">5.6</span> Centralni limitni izrek in aproksimacija binomske</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">5.1</span>
+            <h2>Gostota verjetnosti</h2>
+            <p>Zakaj pri zvezni spremenljivki ne sprašujemo po \(P(X = x)\).</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Hamburger naj bi tehtal 25 dag, a vsakič tehta malo drugače (23 dag, 27 dag …). Teža je <strong>zvezna</strong> spremenljivka: zavzame katerokoli vrednost na intervalu. Če stehtamo 100 hamburgerjev in narišemo histogram, nato pa razrede ožamo, se stolpci zgladijo v krivuljo. Tej krivulji rečemo <strong>gostota verjetnosti</strong> \(p(x)\).</p>
+            <ul>
+              <li>\(p(x) \ge 0\) in ploščina pod celotno krivuljo je 1.</li>
+              <li>Verjetnost, da \(X\) leži na intervalu, je <strong>ploščina pod krivuljo</strong> nad tem intervalom: \(P(a \le X \le b) = \int_a^b p(x)\,dx\).</li>
+              <li>Kumulativna porazdelitvena funkcija \(F(x) = P(X \le x)\) je ploščina levo od \(x\); torej \(P(a \le X \le b) = F(b) - F(a)\).</li>
+              <li>Verjetnost posamezne vrednosti je 0: \(P(X = 25) = 0\). Zato pri zvezni spremenljivki <strong>ni razlike med \(&lt;\) in \(\le\)</strong>: \(P(X &lt; a) = P(X \le a)\).</li>
+            </ul>
+            <p>Pri diskretni spremenljivki smo vsaki vrednosti pripisali verjetnost; pri zvezni vedno sprašujemo, kolikšna je verjetnost, da \(X\) leži <strong>na nekem intervalu</strong>.</p>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">5.2</span>
+            <h2>Enakomerna zvezna porazdelitev</h2>
+            <p>Gostota je na intervalu konstantna.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Na intervalu \([a, b]\) je gostota vodoravna črta na višini \(\frac{1}{b-a}\) (da je ploščina pravokotnika \((b - a) \cdot \frac{1}{b-a} = 1\)), drugje je 0.</p>
+            <div class="formula-card">\(p(x) = \frac{1}{b-a}\ \text{ za } a \le x \le b, \qquad M(X) = \frac{a+b}{2}, \qquad V(X) = \frac{(b-a)^2}{12}\)</div>
+            <p>Verjetnost za podinterval je kar njegova dolžina, deljena z \(b - a\).</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Naloga 1: Enakomerna zvezna porazdelitev</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> gostota je konstanta na intervalu; „naključno med … in …“, „enako verjetno kadarkoli v intervalu“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Gostota je \(p(x) = \frac14\) za \(2 \le x \le 6\) in 0 sicer.</p><p class="izjave-seznam">(a) Nariši gostoto.<br>(b) Verjetnost, da \(X\) leži med 3 in 4.<br>(c) \(M(X)\), \(V(X)\), \(\sigma(X)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preveri, da je ploščina 1.</p><div class="na-nalogi"><p>(a) \(4 \cdot \frac14 = 1\) ✓ <span class="nn-op">/ širina · višina</span></p></div></li>
+              <li><p class="korak">Verjetnost je ploščina nad intervalom.</p><div class="na-nalogi"><p>(b) \(P(3 \le X \le 4) = (4 - 3) \cdot \frac14 = 0{,}25\) <span class="nn-op">/ \(\frac{d - c}{b - a}\)</span></p></div></li>
+              <li><p class="korak">Upanje je sredina, varianca \(\frac{(b-a)^2}{12}\).</p><div class="na-nalogi"><p>(c) \(M(X) = \frac{2 + 6}{2} = 4\) <span class="nn-op">/ sredina</span></p><p>\(V(X) = \frac{4^2}{12} = 1{,}333\), \(\sigma(X) = 1{,}155\) <span class="nn-op">/ \(\frac{(b-a)^2}{12}\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Avtobus pelje vsakih 20 minut, na postajo prideš ob naključnem trenutku. Verjetnost, da čakaš več kot 15 minut? Povprečno čakanje?</p><div class="na-nalogi"><p>\(X\) enakomerna na \([0, 20]\), \(p(x) = \frac{1}{20}\) <span class="nn-op">/ ploščina 1 ✓</span></p><p>\(P(X \gt 15) = \frac{20 - 15}{20} = 0{,}25\) <span class="nn-op">/ \(\frac{d - c}{b - a}\)</span></p><p>\(M(X) = \frac{0 + 20}{2} = 10\) minut <span class="nn-op">/ sredina</span></p></div></li>
+              <li><p class="korak">Gostota je \(\frac{1}{10}\) na \([0, 10]\). Izračunaj \(P(2 \le X \le 5)\), \(M(X)\) in \(\sigma(X)\).</p><div class="na-nalogi"><p>\(10 \cdot \frac{1}{10} = 1\) ✓ <span class="nn-op">/ ploščina</span></p><p>\(P(2 \le X \le 5) = \frac{3}{10} = 0{,}3\) <span class="nn-op">/ \(\frac{d - c}{b - a}\)</span></p><p>\(M(X) = 5\), \(V(X) = \frac{100}{12} = 8{,}33\), \(\sigma = 2{,}89\) <span class="nn-op">/ \(\frac{(b-a)^2}{12}\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">5.3</span>
+            <h2>Eksponentna porazdelitev</h2>
+            <p>Časi do okvare in časi med naključnimi dogodki.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Eksponentna porazdelitev opisuje <strong>čase med dogodki, ki se zgodijo posamično in popolnoma naključno</strong>: življenjska doba elektronske naprave, čas med prihodi strank v trgovino, čas med prometnimi nezgodami. Parameter \(\lambda\) je pogostost dogodkov na časovno enoto (npr. odpovedi na uro).</p>
+            <div class="formula-card">\(p(x) = \lambda e^{-\lambda x}, \quad F(x) = P(X \le x) = 1 - e^{-\lambda x} \ (x \ge 0), \qquad M(X) = \frac1\lambda, \quad V(X) = \frac{1}{\lambda^2}\)</div>
+            <p>Iz povprečja dobiš parameter: \(\lambda = \frac{1}{M(X)}\). Uporabni posledici:</p>
+            <ul>
+              <li>\(P(X \le x) = 1 - e^{-\lambda x}\), \(P(X &gt; x) = e^{-\lambda x}\), \(P(a \le X \le b) = e^{-\lambda a} - e^{-\lambda b}\).</li>
+              <li><strong>Povezava s Poissonovo:</strong> če so časi med zaporednima dogodkoma porazdeljeni eksponentno s parametrom \(\lambda\), je število dogodkov v intervalu \((0, t)\) porazdeljeno Poissonovo s parametrom \(\lambda t\).</li>
+            </ul>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Naloga 2: Eksponentna porazdelitev</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „življenjska doba“, „čas do okvare“, „čas med prihodi“ in izrecno „porazdeljena eksponentno“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Življenjska doba žarnice je porazdeljena eksponentno s povprečjem 10 000 ur. Verjetnost, da bo žarnica gorela</p><p class="izjave-seznam">(a) kvečjemu 5000 ur<br>(b) več kot 20 000 ur<br>(c) da odpove med 5000 in 20 000 urami?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz povprečja izračunaj \(\lambda = \frac{1}{M(X)}\).</p><div class="na-nalogi"><p>\(\lambda = \frac{1}{10\,000}\) na uro <span class="nn-op">/ \(\frac1\mu\)</span></p></div></li>
+              <li><p class="korak">„Kvečjemu \(x\)“: \(1 - e^{-\lambda x}\).</p><div class="na-nalogi"><p>(a) \(P(X \le 5000) = 1 - e^{-0{,}5} = 0{,}393\) <span class="nn-op">/ \(\lambda x = 0{,}5\)</span></p></div></li>
+              <li><p class="korak">„Več kot \(x\)“: \(e^{-\lambda x}\).</p><div class="na-nalogi"><p>(b) \(P(X \gt 20\,000) = e^{-2} = 0{,}135\) <span class="nn-op">/ \(\lambda x = 2\)</span></p></div></li>
+              <li><p class="korak">„Med \(a\) in \(b\)“: \(e^{-\lambda a} - e^{-\lambda b}\).</p><div class="na-nalogi"><p>(c) \(e^{-0{,}5} - e^{-2} = 0{,}6065 - 0{,}1353 = 0{,}471\) <span class="nn-op">/ razlika</span></p></div></li>
+              </ol>
+              <div class="pazi"><strong>Pazi:</strong> pri eksponentni porazdelitvi povprečje ni \(\lambda\), ampak \(1/\lambda\). Če piše „v povprečju 4 stranke na uro“, je čas med strankama \(\mathrm{Exp}(4)\) z \(M(X) = \frac14\) ure = 15 minut.</div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Življenjska doba telefona je eksponentna s povprečjem 4 leta. Verjetnost, da bo delal (a) kvečjemu 2 leti, (b) več kot 6 let, (c) med 2 in 6 leti?</p><div class="na-nalogi"><p>\(\lambda = \frac14\) na leto <span class="nn-op">/ \(\frac1\mu\)</span></p><p>(a) \(1 - e^{-0{,}5} = 0{,}393\) <span class="nn-op">/ \(1 - e^{-\lambda x}\)</span></p><p>(b) \(e^{-1{,}5} = 0{,}223\) <span class="nn-op">/ \(e^{-\lambda x}\)</span></p><p>(c) \(e^{-0{,}5} - e^{-1{,}5} = 0{,}383\) <span class="nn-op">/ razlika</span></p></div></li>
+              <li><p class="korak">V trgovino pride v povprečju 12 strank na uro. Verjetnost, da naslednja pride (a) v manj kot 5 minutah, (b) šele po več kot 10 minutah?</p><div class="na-nalogi"><p>\(\lambda = 12\) na uro; 5 min \(= \frac{1}{12}\) h, 10 min \(= \frac16\) h <span class="nn-op">/ enote!</span></p><p>(a) \(1 - e^{-12/12} = 1 - e^{-1} = 0{,}632\) <span class="nn-op">/ \(1 - e^{-\lambda x}\)</span></p><p>(b) \(e^{-12/6} = e^{-2} = 0{,}135\) <span class="nn-op">/ \(e^{-\lambda x}\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">5.4</span>
+            <h2>Normalna porazdelitev in standardizacija</h2>
+            <p>Gaussova krivulja in uporaba tabele \(\Phi(z)\).</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Normalna (Gaussova) porazdelitev</strong> \(X \sim N(\mu, \sigma)\) je zvonasta krivulja, simetrična okoli \(\mu\); modus, mediana in povprečje so enaki \(\mu\). Normalno so porazdeljene veličine, na katere vpliva veliko neodvisnih dejavnikov, od katerih nobeden ne prevladuje: telesna višina, teža izdelkov iz stroja, merske napake, rezultati testov.</p>
+            <p>Integrala gostote ne znamo izračunati, zato vsako normalno porazdelitev <strong>standardiziramo</strong>:</p>
+            <div class="formula-card">\(Z = \dfrac{X - \mu}{\sigma} \sim N(0, 1)\)</div>
+            <p>\(z\) pove, za koliko standardnih odklonov je \(x\) od povprečja. V tabeli \(\Phi(z) = P(0 \le Z \le z)\) je ploščina <strong>od 0 do \(z\)</strong>. Ker je krivulja simetrična in je pod vsako polovico ploščina 0,5, z njo izračunamo vse:</p>
+            <div class="tabela-wrap"><table class="tabela">
+              <thead><tr><th>Iščeš</th><th>\(z &gt; 0\)</th><th>\(z &lt; 0\)</th></tr></thead>
+              <tbody>
+                <tr><td>\(P(Z \le z)\) (levo od \(z\))</td><td>\(0{,}5 + \Phi(z)\)</td><td>\(0{,}5 - \Phi(|z|)\)</td></tr>
+                <tr><td>\(P(Z \ge z)\) (desno od \(z\))</td><td>\(0{,}5 - \Phi(z)\)</td><td>\(0{,}5 + \Phi(|z|)\)</td></tr>
+                <tr><td>\(P(z_1 \le Z \le z_2)\)</td><td colspan="2">isti predznak: \(\Phi(|z_2|) - \Phi(|z_1|)\) (večja minus manjša); različna predznaka: \(\Phi(|z_1|) + \Phi(|z_2|)\)</td></tr>
+              </tbody>
+            </table></div>
+            <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Pravilo 68-95-99,7" xmlns="http://www.w3.org/2000/svg">
+<polygon points="171.7,160.0 171.7,75.9 173.6,73.1 175.6,70.3 177.5,67.5 179.4,64.7 181.4,62.0 183.3,59.3 185.3,56.6 187.2,54.0 189.2,51.4 191.1,48.9 193.1,46.5 195.0,44.1 196.9,41.9 198.9,39.7 200.8,37.6 202.8,35.6 204.7,33.7 206.7,32.0 208.6,30.3 210.6,28.8 212.5,27.4 214.4,26.1 216.4,25.0 218.3,24.0 220.3,23.2 222.2,22.5 224.2,22.0 226.1,21.6 228.1,21.4 230.0,21.3 231.9,21.4 233.9,21.6 235.8,22.0 237.8,22.5 239.7,23.2 241.7,24.0 243.6,25.0 245.6,26.1 247.5,27.4 249.4,28.8 251.4,30.3 253.3,32.0 255.3,33.7 257.2,35.6 259.2,37.6 261.1,39.7 263.1,41.9 265.0,44.1 266.9,46.5 268.9,48.9 270.8,51.4 272.8,54.0 274.7,56.6 276.7,59.3 278.6,62.0 280.6,64.7 282.5,67.5 284.4,70.3 286.4,73.1 288.3,75.9 288.3,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="55.0" y1="160" x2="55.0" y2="165" class="s-os"/><text x="55.0" y="178" text-anchor="middle" class="s-os-txt">μ−3σ</text>
+<line x1="113.3" y1="160" x2="113.3" y2="165" class="s-os"/><text x="113.3" y="178" text-anchor="middle" class="s-os-txt">μ−2σ</text>
+<line x1="171.7" y1="160" x2="171.7" y2="165" class="s-os"/><text x="171.7" y="178" text-anchor="middle" class="s-os-txt">μ−σ</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">μ</text>
+<line x1="288.3" y1="160" x2="288.3" y2="165" class="s-os"/><text x="288.3" y="178" text-anchor="middle" class="s-os-txt">μ+σ</text>
+<line x1="346.7" y1="160" x2="346.7" y2="165" class="s-os"/><text x="346.7" y="178" text-anchor="middle" class="s-os-txt">μ+2σ</text>
+<line x1="405.0" y1="160" x2="405.0" y2="165" class="s-os"/><text x="405.0" y="178" text-anchor="middle" class="s-os-txt">μ+3σ</text>
+</svg><figcaption>Pravilo 68–95–99,7: na \([\mu - \sigma, \mu + \sigma]\) leži 68,26 % vrednosti, na \([\mu - 2\sigma, \mu + 2\sigma]\) 95,44 %, na \([\mu - 3\sigma, \mu + 3\sigma]\) 99,74 % (praktično vse).</figcaption></figure>
+            <p>\(z\) v tabeli zaokrožimo na dve decimalki (\(-0{,}375 \to -0{,}38\)); za \(z \ge 3{,}9\) je \(\Phi(z) \approx 0{,}5\).</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Delež (verjetnost) pri normalni porazdelitvi</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana sta \(\mu\) in \(\sigma\), sprašujejo „kolikšen delež“, „kolikšna je verjetnost“, „koliko od \(N\) …“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Telesna višina moških je \(N(178, 8)\) cm. Kolikšen delež moških je</p><p class="izjave-seznam">(a) visokih med 170 in 186 cm<br>(b) nižjih od 175 cm<br>(c) višjih od 190 cm<br>(d) nižjih od 180 cm?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši \(X \sim N(\mu, \sigma)\) in nariši krivuljo ter osenči iskano ploščino.</p><div class="na-nalogi"><p>\(X \sim N(178, 8)\).</p></div></li>
+              <li><p class="korak">Vsako mejo standardiziraj: \(z = \frac{x - \mu}{\sigma}\).</p><div class="na-nalogi"><p>(a) \(z_{1,2} = \frac{170 - 178}{8} = -1\), \(\frac{186-178}{8} = 1\). (b) \(z = \frac{175-178}{8} = -0{,}38\). (c) \(z = \frac{190-178}{8} = 1{,}5\). (d) \(z = \frac{180-178}{8} = 0{,}25\).</p></div></li>
+              <li><p class="korak">Iz skice ugotovi, ali \(\Phi\) prišteješ k 0,5, odšteješ od 0,5 ali sešteješ dva \(\Phi\).</p><div class="na-nalogi">
+                <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Delež moških med 170 in 186 cm" xmlns="http://www.w3.org/2000/svg">
+<polygon points="171.7,160.0 171.7,75.9 173.6,73.1 175.6,70.3 177.5,67.5 179.4,64.7 181.4,62.0 183.3,59.3 185.3,56.6 187.2,54.0 189.2,51.4 191.1,48.9 193.1,46.5 195.0,44.1 196.9,41.9 198.9,39.7 200.8,37.6 202.8,35.6 204.7,33.7 206.7,32.0 208.6,30.3 210.6,28.8 212.5,27.4 214.4,26.1 216.4,25.0 218.3,24.0 220.3,23.2 222.2,22.5 224.2,22.0 226.1,21.6 228.1,21.4 230.0,21.3 231.9,21.4 233.9,21.6 235.8,22.0 237.8,22.5 239.7,23.2 241.7,24.0 243.6,25.0 245.6,26.1 247.5,27.4 249.4,28.8 251.4,30.3 253.3,32.0 255.3,33.7 257.2,35.6 259.2,37.6 261.1,39.7 263.1,41.9 265.0,44.1 266.9,46.5 268.9,48.9 270.8,51.4 272.8,54.0 274.7,56.6 276.7,59.3 278.6,62.0 280.6,64.7 282.5,67.5 284.4,70.3 286.4,73.1 288.3,75.9 288.3,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="171.7" y1="160" x2="171.7" y2="165" class="s-os"/><text x="171.7" y="178" text-anchor="middle" class="s-os-txt">170</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">178</text>
+<line x1="288.3" y1="160" x2="288.3" y2="165" class="s-os"/><text x="288.3" y="178" text-anchor="middle" class="s-os-txt">186</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">cm</text>
+</svg><figcaption>(a) Osrednji del: \(P(-1 \le Z \le 1) = 2\Phi(1) = 2 \cdot 0{,}3413 = 0{,}6826\).</figcaption></figure>
+                <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Delež moških pod 175 cm" xmlns="http://www.w3.org/2000/svg">
+<polygon points="20.0,160.0 20.0,159.8 23.1,159.7 26.3,159.7 29.4,159.6 32.5,159.5 35.7,159.5 38.8,159.4 41.9,159.2 45.1,159.1 48.2,158.9 51.4,158.7 54.5,158.5 57.6,158.2 60.8,157.9 63.9,157.6 67.0,157.2 70.2,156.8 73.3,156.2 76.4,155.7 79.6,155.0 82.7,154.3 85.8,153.5 89.0,152.5 92.1,151.5 95.2,150.4 98.4,149.1 101.5,147.7 104.7,146.2 107.8,144.5 110.9,142.7 114.1,140.8 117.2,138.6 120.3,136.3 123.5,133.8 126.6,131.2 129.7,128.3 132.9,125.3 136.0,122.1 139.1,118.8 142.3,115.2 145.4,111.5 148.6,107.7 151.7,103.7 154.8,99.5 158.0,95.3 161.1,91.0 164.2,86.5 167.4,82.1 170.5,77.6 173.6,73.0 176.8,68.5 179.9,64.1 183.0,59.7 186.2,55.4 189.3,51.2 192.4,47.3 195.6,43.5 198.7,39.9 201.9,36.5 205.0,33.5 208.1,30.7 208.1,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="208.1" y1="160" x2="208.1" y2="165" class="s-os"/><text x="208.1" y="178" text-anchor="middle" class="s-os-txt">175</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">178</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">cm</text>
+</svg><figcaption>(b) Levi rep: \(P(Z &lt; -0{,}38) = 0{,}5 - \Phi(0{,}38) = 0{,}5 - 0{,}1480 = 0{,}352\).</figcaption></figure>
+                <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Delež moških nad 190 cm" xmlns="http://www.w3.org/2000/svg">
+<polygon points="317.5,160.0 317.5,115.0 319.5,117.3 321.6,119.6 323.6,121.7 325.7,123.9 327.7,125.9 329.8,127.9 331.8,129.7 333.8,131.6 335.9,133.3 337.9,134.9 340.0,136.5 342.0,138.0 344.0,139.5 346.1,140.9 348.1,142.2 350.2,143.4 352.2,144.5 354.2,145.6 356.3,146.7 358.3,147.7 360.4,148.6 362.4,149.5 364.5,150.3 366.5,151.0 368.5,151.7 370.6,152.4 372.6,153.0 374.7,153.6 376.7,154.1 378.8,154.6 380.8,155.1 382.8,155.5 384.9,155.9 386.9,156.3 389.0,156.6 391.0,156.9 393.0,157.2 395.1,157.5 397.1,157.7 399.2,157.9 401.2,158.1 403.2,158.3 405.3,158.5 407.3,158.6 409.4,158.8 411.4,158.9 413.5,159.0 415.5,159.1 417.5,159.2 419.6,159.3 421.6,159.4 423.7,159.4 425.7,159.5 427.8,159.6 429.8,159.6 431.8,159.7 433.9,159.7 435.9,159.7 438.0,159.8 440.0,159.8 440.0,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">178</text>
+<line x1="317.5" y1="160" x2="317.5" y2="165" class="s-os"/><text x="317.5" y="178" text-anchor="middle" class="s-os-txt">190</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">cm</text>
+</svg><figcaption>(c) Desni rep: \(P(Z &gt; 1{,}5) = 0{,}5 - 0{,}4332 = 0{,}0668\).</figcaption></figure>
+                <p>(d) \(P(Z &lt; 0{,}25) = 0{,}5 + 0{,}0987 = 0{,}5987\).</p></div></li>
+              <li><p class="korak">Odgovori v besedilu (v %; pri „koliko od \(N\)“ pomnoži z \(N\)).</p><div class="na-nalogi"><p>Med 170 in 186 cm je visokih 68,3 % moških, pod 175 cm 35,2 %, nad 190 cm 6,7 %, pod 180 cm 59,9 %.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Življenjska doba kalkulatorja je \(N(56, 15)\) mesecev. (a) Verjetnost, da bo delal dlje kot 50 mesecev? (b) Garancija je 24 mesecev. Verjetnost, da se pokvari v garanciji? <span class="primer-vir">(kolokvij)</span></p><div class="na-nalogi"><figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Življenjska doba nad 50 mesecev" xmlns="http://www.w3.org/2000/svg">
+<polygon points="206.7,160.0 206.7,32.0 210.6,28.8 214.4,26.1 218.3,24.0 222.2,22.5 226.1,21.6 230.0,21.3 233.9,21.6 237.8,22.5 241.7,24.0 245.6,26.1 249.4,28.8 253.3,32.0 257.2,35.6 261.1,39.7 265.0,44.1 268.9,48.9 272.8,54.0 276.7,59.3 280.6,64.7 284.4,70.3 288.3,75.9 292.2,81.5 296.1,87.0 300.0,92.5 303.9,97.8 307.8,103.0 311.7,107.9 315.6,112.7 319.4,117.2 323.3,121.4 327.2,125.4 331.1,129.1 335.0,132.6 338.9,135.7 342.8,138.6 346.7,141.2 350.6,143.6 354.4,145.7 358.3,147.7 362.2,149.4 366.1,150.9 370.0,152.2 373.9,153.4 377.8,154.4 381.7,155.3 385.6,156.0 389.4,156.7 393.3,157.2 397.2,157.7 401.1,158.1 405.0,158.5 408.9,158.7 412.8,159.0 416.7,159.2 420.6,159.3 424.4,159.5 428.3,159.6 432.2,159.7 436.1,159.7 440.0,159.8 440.0,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="206.7" y1="160" x2="206.7" y2="165" class="s-os"/><text x="206.7" y="178" text-anchor="middle" class="s-os-txt">50</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">56</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">meseci</text>
+</svg><figcaption>(a) \(z = \frac{50-56}{15} = -0{,}4\): \(P(X &gt; 50) = 0{,}5 + \Phi(0{,}4) = 0{,}5 + 0{,}1554 = 0{,}655\).</figcaption></figure>
+              <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Pokvari se v garanciji" xmlns="http://www.w3.org/2000/svg">
+<polygon points="20.0,160.0 20.0,159.8 21.4,159.8 22.9,159.7 24.3,159.7 25.7,159.7 27.1,159.7 28.6,159.6 30.0,159.6 31.4,159.6 32.9,159.5 34.3,159.5 35.7,159.5 37.2,159.4 38.6,159.4 40.0,159.3 41.4,159.3 42.9,159.2 44.3,159.1 45.7,159.1 47.2,159.0 48.6,158.9 50.0,158.8 51.4,158.7 52.9,158.6 54.3,158.5 55.7,158.4 57.2,158.3 58.6,158.2 60.0,158.0 61.4,157.9 62.9,157.7 64.3,157.5 65.7,157.4 67.2,157.2 68.6,157.0 70.0,156.8 71.5,156.5 72.9,156.3 74.3,156.1 75.7,155.8 77.2,155.5 78.6,155.2 80.0,154.9 81.5,154.6 82.9,154.2 84.3,153.9 85.7,153.5 87.2,153.1 88.6,152.7 90.0,152.2 91.5,151.7 92.9,151.2 94.3,150.7 95.7,150.2 97.2,149.6 98.6,149.0 100.0,148.4 101.5,147.8 102.9,147.1 104.3,146.4 105.8,145.6 105.8,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="105.8" y1="160" x2="105.8" y2="165" class="s-os"/><text x="105.8" y="178" text-anchor="middle" class="s-os-txt">24</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">56</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">meseci</text>
+</svg><figcaption>(b) \(z = \frac{24-56}{15} = -2{,}13\): \(P(X &lt; 24) = 0{,}5 - 0{,}4834 = 0{,}0166\), torej 1,7 % kalkulatorjev.</figcaption></figure></div></li>
+              <li><p class="korak">koliko reklamacij od 5000 vreč, če reklamirajo vreče, lažje od 48,5 kg? Glej <a href="#z4">nalogo 4</a>. <span class="primer-vir">(zbirka 4.4)</span></p></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-5">
+          <header class="sklop-header">
+            <span class="sklop-num">5.5</span>
+            <h2>Tabela v nasprotno smer: vrednost za dani delež</h2>
+            <p>Poznamo ploščino, iščemo \(z\) in nato \(x\).</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Včasih je znan delež, iščemo pa mejo: „pri kateri hitrosti kaznujejo 5 % najhitrejših?“. Takrat:</p>
+            <ol>
+              <li>delež pretvori v ploščino <strong>od 0 do \(z\)</strong> (to je vrednost \(\Phi\), ki jo iščemo v notranjosti tabele);</li>
+              <li>v tabeli poišči najbližjo vrednost in odčitaj \(z\); predznak določi iz skice (meja levo od \(\mu\) ima negativen \(z\));</li>
+              <li>destandardiziraj: \(x = \mu + z\sigma\).</li>
+            </ol>
+            <p>Pogosti \(z\) (iz vrstice \(\infty\) v tabeli \(t\)-porazdelitve): \(\Phi = 0{,}40 \to 1{,}282\); \(0{,}45 \to 1{,}645\); \(0{,}475 \to 1{,}960\); \(0{,}49 \to 2{,}326\); \(0{,}495 \to 2{,}576\).</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Meja \(x\) za dani delež</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> delež je dan, sprašujejo „pri kateri vrednosti“, „določite mejo“, kvartil, decil, „najboljših 5 %“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Višina moških je \(N(178, 8)\). Določi višino,</p><p class="izjave-seznam">(a) od katere je višjih 10 % moških<br>(b) od katere je višjih 70 %<br>(c) od katere je nižjih 60 %<br>(d) od katere je nižjih 10 %<br>(e) osrednji interval, ki zajema 70 % moških.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Nariši krivuljo, osenči dani delež in ugotovi, na kateri strani \(\mu\) je meja.</p><div class="na-nalogi"><p>(a) Desno: 10 % je desno od meje. (b) Levo: 70 % desno pomeni 30 % levo. (c) Desno: 60 % levo. (d) Levo. (e) Simetrično okoli \(\mu\).</p></div></li>
+              <li><p class="korak">Izračunaj ploščino med 0 in \(z\).</p><div class="na-nalogi"><p>(a) \(0{,}5 - 0{,}1 = 0{,}4\). (b) \(0{,}7 - 0{,}5 = 0{,}2\). (c) \(0{,}6 - 0{,}5 = 0{,}1\). (d) \(0{,}4\). (e) \(0{,}7 / 2 = 0{,}35\).</p></div></li>
+              <li><p class="korak">V tabeli poišči najbližjo ploščino in odčitaj \(z\) (s predznakom).</p><div class="na-nalogi"><p>(a) \(\Phi = 0{,}3997 \to z = 1{,}28\). (b) \(0{,}1985 \to z = -0{,}52\). (c) \(0{,}0987 \to z = 0{,}25\). (d) \(z = -1{,}28\). (e) \(0{,}3508 \to z = \pm 1{,}04\).</p></div></li>
+              <li><p class="korak">\(x = \mu + z\sigma\).</p><div class="na-nalogi"><p>(a) \(178 + 1{,}28 \cdot 8 = 188{,}2\) cm. (b) \(178 - 0{,}52 \cdot 8 = 173{,}8\) cm. (c) \(178 + 0{,}25 \cdot 8 = 180\) cm. (d) \(178 - 10{,}24 = 167{,}8\) cm. (e) \([178 - 8{,}32,\ 178 + 8{,}32] = [169{,}7;\ 186{,}3]\) cm.</p>
+                <figure class="slika"><svg viewBox="0 0 460 200" role="img" aria-label="Osrednjih 70 % višin" xmlns="http://www.w3.org/2000/svg">
+<polygon points="169.3,160.0 169.3,79.2 171.4,76.3 173.4,73.4 175.4,70.5 177.4,67.6 179.4,64.7 181.5,61.9 183.5,59.1 185.5,56.3 187.5,53.6 189.6,50.9 191.6,48.3 193.6,45.8 195.6,43.4 197.6,41.1 199.7,38.8 201.7,36.7 203.7,34.7 205.7,32.8 207.8,31.0 209.8,29.4 211.8,27.9 213.8,26.5 215.8,25.3 217.9,24.3 219.9,23.4 221.9,22.6 223.9,22.0 226.0,21.6 228.0,21.4 230.0,21.3 232.0,21.4 234.0,21.6 236.1,22.0 238.1,22.6 240.1,23.4 242.1,24.3 244.2,25.3 246.2,26.5 248.2,27.9 250.2,29.4 252.2,31.0 254.3,32.8 256.3,34.7 258.3,36.7 260.3,38.8 262.4,41.1 264.4,43.4 266.4,45.8 268.4,48.3 270.4,50.9 272.5,53.6 274.5,56.3 276.5,59.1 278.5,61.9 280.6,64.7 282.6,67.6 284.6,70.5 286.6,73.4 288.6,76.3 290.7,79.2 290.7,160.0" class="s-lik"/>
+<polyline points="20.0,159.8 23.5,159.7 27.0,159.7 30.5,159.6 34.0,159.5 37.5,159.4 41.0,159.3 44.5,159.1 48.0,158.9 51.5,158.7 55.0,158.5 58.5,158.2 62.0,157.8 65.5,157.4 69.0,156.9 72.5,156.4 76.0,155.7 79.5,155.0 83.0,154.2 86.5,153.3 90.0,152.2 93.5,151.0 97.0,149.7 100.5,148.2 104.0,146.5 107.5,144.7 111.0,142.7 114.5,140.5 118.0,138.0 121.5,135.4 125.0,132.6 128.5,129.5 132.0,126.2 135.5,122.7 139.0,118.9 142.5,115.0 146.0,110.8 149.5,106.5 153.0,102.0 156.5,97.3 160.0,92.5 163.5,87.6 167.0,82.6 170.5,77.6 174.0,72.5 177.5,67.5 181.0,62.5 184.5,57.7 188.0,53.0 191.5,48.4 195.0,44.1 198.5,40.1 202.0,36.4 205.5,33.0 209.0,30.0 212.5,27.4 216.0,25.2 219.5,23.5 223.0,22.3 226.5,21.5 230.0,21.3 233.5,21.5 237.0,22.3 240.5,23.5 244.0,25.2 247.5,27.4 251.0,30.0 254.5,33.0 258.0,36.4 261.5,40.1 265.0,44.1 268.5,48.4 272.0,53.0 275.5,57.7 279.0,62.5 282.5,67.5 286.0,72.5 289.5,77.6 293.0,82.6 296.5,87.6 300.0,92.5 303.5,97.3 307.0,102.0 310.5,106.5 314.0,110.8 317.5,115.0 321.0,118.9 324.5,122.7 328.0,126.2 331.5,129.5 335.0,132.6 338.5,135.4 342.0,138.0 345.5,140.5 349.0,142.7 352.5,144.7 356.0,146.5 359.5,148.2 363.0,149.7 366.5,151.0 370.0,152.2 373.5,153.3 377.0,154.2 380.5,155.0 384.0,155.7 387.5,156.4 391.0,156.9 394.5,157.4 398.0,157.8 401.5,158.2 405.0,158.5 408.5,158.7 412.0,158.9 415.5,159.1 419.0,159.3 422.5,159.4 426.0,159.5 429.5,159.6 433.0,159.7 436.5,159.7 440.0,159.8" class="s-k1" fill="none"/>
+<line x1="20" y1="160" x2="440" y2="160" class="s-os"/>
+<line x1="169.3" y1="160" x2="169.3" y2="165" class="s-os"/><text x="169.3" y="178" text-anchor="middle" class="s-os-txt">169,7</text>
+<line x1="230.0" y1="160" x2="230.0" y2="165" class="s-os"/><text x="230.0" y="178" text-anchor="middle" class="s-os-txt">178</text>
+<line x1="290.7" y1="160" x2="290.7" y2="165" class="s-os"/><text x="290.7" y="178" text-anchor="middle" class="s-os-txt">186,3</text>
+<text x="440" y="194" text-anchor="end" class="s-txt-muted">cm</text>
+</svg><figcaption>(e) Osrednjih 70 %: na vsaki strani \(\mu\) je 35 %.</figcaption></figure></div></li>
+              </ol>
+              <div class="pazi"><strong>Pazi:</strong> v tabelo ne vstopaš s 0,1 ali 0,9, ampak s ploščino od 0 do \(z\). Za „zgornjih 10 %“ iščeš 0,4.</div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">IQ je \(N(100, 15)\). Določi mejo za (a) zgornjih 5 %, (b) spodnjih 20 %.</p><div class="na-nalogi"><p>(a) desno od \(\mu\): \(\Phi = 0{,}5 - 0{,}05 = 0{,}45\) <span class="nn-op">/ ploščina od 0 do \(z\)</span></p><p>\(z = 1{,}645\), \(x = 100 + 1{,}645 \cdot 15 = 124{,}7\) <span class="nn-op">/ \(x = \mu + z\sigma\)</span></p><p>(b) levo od \(\mu\): \(\Phi = 0{,}5 - 0{,}2 = 0{,}3\) <span class="nn-op">/ ploščina od 0 do \(z\)</span></p><p>\(z = -0{,}84\), \(x = 100 - 0{,}84 \cdot 15 = 87{,}4\) <span class="nn-op">/ \(x = \mu + z\sigma\)</span></p></div></li>
+              <li><p class="korak">Točke so \(N(60, 10)\). Določi (a) mejo za najboljših 10 %, (b) osrednjih 80 %.</p><div class="na-nalogi"><p>(a) \(\Phi = 0{,}4\): \(z = 1{,}28\) <span class="nn-op">/ desno</span></p><p>\(x = 60 + 1{,}28 \cdot 10 = 72{,}8\) <span class="nn-op">/ \(x = \mu + z\sigma\)</span></p><p>(b) \(\Phi = 0{,}4\): \(z = \pm 1{,}28\) <span class="nn-op">/ simetrično</span></p><p>\([60 - 12{,}8;\ 60 + 12{,}8] = [47{,}2;\ 72{,}8]\) <span class="nn-op">/ \(\mu \mp z\sigma\)</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Neznani \(\sigma\) ali \(\mu\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> delež in meja sta dana, neznan je parameter.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kilogramski zavitki sladkorja, toleranca ±15 g, \(\mu = 1000\) g. Največ kolikšen sme biti \(\sigma\), da bo 95 % zavitkov znotraj tolerance?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz deleža določi \(z\).</p><div class="na-nalogi"><p>osrednjih 95 %: \(\Phi(z) = 0{,}475\), \(z = 1{,}96\) <span class="nn-op">/ tabela</span></p></div></li>
+              <li><p class="korak">Zapiši \(z = \frac{x - \mu}{\sigma}\) in izrazi neznanko.</p><div class="na-nalogi"><p>\(1{,}96 = \frac{1015 - 1000}{\sigma}\) <span class="nn-op">/ vstavi mejo</span></p><p>\(\sigma = \frac{15}{1{,}96} = 7{,}65\) g <span class="nn-op">/ \(\cdot \sigma\), \(: 1{,}96\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Dolžina vijaka: \(\mu = 50\) mm, toleranca ±2 mm. Največ kolikšen sme biti \(\sigma\), da je 90 % vijakov v toleranci?</p><div class="na-nalogi"><p>osrednjih 90 %: \(\Phi = 0{,}45\), \(z = 1{,}645\) <span class="nn-op">/ tabela</span></p><p>\(1{,}645 = \frac{52 - 50}{\sigma}\) <span class="nn-op">/ vstavi mejo</span></p><p>\(\sigma = \frac{2}{1{,}645} = 1{,}22\) mm <span class="nn-op">/ izrazi \(\sigma\)</span></p></div></li>
+              <li><p class="korak">Polnilni stroj ima \(\sigma = 5\) g. Na kolikšen \(\mu\) ga nastavimo, da ima le 2 % zavitkov manj kot 500 g?</p><div class="na-nalogi"><p>levi rep 2 %: \(\Phi = 0{,}48\), \(z = -2{,}05\) <span class="nn-op">/ tabela, levo</span></p><p>\(-2{,}05 = \frac{500 - \mu}{5}\) <span class="nn-op">/ vstavi mejo</span></p><p>\(\mu = 500 + 2{,}05 \cdot 5 = 510{,}3\) g <span class="nn-op">/ izrazi \(\mu\)</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Kritične vrednosti \(z_\alpha\) in \(z_{\alpha/2}\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> to so števila, ki jih potrebuješ pri intervalih zaupanja in testih (6. in 7. poglavje).</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za \(Z \sim N(0, 1)\) in \(\alpha = 0{,}05\) določi \(z_\alpha\) (\(P(Z &gt; z_\alpha) = \alpha\)) in \(z_{\alpha/2}\) (\(P(-z_{\alpha/2} &lt; Z &lt; z_{\alpha/2}) = 1 - \alpha\)).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Enostranski rep \(\alpha\): ploščina od 0 do \(z\) je \(0{,}5 - \alpha\).</p><div class="na-nalogi"><p>\(\Phi = 0{,}45\): \(z_{0{,}05} = 1{,}645\) <span class="nn-op">/ tabela</span></p></div></li>
+              <li><p class="korak">Osrednji del \(1 - \alpha\): ploščina od 0 do \(z\) je \(\frac{1 - \alpha}{2}\).</p><div class="na-nalogi"><p>\(\Phi = 0{,}475\): \(z_{0{,}025} = 1{,}96\) <span class="nn-op">/ tabela</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za \(\alpha = 0{,}01\) določi \(z_\alpha\) in \(z_{\alpha/2}\).</p><div class="na-nalogi"><p>\(\Phi = 0{,}5 - 0{,}01 = 0{,}49\): \(z_{0{,}01} = 2{,}326\) <span class="nn-op">/ enostranski</span></p><p>\(\Phi = \frac{0{,}99}{2} = 0{,}495\): \(z_{0{,}005} = 2{,}576\) <span class="nn-op">/ dvostranski</span></p></div></li>
+              <li><p class="korak">Za \(\alpha = 0{,}1\) določi \(z_\alpha\) in \(z_{\alpha/2}\).</p><div class="na-nalogi"><p>\(\Phi = 0{,}5 - 0{,}1 = 0{,}4\): \(z_{0{,}1} = 1{,}282\) <span class="nn-op">/ enostranski</span></p><p>\(\Phi = \frac{0{,}9}{2} = 0{,}45\): \(z_{0{,}05} = 1{,}645\) <span class="nn-op">/ dvostranski</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-6">
+          <header class="sklop-header">
+            <span class="sklop-num">5.6</span>
+            <h2>Centralni limitni izrek in aproksimacija binomske</h2>
+            <p>Vsota mnogih enakih spremenljivk je približno normalna.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Centralni limitni izrek:</strong> naj bodo \(X_1, \dots, X_n\) enako porazdeljene (ne nujno normalno) z upanjem \(\mu\) in varianco \(\sigma^2\). Za velik \(n\) je vsota \(S_n = X_1 + \dots + X_n\) približno normalna, \(M(S_n) = n\mu\), \(V(S_n) = n\sigma^2\). Zato je normalna porazdelitev tako pogosta in zato v 6. poglavju vzorčno povprečje obravnavamo kot normalno.</p>
+            <p><strong>Binomska spremenljivka</strong> je vsota \(n\) indikatorjev, zato jo za velik \(n\) (<strong>\(npq &gt; 9\)</strong>) aproksimiramo z normalno:</p>
+            <div class="formula-card">\(X \sim B(n, p) \approx N\left(np,\ \sqrt{npq}\right), \qquad z = \dfrac{x - np}{\sqrt{npq}}\)</div>
+            <p>To uporabimo, ko je seštevanje binomskih verjetnosti predolgo (npr. „vsaj 380 od 500“). Pri tem predmetu računamo brez popravka za zveznost.</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Binomska z normalno aproksimacijo</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> binomska situacija z velikim \(n\) (sto in več), sprašujejo „vsaj / največ / med“; „ocena verjetnosti“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izdelek je dober z verjetnostjo \(\frac45\). Kolikšna je verjetnost, da bo med 500 izdelki vsaj 380 dobrih?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi \(n\), \(p\) in preveri \(npq \gt 9\).</p><div class="na-nalogi"><p>\(npq = 500 \cdot 0{,}8 \cdot 0{,}2 = 80 \gt 9\) ✓ <span class="nn-op">/ pogoj</span></p></div></li>
+              <li><p class="korak">Izračunaj \(\mu = np\) in \(\sigma = \sqrt{npq}\).</p><div class="na-nalogi"><p>\(\mu = 400\), \(\sigma = \sqrt{80} = 8{,}94\)</p></div></li>
+              <li><p class="korak">Standardiziraj in računaj kot pri nalogi 3.</p><div class="na-nalogi"><p>\(z = \frac{380 - 400}{8{,}94} = -2{,}24\) <span class="nn-op">/ \(\frac{x - \mu}{\sigma}\)</span></p><p>\(P(X \ge 380) = 0{,}5 + 0{,}4875 = 0{,}9875\) <span class="nn-op">/ desno od \(z \lt 0\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kovanec vržemo 100-krat. Verjetnost, da pade vsaj 60 grbov?</p><div class="na-nalogi"><p>\(npq = 100 \cdot 0{,}5 \cdot 0{,}5 = 25 \gt 9\) ✓ <span class="nn-op">/ pogoj</span></p><p>\(\mu = 50\), \(\sigma = 5\)</p><p>\(z = \frac{60 - 50}{5} = 2\) <span class="nn-op">/ \(\frac{x - \mu}{\sigma}\)</span></p><p>\(P(X \ge 60) = 0{,}5 - 0{,}4772 = 0{,}0228\) <span class="nn-op">/ desni rep</span></p></div></li>
+              <li><p class="korak">10 % izdelkov je slabih. Verjetnost, da je med 400 izdelki kvečjemu 30 slabih?</p><div class="na-nalogi"><p>\(npq = 400 \cdot 0{,}1 \cdot 0{,}9 = 36 \gt 9\) ✓ <span class="nn-op">/ pogoj</span></p><p>\(\mu = 40\), \(\sigma = 6\)</p><p>\(z = \frac{30 - 40}{6} = -1{,}67\) <span class="nn-op">/ \(\frac{x - \mu}{\sigma}\)</span></p><p>\(P(X \le 30) = 0{,}5 - 0{,}4525 = 0{,}0475\) <span class="nn-op">/ levi rep</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Iz normalne aproksimacije določi \(n\) in \(p\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dana je \(N(\mu, \sigma)\), ki aproksimira binomsko; iščemo \(n\) in \(p\).</p><ul class="kljucne"><li>„aproksimiramo z“</li><li>„določite \(n\) in \(p\)“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(B(n, p)\) aproksimiramo z \(N(60, 6)\). (a) \(n\) in \(p\)? (b) Ocena \(P(40 \lt X \lt 70)\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz \(np = \mu\) in \(npq = \sigma^2\) izračunaj \(q\), \(p\), \(n\).</p><div class="na-nalogi"><p>\(np = 60\), \(npq = 36\) <span class="nn-op">/ \(\mu\), \(\sigma^2\)</span></p><p>\(q = \frac{36}{60} = 0{,}6\), \(p = 0{,}4\) <span class="nn-op">/ deli enačbi</span></p><p>(a) \(n = \frac{60}{0{,}4} = 150\) <span class="nn-op">/ \(n = \frac{\mu}{p}\)</span></p></div></li>
+              <li><p class="korak">Računaj kot pri normalni porazdelitvi.</p><div class="na-nalogi"><p>\(z_1 = \frac{40 - 60}{6} = -3{,}33\), \(z_2 = \frac{70 - 60}{6} = 1{,}67\) <span class="nn-op">/ standardiziraj</span></p><p>(b) \(P = 0{,}4996 + 0{,}4525 = 0{,}952\) <span class="nn-op">/ meji na različnih straneh</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(B(n, p)\) aproksimiramo z \(N(80, 8)\). Določi \(n\), \(p\) in oceni \(P(X \gt 90)\).</p><div class="na-nalogi"><p>\(np = 80\), \(npq = 64\) <span class="nn-op">/ \(\mu\), \(\sigma^2\)</span></p><p>\(q = 0{,}8\), \(p = 0{,}2\), \(n = 400\) <span class="nn-op">/ deli enačbi</span></p><p>\(z = \frac{90 - 80}{8} = 1{,}25\) <span class="nn-op">/ standardiziraj</span></p><p>\(P(X \gt 90) = 0{,}5 - 0{,}3944 = 0{,}106\) <span class="nn-op">/ desni rep</span></p></div></li>
+              <li><p class="korak">\(B(n, p)\) aproksimiramo z \(N(45, 6)\). Določi \(n\), \(p\) in oceni \(P(X \lt 36)\).</p><div class="na-nalogi"><p>\(np = 45\), \(npq = 36\) <span class="nn-op">/ \(\mu\), \(\sigma^2\)</span></p><p>\(q = 0{,}8\), \(p = 0{,}2\), \(n = 225\) <span class="nn-op">/ deli enačbi</span></p><p>\(z = \frac{36 - 45}{6} = -1{,}5\) <span class="nn-op">/ standardiziraj</span></p><p>\(P(X \lt 36) = 0{,}5 - 0{,}4332 = 0{,}0668\) <span class="nn-op">/ levi rep</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Dobiček ali izguba pri seriji</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> stroški za vse izdelke, prihodek samo od uporabnih, velik \(n\).</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Proizvodna cena zadrge je 1,34 €, prodajna 1,54 €, uporabna je z verjetnostjo 0,88. Izdelajo 2000 zadrg. Verjetnost, da ne bo izgube?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">\(X\) = število uporabnih, \(X \approx N(np, \sqrt{npq})\).</p><div class="na-nalogi"><p>\(\mu = 2000 \cdot 0{,}88 = 1760\) <span class="nn-op">/ \(np\)</span></p><p>\(\sigma = \sqrt{2000 \cdot 0{,}88 \cdot 0{,}12} = 14{,}53\) <span class="nn-op">/ \(\sqrt{npq}\)</span></p></div></li>
+              <li><p class="korak">Pogoj „brez izgube“: prihodek \(\ge\) stroški.</p><div class="na-nalogi"><p>\(1{,}54X \ge 2000 \cdot 1{,}34 = 2680\) <span class="nn-op">/ prihodek ≥ stroški</span></p><p>\(X \ge 1740{,}3\) <span class="nn-op">/ \(: 1{,}54\)</span></p></div></li>
+              <li><p class="korak">Izračunaj verjetnost.</p><div class="na-nalogi"><p>\(z = \frac{1740{,}3 - 1760}{14{,}53} = -1{,}36\) <span class="nn-op">/ standardiziraj</span></p><p>\(P = 0{,}5 + 0{,}4131 = 0{,}913\) <span class="nn-op">/ desno od \(z \lt 0\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izdelek stane 2 €, prodamo ga za 2,2 €, uporaben je z verjetnostjo 0,9. Izdelajo 1000 kosov. Verjetnost, da ne bo izgube?</p><div class="na-nalogi"><p>\(\mu = 900\), \(\sigma = \sqrt{90} = 9{,}49\) <span class="nn-op">/ \(np\), \(\sqrt{npq}\)</span></p><p>\(2{,}2X \ge 2000\): \(X \ge 909{,}1\) <span class="nn-op">/ prihodek ≥ stroški</span></p><p>\(z = \frac{909{,}1 - 900}{9{,}49} = 0{,}96\) <span class="nn-op">/ standardiziraj</span></p><p>\(P = 0{,}5 - 0{,}3315 = 0{,}169\) <span class="nn-op">/ desni rep</span></p></div></li>
+              <li><p class="korak">Izdelek stane 5 €, prodamo ga za 6 €, uporaben je z verjetnostjo 0,85. Izdelajo 600 kosov. Verjetnost, da ne bo izgube?</p><div class="na-nalogi"><p>\(\mu = 510\), \(\sigma = \sqrt{76{,}5} = 8{,}75\) <span class="nn-op">/ \(np\), \(\sqrt{npq}\)</span></p><p>\(6X \ge 3000\): \(X \ge 500\) <span class="nn-op">/ prihodek ≥ stroški</span></p><p>\(z = \frac{500 - 510}{8{,}75} = -1{,}14\) <span class="nn-op">/ standardiziraj</span></p><p>\(P = 0{,}5 + 0{,}3729 = 0{,}873\) <span class="nn-op">/ desno od \(z \lt 0\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 4. poglavja zbirke (Zvezne slučajne spremenljivke).</p>
+          </div>
+          <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
+            <p>\(Z \sim N(0, 1)\). Za \(\alpha = 0{,}1;\ 0{,}05;\ 0{,}01;\ 0{,}005;\ 0{,}001\) določite (a) \(z_\alpha\), za katere je \(P(Z &gt; z_\alpha) = \alpha\), (b) \(z_{\alpha/2}\), za katere je \(P(-z_{\alpha/2} &lt; Z &lt; z_{\alpha/2}) = 1 - \alpha\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Iščemo \(\Phi(z) = 0{,}5 - \alpha\). (b) Iščemo \(\Phi(z) = \frac{1 - \alpha}{2}\). Če ploščine ni v tabeli, vzamemo najbližjo (natančnejše vrednosti so v vrstici \(\infty\) tabele \(t\)).</p>
+            <div class="tabela-wrap"><table class="tabela"><thead><tr><th>\(\alpha\)</th><th>(a) \(\Phi = 0{,}5 - \alpha\)</th><th>\(z_\alpha\)</th><th>(b) \(\Phi = \frac{1-\alpha}{2}\)</th><th>\(z_{\alpha/2}\)</th></tr></thead><tbody>
+            <tr><td>0,1</td><td>0,4</td><td>1,28</td><td>0,45</td><td>1,645</td></tr>
+            <tr><td>0,05</td><td>0,45</td><td>1,645</td><td>0,475</td><td>1,96</td></tr>
+            <tr><td>0,01</td><td>0,49</td><td>2,33</td><td>0,495</td><td>2,575</td></tr>
+            <tr><td>0,005</td><td>0,495</td><td>2,575</td><td>0,4975</td><td>2,81</td></tr>
+            <tr><td>0,001</td><td>0,499</td><td>3,09</td><td>0,4995</td><td>3,29</td></tr>
+            </tbody></table></div></details></article>
+          <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
+            <p>Število eritrocitov je \(N(4{,}8;\ 0{,}15)\) T/l. Delež pacientov, ki imajo (a) manj kot 5 T/l, (b) med 4,4 in 5,1 T/l?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(z = \frac{5 - 4{,}8}{0{,}15} = 1{,}33\); \(P(X &lt; 5) = 0{,}5 + 0{,}4082 = 0{,}908\): 90,8 % pacientov.</p><p>(b) \(z_1 = \frac{4{,}4 - 4{,}8}{0{,}15} = -2{,}67\), \(z_2 = \frac{5{,}1 - 4{,}8}{0{,}15} = 2\). Različna predznaka: \(\Phi(2{,}67) + \Phi(2) = 0{,}4962 + 0{,}4772 = 0{,}973\): 97,3 %.</p></details></article>
+          <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
+            <p>Hitrost avtomobilov je \(N(60, 5)\) milj/h. (a) Kaznujejo 5 % najhitrejših: pri kateri hitrosti? (b) Prvi kvartil. (c) Delež voznikov s hitrostjo med 65 in 70.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Desno od meje je 5 %: \(\Phi(z) = 0{,}45 \Rightarrow z = 1{,}645\); \(x = 60 + 1{,}645 \cdot 5 = 68{,}2\) milj/h.</p><p>(b) Levo od \(Q_1\) je 25 %: \(\Phi(z) = 0{,}25 \Rightarrow z = -0{,}67\) (najbližje 0,2486); \(Q_1 = 60 - 0{,}67 \cdot 5 = 56{,}65\) milj/h.</p><p>(c) \(z_1 = 1\), \(z_2 = 2\), isti predznak: \(\Phi(2) - \Phi(1) = 0{,}4772 - 0{,}3413 = 0{,}136\): 13,6 % voznikov.</p></details></article>
+          <article class="st-naloga" id="z4"><h3>Naloga 4</h3>
+            <p>Teža vreč cementa je \(N(50;\ 1{,}9)\) kg. Reklamacijo sprejmejo, če je vreča za več kot 3 % lažja od 50 kg. Koliko reklamacij pričakujejo pri 5000 vrečah?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Meja: \(50 \cdot 0{,}97 = 48{,}5\) kg. \(z = \frac{48{,}5 - 50}{1{,}9} = -0{,}79\); \(P(X &lt; 48{,}5) = 0{,}5 - 0{,}2852 = 0{,}2148\). Pričakovano število: \(5000 \cdot 0{,}2148 = 1074\) reklamacij.</p></details></article>
+          <article class="st-naloga" id="z5"><h3>Naloga 5</h3>
+            <p>Toleranca kilogramskih zavitkov je ±15 g, \(\mu = 1\) kg. Največ kolikšen je \(\sigma\), da bo 95 % zavitkov znotraj tolerance?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Osrednjih 95 % \(\Rightarrow \Phi(z) = 0{,}475\), \(z = 1{,}96\). \(\frac{15}{\sigma} = 1{,}96 \Rightarrow \sigma = 7{,}65\) g. Če je \(\sigma\) večji, je izven tolerance več kot 5 % zavitkov.</p></details></article>
+          <article class="st-naloga" id="z6"><h3>Naloga 6</h3>
+            <p>Test s 40 vprašanji, pri vsakem 2 odgovora (en pravilen), študent ugiba. Verjetnost, da je pravilno odgovoril na vsaj 24 vprašanj?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(X \sim B(40;\ 0{,}5)\), \(npq = 10 &gt; 9\) ⇒ \(X \approx N(20;\ 3{,}16)\). \(z = \frac{24 - 20}{3{,}16} = 1{,}26\); \(P(X \ge 24) = 0{,}5 - 0{,}3962 = 0{,}104\). (Natančna binomska vrednost je 0,134; razlika nastane, ker računamo brez popravka za zveznost.)</p></details></article>
+          <article class="st-naloga" id="z7"><h3>Naloga 7</h3>
+            <p>Zadrga: proizvodna cena 1,34 €, prodajna 1,54 €, uporabna z verjetnostjo 0,88. Serija 2000. Verjetnost, da ne bo izgube?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Rešeno v <a href="#tip-9">nalogi 9</a>: \(X \approx N(1760;\ 14{,}53)\), brez izgube pri \(X \ge 1740{,}3\), \(z = -1{,}36\), \(P = 0{,}913\).</p></details></article>
+          <article class="st-naloga" id="z8"><h3>Naloga 8</h3>
+            <p>Gumb stane 0,04 €, uporaben je z verjetnostjo 0,85, serija 3000 gumbov. Najmanj kolikšna mora biti prodajna cena, da z verjetnostjo 90 % ne bo izgube?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Stroški: \(3000 \cdot 0{,}04 = 120\) €. \(X\) (uporabni) \(\approx N(2550;\ 19{,}56)\) (\(\sqrt{3000 \cdot 0{,}85 \cdot 0{,}15} = 19{,}56\)).</p><p>Iščemo \(x_0\), da je \(P(X \ge x_0) = 0{,}9\): levo od \(x_0\) je 10 %, \(\Phi(z) = 0{,}4 \Rightarrow z = -1{,}28\); \(x_0 = 2550 - 1{,}28 \cdot 19{,}56 = 2525\).</p><p>Z verjetnostjo 90 % je uporabnih vsaj 2525 gumbov, zato mora veljati \(2525 c \ge 120\): \(c \ge 0{,}0475\) €. Prodajna cena mora biti vsaj 4,75 centa.</p></details></article>
+          <article class="st-naloga" id="z9"><h3>Naloga 9</h3>
+            <p>Teža zavitkov je \(N(1000, 8)\) g. Kupec stehta 10 zavitkov in zavrne pošiljko, če je katerikoli lažji od 990 g. Verjetnost zavrnitve?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Za en zavitek: \(z = \frac{990 - 1000}{8} = -1{,}25\); \(P(X &lt; 990) = 0{,}5 - 0{,}3944 = 0{,}1056\).</p><p>Število lažjih med 10 je \(B(10;\ 0{,}1056)\). Zavrne, če je vsaj eden lažji: \(1 - (1 - 0{,}1056)^{10} = 1 - 0{,}8944^{10} = 1 - 0{,}328 = 0{,}672\).</p></details></article>
+        </section>
+
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>Pozabiš, da tabela da ploščino od 0 do \(z\), in \(\Phi(z)\) zapišeš kot končni rezultat.</li>
+            <li>Pri obratni uporabi tabele vstopiš z 0,9 namesto z 0,4.</li>
+            <li>Pozabiš predznak \(z\) za mejo pod povprečjem.</li>
+            <li>Pri eksponentni vzameš \(\lambda\) kar enak povprečju.</li>
+            <li>Pri aproksimaciji binomske za \(\sigma\) vzameš \(npq\) namesto \(\sqrt{npq}\).</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+            <a class="link-item" href="/views/statistika/kolokviji/kolokviji.html">
+              <span class="link-item-text"><strong>Primeri kolokvijev in izpitov</strong><small>To poglavje je zadnje za 1. kolokvij</small></span><span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/statistika/snov/diskretne_spremenljivke/diskretne_spremenljivke_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Diskretne slučajne spremenljivke</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/statistika/snov/ocenjevanje_parametrov/ocenjevanje_parametrov_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Statistično ocenjevanje parametrov</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -99,11 +99,12 @@
 
   async function zacni() {
     if (!$("tvojaPriprava")) return;
-    const u = await json("/api/jaz");
+    const u = await (window.piflarJaz ? window.piflarJaz() : json("/api/jaz?gost=1"));
     if (!u) return stevilke(); // gost: trije koraki in številke
     document.querySelector('[data-domov="gost"]').hidden = true;
     document.querySelector('[data-domov="prijavljen"]').hidden = false;
-    $("domovNaslov").textContent = u.ime ? `Tvoja priprava, ${u.ime}` : "Tvoja priprava";
+    const ime = u.uporabniskoIme || u.ime;
+    $("domovNaslov").textContent = ime ? `Tvoja priprava, ${ime}` : "Tvoja priprava";
     $("domovPodnaslov").textContent = "Kje si ostal(a) in kaj te čaka ta teden.";
     nadaljuj();
     const [p, n] = await Promise.all([json("/api/priprava"), json("/api/napredek?stanje=neuspesno")]);

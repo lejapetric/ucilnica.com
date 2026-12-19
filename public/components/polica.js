@@ -27,7 +27,8 @@
     filozofija: "#3A4A6B",
     ekonomija: "#16704A",
     glasba: "#7A1F3D",
-    umetnostna_zgodovina: "#9A4317"
+    umetnostna_zgodovina: "#9A4317",
+    statistika: "#D2343F"
   };
   var OBVEZNI = ["slovenscina", "matematika", "anglescina", "poklicna_slovenscina"];
   // predmeti poklicne mature (poklicna_<predmet>) imajo barvo in znak osnovnega predmeta
@@ -705,7 +706,10 @@
   // plonk listkov predmeta (views/<predmet>/plonk/plonk.html, ustvari tools/plonk/kazalo.mjs).
   function plonkNaTabli(predmet, glava) {
     var href = "/views/" + predmet + "/plonk/plonk.html";
-    fetch(href).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+    var obstaja = window.piflarPlonk ? window.piflarPlonk().then(function (s) { return s.has(href); }) : Promise.resolve(true);
+    obstaja.then(function (da) {
+      return da ? fetch(href).then(function (r) { return r.ok ? r.text() : ""; }) : "";
+    }).then(function (html) {
       if (!html) return;
       var st = (html.match(/class="plonk-kartica"/g) || []).length;
       if (!st) return;

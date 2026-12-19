@@ -27,8 +27,8 @@
           <p>Funkcija \(f(x) = a^x\), pri kateri je spremenljivka v eksponentu. Opisuje rast in razpad, ki se v enakih časovnih korakih spreminjata za enak <strong>faktor</strong>. Pod razlago vsakega podpoglavja so vsi tipi nalog. Pravila za potence so v poglavju <a href="/views/matematika/snov/potence_koreni/potence_koreni_razlaga.html">4.5 Potence in koreni</a>.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>5</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>7</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~35 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>11</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>35 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -73,7 +73,6 @@
             <li><a href="#sklop-3"><span class="kazalo-st">3</span> Grafično reševanje eksponentne neenačbe <span class="badge-vr">VR</span></a></li>
             <li><a href="#sklop-4"><span class="kazalo-st">4</span> Eksponentna rast</a></li>
             <li><a href="#sklop-5"><span class="kazalo-st">5</span> Modeliranje realističnih pojavov z eksponentno funkcijo</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -150,34 +149,54 @@
 </figure>
             <p>Za \(f(x) = b \cdot a^{x - c} + d\): vodoravna asimptota je \(y = d\), \(Z_f = (d, \infty)\) pri \(b &gt; 0\) in \((-\infty, d)\) pri \(b &lt; 0\). Ničlo ima graf le, če leži os \(x\) na pravi strani asimptote.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Graf in lastnosti premaknjene eksponentne funkcije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = 2^{x - 1} - 2\). Zapišite asimptoto, zalogo vrednosti, ničlo in začetno vrednost.</p></div>
+              <h4>Naloga 1: Graf in lastnosti premaknjene eksponentne funkcije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> predpis z \(x\) v eksponentu in s premiki (\(a^{x - c} + d\), \(-a^x\), \(b \cdot a^x\)).</p><ul class="kljucne"><li>„narišite graf eksponentne funkcije“</li><li>„asimptota“</li><li>„zaloga vrednosti“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite graf funkcije \(f(x) = 2^{x - 1} - 2\). Zapišite asimptoto, zalogo vrednosti, ničlo in začetno vrednost.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prepoznaj osnovno funkcijo in premike.</p><div class="na-nalogi"><p>Osnovna \(2^x\); \(x - 1\): desno za 1; \(-2\): dol za 2.</p></div></li>
               <li><p class="korak">Nariši asimptoto \(y = d\) in premakni točki \((0, 1)\) ter \((1, a)\).</p><div class="na-nalogi"><p>Asimptota \(y = -2\). \((0, 1) \to (1, -1)\), \((1, 2) \to (2, 0)\).</p></div></li>
               <li><p class="korak">Zapiši \(Z_f\) in monotonost.</p><div class="na-nalogi"><p>\(Z_f = (-2, \infty)\), narašča.</p></div></li>
               <li><p class="korak">Izračunaj ničlo in začetno vrednost.</p><div class="na-nalogi"><p>\(2^{x - 1} = 2\), \(x = 2\). \(f(0) = \frac{1}{2} - 2 = -\frac{3}{2}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = \left(\frac{1}{3}\right)^x + 1\).</p><p>Asimptota \(y = 1\), \(Z_f = (1, \infty)\), pada, ni ničle, \(f(0) = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = -2^x\).</p><p>Zrcaljenje čez os \(x\): \(Z_f = (-\infty, 0)\), pada, \(f(0) = -1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = 3^{x + 2}\).</p><p>Levo za 2: gre skozi \((-2, 1)\), \(f(0) = 9\), asimptota \(y = 0\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Narišite graf funkcije \(f(x) = \left(\frac{1}{3}\right)^x + 1\). Zapišite asimptoto, zalogo vrednosti, ničlo in začetno vrednost.</p><div class="na-nalogi"><p>osnovna \(\left(\frac{1}{3}\right)^x\); \(+1\): gor za 1</p><p>asimptota \(y = 1\)</p><p>\((0, 1) \to (0, 2)\), \(\left(1, \frac{1}{3}\right) \to \left(1, \frac{4}{3}\right)\)</p><p>\(Z_f = (1, \infty)\), pada</p><p>ničla: \(\left(\frac{1}{3}\right)^x = -1\) nima rešitve</p><p>\(f(0) = 2\)</p></div></li>
+              <li><p class="korak">Narišite graf funkcije \(f(x) = -2^x\). Zapišite asimptoto, zalogo vrednosti, ničlo in začetno vrednost.</p><div class="na-nalogi"><p>osnovna \(2^x\); minus: zrcaljenje čez os \(x\)</p><p>asimptota \(y = 0\)</p><p>\((0, 1) \to (0, -1)\), \((1, 2) \to (1, -2)\)</p><p>\(Z_f = (-\infty, 0)\), pada</p><p>ničle ni</p><p>\(f(0) = -1\)</p></div></li>
+              <li><p class="korak">Narišite graf funkcije \(f(x) = 3^{x + 2}\). Zapišite asimptoto, zalogo vrednosti, ničlo in začetno vrednost.</p><div class="na-nalogi"><p>osnovna \(3^x\); \(x + 2\): levo za 2</p><p>asimptota \(y = 0\)</p><p>\((0, 1) \to (-2, 1)\), \((1, 3) \to (-1, 3)\)</p><p>\(Z_f = (0, \infty)\), narašča</p><p>ničle ni</p><p>\(f(0) = 3^2 = 9\)</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Predpis eksponentne funkcije iz podatkov</h4>
+              <h4>Naloga 2: Predpis \(b \cdot a^x + d\) iz asimptote in točke</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> znana je vodoravna asimptota in ena točka grafa.</p><ul class="kljucne"><li>„vodoravna asimptota“</li><li>„seka os y“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf funkcije \(f(x) = b \cdot 2^x + d\) ima vodoravno asimptoto \(y = -3\) in seka os \(y\) v točki \((0, 1)\). Določite \(b\) in \(d\).</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> znana je oblika predpisa, dane so asimptota in točke grafa.</p><ul class="kljucne"><li>„določite parametre“</li><li>„graf gre skozi točki“</li><li>„asimptota je“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Iz asimptote odčitaj \(d\).</p><div class="na-nalogi"><p>\(d = -3\).</p></div></li>
               <li><p class="korak">Vstavi točko v predpis in reši.</p><div class="na-nalogi"><p>\(1 = b \cdot 2^0 - 3\), \(b = 4\).</p></div></li>
               <li><p class="korak">Zapiši predpis in preveri.</p><div class="na-nalogi"><p>\(f(x) = 4 \cdot 2^x - 3\); \(f(0) = 1\). Drži.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(f(x) = a^x\) gre skozi \((2, 9)\).</p><p>\(a^2 = 9\), \(a = 3\) (osnova je pozitivna).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(f(x) = b \cdot a^x\) gre skozi \((0, 5)\) in \((1, 15)\).</p><p>\(b = 5\), \(5a = 15\), \(a = 3\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(f(x) = 2^{x - c}\) gre skozi \((3, 4)\).</p><p>\(3 - c = 2\), \(c = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Graf funkcije \(f(x) = b \cdot 3^x + d\) ima vodoravno asimptoto \(y = 2\) in gre skozi točko \((1, 8)\). Določite \(b\) in \(d\).</p><div class="na-nalogi"><p>\(d = 2\)</p><p>\(8 = b \cdot 3^1 + 2\) <span class="nn-op">/ \(- 2\)</span></p><p>\(3b = 6\), \(b = 2\)</p><p>\(f(x) = 2 \cdot 3^x + 2\); \(f(1) = 8\)</p></div></li>
+              <li><p class="korak">Graf funkcije \(f(x) = b \cdot 2^x + d\) ima vodoravno asimptoto \(y = 1\) in seka os \(y\) v točki \((0, -2)\). Določite \(b\) in \(d\).</p><div class="na-nalogi"><p>\(d = 1\)</p><p>\(-2 = b \cdot 2^0 + 1\) <span class="nn-op">/ \(- 1\)</span></p><p>\(b = -3\)</p><p>\(f(x) = -3 \cdot 2^x + 1\); \(f(0) = -2\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Določi osnovo \(a\) iz točk grafa</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> graf \(b \cdot a^x\) gre skozi dani točki, neznana je osnova.</p><ul class="kljucne"><li>„gre skozi točki“</li><li>\(f(x) = b \cdot a^x\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Graf funkcije \(f(x) = b \cdot a^x\) gre skozi točki \((0, 5)\) in \((1, 15)\). Določite \(a\) in \(b\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vstavi točko na osi \(y\): ker je \(a^0 = 1\), dobiš \(b\).</p><div class="na-nalogi"><p>\(b \cdot a^0 = 5\), \(b = 5\)</p></div></li>
+              <li><p class="korak">Vstavi drugo točko in izračunaj \(a\) (osnova je pozitivna).</p><div class="na-nalogi"><p>\(5a = 15\), \(a = 3\)</p></div></li>
+              <li><p class="korak">Zapiši predpis.</p><div class="na-nalogi"><p>\(f(x) = 5 \cdot 3^x\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Graf funkcije \(f(x) = a^x\) gre skozi točko \((2, 9)\). Določite \(a\).</p><div class="na-nalogi"><p>\(a^2 = 9\)</p><p>\(a = 3\) (osnova je pozitivna)</p><p>\(f(x) = 3^x\)</p></div></li>
+              <li><p class="korak">Graf funkcije \(f(x) = b \cdot a^x\) gre skozi točki \((0, 2)\) in \((2, 18)\). Določite \(a\) in \(b\).</p><div class="na-nalogi"><p>\(b = 2\)</p><p>\(2a^2 = 18\), \(a^2 = 9\), \(a = 3\)</p><p>\(f(x) = 2 \cdot 3^x\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -196,37 +215,58 @@
             <ul>
               <li><strong>Na isto osnovo</strong>: obe strani zapišemo kot potenci iste osnove, nato izenačimo eksponenta: \(4^{x} = 8\) je \(2^{2x} = 2^3\), torej \(2x = 3\).</li>
               <li><strong>Izpostavljanje</strong>: \(5^{x + 1} - 5^x = 5^x(5 - 1)\).</li>
-              <li><strong>Nova neznanka</strong>: \(4^x = (2^x)^2\), zato \(4^x - 6 \cdot 2^x + 8 = 0\) z \(t = 2^x\) postane kvadratna. Ker je \(t = 2^x &gt; 0\), negativne rešitve za \(t\) zavržemo.</li>
+              <li><strong>Nova neznanka</strong>: \(4^x = (2^x)^2\), zato \(4^x - 6 \cdot 2^x + 8 = 0\) s \(t = 2^x\) postane kvadratna. Ker je \(t = 2^x &gt; 0\), negativne rešitve za \(t\) zavržemo.</li>
               <li><strong>Različni osnovi</strong> (npr. \(2^x = 5\)): logaritmiramo, \(x = \log_2 5 = \frac{\log 5}{\log 2}\).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Eksponentna enačba na isto osnovo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(4^{x + 1} = 8^{x - 1}\).</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Eksponentna enačba na isto osnovo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neznanka je v eksponentu, osnove so potence istega števila (2, 4, 8, 16 ali 3, 9, 27) ali se da izpostaviti.</p><ul class="kljucne"><li>„rešite enačbo“ z \(x\) v eksponentu</li><li>\(\frac{1}{9}\), \(\sqrt{3}\) kot potenca osnove</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(4^{x + 1} = 8^{x - 1}\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Obe strani zapiši kot potenco iste osnove.</p><div class="na-nalogi"><p>\(4 = 2^2\), \(8 = 2^3\): \(2^{2(x + 1)} = 2^{3(x - 1)}\).</p></div></li>
               <li><p class="korak">Izenači eksponenta.</p><div class="na-nalogi"><p>\(2x + 2 = 3x - 3\).</p></div></li>
               <li><p class="korak">Reši dobljeno enačbo in preveri.</p><div class="na-nalogi"><p>\(x = 5\). Preizkus: \(4^6 = 4096 = 8^4\). Drži.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(3^{x^2 - x} = 9\).</p><p>\(x^2 - x = 2\): \(x = 2\), \(x = -1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(5^{x + 1} - 5^x = 100\).</p><p>\(5^x \cdot 4 = 100\), \(5^x = 25\), \(x = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\left(\frac{1}{2}\right)^x = 16\).</p><p>\(2^{-x} = 2^4\), \(x = -4\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite enačbo \(3^{x^2 - x} = 9\).</p><div class="na-nalogi"><p>\(9 = 3^2\): \(3^{x^2 - x} = 3^2\)</p><p>\(x^2 - x = 2\)</p><p>\(x^2 - x - 2 = 0\), \((x - 2)(x + 1) = 0\)</p><p>\(x_1 = 2\), \(x_2 = -1\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(\left(\frac{1}{2}\right)^x = 16\).</p><div class="na-nalogi"><p>\(\frac{1}{2} = 2^{-1}\), \(16 = 2^4\): \(2^{-x} = 2^4\)</p><p>\(-x = 4\)</p><p>\(x = -4\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(9^x = 27^{x - 1}\).</p><div class="na-nalogi"><p>\(9 = 3^2\), \(27 = 3^3\): \(3^{2x} = 3^{3(x - 1)}\)</p><p>\(2x = 3x - 3\)</p><p>\(x = 3\)</p><p>preizkus: \(9^3 = 729 = 27^2\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Eksponentna enačba z novo neznanko</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(4^x - 6 \cdot 2^x + 8 = 0\).</p></div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Eksponentna enačba z izpostavljanjem</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> na isti strani sta potenci iste osnove z različnima eksponentoma (\(5^{x + 1}\) in \(5^x\)).</p><ul class="kljucne"><li>\(5^{x + 1} - 5^x = 100\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(5^{x + 1} - 5^x = 100\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Potenco z večjim eksponentom razpiši.</p><div class="na-nalogi"><p>\(5^{x + 1} = 5 \cdot 5^x\)</p></div></li>
+              <li><p class="korak">Izpostavi skupno potenco in izračunaj oklepaj.</p><div class="na-nalogi"><p>\(5^x(5 - 1) = 100\)</p><p>\(4 \cdot 5^x = 100\) <span class="nn-op">/ \(: 4\)</span></p><p>\(5^x = 25\)</p></div></li>
+              <li><p class="korak">Zapiši na isto osnovo in reši.</p><div class="na-nalogi"><p>\(5^x = 5^2\), \(x = 2\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite enačbo \(2^{x + 2} + 2^x = 40\).</p><div class="na-nalogi"><p>\(2^{x + 2} = 4 \cdot 2^x\)</p><p>\(2^x(4 + 1) = 40\)</p><p>\(2^x = 8 = 2^3\)</p><p>\(x = 3\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(3^{x + 1} - 3^{x - 1} = 24\).</p><div class="na-nalogi"><p>izpostavimo \(3^{x - 1}\): \(3^{x + 1} = 9 \cdot 3^{x - 1}\)</p><p>\(3^{x - 1}(9 - 1) = 24\)</p><p>\(3^{x - 1} = 3\)</p><p>\(x - 1 = 1\), \(x = 2\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Eksponentna enačba z novo neznanko</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v enačbi nastopata \(a^x\) in \(a^{2x}\) (npr. \(4^x\) in \(2^x\), \(9^x\) in \(3^x\)).</p><ul class="kljucne"><li>\(4^x\) in \(2^x\) v isti enačbi</li><li>\(9^x - 3^x\)</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite enačbo \(4^x - 6 \cdot 2^x + 8 = 0\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Uvedi \(t = a^x\) in zapiši \(a^{2x} = t^2\).</p><div class="na-nalogi"><p>\(t = 2^x\): \(t^2 - 6t + 8 = 0\).</p></div></li>
               <li><p class="korak">Reši kvadratno enačbo za \(t\) in zavrzi \(t \le 0\).</p><div class="na-nalogi"><p>\(t = 2\), \(t = 4\) (obe pozitivni).</p></div></li>
               <li><p class="korak">Vrni se k \(x\).</p><div class="na-nalogi"><p>\(2^x = 2\): \(x = 1\); \(2^x = 4\): \(x = 2\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(9^x - 3^x - 6 = 0\).</p><p>\(t^2 - t - 6 = 0\): \(t = 3\) (\(t = -2\) zavržemo), \(x = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(4^x + 2^{x + 1} = 3\).</p><p>\(t^2 + 2t - 3 = 0\): \(t = 1\), \(x = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(2^x = 5\).</p><p>Ni iste osnove: \(x = \frac{\log 5}{\log 2} \approx 2{,}32\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite enačbo \(9^x - 3^x - 6 = 0\).</p><div class="na-nalogi"><p>\(t = 3^x\), \(9^x = t^2\)</p><p>\(t^2 - t - 6 = 0\), \((t - 3)(t + 2) = 0\)</p><p>\(t = 3\) (\(t = -2\) zavržemo)</p><p>\(3^x = 3\), \(x = 1\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(4^x + 2^{x + 1} = 3\).</p><div class="na-nalogi"><p>\(t = 2^x\), \(4^x = t^2\), \(2^{x + 1} = 2t\)</p><p>\(t^2 + 2t - 3 = 0\), \((t + 3)(t - 1) = 0\)</p><p>\(t = 1\) (\(t = -3\) zavržemo)</p><p>\(2^x = 1\), \(x = 0\)</p></div></li>
+              <li><p class="korak">Rešite enačbo \(25^x - 6 \cdot 5^x + 5 = 0\).</p><div class="na-nalogi"><p>\(t = 5^x\), \(25^x = t^2\)</p><p>\(t^2 - 6t + 5 = 0\), \((t - 1)(t - 5) = 0\)</p><p>\(t = 1\): \(x = 0\)</p><p>\(t = 5\): \(x = 1\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -266,20 +306,37 @@
 </figure>
             <p>Če lahko obe strani zapišemo kot potenci iste osnove, rešimo tudi računsko: pri \(a &gt; 1\) neenakost med eksponentoma ostane, pri \(0 &lt; a &lt; 1\) se obrne (\(\left(\frac{1}{2}\right)^x &gt; \left(\frac{1}{2}\right)^3 \Leftrightarrow x &lt; 3\)).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Eksponentna neenačba (grafično ali z isto osnovo) <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Grafično rešite neenačbo \(2^x \le 3 - x\).</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Eksponentna neenačba grafično <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> neenačba z \(x\) v eksponentu; „grafično“ ali na drugi strani ni potenca iste osnove.</p><ul class="kljucne"><li>„grafično rešite neenačbo“</li><li>\(2^x &gt; x + 1\)</li><li>\(\left(\frac{1}{2}\right)^x &gt; 4\)</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Grafično rešite neenačbo \(2^x \le 3 - x\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Nariši grafa leve in desne strani v isti koordinatni sistem.</p><div class="na-nalogi"><p>\(y = 2^x\) in premica \(y = 3 - x\).</p></div></li>
               <li><p class="korak">Poišči presečišče (ugani in preveri z vstavitvijo).</p><div class="na-nalogi"><p>\(x = 1\): \(2^1 = 2 = 3 - 1\). Drugih presečišč ni (ena funkcija narašča, druga pada).</p></div></li>
               <li><p class="korak">Preberi, kje je graf leve strani pod (nad) grafom desne.</p><div class="na-nalogi"><p>\(2^x\) je pod premico levo od \(x = 1\): \(x \in (-\infty, 1]\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\left(\frac{1}{2}\right)^x &gt; 4\).</p><p>\(2^{-x} &gt; 2^2\), \(-x &gt; 2\): \(x &lt; -2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(2^x &gt; x + 1\).</p><p>Presečišči \(x = 0\) in \(x = 1\); \(2^x\) je nad premico zunaj: \(x &lt; 0\) ali \(x &gt; 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(3^x &lt; \frac{1}{9}\).</p><p>\(3^x &lt; 3^{-2}\): \(x &lt; -2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Grafično rešite neenačbo \(2^x \gt x + 1\).</p><div class="na-nalogi"><p>grafa \(y = 2^x\) in \(y = x + 1\)</p><p>presečišči: \(x = 0\) (\(1 = 1\)) in \(x = 1\) (\(2 = 2\))</p><p>\(2^x\) je nad premico levo od 0 in desno od 1</p><p>\(x \in (-\infty, 0) \cup (1, \infty)\)</p></div></li>
+              <li><p class="korak">Grafično rešite neenačbo \(3^x \ge 4 - x\).</p><div class="na-nalogi"><p>grafa \(y = 3^x\) in \(y = 4 - x\)</p><p>presečišče: \(x = 1\) (\(3 = 3\)); drugega ni (ena narašča, druga pada)</p><p>\(3^x\) je nad premico desno od 1</p><p>\(x \in [1, \infty)\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Eksponentna neenačba z isto osnovo</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> obe strani se dasta zapisati kot potenci iste osnove.</p><ul class="kljucne"><li>\(\left(\frac{1}{2}\right)^x \gt 4\)</li><li>\(3^x \lt \frac{1}{9}\)</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Rešite neenačbo \(\left(\frac{1}{2}\right)^x \gt 4\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Obe strani zapiši kot potenci iste osnove.</p><div class="na-nalogi"><p>\(2^{-x} \gt 2^2\)</p></div></li>
+              <li><p class="korak">Primerjaj eksponenta: pri osnovi \(a \gt 1\) znak ostane, pri \(0 \lt a \lt 1\) se obrne.</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>osnova \(2 \gt 1\): \(-x \gt 2\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Monotonost</span>\(a \gt 1\): \(a^x\) narašča; \(0 \lt a \lt 1\): pada</div></div></li>
+              <li><p class="korak">Reši linearno neenačbo.</p><div class="na-nalogi"><p>\(x \lt -2\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Rešite neenačbo \(3^x \lt \frac{1}{9}\).</p><div class="na-nalogi"><p>\(3^x \lt 3^{-2}\)</p><p>osnova \(3 \gt 1\): \(x \lt -2\)</p></div></li>
+              <li><p class="korak">Rešite neenačbo \(\left(\frac{1}{3}\right)^x \le 27\).</p><div class="na-nalogi"><p>\(3^{-x} \le 3^3\)</p><p>\(-x \le 3\)</p><p>\(x \ge -3\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -347,20 +404,37 @@
 </figure>
             <p>Linearna rast prišteva enako <strong>vrednost</strong>, eksponentna množi z enakim <strong>faktorjem</strong>. Eksponentna funkcija z \(a &gt; 1\) sčasoma preseže vsako potenčno funkcijo \(x^n\), čeprav je lahko na začetku manjša.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Rast, razpad in obresti</h4>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Rast in razpad (podvojitveni, razpolovni čas)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> količina se v enakih časovnih razmikih podvoji ali razpolovi.</p><ul class="kljucne"><li>„se podvoji“</li><li>„razpolovni čas“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Število bakterij se vsake 3 ure podvoji. Na začetku jih je 500. Koliko jih je po 12 urah in kdaj jih bo 32 000?</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „se podvoji“, „razpolovni čas“, „raste za \(p\,\%\) na leto“, „obresti“.</p><ul class="kljucne"><li>„vsakih … ur se podvoji“</li><li>„razpolovni čas“</li><li>„letna obrestna mera“</li><li>„upada za … % na leto“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Zapiši model \(N(t) = N_0 \cdot a^{t/T}\) ali \(N_0 \left(1 \pm \frac{p}{100}\right)^t\).</p><div class="na-nalogi"><p>\(N(t) = 500 \cdot 2^{t/3}\).</p></div></li>
               <li><p class="korak">Za vrednost ob danem času vstavi \(t\).</p><div class="na-nalogi"><p>\(N(12) = 500 \cdot 2^4 = 8000\).</p></div></li>
               <li><p class="korak">Za čas pri dani vrednosti reši eksponentno enačbo.</p><div class="na-nalogi"><p>\(500 \cdot 2^{t/3} = 32\,000\), \(2^{t/3} = 64 = 2^6\), \(t = 18\) ur.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> 1000 € naložimo po 3 % letno z obrestnimi obrestmi. Koliko imamo po 5 letih?</p><p>\(1000 \cdot 1{,}03^5 \approx 1159{,}27\) €.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Snov z razpolovnim časom 5 let ima maso 80 g. Koliko je ostane po 15 letih?</p><p>\(80 \cdot \left(\frac{1}{2}\right)^3 = 10\) g (slika zgoraj).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ali je pri \(x = 10\) večji \(x^3\) ali \(2^x\)?</p><p>\(10^3 = 1000\), \(2^{10} = 1024\): \(2^x\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Snov z razpolovnim časom 5 let ima maso 80 g. Koliko je ostane po 15 letih in kdaj je bo 5 g?</p><div class="na-nalogi"><p>\(m(t) = 80 \cdot \left(\frac{1}{2}\right)^{t/5}\)</p><p>\(m(15) = 80 \cdot \left(\frac{1}{2}\right)^3 = 10\) g</p><p>\(80 \cdot \left(\frac{1}{2}\right)^{t/5} = 5\) <span class="nn-op">/ \(: 80\)</span></p><p>\(\left(\frac{1}{2}\right)^{t/5} = \frac{1}{16} = \left(\frac{1}{2}\right)^4\)</p><p>\(\frac{t}{5} = 4\), \(t = 20\) let</p></div></li>
+              <li><p class="korak">Število bakterij se podvoji vsakih 20 minut. Na začetku jih je 300. Koliko jih je po 2 urah in kdaj jih bo 9600?</p><div class="na-nalogi"><p>\(N(t) = 300 \cdot 2^{t/20}\), \(t\) v minutah</p><p>\(N(120) = 300 \cdot 2^6 = 19\,200\)</p><p>\(300 \cdot 2^{t/20} = 9600\) <span class="nn-op">/ \(: 300\)</span></p><p>\(2^{t/20} = 32 = 2^5\)</p><p>\(\frac{t}{20} = 5\), \(t = 100\) minut</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Obrestno obrestovanje</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> denar je naložen z obrestnimi obrestmi po stalni letni obrestni meri.</p><ul class="kljucne"><li>„obrestne obresti“</li><li>„% letno“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>1000 € naložimo po 3 % letno z obrestnimi obrestmi. Koliko imamo po 5 letih?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši model.</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>\(G_n = G_0 \left(1 + \frac{p}{100}\right)^n\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Obresti</span>\(G_n = G_0 \left(1 + \dfrac{p}{100}\right)^n\)</div></div></li>
+              <li><p class="korak">Vstavi podatke.</p><div class="na-nalogi"><p>\(G_5 = 1000 \cdot 1{,}03^5\)</p></div></li>
+              <li><p class="korak">Izračunaj in odgovori.</p><div class="na-nalogi"><p>\(G_5 \approx 1159{,}27\) €</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">2000 € naložimo po 2,5 % letno z obrestnimi obrestmi. Koliko imamo po 4 letih?</p><div class="na-nalogi"><p>\(G_4 = 2000 \cdot 1{,}025^4\)</p><p>\(1{,}025^4 \approx 1{,}10381\)</p><p>\(G_4 \approx 2207{,}63\) €</p></div></li>
+              <li><p class="korak">500 € naložimo po 4 % letno z obrestnimi obrestmi. Koliko imamo po 3 letih?</p><div class="na-nalogi"><p>\(G_3 = 500 \cdot 1{,}04^3\)</p><p>\(1{,}04^3 = 1{,}124864\)</p><p>\(G_3 \approx 562{,}43\) €</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -379,46 +453,27 @@
             <p>Primeri: rast populacije, širjenje okužbe na začetku epidemije, ohlajanje (razlika do sobne temperature pada eksponentno: \(T(t) = T_s + (T_0 - T_s)a^t\)), zmanjševanje vrednosti avtomobila, absorpcija svetlobe v vodi.</p>
             <div class="pazi"><strong>Pazi:</strong> model velja le v nekem območju; populacija ne more rasti eksponentno v nedogled.</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Sestavi eksponentni model iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ob času \(t = 0\) je v posodi 200 g snovi, po 2 urah le še 50 g. Masa pada eksponentno. Zapišite \(m(t)\) in izračunajte maso po 3 urah.</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Sestavi eksponentni model iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> besedilo z dvema meritvama ali tabelo, pojav s stalnim faktorjem; zahtevajo predpis modela.</p><ul class="kljucne"><li>„zapišite model“</li><li>„pada / raste eksponentno“</li><li>„iz tabele določite“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ob času \(t = 0\) je v posodi 200 g snovi, po 2 urah le še 50 g. Masa pada eksponentno. Zapišite \(m(t)\) in izračunajte maso po 3 urah.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši splošni model \(m(t) = m_0 \cdot a^t\) in vstavi začetno vrednost.</p><div class="na-nalogi"><p>\(m(t) = 200 \cdot a^t\).</p></div></li>
               <li><p class="korak">Iz druge meritve izračunaj \(a\).</p><div class="na-nalogi"><p>\(200 a^2 = 50\), \(a^2 = \frac{1}{4}\), \(a = \frac{1}{2}\) (pozitivna osnova).</p></div></li>
               <li><p class="korak">Zapiši model in ga uporabi.</p><div class="na-nalogi"><p>\(m(t) = 200 \cdot \left(\frac{1}{2}\right)^t\), \(m(3) = 25\) g.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Mesto ima 50 000 prebivalcev in raste 2 % na leto. Model?</p><p>\(P(t) = 50\,000 \cdot 1{,}02^t\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Čaj s \(90\,^\circ\mathrm{C}\) se v sobi z \(20\,^\circ\mathrm{C}\) ohlaja po \(T(t) = 20 + 70 \cdot 0{,}9^t\) (\(t\) v minutah). Temperatura po 10 minutah?</p><p>\(20 + 70 \cdot 0{,}9^{10} \approx 44{,}4\,^\circ\mathrm{C}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Tabela: \(t = 0, 1, 2\); \(N = 40, 60, 90\). Model?</p><p>Količnika \(\frac{60}{40} = \frac{90}{60} = 1{,}5\): \(N(t) = 40 \cdot 1{,}5^t\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ob času \(t = 0\) je v posodi 400 g snovi, po 3 urah le še 50 g. Masa pada eksponentno. Zapišite \(m(t)\) in izračunajte maso po 4 urah.</p><div class="na-nalogi"><p>\(m(t) = 400 \cdot a^t\)</p><p>\(400a^3 = 50\), \(a^3 = \frac{1}{8}\), \(a = \frac{1}{2}\)</p><p>\(m(t) = 400 \cdot \left(\frac{1}{2}\right)^t\)</p><p>\(m(4) = \frac{400}{16} = 25\) g</p></div></li>
+              <li><p class="korak">Meritve: \(t = 0, 1, 2\); \(N = 40, 60, 90\). Rast je eksponentna. Zapišite \(N(t)\) in izračunajte \(N(3)\).</p><div class="na-nalogi"><p>\(N(t) = 40 \cdot a^t\)</p><p>\(40a = 60\), \(a = 1{,}5\)</p><p>preizkus: \(40 \cdot 1{,}5^2 = 90\)</p><p>\(N(3) = 40 \cdot 1{,}5^3 = 135\)</p></div></li>
+              <li><p class="korak">Mesto je imelo leta 2020 50 000 prebivalcev, leta 2022 pa 52 020. Rast je eksponentna. Zapišite model in napovejte število prebivalcev leta 2025.</p><div class="na-nalogi"><p>\(P(t) = 50\,000 \cdot a^t\), \(t\) v letih od 2020</p><p>\(50\,000a^2 = 52\,020\), \(a^2 = 1{,}0404\), \(a = 1{,}02\)</p><p>\(P(t) = 50\,000 \cdot 1{,}02^t\)</p><p>\(P(5) = 50\,000 \cdot 1{,}02^5 \approx 55\,204\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„narišite graf“, „asimptota“ za \(a^{x - c} + d\)</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„določite parametre“ eksponentne funkcije</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>enačba, osnove so potence istega števila</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>\(4^x\) in \(2^x\) v isti enačbi</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>neenačba z \(x\) v eksponentu, „grafično“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„se podvoji“, „razpolovni čas“, „obresti“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„zapišite model“ iz meritev ali tabele</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -458,6 +513,19 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/matematika/snov/funkcije/kvadratna_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Kvadratna funkcija</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/matematika/snov/funkcije/logaritemska_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Logaritemska funkcija</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

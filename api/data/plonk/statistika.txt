@@ -1,0 +1,170 @@
+// Plonk listki za statistiko (fakulteta). Oblika: glej tools/plonk/plonk.mjs.
+
+=== uvod_osnovni_pojmi
+## Populacija in vzorec
+populacija :: vse enote, ki nas zanimajo :: vsi študenti fakultete
+vzorec :: izbrani del populacije, ki ga merimo :: 200 anketiranih študentov
+parameter / statistika :: lastnost populacije (\(\mu, \sigma, \pi\)) / vzorca (\(\bar x, s, p\)) :: \(\bar x\) oceni \(\mu\)
+enostavni slučajni vzorec :: vsaka enota ima enako verjetnost izbire :: žreb iz seznama vseh enot
+## Spremenljivke in lestvice
+opisna (atributivna) :: vrednosti so kategorije :: spol, barva oči
+številska diskretna / zvezna :: števne vrednosti / poljubne vrednosti na intervalu :: število otrok / višina
+nominalna :: samo enako ali različno :: krvna skupina
+ordinalna :: kategorije imajo vrstni red :: izobrazba, ocena zadovoljstva
+intervalna :: razlike imajo pomen, ničla je dogovorjena :: temperatura v °C
+razmernostna :: obstaja prava ničla, smiselna so razmerja :: teža, dohodek
+@ merske_lestvice :: Kako določiš mersko lestvico
+! Šifre (1 = moški, 2 = ženska) ne naredijo spremenljivke številske.
+! Intervalna lestvica nima smiselnih razmerij: 20 °C ni »dvakrat topleje« kot 10 °C.
+
+=== opisna_statistika
+## Srednje vrednosti
+\(\bar x = \frac{\sum x_i}{n}\) :: aritmetična sredina :: 2, 4, 9: \(\bar x = 5\)
+\(\bar x = \frac{\sum f_i x_i}{n}\) :: sredina iz frekvenčne tabele (\(x_i\) sredina razreda) :: 
+\(Me\) :: srednja vrednost urejenega niza (pri sodem \(n\) povprečje sredinskih) :: 1, 3, 8, 10: \(Me = 5{,}5\)
+\(Mo\) :: najpogostejša vrednost :: 2, 3, 3, 7: \(Mo = 3\)
+\(Me = x_0 + \frac{n/2 - F_{-1}}{f_{Me}} \cdot d\) :: mediana razvrščenih podatkov :: \(F_{-1}\) kumulativa pred razredom
+\(Mo = x_0 + \frac{f_1 - f_0}{(f_1 - f_0) + (f_1 - f_2)} \cdot d\) :: modus razvrščenih podatkov :: \(f_0, f_2\) sosednja razreda
+@ histogram_mere :: Histogram z modusom in mediano (80 študentov)
+## Razpršenost
+\(s^2 = \frac{\sum (x_i - \bar x)^2}{n - 1}\) :: vzorčna varianca (deljeno z \(n - 1\)) :: \(s = \sqrt{s^2}\)
+\(KV = \frac{s}{\bar x} \cdot 100\,\%\) :: koeficient variabilnosti :: primerja razpršenost različnih enot
+\(R = x_{max} - x_{min}\) :: variacijski razmik :: 
+\(Q = Q_3 - Q_1\) :: kvartilni razmik :: 
+## Kvantili posamičnih podatkov
+\(np\) celo :: \(x_p = \frac{x_{(np)} + x_{(np+1)}}{2}\) :: \(n = 20\), \(p = 0{,}25\): povprečje 5. in 6.
+\(np\) ni celo :: \(x_p = x_{(\lceil np \rceil)}\) :: \(n = 18\), \(p = 0{,}25\): 5. podatek
+\(P_x = \frac{F_{-1} + f(x - x_0)/d}{n} \cdot 100\) :: percentilni rang razvrščenih podatkov :: 
+! Najprej podatke uredi po velikosti.
+! Varianca vzorca: deli z \(n - 1\), ne z \(n\).
+
+=== osnove_verjetnosti
+## Pravila
+\(P(A) = \frac{m}{n}\) :: klasična definicija: ugodni / vsi enako verjetni izidi :: kocka, sodo: \(3/6\)
+\(P(\bar A) = 1 - P(A)\) :: nasprotni dogodek :: vsaj ena šestica: \(1 - (5/6)^n\)
+\(P(A \cup B) = P(A) + P(B) - P(AB)\) :: unija :: nezdružljiva: \(P(AB) = 0\)
+\(P(A \mid B) = \frac{P(AB)}{P(B)}\) :: pogojna verjetnost :: 
+\(P(AB) = P(A)P(B)\) :: neodvisna dogodka :: dva meta kovanca
+## Popolna verjetnost in Bayes
+\(P(A) = \sum P(H_i)P(A \mid H_i)\) :: formula popolne verjetnosti :: hipoteze \(H_i\) se izključujejo
+\(P(H_k \mid A) = \frac{P(H_k)P(A \mid H_k)}{P(A)}\) :: Bayesova formula :: kateri stroj je naredil slab izdelek
+@ drevo_verjetnosti :: Drevo za popolno verjetnost in Bayesovo formulo
+## Kombinatorika
+\(n!\) :: permutacije \(n\) elementov :: \(4! = 24\)
+\(\binom{n}{k} = \frac{n!}{k!(n-k)!}\) :: kombinacije: izbor brez vrstnega reda :: \(\binom{5}{2} = 10\)
+\(\frac{n!}{(n-k)!}\) :: variacije: izbor z vrstnim redom :: 
+! Nezdružljiva in neodvisna nista isto.
+
+=== diskretne_spremenljivke
+## Splošno
+\(E(X) = \sum x_i p_i\) :: pričakovana vrednost :: 
+\(D(X) = \sum x_i^2 p_i - E(X)^2\) :: varianca :: \(\sigma = \sqrt{D(X)}\)
+\(\sum p_i = 1\) :: verjetnosti v tabeli :: preverjanje / iskanje neznanke
+## Binomska \(B(n, p)\)
+\(P(X = k) = \binom{n}{k} p^k q^{n-k}\) :: \(k\) uspehov v \(n\) neodvisnih poskusih :: \(q = 1 - p\)
+\(E = np\), \(D = npq\) :: povprečje in varianca :: 
+@ binomska_stolpci :: Binomska porazdelitev B(10; 0,3)
+## Poissonova
+\(P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}\) :: redki dogodki v intervalu :: \(E = D = \lambda\)
+\(\lambda = np\) :: aproksimacija binomske (velik \(n\), majhen \(p\)) :: 
+## Hipergeometrijska
+\(P(X = k) = \frac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}\) :: izbor brez vračanja :: \(E = n\frac{M}{N}\)
+! »Vsaj eden« računaj z nasprotnim dogodkom.
+
+=== zvezne_spremenljivke
+## Enakomerna in eksponentna
+\(P(c \le X \le d) = \frac{d - c}{b - a}\) :: enakomerna na \([a, b]\) :: \(E = \frac{a + b}{2}\)
+\(P(X > x) = e^{-\lambda x}\) :: eksponentna, \(\lambda = 1/\mu\) :: \(P(X \le x) = 1 - e^{-\lambda x}\)
+## Normalna \(N(\mu, \sigma)\)
+\(z = \frac{x - \mu}{\sigma}\) :: standardizacija :: 
+\(\Phi(z) = P(0 \le Z \le z)\) :: vrednost v tabeli :: \(\Phi(-z) = -\Phi(z)\)
+\(P(Z < z) = 0{,}5 + \Phi(z)\) :: levo od \(z\) :: \(P(Z > z) = 0{,}5 - \Phi(z)\)
+\(P(a < X < b) = \Phi(z_2) - \Phi(z_1)\) :: med dvema mejama :: 
+\(x = \mu + z\sigma\) :: meja za dani delež :: zgornjih 10 %: \(\Phi(z) = 0{,}4\), \(z = 1{,}282\)
+@ normalna_sigma :: Normalna porazdelitev in standardizacija
+## Aproksimacija binomske
+\(npq > 9\) :: binomsko lahko nadomestimo z normalno :: \(\mu = np\), \(\sigma = \sqrt{npq}\)
+| ploščina \(\Phi\) | 0,40 | 0,45 | 0,475 | 0,49 | 0,495
+| \(z\) | 1,282 | 1,645 | 1,96 | 2,326 | 2,576
+! Nariši skico in poglej, na kateri strani je iskana ploščina.
+
+=== ocenjevanje_parametrov
+## Intervali zaupanja
+\(\bar x \pm z_{\alpha/2}\frac{s}{\sqrt n}\) :: povprečje, velik vzorec (\(n \ge 30\)) :: 95 %: \(z = 1{,}96\)
+\(\bar x \pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}\) :: povprečje, majhen vzorec :: \(df = n - 1\)
+\(p \pm z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}\) :: delež :: 
+\((\bar x_1 - \bar x_2) \pm z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\) :: razlika povprečij :: 
+@ interval_zaupanja :: Interval zaupanja za povprečje
+## Velikost vzorca
+\(n = \left(\frac{z\sigma}{e}\right)^2\) :: za povprečje :: zaokroži navzgor
+\(n = \frac{z^2 p(1-p)}{e^2}\) :: za delež; neznan \(p\): \(0{,}5\) :: 
+\(\bar x = \frac{a + b}{2}\), \(e = \frac{b - a}{2}\) :: iz danega intervala \([a, b]\) :: 
+! Večja stopnja zaupanja da širši interval.
+! Velikost vzorca vedno zaokroži navzgor.
+
+=== testiranje_hipotez
+## Postopek
+\(H_0\) :: vedno vsebuje enakost :: \(\mu = \mu_0\)
+\(H_1\) :: \(\neq\) dvostranski, \(>\) ali \(<\) enostranski :: 
+\(\alpha\) :: verjetnost napake 1. vrste (zavrnemo resnično \(H_0\)) :: \(\beta\): napaka 2. vrste
+@ kriticno_obmocje :: Kritično območje enostranskega testa
+## Testne statistike
+\(z = \frac{\bar x - \mu_0}{s/\sqrt n}\) :: povprečje, velik vzorec :: 
+\(t = \frac{\bar x - \mu_0}{s/\sqrt n}\), \(df = n - 1\) :: povprečje, majhen vzorec :: 
+\(z = \frac{p - \pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\) :: delež :: 
+\(z = \frac{\bar x_1 - \bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}\) :: razlika povprečij :: 
+## Odločitev
+\(|z| > z_{\alpha/2}\) :: dvostranski: \(H_0\) zavrnemo :: \(\alpha = 0{,}05\): 1,96
+\(z > z_\alpha\) ali \(z < -z_\alpha\) :: enostranski :: \(\alpha = 0{,}05\): 1,645
+\(p < \alpha\) :: \(H_0\) zavrnemo :: 
+! »\(H_0\) ne zavrnemo« ne pomeni, da smo jo dokazali.
+
+=== kontingencne_tabele
+## Test neodvisnosti
+\(f' = \frac{f_{i\bullet} f_{\bullet j}}{n}\) :: pričakovana frekvenca :: 
+\(\chi^2 = \sum \frac{(f - f')^2}{f'}\) :: splošno :: \(df = (v-1)(s-1)\)
+\(\chi^2 = \frac{n(f_{11}f_{22} - f_{12}f_{21})^2}{f_{1\bullet} f_{2\bullet} f_{\bullet1} f_{\bullet2}}\) :: tabela 2 × 2 :: \(df = 1\), \(\chi^2_{0{,}05} = 3{,}841\)
+@ tabela_2x2 :: Tabela 2 × 2 in formula za χ²
+## Moč povezanosti
+\(C = \sqrt{\frac{\chi^2}{\chi^2 + n}}\) :: kontingenčni koeficient :: 
+\(C_{nor} = C\sqrt2\) :: normirani (2 × 2), od 0 do 1 :: do 0,2 šibka, nad 0,5 močna
+! \(\chi^2\) ne pove smeri povezanosti.
+
+=== korelacija
+## Pearsonov koeficient
+\(r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\) :: linearna povezanost, \(-1 \le r \le 1\) :: 
+\(S_{xy} = \sum xy - n\bar x\bar y\) :: vsote za izračun :: \(S_{xx} = \sum x^2 - n\bar x^2\)
+\(t = \frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\) :: test \(\rho = 0\), \(df = n - 2\) :: 
+@ korelacija_oblaki :: Razsevni diagrami za različne r
+## Fisherjeva transformacija
+\(z = \frac{\sqrt{n-3}}{2}\ln\frac{(1+r)(1-\rho_0)}{(1-r)(1+\rho_0)}\) :: test \(\rho = \rho_0\) :: 
+\(k = \frac{2z_{\alpha/2}}{\sqrt{n-3}}\), \(\rho_\mp = \frac{1+r-(1-r)e^{\pm k}}{1+r+(1-r)e^{\pm k}}\) :: interval zaupanja za \(\rho\) :: 
+## Spearman
+\(r_S = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\) :: korelacija rangov :: vezani rangi: povprečje mest
+\(r_S \ge r_{krit}\) :: \(H_0\) zavrnemo (tabela po Zarju) :: 
+! Korelacija ne pomeni vzročnosti.
+
+=== regresija
+## Premica
+\(\hat b = \frac{S_{xy}}{S_{xx}}\) :: naklon: sprememba \(y\), ko \(x\) zraste za 1 :: 
+\(\hat a = \bar y - \hat b\bar x\) :: začetna vrednost :: premica gre skozi \((\bar x, \bar y)\)
+\(\hat y = \hat a + \hat b x\) :: napoved :: le znotraj razpona \(x\)
+@ regresija_ostanki :: Regresijska premica in ostanki
+## Kakovost modela
+\(s_\varepsilon^2 = \frac{S_{yy} - \hat b S_{xy}}{n - 2}\) :: nepojasnjena varianca :: 
+\(D = 1 - \frac{s_\varepsilon^2}{s_y^2}\), \(s_y^2 = \frac{S_{yy}}{n-1}\) :: determinacijski koeficient :: delež pojasnjene variance
+\(t = \frac{\hat b}{s_\varepsilon/\sqrt{S_{xx}}}\) :: test \(b = 0\), \(df = n - 2\) :: 
+! Predznak \(\hat b\) je enak predznaku \(r\).
+
+=== casovne_vrste
+## Indeksi
+\(I_{k/b} = \frac{y_k}{y_b} \cdot 100\) :: bazni indeks :: 
+\(I_k = \frac{y_k}{y_{k-1}} \cdot 100\) :: verižni indeks :: od 2. obdobja naprej
+\(T_k = I_k - 100\) :: stopnja (tempo) rasti v % :: 
+\(K_k = \frac{I_k}{100}\) :: koeficient dinamike :: 
+## Linearni trend
+\(T\) liho \(n\) :: …, −1, 0, 1, … :: 
+\(T\) sodo \(n\) :: …, −3, −1, 1, 3, … (korak 2) :: 
+\(\hat a = \frac{\sum y}{n}\), \(\hat b = \frac{\sum Ty}{\sum T^2}\) :: trend \(y(T) = \hat a + \hat b T\) :: 
+@ linearni_trend :: Podatki in premica trenda (n = 7)
+! Pri sodem \(n\) je letna sprememba \(2\hat b\).

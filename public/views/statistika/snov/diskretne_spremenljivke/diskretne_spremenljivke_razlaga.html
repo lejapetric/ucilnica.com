@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diskretne slučajne spremenljivke — razlaga in rešene naloge | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: diskretna slučajna spremenljivka, porazdelitveni zakon, kumulativna porazdelitvena funkcija, matematično upanje, varianca, enakomerna, binomska, negativna binomska in Poissonova porazdelitev, aproksimacija binomske s Poissonovo. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 4</span>
+          <h1>Diskretne slučajne spremenljivke</h1>
+          <p>Slučajna spremenljivka, ki zavzame števno mnogo vrednosti (število grbov, okvar, klicev, strelov). Kako zapišemo njen porazdelitveni zakon, izračunamo pričakovano vrednost in varianco ter kdaj uporabimo enakomerno, binomsko, negativno binomsko ali Poissonovo porazdelitev.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>6</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>8</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>16</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>15 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule z lista na izpitu</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th></th><th>Formula</th><th>Pomen</th></tr></thead>
+            <tbody>
+              <tr><td>Porazdelitveni zakon</td><td>\(X \sim \begin{pmatrix} x_1 &amp; x_2 &amp; \dots &amp; x_n \\ p_1 &amp; p_2 &amp; \dots &amp; p_n \end{pmatrix}\), \(\sum p_i = 1\)</td><td>vsaki vrednosti njena verjetnost</td></tr>
+              <tr><td>Kumulativna porazdelitvena funkcija</td><td>\(F(x_k) = P(X \le x_k) = p_1 + \dots + p_k\)</td><td></td></tr>
+              <tr><td>Matematično upanje</td><td>\(M(X) = \sum p_i x_i\)</td><td>pričakovana vrednost</td></tr>
+              <tr><td>Varianca, standardni odklon</td><td>\(V(X) = \sum p_i x_i^2 - M(X)^2\), \(\sigma(X) = \sqrt{V(X)}\)</td><td>razpršenost okrog \(M(X)\)</td></tr>
+              <tr><td>Enakomerna \(E(n)\)</td><td>\(p_i = \frac1n\); \(M(X) = \frac1n(x_1 + \dots + x_n)\), \(V(X) = \frac1n(x_1^2 + \dots + x_n^2) - M(X)^2\)</td><td>vse vrednosti enako verjetne</td></tr>
+              <tr><td>Binomska \(B(n, p)\)</td><td>\(P(X = k) = \binom{n}{k} p^k q^{n-k}\), \(k = 0, \dots, n\); \(M = np\), \(V = npq\)</td><td>\(n\) ponovitev, dogodek se zgodi \(k\)-krat; \(q = 1 - p\)</td></tr>
+              <tr><td>Negativna binomska \(B_N(r, p)\)</td><td>\(P(X = k) = \binom{k-1}{r-1} p^r q^{k-r}\), \(k = r, r+1, \dots\); \(M = \frac{r}{p}\), \(V = \frac{rq}{p^2}\)</td><td>ponavljamo, dokler se ne zgodi \(r\)-krat; \(k\) potrebnih ponovitev</td></tr>
+              <tr><td>Poissonova \(\mathrm{Poiss}(\lambda)\)</td><td>\(P(X = k) = \frac{\lambda^k}{k!} e^{-\lambda}\), \(k = 0, 1, 2, \dots\); \(M = V = \lambda\)</td><td>število dogodkov v obdobju; \(\lambda\) pričakovano število</td></tr>
+              <tr><td>Aproksimacija</td><td>\(B(n, p) \approx \mathrm{Poiss}(np)\): \(P(X = k) \approx \frac{(np)^k}{k!} e^{-np}\)</td><td>ko \(p \le 0{,}05\) in \(n \ge 20\)</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">4.1</span> Slučajna spremenljivka in porazdelitveni zakon</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">4.2</span> Matematično upanje, varianca, standardni odklon</a></li>
+            <li><a href="#sklop-3"><span class="kazalo-st">4.3</span> Enakomerna porazdelitev</a></li>
+            <li><a href="#sklop-4"><span class="kazalo-st">4.4</span> Binomska porazdelitev</a></li>
+            <li><a href="#sklop-5"><span class="kazalo-st">4.5</span> Negativna binomska porazdelitev</a></li>
+            <li><a href="#sklop-6"><span class="kazalo-st">4.6</span> Poissonova porazdelitev in aproksimacija binomske</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">4.1</span>
+            <h2>Slučajna spremenljivka in porazdelitveni zakon</h2>
+            <p>Zaloga vrednosti, porazdelitveni zakon, kumulativna porazdelitvena funkcija.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Slučajna (naključna) spremenljivka</strong> zavzame različne vrednosti v skladu z zakoni verjetnosti; njene vrednosti ne moremo napovedati z gotovostjo. Glede na zalogo vrednosti je:</p>
+            <ul>
+              <li><strong>diskretna</strong>: zavzame le določene vrednosti, zaloga vrednosti je števna (število pik na kocki, število obiskovalcev tekme, število zadetkov);</li>
+              <li><strong>zvezna</strong>: zavzame katerokoli vrednost na intervalu (čas do okvare, vodostaj, višina drevesa); glej <a href="/views/statistika/snov/zvezne_spremenljivke/zvezne_spremenljivke_razlaga.html">5. poglavje</a>.</li>
+            </ul>
+            <p>Diskretno spremenljivko poznamo, če poznamo:</p>
+            <ul>
+              <li><strong>zalogo vrednosti</strong>: končno \(\{x_1, \dots, x_n\}\) (pike na kocki: \(\{1, \dots, 6\}\)) ali neskončno števno \(\{x_1, x_2, \dots\}\) (število okvar: \(\{0, 1, 2, \dots\}\));</li>
+              <li><strong>porazdelitveni zakon</strong>: \(p_i = P(X = x_i)\) za vsako vrednost; vedno mora veljati \(p_i \ge 0\) in \(\sum p_i = 1\).</li>
+            </ul>
+            <p><strong>Kumulativna porazdelitvena funkcija</strong> \(F(x_k) = P(X \le x_k) = p_1 + \dots + p_k\) je verjetnost, da \(X\) zavzame vrednost, manjšo ali enako \(x_k\) (seštevek stolpcev do vključno \(x_k\)). Je stopničasta in narašča od 0 do 1.</p>
+            <div class="pazi"><strong>Pazi:</strong> pri diskretni spremenljivki je razlika med \(&lt;\) in \(\le\) bistvena: \(P(X &lt; 3) = P(X \le 2)\), \(P(X &gt; 4) = 1 - P(X \le 4)\), „vsaj 3“ \(= P(X \ge 3) = 1 - P(X \le 2)\).</div>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Naloga 1: Določi parameter v porazdelitvenem zakonu</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v zakonu je neznanka (\(k\), \(a\)); „določite parameter, da bo zapis porazdelitveni zakon“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(X \sim \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 \\ \frac k2 &amp; k &amp; \frac k4 &amp; k \end{pmatrix}\).</p><p class="izjave-seznam">(a) Določite \(k\).<br>(b) Izračunajte \(P(X \le 3)\). (izpit)</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vsota vseh verjetnosti je 1: zapiši enačbo in jo reši.</p><div class="na-nalogi"><p>\(\frac k2 + k + \frac k4 + k = 1\) <span class="nn-op">/ \(\sum p_i = 1\)</span></p><p>\(\frac{11k}{4} = 1\) <span class="nn-op">/ seštej, skupni imenovalec 4</span></p><p>\(k = \frac{4}{11}\) <span class="nn-op">/ \(\cdot \frac{4}{11}\)</span></p></div></li>
+              <li><p class="korak">Preveri, da so vse verjetnosti med 0 in 1.</p><div class="na-nalogi"><p>\(\frac{2}{11}, \frac{4}{11}, \frac{1}{11}, \frac{4}{11}\) ✓ <span class="nn-op">/ vstavi \(k\)</span></p></div></li>
+              <li><p class="korak">Seštej verjetnosti ustreznih vrednosti (ali uporabi nasprotni dogodek).</p><div class="na-nalogi"><p>\(P(X \le 3) = 1 - P(X = 4)\) <span class="nn-op">/ nasprotni dogodek</span></p><p>\(= 1 - \frac{4}{11} = \frac{7}{11} = 0{,}636\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(X \sim \begin{pmatrix} 0 &amp; 1 &amp; 2 &amp; 3 \\ k &amp; 2k &amp; 3k &amp; 4k \end{pmatrix}\). Določi \(k\) in \(P(X \ge 2)\).</p><div class="na-nalogi"><p>\(k + 2k + 3k + 4k = 10k = 1\) <span class="nn-op">/ \(\sum p_i = 1\)</span></p><p>\(k = 0{,}1\) <span class="nn-op">/ \(: 10\)</span></p><p>\(0{,}1;\ 0{,}2;\ 0{,}3;\ 0{,}4\) ✓</p><p>\(P(X \ge 2) = 0{,}3 + 0{,}4 = 0{,}7\) <span class="nn-op">/ seštej</span></p></div></li>
+              <li><p class="korak">\(X \sim \begin{pmatrix} 1 &amp; 2 &amp; 3 \\ \frac k3 &amp; k &amp; \frac{2k}{3} \end{pmatrix}\). Določi \(k\) in \(P(X \le 2)\).</p><div class="na-nalogi"><p>\(\frac k3 + k + \frac{2k}{3} = 2k = 1\) <span class="nn-op">/ \(\sum p_i = 1\)</span></p><p>\(k = \frac12\) <span class="nn-op">/ \(: 2\)</span></p><p>\(\frac16, \frac12, \frac13\) ✓</p><p>\(P(X \le 2) = 1 - \frac13 = \frac23 = 0{,}667\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">4.2</span>
+            <h2>Matematično upanje, varianca, standardni odklon</h2>
+            <p>Opisne statistike slučajne spremenljivke.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <ul>
+              <li><strong>Matematično upanje (pričakovana vrednost)</strong> \(M(X) = \sum p_i x_i\): povprečna vrednost, ki bi jo dobili v zelo veliko ponovitvah poskusa (tehtano povprečje vrednosti, uteži so verjetnosti).</li>
+              <li><strong>Varianca</strong> \(V(X) = \sum p_i x_i^2 - M(X)^2\): razpršenost vrednosti okrog \(M(X)\).</li>
+              <li><strong>Standardni odklon</strong> \(\sigma(X) = \sqrt{V(X)}\), v enotah spremenljivke.</li>
+            </ul>
+            <p>Primerjaj z opisno statistiko: frekvence \(f_i / n\) so zamenjale verjetnosti \(p_i\).</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Naloga 2: Sestavi zakon in izračunaj \(M(X)\), \(V(X)\), \(\sigma(X)\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „zapišite porazdelitveni zakon“, „pričakovana vrednost“, „matematično upanje“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dvakrat vržemo pošten kovanec, \(X\) je število grbov. Določite zalogo vrednosti, zapišite porazdelitveni zakon ter izračunajte \(M(X)\), \(V(X)\) in \(\sigma(X)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši zalogo vrednosti.</p><div class="na-nalogi"><p>\(\{0, 1, 2\}\) <span class="nn-op">/ 0, 1 ali 2 grba</span></p></div></li>
+              <li><p class="korak">Za vsako vrednost izračunaj verjetnost in preveri vsoto 1.</p><div class="na-nalogi"><p>izidi CC, CG, GC, GG <span class="nn-op">/ 4 enako verjetni</span></p><p>\(P(0) = \frac14,\ P(1) = \frac24,\ P(2) = \frac14\) <span class="nn-op">/ ugodni / vsi</span></p><p>\(X \sim \begin{pmatrix} 0 &amp; 1 &amp; 2 \\ \frac14 &amp; \frac12 &amp; \frac14 \end{pmatrix}\) <span class="nn-op">/ vsota 1 ✓</span></p></div></li>
+              <li><p class="korak">Izračunaj \(M(X)\), nato \(\sum p_i x_i^2\), \(V(X)\) in \(\sigma(X)\).</p><div class="na-nalogi"><p>\(M(X) = 0 \cdot \frac14 + 1 \cdot \frac12 + 2 \cdot \frac14 = 1\) <span class="nn-op">/ \(M = \sum p_i x_i\)</span></p><p>\(\sum p_i x_i^2 = 0 + \frac12 + \frac44 = 1{,}5\) <span class="nn-op">/ \(x_i^2\)</span></p><p>\(V(X) = 1{,}5 - 1^2 = 0{,}5\) <span class="nn-op">/ \(V = \sum p_i x_i^2 - M^2\)</span></p><p>\(\sigma(X) = \sqrt{0{,}5} = 0{,}707\) <span class="nn-op">/ \(\sigma = \sqrt{V}\)</span></p></div></li>
+              <li><p class="korak">Razloži.</p><div class="na-nalogi"><p>v povprečju pade 1 grb, odklon je približno 0,7 grba</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Trikrat vržemo pošten kovanec, \(X\) je število grbov. Zapiši zakon ter izračunaj \(M(X)\), \(V(X)\) in \(\sigma(X)\).</p><div class="na-nalogi"><p>\(\{0, 1, 2, 3\}\); 8 izidov <span class="nn-op">/ \(2^3\)</span></p><p>\(X \sim \begin{pmatrix} 0 &amp; 1 &amp; 2 &amp; 3 \\ \frac18 &amp; \frac38 &amp; \frac38 &amp; \frac18 \end{pmatrix}\) <span class="nn-op">/ ugodni / vsi</span></p><p>\(M(X) = \frac{0 + 3 + 6 + 3}{8} = 1{,}5\) <span class="nn-op">/ \(\sum p_i x_i\)</span></p><p>\(\sum p_i x_i^2 = \frac{0 + 3 + 12 + 9}{8} = 3\) <span class="nn-op">/ \(x_i^2\)</span></p><p>\(V(X) = 3 - 1{,}5^2 = 0{,}75\), \(\sigma = 0{,}866\) <span class="nn-op">/ \(V = \sum p_i x_i^2 - M^2\)</span></p></div></li>
+              <li><p class="korak">V škatli sta 2 rdeči in 1 modra kroglica. Brez vračanja izvlečemo 2, \(X\) je število rdečih. Zapiši zakon ter izračunaj \(M(X)\), \(V(X)\) in \(\sigma(X)\).</p><div class="na-nalogi"><p>\(\{1, 2\}\); \(\binom32 = 3\) pari <span class="nn-op">/ vsaj ena rdeča</span></p><p>\(P(1) = \frac23,\ P(2) = \frac13\) <span class="nn-op">/ RM, RM, RR</span></p><p>\(M(X) = 1 \cdot \frac23 + 2 \cdot \frac13 = \frac43\) <span class="nn-op">/ \(\sum p_i x_i\)</span></p><p>\(\sum p_i x_i^2 = \frac23 + \frac43 = 2\) <span class="nn-op">/ \(x_i^2\)</span></p><p>\(V(X) = 2 - \frac{16}{9} = \frac29 = 0{,}222\), \(\sigma = 0{,}471\) <span class="nn-op">/ \(V = \sum p_i x_i^2 - M^2\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-3">
+          <header class="sklop-header">
+            <span class="sklop-num">4.3</span>
+            <h2>Enakomerna porazdelitev</h2>
+            <p>Vse vrednosti so enako verjetne.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>\(X \sim E(n)\) zavzame vrednosti \(x_1, \dots, x_n\), vsako z verjetnostjo \(\frac1n\). Primer: število pik pri metu poštene kocke. Za \(x_i = 1, 2, \dots, n\) velja \(M(X) = \frac{n + 1}{2}\) in \(V(X) = \frac{n^2 - 1}{12}\).</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Enakomerna porazdelitev (kocka)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „pošten“, „vse enako verjetne“, „na slepo izberemo eno od \(n\) števil“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(X\) je število pik pri metu poštene kocke.</p><p class="izjave-seznam">(a) Zakon \(E(n)\).<br>(b) Kumulativna porazdelitvena funkcija.<br>(c) \(M(X)\), \(V(X)\), \(\sigma(X)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši vrednosti in \(p_i = \frac1n\).</p><div class="na-nalogi"><p>\(X \sim \begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\ \frac16 &amp; \frac16 &amp; \frac16 &amp; \frac16 &amp; \frac16 &amp; \frac16 \end{pmatrix}\) <span class="nn-op">/ \(n = 6\)</span></p></div></li>
+              <li><p class="korak">Zapiši porazdelitveno funkcijo: \(F(x_k) = \frac kn\).</p><div class="na-nalogi"><p>\(F(1) = \frac16,\ F(2) = \frac26,\ \dots,\ F(6) = 1\) <span class="nn-op">/ stopnice višine \(\frac16\)</span></p></div></li>
+              <li><p class="korak">\(M\) je povprečje vrednosti, \(V\) povprečje kvadratov minus \(M^2\).</p><div class="na-nalogi"><p>\(M(X) = \frac{1 + 2 + \dots + 6}{6} = \frac{21}{6} = 3{,}5\) <span class="nn-op">/ povprečje</span></p><p>\(\sum p_i x_i^2 = \frac{1 + 4 + \dots + 36}{6} = \frac{91}{6}\) <span class="nn-op">/ povprečje kvadratov</span></p><p>\(V(X) = \frac{91}{6} - 3{,}5^2 = 2{,}917\) <span class="nn-op">/ \(V = \sum p_i x_i^2 - M^2\)</span></p><p>\(\sigma(X) = 1{,}71\) <span class="nn-op">/ \(\sqrt{V}\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(X\) je število na pošteni štiristrani kocki (1 do 4). Zapiši zakon, \(F\), \(M(X)\), \(V(X)\) in \(\sigma(X)\).</p><div class="na-nalogi"><p>\(p_i = \frac14\) za 1, 2, 3, 4 <span class="nn-op">/ \(n = 4\)</span></p><p>\(F(k) = \frac k4\) <span class="nn-op">/ stopnice višine \(\frac14\)</span></p><p>\(M(X) = \frac{10}{4} = 2{,}5\) <span class="nn-op">/ povprečje</span></p><p>\(V(X) = \frac{30}{4} - 2{,}5^2 = 1{,}25\), \(\sigma = 1{,}118\) <span class="nn-op">/ \(V = \sum p_i x_i^2 - M^2\)</span></p></div></li>
+              <li><p class="korak">Naključno izberemo celo število od 1 do 10. Zapiši zakon, \(F\), \(M(X)\), \(V(X)\) in \(\sigma(X)\).</p><div class="na-nalogi"><p>\(p_i = \frac{1}{10}\) za 1, …, 10 <span class="nn-op">/ \(n = 10\)</span></p><p>\(F(k) = \frac{k}{10}\) <span class="nn-op">/ stopnice višine \(\frac{1}{10}\)</span></p><p>\(M(X) = \frac{55}{10} = 5{,}5\) <span class="nn-op">/ povprečje</span></p><p>\(V(X) = \frac{385}{10} - 5{,}5^2 = 8{,}25\), \(\sigma = 2{,}872\) <span class="nn-op">/ \(V = \sum p_i x_i^2 - M^2\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-4">
+          <header class="sklop-header">
+            <span class="sklop-num">4.4</span>
+            <h2>Binomska porazdelitev</h2>
+            <p>Kolikokrat se dogodek zgodi v \(n\) neodvisnih ponovitvah.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p><strong>Indikator</strong> dogodka \(A\) (\(P(A) = p\)) je spremenljivka \(I_A\), ki je 1, če se \(A\) zgodi, in 0 sicer: \(I_A \sim \begin{pmatrix} 0 &amp; 1 \\ q &amp; p \end{pmatrix}\), \(q = 1 - p\).</p>
+            <p>Poskus <strong>neodvisno ponovimo \(n\)-krat</strong> (vsakič z isto verjetnostjo \(p\)). \(X\), ki šteje, kolikokrat se je zgodil \(A\), je vsota \(n\) indikatorjev in je porazdeljena binomsko, \(X \sim B(n, p)\):</p>
+            <div class="formula-card">\(P(X = k) = \dbinom{n}{k} p^k q^{n-k}, \quad k = 0, 1, \dots, n; \qquad M(X) = np, \quad V(X) = npq\)</div>
+            <p>\(\binom{n}{k}\) prešteje, na katerih \(k\) mestih od \(n\) se zgodi \(A\); \(p^k q^{n-k}\) je verjetnost enega takega zaporedja.</p>
+            <p><strong>Prepoznavni znaki:</strong> fiksno število ponovitev \(n\), dva izida (uspeh / neuspeh), neodvisnost, sprašujejo po številu uspehov.</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Binomska porazdelitev</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „\(n\)-krat“, „pregledamo \(n\)“, „med \(n\) izbranimi jih je \(k\) …“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>10 % izdelkov je slabih. Pregledamo 30 izdelkov.</p><p class="izjave-seznam">(a) Koliko slabih lahko pričakujemo?<br>(b) Verjetnost, da je natanko 20 dobrih?<br>(c) Verjetnost, da so kvečjemu trije slabi?<br>(d) Verjetnost, da je dobrih manj kot 28?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi, kaj šteje \(X\), ter \(n\) in \(p\) (verjetnost dogodka, ki ga \(X\) šteje).</p><div class="na-nalogi"><p>slabi: \(X \sim B(30;\ 0{,}1)\) <span class="nn-op">/ \(p\) = delež slabih</span></p><p>dobri: \(Y \sim B(30;\ 0{,}9)\) <span class="nn-op">/ \(p\) = delež dobrih</span></p></div></li>
+              <li><p class="korak">Pričakovana vrednost je \(np\).</p><div class="na-nalogi"><p>(a) \(M(X) = 30 \cdot 0{,}1 = 3\) slabi izdelki <span class="nn-op">/ \(M = np\)</span></p></div></li>
+              <li><p class="korak">Natanko \(k\): vstavi v formulo.</p><div class="na-nalogi"><p>(b) \(P(Y = 20) = \binom{30}{20} 0{,}9^{20}\, 0{,}1^{10} = 0{,}000365\) <span class="nn-op">/ \(\binom nk p^k q^{n-k}\)</span></p></div></li>
+              <li><p class="korak">„Kvečjemu \(k\)“: seštej od 0 do \(k\). „Vsaj“ ali „več kot“: nasprotni dogodek.</p><div class="na-nalogi"><p>(c) \(P(X \le 3) = P(0) + P(1) + P(2) + P(3)\) <span class="nn-op">/ od 0 do 3</span></p><p>\(= 0{,}0424 + 0{,}1413 + 0{,}2277 + 0{,}2361 = 0{,}647\)</p><p>(d) \(P(Y \lt 28) = 1 - P(28) - P(29) - P(30)\) <span class="nn-op">/ nasprotni dogodek</span></p><p>\(= 1 - 0{,}2277 - 0{,}1413 - 0{,}0424 = 0{,}589\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kovanec vržemo 5-krat. Pričakovano število grbov ter verjetnost natanko 2 grbov, manj kot 2 in vsaj 2?</p><div class="na-nalogi"><p>\(X \sim B(5;\ 0{,}5)\) <span class="nn-op">/ \(n = 5\), \(p = 0{,}5\)</span></p><p>\(M(X) = 5 \cdot 0{,}5 = 2{,}5\) <span class="nn-op">/ \(M = np\)</span></p><p>\(P(X = 2) = \binom52 \cdot \frac{1}{32} = \frac{10}{32} = 0{,}3125\) <span class="nn-op">/ \(\binom nk p^k q^{n-k}\)</span></p><p>\(P(X \lt 2) = \frac{1 + 5}{32} = 0{,}1875\) <span class="nn-op">/ \(P(0) + P(1)\)</span></p><p>\(P(X \ge 2) = 1 - 0{,}1875 = 0{,}8125\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              <li><p class="korak">Letno je 20 operacij, zaplet nastopi z verjetnostjo 0,2. Pričakovano število zapletov in \(P(X = 3)\)?</p><div class="na-nalogi"><p>\(X \sim B(20;\ 0{,}2)\) <span class="nn-op">/ \(n = 20\), \(p = 0{,}2\)</span></p><p>\(M(X) = 20 \cdot 0{,}2 = 4\) <span class="nn-op">/ \(M = np\)</span></p><p>\(P(X = 3) = \binom{20}{3}\, 0{,}2^3\, 0{,}8^{17}\) <span class="nn-op">/ \(\binom nk p^k q^{n-k}\)</span></p><p>\(= 1140 \cdot 0{,}008 \cdot 0{,}02252 = 0{,}205\)</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-5">
+          <header class="sklop-header">
+            <span class="sklop-num">4.5</span>
+            <h2>Negativna binomska porazdelitev</h2>
+            <p>Koliko ponovitev potrebujemo, da se dogodek zgodi \(r\)-krat.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Poskus ponavljamo, <strong>dokler se \(A\) ne zgodi \(r\)-tič</strong>. \(X\) šteje <strong>vse potrebne ponovitve</strong> (tudi neuspešne). Tedaj \(X \sim B_N(r, p)\):</p>
+            <div class="formula-card">\(P(X = k) = \dbinom{k-1}{r-1} p^r q^{k-r}, \quad k = r, r+1, \dots; \qquad M(X) = \dfrac{r}{p}, \quad V(X) = \dfrac{rq}{p^2}\)</div>
+            <p>Zakaj \(\binom{k-1}{r-1}\)? Zadnja (\(k\)-ta) ponovitev mora biti \(r\)-ti uspeh, prejšnjih \(r - 1\) uspehov pa je lahko kjerkoli med prvimi \(k - 1\) ponovitvami. Za \(r = 1\) (čakamo na prvi uspeh) je to geometrijska porazdelitev: \(P(X = k) = p q^{k-1}\).</p>
+            <p><strong>Razlika z binomsko:</strong> pri binomski je število ponovitev \(n\) dano, šteje se uspehe; pri negativni binomski je dano število uspehov \(r\), šteje se ponovitve.</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Negativna binomska porazdelitev</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „dokler ne …“, „\(r\)-tič“, „s \(k\)-tim poskusom“, „koliko škatel bo odprla, da dobi …“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Verjetnost zadetka v posameznem strelu je 0,75.</p><p class="izjave-seznam">(a) Verjetnost, da s petim nabojem zadenemo tretjič?<br>(b) Streljamo, dokler ne zadenemo tretjič: verjetnost, da zadostuje 5 nabojev?<br>(c) Da potrebujemo več kot 4 naboje?<br>(d) Kolikokrat moramo v povprečju streljati?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi \(r\) (koliko uspehov čakamo) in \(p\).</p><div class="na-nalogi"><p>\(X \sim B_N(3;\ 0{,}75)\), \(q = 0{,}25\) <span class="nn-op">/ \(r = 3\) zadetki</span></p></div></li>
+              <li><p class="korak">„S \(k\)-tim tretjič“ je \(P(X = k)\).</p><div class="na-nalogi"><p>(a) \(P(X = 5) = \binom42\, 0{,}75^3\, 0{,}25^2\) <span class="nn-op">/ \(\binom{k-1}{r-1} p^r q^{k-r}\)</span></p><p>\(= 6 \cdot 0{,}421875 \cdot 0{,}0625 = 0{,}158\)</p></div></li>
+              <li><p class="korak">„Zadostuje \(k\)“ je \(P(X \le k)\), seštevaj od \(k = r\). „Več kot \(k\)“ je \(1 - P(X \le k)\).</p><div class="na-nalogi"><p>(b) \(P(X \le 5) = 0{,}4219 + 0{,}3164 + 0{,}1582 = 0{,}896\) <span class="nn-op">/ \(P(3) + P(4) + P(5)\)</span></p><p>(c) \(P(X \gt 4) = 1 - 0{,}4219 - 0{,}3164 = 0{,}262\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              <li><p class="korak">Povprečje je \(M(X) = \frac rp\).</p><div class="na-nalogi"><p>(d) \(M(X) = \frac{3}{0{,}75} = 4\) strele <span class="nn-op">/ \(M = \frac rp\)</span></p></div></li>
+              </ol>
+              <div class="pazi"><strong>Pazi:</strong> pri negativni binomski je najmanjša vrednost \(X\) enaka \(r\) (ne 0). \(P(X \le 4)\) je zato \(P(3) + P(4)\).</div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Verjetnost zadetka je 0,6; streljamo do 2. zadetka. (a) \(P\), da 2. zadetek pade v 4. strelu, (b) \(P(X \le 3)\), (c) \(P(X \gt 3)\), (d) \(M(X)\).</p><div class="na-nalogi"><p>\(X \sim B_N(2;\ 0{,}6)\), \(q = 0{,}4\) <span class="nn-op">/ \(r = 2\)</span></p><p>(a) \(P(X = 4) = \binom31\, 0{,}6^2\, 0{,}4^2 = 0{,}1728\) <span class="nn-op">/ \(\binom{k-1}{r-1} p^r q^{k-r}\)</span></p><p>(b) \(P(X \le 3) = 0{,}36 + 0{,}288 = 0{,}648\) <span class="nn-op">/ \(P(2) + P(3)\)</span></p><p>(c) \(P(X \gt 3) = 1 - 0{,}648 = 0{,}352\) <span class="nn-op">/ nasprotni dogodek</span></p><p>(d) \(M(X) = \frac{2}{0{,}6} = 3{,}33\) <span class="nn-op">/ \(M = \frac rp\)</span></p></div></li>
+              <li><p class="korak">Kovanec mečemo, dokler ne pade 3. grb. (a) \(P(X = 5)\), (b) \(P(X \le 4)\), (c) \(P(X \gt 4)\), (d) \(M(X)\).</p><div class="na-nalogi"><p>\(X \sim B_N(3;\ 0{,}5)\) <span class="nn-op">/ \(r = 3\)</span></p><p>(a) \(P(X = 5) = \binom42\, 0{,}5^5 = \frac{6}{32} = 0{,}1875\) <span class="nn-op">/ \(\binom{k-1}{r-1} p^r q^{k-r}\)</span></p><p>(b) \(P(X \le 4) = \frac18 + \frac{3}{16} = 0{,}3125\) <span class="nn-op">/ \(P(3) + P(4)\)</span></p><p>(c) \(P(X \gt 4) = 1 - 0{,}3125 = 0{,}6875\) <span class="nn-op">/ nasprotni dogodek</span></p><p>(d) \(M(X) = \frac{3}{0{,}5} = 6\) metov <span class="nn-op">/ \(M = \frac rp\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-6">
+          <header class="sklop-header">
+            <span class="sklop-num">4.6</span>
+            <h2>Poissonova porazdelitev in aproksimacija binomske</h2>
+            <p>Število dogodkov v časovnem obdobju; redki dogodki.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Pri binomski \(X\) šteje uspehe v \(n\) ponovitvah, pri <strong>Poissonovi</strong> pa število realizacij dogodka v nekem <strong>časovnem obdobju</strong> \((0, t)\) (ali na površini, v prostornini): klici na minuto, stranke na uro, okvare v dnevu. \(X \sim \mathrm{Poiss}(\lambda)\):</p>
+            <div class="formula-card">\(P(X = k) = \dfrac{\lambda^k}{k!} e^{-\lambda}, \quad k = 0, 1, 2, \dots; \qquad M(X) = V(X) = \lambda\)</div>
+            <p>\(\lambda &gt; 0\) je pričakovano število realizacij v obdobju. Če se obdobje spremeni, se sorazmerno spremeni \(\lambda\) (3 utopljeni na 100 000 prebivalcev pomeni \(\lambda = 6\) za 200 000). Zaporedne člene računamo hitro z rekurzijo \(P(X = k+1) = \frac{\lambda}{k+1} P(X = k)\).</p>
+            <h4>Aproksimacija binomske s Poissonovo</h4>
+            <p>Če \(X \sim B(n, p)\) meri <strong>redek pojav</strong> v velikem številu poskusov (\(p \le 0{,}05\), \(n \ge 20\), oz. \(np &lt; 5\)), je \(B(n, p) \approx \mathrm{Poiss}(\lambda)\) z \(\lambda = np\). Računamo z eno potenco namesto z velikimi binomskimi koeficienti.</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Poissonova porazdelitev</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „na minuto / uro / dan“, „v povprečju \(\lambda\)“, „Poissonova“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Število strank na uradu v času uradnih ur je Poissonova spremenljivka s pričakovano vrednostjo 7. Verjetnost, da</p><p class="izjave-seznam">(a) prideta natanko dve stranki<br>(b) pride kvečjemu ena<br>(c) pridejo vsaj tri?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi \(\lambda\) za obdobje, o katerem sprašujejo.</p><div class="na-nalogi"><p>\(\lambda = 7\) <span class="nn-op">/ pričakovana vrednost</span></p></div></li>
+              <li><p class="korak">Natanko \(k\): vstavi v formulo.</p><div class="na-nalogi"><p>(a) \(P(X = 2) = \frac{7^2}{2!} e^{-7} = 24{,}5 \cdot 0{,}000912 = 0{,}0223\) <span class="nn-op">/ \(\frac{\lambda^k}{k!} e^{-\lambda}\)</span></p></div></li>
+              <li><p class="korak">„Kvečjemu“: seštej od 0. „Vsaj“: nasprotni dogodek.</p><div class="na-nalogi"><p>(b) \(P(X \le 1) = e^{-7}(1 + 7) = 0{,}0073\) <span class="nn-op">/ \(P(0) + P(1)\)</span></p><p>(c) \(P(X \ge 3) = 1 - e^{-7}(1 + 7 + 24{,}5)\) <span class="nn-op">/ nasprotni dogodek</span></p><p>\(= 1 - 0{,}0296 = 0{,}970\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Na uro pride v povprečju 3 klice. Verjetnost (a) natanko 2 klicev, (b) kvečjemu 1, (c) vsaj 3?</p><div class="na-nalogi"><p>\(\lambda = 3\) <span class="nn-op">/ pričakovana vrednost</span></p><p>(a) \(P(X = 2) = \frac{3^2}{2!} e^{-3} = 4{,}5 \cdot 0{,}0498 = 0{,}224\) <span class="nn-op">/ \(\frac{\lambda^k}{k!} e^{-\lambda}\)</span></p><p>(b) \(P(X \le 1) = e^{-3}(1 + 3) = 0{,}199\) <span class="nn-op">/ \(P(0) + P(1)\)</span></p><p>(c) \(P(X \ge 3) = 1 - e^{-3}(1 + 3 + 4{,}5) = 0{,}577\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              <li><p class="korak">Na stran knjige je v povprečju 5 tipkarskih napak. Verjetnost (a) natanko 2 napak, (b) kvečjemu 1, (c) vsaj 3?</p><div class="na-nalogi"><p>\(\lambda = 5\) <span class="nn-op">/ pričakovana vrednost</span></p><p>(a) \(P(X = 2) = \frac{5^2}{2!} e^{-5} = 12{,}5 \cdot 0{,}00674 = 0{,}0842\) <span class="nn-op">/ \(\frac{\lambda^k}{k!} e^{-\lambda}\)</span></p><p>(b) \(P(X \le 1) = e^{-5}(1 + 5) = 0{,}0404\) <span class="nn-op">/ \(P(0) + P(1)\)</span></p><p>(c) \(P(X \ge 3) = 1 - e^{-5}(1 + 5 + 12{,}5) = 0{,}875\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Aproksimacija binomske s Poissonovo</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> binomska situacija z zelo majhnim \(p\) in velikim \(n\); „ocena verjetnosti“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Verjetnost, da posameznik zboli zaradi reakcije na cepivo, je 0,001. Kakšna je verjetnost, da od 2000 cepljenih</p><p class="izjave-seznam">(a) zbolijo natanko trije<br>(b) zbolijo več kot dva?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preveri pogoje in izračunaj \(\lambda = np\).</p><div class="na-nalogi"><p>\(p = 0{,}001 \le 0{,}05\), \(n = 2000 \ge 20\) ✓ <span class="nn-op">/ pogoja</span></p><p>\(\lambda = 2000 \cdot 0{,}001 = 2\) <span class="nn-op">/ \(\lambda = np\)</span></p></div></li>
+              <li><p class="korak">Računaj kot s Poissonovo.</p><div class="na-nalogi"><p>(a) \(P(X = 3) \approx \frac{2^3}{3!} e^{-2} = 0{,}180\) <span class="nn-op">/ \(\frac{\lambda^k}{k!} e^{-\lambda}\)</span></p><p>(b) \(P(X \gt 2) = 1 - e^{-2}(1 + 2 + 2) = 1 - 0{,}677 = 0{,}323\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Verjetnost okvare izdelka je 0,002. Kakšna je verjetnost, da je med 1500 izdelki (a) natanko 3 okvarjenih, (b) več kot 2?</p><div class="na-nalogi"><p>\(p = 0{,}002 \le 0{,}05\), \(n = 1500 \ge 20\) ✓ <span class="nn-op">/ pogoja</span></p><p>\(\lambda = 1500 \cdot 0{,}002 = 3\) <span class="nn-op">/ \(\lambda = np\)</span></p><p>(a) \(P(X = 3) \approx \frac{3^3}{3!} e^{-3} = 0{,}224\) <span class="nn-op">/ \(\frac{\lambda^k}{k!} e^{-\lambda}\)</span></p><p>(b) \(P(X \gt 2) = 1 - e^{-3}(1 + 3 + 4{,}5) = 0{,}577\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              <li><p class="korak">Verjetnost, da je srečka dobitna, je 0,002. Kupimo 500 srečk. Verjetnost (a) natanko 3 dobitnih, (b) več kot 2?</p><div class="na-nalogi"><p>\(p = 0{,}002 \le 0{,}05\), \(n = 500 \ge 20\) ✓ <span class="nn-op">/ pogoja</span></p><p>\(\lambda = 500 \cdot 0{,}002 = 1\) <span class="nn-op">/ \(\lambda = np\)</span></p><p>(a) \(P(X = 3) \approx \frac{1^3}{3!} e^{-1} = 0{,}0613\) <span class="nn-op">/ \(\frac{\lambda^k}{k!} e^{-\lambda}\)</span></p><p>(b) \(P(X \gt 2) = 1 - e^{-1}(1 + 1 + 0{,}5) = 0{,}0803\) <span class="nn-op">/ nasprotni dogodek</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Parameter iz opazovanih podatkov</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je frekvenčna tabela opazovanj in predpostavka o porazdelitvi; parametra ni.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Število slabih izdelkov v dnevu: 0–10 slabih, število dni 2, 3, 8, 9, 13, 7, 6, 4, 2, 2, 1. Ob predpostavki Poissonove porazdelitve izračunajte verjetnost, da sta v danem dnevu manj kot dva slaba izdelka. (zbirka 3.11)</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Parameter oceni iz povprečja podatkov (\(M(X) = \lambda\)).</p><div class="na-nalogi"><p>\(N = 2 + 3 + 8 + \dots + 1 = 57\) dni <span class="nn-op">/ vsota frekvenc</span></p><p>\(\sum x_i f_i = 0 \cdot 2 + 1 \cdot 3 + 2 \cdot 8 + \dots + 10 \cdot 1 = 241\) <span class="nn-op">/ vrednost · frekvenca</span></p><p>\(\lambda = \bar x = \frac{241}{57} = 4{,}228\) <span class="nn-op">/ \(\bar x = \frac{\sum x_i f_i}{N}\)</span></p></div></li>
+              <li><p class="korak">Izračunaj zahtevano verjetnost.</p><div class="na-nalogi"><p>\(P(X \lt 2) = e^{-4{,}228}(1 + 4{,}228)\) <span class="nn-op">/ \(P(0) + P(1)\)</span></p><p>\(= 0{,}0146 \cdot 5{,}228 = 0{,}076\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Število klicev v minuti 0, 1, 2, 3, 4 smo opazili 10-, 20-, 12-, 6- in 2-krat. Ob predpostavki Poissonove porazdelitve izračunaj \(P(X \lt 2)\).</p><div class="na-nalogi"><p>\(N = 50\) <span class="nn-op">/ vsota frekvenc</span></p><p>\(\sum x_i f_i = 0 + 20 + 24 + 18 + 8 = 70\) <span class="nn-op">/ vrednost · frekvenca</span></p><p>\(\lambda = \frac{70}{50} = 1{,}4\) <span class="nn-op">/ \(\bar x\)</span></p><p>\(P(X \lt 2) = e^{-1{,}4}(1 + 1{,}4) = 0{,}592\) <span class="nn-op">/ \(P(0) + P(1)\)</span></p></div></li>
+              <li><p class="korak">Število napak na kosu blaga 0, 1, 2, 3 smo opazili 30-, 15-, 4- in 1-krat. Ob predpostavki Poissonove porazdelitve izračunaj \(P(X \lt 2)\).</p><div class="na-nalogi"><p>\(N = 50\) <span class="nn-op">/ vsota frekvenc</span></p><p>\(\sum x_i f_i = 0 + 15 + 8 + 3 = 26\) <span class="nn-op">/ vrednost · frekvenca</span></p><p>\(\lambda = \frac{26}{50} = 0{,}52\) <span class="nn-op">/ \(\bar x\)</span></p><p>\(P(X \lt 2) = e^{-0{,}52}(1 + 0{,}52) = 0{,}904\) <span class="nn-op">/ \(P(0) + P(1)\)</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 3. poglavja zbirke (Diskretne slučajne spremenljivke).</p>
+          </div>
+          <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
+            <p>\(X \sim \begin{pmatrix} -1 &amp; 0 &amp; 1 \\ \frac14 &amp; \frac12 &amp; a \end{pmatrix}\). (a) Določite \(a\). (b) \(M(X)\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(\frac14 + \frac12 + a = 1 \Rightarrow a = \frac14\). (b) \(M(X) = -1 \cdot \frac14 + 0 + 1 \cdot \frac14 = 0\).</p></details></article>
+          <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
+            <p>\(X \sim \begin{pmatrix} 0 &amp; 2 &amp; 4 \\ \frac13 &amp; \frac13 &amp; \frac13 \end{pmatrix}\). \(M(X)\) in \(\sigma(X)\)?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(M(X) = \frac{0 + 2 + 4}{3} = 2\). \(\sum p_i x_i^2 = \frac{0 + 4 + 16}{3} = 6{,}667\), \(V(X) = 6{,}667 - 4 = 2{,}667\), \(\sigma(X) = 1{,}633\).</p></details></article>
+          <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
+            <p>Kocka ima 2 rdeči in 4 modre ploskve, vržemo jo 15-krat; \(X\) je število rdečih. (a) Zakon? (b) Funkcijska oblika. (c) \(M(X)\). (d) \(P(X = 3)\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Binomska: 15 neodvisnih metov, \(p = \frac26 = \frac13\): \(X \sim B(15, \frac13)\). (b) \(P(X = k) = \binom{15}{k}\left(\frac13\right)^k\left(\frac23\right)^{15-k}\), \(k = 0, \dots, 15\). (c) \(M(X) = 15 \cdot \frac13 = 5\): v povprečju pade rdeča 5-krat. (d) \(P(X = 3) = \binom{15}{3}\left(\frac13\right)^3\left(\frac23\right)^{12} = 455 \cdot 0{,}037037 \cdot 0{,}0077073 = 0{,}130\).</p></details></article>
+          <article class="st-naloga" id="z4"><h3>Naloga 4</h3>
+            <p>Izdelek je dober z verjetnostjo 0,8. Izberemo 10 izdelkov, \(X\) je število dobrih. (a) Zakon? (b) Funkcijska oblika. (c) \(M(X)\), \(\sigma(X)\). (d) Verjetnost, da so vsaj trije in ne več kot pet dobrih?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(X \sim B(10;\ 0{,}8)\). (b) \(P(X = k) = \binom{10}{k} 0{,}8^k 0{,}2^{10-k}\). (c) \(M(X) = 8\), \(V(X) = 10 \cdot 0{,}8 \cdot 0{,}2 = 1{,}6\), \(\sigma(X) = 1{,}26\): v povprečju je 8 dobrih, odklon približno 1,3 izdelka. (d) \(P(3 \le X \le 5) = P(3) + P(4) + P(5) = 0{,}00079 + 0{,}00551 + 0{,}02642 = 0{,}0327\).</p></details></article>
+          <article class="st-naloga" id="z5"><h3>Naloga 5</h3>
+            <p>Dvanajstkrat izberemo eno od števil 1–9. Verjetnost, da so natanko štiri deljiva s 3?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Deljiva s 3 so 3, 6, 9: \(p = \frac39 = \frac13\). \(X \sim B(12, \frac13)\): \(P(X = 4) = \binom{12}{4}\left(\frac13\right)^4\left(\frac23\right)^8 = 495 \cdot \frac{256}{531441} = 0{,}238\).</p></details></article>
+          <article class="st-naloga" id="z6"><h3>Naloga 6</h3>
+            <p>Paketi s 100 ploščami; \(X\) je število slabih plošč v paketu. V 200 paketih: 0 slabih: 109, 1: 65, 2: 22, 3: 3, 4: 1. Ob predpostavki binomske porazdelitve izračunajte verjetnost, da sta v paketu manj kot dve slabi plošči.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Povprečje slabih v paketu: \(\bar x = \frac{0 \cdot 109 + 1 \cdot 65 + 2 \cdot 22 + 3 \cdot 3 + 4 \cdot 1}{200} = \frac{122}{200} = 0{,}61\). Iz \(M(X) = np\): \(p = \frac{0{,}61}{100} = 0{,}0061\). \(X \sim B(100;\ 0{,}0061)\): \(P(X &lt; 2) = 0{,}9939^{100} + 100 \cdot 0{,}0061 \cdot 0{,}9939^{99} = 0{,}5427 + 0{,}3331 = 0{,}875\). (S Poissonovo aproksimacijo \(\lambda = 0{,}61\): \(e^{-0{,}61}(1 + 0{,}61) = 0{,}874\).)</p></details></article>
+          <article class="st-naloga" id="z7"><h3>Naloga 7</h3>
+            <p>\(X \sim \mathrm{Poiss}(5)\). (a) Funkcijska oblika. (b) \(M(X)\), \(\sigma(X)\). (c) \(P(X \ge 3)\).</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) \(P(X = k) = \frac{5^k}{k!} e^{-5}\), \(k = 0, 1, \dots\) (b) \(M(X) = 5\), \(\sigma(X) = \sqrt5 = 2{,}24\). (c) \(1 - e^{-5}(1 + 5 + 12{,}5) = 1 - 0{,}1247 = 0{,}875\).</p></details></article>
+          <article class="st-naloga" id="z8"><h3>Naloga 8</h3>
+            <p>Povprečno 2,5 klica na minuto (Poissonova). Verjetnost, da v določeni minuti (a) ni nobenega klica, (b) sta natanko 2 klica?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(\lambda = 2{,}5\). (a) \(P(X = 0) = e^{-2{,}5} = 0{,}082\). (b) \(P(X = 2) = \frac{2{,}5^2}{2} e^{-2{,}5} = 0{,}257\).</p></details></article>
+          <article class="st-naloga" id="z9"><h3>Naloga 9</h3>
+            <p>V povprečju se utopijo trije ljudje na 100 000 prebivalcev letno. Verjetnost, da bodo v mestu z 200 000 prebivalci v enem letu več kot 4 in ne več kot 8 utopljenih?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Za 200 000 prebivalcev: \(\lambda = 6\). \(P(4 &lt; X \le 8) = P(5) + P(6) + P(7) + P(8) = e^{-6}\left(\frac{6^5}{5!} + \frac{6^6}{6!} + \frac{6^7}{7!} + \frac{6^8}{8!}\right) = 0{,}1606 + 0{,}1606 + 0{,}1377 + 0{,}1033 = 0{,}562\).</p></details></article>
+          <article class="st-naloga" id="z10"><h3>Naloga 10</h3>
+            <p>Število slabih izdelkov v dnevu je Poissonova spremenljivka z varianco 5,2. Strošek slabega izdelka je 40 €. Verjetnost, da stroški v dnevu ne presežejo 200 €?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Pri Poissonovi je \(\lambda = V(X) = 5{,}2\). Stroški \(40X \le 200 \Leftrightarrow X \le 5\). \(P(X \le 5) = e^{-5{,}2}\sum_{k=0}^{5} \frac{5{,}2^k}{k!} = 0{,}581\).</p></details></article>
+          <article class="st-naloga" id="z11"><h3>Naloga 11</h3>
+            <p>Opazovanja slabih izdelkov po dnevih (glej nalogo 8). \(P(X &lt; 2)\)?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>57 dni, \(\lambda = \frac{241}{57} = 4{,}228\). \(P(X &lt; 2) = e^{-4{,}228}(1 + 4{,}228) = 0{,}076\).</p></details></article>
+          <article class="st-naloga" id="z12"><h3>Naloga 12</h3>
+            <p>Med ljudmi je 1 % levičarjev. Ocena verjetnosti, da med 200 ljudmi ne bodo več kot trije levičarji?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(X \sim B(200;\ 0{,}01)\), \(p \le 0{,}05\), \(n \ge 20\): Poissonova z \(\lambda = 2\). \(P(X \le 3) \approx e^{-2}\left(1 + 2 + 2 + \frac43\right) = 0{,}857\) (točno binomsko 0,858).</p></details></article>
+          <article class="st-naloga" id="z13"><h3>Naloga 13</h3>
+            <p>Žarnica je dobra z verjetnostjo 0,8. \(X\) je število izborov, potrebnih, da naletimo na drugo neuporabno žarnico. (a) \(M(X)\), \(\sigma(X)\). (b) Verjetnost, da na drugo neuporabno naletimo pri tretjem ali četrtem izboru?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>„Uspeh“ je neuporabna žarnica: \(p = 0{,}2\), \(r = 2\): \(X \sim B_N(2;\ 0{,}2)\). (a) \(M(X) = \frac{2}{0{,}2} = 10\), \(V(X) = \frac{2 \cdot 0{,}8}{0{,}04} = 40\), \(\sigma(X) = 6{,}32\): v povprečju 10 izborov. (b) \(P(3) + P(4) = \binom21 0{,}2^2 0{,}8 + \binom31 0{,}2^2 0{,}8^2 = 0{,}064 + 0{,}0768 = 0{,}141\).</p></details></article>
+          <article class="st-naloga" id="z14"><h3>Naloga 14</h3>
+            <p>Modre in zelene žoge v razmerju 3 : 2. Trgovka odpira škatle, dokler ne dobi treh zelenih. (a) Verjetnost, da odpre natanko pet škatel? (b) Več kot pet? (c) Koliko v povprečju?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(p = \frac25 = 0{,}4\), \(r = 3\): \(X \sim B_N(3;\ 0{,}4)\). (a) \(P(X = 5) = \binom42 0{,}4^3 0{,}6^2 = 0{,}138\). (b) \(P(X &gt; 5) = 1 - [P(3) + P(4) + P(5)] = 1 - (0{,}064 + 0{,}1152 + 0{,}1382) = 0{,}683\). (c) \(M(X) = \frac{3}{0{,}4} = 7{,}5\) škatle.</p></details></article>
+          <article class="st-naloga" id="z15"><h3>Naloga 15</h3>
+            <p>20 % varovalk je slabih. Testiramo, dokler ne odkrijemo prve slabe. Verjetnost, da jo najdemo v manj kot šestih poskusih?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>\(X \sim B_N(1;\ 0{,}2)\): \(P(X = k) = 0{,}2 \cdot 0{,}8^{k-1}\). \(P(X \le 5) = 1 - P(\text{prvih 5 dobrih}) = 1 - 0{,}8^5 = 0{,}672\).</p></details></article>
+          <article class="st-naloga" id="z16"><h3>Naloga 16</h3>
+            <p>Strošek izdelka je 210 €, uporaben je z verjetnostjo 0,82. Naročilo za 8 izdelkov po 295 €. Verjetnost, da podjetnik ne bo imel izgube?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Podjetnik izdeluje, dokler nima 8 uporabnih: \(X\) (število izdelanih) \(\sim B_N(8;\ 0{,}82)\). Prihodek \(8 \cdot 295 = 2360\) €, stroški \(210X\). Brez izgube: \(210X \le 2360 \Rightarrow X \le 11{,}24\), torej \(X \le 11\).</p><p>\(P(X \le 11) = \sum_{k=8}^{11}\binom{k-1}{7} 0{,}82^8 0{,}18^{k-8} = 0{,}2044 + 0{,}2944 + 0{,}2384 + 0{,}1431 = 0{,}880\).</p></details></article>
+        </section>
+
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>Pri binomski uporabiš \(p\) napačnega dogodka (dobri namesto slabih).</li>
+            <li>Zamenjaš binomsko (dano število ponovitev) in negativno binomsko (dano število uspehov).</li>
+            <li>Pri negativni binomski začneš seštevati pri \(k = 0\) namesto pri \(k = r\).</li>
+            <li>\(\lambda\) ne prilagodiš obdobju (na 100 000 → na 200 000).</li>
+            <li>Pri varianci pozabiš odšteti \(M(X)^2\).</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+          </div>
+        </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/statistika/snov/osnove_verjetnosti/osnove_verjetnosti_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Osnove verjetnosti</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/statistika/snov/zvezne_spremenljivke/zvezne_spremenljivke_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Zvezne slučajne spremenljivke</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Modeli in protokoli</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Naprave in mediji</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -76,17 +75,22 @@
             </div>
             <p>Vrata: HTTP 80, HTTPS 443, SSH 22, DNS 53, DHCP 67/68. <strong>DHCP</strong> dodeli IP naslove, <strong>DNS</strong> prevaja imena v IP, <strong>ARP</strong> IP v MAC.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Umesti protokol</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na kateri plasti dela in kaj počne DNS?</p></div>
+              <h4>Naloga 1: Umesti protokol</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »plast«, »protokol«.</p><ul class="kljucne"><li>„OSI“</li><li>„DNS“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na kateri plasti dela in kaj počne DNS?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Plast.</p><div class="na-nalogi"><p>Aplikacijska (7).</p></div></li>
               <li><p class="korak">Transport.</p><div class="na-nalogi"><p>Običajno UDP, vrata 53.</p></div></li>
               <li><p class="korak">Naloga.</p><div class="na-nalogi"><p>Prevede www.primer.si v IP naslov.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Na kateri plasti dela in kaj počne DHCP?</p><div class="na-nalogi"><p>aplikacijska (7) <span class="nn-op">/ plast</span></p><p>UDP, vrata 67 in 68 <span class="nn-op">/ transport</span></p><p>dodeli IP naslov, masko, prehod in DNS <span class="nn-op">/ naloga</span></p></div></li>
+              <li><p class="korak">Na kateri plasti dela in kaj počne HTTPS?</p><div class="na-nalogi"><p>aplikacijska (7) <span class="nn-op">/ plast</span></p><p>TCP, vrata 443 <span class="nn-op">/ transport</span></p><p>šifriran prenos spletnih strani (TLS) <span class="nn-op">/ naloga</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -109,39 +113,27 @@
               <li>mediji: <strong>UTP</strong> Cat5e/6 (do 100 m), <strong>optika</strong> (enorodovna za velike razdalje, večrodovna), topologije zvezda, obroč, mreža.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Izberi napravo</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dve ločeni omrežji 192.168.1.0/24 in 192.168.2.0/24 morata komunicirati. Katera naprava?</p></div>
+              <h4>Naloga 2: Izberi napravo</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »poveži omrežji«.</p><ul class="kljucne"><li>„usmerjevalnik“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dve ločeni omrežji 192.168.1.0/24 in 192.168.2.0/24 morata komunicirati. Katera naprava?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi.</p><div class="na-nalogi"><p>Različni podomrežji → potrebna 3. plast.</p></div></li>
               <li><p class="korak">Naprava.</p><div class="na-nalogi"><p>Usmerjevalnik (ali L3 stikalo).</p></div></li>
               <li><p class="korak">Nastavitev.</p><div class="na-nalogi"><p>Vsak računalnik ima privzeti prehod = vmesnik usmerjevalnika.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">V pisarni je treba 20 računalnikov povezati v isto lokalno omrežje.</p><div class="na-nalogi"><p>isto podomrežje → dovolj 2. plast <span class="nn-op">/ ugotovi</span></p><p>stikalo <span class="nn-op">/ naprava</span></p><p>vsi naslovi v istem podomrežju, npr. 192.168.1.0/24 <span class="nn-op">/ nastavitev</span></p></div></li>
+              <li><p class="korak">Šolsko omrežje z zasebnimi naslovi mora na internet.</p><div class="na-nalogi"><p>zasebni naslovi → potrebna 3. plast in NAT <span class="nn-op">/ ugotovi</span></p><p>usmerjevalnik z NAT in požarnim zidom <span class="nn-op">/ naprava</span></p><p>privzeti prehod = notranji vmesnik usmerjevalnika <span class="nn-op">/ nastavitev</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Umesti protokol</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Izberi napravo</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -155,6 +147,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_racunalnistvo/snov/rac_strojna_oprema/rac_strojna_oprema_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Strojna oprema in predstavitev podatkov</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_racunalnistvo/snov/rac_naslavljanje/rac_naslavljanje_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>IP naslavljanje, podomrežja in VLAN</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

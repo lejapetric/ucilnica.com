@@ -24,11 +24,11 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.1</span>
           <h1>Osnove logike</h1>
-          <p>Izjave, logične povezave (negacija, konjunkcija, disjunkcija, implikacija, ekvivalenca), sestavljene izjave, vrstni red operacij, tavtologije in enakovredne izjave. Stran je razdeljena po podpoglavjih maturitetnega kataloga; pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Izjave, logične povezave (negacija, konjunkcija, disjunkcija, implikacija, ekvivalenca), sestavljene izjave, vrstni red operacij, tavtologije in enakovredne izjave. Stran je razdeljena po podpoglavjih maturitetnega kataloga; pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>5</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>12</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~50 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>13</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>50 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -51,20 +51,27 @@
         <!-- /LIST-FORMUL -->
 
         <!-- ============ MATURA FORMULE ============ -->
-        <div class="matura-formule">
-          <h3>Oznake na maturi</h3>
-          <p>V dodatku kataloga (matematične oznake) so za <strong>logiko</strong> navedeni ti simboli. Formul za logiko na listu s formulami ni, zato morajo biti resničnostne tabele v glavi.</p>
-          <div class="matura-grid">
-            <div class="matura-levo">
-              <ul>
-                <li><strong>Negacija:</strong> \(\neg A\) (ne \(A\))</li>
-                <li><strong>Konjunkcija:</strong> \(A \land B\) (\(A\) in \(B\))</li>
-                <li><strong>Disjunkcija:</strong> \(A \lor B\) (\(A\) ali \(B\))</li>
-                <li><strong>Implikacija:</strong> \(A \Rightarrow B\) (če \(A\), potem \(B\))</li>
-                <li><strong>Ekvivalenca:</strong> \(A \Leftrightarrow B\) (\(A\) natanko tedaj, ko \(B\))</li>
-                <li><strong>Kvantifikatorja:</strong> \(\forall\) (za vsak), \(\exists\) (obstaja)</li>
-              </ul>
-            </div>
+        <div class="matura-formule matura-logika">
+          <h3>Zapomni si</h3>
+          <p>Teh simbolov in resničnostne tabele ni na listu s formulami, zato jih moraš znati na pamet.</p>
+          <div class="lz-grid">
+            <ul class="lz-znaki">
+              <li><span class="lz-simbol">\(\neg A\)</span><span class="lz-ime">Negacija</span><span class="lz-beri">ne \(A\)</span></li>
+              <li><span class="lz-simbol">\(A \land B\)</span><span class="lz-ime">Konjunkcija</span><span class="lz-beri">\(A\) in \(B\)</span></li>
+              <li><span class="lz-simbol">\(A \lor B\)</span><span class="lz-ime">Disjunkcija</span><span class="lz-beri">\(A\) ali \(B\)</span></li>
+              <li><span class="lz-simbol">\(A \Rightarrow B\)</span><span class="lz-ime">Implikacija</span><span class="lz-beri">če \(A\), potem \(B\)</span></li>
+              <li><span class="lz-simbol">\(A \Leftrightarrow B\)</span><span class="lz-ime">Ekvivalenca</span><span class="lz-beri">\(A\) natanko tedaj, ko \(B\)</span></li>
+              <li><span class="lz-simbol">\(\forall\)</span><span class="lz-ime">Univerzalni kvantifikator</span><span class="lz-beri">za vsak</span></li>
+              <li><span class="lz-simbol">\(\exists\)</span><span class="lz-ime">Eksistenčni kvantifikator</span><span class="lz-beri">obstaja</span></li>
+            </ul>
+            <figure class="lz-tabela">
+              <figcaption>Resničnostna tabela logičnih povezav</figcaption>
+              <table class="lz-mreza">
+                <thead><tr class="lz-grupa"><th colspan="2" class="lz-meja">izjavi</th><th colspan="5">vrednost sestavljene izjave</th></tr><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(\neg A\)</th><th>\(A \land B\)</th><th>\(A \lor B\)</th><th>\(A \Rightarrow B\)</th><th>\(A \Leftrightarrow B\)</th></tr></thead>
+                <tbody><tr><td class="lz-r">R</td><td class="lz-meja lz-r">R</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-r">R</td><td class="lz-r">R</td><td class="lz-r">R</td></tr><tr><td class="lz-r">R</td><td class="lz-meja lz-n">N</td><td class="lz-n">N</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-n">N</td><td class="lz-n">N</td></tr><tr><td class="lz-n">N</td><td class="lz-meja lz-r">R</td><td class="lz-r">R</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-r">R</td><td class="lz-n">N</td></tr><tr><td class="lz-n">N</td><td class="lz-meja lz-n">N</td><td class="lz-r">R</td><td class="lz-n">N</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-r">R</td></tr></tbody>
+              </table>
+              <p class="lz-legenda"><span class="lz-r">R</span> resnično <span class="lz-n">N</span> neresnično</p>
+            </figure>
           </div>
         </div>
 
@@ -77,7 +84,6 @@
             <li><a href="#sklop-3"><span class="kazalo-st">4.1.3</span> Vrstni red operacij</a></li>
             <li><a href="#sklop-4"><span class="kazalo-st">4.1.4</span> Tavtologija</a></li>
             <li><a href="#sklop-5"><span class="kazalo-st">4.1.5</span> Enakovredne izjave</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -100,138 +106,184 @@
             <p><strong>Izjava</strong> je poved, za katero lahko nedvoumno povemo, ali je <strong>pravilna</strong> ali <strong>nepravilna</strong>. Izjave označujemo z velikimi tiskanimi črkami \(A, B, C, \dots\)</p>
             <p>Vsaka izjava ima natanko eno <strong>logično vrednost</strong>: pravilna izjava ima vrednost \(1\) (pravilno, resnično), nepravilna pa vrednost \(0\) (nepravilno, neresnično). Tretje možnosti ni.</p>
 
-            <div class="concept-list two-col">
-              <div class="concept">
+            <div class="izjave">
+              <div class="izjave-stolpec izjave--da">
                 <h4>To so izjave</h4>
-                <p class="concept-desc">„Število 7 je praštevilo.“ (\(1\))<br>„\(2 + 2 = 5\).“ (\(0\))<br>„Ljubljana je glavno mesto Slovenije.“ (\(1\))</p>
+                <ul>
+                  <li><span class="iz-pov">„Število 7 je praštevilo.“</span><span class="iz-puscica">→</span><span class="iz-vr"><span class="pv lz-r">1</span></span></li>
+                  <li><span class="iz-pov">„\(2 + 2 = 5\).“</span><span class="iz-puscica">→</span><span class="iz-vr"><span class="pv lz-n">0</span></span></li>
+                  <li><span class="iz-pov">„Ljubljana je glavno mesto Slovenije.“</span><span class="iz-puscica">→</span><span class="iz-vr"><span class="pv lz-r">1</span></span></li>
+                </ul>
               </div>
-              <div class="concept">
+              <div class="izjave-stolpec izjave--ne">
                 <h4>To niso izjave</h4>
-                <p class="concept-desc">„Koliko je ura?“ (vprašanje)<br>„Zapri okno!“ (ukaz)<br>„\(x + 3 = 5\)“ (vrednost je odvisna od \(x\))<br>„Ta film je dober.“ (mnenje)</p>
+                <ul>
+                  <li><span class="iz-pov">„Koliko je ura?“</span><span class="iz-puscica">→</span><span class="iz-vr">vprašanje</span></li>
+                  <li><span class="iz-pov">„Zapri okno!“</span><span class="iz-puscica">→</span><span class="iz-vr">ukaz</span></li>
+                  <li><span class="iz-pov">„\(x + 3 = 5\)“</span><span class="iz-puscica">→</span><span class="iz-vr">odvisno od \(x\)</span></li>
+                  <li><span class="iz-pov">„Ta film je dober.“</span><span class="iz-puscica">→</span><span class="iz-vr">mnenje</span></li>
+                </ul>
               </div>
             </div>
 
-            <p>Poved s spremenljivko, kot je \(x + 3 = 5\), imenujemo <strong>izjavna forma</strong>. Izjava postane šele, ko spremenljivko zamenjamo s konkretnim številom (\(x = 2\): \(2 + 3 = 5\) je pravilna izjava) ali ko pred formo postavimo <strong>kvantifikator</strong>:</p>
-            <ul>
-              <li>\(\forall x\): „za vsak \(x\)“ (univerzalni kvantifikator). Izjava „\(\forall x \in \mathbb{R}: x^2 \ge 0\)“ je pravilna.</li>
-              <li>\(\exists x\): „obstaja (vsaj en) \(x\)“ (eksistenčni kvantifikator). Izjava „\(\exists x \in \mathbb{N}: x + 3 = 5\)“ je pravilna (\(x = 2\)).</li>
-            </ul>
-            <p>Za izjavo z \(\forall\) zadošča <strong>en protiprimer</strong>, da je nepravilna. Za izjavo z \(\exists\) zadošča <strong>en primer</strong>, da je pravilna.</p>
+            <p>Poved s spremenljivko, kot je \(x + 3 = 5\), imenujemo <strong>izjavna forma</strong>. Njena vrednost je odvisna od spremenljivke, zato ni izjava, razen če spremenljivko zamenjamo s konkretnim številom (\(x = 2\): \(2 + 3 = 5\) je pravilna izjava) ali pred formo postavimo <strong>kvantifikator</strong>.</p>
+            <div class="kv">
+              <h5 class="kv-naslov">Kvantifikatorja</h5>
+              <ul class="kv-seznam">
+                <li>
+                  <p class="kv-vrh"><span class="kv-znak">\(\forall\)</span><strong>Univerzalni kvantifikator</strong> – „za vsak“: izjava je pravilna, če forma velja za <strong>vsak</strong> \(x\). Da je nepravilna, zadošča <strong>en protiprimer</strong>.</p>
+                  <p class="kv-primer">Primer: \(\forall x \in \mathbb{R}: x^2 \ge 0\) je pravilna izjava.</p>
+                </li>
+                <li>
+                  <p class="kv-vrh"><span class="kv-znak">\(\exists\)</span><strong>Eksistenčni kvantifikator</strong> – „obstaja (vsaj en)“: izjava je pravilna, če forma velja za <strong>vsaj en</strong> \(x\). Da je pravilna, zadošča <strong>en primer</strong>.</p>
+                  <p class="kv-primer">Primer: \(\exists x \in \mathbb{N}: x + 3 = 5\) je pravilna izjava (\(x = 2\)).</p>
+                </li>
+              </ul>
+            </div>
 
             <h4>Pet logičnih povezav</h4>
             <p>Iz enostavnih izjav sestavljamo nove izjave z logičnimi povezavami. Vsaka povezava je natančno določena s <strong>pravilnostno (resničnostno) tabelo</strong>: tabela pove, kakšna je vrednost sestavljene izjave pri vsaki kombinaciji vrednosti enostavnih izjav.</p>
 
-            <div class="tabela-wrap">
-              <table class="tabela">
+            <p>Vsako povezavo si najlažje zapomniš z <strong>enim pravilom</strong>; zraven je njena resničnostna tabela.</p>
+            <div class="pravila">
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(\neg A\)</span><strong>Negacija</strong></div>
+                  <p class="pravilo-beri">„ni res, da \(A\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-r">1</span> → <span class="pv lz-n">0</span></li><li><span class="pv lz-n">0</span> → <span class="pv lz-r">1</span></li></ul>
+                  <p class="pravilo-opis">Obrne vrednost.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th class="lz-meja">\(A\)</th><th>\(\neg A\)</th></tr></thead><tbody><tr><td class="lz-meja lz-r">1</td><td class="lz-n">0</td></tr><tr><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \land B\)</span><strong>Konjunkcija</strong></div>
+                  <p class="pravilo-beri">„\(A\) in \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-r">1</span> in <span class="pv lz-r">1</span> → <span class="pv lz-r">1</span></li><li>drugače → <span class="pv lz-n">0</span></li></ul>
+                  <p class="pravilo-opis"><span class="pv lz-r">1</span> <strong>samo</strong>, ko sta <span class="pv lz-r">1</span> <strong>obe</strong> izjavi.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \land B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \lor B\)</span><strong>Disjunkcija</strong></div>
+                  <p class="pravilo-beri">„\(A\) ali \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-n">0</span> ali <span class="pv lz-n">0</span> → <span class="pv lz-n">0</span></li><li>drugače → <span class="pv lz-r">1</span></li></ul>
+                  <p class="pravilo-opis">„Ali“ je vključujoči: tudi <span class="pv lz-r">1</span> ali <span class="pv lz-r">1</span> → <span class="pv lz-r">1</span>.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \lor B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \Rightarrow B\)</span><strong>Implikacija</strong></div>
+                  <p class="pravilo-beri">„če \(A\), potem \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li><span class="pv lz-r">1</span> \(\Rightarrow\) <span class="pv lz-n">0</span> → <span class="pv lz-n">0</span></li><li>drugače → <span class="pv lz-r">1</span></li></ul>
+                  <p class="pravilo-opis">\(A\) je <em>predpostavka</em>, \(B\) <em>sklep</em>.</p>
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr></tbody></table>
+              </div>
+              <div class="pravilo">
+                <div class="pravilo-besedilo">
+                  <div class="pravilo-vrh"><span class="kv-znak">\(A \Leftrightarrow B\)</span><strong>Ekvivalenca</strong></div>
+                  <p class="pravilo-beri">„\(A\) natanko tedaj, ko \(B\)“</p>
+                  <ul class="pravilo-vrstice"><li>enaki vrednosti → <span class="pv lz-r">1</span></li><li>različni vrednosti → <span class="pv lz-n">0</span></li></ul>
+                  
+                </div>
+                <table class="lz-mreza lz-mala"><thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Leftrightarrow B\)</th></tr></thead><tbody><tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td></tr><tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-n">0</td></tr><tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td></tr></tbody></table>
+              </div>
+            </div>
+
+            <p class="kv-naslov">Resničnostna tabela vseh povezav</p>
+            <p class="rt-opomba">Vseh pet povezav zbranih v eni tabeli: v vsaki vrstici je ena kombinacija vrednosti \(A\) in \(B\), v stolpcih pa vrednost vsake povezave.</p>
+            <p class="rt-opomba">Vrednosti lahko pišeš z <strong>1 in 0</strong> ali z <strong>R in N</strong> (resnično, neresnično). Oboje je pravilno, le v isti nalogi ostani pri enem zapisu.</p>
+            <div class="rt-dve">
+              <figure class="rt-tabela"><figcaption>Z 1 in 0</figcaption>
+              <div class="tabela-wrap">
+              <table class="tabela lz-mreza">
                 <thead>
-                  <tr><th>\(A\)</th><th>\(B\)</th><th>\(\neg A\)</th><th>\(A \land B\)</th><th>\(A \lor B\)</th><th>\(A \Rightarrow B\)</th><th>\(A \Leftrightarrow B\)</th></tr>
+                  <tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(\neg A\)</th><th>\(A \land B\)</th><th>\(A \lor B\)</th><th>\(A \Rightarrow B\)</th><th>\(A \Leftrightarrow B\)</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-                  <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="poudarek">0</td><td>0</td></tr>
-                  <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-                  <tr><td>0</td><td>0</td><td>1</td><td>0</td><td class="poudarek">0</td><td>1</td><td>1</td></tr>
+                  <tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td></tr>
+                  <tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-n">0</td></tr>
+                  <tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-n">0</td></tr>
+                  <tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-r">1</td></tr>
                 </tbody>
               </table>
             </div>
-
-            <p>Tabele si najlažje zapomniš z <strong>enim stavkom za vsako povezavo</strong>:</p>
-            <div class="concept-list two-col">
-              <div class="concept">
-                <h4>Negacija \(\neg A\) — „ni res, da \(A\)“</h4>
-                <p class="concept-desc">Obrne vrednost: \(1 \to 0\), \(0 \to 1\).</p>
-              </div>
-              <div class="concept">
-                <h4>Konjunkcija \(A \land B\) — „\(A\) in \(B\)“</h4>
-                <p class="concept-desc">Pravilna <strong>samo</strong>, ko sta pravilni <strong>obe</strong> izjavi.</p>
-              </div>
-              <div class="concept">
-                <h4>Disjunkcija \(A \lor B\) — „\(A\) ali \(B\)“</h4>
-                <p class="concept-desc">Nepravilna <strong>samo</strong>, ko sta nepravilni <strong>obe</strong>. „Ali“ je vključujoči: pravilna je tudi, ko sta pravilni obe.</p>
-              </div>
-              <div class="concept">
-                <h4>Implikacija \(A \Rightarrow B\) — „če \(A\), potem \(B\)“</h4>
-                <p class="concept-desc">Nepravilna <strong>samo</strong> v primeru \(1 \Rightarrow 0\). \(A\) je <em>predpostavka</em>, \(B\) <em>sklep</em>.</p>
-              </div>
-              <div class="concept">
-                <h4>Ekvivalenca \(A \Leftrightarrow B\) — „\(A\) natanko tedaj, ko \(B\)“</h4>
-                <p class="concept-desc">Pravilna, ko imata izjavi <strong>enako</strong> vrednost.</p>
-              </div>
+              </figure>
+              <figure class="rt-tabela"><figcaption>Z R in N</figcaption>
+              <div class="tabela-wrap">
+              <table class="tabela lz-mreza">
+                <thead>
+                  <tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(\neg A\)</th><th>\(A \land B\)</th><th>\(A \lor B\)</th><th>\(A \Rightarrow B\)</th><th>\(A \Leftrightarrow B\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="lz-r">R</td><td class="lz-meja lz-r">R</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-r">R</td><td class="lz-r">R</td><td class="lz-r">R</td></tr>
+                  <tr><td class="lz-r">R</td><td class="lz-meja lz-n">N</td><td class="lz-n">N</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-n">N</td><td class="lz-n">N</td></tr>
+                  <tr><td class="lz-n">N</td><td class="lz-meja lz-r">R</td><td class="lz-r">R</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-r">R</td><td class="lz-n">N</td></tr>
+                  <tr><td class="lz-n">N</td><td class="lz-meja lz-n">N</td><td class="lz-r">R</td><td class="lz-n">N</td><td class="lz-n">N</td><td class="lz-r">R</td><td class="lz-r">R</td></tr>
+                </tbody>
+              </table>
+            </div>
+              </figure>
             </div>
 
-            <h4>Zakaj je implikacija pravilna, ko je predpostavka nepravilna?</h4>
-            <p>Implikacija je obljuba: „Če bo jutri sončno, gremo na izlet.“ Obljubo prelomimo <strong>samo</strong>, če je sončno (\(A = 1\)) in ne gremo na izlet (\(B = 0\)). Če ni sončno (\(A = 0\)), obljube ne moremo prelomiti, ne glede na to, ali gremo ali ne, zato je implikacija pravilna.</p>
-            <p>Implikacijo si lahko predstaviš tudi z množicami: \(A \Rightarrow B\) je kot „množica \(A\) leži v množici \(B\)“. Kdor je v \(A\), je zagotovo tudi v \(B\); kdor ni v \(A\), je lahko kjer koli.</p>
-            <figure class="slika">
-<svg viewBox="0 0 420 220" role="img" aria-label="Množica A leži v množici B" xmlns="http://www.w3.org/2000/svg">
-<rect x="10" y="10" width="400" height="200" rx="10" fill="none" stroke="#C9CDE0"/>
-<text x="22" y="32" class="s-txt-muted">U</text>
-<ellipse cx="220" cy="112" rx="150" ry="85" class="s-lik-2"/>
-<ellipse cx="185" cy="118" rx="70" ry="45" class="s-lik"/>
-<text x="185" y="123" text-anchor="middle" class="s-txt-k1">A</text>
-<text x="325" y="70" text-anchor="middle" class="s-txt-k3">B</text>
-<circle cx="160" cy="135" r="4" class="s-tocka"/><text x="170" y="140" class="s-txt-muted">(1, 1)</text>
-<circle cx="300" cy="125" r="4" class="s-tocka"/><text x="310" y="130" class="s-txt-muted">(0, 1)</text>
-<circle cx="392" cy="196" r="4" class="s-tocka"/><text x="384" y="200" class="s-txt-muted" text-anchor="end">(0, 0)</text>
-<text x="398" y="32" class="s-txt-muted" text-anchor="end">točke: (A, B)</text>
-</svg>
-<figcaption>Implikacija \(A \Rightarrow B\) kot množici: \(A\) leži v \(B\). Točka v \(A\), ki bi bila zunaj \(B\) (\(A = 1\), \(B = 0\)), ne obstaja, zato je to edina vrstica, kjer je implikacija nepravilna.</figcaption>
-</figure>
-
-            <p>Različni jezikovni zapisi iste implikacije \(A \Rightarrow B\):</p>
-            <ul>
-              <li>„Če \(A\), potem \(B\).“ / „Iz \(A\) sledi \(B\).“</li>
-              <li>„\(A\) je <strong>zadosten</strong> pogoj za \(B\).“ / „\(B\) je <strong>potreben</strong> pogoj za \(A\).“</li>
-              <li>„\(B\), če \(A\).“ / „\(A\) samo, če \(B\).“</li>
-            </ul>
           </div>
 
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Ali je poved izjava?</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Katere povedi so izjave? (a) \(5\) je sodo število. (b) Reši enačbo! (c) \(x^2 = 4\). (d) Za vsako realno število \(x\) velja \(x^2 = 4\).</p></div>
+              <h4>Naloga 1: Ali je poved izjava?</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> naštetih je več povedi, ti pa izbereš tiste, ki so izjave.</p><ul class="kljucne"><li>„katere povedi so izjave“</li><li>„obkrožite izjave“</li><li>„ali je poved izjava“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Za vsako poved se vprašaj: ali lahko odgovorim samo s „pravilno“ ali „nepravilno“?</p><div class="na-nalogi"><p>(a) Da, odgovor je „nepravilno“. (b) Ne, na ukaz ne moremo odgovoriti s pravilno ali nepravilno. (c) Ne vemo, dokler ne poznamo \(x\). (d) Da.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Katere povedi so izjave?</p><p class="izjave-seznam">(a) \(5\) je sodo število.<br>(b) Reši enačbo!<br>(c) \(x^2 = 4\).<br>(d) Za vsako realno število \(x\) velja \(x^2 = 4\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Za vsako poved se vprašaj: ali lahko odgovorim samo s „pravilno“ ali „nepravilno“?</p><div class="na-nalogi"><p>(a) Da, odgovor je „nepravilno“.<br>(b) Ne, na ukaz ne moremo odgovoriti s pravilno ali nepravilno.<br>(c) Ne vemo, dokler ne poznamo \(x\).<br>(d) Da.</p></div></li>
               <li><p class="korak">Vprašanja, ukazi, želje, vzkliki in mnenja (lep, dober, zanimiv) niso izjave.</p><div class="na-nalogi"><p>(b) „Reši enačbo!“ je ukaz, zato ni izjava.</p></div></li>
-              <li><p class="korak">Poved s prosto spremenljivko je izjavna forma, ne izjava. S kvantifikatorjem (\(\forall x\), \(\exists x\)) pa postane izjava.</p><div class="na-nalogi"><p>(c) \(x^2 = 4\) ima prosto spremenljivko \(x\), zato je izjavna forma. (d) ima „za vsako“, zato je izjava.</p></div></li>
-              <li><p class="korak">Matematična trditev je izjava tudi, če je nepravilna. Določi še vrednosti.</p><div class="na-nalogi"><p>(a) je izjava z vrednostjo \(0\). (d) je izjava z vrednostjo \(0\), protiprimer je \(x = 0\). Izjavi sta torej (a) in (d).</p></div></li>
+              <li><p class="korak">Poved s prosto spremenljivko je izjavna forma, ne izjava. S kvantifikatorjem (\(\forall x\), \(\exists x\)) pa postane izjava.</p><div class="na-nalogi"><p>(c) \(x^2 = 4\) ima prosto spremenljivko \(x\), zato je izjavna forma.<br>(d) ima „za vsako“, zato je izjava.</p></div></li>
+              <li><p class="korak">Matematična trditev je izjava tudi, če je nepravilna. Določi še vrednosti.</p><div class="na-nalogi"><p>(a) je izjava z vrednostjo \(0\).<br>(d) je izjava z vrednostjo \(0\), protiprimer je \(x = 0\).<br>Izjavi sta torej (a) in (d).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Ali je „Ljubljana je glavno mesto Slovenije.“ izjava? Kaj pa „Kako lep dan!“?</p><p>Prva je izjava (vrednost \(1\)). Druga je vzklik in izraža mnenje, zato ni izjava.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Ali je \(\exists x \in \mathbb{R}: x^2 = -1\) izjava?</p><p>Da, spremenljivka je vezana s kvantifikatorjem. Njena vrednost je \(0\), ker je kvadrat realnega števila vedno nenegativen.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ali je „\(2x + 1 &gt; 7\)“ izjava?</p><p>Ne, to je izjavna forma. Šele ko vstavimo število (npr. \(x = 4\)) dobimo izjavo, tu pravilno: \(9 &gt; 7\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Katere povedi so izjave? (a) Ljubljana je glavno mesto Slovenije. (b) Kako lep dan! (c) \(2x + 1 \gt 7\). (d) \(\exists x \in \mathbb{R}: x^2 = -1\).</p><div class="na-nalogi"><p>(a) odgovor je „pravilno“: izjava, vrednost \(1\)</p><p>(b) vzklik, ni odgovora pravilno/nepravilno: ni izjava</p><p>(c) prosta spremenljivka \(x\): izjavna forma, ni izjava</p><p>(d) \(x\) je vezan s \(\exists\): izjava; kvadrat ni negativen, vrednost \(0\)</p><p>izjavi sta (a) in (d)</p></div></li>
+              <li><p class="korak">Katere povedi so izjave? (a) Zapri okno! (b) \(7\) je praštevilo. (c) \(\forall x \in \mathbb{R}: x + 0 = x\). (d) \(y \lt 3\).</p><div class="na-nalogi"><p>(a) ukaz: ni izjava</p><p>(b) izjava, vrednost \(1\)</p><p>(c) kvantifikator veže \(x\): izjava, vrednost \(1\)</p><p>(d) prosta spremenljivka \(y\): izjavna forma</p><p>izjavi sta (b) in (c)</p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Določi logično vrednost izjave</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite vrednost izjave „Število 91 je praštevilo ali pa je 91 deljivo s 7.“</p></div>
+              <h4>Naloga 2: Določi logično vrednost izjave</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je izjava (pogosto o številih), ti pa napišeš 1 ali 0.</p><ul class="kljucne"><li>„določite logično vrednost“</li><li>„ali je izjava pravilna“</li><li>„obkrožite P ali N“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Če je izjava sestavljena, jo razstavi na enostavne izjave.</p><div class="na-nalogi"><p>\(A\): „91 je praštevilo.“ \(B\): „91 je deljivo s 7.“ Izjava je \(A \lor B\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite vrednost izjave „Število 91 je praštevilo ali pa je 91 deljivo s 7.“</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Če je izjava sestavljena, jo razstavi na enostavne izjave.</p><div class="na-nalogi"><p>\(A\): „91 je praštevilo.“<br>\(B\): „91 je deljivo s 7.“<br>Izjava je \(A \lor B\).</p></div></li>
               <li><p class="korak">Vsaki enostavni izjavi določi vrednost. Pri „za vsak“ išči protiprimer, pri „obstaja“ en primer.</p><div class="na-nalogi"><p>\(91 = 7 \cdot 13\), zato \(A = 0\) in \(B = 1\).</p></div></li>
               <li><p class="korak">Vrednosti združi s pravilnostno tabelo povezave.</p><div class="na-nalogi"><p>\(A \lor B = 0 \lor 1 = 1\). Izjava je pravilna.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Določite vrednost izjave „Število 15 je liho in deljivo s 5.“</p><p>\(1 \land 1 = 1\), izjava je pravilna.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Določite vrednost izjave „Če je \(2 + 2 = 5\), je Luna iz sira.“</p><p>Predpostavka je nepravilna, zato je implikacija \(0 \Rightarrow 0 = 1\) pravilna.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Določite vrednost izjave \(\forall n \in \mathbb{N}: 2^n &gt; n\).</p><p>Vsaka potenca \(2^n\) je večja od \(n\) (\(2 &gt; 1\), \(4 &gt; 2\), \(8 &gt; 3\), …), protiprimera ni. Vrednost je \(1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite vrednost izjave „Število 15 je liho in deljivo s 5.“</p><div class="na-nalogi"><p>\(A\): „15 je liho.“, \(B\): „15 je deljivo s 5.“</p><p>izjava je \(A \land B\)</p><p>\(A = 1\), \(B = 1\)</p><p>\(A \land B = 1 \land 1 = 1\), izjava je pravilna</p></div></li>
+              <li><p class="korak">Določite vrednost izjave „Če je \(2 + 2 = 5\), je \(3\) sodo število.“</p><div class="na-nalogi"><p>\(A\): „\(2 + 2 = 5\)“, \(B\): „\(3\) je sodo.“</p><p>izjava je \(A \Rightarrow B\)</p><p>\(A = 0\), \(B = 0\)</p><p>\(A \Rightarrow B = 0 \Rightarrow 0 = 1\), izjava je pravilna</p></div></li>
+              <li><p class="korak">Določite vrednost izjave „Število 21 je praštevilo ali pa je deljivo s 4.“</p><div class="na-nalogi"><p>\(A\): „21 je praštevilo.“, \(B\): „21 je deljivo s 4.“</p><p>izjava je \(A \lor B\)</p><p>\(21 = 3 \cdot 7\), zato \(A = 0\); \(21 : 4\) ni celo, \(B = 0\)</p><p>\(A \lor B = 0 \lor 0 = 0\), izjava je nepravilna</p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Izjave s kvantifikatorji in njihove negacije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite negacijo izjave \(\forall n \in \mathbb{N}: n^2 &gt; n\) in določite vrednost obeh.</p></div>
+              <h4>Naloga 3: Izjave s kvantifikatorji in njihove negacije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v izjavi nastopa „za vsak“, „vsi“, „obstaja“, „nekateri“, „noben“ ali simbola \(\forall\), \(\exists\).</p><ul class="kljucne"><li>„zapišite negacijo izjave“</li><li>„za vsako naravno število“</li><li>„obstaja realno število“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite negacijo izjave \(\forall n \in \mathbb{N}: n^2 &gt; n\) in določite vrednost obeh.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi vrednost: pri \(\forall\) išči protiprimer, pri \(\exists\) en primer.</p><div class="na-nalogi"><p>Za \(n = 1\) je \(1^2 = 1\), kar ni večje od \(1\). Protiprimer obstaja, zato je izjava nepravilna (\(0\)).</p></div></li>
-              <li><p class="korak">Negacija: zamenjaj kvantifikator (\(\forall \leftrightarrow \exists\)) in negiraj izjavno formo za njim.
-              <div class="formula-card">\(\neg(\forall x: P(x)) \equiv \exists x: \neg P(x) \qquad \neg(\exists x: P(x)) \equiv \forall x: \neg P(x)\)</div></p><div class="na-nalogi"><p>\(\forall\) postane \(\exists\), \(n^2 &gt; n\) postane \(n^2 \le n\): \(\exists n \in \mathbb{N}: n^2 \le n\).</p></div></li>
+              <li><div class="korak-s-pravilom"><div class="korak-s-pravilom-besedilo"><p class="korak">Negacija: najprej zamenjaj kvantifikator (\(\forall \leftrightarrow \exists\)), nato negiraj izjavno formo za njim.</p><div class="na-nalogi neg-koraki"><p><span class="neg-oznaka">Zamenjaj kvantifikator</span>\(\forall n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 &gt; n\)</span></p><p><span class="neg-oznaka">Negiraj izjavno formo</span>\(\exists n \in \mathbb{N}: n^2 &gt; n\) <span class="neg-v">\(\longrightarrow\) \(\exists n \in \mathbb{N}: n^2 \le n\)</span></p><p>Pri negiranju izjavne forme se znak obrne: \(&gt;\) postane \(\le\), \(&lt;\) postane \(\ge\), \(=\) postane \(\ne\) (in obratno). Zato \(n^2 &gt; n\) postane \(n^2 \le n\) in ne \(n^2 &lt; n\).</p></div></div>
+              <aside class="pravilo-okvir"><p class="pravilo-okvir-naslov">Pravilo</p><p>\(\neg(\forall x: P(x)) \equiv \exists x: \neg P(x)\)</p><p>\(\neg(\exists x: P(x)) \equiv \forall x: \neg P(x)\)</p></aside></div></li>
               <li><p class="korak">Preveri: negacija mora imeti nasprotno vrednost kot prvotna izjava.</p><div class="na-nalogi"><p>Negacija je pravilna (\(1\)), saj zanjo velja primer \(n = 1\). Prvotna je \(0\), negacija \(1\), torej se ujema.</p></div></li>
               </ol>
               <div class="pazi"><strong>Pazi:</strong> negacija od „vsi dijaki so pisali 5“ ni „noben dijak ni pisal 5“, ampak „vsaj en dijak ni pisal 5“.</div>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zanikajte izjavo „Obstaja realno število, ki je manjše od svojega kvadrata.“</p><p>„Vsako realno število je večje ali enako svojemu kvadratu.“ Prvotna je pravilna (npr. \(2 &lt; 4\)), negacija nepravilna.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zanikajte \(\exists x \in \mathbb{R}: x^2 + 1 = 0\).</p><p>\(\forall x \in \mathbb{R}: x^2 + 1 \ne 0\). Negacija je pravilna, ker je \(x^2 + 1 \ge 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Zanikajte „Vsi trikotniki imajo vsaj en oster kot.“</p><p>„Obstaja trikotnik, ki nima nobenega ostrega kota.“ Negacija je nepravilna, saj ima vsak trikotnik vsaj dva ostra kota.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite negacijo izjave \(\exists x \in \mathbb{R}: x^2 \lt 0\) in določite vrednost obeh.</p><div class="na-nalogi"><p>kvadrat realnega števila ni negativen, primera ni: izjava \(= 0\)</p><p>zamenjaj kvantifikator: \(\forall x \in \mathbb{R}\)</p><p>negiraj formo: \(x^2 \lt 0\) postane \(x^2 \ge 0\)</p><p>negacija: \(\forall x \in \mathbb{R}: x^2 \ge 0\), vrednost \(1\)</p></div></li>
+              <li><p class="korak">Zapišite negacijo izjave \(\forall n \in \mathbb{N}: 2n \ne 10\) in določite vrednost obeh.</p><div class="na-nalogi"><p>za \(n = 5\) je \(2n = 10\): protiprimer, izjava \(= 0\)</p><p>zamenjaj kvantifikator: \(\exists n \in \mathbb{N}\)</p><p>negiraj formo: \(\ne\) postane \(=\)</p><p>negacija: \(\exists n \in \mathbb{N}: 2n = 10\), vrednost \(1\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -266,7 +318,7 @@
                 </tbody>
               </table>
             </div>
-            <p>Primer: \(A\): „Sonce sije.“, \(B\): „Grem na kopanje.“ Poved „Če sonce ne sije, ne grem na kopanje.“ zapišemo kot \(\neg A \Rightarrow \neg B\).</p>
+            <p>Primer:<br>\(A\): „Sonce sije.“<br>\(B\): „Grem na kopanje.“<br>Poved „Če sonce ne sije, ne grem na kopanje.“ zapišemo kot \(\neg A \Rightarrow \neg B\).</p>
 
             <h4>Vrednost sestavljene izjave</h4>
             <p>Če poznaš vrednosti enostavnih izjav, vrednost sestavljene izračunaš <strong>od znotraj navzven</strong>, natanko tako kot račun s števili: najprej oklepaji, nato po vrstnem redu operacij (glej <a href="#sklop-3">4.1.3</a>).</p>
@@ -292,66 +344,92 @@
             <p>Pomnilo za De Morgana: negacija „gre v oklepaj“, pri tem pa se \(\land\) in \(\lor\) zamenjata.</p>
           </div>
 
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Zapiši sestavljeno izjavo s simboli (ali z besedami)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A\): „Število je deljivo z 2.“, \(B\): „Število je deljivo s 3.“, \(C\): „Število je deljivo s 6.“ Zapišite s simboli: „Število je deljivo s 6 natanko tedaj, ko je deljivo z 2 in s 3.“</p></div>
+              <h4>Naloga 4: Zapiši sestavljeno izjavo s simboli (ali z besedami)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je poved v slovenščini in izjave \(A, B, \dots\), zapisati jo moraš s simboli. Ali obratno: dan je simbolni zapis, prevesti ga moraš v poved.</p><ul class="kljucne"><li>„zapišite s simboli“</li><li>„z logičnimi povezavami“</li><li>„zapišite z besedami“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite s simboli: „Število je deljivo s 6 natanko tedaj, ko je deljivo z 2 in s 3.“ Dane so izjave:</p><p class="izjave-seznam">\(A\): „Število je deljivo z 2.“<br>\(B\): „Število je deljivo s 3.“<br>\(C\): „Število je deljivo s 6.“</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi enostavne izjave (pozitivno oblikovane, brez „ne“).</p><div class="na-nalogi"><p>Enostavne izjave so že dane: \(A\), \(B\), \(C\).</p></div></li>
               <li><p class="korak">Poišči glavno povezavo, tisto, ki deli celo poved na dva dela.</p><div class="na-nalogi"><p>„natanko tedaj, ko“ deli poved na „deljivo s 6“ in „deljivo z 2 in s 3“. Glavna povezava je \(\Leftrightarrow\).</p></div></li>
               <li><p class="korak">Vsak del zapiši posebej in ga daj v oklepaj, če je sestavljen.</p><div class="na-nalogi"><p>Levi del: \(C\). Desni del: \((A \land B)\). Skupaj: \(C \Leftrightarrow (A \land B)\).</p></div></li>
               <li><p class="korak">Preberi rezultat nazaj v slovenščino in preveri, ali pomeni isto.</p><div class="na-nalogi"><p>„\(C\) natanko tedaj, ko (\(A\) in \(B\))“: to je dana poved.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(D\): „Dežuje.“, \(S\): „Sonce sije.“ Zapišite: „Ne dežuje, a sonce ne sije.“</p><p>„a“ pomeni „in“: \(\neg D \land \neg S\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zapišite: „Če dežuje in nimam dežnika, bom moker.“ (\(D\), \(N\): „Imam dežnik.“, \(M\): „Bom moker.“)</p><p>Glavna povezava je „če … potem“: \((D \land \neg N) \Rightarrow M\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(A\): „Janez zna plavati.“, \(B\): „Janez zna kolesariti.“ Z besedami zapišite \(\neg(A \lor B)\).</p><p>„Ni res, da Janez zna plavati ali kolesariti.“ oziroma „Janez ne zna niti plavati niti kolesariti.“</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite s simboli: „Ne dežuje, a sonce ne sije.“ \(D\): „Dežuje.“, \(S\): „Sonce sije.“</p><div class="na-nalogi"><p>enostavni izjavi: \(D\), \(S\)</p><p>„a“ pomeni „in“: glavna povezava \(\land\)</p><p>levo: \(\neg D\), desno: \(\neg S\)</p><p>\(\neg D \land \neg S\)</p></div></li>
+              <li><p class="korak">Zapišite s simboli: „Če dežuje in nimam dežnika, bom moker.“ \(D\): „Dežuje.“, \(N\): „Imam dežnik.“, \(M\): „Bom moker.“</p><div class="na-nalogi"><p>glavna povezava „če … potem“: \(\Rightarrow\)</p><p>levo: „dežuje in nimam dežnika“ \(= (D \land \neg N)\)</p><p>desno: \(M\)</p><p>\((D \land \neg N) \Rightarrow M\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Zapiši simbolno izjavo z besedami</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> Dana je izjava s simboli (\(\neg\), \(\land\), \(\lor\), \(\Rightarrow\), \(\Leftrightarrow\)) in pomen črk, zapisati jo moraš v slovenščini.</p><ul class="kljucne"><li>„zapišite z besedami“</li><li>„preberite izjavo“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A\): „Janez zna plavati.“, \(B\): „Janez zna kolesariti.“ Z besedami zapišite \(\neg(A \lor B)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Poišči glavno povezavo (zunaj vseh oklepajev).</p><div class="na-nalogi"><p>glavna je \(\neg\) pred oklepajem: „ni res, da …“</p></div></li>
+              <li><p class="korak">Vsako povezavo prevedi: \(\neg\) „ni res, da / ne“, \(\land\) „in“, \(\lor\) „ali“, \(\Rightarrow\) „če …, potem …“, \(\Leftrightarrow\) „… natanko tedaj, ko …“.</p><div class="na-nalogi"><p>\(A \lor B\): „Janez zna plavati ali kolesariti.“</p><p>\(\neg(A \lor B)\): „Ni res, da Janez zna plavati ali kolesariti.“</p></div></li>
+              <li><p class="korak">Če je mogoče, poved preoblikuj v bolj naravno obliko (npr. z De Morganom) in preveri pomen.</p><div class="na-nalogi"><p>\(\neg(A \lor B) \equiv \neg A \land \neg B\)</p><p>„Janez ne zna niti plavati niti kolesariti.“</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(A\): „Ana je doma.“, \(B\): „Ana se uči.“ Z besedami zapišite \(A \Rightarrow B\).</p><div class="na-nalogi"><p>glavna povezava \(\Rightarrow\): „če …, potem …“</p><p>„Če je Ana doma, se uči.“</p></div></li>
+              <li><p class="korak">\(A\): „Število je sodo.“, \(B\): „Število je praštevilo.“ Z besedami zapišite \(\neg(A \land B)\).</p><div class="na-nalogi"><p>glavna je \(\neg\): „ni res, da …“</p><p>„Ni res, da je število sodo in praštevilo.“</p><p>De Morgan: \(\neg A \lor \neg B\): „Število ni sodo ali ni praštevilo.“</p></div></li>
+              </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Vrednost sestavljene izjave pri danih vrednostih</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = 0\), \(B = 1\). Določite vrednost izjave \((\neg A \land B) \Leftrightarrow (A \lor \neg B)\).</p></div>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Vrednost sestavljene izjave pri danih vrednostih</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podane so vrednosti enostavnih izjav (ali jih določiš sam) in sestavljena izjava.</p><ul class="kljucne"><li>„izjava \(A\) je pravilna, \(B\) nepravilna“</li><li>„določite vrednost izjave“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = 0\), \(B = 1\). Določite vrednost izjave \((\neg A \land B) \Leftrightarrow (A \lor \neg B)\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Prepiši izjavo in nad vsako črko napiši njeno vrednost.</p><div class="na-nalogi"><p>\((\neg 0 \land 1) \Leftrightarrow (0 \lor \neg 1)\)</p></div></li>
               <li><p class="korak">Izračunaj negacije.</p><div class="na-nalogi"><p>\(\neg 0 = 1\), \(\neg 1 = 0\): \((1 \land 1) \Leftrightarrow (0 \lor 0)\).</p></div></li>
               <li><p class="korak">Izračunaj oklepaje, nato po vrstnem redu \(\land\), \(\lor\), \(\Rightarrow\), \(\Leftrightarrow\). Vsak vmesni rezultat zapiši.</p><div class="na-nalogi"><p>\(1 \land 1 = 1\), \(0 \lor 0 = 0\), \(1 \Leftrightarrow 0 = 0\). Izjava je nepravilna.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(A = 1\), \(B = 0\), \(C = 1\). Določite \((A \Rightarrow B) \lor C\).</p><p>\(1 \Rightarrow 0 = 0\), \(0 \lor 1 = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(A = 1\), \(B = 1\). Določite \(\neg(A \land \neg B)\).</p><p>\(\neg B = 0\), \(A \land 0 = 0\), \(\neg 0 = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(A = 0\), \(B = 0\), \(C = 1\). Določite \((A \Leftrightarrow B) \Rightarrow (B \land C)\).</p><p>\(0 \Leftrightarrow 0 = 1\), \(0 \land 1 = 0\), \(1 \Rightarrow 0 = 0\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(A = 1\), \(B = 0\), \(C = 1\). Določite vrednost izjave \((A \Rightarrow B) \lor C\).</p><div class="na-nalogi"><p>\((1 \Rightarrow 0) \lor 1\)</p><p>\(1 \Rightarrow 0 = 0\)</p><p>\(0 \lor 1 = 1\), izjava je pravilna</p></div></li>
+              <li><p class="korak">\(A = 1\), \(B = 1\). Določite vrednost izjave \(\neg(A \land \neg B)\).</p><div class="na-nalogi"><p>\(\neg(1 \land \neg 1)\)</p><p>\(\neg 1 = 0\): \(\neg(1 \land 0)\)</p><p>\(1 \land 0 = 0\), \(\neg 0 = 1\), izjava je pravilna</p></div></li>
+              <li><p class="korak">\(A = 0\), \(B = 0\), \(C = 1\). Določite vrednost izjave \((A \Leftrightarrow B) \Rightarrow (B \land C)\).</p><div class="na-nalogi"><p>\((0 \Leftrightarrow 0) \Rightarrow (0 \land 1)\)</p><p>\(0 \Leftrightarrow 0 = 1\), \(0 \land 1 = 0\)</p><p>\(1 \Rightarrow 0 = 0\), izjava je nepravilna</p></div></li>
+              </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Sklepanje nazaj — kakšni sta enostavni izjavi?</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izjava \((A \land B) \Rightarrow \neg C\) je nepravilna. Določite vrednosti \(A\), \(B\), \(C\).</p></div>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Sklepanje nazaj — kakšni sta enostavni izjavi?</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> znana je vrednost sestavljene izjave, iščeš vrednosti enostavnih.</p><ul class="kljucne"><li>„izjava je nepravilna, kakšna je \(A\)“</li><li>„določite vrednosti \(A\) in \(B\), da bo …“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izjava \((A \land B) \Rightarrow \neg C\) je nepravilna. Določite vrednosti \(A\), \(B\), \(C\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči glavno povezavo in njeno „izjemno“ vrstico (\(\land = 1\), \(\lor = 0\), \(\Rightarrow = 0\)), kjer je možnost samo ena.</p><div class="na-nalogi"><p>Glavna povezava je \(\Rightarrow\) in je \(0\). To se zgodi samo kot \(1 \Rightarrow 0\).</p></div></li>
               <li><p class="korak">Iz nje preberi vrednosti obeh delov.</p><div class="na-nalogi"><p>\(A \land B = 1\) in \(\neg C = 0\).</p></div></li>
               <li><p class="korak">Nadaljuj v notranjost, dokler ne dobiš vrednosti vseh enostavnih izjav.</p><div class="na-nalogi"><p>\(A \land B = 1\) pomeni \(A = 1\) in \(B = 1\). \(\neg C = 0\) pomeni \(C = 1\).</p></div></li>
               <li><p class="korak">Če povezava ni v izjemni vrstici, je možnosti več: zapiši vse ali naredi tabelo.</p><div class="na-nalogi"><p>Tu je rešitev ena sama: \(A = 1\), \(B = 1\), \(C = 1\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(A \lor \neg B\) je nepravilna. Določite \(A\) in \(B\).</p><p>Disjunkcija je \(0\) le, ko sta oba dela \(0\): \(A = 0\), \(\neg B = 0\), torej \(B = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\neg A \land (B \Rightarrow C)\) je pravilna in \(C = 0\). Kaj velja za \(A\) in \(B\)?</p><p>Oba dela sta \(1\): \(A = 0\). \(B \Rightarrow 0 = 1\) pomeni \(B = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(A \Rightarrow B\) je pravilna in \(A = 1\). Kakšna je \(B\)?</p><p>Ko je predpostavka \(1\), je implikacija pravilna le, če je sklep \(1\): \(B = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izjava \(A \lor \neg B\) je nepravilna. Določite vrednosti \(A\) in \(B\).</p><div class="na-nalogi"><p>glavna \(\lor\) je \(0\) le kot \(0 \lor 0\)</p><p>\(A = 0\) in \(\neg B = 0\)</p><p>\(A = 0\), \(B = 1\)</p></div></li>
+              <li><p class="korak">Izjava \(\neg A \land (B \Rightarrow C)\) je pravilna in \(C = 0\). Določite \(A\) in \(B\).</p><div class="na-nalogi"><p>glavna \(\land\) je \(1\) le kot \(1 \land 1\)</p><p>\(\neg A = 1\), zato \(A = 0\)</p><p>\(B \Rightarrow 0 = 1\) le pri \(B = 0\)</p><p>\(A = 0\), \(B = 0\)</p></div></li>
+              <li><p class="korak">Izjava \(\neg(A \Rightarrow B) \lor C\) je nepravilna. Določite \(A\), \(B\), \(C\).</p><div class="na-nalogi"><p>glavna \(\lor\) je \(0\): \(\neg(A \Rightarrow B) = 0\) in \(C = 0\)</p><p>\(A \Rightarrow B = 1\): več možnosti</p><p>rešitve: \((A, B) \in \{(1, 1), (0, 1), (0, 0)\}\), \(C = 0\)</p></div></li>
+              </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Negacija sestavljene izjave</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zanikajte izjavo „Če je število sodo, je deljivo s 4.“</p></div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Negacija sestavljene izjave</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> zapisati moraš izjavo, ki je nasprotna dani, pogosto brez znaka \(\neg\) pred oklepajem.</p><ul class="kljucne"><li>„zapišite negacijo“</li><li>„zanikajte izjavo“</li><li>„ni res, da …“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Izjavo zapiši s simboli, jo daj v oklepaj in pred njo napiši \(\neg\).</p><div class="na-nalogi"><p>\(S\): „Število je sodo.“, \(D\): „Število je deljivo s 4.“ Negacija: \(\neg(S \Rightarrow D)\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zanikajte izjavo „Če je število sodo, je deljivo s 4.“</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izjavo zapiši s simboli, jo daj v oklepaj in pred njo napiši \(\neg\).</p><div class="na-nalogi"><p>\(S\): „Število je sodo.“<br>\(D\): „Število je deljivo s 4.“<br>Negacija: \(\neg(S \Rightarrow D)\).</p></div></li>
               <li><p class="korak">Uporabi pravilo za glavno povezavo: De Morgan ali \(\neg(A \Rightarrow B) \equiv A \land \neg B\).</p><div class="na-nalogi"><p>\(\neg(S \Rightarrow D) \equiv S \land \neg D\).</p></div></li>
               <li><p class="korak">Ponavljaj, dokler negacije ne stojijo samo pred enostavnimi izjavami, nato zapiši z besedami.</p><div class="na-nalogi"><p>„Število je sodo in ni deljivo s 4.“</p></div></li>
               </ol>
               <div class="pazi"><strong>Pazi:</strong> negacija implikacije <strong>ni</strong> implikacija \(\neg A \Rightarrow \neg B\). Je konjunkcija.</div>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zanikajte \(A \land \neg B\).</p><p>De Morgan: \(\neg A \lor \neg\neg B \equiv \neg A \lor B\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zanikajte „Peter bo prišel ali pa bo poklical.“</p><p>\(\neg(P \lor K) \equiv \neg P \land \neg K\): „Peter ne bo prišel in ne bo poklical.“</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Zanikajte \((A \lor B) \Rightarrow C\).</p><p>\((A \lor B) \land \neg C\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zanikajte izjavo \(A \land \neg B\).</p><div class="na-nalogi"><p>\(\neg(A \land \neg B)\)</p><p>De Morgan: \(\neg A \lor \neg\neg B\)</p><p>\(\neg A \lor B\)</p></div></li>
+              <li><p class="korak">Zanikajte izjavo „Peter bo prišel ali pa bo poklical.“</p><div class="na-nalogi"><p>\(P\): „Peter bo prišel.“, \(K\): „Peter bo poklical.“</p><p>\(\neg(P \lor K) \equiv \neg P \land \neg K\)</p><p>„Peter ne bo prišel in ne bo poklical.“</p></div></li>
+              <li><p class="korak">Zanikajte izjavo „Če je \(x \gt 2\), je \(x^2 \gt 4\).“</p><div class="na-nalogi"><p>\(\neg(A \Rightarrow B) \equiv A \land \neg B\)</p><p>\(\neg(x^2 \gt 4)\) je \(x^2 \le 4\)</p><p>„\(x \gt 2\) in \(x^2 \le 4\).“</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -383,22 +461,24 @@
             <div class="pazi"><strong>Nasvet za maturo:</strong> tudi kadar oklepaji niso nujni, jih piši. Napačno prebrana izjava pomeni napačno tabelo, pa čeprav je postopek pravilen.</div>
           </div>
 
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
-            <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Postavi oklepaje in izračunaj vrednost izjave brez oklepajev</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = 1\), \(B = 0\), \(C = 0\). Izračunajte vrednost izjave \(\neg A \lor B \land C \Rightarrow A\).</p></div>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Postavi oklepaje in izračunaj vrednost izjave brez oklepajev</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izjava je zapisana brez (ali z malo) oklepajev in vsebuje več različnih povezav.</p><ul class="kljucne"><li>„postavite oklepaje“</li><li>„upoštevajte vrstni red“</li><li>dolga izjava kot \(\neg A \lor B \land C \Rightarrow A\)</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>\(A = 1\), \(B = 0\), \(C = 0\). Izračunajte vrednost izjave \(\neg A \lor B \land C \Rightarrow A\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Najprej obkroži vse negacije skupaj z izjavo za njimi.</p><div class="na-nalogi"><p>\((\neg A) \lor B \land C \Rightarrow A\)</p></div></li>
               <li><p class="korak">Nato v oklepaje zapri vse \(\land\), nato vse \(\lor\).</p><div class="na-nalogi"><p>\(\big((\neg A) \lor (B \land C)\big) \Rightarrow A\)</p></div></li>
               <li><p class="korak">Kar ostane, povezujeta \(\Rightarrow\) in \(\Leftrightarrow\). To sta „najšibkejši“ povezavi in delita izjavo na glavna dela.</p><div class="na-nalogi"><p>Glavna povezava je \(\Rightarrow\): levo je \((\neg A) \lor (B \land C)\), desno \(A\).</p></div></li>
               <li><p class="korak">Izračunaj vrednost od znotraj navzven.</p><div class="na-nalogi"><p>\(\neg A = 0\), \(B \land C = 0\), \(0 \lor 0 = 0\), \(0 \Rightarrow 1 = 1\). Izjava je pravilna.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Postavite oklepaje: \(A \land \neg B \lor C\).</p><p>\((A \land (\neg B)) \lor C\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(A = 0\), \(B = 1\). Izračunajte \(A \lor B \Rightarrow \neg B\).</p><p>\((A \lor B) \Rightarrow (\neg B)\): \(1 \Rightarrow 0 = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(A = 1\), \(B = 1\), \(C = 0\). Izračunajte \(A \Rightarrow B \land C \Leftrightarrow \neg A\).</p><p>Oklepaji po vrstnem redu: \(\big(A \Rightarrow (B \land C)\big) \Leftrightarrow (\neg A)\). \(B \land C = 0\), \(1 \Rightarrow 0 = 0\), \(\neg A = 0\), \(0 \Leftrightarrow 0 = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">\(A = 0\), \(B = 1\). Izračunajte vrednost izjave \(A \lor B \Rightarrow \neg B\).</p><div class="na-nalogi"><p>\(\neg\) skupaj z \(B\): \(A \lor B \Rightarrow (\neg B)\)</p><p>\(\lor\) v oklepaj: \((A \lor B) \Rightarrow (\neg B)\)</p><p>\(0 \lor 1 = 1\), \(\neg 1 = 0\)</p><p>\(1 \Rightarrow 0 = 0\), izjava je nepravilna</p></div></li>
+              <li><p class="korak">\(A = 1\), \(B = 1\), \(C = 0\). Izračunajte vrednost izjave \(A \Rightarrow B \land C \Leftrightarrow \neg A\).</p><div class="na-nalogi"><p>\(\land\) v oklepaj: \(A \Rightarrow (B \land C) \Leftrightarrow (\neg A)\)</p><p>\(\Rightarrow\) je močnejša od \(\Leftrightarrow\): \(\big(A \Rightarrow (B \land C)\big) \Leftrightarrow (\neg A)\)</p><p>\(B \land C = 0\), \(1 \Rightarrow 0 = 0\), \(\neg A = 0\)</p><p>\(0 \Leftrightarrow 0 = 1\), izjava je pravilna</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -440,13 +520,13 @@
             </ol>
             <p>Primer: ali je \((A \Rightarrow B) \land A \Rightarrow B\) tavtologija? (To je znano sklepanje <em>modus ponens</em>.)</p>
             <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>\(A\)</th><th>\(B\)</th><th>\(A \Rightarrow B\)</th><th>\((A \Rightarrow B) \land A\)</th><th>\((A \Rightarrow B) \land A \Rightarrow B\)</th></tr></thead>
+              <table class="tabela lz-mreza">
+                <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th><th>\((A \Rightarrow B) \land A\)</th><th>\((A \Rightarrow B) \land A \Rightarrow B\)</th></tr></thead>
                 <tbody>
-                  <tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="poudarek">1</td></tr>
-                  <tr><td>1</td><td>0</td><td>0</td><td>0</td><td class="poudarek">1</td></tr>
-                  <tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="poudarek">1</td></tr>
-                  <tr><td>0</td><td>0</td><td>1</td><td>0</td><td class="poudarek">1</td></tr>
+                  <tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r poudarek">1</td></tr>
+                  <tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-r poudarek">1</td></tr>
+                  <tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-r poudarek">1</td></tr>
+                  <tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-r poudarek">1</td></tr>
                 </tbody>
               </table>
             </div>
@@ -456,29 +536,32 @@
             <p>Če je glavna povezava implikacija, ne rabiš cele tabele. Predpostavi, da je izjava <strong>nepravilna</strong> (\(1 \Rightarrow 0\)) in poskusi najti vrednosti, ki to omogočijo. Če pridiš v protislovje (npr. \(B\) bi moral biti hkrati \(1\) in \(0\)), takšne vrstice ni in izjava je tavtologija. Če vrednosti najdeš, si našel protiprimer in izjava ni tavtologija.</p>
           </div>
 
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
-            <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Ali je izjava tavtologija? (pravilnostna tabela)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali je izjava \(\neg(A \land B) \Rightarrow \neg A\) tavtologija?</p></div>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Ali je izjava tavtologija? (pravilnostna tabela)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je sestavljena izjava, preveriti moraš vrednosti pri <strong>vseh</strong> kombinacijah.</p><ul class="kljucne"><li>„ali je izjava tavtologija“</li><li>„s pravilnostno tabelo“</li><li>„pri vseh vrednostih“</li><li>„dopolnite tabelo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali je izjava \(\neg(A \land B) \Rightarrow \neg A\) tavtologija?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preštej enostavne izjave \(n\). Tabela ima \(2^n\) vrstic.</p><div class="na-nalogi"><p>Enostavni izjavi sta dve (\(A\), \(B\)), zato ima tabela \(2^2 = 4\) vrstice.</p></div></li>
-              <li><p class="korak">Sistematično vpiši vse kombinacije in dodaj stolpec za vsak del izjave (po vrstnem redu operacij).</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela">
-              <thead><tr><th>\(A\)</th><th>\(B\)</th><th>\(A \land B\)</th><th>\(\neg(A \land B)\)</th><th>\(\neg A\)</th><th>izjava</th></tr></thead>
+              <li><p class="korak">Sistematično vpiši vse kombinacije in dodaj stolpec za vsak del izjave (po vrstnem redu operacij).</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela lz-mreza">
+              <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \land B\)</th><th>\(\neg(A \land B)\)</th><th>\(\neg A\)</th><th>izjava</th></tr></thead>
               <tbody>
-              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
-              <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-              <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-              <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+              <tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-r">1</td></tr>
+              <tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-n">0</td></tr>
+              <tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td></tr>
+              <tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td></tr>
               </tbody></table></div></div></li>
               <li><p class="korak">Preglej zadnji stolpec: same \(1\) pomenijo tavtologijo, same \(0\) protislovje, mešano ni ne eno ne drugo. Odgovor zapiši z besedami.</p><div class="na-nalogi"><p>V drugi vrstici (\(A = 1\), \(B = 0\)) je \(0\), zato izjava <strong>ni</strong> tavtologija.</p></div></li>
               </ol>
               <div class="pazi"><strong>Hitrejša pot:</strong> pri implikaciji išči samo vrstico \(1 \Rightarrow 0\). Če je ni, je izjava tavtologija.</div>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Ali je \(A \lor \neg A\) tavtologija?</p><p>Pri \(A = 1\): \(1 \lor 0 = 1\). Pri \(A = 0\): \(0 \lor 1 = 1\). Da, je tavtologija.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Ali je \((A \land B) \Rightarrow A\) tavtologija?</p><p>Implikacija bi bila \(0\) le pri \(A \land B = 1\) in \(A = 0\), kar je nemogoče. Je tavtologija.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ali je \(A \land \neg A\) tavtologija?</p><p>Ne. V obeh vrsticah je \(0\), zato je protislovje.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ali je izjava \(A \lor \neg A\) tavtologija?</p><div class="na-nalogi"><p>ena izjava: \(2^1 = 2\) vrstici</p><p>\(A = 1\): \(1 \lor 0 = 1\)</p><p>\(A = 0\): \(0 \lor 1 = 1\)</p><p>same \(1\): izjava je tavtologija</p></div></li>
+              <li><p class="korak">Ali je izjava \((A \land B) \Rightarrow A\) tavtologija?</p><div class="na-nalogi"><p>dve izjavi: \(4\) vrstice</p><p>\(A = 1, B = 1\): \(1 \Rightarrow 1 = 1\)</p><p>\(A = 1, B = 0\): \(0 \Rightarrow 1 = 1\)</p><p>\(A = 0, B = 1\): \(0 \Rightarrow 0 = 1\)</p><p>\(A = 0, B = 0\): \(0 \Rightarrow 0 = 1\)</p><p>same \(1\): izjava je tavtologija</p></div></li>
+              <li><p class="korak">Ali je izjava \(A \Rightarrow (A \land B)\) tavtologija?</p><div class="na-nalogi"><p>\(A = 1, B = 1\): \(1 \Rightarrow 1 = 1\)</p><p>\(A = 1, B = 0\): \(1 \Rightarrow 0 = 0\)</p><p>že ena \(0\): izjava ni tavtologija</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -538,86 +621,65 @@
             </div>
           </div>
 
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
-            <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Ali sta izjavi enakovredni?</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali sta izjavi \(A \Rightarrow B\) in \(\neg A \lor B\) enakovredni?</p></div>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Ali sta izjavi enakovredni?</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta dve izjavi, preveriti moraš, ali imata vedno enako vrednost.</p><ul class="kljucne"><li>„ali sta izjavi enakovredni“</li><li>„dokažite, da je \(X \equiv Y\)“</li><li>„s tabelo pokažite“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ali sta izjavi \(A \Rightarrow B\) in \(\neg A \lor B\) enakovredni?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Naredi <strong>eno</strong> tabelo z \(2^n\) vrsticami za obe izjavi.</p><div class="na-nalogi"><p>Dve enostavni izjavi, torej 4 vrstice.</p></div></li>
-              <li><p class="korak">Izračunaj zadnji stolpec za vsako izjavo.</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela">
-              <thead><tr><th>\(A\)</th><th>\(B\)</th><th>\(A \Rightarrow B\)</th><th>\(\neg A\)</th><th>\(\neg A \lor B\)</th></tr></thead>
+              <li><p class="korak">Izračunaj zadnji stolpec za vsako izjavo.</p><div class="na-nalogi"><div class="tabela-wrap"><table class="tabela lz-mreza">
+              <thead><tr><th>\(A\)</th><th class="lz-meja">\(B\)</th><th>\(A \Rightarrow B\)</th><th>\(\neg A\)</th><th>\(\neg A \lor B\)</th></tr></thead>
               <tbody>
-              <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
-              <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-              <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-              <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+              <tr><td class="lz-r">1</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-n">0</td><td class="lz-r">1</td></tr>
+              <tr><td class="lz-r">1</td><td class="lz-meja lz-n">0</td><td class="lz-n">0</td><td class="lz-n">0</td><td class="lz-n">0</td></tr>
+              <tr><td class="lz-n">0</td><td class="lz-meja lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td></tr>
+              <tr><td class="lz-n">0</td><td class="lz-meja lz-n">0</td><td class="lz-r">1</td><td class="lz-r">1</td><td class="lz-r">1</td></tr>
               </tbody></table></div></div></li>
               <li><p class="korak">Primerjaj stolpca po vrsticah. Če so povsod enaki, sta izjavi enakovredni. Pri vsaj eni razliki nista (to vrstico navedi kot protiprimer).</p><div class="na-nalogi"><p>Tretji in peti stolpec sta v vseh vrsticah enaka, zato sta izjavi enakovredni: \(A \Rightarrow B \equiv \neg A \lor B\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Ali sta \(\neg(A \lor B)\) in \(\neg A \land \neg B\) enakovredni?</p><p>Da, to je De Morganov zakon. Obe sta \(1\) samo pri \(A = B = 0\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Ali sta \(A \Rightarrow B\) in \(B \Rightarrow A\) enakovredni?</p><p>Ne. Pri \(A = 1\), \(B = 0\) je prva \(0\), druga \(1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ali sta \(A \Leftrightarrow B\) in \((A \land B) \lor (\neg A \land \neg B)\) enakovredni?</p><p>Da. Obe sta \(1\) natanko takrat, ko imata \(A\) in \(B\) enako vrednost.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ali sta izjavi \(\neg(A \lor B)\) in \(\neg A \land \neg B\) enakovredni?</p><div class="na-nalogi"><p>\(1, 1\): \(\neg 1 = 0\) in \(0 \land 0 = 0\)</p><p>\(1, 0\): \(\neg 1 = 0\) in \(0 \land 1 = 0\)</p><p>\(0, 1\): \(\neg 1 = 0\) in \(1 \land 0 = 0\)</p><p>\(0, 0\): \(\neg 0 = 1\) in \(1 \land 1 = 1\)</p><p>stolpca sta enaka: izjavi sta enakovredni</p></div></li>
+              <li><p class="korak">Ali sta izjavi \(A \Rightarrow B\) in \(B \Rightarrow A\) enakovredni?</p><div class="na-nalogi"><p>\(1, 1\): \(1\) in \(1\)</p><p>\(1, 0\): \(1 \Rightarrow 0 = 0\) in \(0 \Rightarrow 1 = 1\)</p><p>razlika v vrstici \(A = 1\), \(B = 0\): izjavi nista enakovredni</p></div></li>
+              </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Obrat in kontrapozicija implikacije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>„Če je število deljivo s 4, je sodo.“ Zapišite obrat in kontrapozicijo ter določite vrednosti vseh treh izjav.</p></div>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Obrat in kontrapozicija implikacije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je implikacija (pogosto matematični izrek), zapisati moraš njen obrat ali kontrapozicijo in določiti vrednosti.</p><ul class="kljucne"><li>„zapišite obrat izreka“</li><li>„zapišite kontrapozicijo“</li><li>„ali velja tudi obratno“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Določi predpostavko \(A\) (del za „če“) in sklep \(B\) (del za „potem“).</p><div class="na-nalogi"><p>\(A\): „Število je deljivo s 4.“, \(B\): „Število je sodo.“ Prvotna izjava \(A \Rightarrow B\) je pravilna.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>„Če je število deljivo s 4, je sodo.“ Zapišite obrat in kontrapozicijo ter določite vrednosti vseh treh izjav.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi predpostavko \(A\) (del za „če“) in sklep \(B\) (del za „potem“).</p><div class="na-nalogi"><p>\(A\): „Število je deljivo s 4.“<br>\(B\): „Število je sodo.“<br>Prvotna izjava \(A \Rightarrow B\) je pravilna.</p></div></li>
               <li><p class="korak">Obrat: zamenjaj vlogi, \(B \Rightarrow A\).</p><div class="na-nalogi"><p>„Če je število sodo, je deljivo s 4.“</p></div></li>
               <li><p class="korak">Kontrapozicija: zamenjaj in negiraj oba, \(\neg B \Rightarrow \neg A\).</p><div class="na-nalogi"><p>„Če število ni sodo, ni deljivo s 4.“</p></div></li>
               <li><p class="korak">Kontrapozicija ima vedno isto vrednost kot prvotna izjava. Vrednost obrata preveri posebej (išči protiprimer).</p><div class="na-nalogi"><p>Kontrapozicija je pravilna. Obrat je nepravilen, protiprimer je \(6\) (sodo, ni deljivo s 4).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zapišite obrat izreka „Če je trikotnik enakostraničen, ima vse kote enake.“ Ali velja?</p><p>„Če ima trikotnik vse kote enake, je enakostraničen.“ Velja.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zapišite kontrapozicijo: „Če je \(x &gt; 2\), je \(x^2 &gt; 4\).“</p><p>„Če je \(x^2 \le 4\), je \(x \le 2\).“ Pravilna, kot prvotna izjava.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Ali velja obrat izjave „Če je \(x = 3\), je \(x^2 = 9\)“?</p><p>Obrat „Če je \(x^2 = 9\), je \(x = 3\)“ ne velja, protiprimer je \(x = -3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">„Če je trikotnik enakostraničen, ima vse kote enake.“ Zapišite obrat in kontrapozicijo ter določite vrednosti vseh treh izjav.</p><div class="na-nalogi"><p>\(A\): „trikotnik je enakostraničen“, \(B\): „ima vse kote enake“; \(A \Rightarrow B = 1\)</p><p>obrat \(B \Rightarrow A\): „Če ima trikotnik vse kote enake, je enakostraničen.“ \(= 1\)</p><p>kontrapozicija \(\neg B \Rightarrow \neg A\): „Če trikotnik nima vseh kotov enakih, ni enakostraničen.“ \(= 1\)</p></div></li>
+              <li><p class="korak">„Če je \(x = 3\), je \(x^2 = 9\).“ Zapišite obrat in kontrapozicijo ter določite vrednosti vseh treh izjav.</p><div class="na-nalogi"><p>\(A\): \(x = 3\), \(B\): \(x^2 = 9\); \(A \Rightarrow B = 1\)</p><p>obrat: „Če je \(x^2 = 9\), je \(x = 3\).“ \(= 0\), protiprimer \(x = -3\)</p><p>kontrapozicija: „Če je \(x^2 \ne 9\), je \(x \ne 3\).“ \(= 1\)</p></div></li>
+              </ol>
             </div>
 
-            <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Poenostavi izjavo z zakoni logike</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite izjavo \(\neg(A \Rightarrow \neg B) \lor A\).</p></div>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Poenostavi izjavo z zakoni logike</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izjavo moraš zapisati krajše ali brez določene povezave.</p><ul class="kljucne"><li>„poenostavite“</li><li>„zapišite brez implikacije“</li><li>„zapišite enakovredno izjavo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Poenostavite izjavo \(\neg(A \Rightarrow \neg B) \lor A\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Implikacije zamenjaj z \(\neg A \lor B\) (ali negacijo implikacije z \(A \land \neg B\)), ekvivalence z \((A \Rightarrow B) \land (B \Rightarrow A)\).</p><div class="na-nalogi"><p>\(\neg(A \Rightarrow \neg B) \equiv A \land \neg\neg B\).</p></div></li>
               <li><p class="korak">Negacije potisni do enostavnih izjav z De Morganom, \(\neg\neg A\) zamenjaj z \(A\).</p><div class="na-nalogi"><p>\(A \land \neg\neg B \equiv A \land B\). Izjava je zdaj \((A \land B) \lor A\).</p></div></li>
               <li><p class="korak">Uporabi \(A \lor \neg A = 1\), \(A \land \neg A = 0\), \(A \land 1 = A\), \(A \lor 0 = A\) in absorpcijo \((A \land B) \lor A \equiv A\).</p><div class="na-nalogi"><p>Po absorpciji: \((A \land B) \lor A \equiv A\).</p></div></li>
-              <li><p class="korak">Rezultat lahko preveriš s tabelo (Tip 10).</p><div class="na-nalogi"><p>Pri \(A = 1\) je izjava \(1\), pri \(A = 0\) je \((0 \land B) \lor 0 = 0\). Res je enaka \(A\).</p></div></li>
+              <li><p class="korak">Rezultat lahko preveriš s tabelo (<a href="#tip-11">naloga 11</a>).</p><div class="na-nalogi"><p>Pri \(A = 1\) je izjava \(1\), pri \(A = 0\) je \((0 \land B) \lor 0 = 0\). Res je enaka \(A\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Zapišite brez implikacije: \(A \Rightarrow (B \Rightarrow C)\).</p><p>\(\neg A \lor (\neg B \lor C) \equiv \neg A \lor \neg B \lor C\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Poenostavite \((A \lor B) \land \neg A\).</p><p>\((A \land \neg A) \lor (B \land \neg A) \equiv 0 \lor (B \land \neg A) \equiv \neg A \land B\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Poenostavite \(\neg(\neg A \land B) \land B\).</p><p>\((A \lor \neg B) \land B \equiv (A \land B) \lor (\neg B \land B) \equiv A \land B\).</p></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ KLJUČ ZA PREPOZNAVANJE ============ -->
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„katere povedi so izjave“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„določite logično vrednost“, „ali je pravilna“</td><td><a href="#tip-2">Tip 2</a>, <a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„za vsak“, „obstaja“, \(\forall\), \(\exists\)</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„zapišite s simboli“, „zapišite z besedami“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„izjava je nepravilna, določite \(A\), \(B\)“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„zapišite negacijo“, „zanikajte“</td><td><a href="#tip-7">Tip 7</a> (kvantifikatorji: <a href="#tip-3">Tip 3</a>)</td></tr>
-                  <tr><td>izjava brez oklepajev, „vrstni red“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„tavtologija“, „pravilnostna tabela“, „pri vseh vrednostih“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„enakovredni“, „pokažite, da je \(\equiv\)“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„obrat“, „kontrapozicija“, „ali velja obratno“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>„poenostavite“, „brez implikacije“</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                </tbody>
-              </table>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Poenostavite izjavo \((A \lor B) \land \neg A\).</p><div class="na-nalogi"><p>distributivnost: \((A \land \neg A) \lor (B \land \neg A)\)</p><p>\(A \land \neg A = 0\): \(0 \lor (B \land \neg A)\)</p><p>\(0 \lor X = X\): \(\neg A \land B\)</p></div></li>
+              <li><p class="korak">Poenostavite izjavo \(\neg(\neg A \land B) \land B\).</p><div class="na-nalogi"><p>De Morgan: \((A \lor \neg B) \land B\)</p><p>distributivnost: \((A \land B) \lor (\neg B \land B)\)</p><p>\(\neg B \land B = 0\): \(A \land B\)</p></div></li>
+              <li><p class="korak">Poenostavite izjavo \(A \Rightarrow (A \land B)\).</p><div class="na-nalogi"><p>brez implikacije: \(\neg A \lor (A \land B)\)</p><p>distributivnost: \((\neg A \lor A) \land (\neg A \lor B)\)</p><p>\(\neg A \lor A = 1\): \(1 \land (\neg A \lor B) = \neg A \lor B\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -634,6 +696,7 @@
               <li>Negacija \(A \Rightarrow B\) je \(A \land \neg B\), ne \(\neg A \Rightarrow \neg B\).</li>
               <li>Pri De Morganu pozabiš zamenjati \(\land\) in \(\lor\).</li>
               <li>Pri negaciji kvantifikatorja pozabiš zamenjati \(\forall\) in \(\exists\).</li>
+              <li>Pri negiranju izjavne forme \(&gt;\) zamenjaš z \(&lt;\) namesto z \(\le\) (in \(&lt;\) z \(&gt;\) namesto z \(\ge\)).</li>
               <li>Tabela za 3 izjave ima 8 vrstic, ne 6.</li>
               <li>\(\neg A \land B\) prebereš kot \(\neg(A \land B)\).</li>
               <li>Obrat implikacije zamenjaš s kontrapozicijo.</li>
@@ -657,6 +720,16 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <span></span>
+            <a class="link-item poglavja-nav-naprej" href="/views/matematika/snov/mnozice/mnozice_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Množice</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

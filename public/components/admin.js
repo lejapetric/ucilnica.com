@@ -36,6 +36,17 @@
   }
 
   const stevilo = (n) => Number(n ?? 0).toLocaleString("sl-SI");
+  // Trajanje iz sekund: "45 s", "12 min", "3 h 5 min", "2 d 4 h"
+  function trajanje(sekunde) {
+    const s = Math.max(0, Math.round(Number(sekunde) || 0));
+    if (s < 60) return s ? `${s} s` : "0 min";
+    const min = Math.floor(s / 60);
+    if (min < 60) return `${min} min`;
+    const ur = Math.floor(min / 60);
+    if (ur < 48) return `${ur} h${min % 60 ? ` ${min % 60} min` : ""}`;
+    return `${stevilo(Math.floor(ur / 24))} d${ur % 24 ? ` ${ur % 24} h` : ""}`;
+  }
+  const povprecje = (sekunde, n) => (n ? trajanje(sekunde / n) : "—");
   const datum = (d) => (d ? new Date(d).toLocaleDateString("sl-SI") : "—");
   const kratekDan = (d) => {
     const [, m, dd] = d.split("-");
@@ -53,6 +64,8 @@
     return datum(d);
   }
   const NAZIVI_PAKETOV = { brezplacno: "Brezplačno", osnovni: "Osnovni", premium: "Premium" };
+  // uporabniško ime; starejši računi brez njega: ime in priimek
+  const prikaznoIme = (u) => u.uporabniskoIme || [u.ime, u.priimek].filter(Boolean).join(" ") || "—";
   const NAZIVI_SOL = { gimnazija: "Gimnazija", srednja_strokovna: "Srednja strokovna" };
   const NAZIVI_AKCIJ = { uredi: "Urejanje", blokiraj: "Blokiranje", odblokiraj: "Odblokiranje", odjavi: "Odjava z naprav", izbrisi: "Izbris" };
   const paketVelja = (u) => u.paket !== "brezplacno" && (!u.paketVelja || new Date(u.paketVelja) >= new Date());
@@ -100,6 +113,11 @@
       ploscica("Roboti danes", stevilo(s.danes.roboti), "brez JavaScripta, niso šteti med obiskovalce"),
       ploscica("Prijavljeni danes", stevilo(u.aktivniDanes), `${stevilo(s.danes.registracije)} novih registracij`),
       ploscica("Obiskovalci, 7 dni", stevilo(s.zadnjih7.obiskovalci), `${stevilo(s.zadnjih7.ogledi)} odprtih strani`),
+      ploscica("Čas na strani danes", trajanje(s.cas.danes),
+        `vsi skupaj · ${trajanje(s.danes.casPrijavljeni)} prijavljeni · povprečno ${povprecje(s.cas.danes, s.danes.obiskovalci)} na obiskovalca`),
+      ploscica("Čas na strani, 7 dni", trajanje(s.cas.zadnjih7), `30 dni: ${trajanje(s.cas.zadnjih30)}`),
+      ploscica("Čas na strani skupaj", trajanje(s.cas.skupaj),
+        `${trajanje(s.cas.skupajPrijavljeni)} prijavljeni${s.cas.od ? ` · merjeno od ${datum(s.cas.od)}` : ""}`),
       ploscica("Vsi uporabniki", stevilo(u.skupaj), `${stevilo(u.potrjeni)} potrjenih, ${stevilo(u.nepotrjeni)} nepotrjenih`),
       ploscica("Aktivni uporabniki", stevilo(u.aktivni7), `v 7 dneh · ${stevilo(u.aktivni30)} v 30 dneh`),
       ploscica("Novi uporabniki", stevilo(u.novi7), `v 7 dneh · ${stevilo(u.novi30)} v 30 dneh`),
@@ -120,7 +138,7 @@
       mreza.append(el("div", { className: "admin-graf-crta", style: `bottom:${(v / vrh) * 100}%` }, el("span", {}, stevilo(v))));
     const stolpci = el("div", { className: "admin-graf-stolpci" });
     dnevi.forEach((d, i) => {
-      const opis = `${datum(d.dan)}: ${stevilo(d.obiskovalci)} obiskovalcev (${stevilo(d.prijavljeni)} prijavljenih), ${stevilo(d.ogledi)} odprtih strani, ${stevilo(d.registracije)} registracij`;
+      const opis = `${datum(d.dan)}: ${stevilo(d.obiskovalci)} obiskovalcev (${stevilo(d.prijavljeni)} prijavljenih), ${stevilo(d.ogledi)} odprtih strani, ${trajanje(d.cas)} na strani, ${stevilo(d.registracije)} registracij`;
       stolpci.append(
         el("div", { className: "admin-graf-stolpec", tabIndex: 0, title: opis, "aria-label": opis },
           el("div", { className: "admin-graf-vrednost", style: `height:${(d.obiskovalci / vrh) * 100}%` }),
@@ -131,9 +149,9 @@
     graf.replaceChildren(mreza, stolpci);
 
     $("grafTabela").replaceChildren(
-      el("thead", {}, el("tr", {}, ["Dan", "Obiskovalci", "Prijavljeni", "Odprte strani", "Registracije"].map((t) => el("th", {}, t)))),
+      el("thead", {}, el("tr", {}, ["Dan", "Obiskovalci", "Prijavljeni", "Odprte strani", "Čas na strani", "Registracije"].map((t) => el("th", {}, t)))),
       el("tbody", {}, [...dnevi].reverse().map((d) =>
-        el("tr", {}, el("td", {}, datum(d.dan)), el("td", {}, stevilo(d.obiskovalci)), el("td", {}, stevilo(d.prijavljeni)), el("td", {}, stevilo(d.ogledi)), el("td", {}, stevilo(d.registracije)))))
+        el("tr", {}, el("td", {}, datum(d.dan)), el("td", {}, stevilo(d.obiskovalci)), el("td", {}, stevilo(d.prijavljeni)), el("td", {}, stevilo(d.ogledi)), el("td", {}, trajanje(d.cas)), el("td", {}, stevilo(d.registracije)))))
     );
   }
 
@@ -264,18 +282,19 @@
     $("uporabniki").replaceChildren(
       ...(s.uporabniki.length
         ? s.uporabniki.map((u) => {
-            const ime = [u.ime, u.priimek].filter(Boolean).join(" ") || "—";
+            const ime = prikaznoIme(u);
             const vrstica = el("tr", { tabIndex: 0, dataset: { id: u._id } },
               el("td", {}, el("strong", {}, ime)),
               el("td", { className: "admin-email" }, u.email),
               el("td", {}, [NAZIVI_SOL[u.tipSole], u.letnik && `${u.letnik}. l.`].filter(Boolean).join(", ") || "—"),
               el("td", {}, paketVelja(u) ? NAZIVI_PAKETOV[u.paket] : "—"),
               el("td", {}, relativno(u.zadnjiObisk)),
+              el("td", {}, trajanje(u.casNaStrani)),
               el("td", {}, datum(u.createdAt)),
               el("td", {}, el("span", { className: "admin-oznake-vrstica" }, oznake(u))));
             return vrstica;
           })
-        : [el("tr", {}, el("td", { colSpan: 7, className: "admin-prazno" }, "Ni uporabnikov, ki bi ustrezali iskanju."))])
+        : [el("tr", {}, el("td", { colSpan: 8, className: "admin-prazno" }, "Ni uporabnikov, ki bi ustrezali iskanju."))])
     );
   }
 
@@ -322,7 +341,7 @@
 
   function izpolniOkno(u) {
     izbran = u;
-    $("oknoNaslov").textContent = [u.ime, u.priimek].filter(Boolean).join(" ") || "—";
+    $("oknoNaslov").textContent = prikaznoIme(u);
     $("oknoEmail").textContent = u.email;
     $("oknoOznake").replaceChildren(...oznake(u).map((o) => el("li", {}, o)));
     const dej = u.dejavnost ?? {};
@@ -331,6 +350,9 @@
       ["Zadnji obisk", relativno(u.zadnjiObisk)],
       ["Dni z obiskom (30 dni)", stevilo(dej.dniObiska30)],
       ["Odprte strani (30 dni)", stevilo(dej.ogledi30)],
+      ["Čas na strani danes", trajanje(dej.casDanes)],
+      ["Čas na strani (30 dni)", trajanje(dej.cas30)],
+      ["Čas na strani skupaj", trajanje(dej.casSkupaj)],
       ["Naloge (rešene / vse)", `${stevilo(dej.resene)} / ${stevilo(dej.naloge)}`],
       ["Ustna vprašanja", stevilo(dej.ustni)],
       ["Stripe", u.stripe ? "ima kupca" : "—"],
@@ -364,8 +386,8 @@
           ...(p.racun?.startsWith("https://") ? [" · ", el("a", { href: p.racun, target: "_blank", rel: "noopener" }, "račun")] : [])))
     );
 
-    for (const k of ["ime", "priimek", "starost", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket"])
-      form[k].value = u[k] ?? (k === "tipSole" ? "gimnazija" : k === "paket" ? "brezplacno" : "");
+    for (const k of ["uporabniskoIme", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket"])
+      form[k].value = u[k] ?? (k === "tipSole" ? "neznano" : k === "paket" ? "brezplacno" : "");
     form.paketVelja.value = u.paketVelja ? new Date(u.paketVelja).toISOString().slice(0, 10) : "";
     $("potrdiEmail").hidden = u.emailPotrjen;
 
@@ -394,7 +416,7 @@
 
   $("oknoObiski").addEventListener("click", () => {
     okno.close();
-    filtrirajObiske({ uporabnik: izbran._id, opis: [izbran.ime, izbran.priimek].filter(Boolean).join(" ") });
+    filtrirajObiske({ uporabnik: izbran._id, opis: prikaznoIme(izbran) });
   });
 
   okno.addEventListener("click", (e) => {
@@ -404,7 +426,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const telo = {};
-    for (const k of ["ime", "priimek", "starost", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket", "paketVelja"])
+    for (const k of ["uporabniskoIme", "sola", "tipSole", "letnik", "letoMature", "ravenMatematike", "paket", "paketVelja"])
       telo[k] = form[k].value.trim();
     try {
       const u = await api("PATCH", `/uporabniki/${izbran._id}`, telo);

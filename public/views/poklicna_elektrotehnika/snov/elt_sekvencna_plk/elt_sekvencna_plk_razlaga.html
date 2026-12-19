@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sekvenčna vezja in krmilniki — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Sekvenčna vezja in krmilniki za poklicno maturo iz elektrotehnike: Flip-flopi, števci, registri, programirljivi logični krmilnik (PLK).">
+  <meta name="description" content="Sekvenčna vezja in krmilniki za poklicno maturo iz elektrotehnike: flip-flopi, števci, registri, programirljivi logični krmilnik (PLK).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Flip-flopi in števci</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Programirljivi logični krmilnik</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -74,16 +73,21 @@
             </div>
             <p><strong>Števec</strong> iz n flip-flopov šteje do 2ⁿ − 1 (asinhroni ali sinhroni, navzgor ali navzdol). <strong>Pomikalni register</strong> pomika bite ob vsakem taktu (serijsko ↔ vzporedno).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Koliko flip-flopov za števec</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko flip-flopov potrebuješ za števec do 100?</p></div>
+              <h4>Naloga 1: Koliko flip-flopov za števec</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »števec«, »število flip-flopov«.</p><ul class="kljucne"><li>„števec“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko flip-flopov potrebuješ za števec do 100?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči najmanjši n, da 2ⁿ > 100.</p><div class="na-nalogi"><p>2⁶ = 64, 2⁷ = 128.</p></div></li>
               <li><p class="korak">Odgovor.</p><div class="na-nalogi"><p>7 flip-flopov.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Števec do 50.</p><div class="na-nalogi"><p>2⁵ = 32, 2⁶ = 64 &gt; 50 <span class="nn-op">/ najmanjši n</span></p><p>6 flip-flopov <span class="nn-op">/ odgovor</span></p></div></li>
+              <li><p class="korak">Števec do 1000.</p><div class="na-nalogi"><p>2⁹ = 512, 2¹⁰ = 1024 &gt; 1000 <span class="nn-op">/ najmanjši n</span></p><p>10 flip-flopov <span class="nn-op">/ odgovor</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -106,39 +110,27 @@
               <li>jeziki: lestvični diagram (LAD), funkcijski bločni (FBD), strukturirani tekst (ST).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Samodržanje motorja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nariši lestvični diagram za vklop motorja s tipko S1 in izklop s tipko S0.</p></div>
+              <h4>Naloga 2: Samodržanje motorja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »samodržanje«, »lestvični diagram«.</p><ul class="kljucne"><li>„PLK“</li><li>„samodržanje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Nariši lestvični diagram za vklop motorja s tipko S1 in izklop s tipko S0.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vhodi in izhod.</p><div class="na-nalogi"><p>I0.0 = S0 (mirovni), I0.1 = S1, Q0.0 = motor.</p></div></li>
               <li><p class="korak">Vzporedno S1 in Q0.0.</p><div class="na-nalogi"><p>Ko spustiš S1, kontakt Q0.0 drži tok.</p></div></li>
               <li><p class="korak">Zaporedno S0.</p><div class="na-nalogi"><p>Pritisk S0 prekine vejo, motor se ustavi.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Luč: vklop s tipko S2, izklop s tipko S3.</p><div class="na-nalogi"><p>I0.3 = S3 (mirovni), I0.2 = S2, Q0.1 = luč <span class="nn-op">/ vhodi, izhod</span></p><p>S2 vzporedno s Q0.1 → samodržanje <span class="nn-op">/ vzporedno</span></p><p>S3 zaporedno → pritisk prekine vejo <span class="nn-op">/ zaporedno</span></p></div></li>
+              <li><p class="korak">Črpalka: vklop S1, izklop S0, termična zaščita F1.</p><div class="na-nalogi"><p>I0.0 = S0, I0.2 = F1 (mirovna), I0.1 = S1, Q0.0 = črpalka <span class="nn-op">/ vhodi, izhod</span></p><p>S1 vzporedno s Q0.0 → samodržanje <span class="nn-op">/ vzporedno</span></p><p>S0 in F1 zaporedno → vsak izklopi črpalko <span class="nn-op">/ zaporedno</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Koliko flip-flopov za števec</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Samodržanje motorja</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -152,6 +144,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_elektrotehnika/snov/elt_digitalna_tehnika/elt_digitalna_tehnika_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Številski sistemi in logične funkcije</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_elektrotehnika/snov/elt_elektronska_vezja/elt_elektronska_vezja_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Elektronska vezja</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

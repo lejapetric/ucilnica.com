@@ -13,6 +13,7 @@ behaviorizem :: proučuje le opazno vedenje :: Watson, Skinner
 psihoanaliza :: nezavedno :: Freud
 geštalt :: celota je več kot vsota delov :: Wertheimer
 humanistična, kognitivna :: samoaktualizacija / procesiranje informacij :: Maslow, Rogers / Neisser
+@ smeri_psihologije :: Smeri psihologije
 ! Behavioristi ne proučujejo zavesti.
 
 === metode
@@ -26,6 +27,7 @@ pristranskost opazovalca :: napaka :: halo učinek
 neodvisna / odvisna spremenljivka :: vzrok / posledica :: hrup / število zapomnjenih besed
 eksperimentalna in kontrolna skupina :: primerjava :: placebo
 kontrola motečih spremenljivk :: naključna razporeditev :: enake okoliščine
+@ eksperiment :: Načrt eksperimenta
 ! Le eksperiment dokazuje vzročnost; korelacija ne.
 
 === raziskovalne_tehnike
@@ -35,6 +37,7 @@ strukturiran / nestrukturiran :: vnaprej določena vprašanja ali prosto :: klin
 zaprta / odprta vprašanja :: hitro zbiranje podatkov :: anketa
 ocenjevalna lestvica :: stopnja strinjanja (Likert) :: 1 = sploh se ne strinjam … 5
 socialno zaželeni odgovori :: napaka :: prikažeš se v boljši luči
+@ likertova_lestvica :: Ocenjevalna lestvica
 ## Psihološki test
 standardiziran, normiran :: primerjava z normo :: test inteligentnosti
 veljavnost, zanesljivost, objektivnost :: lastnosti testa :: ponovljeni rezultati so podobni
@@ -51,6 +54,7 @@ frekvenčna porazdelitev :: tabela, histogram :: koliko dijakov ima oceno 5
 standardni odklon \(\sigma\) :: razpršenost :: IQ: \(\sigma = 15\)
 normalna porazdelitev :: 68 % v \(\bar x \pm \sigma\) :: IQ 85–115
 korelacija \(r\) :: od −1 do +1, povezanost :: \(r = 0{,}7\): močna pozitivna
+@ korelacija :: Korelacija
 ! Korelacija ne pomeni vzročnosti.
 
 === zaznavanje
@@ -66,6 +70,7 @@ globina :: binokularni in monokularni znaki :: perspektiva
 ## Dejavniki zaznav
 pričakovanja, motivacija, izkušnje :: zaznavna pripravljenost :: lačen opazi hrano
 iluzije :: napačna zaznava :: Müller-Lyerjeva iluzija
+@ muller_lyer :: Müller-Lyerjeva iluzija
 ## Pozornost
 selektivna, razdeljena :: izbira dražljajev :: učinek koktajl zabave
 ! Občutek je surov podatek, zaznava je organiziran pomen.
@@ -82,9 +87,10 @@ kazen :: zmanjša vedenje :: odvzem telefona
 Bandura :: učenje z opazovanjem modela :: poskus z lutko Bobo
 besedno učenje :: smiselno ali mehanično :: učenje definicij
 ## Pomnjenje in pozabljanje
-senzorni, kratkoročni (7 ± 2), dolgoročni spomin :: model spomina :: telefonska številka
+senzorni register, kratkotrajni (7 ± 2), dolgotrajni spomin :: model spomina :: telefonska številka
 Ebbinghausova krivulja :: največ pozabimo takoj po učenju :: ponavljanje
 interferenca :: proaktivna / retroaktivna :: staro moti novo / novo moti staro
+@ ebbinghaus :: Krivulja pozabljanja
 ## Dejavniki učenja
 porazdeljeno učenje, aktivno ponavljanje :: učinkovito :: učenje po delih
 ! Negativna okrepitev ni kazen: vedenje okrepi.
@@ -98,6 +104,7 @@ senzomotorično (0–2) :: stalnost predmeta :: skrita igrača
 predoperativno (2–7) :: egocentrizem, ni konzervacije :: več vode v višjem kozarcu
 konkretno operativno (7–11) :: konzervacija, logika s konkretnim :: razvrščanje
 formalno operativno (11+) :: abstraktno, hipotetično :: »Kaj če …«
+@ ohranitev_tekocine :: Piagetov poskus ohranitve
 ## Reševanje problemov
 poskusi in napake, vpogled, algoritem, hevristika :: strategije :: Köhlerjeve opice
 funkcijska fiksiranost :: ovira :: predmet le za običajno rabo
@@ -114,6 +121,7 @@ deviacijski IQ :: povprečje 100, \(\sigma = 15\) :: Wechsler
 ## Razlike
 normalna porazdelitev :: večina med 85 in 115 :: nadarjenost > 130
 dednost in okolje :: oba vplivata :: študije dvojčkov
+@ porazdelitev_iq :: Normalna porazdelitev IQ
 ## Teorije
 Thurstone :: 7 primarnih sposobnosti :: besedna, številska, prostorska …
 Spearman :: faktor g + specifični faktorji :: splošna inteligentnost
@@ -133,6 +141,7 @@ James–Lange :: telesni odziv → čustvo :: bežim, zato me je strah
 Cannon–Bard :: hkrati :: talamus
 Schachter–Singer :: vzburjenje + interpretacija :: dvofaktorska teorija
 Yerkes–Dodson :: srednje vzburjenje je najboljše :: trema pri izpitu
+@ yerkes_dodson :: Yerkes–Dodsonov zakon
 ! Pretirano vzburjenje poslabša uspešnost.
 
 === motivacija
@@ -141,6 +150,7 @@ potreba → motiv → dejavnost → cilj :: proces :: žeja → pitje
 biološke / psihološke / socialne potrebe :: vrste :: hrana / dosežek / pripadnost
 ## Maslow
 fiziološke, varnost, pripadnost, spoštovanje, samoaktualizacija :: hierarhija :: najprej spanje, nato uspeh
+@ maslow :: Maslowova hierarhija potreb
 ## Motivacija za učenje
 notranja / zunanja :: interes / nagrada :: bereš, ker te zanima
 storilnostna motivacija :: želja po uspehu / strah pred neuspehom :: Atkinson
@@ -151,7 +161,7 @@ stres :: alarm, odpor, izčrpanost (Selye) :: izpitni stres
 ## Spoprijemanje
 problemsko / čustveno usmerjeno :: načini :: načrt učenja / pogovor s prijateljem
 obrambni mehanizmi :: racionalizacija, projekcija, potlačitev :: »Itak me ni zanimalo.«
-! Pri Maslowu višje potrebe pridejo do izraza, ko so nižje zadovoljene.
+! Pri Maslowu višje potrebe pridejo do izraza, ko so nižje vsaj delno zadovoljene.
 
 === struktura_osebnosti
 ## Osebnost
@@ -160,6 +170,7 @@ psihofizična celota :: edinstven, razmeroma trajen vzorec :: Allport
 telesne značilnosti, sposobnosti, temperament, značaj :: področja :: hitrost odzivanja
 temperament :: dedni, čustveni slog :: Hipokrat: kolerik, sangvinik, flegmatik, melanholik
 značaj :: moralne lastnosti :: poštenost
+@ eysenck_temperament :: Temperament in dimenzije
 ## Dednost in okolje
 interakcija :: oba vplivata :: dvojčki, posvojeni otroci
 ## Tipološko in dimenzionalno
@@ -172,6 +183,7 @@ dimenzije :: stopnja lastnosti na kontinuumu :: Big Five
 id, ego, superego :: struktura osebnosti :: id: užitek, superego: vest
 oralna, analna, falična, latentna, genitalna :: psihoseksualne faze :: fiksacija
 obrambni mehanizmi :: ego se brani pred tesnobo :: potlačitev
+@ ledena_gora :: Freudova ledena gora
 ## Eysenck
 ekstravertnost, nevroticizem, psihoticizem :: dimenzije :: introvert: miren, zadržan
 ## Skinner
@@ -193,6 +205,7 @@ otroštvo, mladostništvo, odraslost, starost :: obdobja :: puberteta
 ## Erikson
 8 psihosocialnih kriz :: zaupanje–nezaupanje … integriteta–obup :: mladostnik: identiteta–zmeda vlog
 identiteta :: »Kdo sem?« :: mladostništvo
+@ erikson :: Eriksonove stopnje
 ## Samopodoba
 predstava o sebi :: telesna, socialna, učna … :: »Dober sem v športu.«
 samospoštovanje :: vrednotenje sebe :: visoko / nizko
@@ -209,6 +222,7 @@ poslušnost avtoriteti :: Milgramov poskus :: elektrošoki
 ## Družina in vzgojni stili
 avtoritativni :: topel, z mejami :: najboljši izidi
 avtoritarni, permisivni, zanemarjajoči :: drugi stili :: stroga pravila brez razlage
+@ vzgojni_stili :: Vzgojni stili
 ## Socialno zaznavanje
 prvi vtis, halo učinek :: napake :: lep = pameten
 atribucija :: notranja / zunanja razlaga vedenja :: temeljna atribucijska napaka
@@ -226,6 +240,7 @@ zmanjševanje :: stik, sodelovanje pri skupnem cilju :: Sherifov poskus
 vrednote :: kar je posamezniku pomembno :: svoboda, družina
 Kohlberg :: predkonvencionalna, konvencionalna, postkonvencionalna raven :: Heinzova dilema
 Piaget :: heteronomna → avtonomna morala :: pravila / namen
+@ kohlberg :: Kohlbergove ravni
 ! Predsodek je stališče, diskriminacija dejanje.
 
 === medosebni_odnosi
@@ -234,6 +249,7 @@ altruizem, pomoč :: brez pričakovanja koristi :: pomoč neznancu
 učinek opazovalca :: več ljudi, manj pomoči :: primer Kitty Genovese
 ## Proindividualno vedenje
 skrb zase :: uveljavljanje :: asertivnost
+@ asertivnost :: Pasivno, asertivno, agresivno
 ## Agresivnost
 frustracija–agresija :: frustracija vodi v agresijo :: Dollard
 naučena agresija :: model :: Bandura, lutka Bobo

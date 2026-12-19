@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> IPv4 in podomrežja</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> IPv6, VLAN in varnost</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -77,17 +76,22 @@
             </div>
             <p>Zasebni naslovi: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; v internet prek <strong>NAT</strong>.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Izračunaj podomrežje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Naslov 192.168.10.77/27. Omrežni, razpršeni naslov in obseg gostiteljev?</p></div>
+              <h4>Naloga 1: Izračunaj podomrežje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »omrežni naslov«, »broadcast«.</p><ul class="kljucne"><li>„IPv4“</li><li>„podomrežje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Naslov 192.168.10.77/27. Omrežni, razpršeni naslov in obseg gostiteljev?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Velikost bloka.</p><div class="na-nalogi"><p>/27 → maska .224 → blok 32.</p></div></li>
               <li><p class="korak">Omrežje.</p><div class="na-nalogi"><p>77 leži v bloku 64–95 → 192.168.10.64.</p></div></li>
               <li><p class="korak">Razpršeni in obseg.</p><div class="na-nalogi"><p>192.168.10.95; gostitelji .65–.94 (30).</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">10.0.5.130/26</p><div class="na-nalogi"><p>/26 → maska .192 → blok 64 <span class="nn-op">/ velikost bloka</span></p><p>130 leži v bloku 128–191 → 10.0.5.128 <span class="nn-op">/ omrežje</span></p><p>10.0.5.191; gostitelji .129–.190 (62) <span class="nn-op">/ razpršeni, obseg</span></p></div></li>
+              <li><p class="korak">172.16.4.45/28</p><div class="na-nalogi"><p>/28 → maska .240 → blok 16 <span class="nn-op">/ velikost bloka</span></p><p>45 leži v bloku 32–47 → 172.16.4.32 <span class="nn-op">/ omrežje</span></p><p>172.16.4.47; gostitelji .33–.46 (14) <span class="nn-op">/ razpršeni, obseg</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -106,39 +110,27 @@
             <p><strong>VLAN</strong> loči eno fizično stikalo na več logičnih omrežij (oddelki, gostje); trunk povezava prenaša več VLAN-ov (802.1Q); med VLAN-i usmerja usmerjevalnik.</p>
             <p>Varnost: močna gesla, WPA3, posodobitve, ACL, požarni zid, VPN, segmentacija, varnostne kopije, zaščita pred zlonamerno kodo in lažnim predstavljanjem (phishing).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Skrajšaj IPv6</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skrajšaj 2001:0db8:0000:0000:0001:0000:0000:0001.</p></div>
+              <h4>Naloga 2: Skrajšaj IPv6</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »skrajšaj«, »IPv6«.</p><ul class="kljucne"><li>„IPv6“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skrajšaj 2001:0db8:0000:0000:0001:0000:0000:0001.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Odstrani vodilne ničle.</p><div class="na-nalogi"><p>2001:db8:0:0:1:0:0:1.</p></div></li>
               <li><p class="korak">Najdaljše zaporedje ničel nadomesti s ::.</p><div class="na-nalogi"><p>Dve enako dolgi: izberi prvo.</p></div></li>
               <li><p class="korak">Rezultat.</p><div class="na-nalogi"><p>2001:db8::1:0:0:1.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">fe80:0000:0000:0000:0204:61ff:fe9d:f156</p><div class="na-nalogi"><p>fe80:0:0:0:204:61ff:fe9d:f156 <span class="nn-op">/ vodilne ničle</span></p><p>tri zaporedne ničle → :: <span class="nn-op">/ najdaljše zaporedje</span></p><p>fe80::204:61ff:fe9d:f156 <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">2001:0db8:0000:0001:0000:0000:0000:0abc</p><div class="na-nalogi"><p>2001:db8:0:1:0:0:0:abc <span class="nn-op">/ vodilne ničle</span></p><p>tri zaporedne ničle na koncu → :: (posamezna ničla ostane) <span class="nn-op">/ najdaljše zaporedje</span></p><p>2001:db8:0:1::abc <span class="nn-op">/ rezultat</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Izračunaj podomrežje</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Skrajšaj IPv6</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -152,6 +144,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_racunalnistvo/snov/rac_omrezja_osnove/rac_omrezja_osnove_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Omrežni modeli in naprave</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_racunalnistvo/snov/rac_podatkovne_baze/rac_podatkovne_baze_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Podatkovne baze in SQL</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

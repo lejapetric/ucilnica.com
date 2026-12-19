@@ -6,8 +6,9 @@ trdno, tekoče, plinasto :: razporeditev in gibanje delcev :: led, voda, para
 taljenje, izparevanje, sublimacija :: prehodi s prejemanjem toplote :: jod sublimira
 vrelišče :: parni tlak = zunanji tlak :: v hribih voda vre pod 100 °C
 fazni diagram vode :: trojna točka, kritična točka :: led se pod tlakom tali
+@ fazni_diagram_vode :: fazni diagram vode: trojna in kritična točka
 \(p_1V_1 = p_2V_2\) :: Boylov zakon (stalna \(T\)) :: dvakratni tlak: pol manjša prostornina
-\(\frac{V_1}{T_1} = \frac{V_2}{T_2}\) :: Gay-Lussac (stalen \(p\)) :: \(T\) v kelvinih
+\(\frac{V_1}{T_1} = \frac{V_2}{T_2}\) :: Charlesov (Gay-Lussacov) zakon (stalen \(p\)) :: \(T\) v kelvinih
 + kemija:mnozina_snovi#3
 ! Temperatura vedno v kelvinih.
 
@@ -19,6 +20,7 @@ fazni diagram vode :: trojna točka, kritična točka :: led se pod tlakom tali
 SO₄²⁻ sulfat, SO₃²⁻ sulfit :: -at več kisika, -it manj :: NO₃⁻ nitrat, NO₂⁻ nitrit
 OH⁻ hidroksid, CO₃²⁻ karbonat, PO₄³⁻ fosfat :: pogosti anioni :: Ca(OH)₂ kalcijev hidroksid
 NH₄⁺ amonijev :: edini pogosti večatomni kation :: NH₄Cl amonijev klorid
+@ krizno_pravilo :: križno pravilo za formulo ionske spojine
 
 === atom_periodni_sistem
 + kemija:delci_snovi
@@ -57,6 +59,8 @@ rjavenje :: Fe + O₂ + H₂O :: zaščita: barva, cink (pocinkanje)
 === mnozina_stehiometrija
 + kemija:mnozina_snovi#1,2
 + kemija:kemijska_reakcija#2
+## Pot računa
+@ stehiometrija_pot :: razmerje koeficientov velja za množine, ne za mase
 ! Najprej pretvori v množino, šele nato uporabi razmerje koeficientov.
 
 === ogljikovodiki_pm
@@ -73,12 +77,13 @@ rjavenje :: Fe + O₂ + H₂O :: zaščita: barva, cink (pocinkanje)
 \(m_1 w_1 + m_2 w_2 = (m_1 + m_2) w\) :: mešanje raztopin :: 100 g 10 % + 100 g 30 %: 20 %
 \(m_{topljenca} = w \cdot m_{raztopine}\) :: priprava raztopine :: 250 g 4 % raztopine: 10 g soli
 \(m = c V M\) :: trdna snov za raztopino :: 0,5 l 0,1 M NaCl: \(0{,}05 \cdot 58{,}5 = 2{,}9\) g
+@ mesalni_kriz :: Pravilo križa za mešanje dveh raztopin
 ! Pri redčenju se množina topljenca ne spremeni.
 
 === raztopine_pm
 + kemija:raztopine#1,3
 ## Koligativne lastnosti
-\(\Delta T_v = K_e b,\ \Delta T_t = K_k b\) :: zvišanje vrelišča, znižanje tališča :: sol na cesti: led se tali pod 0 °C
+\(\Delta T_v = K_e b,\ \Delta T_z = K_k b\) :: zvišanje vrelišča, znižanje zmrzišča :: sol na cesti: led se tali pod 0 °C
 \(b = \frac{n}{m_{topila}}\) :: molalnost (mol/kg) :: ioni štejejo posebej: NaCl da 2 delca
 osmoza :: voda gre skozi polprepustno membrano proti večji koncentraciji :: celica v slani vodi se skrči
 

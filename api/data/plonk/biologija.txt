@@ -4,6 +4,7 @@
 ## Biologija
 ravni organizacije :: molekula, celica, tkivo, organ, organizem, populacija, ekosistem, biosfera :: srčna mišica je tkivo
 znanstvena metoda :: opažanje, hipoteza, poskus, sklep :: hipoteza mora biti preverljiva
+@ povrsina_prostornina :: Razmerje površina : prostornina
 ## Lastnosti živega
 celična zgradba :: vsa živa bitja so iz celic :: bakterija je enocelična
 presnova :: pretvarjanje snovi in energije :: dihanje, fotosinteza
@@ -26,6 +27,7 @@ difuzija :: iz večje v manjšo koncentracijo, brez energije :: O₂ v celico
 osmoza :: difuzija vode skozi polprepustno membrano :: eritrocit v destilirani vodi poči
 aktivni transport :: proti koncentracijskemu gradientu, porablja ATP :: Na⁺/K⁺ črpalka
 endocitoza, eksocitoza :: transport z mehurčki :: fagocitoza bakterije
+@ osmoza_krompir :: Določanje koncentracije celic z osmozo
 ## Organeli
 jedro :: DNA, nadzor celice :: jedrce: ribosomi
 mitohondrij :: celično dihanje, ATP :: lastna DNA
@@ -41,6 +43,7 @@ biokatalizator :: zniža aktivacijsko energijo :: amilaza razgradi škrob
 aktivno mesto :: veže substrat (ključ in ključavnica / inducirano prileganje) :: specifičnost
 temperatura, pH :: optimum; previsoka temperatura denaturira :: pepsin deluje pri pH 2
 inhibitorji :: kompetitivni (v aktivno mesto) / nekompetitivni :: zdravila, strupi
+@ encim_temperatura :: Encim in temperatura
 ## Beljakovine
 aminokisline, peptidna vez :: 20 vrst aminokislin :: hemoglobin
 primarna do kvartarna zgradba :: zaporedje, vijačnica, 3D oblika, podenote :: oblika določa vlogo
@@ -54,7 +57,7 @@ receptor → prenos signala → odziv :: celična signalizacija :: inzulin na re
 
 === dihanje_fotosinteza
 ## Glikoliza in vrenje
-glukoza → 2 piruvat :: glikoliza v citoplazmi, 2 ATP :: brez kisika
+glukoza → 2 piruvata :: glikoliza v citoplazmi, 2 ATP :: brez kisika
 mlečnokislinsko vrenje :: piruvat → mlečna kislina :: mišice ob naporu
 alkoholno vrenje :: piruvat → etanol + CO₂ :: kvasovke
 ## Celično dihanje
@@ -65,6 +68,7 @@ dihalna veriga :: notranja membrana, O₂ sprejme elektrone :: največ ATP
 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ :: s svetlobo v kloroplastih :: kisik iz vode
 svetlobne reakcije :: tilakoidi: ATP, NADPH, O₂ :: klorofil absorbira rdečo in modro
 Calvinov cikel :: stroma: veže CO₂ :: rubisko
+@ omejujoci_dejavnik :: Omejujoči dejavnik fotosinteze
 ## Povezave
 fotosinteza ↔ dihanje :: produkti enega so reaktanti drugega :: tudi rastline dihajo
 ! Rastline dihajo ves čas, fotosintetizirajo samo na svetlobi.
@@ -83,6 +87,7 @@ prepis (transkripcija) :: DNA → mRNA v jedru :: RNA-polimeraza
 prevajanje (translacija) :: mRNA → beljakovina na ribosomu :: tRNA prinaša aminokisline
 kodon :: trije nukleotidi = ena aminokislina :: AUG start, UAA stop
 genski kod :: univerzalen, izrojen :: več kodonov za isto aminokislino
+@ prepis_prevod :: Prepis in prevod
 ! Kodon je na mRNA, antikodon na tRNA.
 
 === celicni_cikel
@@ -94,6 +99,7 @@ citokineza :: delitev citoplazme :: rastline: celična plošča
 2 delitvi, 4 haploidne celice :: nastanek spolnih celic :: 2n = 46 → n = 23
 crossing-over :: izmenjava med homolognimi kromosomi :: v profazi I
 neodvisna razporeditev :: naključna kombinacija kromosomov :: \(2^{23}\) možnosti
+@ dna_cikel :: Količina DNA med mitozo in mejozo
 ## Gensko uravnavanje
 izražanje genov :: geni se vklapljajo in izklapljajo :: lac operon
 diferenciacija :: celice se specializirajo :: matične celice
@@ -115,6 +121,7 @@ testno križanje :: z recesivnim homozigotom :: ugotovimo genotip dominantnega
 nepopolna dominanca, kodominanca :: vmesni fenotip / oba se izrazita :: krvna skupina AB
 spolno vezano (X) :: pogosteje pri moških :: barvna slepota, hemofilija
 rodovnik :: krog ženska, kvadrat moški, zapolnjen = bolan :: recesivno: bolan otrok zdravih staršev
+@ rodovnik :: Analiza rodovnika
 ! Verjetnost za vsakega otroka je neodvisna.
 
 === bakterije_glive
@@ -127,8 +134,9 @@ prokarionti, krožna DNA, plazmidi :: delitev :: E. coli
 oblike :: koki, bacili, spirili :: streptokoki
 vloge :: razkrojevalci, vezava dušika, bolezni :: jogurt, angina
 antibiotiki :: delujejo na bakterije, ne na viruse :: odpornost bakterij
+@ rastna_krivulja :: Rastna krivulja bakterij
 ## Protisti, glive, lišaji
-protisti :: enocelični evkarionti :: amebe, alge, malarija
+protisti :: večinoma enocelični evkarionti :: amebe, alge, povzročitelj malarije
 glive :: heterotrofne, hife, hitin :: kvasovke, plesni, gobe
 lišaj :: gliva + alga (simbioza) :: bioindikator čistega zraka
 ! Antibiotiki ne pomagajo proti virusom.
@@ -137,6 +145,7 @@ lišaj :: gliva + alga (simbioza) :: bioindikator čistega zraka
 ## Tkiva in organi
 tvorna, krovna, prevajalna, osnovna tkiva :: rastlinska tkiva :: ksilem, floem
 korenina, steblo, list :: vegetativni organi :: listne reže
+@ prerez_lista :: Prerez lista
 ## Transport
 ksilem :: voda in mineralne snovi navzgor :: transpiracija vleče vodo
 floem :: sladkorji iz listov v vse dele :: sok floema
@@ -155,6 +164,7 @@ giberelin, citokinin, etilen, abscizinska kislina :: rast, delitev, zorenje plod
 pljučni mehurčki (alveole) :: izmenjava plinov z difuzijo :: velika površina
 vdih :: prepona se skrči, prsni koš se razširi :: nižji tlak v pljučih
 hemoglobin :: prenaša O₂ :: CO₂ večinoma kot HCO₃⁻
+@ spirogram :: Spirogram
 ## Prebava
 usta, želodec, tanko črevo :: mehanska in kemijska prebava :: amilaza v slini
 želodec :: HCl, pepsin (beljakovine) :: pH 2
@@ -177,6 +187,7 @@ sinusni vozel :: srčni spodbujevalnik :: EKG
 eritrociti :: prenos O₂, brez jedra :: hemoglobin
 levkociti :: obramba :: fagociti, limfociti
 trombociti :: strjevanje krvi :: fibrin
+@ hemoglobin_krivulja :: Disociacijska krivulja hemoglobina
 ## Imunost
 nespecifična :: koža, fagocitoza, vnetje :: zvišana temperatura
 specifična :: limfociti B (protitelesa), T (celična) :: spominske celice
@@ -194,6 +205,7 @@ hipofiza :: nadzoruje druge žleze :: TSH, ADH, rastni hormon
 mirovni potencial −70 mV :: Na⁺/K⁺ črpalka :: zunaj več Na⁺
 akcijski potencial :: Na⁺ vstopi, K⁺ izstopi :: vse ali nič
 sinapsa :: živčni prenašalec čez špranjo :: acetilholin
+@ akcijski_potencial :: Akcijski potencial
 ## Živčevje
 osrednje / obkrajno :: možgani, hrbtenjača / živci :: avtonomno: simpatik, parasimpatik
 refleksni lok :: receptor, senzorični nevron, hrbtenjača, motorični nevron, efektor :: kolenski refleks
@@ -215,6 +227,7 @@ antagonista :: mišici z nasprotnim delovanjem :: biceps in triceps
 moda, jajčniki :: spolne žleze, spolni hormoni :: testosteron, estrogen
 menstrualni cikel :: FSH, LH, estrogen, progesteron :: ovulacija okoli 14. dne
 oploditev, razvoj :: zigota, blastocista, zarodek, plod :: posteljica
+@ menstrualni_cikel :: Hormoni menstruacijskega cikla
 ! Med krčenjem se dolžina filamentov ne spremeni.
 
 === evolucija
@@ -224,6 +237,7 @@ endosimbioza :: mitohondriji in kloroplasti iz bakterij :: lastna DNA
 ## Naravni izbor
 Darwin :: variabilnost, preživetje prilagojenih, dednost :: odpornost bakterij
 genski sklad :: vsi aleli populacije :: genski zdrs, ozko grlo
+@ tipi_izbora :: Tipi naravnega izbora
 ## Vrsta
 biološka vrsta :: osebki, ki se plodno križajo :: konj in osel: mula je neplodna
 alopatrična speciacija :: geografska ločitev :: Darwinovi ščinkavci
@@ -238,6 +252,7 @@ analogni organi :: enaka vloga, različen izvor :: krilo ptice in metulja
 binomsko poimenovanje :: rod + vrsta (Linné) :: Homo sapiens
 taksoni :: domena, kraljestvo, deblo, razred, red, družina, rod, vrsta :: človek: sesalci, primati
 kladogram :: skupni predniki :: sestrski skupini
+@ kladogram :: Kladogram
 ## Domene in kraljestva
 bakterije, arheje, evkarionti :: tri domene :: arheje v vročih vrelcih
 rastline, živali, glive, protisti :: kraljestva evkariontov :: glive niso rastline
@@ -258,6 +273,7 @@ ekološka niša :: vloga vrste v ekosistemu :: tekmovalno izključevanje
 plenilstvo, zajedavstvo :: + / − :: lisica in zajec, klop
 mutualizem :: + / + :: čebela in cvet
 komenzalizem :: + / 0 :: ptič gnezdi na drevesu
+@ plenilec_plen :: Plenilec in plen
 ## Rast populacij
 eksponentna rast :: J-krivulja :: bakterije v novem gojišču
 logistična rast :: S-krivulja, nosilnost okolja \(K\) :: ustali se pri \(K\)
@@ -269,6 +285,7 @@ r- in K-strategi :: veliko potomcev / malo z oskrbo :: miš / slon
 proizvajalci, porabniki, razkrojevalci :: prehranjevalna veriga :: trava → zajec → lisica
 10 % pravilo :: na višji nivo preide ~10 % energije :: zato malo plenilcev
 prehranjevalni splet :: prepletene verige :: več povezav: bolj stabilen
+@ energijska_piramida :: Energijska piramida
 ## Kroženje snovi
 ogljik :: fotosinteza, dihanje, gorenje :: CO₂ v ozračju
 dušik :: vezava, nitrifikacija, denitrifikacija :: bakterije na koreninah metuljnic
@@ -294,4 +311,5 @@ povprečje, odklon :: obdelava :: odstrani osamelce z utemeljitvijo
 ## Metode
 mikroskop :: povečava = objektiv × okular :: 40 × 10 = 400
 barvanje, kromatografija, elektroforeza :: laboratorijske metode :: ločevanje barvil listov
+@ kromatogram :: Kromatografija
 ! Sklep se navezuje na hipotezo: jo potrdi ali ovrže.

@@ -10,10 +10,11 @@ export default function ({ serija, pojmi, vprasanja }) {
   });
   serija("fotoefekt", 7, (r, i) => {
     const [ime, A] = r.izberi([["cezij", 2.1], ["kalij", 2.3], ["natrij", 2.3], ["cink", 4.3], ["baker", 4.7]]), lam = r.int(150, 500) * 1e-9;
+    // toleranca vsaj 0,04 eV: s konstantami 6,626 · 10⁻³⁴ Js in 1,602 · 10⁻¹⁹ C je E_f za ~0,3 % manjša
     const Ef = (h * c) / lam / e, Wk = Ef - A;
     if (Wk <= 0) return null;
-    if (i % 3 === 2) return kolicina({ tezavnost: 3, vrednost: zaokrozi(Wk, 4), tol: 0.01, enota: "V", besedilo: `Kovino (${ime}, izstopno delo ${L(A, 1)} eV) obsevamo s svetlobo valovne dolžine ${L(lam * 1e9, 0)} nm. Kolikšna je zaporna napetost?`, rezultat: `${T(Wk, 2)} V`, postopek: `<p>\\(E_f = \\frac{hc}{\\lambda} \\approx ${L(Ef, 2)}\\ \\text{eV}\\), \\(W_k = E_f - A_i = ${L(Wk, 2)}\\ \\text{eV}\\).</p><p>\\(eU_z = W_k\\), \\(U_z = ${L(Wk, 2)}\\ \\text{V}\\)</p>` });
-    return kolicina({ tezavnost: 2, vrednost: zaokrozi(Wk, 4), tol: 0.01, enota: "eV", besedilo: `Kovino (${ime}, izstopno delo ${L(A, 1)} eV) obsevamo s svetlobo valovne dolžine ${L(lam * 1e9, 0)} nm. Kolikšna je največja kinetična energija izbitih elektronov?`, rezultat: `${T(Wk, 2)} eV`, postopek: `<p>Einsteinova enačba: \\(W_k = h\\nu - A_i = ${L(Ef, 2)} - ${L(A, 1)} = ${L(Wk, 2)}\\ \\text{eV}\\)</p>` });
+    if (i % 3 === 2) return kolicina({ tezavnost: 3, vrednost: zaokrozi(Wk, 4), tol: Math.max(0.01, 0.04 / Wk), enota: "V", besedilo: `Kovino (${ime}, izstopno delo ${L(A, 1)} eV) obsevamo s svetlobo valovne dolžine ${L(lam * 1e9, 0)} nm. Kolikšna je zaporna napetost?`, rezultat: `${T(Wk, 2)} V`, postopek: `<p>\\(E_f = \\frac{hc}{\\lambda} \\approx ${L(Ef, 2)}\\ \\text{eV}\\), \\(W_k = E_f - A_i = ${L(Wk, 2)}\\ \\text{eV}\\).</p><p>\\(eU_z = W_k\\), \\(U_z = ${L(Wk, 2)}\\ \\text{V}\\)</p>` });
+    return kolicina({ tezavnost: 2, vrednost: zaokrozi(Wk, 4), tol: Math.max(0.01, 0.04 / Wk), enota: "eV", besedilo: `Kovino (${ime}, izstopno delo ${L(A, 1)} eV) obsevamo s svetlobo valovne dolžine ${L(lam * 1e9, 0)} nm. Kolikšna je največja kinetična energija izbitih elektronov?`, rezultat: `${T(Wk, 2)} eV`, postopek: `<p>Einsteinova enačba: \\(W_k = h\\nu - A_i = ${L(Ef, 2)} - ${L(A, 1)} = ${L(Wk, 2)}\\ \\text{eV}\\)</p>` });
   });
   serija("mejna", 4, (r) => {
     const A = r.int(15, 50) / 10, lam = (h * c) / (A * e);

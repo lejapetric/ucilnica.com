@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontingenčne tabele in hi-kvadrat test — razlaga in rešene naloge | Statistika | Učilnica.com</title>
+  <meta name="description" content="Statistika za fakulteto: kontingenčna (križna) tabela 2 × 2, robne frekvence, pričakovane frekvence, hi-kvadrat test povezanosti, koeficient kontingence in normiran koeficient kontingence. Vse naloge iz zbirke rešene po korakih.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style/style.css">
+  <script src="/components/tema.js"></script>
+  <link rel="stylesheet" href="/style/snov.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="sidebar"></div>
+
+  <div id="mainContent" class="main-content">
+    <div class="view-container">
+      <div class="view">
+
+        <header class="page-header">
+          <span class="page-eyebrow">Statistika · Snov · 8</span>
+          <h1>Kontingenčne tabele</h1>
+          <p>Ali sta dve opisni (atributivni) spremenljivki povezani? Na primer spol in način študija ali spol in gledanje oddaje. Podatke uredimo v križno tabelo, povezanost preverimo s testom \(\chi^2\), njeno moč pa izmerimo s koeficientom kontingence.</p>
+          <div class="page-meta">
+            <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
+            <div class="page-meta-item"><strong>3</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>3</strong><span>Rešenih nalog iz zbirke</span></div>
+            <div class="page-meta-item"><strong>5 min</strong><span>Branja</span></div>
+          </div>
+        </header>
+
+        <div class="matura-formule">
+          <h3>Formule z lista na izpitu</h3>
+          <div class="tabela-wrap"><table class="tabela">
+            <thead><tr><th></th><th>Formula</th><th>Pomen</th></tr></thead>
+            <tbody>
+              <tr><td>Hipotezi</td><td>\(H_0\): \(X\) in \(Y\) nista povezani; \(H_1\): \(X\) in \(Y\) sta povezani</td><td></td></tr>
+              <tr><td>Testna statistika</td><td>\(\chi^2 = \dfrac{n\,(f_{11} f_{22} - f_{12} f_{21})^2}{f_{\bullet 1}\, f_{\bullet 2}\, f_{1 \bullet}\, f_{2 \bullet}}\)</td><td>\(f_{1\bullet}, f_{2\bullet}\) vsoti vrstic, \(f_{\bullet 1}, f_{\bullet 2}\) vsoti stolpcev</td></tr>
+              <tr><td>Kritično območje</td><td>\(\chi^2 \ge \chi^2_{\alpha;\,1}\)</td><td>pri 0,05: 3,841; pri 0,01: 6,635</td></tr>
+              <tr><td>Koeficient kontingence</td><td>\(C = \sqrt{\dfrac{\chi^2}{\chi^2 + n}}\), \(C_{nor} = C\sqrt2\), \(0 \le C_{nor} \le 1\)</td><td>moč povezanosti</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <nav class="kazalo" aria-label="Podpoglavja">
+          <h2>Podpoglavja</h2>
+          <ol>
+            <li><a href="#sklop-1"><span class="kazalo-st">8.1</span> Kontingenčna tabela</a></li>
+            <li><a href="#sklop-2"><span class="kazalo-st">8.2</span> Test \(\chi^2\) in koeficient kontingence</a></li>
+            <li><a href="#zbirka"><span class="kazalo-st">Z</span> Rešene naloge iz zbirke</a></li>
+          </ol>
+        </nav>
+
+        <section class="sklop" id="sklop-1">
+          <header class="sklop-header">
+            <span class="sklop-num">8.1</span>
+            <h2>Kontingenčna tabela</h2>
+            <p>Križanje dveh opisnih spremenljivk.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Imamo dve opisni spremenljivki z dvema vrednostma (npr. \(X\): spol, \(Y\): gleda / ne gleda). <strong>Kontingenčna (križna) tabela</strong> prešteje enote za vsako kombinacijo; na robu so vsote vrstic in stolpcev (<strong>robne frekvence</strong>).</p>
+            <div class="tabela-wrap"><table class="tabela">
+              <thead><tr><th>\(X \backslash Y\)</th><th>\(y_1\)</th><th>\(y_2\)</th><th>\(\Sigma\)</th></tr></thead>
+              <tbody>
+                <tr><td>\(x_1\)</td><td>\(f_{11}\)</td><td>\(f_{12}\)</td><td>\(f_{1\bullet}\)</td></tr>
+                <tr><td>\(x_2\)</td><td>\(f_{21}\)</td><td>\(f_{22}\)</td><td>\(f_{2\bullet}\)</td></tr>
+                <tr><td>\(\Sigma\)</td><td>\(f_{\bullet 1}\)</td><td>\(f_{\bullet 2}\)</td><td>\(n\)</td></tr>
+              </tbody>
+            </table></div>
+            <p><strong>Ideja:</strong> če spremenljivki nista povezani, bi bila razporeditev v vsaki vrstici enaka razporeditvi celote. Takrat bi pričakovali \(f^*_{ij} = \frac{f_{i\bullet} \cdot f_{\bullet j}}{n}\). Bolj ko se dejanske frekvence razlikujejo od pričakovanih, večji je \(\chi^2\) in močnejša je povezanost.</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-1">
+              <h4>Naloga 1: Sestavi kontingenčno tabelo</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podatki so opisani z besedami, „zapišite križno tabelo“, „dopolnite tabelo“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Od 400 davkoplačevalcev jih ima 250 majhne prihodke (155 se strinja z zakonodajo), 150 visoke (87 se strinja). Zapiši kontingenčno tabelo.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi obe spremenljivki in njuni vrednosti.</p><div class="na-nalogi"><p>\(X\): prihodki (majhni / visoki); \(Y\): mnenje (strinja / ne strinja).</p></div></li>
+              <li><p class="korak">Vpiši znane frekvence, manjkajoče dobiš z odštevanjem od robnih vsot.</p><div class="na-nalogi">
+                <div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>strinja</th><th>ne strinja</th><th>\(\Sigma\)</th></tr></thead><tbody>
+                <tr><td>majhni</td><td>155</td><td>95</td><td>250</td></tr>
+                <tr><td>visoki</td><td>87</td><td>63</td><td>150</td></tr>
+                <tr><td>\(\Sigma\)</td><td>242</td><td>158</td><td>400</td></tr>
+                </tbody></table></div></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Od 200 dijakov je 120 deklet (78 se jih ukvarja s športom) in 80 fantov (60 se jih ukvarja s športom). Zapiši kontingenčno tabelo.</p><div class="na-nalogi"><p>\(X\): spol; \(Y\): šport (da / ne)</p><p>dekleta: 78 | 120 − 78 = 42 | 120 <span class="nn-op">/ odštej od robne vsote</span></p><p>fantje: 60 | 80 − 60 = 20 | 80 <span class="nn-op">/ odštej od robne vsote</span></p><p>\(\Sigma\): 138 | 62 | 200 <span class="nn-op">/ seštej stolpce</span></p></div></li>
+              <li><p class="korak">Od 500 voznikov je 300 mlajših (45 jih je imelo nesrečo) in 200 starejših (18 jih je imelo nesrečo). Zapiši kontingenčno tabelo.</p><div class="na-nalogi"><p>\(X\): starost; \(Y\): nesreča (da / ne)</p><p>mlajši: 45 | 300 − 45 = 255 | 300 <span class="nn-op">/ odštej od robne vsote</span></p><p>starejši: 18 | 200 − 18 = 182 | 200 <span class="nn-op">/ odštej od robne vsote</span></p><p>\(\Sigma\): 63 | 437 | 500 <span class="nn-op">/ seštej stolpce</span></p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="sklop" id="sklop-2">
+          <header class="sklop-header">
+            <span class="sklop-num">8.2</span>
+            <h2>Test \(\chi^2\) in koeficient kontingence</h2>
+            <p>Ali je povezanost statistično značilna in kako močna je.</p>
+          </header>
+          <div class="sklop-teorija">
+            <h3>Razlaga</h3>
+            <p>Pri tabeli 2 × 2 ima \(\chi^2\) eno prostostno stopnjo. Kritična vrednost iz tabele \(\chi^2\) (vrstica \(df = 1\)): \(\chi^2_{0{,}05;1} = 3{,}841\), \(\chi^2_{0{,}01;1} = 6{,}635\), \(\chi^2_{0{,}1;1} = 2{,}706\). Test je vedno desnostranski: \(H_0\) zavrnemo, če je \(\chi^2 \ge \chi^2_{\alpha;1}\).</p>
+            <p><strong>Koeficient kontingence</strong> \(C\) meri moč povezanosti. Ker pri tabeli 2 × 2 ne more doseči 1, ga normiramo: \(C_{nor} = C\sqrt2 \in [0, 1]\). Okvirno: do 0,2 šibka, 0,2–0,5 srednja, nad 0,5 močna povezanost.</p>
+          </div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Naloga 2: Test povezanosti \(\chi^2\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> tabela 2 × 2, „ali sta povezana“, „ali je odvisno od“.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Način študija in spol: redni ženske 42, moški 27; izredni ženske 38, moški 61. Ali sta povezana (\(\alpha = 0{,}05\))? Izračunaj \(C_{nor}\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Dopolni robne vsote.</p><div class="na-nalogi"><p>vrstici: \(42 + 27 = 69\), \(38 + 61 = 99\) <span class="nn-op">/ seštej vrstici</span></p><p>stolpca: \(42 + 38 = 80\), \(27 + 61 = 88\); \(n = 168\) <span class="nn-op">/ seštej stolpca</span></p></div></li>
+              <li><p class="korak">Zapiši hipotezi.</p><div class="na-nalogi"><p>\(H_0\): način študija in spol nista povezana</p><p>\(H_1\): sta povezana</p></div></li>
+              <li><p class="korak">Izračunaj testno statistiko.</p><div class="na-nalogi"><p>\(f_{11}f_{22} - f_{12}f_{21} = 42 \cdot 61 - 27 \cdot 38 = 1536\) <span class="nn-op">/ navzkrižna produkta</span></p><p>\(\chi^2 = \frac{168 \cdot 1536^2}{80 \cdot 88 \cdot 69 \cdot 99} = \frac{396\,361\,728}{48\,090\,240} = 8{,}24\) <span class="nn-op">/ \(\frac{n(f_{11}f_{22} - f_{12}f_{21})^2}{f_{1\bullet} f_{2\bullet} f_{\bullet1} f_{\bullet2}}\)</span></p></div></li>
+              <li><p class="korak">Primerjaj s kritično vrednostjo in sklepaj.</p><div class="na-nalogi"><p>\(8{,}24 \ge 3{,}841\) <span class="nn-op">/ \(\chi^2_{0{,}05;1} = 3{,}841\)</span></p><p>\(H_0\) zavrnemo: način študija je povezan s spolom</p></div></li>
+              <li><p class="korak">Izračunaj moč povezanosti.</p><div class="na-nalogi"><p>\(C = \sqrt{\frac{8{,}24}{8{,}24 + 168}} = 0{,}216\) <span class="nn-op">/ \(C = \sqrt{\frac{\chi^2}{\chi^2 + n}}\)</span></p><p>\(C_{nor} = 0{,}216\sqrt2 = 0{,}31\): srednje šibka <span class="nn-op">/ \(C_{nor} = C\sqrt2\)</span></p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kadi: moški 30, ženske 20; ne kadi: moški 70, ženske 80. Ali sta kajenje in spol povezana (\(\alpha = 0{,}05\))? Izračunaj \(C_{nor}\).</p><div class="na-nalogi"><p>vrstici 50, 150; stolpca 100, 100; \(n = 200\) <span class="nn-op">/ robne vsote</span></p><p>\(H_0\): nista povezana; \(H_1\): sta povezana</p><p>\(30 \cdot 80 - 20 \cdot 70 = 1000\) <span class="nn-op">/ navzkrižna produkta</span></p><p>\(\chi^2 = \frac{200 \cdot 1000^2}{50 \cdot 150 \cdot 100 \cdot 100} = 2{,}67\) <span class="nn-op">/ formula 2 × 2</span></p><p>\(2{,}67 \lt 3{,}841\): \(H_0\) ne zavrnemo <span class="nn-op">/ ni povezanosti</span></p><p>\(C = \sqrt{\frac{2{,}67}{202{,}67}} = 0{,}115\), \(C_{nor} = 0{,}16\): šibka <span class="nn-op">/ \(C\sqrt2\)</span></p></div></li>
+              <li><p class="korak">Zadovoljni: oddelek A 50, oddelek B 40; nezadovoljni: A 10, B 30. Ali sta zadovoljstvo in oddelek povezana (\(\alpha = 0{,}05\))? Izračunaj \(C_{nor}\).</p><div class="na-nalogi"><p>vrstici 90, 40; stolpca 60, 70; \(n = 130\) <span class="nn-op">/ robne vsote</span></p><p>\(H_0\): nista povezana; \(H_1\): sta povezana</p><p>\(50 \cdot 30 - 40 \cdot 10 = 1100\) <span class="nn-op">/ navzkrižna produkta</span></p><p>\(\chi^2 = \frac{130 \cdot 1100^2}{90 \cdot 40 \cdot 60 \cdot 70} = 10{,}40\) <span class="nn-op">/ formula 2 × 2</span></p><p>\(10{,}40 \ge 3{,}841\): \(H_0\) zavrnemo <span class="nn-op">/ povezana sta</span></p><p>\(C = \sqrt{\frac{10{,}40}{140{,}40}} = 0{,}272\), \(C_{nor} = 0{,}385\): srednja <span class="nn-op">/ \(C\sqrt2\)</span></p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Sklep iz dane vrednosti \(\chi^2\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> \(\chi^2\) je že dan, potrebuješ samo kritično vrednost.</p></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga (izpit)</span><p>300 gledalcev: gleda oddajo moški 72, ženske 116; ne gleda moški 59, ženske 53. (a) Ime tabele. (b) Hipotezi. (c) Ali je gledanost povezana s spolom (\(\alpha = 0{,}05\)), če je \(\chi^2 = 5{,}9\)?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Poimenuj tabelo in zapiši hipotezi.</p><div class="na-nalogi"><p>(a) kontingenčna (križna) tabela 2 × 2</p><p>(b) \(H_0\): gledanost ni povezana s spolom; \(H_1\): je povezana</p></div></li>
+              <li><p class="korak">Primerjaj dani \(\chi^2\) s \(\chi^2_{0{,}05;1} = 3{,}841\).</p><div class="na-nalogi"><p>(c) \(5{,}9 \ge 3{,}841\) <span class="nn-op">/ primerjava</span></p><p>\(H_0\) zavrnemo: gledanost je povezana s spolom</p></div></li>
+              <li><p class="korak">Preveri (če je čas).</p><div class="na-nalogi"><p>\(\chi^2 = \frac{300 \cdot (72 \cdot 53 - 116 \cdot 59)^2}{131 \cdot 169 \cdot 188 \cdot 112} = 5{,}90\) <span class="nn-op">/ formula 2 × 2</span></p></div></li>
+              </ol>
+              <div class="pazi"><strong>Pazi:</strong> pri \(\alpha = 0{,}01\) (kritična vrednost 6,635) bi bil sklep drugačen: \(5{,}9 &lt; 6{,}635\), povezanosti ne bi mogli potrditi.</div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zajtrkuje: fantje 40, dekleta 50; ne zajtrkuje: fantje 60, dekleta 50. Hipotezi in sklep (\(\alpha = 0{,}05\)), če je \(\chi^2 = 2{,}02\).</p><div class="na-nalogi"><p>kontingenčna tabela 2 × 2</p><p>\(H_0\): zajtrkovanje ni povezano s spolom; \(H_1\): je povezano</p><p>\(2{,}02 \lt 3{,}841\) <span class="nn-op">/ primerjava</span></p><p>\(H_0\) ne zavrnemo: povezanosti ne moremo potrditi</p></div></li>
+              <li><p class="korak">Kupi izdelek: mestni 35, podeželski 20; ne kupi: mestni 15, podeželski 30. Hipotezi in sklep (\(\alpha = 0{,}05\)), če je \(\chi^2 = 9{,}09\).</p><div class="na-nalogi"><p>kontingenčna tabela 2 × 2</p><p>\(H_0\): nakup ni povezan s krajem bivanja; \(H_1\): je povezan</p><p>\(9{,}09 \ge 3{,}841\) <span class="nn-op">/ primerjava</span></p><p>\(H_0\) zavrnemo: nakup je povezan s krajem (mestni kupujejo pogosteje)</p></div></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="subsection" id="zbirka">
+          <div class="subsection-head">
+            <h2>Rešene naloge iz zbirke</h2>
+            <p>Vse naloge 7. poglavja zbirke (Kontingenčne tabele).</p>
+          </div>
+          <article class="st-naloga" id="z1"><h3>Naloga 1</h3>
+            <p>400 davkoplačevalcev: od 250 z majhnimi prihodki se jih 155 strinja z novo zakonodajo, od 150 z visokimi 87. (a) Kontingenčna tabela. (b) Ali pri \(\alpha = 0{,}05\) lahko trdimo, da mnenje ni povezano s prihodki?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>(a) Tabela v <a href="#tip-1">nalogi 1</a>.</p><p>(b) \(H_0\): mnenje in prihodki nista povezana; \(H_1\): sta povezana. \(155 \cdot 63 - 95 \cdot 87 = 9765 - 8265 = 1500\). \(\chi^2 = \frac{400 \cdot 1500^2}{242 \cdot 158 \cdot 250 \cdot 150} = 0{,}63\). \(0{,}63 &lt; 3{,}841\): \(H_0\) ne zavrnemo. Povezanosti med mnenjem in višino prihodkov ne moremo potrditi (deleža, ki se strinjata, 62 % in 58 %, sta si blizu). \(C_{nor} = 0{,}056\).</p></details></article>
+          <article class="st-naloga" id="z2"><h3>Naloga 2</h3>
+            <p>Način študija in spol (redni: ženske 42, moški 27; izredni: 38, 61). (a) Sklep pri \(\alpha = 0{,}05\). (b) Normiran koeficient kontingence.</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Rešeno v <a href="#tip-2">nalogi 2</a>: \(\chi^2 = 8{,}24 \ge 3{,}841\), povezana; \(C_{nor} = 0{,}31\).</p></details></article>
+          <article class="st-naloga" id="z3"><h3>Naloga 3</h3>
+            <p>Spol in zaupanje nadrejenim: moški zaupam 62, ne zaupam 30; ženske 48, 40. Ali lahko pri \(\alpha = 0{,}05\) potrdimo povezanost?</p>
+            <details class="st-resitev"><summary>Rešitev po korakih</summary><p>Robne vsote: vrstici 92, 88; stolpca 110, 70; \(n = 180\). \(62 \cdot 40 - 30 \cdot 48 = 2480 - 1440 = 1040\). \(\chi^2 = \frac{180 \cdot 1040^2}{110 \cdot 70 \cdot 92 \cdot 88} = 3{,}12\). \(3{,}12 &lt; 3{,}841\): \(H_0\) ne zavrnemo. Povezanosti med spolom in zaupanjem ne moremo potrditi. (\(C_{nor} = 0{,}18\).)</p></details></article>
+        </section>
+
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Pogoste napake</h2></div>
+          <div class="info-card"><ul>
+            <li>V imenovalec ne vstaviš vseh štirih robnih vsot.</li>
+            <li>Pozabiš kvadrirati \(f_{11}f_{22} - f_{12}f_{21}\).</li>
+            <li>Vzameš kritično vrednost za napačne prostostne stopnje (pri 2 × 2 je \(df = 1\)).</li>
+            <li>Pozabiš na \(\sqrt 2\) pri normiranem koeficientu.</li>
+          </ul></div>
+        </section>
+
+        <section class="subsection">
+          <div class="subsection-head"><h2>Vadi naprej</h2></div>
+          <div class="link-list">
+          </div>
+        </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/statistika/snov/testiranje_hipotez/testiranje_hipotez_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Testiranje hipotez</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/statistika/snov/korelacija/korelacija_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Korelacija</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/components/components.js"></script>
+</body>
+</html>

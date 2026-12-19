@@ -24,46 +24,58 @@
         <header class="page-header">
           <span class="page-eyebrow">Matematika · Snov · 4.11</span>
           <h1>Stožnice</h1>
-          <p>Stožnice so krivulje, ki nastanejo, ko stožec presekamo z ravnino: krožnica, elipsa, hiperbola in parabola. V koordinatnem sistemu jih opišemo z enačbami drugega reda. Pod razlago vsakega podpoglavja so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Stožnice so krivulje, ki nastanejo, ko stožec presekamo z ravnino: krožnica, elipsa, hiperbola in parabola. V koordinatnem sistemu jih opišemo z enačbami drugega reda. Pod razlago vsakega podpoglavja so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>7</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>18</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~60 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>32</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>60 min</strong><span>Branja</span></div>
           </div>
         </header>
+
+        <!-- ============ ZAPOMNI SI ============ -->
+        <div class="matura-formule zapomni-stoznice">
+          <h3>Zapomni si</h3>
+          <p>Enačb stožnic ni na listu s formulami (tam so le zveze \(e^2 = a^2 \mp b^2\), \(\varepsilon = \frac{e}{a}\) ter gorišče in vodnica parabole), zato jih moraš znati na pamet.</p>
+          <ul class="zs-enacbe">
+            <li><span class="zs-ime">Krožnica</span><span class="zs-f">\(x^2 + y^2 = r^2\)</span><span class="zs-opis">središče \(S(0, 0)\), polmer \(r\)</span></li>
+            <li><span class="zs-ime">Elipsa</span><span class="zs-f">\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\)</span><span class="zs-opis">polosi \(a\) in \(b\), \(e^2 = a^2 - b^2\)</span></li>
+            <li><span class="zs-ime">Hiperbola</span><span class="zs-f">\(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\)</span><span class="zs-opis">asimptoti \(y = \pm\frac{b}{a}x\), \(e^2 = a^2 + b^2\)</span></li>
+            <li><span class="zs-ime">Parabola</span><span class="zs-f">\(y^2 = 2px\)</span><span class="zs-opis">gorišče \(G\left(\frac{p}{2}, 0\right)\), vodnica \(x = -\frac{p}{2}\)</span></li>
+          </ul>
+          <p class="zs-opomba">Premaknjena krožnica, elipsa ali hiperbola s središčem \(S(p, q)\): namesto \(x\) pišeš \(x - p\), namesto \(y\) pa \(y - q\), npr. \((x - p)^2 + (y - q)^2 = r^2\).</p>
+          <h4>Novi pojmi</h4>
+          <dl class="zs-pojmi">
+            <dt>Gorišče \(F_1, F_2\) oz. \(G\)</dt><dd>Posebna točka v notranjosti stožnice, od katere merimo razdalje v definiciji. Elipsa in hiperbola imata dve gorišči, ki ju na maturi označijo s \(F_1\) in \(F_2\). Parabola ima eno gorišče, ki je na listu s formulami označeno z \(G\). Ime ima zato, ker se sončni žarki, ki se odbijejo od zrcala v obliki parabole, zberejo v tej točki in lahko zažgejo papir.</dd>
+            <dt>Središče \(S\)</dt><dd>Točka, okoli katere je krožnica, elipsa ali hiperbola simetrična. Leži na sredini med goriščema.</dd>
+            <dt>Teme</dt><dd>Točka, kjer stožnica seka svojo simetrijsko os. Elipsa ima štiri temena \(A_1, A_2, B_1, B_2\), hiperbola dve \(A_1, A_2\), parabola eno.</dd>
+            <dt>Velika in mala polos \(a, b\)</dt><dd>Pri elipsi razdalja od središča do temena na daljši (\(a\)) in na krajši osi (\(b\)). Pri krožnici sta enaki, \(a = b = r\).</dd>
+            <dt>Realna in imaginarna polos \(a, b\)</dt><dd>Pri hiperboli je \(a\) razdalja od središča do temena. Polos \(b\) ne leži na krivulji, z njo narišemo pravokotnik \(2a \times 2b\), skozi katerega gresta asimptoti.</dd>
+            <dt>Linearna ekscentričnost \(e\)</dt><dd>Razdalja od središča do gorišča: gorišči sta v \(F_{1,2}(\pm e, 0)\).</dd>
+            <dt>Numerična ekscentričnost \(\varepsilon\)</dt><dd>Razmerje \(\varepsilon = \frac{e}{a}\) pove obliko: krožnica \(\varepsilon = 0\), elipsa \(0 &lt; \varepsilon &lt; 1\) (bolj sploščena, ko je bližje 1), parabola \(\varepsilon = 1\), hiperbola \(\varepsilon &gt; 1\).</dd>
+            <dt>Vodnica \(v\)</dt><dd>Premica pri paraboli: vsaka točka parabole je od vodnice oddaljena enako kot od gorišča.</dd>
+            <dt>Parameter \(p\)</dt><dd>Pri paraboli \(y^2 = 2px\) razdalja med goriščem in vodnico. Večji \(p\) pomeni bolj odprto parabolo.</dd>
+            <dt>Asimptota</dt><dd>Premica, ki se ji veja hiperbole vedno bolj približuje, a je nikoli ne doseže.</dd>
+            <dt>Tangenta</dt><dd>Premica, ki ima s stožnico natanko eno skupno točko in je ne seka.</dd>
+          </dl>
+        </div>
 
         <!-- LIST-FORMUL -->
         <section class="list-formul" aria-labelledby="lf-naslov">
           <div class="lf-glava">
             <div>
               <h2 id="lf-naslov">List s formulami na maturi</h2>
-              <p>Ta list dobiš priložen izpitni poli. <span class="lf-legenda"><span class="lf-vzorec"></span>Označene</span> formule uporabljaš v tej snovi.</p>
+              <p>Ta list dobiš priložen izpitni poli. Z <span class="lf-legenda"><span class="lf-vzorec"></span>označenimi</span> formulami rešuješ spodnje naloge.</p>
             </div>
             <div class="lf-raven" role="radiogroup" aria-label="Raven">
               <input type="radio" name="lf-raven" id="lf-or" checked><label for="lf-or">Osnovna raven</label>
               <input type="radio" name="lf-raven" id="lf-vr"><label for="lf-vr">Višja raven</label>
             </div>
           </div>
-          <div class="lf-plosca lf-plosca-or"><div class="lf-strani lf-ena"><figure class="lf-stran"><a class="lf-papir" href="/images/formule-matura/or-03.webp" target="_blank" rel="noopener"><img src="/images/formule-matura/or-03.webp" alt="List s formulami na maturi, osnovno raven, 1. stran" loading="lazy"><span class="lf-oznaka" style="left:2.63%;top:57.95%;width:93.33%;height:18.75%"></span></a><figcaption>Osnovno raven · list ima 1 stran</figcaption></figure></div></div>
-          <div class="lf-plosca lf-plosca-vr"><div class="lf-strani lf-ena"><figure class="lf-stran"><a class="lf-papir" href="/images/formule-matura/vr-04.webp" target="_blank" rel="noopener"><img src="/images/formule-matura/vr-04.webp" alt="List s formulami na maturi, višjo raven, 2. stran" loading="lazy"><span class="lf-oznaka" style="left:3.64%;top:16.98%;width:93.33%;height:22.90%"></span></a><figcaption>2. stran od 2 (na 1. strani za to snov ni ničesar)</figcaption></figure></div></div>
+          <div class="lf-plosca lf-plosca-or"><div class="lf-html lf-ena"><div class="lf-papir lf-papir-html"><h3 class="lf-naslov-lista">Formule</h3><p class="lf-vnos"><strong>(Vsota in razlika kubov)</strong> Za poljubna \(a,\ b \in \mathbb{R}\) velja <span class="lf-fz"><span class="lf-f">\(a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)\)</span>.</span></p><p class="lf-vnos"><strong>(Evklidov in višinski izrek)</strong> Pravokotni trikotnik ima kateti \(a\) in \(b\) ter hipotenuzo <span class="lf-nw">\(c\).</span> Višina na hipotenuzo je <span class="lf-nw">\(v_c\),</span> pravokotna projekcija katete \(a\) na hipotenuzo je <span class="lf-nw">\(a_1\),</span> pravokotna projekcija katete \(b\) na hipotenuzo pa <span class="lf-nw">\(b_1\).</span> Tedaj velja <span class="lf-fz"><span class="lf-f">\(a^2 = ca_1,\ b^2 = cb_1\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(v_c^2 = a_1 b_1\)</span>.</span></p><p class="lf-vnos"><strong>(Polmera trikotniku včrtanega in očrtanega kroga)</strong> Trikotnik ima stranice \(a,\ b\) in <span class="lf-nw">\(c\),</span> polovica obsega je <span class="lf-nw">\(\displaystyle s = \frac{a + b + c}{2}\),</span> ploščina je <span class="lf-nw">\(S\),</span> polmer danemu trikotniku včrtanega kroga je \(r\) in polmer danemu trikotniku očrtanega kroga je <span class="lf-nw">\(R\).</span> Tedaj je <span class="lf-fz"><span class="lf-f">\(\displaystyle r = \frac{S}{s}\)</span></span> in <span class="lf-fz"><span class="lf-f">\(\displaystyle R = \frac{abc}{4S}\)</span>.</span></p><p class="lf-vnos"><strong>(Heronova formula)</strong> Trikotnik ima stranice \(a,\ b\) in <span class="lf-nw">\(c\),</span> polovica obsega je <span class="lf-nw">\(\displaystyle s = \frac{a + b + c}{2}\).</span> Tedaj je njegova ploščina <span class="lf-fz"><span class="lf-f">\(S = \sqrt{s(s - a)(s - b)(s - c)}\)</span>.</span></p><p class="lf-vnos"><strong>(Ploščina trikotnika)</strong> Naj bodo \(A(x_1,\ y_1),\ B(x_2,\ y_2)\) in \(C(x_3,\ y_3)\) točke v ravnini. Ploščina trikotnika z oglišči \(A,\ B\) in \(C\) je <span class="lf-fz"><span class="lf-f">\(\displaystyle S = \frac{1}{2}\left|(x_2 - x_1)(y_3 - y_1) - (x_3 - x_1)(y_2 - y_1)\right|\)</span>.</span></p><p class="lf-vnos"><strong>(Krogla)</strong> Površina in prostornina krogle s polmerom \(r\) sta <span class="lf-fz"><span class="lf-f">\(\displaystyle P = 4\pi r^2,\ V = \frac{4\pi r^3}{3}\)</span>.</span></p><p class="lf-vnos"><strong>(Adicijski izreki)</strong> Za poljubna \(x,\ y \in \mathbb{R}\) velja <span class="lf-fz"><span class="lf-f">\(\sin(x \pm y) = \sin x \cos y \pm \cos x \sin y\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\cos(x \pm y) = \cos x \cos y \mp \sin x \sin y\)</span>.</span> Za poljubna <span class="lf-nw">\(\displaystyle x,\ y \in \mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi;\ k \in \mathbb{Z}\right\}\),</span> za katera je \(\displaystyle x + y \ne \frac{\pi}{2} + k\pi\) za poljuben \(k \in \mathbb{Z}\) in <span class="lf-nw">\(\tan x \tan y \ne -1\),</span> velja <span class="lf-fz"><span class="lf-f">\(\displaystyle \tan(x \pm y) = \frac{\tan x \pm \tan y}{1 \mp \tan x \tan y}\)</span>.</span></p><p class="lf-vnos"><strong>(Kotne funkcije polovičnih kotov)</strong> Za poljuben \(x \in \mathbb{R}\) velja <span class="lf-fz"><span class="lf-f">\(\displaystyle \sin^2 \frac{x}{2} = \frac{1 - \cos x}{2}\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\displaystyle \cos^2 \frac{x}{2} = \frac{1 + \cos x}{2}\)</span>.</span> Za poljuben \(x \in \mathbb{R} \setminus \{\pi + 2k\pi;\ k \in \mathbb{Z}\}\) velja <span class="lf-fz"><span class="lf-f">\(\displaystyle \tan \frac{x}{2} = \frac{\sin x}{1 + \cos x}\)</span>.</span></p><p class="lf-vnos lf-oznacen"><strong>(Elipsa)</strong> Elipsa v ravnini ima polosi \(a\) in \(b\) <span class="lf-nw">\((a &gt; b)\),</span> njena linearna ekscentričnost je <span class="lf-nw">\(e\),</span> njena numerična ekscentričnost je <span class="lf-nw">\(\varepsilon\).</span> Tedaj velja <span class="lf-fz"><span class="lf-f">\(e^2 = a^2 - b^2\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\displaystyle \varepsilon = \frac{e}{a}\)</span>.</span></p><p class="lf-vnos lf-oznacen"><strong>(Hiperbola)</strong> Hiperbola v ravnini ima realno polos \(a\) in imaginarno polos <span class="lf-nw">\(b\),</span> njena linearna ekscentričnost je <span class="lf-nw">\(e\),</span> njena numerična ekscentričnost je <span class="lf-nw">\(\varepsilon\).</span> Tedaj velja <span class="lf-fz"><span class="lf-f">\(e^2 = a^2 + b^2\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\displaystyle \varepsilon = \frac{e}{a}\)</span>.</span></p><p class="lf-vnos lf-oznacen"><strong>(Parabola)</strong> Parabola v ravnini z enačbo \(y^2 = 2px\) ima gorišče v <span class="lf-fz"><span class="lf-f">\(\displaystyle G\left(\frac{p}{2},\ 0\right)\)</span>,</span> enačba premice vodnice dane parabole pa je <span class="lf-fz"><span class="lf-f">\(\displaystyle x = -\frac{p}{2}\)</span>.</span></p><p class="lf-vnos"><strong>(Aritmetično zaporedje)</strong> Vsota prvih \(n\) členov aritmetičnega zaporedja \((a_n)\) je <span class="lf-fz"><span class="lf-f">\(\displaystyle S_n = \frac{n}{2}(a_1 + a_n)\)</span>.</span></p><p class="lf-vnos"><strong>(Geometrijsko zaporedje)</strong> Vsota prvih \(n\) členov geometrijskega zaporedja \((a_n)\) s kvocientom \(q \in \mathbb{R}\) je <span class="lf-fz"><span class="lf-f">\(\displaystyle S_n = \frac{a_1(q^n - 1)}{q - 1}\)</span>,</span> če je <span class="lf-nw">\(q \ne 1\),</span> in <span class="lf-fz"><span class="lf-f">\(S_n = na_1\)</span>,</span> če je <span class="lf-nw">\(q = 1\).</span></p><p class="lf-vnos"><strong>(Limiti)</strong> <span class="lf-fz"><span class="lf-f">\(\displaystyle \lim_{n \to \infty}\left(1 + \frac{1}{n}\right)^n = \mathrm{e}\)</span></span> in <span class="lf-fz"><span class="lf-f">\(\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1\)</span>.</span></p><p class="lf-vnos"><strong>(Standardni odklon)</strong> Za podatke \(x_1,\ x_2,\ \ldots,\ x_N\) in aritmetično sredino \(\bar{x}\) velja <span class="lf-fz"><span class="lf-f">\(\displaystyle \sigma = \sqrt{\frac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \cdots + (x_N - \bar{x})^2}{N}}\)</span>.</span></p></div></div></div>
+          <div class="lf-plosca lf-plosca-vr"><div class="lf-html lf-ena"><div class="lf-papir lf-papir-html"><p class="lf-vnos"><strong>(Razčlenitev produkta kotnih funkcij)</strong> Za poljubna \(x,\ y \in \mathbb{R}\) velja <span class="lf-fz"><span class="lf-f">\(\displaystyle \sin x \cdot \sin y = -\frac{1}{2}\bigl(\cos(x + y) - \cos(x - y)\bigr)\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\displaystyle \cos x \cdot \cos y = \frac{1}{2}\bigl(\cos(x + y) + \cos(x - y)\bigr)\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\displaystyle \sin x \cdot \cos y = \frac{1}{2}\bigl(\sin(x + y) + \sin(x - y)\bigr)\)</span>.</span></p><p class="lf-vnos lf-oznacen"><strong>(Elipsa)</strong> Elipsa v ravnini ima polosi \(a\) in \(b\) <span class="lf-nw">\((a &gt; b)\),</span> njena linearna ekscentričnost je <span class="lf-nw">\(e\),</span> njena numerična ekscentričnost je <span class="lf-nw">\(\varepsilon\).</span> Tedaj velja <span class="lf-fz"><span class="lf-f">\(e^2 = a^2 - b^2\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\displaystyle \varepsilon = \frac{e}{a}\)</span>.</span></p><p class="lf-vnos lf-oznacen"><strong>(Hiperbola)</strong> Hiperbola v ravnini ima realno polos \(a\) in imaginarno polos <span class="lf-nw">\(b\),</span> njena linearna ekscentričnost je <span class="lf-nw">\(e\),</span> njena numerična ekscentričnost je <span class="lf-nw">\(\varepsilon\).</span> Tedaj velja <span class="lf-fz"><span class="lf-f">\(e^2 = a^2 + b^2\)</span>,</span> <span class="lf-fz"><span class="lf-f">\(\displaystyle \varepsilon = \frac{e}{a}\)</span>.</span></p><p class="lf-vnos lf-oznacen"><strong>(Parabola)</strong> Parabola v ravnini z enačbo \(y^2 = 2px\) ima gorišče v <span class="lf-fz"><span class="lf-f">\(\displaystyle G\left(\frac{p}{2},\ 0\right)\)</span>,</span> enačba premice vodnice dane parabole pa je <span class="lf-fz"><span class="lf-f">\(\displaystyle x = -\frac{p}{2}\)</span>.</span></p><p class="lf-vnos"><strong>(Aritmetično zaporedje)</strong> Vsota prvih \(n\) členov aritmetičnega zaporedja \((a_n)\) je <span class="lf-fz"><span class="lf-f">\(\displaystyle S_n = \frac{n}{2}(a_1 + a_n)\)</span>.</span></p><p class="lf-vnos"><strong>(Geometrijsko zaporedje)</strong> Vsota prvih \(n\) členov geometrijskega zaporedja \((a_n)\) s kvocientom \(q \in \mathbb{R}\) je <span class="lf-fz"><span class="lf-f">\(\displaystyle S_n = \frac{a_1(q^n - 1)}{q - 1}\)</span>,</span> če je <span class="lf-nw">\(q \ne 1\),</span> in <span class="lf-fz"><span class="lf-f">\(S_n = na_1\)</span>,</span> če je <span class="lf-nw">\(q = 1\).</span></p><p class="lf-vnos"><strong>(Limiti)</strong> <span class="lf-fz"><span class="lf-f">\(\displaystyle \lim_{n \to \infty}\left(1 + \frac{1}{n}\right)^n = \mathrm{e}\)</span></span> in <span class="lf-fz"><span class="lf-f">\(\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1\)</span>.</span></p><p class="lf-vnos"><strong>(Nedoločeni integral)</strong> Naj bo <span class="lf-nw">\(a \in \mathbb{R} \setminus \{0\}\).</span> Tedaj je za vsak \(C \in \mathbb{R}\) <span class="lf-fz"><span class="lf-f">\(\displaystyle \int \frac{\mathrm{d}x}{x^2 + a^2} = \frac{1}{a} \arctan \frac{x}{a} + C\)</span></span> in <span class="lf-fz"><span class="lf-f">\(\displaystyle \int \frac{\mathrm{d}x}{\sqrt{1 - x^2}} = \arcsin x + C\)</span>.</span></p><p class="lf-vnos"><strong>(Integracija po delih)</strong> Naj bo \(D \subseteq \mathbb{R}\) in \(u,\ v : D \to \mathbb{R}\) odvedljivi funkciji. Tedaj velja <span class="lf-fz"><span class="lf-f">\(\displaystyle \int u \, \mathrm{d}v = uv - \int v \, \mathrm{d}u\)</span>.</span></p><p class="lf-vnos"><strong>(Volumen rotacijskega telesa)</strong> Naj bo \(f : [a,\ b] \to \mathbb{R}\) zvezna funkcija. Volumen telesa, ki ga dobimo tako, da lik, ki ga omejujejo graf funkcije <span class="lf-nw">\(f\),</span> abscisna os ter premici \(x = a\) in <span class="lf-nw">\(x = b\),</span> zavrtimo okrog abscisne osi za <span class="lf-nw">\(360^\circ\),</span> je <span class="lf-fz"><span class="lf-f">\(\displaystyle V = \pi \int_a^b \bigl(f(x)\bigr)^2 \, \mathrm{d}x\)</span>.</span></p><p class="lf-vnos"><strong>(Bernoullijeva formula)</strong> Naj bo \(p\) verjetnost, da se v danem poskusu zgodi dogodek <span class="lf-nw">\(A\).</span> Verjetnost, da se dogodek \(A\) v \(n\) zaporednih ponovitvah poskusa zgodi natanko \(k\)-krat, je <span class="lf-fz"><span class="lf-f">\(\displaystyle P(n,\ p,\ k) = \binom{n}{k} p^k (1 - p)^{n - k}\)</span>.</span></p><p class="lf-vnos"><strong>(Standardni odklon)</strong> Za podatke \(x_1,\ x_2,\ \ldots,\ x_N\) in aritmetično sredino \(\bar{x}\) velja <span class="lf-fz"><span class="lf-f">\(\displaystyle \sigma = \sqrt{\frac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \cdots + (x_N - \bar{x})^2}{N}}\)</span>.</span></p><p class="lf-st-strani">2. stran od 2</p></div></div></div>
           <p class="lf-vir">Vir: izpitni poli Matematika, spomladanski rok 2026, © Državni izpitni center (RIC). PDF: <a href="https://www.ric.si/mma/M261-401-1-1.pdf/2026100708353389/?m=1791354933" target="_blank" rel="noopener">osnovna raven</a>, <a href="https://www.ric.si/mma/M261-402-1-1.pdf/2026100708353374/?m=1791354933" target="_blank" rel="noopener">višja raven</a></p>
         </section>
         <!-- /LIST-FORMUL -->
-
-        <div class="matura-formule">
-          <h3>Formule na maturi</h3>
-          <p>Na listu s formulami so zveze med polosmi in ekscentričnostjo ter gorišče in vodnica parabole. Na pamet:</p>
-          <div class="matura-grid">
-            <div class="matura-levo">
-              <ul>
-                <li>krožnica: \((x - p)^2 + (y - q)^2 = r^2\)</li>
-                <li>elipsa: \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\), \(e^2 = a^2 - b^2\), \(\varepsilon = \dfrac{e}{a}\) <em>(na listu)</em></li>
-                <li>hiperbola: \(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\), \(e^2 = a^2 + b^2\), asimptoti \(y = \pm\dfrac{b}{a}x\) <em>(zveza na listu)</em></li>
-                <li>parabola: \(y^2 = 2px\), \(G\left(\frac{p}{2}, 0\right)\), vodnica \(x = -\frac{p}{2}\) <em>(na listu)</em></li>
-              </ul>
-            </div>
-          </div>
-        </div>
 
         <nav class="kazalo" aria-label="Podpoglavja">
           <h2>Podpoglavja</h2>
@@ -75,7 +87,6 @@
             <li><a href="#sklop-5"><span class="kazalo-st">5</span> Parabola v temenski legi</a></li>
             <li><a href="#sklop-6"><span class="kazalo-st">6</span> Hiperbola in parabola v premaknjeni legi <span class="badge-vr">VR</span></a></li>
             <li><a href="#sklop-7"><span class="kazalo-st">7</span> Tangente stožnic <span class="badge-vr">VR</span></a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -90,8 +101,8 @@
           <div class="sklop-teorija">
             <h3>Razlaga</h3>
             <p>Stožnice dobimo kot preseke stožca z ravnino. Če je ravnina pravokotna na os stožca, je presek <strong>krožnica</strong>, če je nagnjena, <strong>elipsa</strong>. Ravnina, vzporedna eni tvorilki, da <strong>parabolo</strong>, ravnina, ki seka obe polovici stožca, pa <strong>hiperbolo</strong>.</p>
-            <p>V naravi in tehniki jih srečamo pogosto: planeti krožijo po elipsah, vržen kamen leti po paraboli, satelitska antena ima obliko paraboloida, hladilni stolpi elektrarn imajo v prerezu hiperbolo.</p>
-            <div class="slike-vrsta"><figure class="slika">
+            <div class="slike-vrsta slike-stoznice"><figure class="slika">
+<div class="slika-ime">KROŽNICA</div>
 <svg viewBox="0 0 200 200" role="img" aria-label="Krožnica" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="g1-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker><marker id="g1-k1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F46E5"/></marker><marker id="g1-k2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker><marker id="g1-k3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker><marker id="g1-k4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker><marker id="g1-crn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#171A2E"/></marker></defs>
 <path class="s-mreza" d="M26,174V26M44.5,174V26M63,174V26M81.5,174V26M100,174V26M118.5,174V26M137,174V26M155.5,174V26M174,174V26M26,174H174M26,155.5H174M26,137H174M26,118.5H174M26,100H174M26,81.5H174M26,63H174M26,44.5H174M26,26H174"/>
@@ -102,8 +113,9 @@
 <line class="s-os" x1="26" y1="97" x2="26" y2="103"/><text class="s-os-txt" x="26" y="115" text-anchor="middle">-4</text><line class="s-os" x1="63" y1="97" x2="63" y2="103"/><text class="s-os-txt" x="63" y="115" text-anchor="middle">-2</text><line class="s-os" x1="137" y1="97" x2="137" y2="103"/><text class="s-os-txt" x="137" y="115" text-anchor="middle">2</text><line class="s-os" x1="97" y1="174" x2="103" y2="174"/><text class="s-os-txt" x="94" y="178" text-anchor="end">-4</text><line class="s-os" x1="97" y1="137" x2="103" y2="137"/><text class="s-os-txt" x="94" y="141" text-anchor="end">-2</text><line class="s-os" x1="97" y1="63" x2="103" y2="63"/><text class="s-os-txt" x="94" y="67" text-anchor="end">2</text><text class="s-os-txt" x="94" y="115" text-anchor="end">0</text>
 <path class="s-k1" d="M155.5,100L155.5,98.8L155.5,97.7L155.4,96.5L155.3,95.4L155.2,94.2L155.1,93L154.9,91.9L154.7,90.7L154.5,89.6L154.3,88.5L154,87.3L153.8,86.2L153.5,85.1L153.1,84L152.8,82.8L152.4,81.7L152,80.7L151.6,79.6L151.2,78.5L150.7,77.4L150.2,76.4L149.7,75.3L149.2,74.3L148.6,73.3L148.1,72.3L147.5,71.2L146.9,70.3L146.2,69.3L145.6,68.3L144.9,67.4L144.2,66.4L143.5,65.5L142.8,64.6L142,63.7L141.2,62.9L140.5,62L139.7,61.2L138.8,60.3L138,59.5L137.1,58.8L136.3,58L135.4,57.2L134.5,56.5L133.6,55.8L132.6,55.1L131.7,54.4L130.7,53.8L129.7,53.1L128.8,52.5L127.8,51.9L126.7,51.4L125.7,50.8L124.7,50.3L123.6,49.8L122.6,49.3L121.5,48.8L120.4,48.4L119.3,48L118.3,47.6L117.2,47.2L116,46.9L114.9,46.5L113.8,46.2L112.7,46L111.5,45.7L110.4,45.5L109.3,45.3L108.1,45.1L107,44.9L105.8,44.8L104.6,44.7L103.5,44.6L102.3,44.5L101.2,44.5L100,44.5L98.8,44.5L97.7,44.5L96.5,44.6L95.4,44.7L94.2,44.8L93,44.9L91.9,45.1L90.7,45.3L89.6,45.5L88.5,45.7L87.3,46L86.2,46.2L85.1,46.5L84,46.9L82.8,47.2L81.7,47.6L80.7,48L79.6,48.4L78.5,48.8L77.4,49.3L76.4,49.8L75.3,50.3L74.3,50.8L73.3,51.4L72.2,51.9L71.2,52.5L70.3,53.1L69.3,53.8L68.3,54.4L67.4,55.1L66.4,55.8L65.5,56.5L64.6,57.2L63.7,58L62.9,58.8L62,59.5L61.2,60.3L60.3,61.2L59.5,62L58.8,62.9L58,63.7L57.2,64.6L56.5,65.5L55.8,66.4L55.1,67.4L54.4,68.3L53.8,69.3L53.1,70.3L52.5,71.2L51.9,72.2L51.4,73.3L50.8,74.3L50.3,75.3L49.8,76.4L49.3,77.4L48.8,78.5L48.4,79.6L48,80.7L47.6,81.7L47.2,82.8L46.9,84L46.5,85.1L46.2,86.2L46,87.3L45.7,88.5L45.5,89.6L45.3,90.7L45.1,91.9L44.9,93L44.8,94.2L44.7,95.4L44.6,96.5L44.5,97.7L44.5,98.8L44.5,100L44.5,101.2L44.5,102.3L44.6,103.5L44.7,104.6L44.8,105.8L44.9,107L45.1,108.1L45.3,109.3L45.5,110.4L45.7,111.5L46,112.7L46.2,113.8L46.5,114.9L46.9,116L47.2,117.2L47.6,118.3L48,119.3L48.4,120.4L48.8,121.5L49.3,122.6L49.8,123.6L50.3,124.7L50.8,125.7L51.4,126.7L51.9,127.7L52.5,128.8L53.1,129.7L53.8,130.7L54.4,131.7L55.1,132.6L55.8,133.6L56.5,134.5L57.2,135.4L58,136.3L58.8,137.1L59.5,138L60.3,138.8L61.2,139.7L62,140.5L62.9,141.2L63.7,142L64.6,142.8L65.5,143.5L66.4,144.2L67.4,144.9L68.3,145.6L69.3,146.2L70.3,146.9L71.2,147.5L72.3,148.1L73.3,148.6L74.3,149.2L75.3,149.7L76.4,150.2L77.4,150.7L78.5,151.2L79.6,151.6L80.7,152L81.7,152.4L82.8,152.8L84,153.1L85.1,153.5L86.2,153.8L87.3,154L88.5,154.3L89.6,154.5L90.7,154.7L91.9,154.9L93,155.1L94.2,155.2L95.4,155.3L96.5,155.4L97.7,155.5L98.8,155.5L100,155.5L101.2,155.5L102.3,155.5L103.5,155.4L104.6,155.3L105.8,155.2L107,155.1L108.1,154.9L109.3,154.7L110.4,154.5L111.5,154.3L112.7,154L113.8,153.8L114.9,153.5L116,153.1L117.2,152.8L118.3,152.4L119.3,152L120.4,151.6L121.5,151.2L122.6,150.7L123.6,150.2L124.7,149.7L125.7,149.2L126.7,148.6L127.7,148.1L128.8,147.5L129.7,146.9L130.7,146.2L131.7,145.6L132.6,144.9L133.6,144.2L134.5,143.5L135.4,142.8L136.3,142L137.1,141.2L138,140.5L138.8,139.7L139.7,138.8L140.5,138L141.2,137.1L142,136.3L142.8,135.4L143.5,134.5L144.2,133.6L144.9,132.6L145.6,131.7L146.2,130.7L146.9,129.7L147.5,128.8L148.1,127.7L148.6,126.7L149.2,125.7L149.7,124.7L150.2,123.6L150.7,122.6L151.2,121.5L151.6,120.4L152,119.3L152.4,118.3L152.8,117.2L153.1,116L153.5,114.9L153.8,113.8L154,112.7L154.3,111.5L154.5,110.4L154.7,109.3L154.9,108.1L155.1,107L155.2,105.8L155.3,104.6L155.4,103.5L155.5,102.3L155.5,101.2L155.5,100"/>
 </svg>
-<figcaption>Krožnica \(x^2 + y^2 = 9\)</figcaption>
+<figcaption>\(x^2 + y^2 = r^2\)</figcaption>
 </figure><figure class="slika">
+<div class="slika-ime">ELIPSA</div>
 <svg viewBox="0 0 200 200" role="img" aria-label="Elipsa" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="g2-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker><marker id="g2-k1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F46E5"/></marker><marker id="g2-k2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker><marker id="g2-k3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker><marker id="g2-k4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker><marker id="g2-crn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#171A2E"/></marker></defs>
 <path class="s-mreza" d="M26,174V26M44.5,174V26M63,174V26M81.5,174V26M100,174V26M118.5,174V26M137,174V26M155.5,174V26M174,174V26M26,174H174M26,155.5H174M26,137H174M26,118.5H174M26,100H174M26,81.5H174M26,63H174M26,44.5H174M26,26H174"/>
@@ -114,8 +126,9 @@
 <line class="s-os" x1="26" y1="97" x2="26" y2="103"/><text class="s-os-txt" x="26" y="115" text-anchor="middle">-4</text><line class="s-os" x1="63" y1="97" x2="63" y2="103"/><text class="s-os-txt" x="63" y="115" text-anchor="middle">-2</text><line class="s-os" x1="137" y1="97" x2="137" y2="103"/><text class="s-os-txt" x="137" y="115" text-anchor="middle">2</text><line class="s-os" x1="97" y1="174" x2="103" y2="174"/><text class="s-os-txt" x="94" y="178" text-anchor="end">-4</text><line class="s-os" x1="97" y1="137" x2="103" y2="137"/><text class="s-os-txt" x="94" y="141" text-anchor="end">-2</text><line class="s-os" x1="97" y1="63" x2="103" y2="63"/><text class="s-os-txt" x="94" y="67" text-anchor="end">2</text><text class="s-os-txt" x="94" y="115" text-anchor="end">0</text>
 <path class="s-k3" d="M164.8,100L164.7,99.2L164.7,98.5L164.6,97.7L164.5,96.9L164.4,96.1L164.2,95.4L164.1,94.6L163.8,93.8L163.6,93.1L163.3,92.3L163,91.6L162.7,90.8L162.4,90L162,89.3L161.6,88.6L161.1,87.8L160.7,87.1L160.2,86.4L159.7,85.7L159.2,85L158.6,84.2L158,83.5L157.4,82.9L156.7,82.2L156.1,81.5L155.4,80.8L154.7,80.2L153.9,79.5L153.2,78.9L152.4,78.3L151.6,77.6L150.7,77L149.9,76.4L149,75.8L148.1,75.2L147.2,74.7L146.3,74.1L145.3,73.6L144.3,73L143.3,72.5L142.3,72L141.3,71.5L140.2,71L139.1,70.5L138.1,70.1L137,69.6L135.8,69.2L134.7,68.8L133.5,68.4L132.4,68L131.2,67.6L130,67.2L128.8,66.9L127.6,66.5L126.3,66.2L125.1,65.9L123.8,65.6L122.6,65.3L121.3,65.1L120,64.8L118.7,64.6L117.4,64.4L116.1,64.2L114.8,64L113.5,63.8L112.1,63.7L110.8,63.5L109.5,63.4L108.1,63.3L106.8,63.2L105.4,63.1L104.1,63.1L102.7,63L101.4,63L100,63L98.6,63L97.3,63L95.9,63.1L94.6,63.1L93.2,63.2L91.9,63.3L90.5,63.4L89.2,63.5L87.9,63.7L86.5,63.8L85.2,64L83.9,64.2L82.6,64.4L81.3,64.6L80,64.8L78.7,65.1L77.4,65.3L76.2,65.6L74.9,65.9L73.7,66.2L72.4,66.5L71.2,66.9L70,67.2L68.8,67.6L67.6,68L66.5,68.4L65.3,68.8L64.2,69.2L63,69.6L61.9,70.1L60.9,70.5L59.8,71L58.7,71.5L57.7,72L56.7,72.5L55.7,73L54.7,73.6L53.7,74.1L52.8,74.7L51.9,75.2L51,75.8L50.1,76.4L49.3,77L48.4,77.6L47.6,78.3L46.8,78.9L46.1,79.5L45.3,80.2L44.6,80.8L43.9,81.5L43.3,82.2L42.6,82.9L42,83.5L41.4,84.2L40.8,85L40.3,85.7L39.8,86.4L39.3,87.1L38.9,87.8L38.4,88.6L38,89.3L37.6,90L37.3,90.8L37,91.6L36.7,92.3L36.4,93.1L36.2,93.8L35.9,94.6L35.8,95.4L35.6,96.1L35.5,96.9L35.4,97.7L35.3,98.5L35.3,99.2L35.3,100L35.3,100.8L35.3,101.5L35.4,102.3L35.5,103.1L35.6,103.9L35.8,104.6L35.9,105.4L36.2,106.2L36.4,106.9L36.7,107.7L37,108.4L37.3,109.2L37.6,110L38,110.7L38.4,111.4L38.9,112.2L39.3,112.9L39.8,113.6L40.3,114.3L40.8,115L41.4,115.8L42,116.5L42.6,117.1L43.3,117.8L43.9,118.5L44.6,119.2L45.3,119.8L46.1,120.5L46.8,121.1L47.6,121.7L48.4,122.4L49.3,123L50.1,123.6L51,124.2L51.9,124.8L52.8,125.3L53.7,125.9L54.7,126.4L55.7,127L56.7,127.5L57.7,128L58.7,128.5L59.8,129L60.9,129.5L61.9,129.9L63,130.4L64.2,130.8L65.3,131.2L66.5,131.6L67.6,132L68.8,132.4L70,132.8L71.2,133.1L72.4,133.5L73.7,133.8L74.9,134.1L76.2,134.4L77.4,134.7L78.7,134.9L80,135.2L81.3,135.4L82.6,135.6L83.9,135.8L85.2,136L86.5,136.2L87.9,136.3L89.2,136.5L90.5,136.6L91.9,136.7L93.2,136.8L94.6,136.9L95.9,136.9L97.3,137L98.6,137L100,137L101.4,137L102.7,137L104.1,136.9L105.4,136.9L106.8,136.8L108.1,136.7L109.5,136.6L110.8,136.5L112.1,136.3L113.5,136.2L114.8,136L116.1,135.8L117.4,135.6L118.7,135.4L120,135.2L121.3,134.9L122.6,134.7L123.8,134.4L125.1,134.1L126.3,133.8L127.6,133.5L128.8,133.1L130,132.8L131.2,132.4L132.4,132L133.5,131.6L134.7,131.2L135.8,130.8L137,130.4L138.1,129.9L139.1,129.5L140.2,129L141.3,128.5L142.3,128L143.3,127.5L144.3,127L145.3,126.4L146.3,125.9L147.2,125.3L148.1,124.8L149,124.2L149.9,123.6L150.7,123L151.6,122.4L152.4,121.7L153.2,121.1L153.9,120.5L154.7,119.8L155.4,119.2L156.1,118.5L156.7,117.8L157.4,117.1L158,116.5L158.6,115.8L159.2,115L159.7,114.3L160.2,113.6L160.7,112.9L161.1,112.2L161.6,111.4L162,110.7L162.4,110L162.7,109.2L163,108.4L163.3,107.7L163.6,106.9L163.8,106.2L164.1,105.4L164.2,104.6L164.4,103.9L164.5,103.1L164.6,102.3L164.7,101.5L164.7,100.8L164.8,100"/>
 </svg>
-<figcaption>Elipsa \(\frac{x^2}{12{,}25} + \frac{y^2}{4} = 1\)</figcaption>
+<figcaption>\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\)</figcaption>
 </figure><figure class="slika">
+<div class="slika-ime">HIPERBOLA</div>
 <svg viewBox="0 0 200 200" role="img" aria-label="Hiperbola" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="g3-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker><marker id="g3-k1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F46E5"/></marker><marker id="g3-k2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker><marker id="g3-k3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker><marker id="g3-k4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker><marker id="g3-crn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#171A2E"/></marker></defs>
 <path class="s-mreza" d="M26,174V26M44.5,174V26M63,174V26M81.5,174V26M100,174V26M118.5,174V26M137,174V26M155.5,174V26M174,174V26M26,174H174M26,155.5H174M26,137H174M26,118.5H174M26,100H174M26,81.5H174M26,63H174M26,44.5H174M26,26H174"/>
@@ -127,8 +140,9 @@
 <path class="s-k2" d="M195.4,165.9L194,164.8L192.6,163.7L191.3,162.6L189.9,161.5L188.6,160.4L187.4,159.3L186.1,158.3L184.9,157.3L183.7,156.3L182.5,155.3L181.3,154.3L180.1,153.3L179,152.4L177.9,151.4L176.8,150.5L175.8,149.6L174.7,148.7L173.7,147.8L172.7,146.9L171.7,146L170.7,145.2L169.8,144.3L168.8,143.5L167.9,142.7L167,141.9L166.1,141.1L165.2,140.3L164.4,139.5L163.6,138.8L162.7,138L161.9,137.2L161.1,136.5L160.4,135.8L159.6,135.1L158.9,134.4L158.2,133.6L157.4,133L156.7,132.3L156.1,131.6L155.4,130.9L154.7,130.3L154.1,129.6L153.5,129L152.9,128.3L152.3,127.7L151.7,127.1L151.1,126.5L150.6,125.8L150,125.2L149.5,124.6L149,124.1L148.5,123.5L148,122.9L147.5,122.3L147,121.8L146.6,121.2L146.1,120.6L145.7,120.1L145.3,119.5L144.8,119L144.4,118.5L144.1,117.9L143.7,117.4L143.3,116.9L143,116.4L142.6,115.9L142.3,115.3L142,114.8L141.6,114.3L141.3,113.8L141.1,113.3L140.8,112.9L140.5,112.4L140.2,111.9L140,111.4L139.8,110.9L139.5,110.4L139.3,110L139.1,109.5L138.9,109L138.7,108.6L138.5,108.1L138.4,107.6L138.2,107.2L138.1,106.7L137.9,106.3L137.8,105.8L137.7,105.4L137.6,104.9L137.5,104.5L137.4,104L137.3,103.6L137.2,103.1L137.2,102.7L137.1,102.2L137.1,101.8L137,101.3L137,100.9L137,100.4L137,100L137,99.6L137,99.1L137,98.7L137.1,98.2L137.1,97.8L137.2,97.3L137.2,96.9L137.3,96.4L137.4,96L137.5,95.5L137.6,95.1L137.7,94.6L137.8,94.2L137.9,93.7L138.1,93.3L138.2,92.8L138.4,92.4L138.5,91.9L138.7,91.4L138.9,91L139.1,90.5L139.3,90L139.5,89.6L139.8,89.1L140,88.6L140.2,88.1L140.5,87.6L140.8,87.1L141.1,86.7L141.3,86.2L141.6,85.7L142,85.2L142.3,84.7L142.6,84.1L143,83.6L143.3,83.1L143.7,82.6L144.1,82.1L144.4,81.5L144.8,81L145.3,80.5L145.7,79.9L146.1,79.4L146.6,78.8L147,78.2L147.5,77.7L148,77.1L148.5,76.5L149,75.9L149.5,75.4L150,74.8L150.6,74.2L151.1,73.5L151.7,72.9L152.3,72.3L152.9,71.7L153.5,71L154.1,70.4L154.7,69.7L155.4,69.1L156.1,68.4L156.7,67.7L157.4,67L158.2,66.4L158.9,65.6L159.6,64.9L160.4,64.2L161.1,63.5L161.9,62.8L162.7,62L163.6,61.2L164.4,60.5L165.2,59.7L166.1,58.9L167,58.1L167.9,57.3L168.8,56.5L169.8,55.7L170.7,54.8L171.7,54L172.7,53.1L173.7,52.2L174.7,51.3L175.8,50.4L176.8,49.5L177.9,48.6L179,47.6L180.1,46.7L181.3,45.7L182.5,44.7L183.7,43.7L184.9,42.7L186.1,41.7L187.4,40.7L188.6,39.6L189.9,38.5L191.3,37.4L192.6,36.3L194,35.2L195.4,34.1"/>
 <path class="s-k2" d="M4.6,165.9L6,164.8L7.4,163.7L8.7,162.6L10.1,161.5L11.4,160.4L12.6,159.3L13.9,158.3L15.1,157.3L16.3,156.3L17.5,155.3L18.7,154.3L19.9,153.3L21,152.4L22.1,151.4L23.2,150.5L24.2,149.6L25.3,148.7L26.3,147.8L27.3,146.9L28.3,146L29.3,145.2L30.2,144.3L31.2,143.5L32.1,142.7L33,141.9L33.9,141.1L34.8,140.3L35.6,139.5L36.4,138.8L37.3,138L38.1,137.2L38.9,136.5L39.6,135.8L40.4,135.1L41.1,134.4L41.8,133.6L42.6,133L43.3,132.3L43.9,131.6L44.6,130.9L45.3,130.3L45.9,129.6L46.5,129L47.1,128.3L47.7,127.7L48.3,127.1L48.9,126.5L49.4,125.8L50,125.2L50.5,124.6L51,124.1L51.5,123.5L52,122.9L52.5,122.3L53,121.8L53.4,121.2L53.9,120.6L54.3,120.1L54.7,119.5L55.2,119L55.6,118.5L55.9,117.9L56.3,117.4L56.7,116.9L57,116.4L57.4,115.9L57.7,115.3L58,114.8L58.4,114.3L58.7,113.8L58.9,113.3L59.2,112.9L59.5,112.4L59.8,111.9L60,111.4L60.2,110.9L60.5,110.4L60.7,110L60.9,109.5L61.1,109L61.3,108.6L61.5,108.1L61.6,107.6L61.8,107.2L61.9,106.7L62.1,106.3L62.2,105.8L62.3,105.4L62.4,104.9L62.5,104.5L62.6,104L62.7,103.6L62.8,103.1L62.8,102.7L62.9,102.2L62.9,101.8L63,101.3L63,100.9L63,100.4L63,100L63,99.6L63,99.1L63,98.7L62.9,98.2L62.9,97.8L62.8,97.3L62.8,96.9L62.7,96.4L62.6,96L62.5,95.5L62.4,95.1L62.3,94.6L62.2,94.2L62.1,93.7L61.9,93.3L61.8,92.8L61.6,92.4L61.5,91.9L61.3,91.4L61.1,91L60.9,90.5L60.7,90L60.5,89.6L60.2,89.1L60,88.6L59.8,88.1L59.5,87.6L59.2,87.1L58.9,86.7L58.7,86.2L58.4,85.7L58,85.2L57.7,84.7L57.4,84.1L57,83.6L56.7,83.1L56.3,82.6L55.9,82.1L55.6,81.5L55.2,81L54.7,80.5L54.3,79.9L53.9,79.4L53.4,78.8L53,78.2L52.5,77.7L52,77.1L51.5,76.5L51,75.9L50.5,75.4L50,74.8L49.4,74.2L48.9,73.5L48.3,72.9L47.7,72.3L47.1,71.7L46.5,71L45.9,70.4L45.3,69.7L44.6,69.1L43.9,68.4L43.3,67.7L42.6,67L41.8,66.4L41.1,65.6L40.4,64.9L39.6,64.2L38.9,63.5L38.1,62.8L37.3,62L36.4,61.2L35.6,60.5L34.8,59.7L33.9,58.9L33,58.1L32.1,57.3L31.2,56.5L30.2,55.7L29.3,54.8L28.3,54L27.3,53.1L26.3,52.2L25.3,51.3L24.2,50.4L23.2,49.5L22.1,48.6L21,47.6L19.9,46.7L18.7,45.7L17.5,44.7L16.3,43.7L15.1,42.7L13.9,41.7L12.6,40.7L11.4,39.6L10.1,38.5L8.7,37.4L7.4,36.3L6,35.2L4.6,34.1"/>
 </svg>
-<figcaption>Hiperbola \(\frac{x^2}{4} - \frac{y^2}{2{,}25} = 1\)</figcaption>
+<figcaption>\(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\)</figcaption>
 </figure><figure class="slika">
+<div class="slika-ime">PARABOLA</div>
 <svg viewBox="0 0 200 200" role="img" aria-label="Parabola" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="g4-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker><marker id="g4-k1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F46E5"/></marker><marker id="g4-k2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker><marker id="g4-k3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker><marker id="g4-k4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker><marker id="g4-crn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#171A2E"/></marker></defs>
 <path class="s-mreza" d="M26,174V26M44.5,174V26M63,174V26M81.5,174V26M100,174V26M118.5,174V26M137,174V26M155.5,174V26M174,174V26M26,174H174M26,155.5H174M26,137H174M26,118.5H174M26,100H174M26,81.5H174M26,63H174M26,44.5H174M26,26H174"/>
@@ -139,7 +153,7 @@
 <line class="s-os" x1="26" y1="97" x2="26" y2="103"/><text class="s-os-txt" x="26" y="115" text-anchor="middle">-4</text><line class="s-os" x1="63" y1="97" x2="63" y2="103"/><text class="s-os-txt" x="63" y="115" text-anchor="middle">-2</text><line class="s-os" x1="137" y1="97" x2="137" y2="103"/><text class="s-os-txt" x="137" y="115" text-anchor="middle">2</text><line class="s-os" x1="97" y1="174" x2="103" y2="174"/><text class="s-os-txt" x="94" y="178" text-anchor="end">-4</text><line class="s-os" x1="97" y1="137" x2="103" y2="137"/><text class="s-os-txt" x="94" y="141" text-anchor="end">-2</text><line class="s-os" x1="97" y1="63" x2="103" y2="63"/><text class="s-os-txt" x="94" y="67" text-anchor="end">2</text><text class="s-os-txt" x="94" y="115" text-anchor="end">0</text>
 <path class="s-k4" d="M248,174L245.1,173.3L242.1,172.5L239.3,171.8L236.4,171L233.6,170.3L230.8,169.6L228,168.8L225.3,168.1L222.6,167.3L219.9,166.6L217.2,165.9L214.6,165.1L212,164.4L209.5,163.6L206.9,162.9L204.4,162.2L202,161.4L199.5,160.7L197.1,159.9L194.7,159.2L192.4,158.5L190,157.7L187.7,157L185.5,156.2L183.3,155.5L181,154.8L178.9,154L176.7,153.3L174.6,152.5L172.5,151.8L170.5,151.1L168.4,150.3L166.4,149.6L164.5,148.8L162.5,148.1L160.6,147.4L158.7,146.6L156.9,145.9L155.1,145.1L153.3,144.4L151.5,143.7L149.8,142.9L148.1,142.2L146.4,141.4L144.8,140.7L143.2,140L141.6,139.2L140,138.5L138.5,137.7L137,137L135.5,136.3L134.1,135.5L132.7,134.8L131.3,134L130,133.3L128.7,132.6L127.4,131.8L126.1,131.1L124.9,130.3L123.7,129.6L122.5,128.9L121.4,128.1L120.3,127.4L119.2,126.6L118.1,125.9L117.1,125.2L116.1,124.4L115.2,123.7L114.2,122.9L113.3,122.2L112.4,121.5L111.6,120.7L110.8,120L110,119.2L109.3,118.5L108.5,117.8L107.8,117L107.2,116.3L106.5,115.5L105.9,114.8L105.3,114.1L104.8,113.3L104.3,112.6L103.8,111.8L103.3,111.1L102.9,110.4L102.5,109.6L102.1,108.9L101.8,108.1L101.5,107.4L101.2,106.7L100.9,105.9L100.7,105.2L100.5,104.4L100.4,103.7L100.2,103L100.1,102.2L100.1,101.5L100,100.7L100,100L100,99.3L100.1,98.5L100.1,97.8L100.2,97L100.4,96.3L100.5,95.6L100.7,94.8L100.9,94.1L101.2,93.3L101.5,92.6L101.8,91.9L102.1,91.1L102.5,90.4L102.9,89.6L103.3,88.9L103.8,88.2L104.3,87.4L104.8,86.7L105.3,85.9L105.9,85.2L106.5,84.5L107.2,83.7L107.8,83L108.5,82.2L109.3,81.5L110,80.8L110.8,80L111.6,79.3L112.4,78.5L113.3,77.8L114.2,77.1L115.2,76.3L116.1,75.6L117.1,74.8L118.1,74.1L119.2,73.4L120.3,72.6L121.4,71.9L122.5,71.1L123.7,70.4L124.9,69.7L126.1,68.9L127.4,68.2L128.7,67.4L130,66.7L131.3,66L132.7,65.2L134.1,64.5L135.5,63.7L137,63L138.5,62.3L140,61.5L141.6,60.8L143.2,60L144.8,59.3L146.4,58.6L148.1,57.8L149.8,57.1L151.5,56.3L153.3,55.6L155.1,54.9L156.9,54.1L158.7,53.4L160.6,52.6L162.5,51.9L164.5,51.2L166.4,50.4L168.4,49.7L170.5,48.9L172.5,48.2L174.6,47.5L176.7,46.7L178.9,46L181,45.2L183.3,44.5L185.5,43.8L187.7,43L190,42.3L192.4,41.5L194.7,40.8L197.1,40.1L199.5,39.3L202,38.6L204.4,37.8L206.9,37.1L209.5,36.4L212,35.6L214.6,34.9L217.2,34.1L219.9,33.4L222.6,32.7L225.3,31.9L228,31.2L230.8,30.4L233.6,29.7L236.4,29L239.3,28.2L242.1,27.5L245.1,26.7L248,26"/>
 </svg>
-<figcaption>Parabola \(y^2 = 2x\)</figcaption>
+<figcaption>\(y^2 = 2px\)</figcaption>
 </figure></div>
             <h4>Geometrijske definicije</h4>
             <div class="tabela-wrap">
@@ -156,6 +170,21 @@
             <h4>Algebrski zapis</h4>
             <p>Vse stožnice z osmi, vzporednimi koordinatnima osema, lahko zapišemo z enačbo drugega reda</p>
             <p>\[Ax^2 + Cy^2 + Dx + Ey + F = 0.\]</p>
+            <p>Črke \(A, C, D, E, F\) so <strong>koeficienti</strong>: števila, ki stojijo pred posameznimi členi. Ko enačbo uredimo tako, da je na desni 0, jih preberemo kar po vrsti:</p>
+            <p>\[\underbrace{4}_{A}\,x^2 + \underbrace{9}_{C}\,y^2 \underbrace{-\,16}_{D}\,x + \underbrace{18}_{E}\,y \underbrace{-\,11}_{F} = 0\]</p>
+            <div class="tabela-wrap">
+              <table class="tabela koeficienti">
+                <thead><tr><th>Črka</th><th>Stoji pri</th><th>Kaj pove</th><th>V zgornjem primeru</th></tr></thead>
+                <tbody>
+                  <tr><td>\(A\)</td><td>\(x^2\)</td><td>skupaj s \(C\) določi vrsto stožnice</td><td>\(A = 4\)</td></tr>
+                  <tr><td>\(C\)</td><td>\(y^2\)</td><td>skupaj z \(A\) določi vrsto stožnice</td><td>\(C = 9\)</td></tr>
+                  <tr><td>\(D\)</td><td>\(x\)</td><td>premik levo ali desno: če \(D \ne 0\), središče (teme) ni na osi \(y\)</td><td>\(D = -16\)</td></tr>
+                  <tr><td>\(E\)</td><td>\(y\)</td><td>premik gor ali dol: če \(E \ne 0\), središče (teme) ni na osi \(x\)</td><td>\(E = 18\)</td></tr>
+                  <tr><td>\(F\)</td><td>nič (prosti člen)</td><td>število brez \(x\) in \(y\), vpliva na velikost</td><td>\(F = -11\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Člen, ki ga v enačbi ni, ima koeficient 0: v \(x^2 + y^2 - 9 = 0\) je \(A = C = 1\), \(D = E = 0\), \(F = -9\). Črke \(B\) ni, ker bi stala pri členu \(xy\), ki stožnico zasuka. Na maturi so osi stožnic vzporedne koordinatnima osema, zato člena \(xy\) ni.</p>
             <p>Vrsto stožnice preberemo iz koeficientov \(A\) in \(C\) pri kvadratih:</p>
             <ul>
               <li>\(A = C\): krožnica (lahko tudi ena sama točka ali prazna množica),</li>
@@ -165,36 +194,25 @@
             </ul>
             <p>Natančne podatke (središče, polosi) dobimo z <strong>dopolnjevanjem do popolnega kvadrata</strong>: \(x^2 - 6x = (x - 3)^2 - 9\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Prepoznaj stožnico iz enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ugotovite, katero krivuljo predstavlja enačba \(4x^2 + 9y^2 - 16x + 18y - 11 = 0\), in določite njene podatke.</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je enačba z \(x^2\) in \(y^2\), sprašujejo, kaj predstavlja.</p><ul class="kljucne"><li>„katero krivuljo predstavlja“</li><li>„določite središče in polosi“</li><li>„zapišite v osnovni obliki“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Po koeficientih pri \(x^2\) in \(y^2\) določi vrsto stožnice.</p><div class="na-nalogi"><p>4 in 9 sta istega predznaka in različna, zato je elipsa.</p></div></li>
-              <li><p class="korak">Združi člene z \(x\) in z \(y\) ter izpostavi koeficient pri kvadratu.</p><div class="na-nalogi"><p>\(4(x^2 - 4x) + 9(y^2 + 2y) = 11\).</p></div></li>
-              <li><p class="korak">Dopolni do popolnih kvadratov in dodatke prenesi na desno.</p><div class="na-nalogi"><p>\(4(x - 2)^2 - 16 + 9(y + 1)^2 - 9 = 11\), torej \(4(x - 2)^2 + 9(y + 1)^2 = 36\).</p></div></li>
-              <li><p class="korak">Deli z desno stranjo, da dobiš osnovno obliko, in preberi podatke.</p><div class="na-nalogi"><p>\(\dfrac{(x - 2)^2}{9} + \dfrac{(y + 1)^2}{4} = 1\): središče \(S(2, -1)\), \(a = 3\), \(b = 2\), \(e = \sqrt{5}\).</p></div></li>
+              <h4>Naloga 1: Prepoznaj stožnico iz enačbe</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je enačba z \(x^2\) in/ali \(y^2\), sprašujejo le, katera krivulja je to.</p><ul class="kljucne"><li>„katero krivuljo predstavlja“</li><li>„za katero stožnico gre“</li><li>„ali je to enačba elipse“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Ugotovite, katero krivuljo predstavlja enačba \(4x^2 + 9y^2 - 16x + 18y - 11 = 0\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preberi koeficienta pri \(x^2\) in \(y^2\).</p><div class="na-nalogi"><p>\(A = 4\)</p><p>\(C = 9\)</p></div></li>
+              <li><p class="korak">Primerjaj njuna predznaka in velikost.</p><div class="na-nalogi"><p>\(A\) in \(C\) sta oba pozitivna (istega predznaka)</p><p>\(A \ne C\)</p></div></li>
+              <li><p class="korak">Določi vrsto stožnice.</p><div class="na-nalogi"><p>elipsa</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 - 6x + 4y - 3 = 0\)</p><p>\((x - 3)^2 + (y + 2)^2 = 16\): krožnica, \(S(3, -2)\), \(r = 4\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 - 4y^2 = 16\)</p><p>\(\frac{x^2}{16} - \frac{y^2}{4} = 1\): hiperbola, \(a = 4\), \(b = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(y^2 - 6x = 0\)</p><p>\(y^2 = 6x\): parabola s \(p = 3\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> \(x^2 + y^2 + 2x + 5 = 0\)</p><p>\((x + 1)^2 + y^2 = -4\): ni nobene točke (prazna množica).</p></div>
-            </div>
-            <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Enačba množice točk iz geometrijske definicije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(0, 2)\) in od premice \(y = -2\).</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je pogoj z razdaljami, iščemo enačbo.</p><ul class="kljucne"><li>„množica točk“</li><li>„enako oddaljene od“</li><li>„vsota razdalj“, „razlika razdalj“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Vzemi poljubno točko \(T(x, y)\) in pogoj zapiši z razdaljami.</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{x^2 + (y - 2)^2}\), razdalja do premice je \(|y + 2|\): \(\sqrt{x^2 + (y - 2)^2} = |y + 2|\).</p></div></li>
-              <li><p class="korak">Kvadriraj, da se znebiš korena in absolutne vrednosti.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4y + 4 = y^2 + 4y + 4\).</p></div></li>
-              <li><p class="korak">Poenostavi.</p><div class="na-nalogi"><p>\(x^2 = 8y\).</p></div></li>
-              <li><p class="korak">Prepoznaj krivuljo.</p><div class="na-nalogi"><p>Parabola s temenom v izhodišču, odprta navzgor, \(p = 4\).</p></div></li>
+              <p class="nn-opomba">Središče, polosi in gorišča takšne elipse izračunaš z dopolnjevanjem do popolnega kvadrata. To je razloženo v podpoglavju <a href="#sklop-3">Elipsa v središčni in premaknjeni legi</a>.</p>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ugotovite, katero krivuljo predstavlja enačba \(x^2 + y^2 - 6x + 4y - 3 = 0\).</p><div class="na-nalogi"><p>\(A = 1\), \(C = 1\)</p><p>\(A = C\)</p><p>krožnica</p></div></li>
+              <li><p class="korak">Ugotovite, katero krivuljo predstavlja enačba \(x^2 - 4y^2 = 16\).</p><div class="na-nalogi"><p>\(A = 1\), \(C = -4\)</p><p>nasprotna predznaka</p><p>hiperbola</p></div></li>
+              <li><p class="korak">Ugotovite, katero krivuljo predstavlja enačba \(y^2 - 6x = 0\).</p><div class="na-nalogi"><p>\(A = 0\), \(C = 1\)</p><p>\(A = 0\)</p><p>parabola</p></div></li>
+              <li><p class="korak">Ugotovite, katero krivuljo predstavlja enačba \(2x^2 + 2y^2 - 8x = 0\).</p><div class="na-nalogi"><p>\(A = 2\), \(C = 2\)</p><p>\(A = C\)</p><p>krožnica</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Točke, ki so od \(A(1, 1)\) oddaljene 3.</p><p>Krožnica \((x - 1)^2 + (y - 1)^2 = 9\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Točke, katerih vsota razdalj do \((-3, 0)\) in \((3, 0)\) je 10.</p><p>Elipsa: \(a = 5\), \(e = 3\), \(b = 4\): \(\frac{x^2}{25} + \frac{y^2}{16} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Točke, katerih absolutna razlika razdalj do \((\pm 5, 0)\) je 6.</p><p>Hiperbola: \(a = 3\), \(e = 5\), \(b = 4\): \(\frac{x^2}{9} - \frac{y^2}{16} = 1\).</p></div>
             </div>
           </div>
         </section>
@@ -221,13 +239,13 @@
 <text class="s-os-txt" x="306" y="181.8" text-anchor="end">x</text>
 <text class="s-os-txt" x="99.4" y="30">y</text>
 <line class="s-os" x1="26" y1="186.8" x2="26" y2="192.8"/><text class="s-os-txt" x="26" y="204.8" text-anchor="middle">-2</text><line class="s-os" x1="58.7" y1="186.8" x2="58.7" y2="192.8"/><text class="s-os-txt" x="58.7" y="204.8" text-anchor="middle">-1</text><line class="s-os" x1="124.1" y1="186.8" x2="124.1" y2="192.8"/><text class="s-os-txt" x="124.1" y="204.8" text-anchor="middle">1</text><line class="s-os" x1="156.8" y1="186.8" x2="156.8" y2="192.8"/><text class="s-os-txt" x="156.8" y="204.8" text-anchor="middle">2</text><line class="s-os" x1="189.5" y1="186.8" x2="189.5" y2="192.8"/><text class="s-os-txt" x="189.5" y="204.8" text-anchor="middle">3</text><line class="s-os" x1="222.2" y1="186.8" x2="222.2" y2="192.8"/><text class="s-os-txt" x="222.2" y="204.8" text-anchor="middle">4</text><line class="s-os" x1="254.9" y1="186.8" x2="254.9" y2="192.8"/><text class="s-os-txt" x="254.9" y="204.8" text-anchor="middle">5</text><line class="s-os" x1="287.6" y1="186.8" x2="287.6" y2="192.8"/><text class="s-os-txt" x="287.6" y="204.8" text-anchor="middle">6</text><line class="s-os" x1="88.4" y1="288" x2="94.4" y2="288"/><text class="s-os-txt" x="85.4" y="292" text-anchor="end">-3</text><line class="s-os" x1="88.4" y1="255.3" x2="94.4" y2="255.3"/><text class="s-os-txt" x="85.4" y="259.3" text-anchor="end">-2</text><line class="s-os" x1="88.4" y1="222.5" x2="94.4" y2="222.5"/><text class="s-os-txt" x="85.4" y="226.5" text-anchor="end">-1</text><line class="s-os" x1="88.4" y1="157" x2="94.4" y2="157"/><text class="s-os-txt" x="85.4" y="161" text-anchor="end">1</text><line class="s-os" x1="88.4" y1="124.3" x2="94.4" y2="124.3"/><text class="s-os-txt" x="85.4" y="128.3" text-anchor="end">2</text><line class="s-os" x1="88.4" y1="91.5" x2="94.4" y2="91.5"/><text class="s-os-txt" x="85.4" y="95.5" text-anchor="end">3</text><line class="s-os" x1="88.4" y1="58.8" x2="94.4" y2="58.8"/><text class="s-os-txt" x="85.4" y="62.8" text-anchor="end">4</text><text class="s-os-txt" x="85.4" y="204.8" text-anchor="end">0</text>
-<line class="s-k2" x1="156.8" y1="157" x2="99.1" y2="77.6"/>
+<line class="s-k2" x1="156.8" y1="157" x2="254.9" y2="157"/>
 <path class="s-k1" d="M254.9,157L254.9,154.9L254.9,152.9L254.7,150.8L254.6,148.8L254.4,146.7L254.2,144.7L253.9,142.6L253.6,140.6L253.2,138.6L252.8,136.6L252.3,134.6L251.9,132.6L251.3,130.6L250.8,128.6L250.1,126.6L249.5,124.7L248.8,122.8L248.1,120.8L247.3,118.9L246.5,117L245.6,115.2L244.7,113.3L243.8,111.5L242.8,109.7L241.8,107.9L240.7,106.1L239.7,104.4L238.5,102.6L237.4,100.9L236.2,99.3L235,97.6L233.7,96L232.4,94.4L231.1,92.8L229.7,91.3L228.3,89.7L226.9,88.3L225.5,86.8L224,85.4L222.5,84L220.9,82.6L219.4,81.3L217.8,80L216.1,78.7L214.5,77.5L212.8,76.3L211.1,75.2L209.4,74L207.7,73L205.9,71.9L204.1,70.9L202.3,69.9L200.5,69L198.6,68.1L196.7,67.2L194.8,66.4L192.9,65.6L191,64.9L189.1,64.2L187.1,63.6L185.2,62.9L183.2,62.4L181.2,61.8L179.2,61.3L177.2,60.9L175.2,60.5L173.2,60.1L171.2,59.8L169.1,59.5L167.1,59.3L165,59.1L163,58.9L160.9,58.8L158.9,58.8L156.8,58.8L154.8,58.8L152.7,58.8L150.7,58.9L148.6,59.1L146.6,59.3L144.5,59.5L142.5,59.8L140.5,60.1L138.4,60.5L136.4,60.9L134.4,61.3L132.4,61.8L130.4,62.4L128.5,62.9L126.5,63.6L124.6,64.2L122.6,64.9L120.7,65.6L118.8,66.4L116.9,67.2L115,68.1L113.2,69L111.4,69.9L109.6,70.9L107.8,71.9L106,73L104.2,74L102.5,75.2L100.8,76.3L99.2,77.5L97.5,78.7L95.9,80L94.3,81.3L92.7,82.6L91.2,84L89.7,85.4L88.2,86.8L86.7,88.3L85.3,89.7L83.9,91.3L82.5,92.8L81.2,94.4L79.9,96L78.7,97.6L77.4,99.3L76.3,100.9L75.1,102.6L74,104.4L72.9,106.1L71.9,107.9L70.8,109.7L69.9,111.5L68.9,113.3L68,115.2L67.2,117L66.4,118.9L65.6,120.8L64.9,122.8L64.2,124.7L63.5,126.6L62.9,128.6L62.3,130.6L61.8,132.6L61.3,134.6L60.8,136.6L60.4,138.6L60.1,140.6L59.8,142.6L59.5,144.7L59.2,146.7L59,148.8L58.9,150.8L58.8,152.9L58.7,154.9L58.7,157L58.7,159.1L58.8,161.1L58.9,163.2L59,165.2L59.2,167.3L59.5,169.3L59.8,171.4L60.1,173.4L60.4,175.4L60.8,177.4L61.3,179.4L61.8,181.4L62.3,183.4L62.9,185.4L63.5,187.4L64.2,189.3L64.9,191.2L65.6,193.2L66.4,195.1L67.2,197L68,198.8L68.9,200.7L69.9,202.5L70.8,204.3L71.9,206.1L72.9,207.9L74,209.6L75.1,211.4L76.3,213.1L77.4,214.7L78.7,216.4L79.9,218L81.2,219.6L82.5,221.2L83.9,222.7L85.3,224.3L86.7,225.7L88.2,227.2L89.7,228.6L91.2,230L92.7,231.4L94.3,232.7L95.9,234L97.5,235.3L99.2,236.5L100.8,237.7L102.5,238.8L104.2,240L106,241L107.8,242.1L109.6,243.1L111.4,244.1L113.2,245L115,245.9L116.9,246.8L118.8,247.6L120.7,248.4L122.6,249.1L124.6,249.8L126.5,250.4L128.5,251.1L130.4,251.6L132.4,252.2L134.4,252.7L136.4,253.1L138.4,253.5L140.5,253.9L142.5,254.2L144.5,254.5L146.6,254.7L148.6,254.9L150.7,255.1L152.7,255.2L154.8,255.2L156.8,255.3L158.9,255.2L160.9,255.2L163,255.1L165,254.9L167.1,254.7L169.1,254.5L171.2,254.2L173.2,253.9L175.2,253.5L177.2,253.1L179.2,252.7L181.2,252.2L183.2,251.6L185.2,251.1L187.1,250.4L189.1,249.8L191,249.1L192.9,248.4L194.8,247.6L196.7,246.8L198.6,245.9L200.5,245L202.3,244.1L204.1,243.1L205.9,242.1L207.7,241L209.4,240L211.1,238.8L212.8,237.7L214.5,236.5L216.1,235.3L217.8,234L219.4,232.7L220.9,231.4L222.5,230L224,228.6L225.5,227.2L226.9,225.7L228.3,224.3L229.7,222.7L231.1,221.2L232.4,219.6L233.7,218L235,216.4L236.2,214.7L237.4,213.1L238.5,211.4L239.7,209.6L240.7,207.9L241.8,206.1L242.8,204.3L243.8,202.5L244.7,200.7L245.6,198.8L246.5,197L247.3,195.1L248.1,193.2L248.8,191.2L249.5,189.3L250.1,187.4L250.8,185.4L251.3,183.4L251.9,181.4L252.3,179.4L252.8,177.4L253.2,175.4L253.6,173.4L253.9,171.4L254.2,169.3L254.4,167.3L254.6,165.2L254.7,163.2L254.9,161.1L254.9,159.1L254.9,157"/>
 <circle class="s-tocka" cx="156.8" cy="157" r="4.5"/>
-<text class="s-txt-b" x="162.8" y="173" text-anchor="start">S(2, 1)</text>
-<circle class="s-tocka" cx="99.1" cy="77.6" r="4.5"/>
-<text class="s-txt-b" x="93.1" y="69.6" text-anchor="end">T(x, y)</text>
-<text class="s-txt-k2" x="136.1" y="115.6" text-anchor="start">r = 3</text>
+<text class="s-txt-b" x="150.8" y="173" text-anchor="end">S(2, 1)</text>
+<circle class="s-tocka" cx="254.9" cy="157" r="4.5"/>
+<text class="s-txt-b" x="260.9" y="149" text-anchor="start">T(x, y)</text>
+<text class="s-txt-k2" x="205.9" y="149" text-anchor="middle">r = 3</text>
 </svg>
 <figcaption>Krožnica \((x - 2)^2 + (y - 1)^2 = 9\): vse točke \(T\), ki so od središča \(S\) oddaljene za \(r = 3\).</figcaption>
 </figure>
@@ -258,67 +276,218 @@
 </figure>
                       <h4>Koncentrične krožnice in dolžina tetive</h4>
             <p>Krožnice z istim središčem in različnimi polmeri so <strong>koncentrične</strong>: njihove enačbe se razlikujejo le v desni strani, npr. \(x^2 + y^2 = 4\) in \(x^2 + y^2 = 9\). Območje med njima je <strong>krožni kolobar</strong>.</p>
+            <figure class="slika slika--ozka">
+<svg viewBox="0 0 404 404" role="img" aria-label="Koncentrične krožnice s središčem v izhodišču in polmeri 1, 2 in 3" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="gkk-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<path class="s-mreza" d="M26,378V26M70,378V26M114,378V26M158,378V26M202,378V26M246,378V26M290,378V26M334,378V26M378,378V26M26,378H378M26,334H378M26,290H378M26,246H378M26,202H378M26,158H378M26,114H378M26,70H378M26,26H378"/>
+<line class="s-os" x1="26" y1="202" x2="386" y2="202" marker-end="url(#gkk-p)"/>
+<line class="s-os" x1="202" y1="378" x2="202" y2="18" marker-end="url(#gkk-p)"/>
+<text class="s-os-txt" x="380" y="194" text-anchor="end">x</text><text class="s-os-txt" x="210" y="30">y</text>
+<line class="s-os" x1="26" y1="199" x2="26" y2="205"/><text class="s-os-txt" x="26" y="217" text-anchor="middle">-4</text><line class="s-os" x1="70" y1="199" x2="70" y2="205"/><text class="s-os-txt" x="70" y="217" text-anchor="middle">-3</text><line class="s-os" x1="114" y1="199" x2="114" y2="205"/><text class="s-os-txt" x="114" y="217" text-anchor="middle">-2</text><line class="s-os" x1="158" y1="199" x2="158" y2="205"/><text class="s-os-txt" x="158" y="217" text-anchor="middle">-1</text><line class="s-os" x1="246" y1="199" x2="246" y2="205"/><text class="s-os-txt" x="246" y="217" text-anchor="middle">1</text><line class="s-os" x1="290" y1="199" x2="290" y2="205"/><text class="s-os-txt" x="290" y="217" text-anchor="middle">2</text><line class="s-os" x1="334" y1="199" x2="334" y2="205"/><text class="s-os-txt" x="334" y="217" text-anchor="middle">3</text><line class="s-os" x1="378" y1="199" x2="378" y2="205"/><text class="s-os-txt" x="378" y="217" text-anchor="middle">4</text><line class="s-os" x1="199" y1="378" x2="205" y2="378"/><text class="s-os-txt" x="196" y="382" text-anchor="end">-4</text><line class="s-os" x1="199" y1="334" x2="205" y2="334"/><text class="s-os-txt" x="196" y="338" text-anchor="end">-3</text><line class="s-os" x1="199" y1="290" x2="205" y2="290"/><text class="s-os-txt" x="196" y="294" text-anchor="end">-2</text><line class="s-os" x1="199" y1="246" x2="205" y2="246"/><text class="s-os-txt" x="196" y="250" text-anchor="end">-1</text><line class="s-os" x1="199" y1="158" x2="205" y2="158"/><text class="s-os-txt" x="196" y="162" text-anchor="end">1</text><line class="s-os" x1="199" y1="114" x2="205" y2="114"/><text class="s-os-txt" x="196" y="118" text-anchor="end">2</text><line class="s-os" x1="199" y1="70" x2="205" y2="70"/><text class="s-os-txt" x="196" y="74" text-anchor="end">3</text><line class="s-os" x1="199" y1="26" x2="205" y2="26"/><text class="s-os-txt" x="196" y="30" text-anchor="end">4</text>
+<circle class="s-k1" cx="202" cy="202" r="44" fill="none"/>
+<circle class="s-k3" cx="202" cy="202" r="88" fill="none"/>
+<circle class="s-k2" cx="202" cy="202" r="132" fill="none"/>
+<line class="s-k1" x1="202" y1="202" x2="246" y2="202"/>
+<line class="s-k3" x1="202" y1="202" x2="202" y2="114"/>
+<line class="s-k2" x1="202" y1="202" x2="70" y2="202"/>
+<circle class="s-tocka" cx="202" cy="202" r="4.5"/>
+<text class="s-txt-b" x="195" y="218" text-anchor="end">S</text>
+<text class="s-txt-k1" x="228" y="219" text-anchor="middle">r₁ = 1</text>
+<text class="s-txt-k3" x="208" y="140" text-anchor="start">r₂ = 2</text>
+<text class="s-txt-k2" x="136" y="194" text-anchor="middle">r₃ = 3</text>
+</svg>
+<figcaption>Koncentrične krožnice \(x^2 + y^2 = 1\), \(x^2 + y^2 = 4\) in \(x^2 + y^2 = 9\): skupno središče \(S\), različni polmeri.</figcaption>
+</figure>
             <p>Del sekante znotraj krožnice je <strong>tetiva</strong>. Njeno dolžino dobimo kot razdaljo med presečiščema ali brez presečišč: če je \(d\) razdalja središča od premice, je dolžina tetive \(2\sqrt{r^2 - d^2}\).</p>
+            <figure class="slika slika--ozka">
+<svg viewBox="0 0 340 340" role="img" aria-label="Tetiva AB, ki jo premica y = 3 odreže na krožnici x² + y² = 25" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="gtt-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<path class="s-mreza" d="M26,314V26M50,314V26M74,314V26M98,314V26M122,314V26M146,314V26M170,314V26M194,314V26M218,314V26M242,314V26M266,314V26M290,314V26M314,314V26M26,314H314M26,290H314M26,266H314M26,242H314M26,218H314M26,194H314M26,170H314M26,146H314M26,122H314M26,98H314M26,74H314M26,50H314M26,26H314"/>
+<line class="s-os" x1="26" y1="170" x2="322" y2="170" marker-end="url(#gtt-p)"/>
+<line class="s-os" x1="170" y1="314" x2="170" y2="18" marker-end="url(#gtt-p)"/>
+<text class="s-os-txt" x="316" y="162" text-anchor="end">x</text><text class="s-os-txt" x="178" y="30">y</text>
+<line class="s-os" x1="26" y1="167" x2="26" y2="173"/><text class="s-os-txt" x="26" y="185" text-anchor="middle">-6</text><line class="s-os" x1="74" y1="167" x2="74" y2="173"/><text class="s-os-txt" x="74" y="185" text-anchor="middle">-4</text><line class="s-os" x1="122" y1="167" x2="122" y2="173"/><text class="s-os-txt" x="122" y="185" text-anchor="middle">-2</text><line class="s-os" x1="218" y1="167" x2="218" y2="173"/><text class="s-os-txt" x="218" y="185" text-anchor="middle">2</text><line class="s-os" x1="266" y1="167" x2="266" y2="173"/><text class="s-os-txt" x="266" y="185" text-anchor="middle">4</text><line class="s-os" x1="314" y1="167" x2="314" y2="173"/><text class="s-os-txt" x="314" y="185" text-anchor="middle">6</text><line class="s-os" x1="167" y1="314" x2="173" y2="314"/><text class="s-os-txt" x="164" y="318" text-anchor="end">-6</text><line class="s-os" x1="167" y1="266" x2="173" y2="266"/><text class="s-os-txt" x="164" y="270" text-anchor="end">-4</text><line class="s-os" x1="167" y1="218" x2="173" y2="218"/><text class="s-os-txt" x="164" y="222" text-anchor="end">-2</text><line class="s-os" x1="167" y1="122" x2="173" y2="122"/><text class="s-os-txt" x="164" y="126" text-anchor="end">2</text><line class="s-os" x1="167" y1="74" x2="173" y2="74"/><text class="s-os-txt" x="164" y="78" text-anchor="end">4</text><line class="s-os" x1="167" y1="26" x2="173" y2="26"/><text class="s-os-txt" x="164" y="30" text-anchor="end">6</text>
+<circle class="s-k1" cx="170" cy="170" r="120" fill="none"/>
+<line class="s-pom" x1="26" y1="98" x2="314" y2="98"/>
+<line class="s-k2" x1="74" y1="98" x2="266" y2="98"/>
+<line class="s-k3" x1="170" y1="170" x2="170" y2="98"/>
+<line class="s-k4" x1="170" y1="170" x2="266" y2="98"/>
+<circle class="s-tocka" cx="170" cy="170" r="4.5"/>
+<circle class="s-tocka-2" cx="74" cy="98" r="4.5"/>
+<circle class="s-tocka-2" cx="266" cy="98" r="4.5"/>
+<circle class="s-tocka" cx="170" cy="98" r="4.5"/>
+<text class="s-txt-b" x="163" y="186" text-anchor="end">S</text>
+<text class="s-txt-k2" x="70" y="89" text-anchor="end">A(−4, 3)</text>
+<text class="s-txt-k2" x="270" y="89" text-anchor="start">B(4, 3)</text>
+<text class="s-txt-k3" x="164" y="138" text-anchor="end">d = 3</text>
+<text class="s-txt-k4" x="226" y="138" text-anchor="start">r = 5</text>
+<text class="s-txt-k2" x="218" y="91" text-anchor="middle">4</text>
+<text class="s-txt-muted" x="28.4" y="114" text-anchor="start">y = 3</text>
+</svg>
+<figcaption>Premica \(y = 3\) odreže na krožnici \(x^2 + y^2 = 25\) tetivo \(AB\). Iz pravokotnega trikotnika: polovica tetive je \(\sqrt{r^2 - d^2} = \sqrt{25 - 9} = 4\), tetiva je dolga 8.</figcaption>
+</figure>
             <h4>Neenačbe in deli stožnic</h4>
             <p>Če v enačbi stožnice znak \(=\) zamenjamo z neenačajem, dobimo <strong>območje</strong>. Pri krožnici in elipsi je \(&lt;\) notranjost, \(&gt;\) zunanjost; robno krivuljo narišemo polno, če je v neenačbi tudi enačaj, sicer črtkano. Kateri del velja, najhitreje preverimo z eno testno točko (npr. središčem). Presek več neenačb je presek območij.</p>
+            <figure class="slika slika--ozka">
+<svg viewBox="0 0 292 292" role="img" aria-label="Kolobar 1 < x² + y² ≤ 4: notranji rob črtkan, zunanji poln" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="gnn-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6178"/></marker></defs>
+<path class="s-mreza" d="M26,266V26M66,266V26M106,266V26M146,266V26M186,266V26M226,266V26M266,266V26M26,266H266M26,226H266M26,186H266M26,146H266M26,106H266M26,66H266M26,26H266"/>
+<line class="s-os" x1="26" y1="146" x2="274" y2="146" marker-end="url(#gnn-p)"/>
+<line class="s-os" x1="146" y1="266" x2="146" y2="18" marker-end="url(#gnn-p)"/>
+<text class="s-os-txt" x="268" y="138" text-anchor="end">x</text><text class="s-os-txt" x="154" y="30">y</text>
+<line class="s-os" x1="26" y1="143" x2="26" y2="149"/><text class="s-os-txt" x="26" y="161" text-anchor="middle">-3</text><line class="s-os" x1="66" y1="143" x2="66" y2="149"/><text class="s-os-txt" x="66" y="161" text-anchor="middle">-2</text><line class="s-os" x1="106" y1="143" x2="106" y2="149"/><text class="s-os-txt" x="106" y="161" text-anchor="middle">-1</text><line class="s-os" x1="186" y1="143" x2="186" y2="149"/><text class="s-os-txt" x="186" y="161" text-anchor="middle">1</text><line class="s-os" x1="226" y1="143" x2="226" y2="149"/><text class="s-os-txt" x="226" y="161" text-anchor="middle">2</text><line class="s-os" x1="266" y1="143" x2="266" y2="149"/><text class="s-os-txt" x="266" y="161" text-anchor="middle">3</text><line class="s-os" x1="143" y1="266" x2="149" y2="266"/><text class="s-os-txt" x="140" y="270" text-anchor="end">-3</text><line class="s-os" x1="143" y1="226" x2="149" y2="226"/><text class="s-os-txt" x="140" y="230" text-anchor="end">-2</text><line class="s-os" x1="143" y1="186" x2="149" y2="186"/><text class="s-os-txt" x="140" y="190" text-anchor="end">-1</text><line class="s-os" x1="143" y1="106" x2="149" y2="106"/><text class="s-os-txt" x="140" y="110" text-anchor="end">1</text><line class="s-os" x1="143" y1="66" x2="149" y2="66"/><text class="s-os-txt" x="140" y="70" text-anchor="end">2</text><line class="s-os" x1="143" y1="26" x2="149" y2="26"/><text class="s-os-txt" x="140" y="30" text-anchor="end">3</text>
+<path class="s-ploskev" fill-rule="evenodd" d="M66,146a80,80 0 1,0 160,0a80,80 0 1,0 -160,0ZM106,146a40,40 0 1,0 80,0a40,40 0 1,0 -80,0Z"/>
+<circle class="s-k1 s-crtkano" cx="146" cy="146" r="40" fill="none"/>
+<circle class="s-k1" cx="146" cy="146" r="80" fill="none"/>
+<circle class="s-tocka-2" cx="206" cy="146" r="4.5"/>
+<text class="s-txt-k2" x="206" y="137" text-anchor="middle">T(1,5; 0)</text>
+<text class="s-txt-k1" x="113.6" y="190.4" text-anchor="end">r = 1 (črtkano)</text>
+<text class="s-txt-k1" x="208.4" y="85.6" text-anchor="start">r = 2 (polno)</text>
+</svg>
+<figcaption>Območje \(1 &lt; x^2 + y^2 \le 4\) je kolobar. Notranji rob je črtkan (\(&lt;\), točke na njem ne štejejo), zunanji poln (\(\le\)). Preizkus s točko \(T(1{,}5;\ 0)\): \(1 &lt; 2{,}25 \le 4\), zato leži v območju.</figcaption>
+</figure>
             <p>Iz enačbe stožnice lahko izrazimo \(y\) in dobimo funkcijo, ki opisuje le del krivulje: \(y = \sqrt{r^2 - x^2}\) je zgornja polkrožnica z \(D_f = [-r, r]\), \(y = -\sqrt{r^2 - x^2}\) spodnja. Definicijsko območje dobimo iz pogoja, da je izraz pod korenom nenegativen.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Enačba krožnice iz podatkov</h4>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-2">
+              <h4>Naloga 2: Enačba krožnice iz podatkov</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano je središče in ena točka na krožnici, iščemo enačbo.</p><ul class="kljucne"><li>„zapišite enačbo krožnice“</li><li>„s središčem S, ki gre skozi točko A“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo krožnice s središčem \(S(2, -1)\), ki gre skozi točko \(A(5, 3)\).</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> poznamo središče ali točke na krožnici, iščemo enačbo.</p><ul class="kljucne"><li>„zapišite enačbo krožnice“</li><li>„krožnica s premerom AB“</li><li>„se dotika osi“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Določi središče \(S(p, q)\).</p><div class="na-nalogi"><p>\(S(2, -1)\).</p></div></li>
               <li><p class="korak">Določi polmer (razdalja od središča do točke na krožnici).</p><div class="na-nalogi"><p>\(r = d(S, A) = \sqrt{3^2 + 4^2} = 5\).</p></div></li>
               <li><p class="korak">Vstavi v \((x - p)^2 + (y - q)^2 = r^2\).</p><div class="na-nalogi"><p>\((x - 2)^2 + (y + 1)^2 = 25\).</p></div></li>
               <li><p class="korak">Če zahtevajo, enačbo razvij.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4x + 2y - 20 = 0\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Premer \(AB\), \(A(-1, 2)\), \(B(5, 10)\).</p><p>\(S(2, 6)\), \(r = \frac{1}{2}\sqrt{36 + 64} = 5\): \((x - 2)^2 + (y - 6)^2 = 25\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Središče \((3, 4)\), krožnica se dotika osi \(x\).</p><p>\(r = 4\): \((x - 3)^2 + (y - 4)^2 = 16\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Krožnica skozi \(O(0, 0)\), \(A(4, 0)\) in \(B(0, 6)\).</p><p>V \(x^2 + y^2 + Dx + Ey + F = 0\) vstavimo točke: \(F = 0\), \(D = -4\), \(E = -6\). Torej \((x - 2)^2 + (y - 3)^2 = 13\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo krožnice s središčem \(S(1, -2)\), ki gre skozi točko \(A(4, 2)\).</p><div class="na-nalogi"><p>\(S(1, -2)\)</p><p>\(r = d(S, A) = \sqrt{(4 - 1)^2 + (2 + 2)^2} = \sqrt{9 + 16} = 5\)</p><p>\((x - 1)^2 + (y + 2)^2 = 25\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo krožnice s središčem \(S(0, 0)\), ki gre skozi točko \(A(-5, 12)\).</p><div class="na-nalogi"><p>\(S(0, 0)\)</p><p>\(r = \sqrt{(-5)^2 + 12^2} = \sqrt{169} = 13\)</p><p>\(x^2 + y^2 = 169\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-3">
+              <h4>Naloga 3: Enačba krožnice s premerom \(AB\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta krajišči premera, središče ni dano.</p><ul class="kljucne"><li>„premer AB“</li><li>„krajišči premera“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo krožnice, ki ima premer \(AB\) z \(A(-1, 2)\) in \(B(5, 10)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Središče je razpolovišče premera: povprečje koordinat krajišč.</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>\(S = \left(\dfrac{-1 + 5}{2}, \dfrac{2 + 10}{2}\right)\)</p><p>\(S = (2, 6)\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Razpolovišče daljice</span>\(S = \left(\dfrac{x_A + x_B}{2}, \dfrac{y_A + y_B}{2}\right)\)</div></div></li>
+              <li><p class="korak">Polmer je polovica dolžine premera.</p><div class="na-nalogi nn-z-formulo"><div class="nn-racun"><p>\(|AB| = \sqrt{(5 + 1)^2 + (10 - 2)^2} = \sqrt{36 + 64} = 10\)</p><p>\(r = \dfrac{10}{2} = 5\)</p></div><div class="nn-formula"><span class="nn-formula-ime">Razdalja med točkama</span>\(|AB| = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}\)</div></div></li>
+              <li><p class="korak">Vstavi v \((x - p)^2 + (y - q)^2 = r^2\).</p><div class="na-nalogi"><p>\((x - 2)^2 + (y - 6)^2 = 25\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo krožnice, ki ima premer \(AB\) z \(A(1, 1)\) in \(B(7, 9)\).</p><div class="na-nalogi"><p>\(S = \left(\dfrac{1 + 7}{2}, \dfrac{1 + 9}{2}\right) = (4, 5)\)</p><p>\(|AB| = \sqrt{6^2 + 8^2} = 10\)</p><p>\(r = 5\)</p><p>\((x - 4)^2 + (y - 5)^2 = 25\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo krožnice, ki ima premer \(AB\) z \(A(0, 0)\) in \(B(6, 0)\).</p><div class="na-nalogi"><p>\(S = \left(\dfrac{0 + 6}{2}, \dfrac{0 + 0}{2}\right) = (3, 0)\)</p><p>\(|AB| = 6\)</p><p>\(r = 3\)</p><p>\((x - 3)^2 + y^2 = 9\)</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Središče in polmer iz razvite enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče in polmer krožnice \(x^2 + y^2 + 6x - 8y + 9 = 0\).</p></div>
+              <h4>Naloga 4: Krožnica, ki se dotika koordinatne osi</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano je središče, krožnica se dotika osi \(x\) ali \(y\).</p><ul class="kljucne"><li>„se dotika osi“</li><li>„tangenta je abscisna os“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo krožnice s središčem \(S(3, 4)\), ki se dotika osi \(x\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Polmer je razdalja središča do osi: do osi \(x\) je to \(|q|\), do osi \(y\) pa \(|p|\).</p><div class="na-nalogi"><p>dotika se osi \(x\): \(r = |q| = |4| = 4\)</p></div></li>
+              <li><p class="korak">Vstavi v \((x - p)^2 + (y - q)^2 = r^2\).</p><div class="na-nalogi"><p>\((x - 3)^2 + (y - 4)^2 = 16\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo krožnice s središčem \(S(-2, 5)\), ki se dotika osi \(y\).</p><div class="na-nalogi"><p>\(r = |p| = |-2| = 2\)</p><p>\((x + 2)^2 + (y - 5)^2 = 4\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo krožnice s središčem \(S(1, -3)\), ki se dotika osi \(x\).</p><div class="na-nalogi"><p>\(r = |q| = |-3| = 3\)</p><p>\((x - 1)^2 + (y + 3)^2 = 9\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Krožnica skozi tri točke</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dane so tri točke na krožnici, središče ni znano.</p><ul class="kljucne"><li>„krožnica skozi točke“</li><li>„očrtana krožnica“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo krožnice, ki gre skozi točke \(O(0, 0)\), \(A(4, 0)\) in \(B(0, 6)\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Zapiši razvito enačbo krožnice z neznankami \(D, E, F\).</p><div class="na-nalogi"><p>\(x^2 + y^2 + Dx + Ey + F = 0\)</p></div></li>
+              <li><p class="korak">Vstavi vsako točko posebej.</p><div class="na-nalogi"><p>\(O(0, 0)\): \(F = 0\)</p><p>\(A(4, 0)\): \(16 + 4D + F = 0 \Rightarrow D = -4\)</p><p>\(B(0, 6)\): \(36 + 6E + F = 0 \Rightarrow E = -6\)</p></div></li>
+              <li><p class="korak">Vstavi koeficiente in dopolni do popolnih kvadratov.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4x - 6y = 0\)</p><p>\((x - 2)^2 - 4 + (y - 3)^2 - 9 = 0\) <span class="nn-op">/ \(+4 + 9\)</span></p><p>\((x - 2)^2 + (y - 3)^2 = 13\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo krožnice, ki gre skozi točke \(O(0, 0)\), \(A(6, 0)\) in \(B(0, 8)\).</p><div class="na-nalogi"><p>\(x^2 + y^2 + Dx + Ey + F = 0\)</p><p>\(O\): \(F = 0\)</p><p>\(A\): \(36 + 6D = 0 \Rightarrow D = -6\)</p><p>\(B\): \(64 + 8E = 0 \Rightarrow E = -8\)</p><p>\(x^2 + y^2 - 6x - 8y = 0\)</p><p>\((x - 3)^2 - 9 + (y - 4)^2 - 16 = 0\) <span class="nn-op">/ \(+9 + 16\)</span></p><p>\((x - 3)^2 + (y - 4)^2 = 25\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo krožnice, ki gre skozi točke \(O(0, 0)\), \(A(2, 0)\) in \(B(0, 4)\).</p><div class="na-nalogi"><p>\(x^2 + y^2 + Dx + Ey + F = 0\)</p><p>\(O\): \(F = 0\)</p><p>\(A\): \(4 + 2D = 0 \Rightarrow D = -2\)</p><p>\(B\): \(16 + 4E = 0 \Rightarrow E = -4\)</p><p>\(x^2 + y^2 - 2x - 4y = 0\)</p><p>\((x - 1)^2 - 1 + (y - 2)^2 - 4 = 0\) <span class="nn-op">/ \(+1 + 4\)</span></p><p>\((x - 1)^2 + (y - 2)^2 = 5\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Središče in polmer iz razvite enačbe</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> enačba je razvita, koeficienta pri \(x^2\) in \(y^2\) sta enaka.</p><ul class="kljucne"><li>„določite središče in polmer“</li><li>„ali enačba predstavlja krožnico“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče in polmer krožnice \(x^2 + y^2 + 6x - 8y + 9 = 0\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Če koeficient pri \(x^2\) ni 1, enačbo deli z njim. Združi člene.</p><div class="na-nalogi"><p>\((x^2 + 6x) + (y^2 - 8y) = -9\).</p></div></li>
               <li><p class="korak">Dopolni do popolnih kvadratov.</p><div class="na-nalogi"><p>\((x + 3)^2 - 9 + (y - 4)^2 - 16 = -9\).</p></div></li>
               <li><p class="korak">Dodatke prenesi na desno.</p><div class="na-nalogi"><p>\((x + 3)^2 + (y - 4)^2 = 16\).</p></div></li>
               <li><p class="korak">Preberi središče in polmer (desna stran mora biti pozitivna).</p><div class="na-nalogi"><p>\(S(-3, 4)\), \(r = 4\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 - 2x - 3 = 0\)</p><p>\((x - 1)^2 + y^2 = 4\): \(S(1, 0)\), \(r = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 + y^2 + 4y = 0\)</p><p>\(x^2 + (y + 2)^2 = 4\): \(S(0, -2)\), \(r = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(2x^2 + 2y^2 - 8x + 12y + 8 = 0\)</p><p>Delimo z 2: \((x - 2)^2 + (y + 3)^2 = 9\), \(S(2, -3)\), \(r = 3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite središče in polmer krožnice \(x^2 + y^2 - 2x - 3 = 0\).</p><div class="na-nalogi"><p>\((x - 1)^2 - 1 + y^2 - 3 = 0\) <span class="nn-op">/ \(+1 + 3\)</span></p><p>\((x - 1)^2 + y^2 = 4\)</p><p>središče \(S(1, 0)\)</p><p>\(r = \sqrt{4} = 2\)</p></div></li>
+              <li><p class="korak">Določite središče in polmer krožnice \(x^2 + y^2 + 4y = 0\).</p><div class="na-nalogi"><p>\(x^2 + (y + 2)^2 - 4 = 0\) <span class="nn-op">/ \(+4\)</span></p><p>\(x^2 + (y + 2)^2 = 4\)</p><p>središče \(S(0, -2)\)</p><p>\(r = \sqrt{4} = 2\)</p></div></li>
+              <li><p class="korak">Določite središče in polmer krožnice \(2x^2 + 2y^2 - 8x + 12y + 8 = 0\).</p><div class="na-nalogi"><p>\(2x^2 + 2y^2 - 8x + 12y + 8 = 0\) <span class="nn-op">/ \(: 2\)</span></p><p>\(x^2 + y^2 - 4x + 6y + 4 = 0\)</p><p>\((x - 2)^2 - 4 + (y + 3)^2 - 9 + 4 = 0\) <span class="nn-op">/ \(+4 + 9 - 4\)</span></p><p>\((x - 2)^2 + (y + 3)^2 = 9\)</p><p>središče \(S(2, -3)\)</p><p>\(r = \sqrt{9} = 3\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Presečišča krožnice in premice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča krožnice \(x^2 + y^2 = 25\) in premice \(y = x + 1\).</p></div>
+            <div class="tip-naloge" id="tip-7">
+              <h4>Naloga 7: Presečišča krožnice in premice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta krožnica in premica, sprašujejo po skupnih točkah ali po legi.</p><ul class="kljucne"><li>„presečišča“</li><li>„lega premice glede na krožnico“</li><li>„sekanta, tangenta, mimobežnica“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča krožnice \(x^2 + y^2 = 25\) in premice \(y = x + 1\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Iz enačbe premice izrazi eno spremenljivko.</p><div class="na-nalogi"><p>\(y = x + 1\).</p></div></li>
               <li><p class="korak">Vstavi v enačbo krožnice in uredi v kvadratno enačbo.</p><div class="na-nalogi"><p>\(x^2 + (x + 1)^2 = 25\), \(2x^2 + 2x - 24 = 0\), \(x^2 + x - 12 = 0\).</p></div></li>
               <li><p class="korak">Reši kvadratno enačbo (število rešitev pove lego).</p><div class="na-nalogi"><p>\((x + 4)(x - 3) = 0\): \(x_1 = 3\), \(x_2 = -4\). Dve rešitvi, premica je sekanta.</p></div></li>
               <li><p class="korak">Izračunaj drugo koordinato.</p><div class="na-nalogi"><p>\(T_1(3, 4)\), \(T_2(-4, -3)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 = 10\), \(y = 3x - 10\)</p><p>\(10x^2 - 60x + 90 = 0\), \(x = 3\) dvojna: tangenta v \((3, -1)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 + y^2 = 4\), \(y = x + 5\)</p><p>\(2x^2 + 10x + 21 = 0\), \(D = -68 &lt; 0\): mimobežnica.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x^2 + y^2 - 4x = 0\), \(y = x\)</p><p>\(2x^2 - 4x = 0\): \((0, 0)\) in \((2, 2)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte presečišča krožnice \(x^2 + y^2 = 10\) in premice \(y = 3x - 10\).</p><div class="na-nalogi"><p>\(x^2 + (3x - 10)^2 = 10\)</p><p>\(x^2 + 9x^2 - 60x + 100 = 10\)</p><p>\(10x^2 - 60x + 90 = 0\) <span class="nn-op">/ \(: 10\)</span></p><p>\(x^2 - 6x + 9 = 0\)</p><p>\((x - 3)^2 = 0 \Rightarrow x = 3\) (dvojna rešitev)</p><p>\(y = 3 \cdot 3 - 10 = -1\)</p><p>tangenta, dotikališče \((3, -1)\)</p></div></li>
+              <li><p class="korak">Izračunajte presečišča krožnice \(x^2 + y^2 = 4\) in premice \(y = x + 5\).</p><div class="na-nalogi"><p>\(x^2 + (x + 5)^2 = 4\)</p><p>\(x^2 + x^2 + 10x + 25 = 4\)</p><p>\(2x^2 + 10x + 21 = 0\)</p><p>\(D = 10^2 - 4 \cdot 2 \cdot 21 = 100 - 168 = -68 &lt; 0\)</p><p>ni presečišč: mimobežnica</p></div></li>
+              <li><p class="korak">Izračunajte presečišča krožnice \(x^2 + y^2 - 4x = 0\) in premice \(y = x\).</p><div class="na-nalogi"><p>\(x^2 + x^2 - 4x = 0\)</p><p>\(2x^2 - 4x = 0\)</p><p>\(2x(x - 2) = 0\)</p><p>\(x_1 = 0\), \(x_2 = 2\)</p><p>\(y_1 = 0\), \(y_2 = 2\)</p><p>presečišči \((0, 0)\) in \((2, 2)\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Območje, podano z neenačbo s stožnico</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite množico točk \(\{(x, y);\ x^2 + y^2 \le 9,\ y \ge x^2 - 3\}\).</p></div>
+            <div class="tip-naloge" id="tip-8">
+              <h4>Naloga 8: Območje, podano z neenačbo s stožnico</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> v nalogi je enačba stožnice z neenačajem, pogosto več pogojev hkrati, ali funkcija s korenom iz kvadratnega izraza.</p><ul class="kljucne"><li>„narišite množico točk“ z \(\le\), \(\ge\)</li><li>„notranjost krožnice“, „kolobar“</li><li>\(y = \sqrt{9 - x^2}\), „definicijsko območje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Narišite množico točk \(\{(x, y);\ x^2 + y^2 \le 9,\ y \ge x^2 - 3\}\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vsako neenačbo spremeni v enačbo in nariši robno krivuljo (polno pri \(\le\), \(\ge\)).</p><div class="na-nalogi"><p>Krožnica \(x^2 + y^2 = 9\) (središče \(O\), \(r = 3\)) in parabola \(y = x^2 - 3\) (teme \((0, -3)\)).</p></div></li>
               <li><p class="korak">S testno točko ugotovi, katera stran krivulje ustreza neenačbi.</p><div class="na-nalogi"><p>\(O(0, 0)\): \(0 \le 9\) drži (notranjost krožnice); \(0 \ge -3\) drži (nad parabolo).</p></div></li>
               <li><p class="korak">Pobarvaj presek območij in označi presečišča robov.</p><div class="na-nalogi"><p>Del kroga nad parabolo. Presečišča: \(y + 3 + y^2 = 9\), \(y = 2\) (\(x = \pm\sqrt{5}\)) in \(y = -3\) (\(x = 0\)).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(1 &lt; x^2 + y^2 &lt; 4\).</p><p>Kolobar med koncentričnima krožnicama s polmeroma 1 in 2, oba roba črtkana.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(D_f\) za \(f(x) = \sqrt{16 - x^2}\).</p><p>\(16 - x^2 \ge 0\): \(D_f = [-4, 4]\). Graf je zgornja polkrožnica s polmerom 4.</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Dolžina tetive, ki jo premica \(y = 3\) odreže na krožnici \(x^2 + y^2 = 25\).</p><p>\(d = 3\): \(2\sqrt{25 - 9} = 8\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Narišite množico točk \(\{(x, y);\ x^2 + y^2 \le 4,\ y \ge 0\}\).</p><div class="na-nalogi"><p>\(x^2 + y^2 = 4\): krožnica, \(r = 2\), rob poln (\(\le\))</p><p>\(x^2 + y^2 \le 4\): notranjost kroga</p><p>\(y \ge 0\): zgornja polravnina, rob (os \(x\)) poln</p><p>presek: zgornji polkrog s polmerom 2</p></div></li>
+              <li><p class="korak">Narišite množico točk \(\{(x, y);\ 1 &lt; x^2 + y^2 &lt; 4\}\).</p><div class="na-nalogi"><p>\(x^2 + y^2 = 1\): krožnica, \(r = 1\), rob črtkan (\(&lt;\))</p><p>\(x^2 + y^2 = 4\): krožnica, \(r = 2\), rob črtkan (\(&lt;\))</p><p>testna točka \((1{,}5;\ 0)\): \(1 &lt; 2{,}25 &lt; 4\) drži</p><p>kolobar med krožnicama, oba roba črtkana</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-9">
+              <h4>Naloga 9: Dolžina tetive</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> premica seka krožnico, sprašujejo po dolžini odseka znotraj krožnice.</p><ul class="kljucne"><li>„dolžina tetive“</li><li>„odreže na krožnici“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte dolžino tetive, ki jo premica \(y = 3\) odreže na krožnici \(x^2 + y^2 = 25\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vstavi premico v enačbo krožnice.</p><div class="na-nalogi"><p>\(x^2 + 3^2 = 25\)</p><p>\(x^2 = 16\)</p><p>\(x = \pm 4\)</p></div></li>
+              <li><p class="korak">Zapiši krajišči tetive.</p><div class="na-nalogi"><p>\(A(-4, 3)\), \(B(4, 3)\)</p></div></li>
+              <li><p class="korak">Izračunaj razdaljo med krajiščema.</p><div class="na-nalogi"><p>\(|AB| = 4 - (-4) = 8\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte dolžino tetive, ki jo premica \(x = 1\) odreže na krožnici \(x^2 + y^2 = 17\).</p><div class="na-nalogi"><p>\(1^2 + y^2 = 17\)</p><p>\(y^2 = 16\)</p><p>\(y = \pm 4\)</p><p>\(A(1, -4)\), \(B(1, 4)\)</p><p>\(|AB| = 4 - (-4) = 8\)</p></div></li>
+              <li><p class="korak">Izračunajte dolžino tetive, ki jo premica \(y = -4\) odreže na krožnici \(x^2 + y^2 = 25\).</p><div class="na-nalogi"><p>\(x^2 + (-4)^2 = 25\)</p><p>\(x^2 = 9\)</p><p>\(x = \pm 3\)</p><p>\(A(-3, -4)\), \(B(3, -4)\)</p><p>\(|AB| = 3 - (-3) = 6\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-10">
+              <h4>Naloga 10: Funkcija, katere graf je del krožnice</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> funkcija ima koren iz \(r^2 - x^2\).</p><ul class="kljucne"><li>„definicijsko območje“</li><li>„graf funkcije“</li><li>„polkrožnica“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite definicijsko območje funkcije \(f(x) = \sqrt{16 - x^2}\) in opišite njen graf.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izraz pod korenom mora biti nenegativen.</p><div class="na-nalogi"><p>\(16 - x^2 \ge 0\)</p><p>\(x^2 \le 16\)</p><p>\(-4 \le x \le 4\)</p><p>\(D_f = [-4, 4]\)</p></div></li>
+              <li><p class="korak">Kvadriraj \(y = f(x)\) in prepoznaj krivuljo.</p><div class="na-nalogi"><p>\(y = \sqrt{16 - x^2}\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + y^2 = 16\), \(y \ge 0\)</p></div></li>
+              <li><p class="korak">Opiši graf.</p><div class="na-nalogi"><p>zgornja polkrožnica s središčem \((0, 0)\) in \(r = 4\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite definicijsko območje funkcije \(f(x) = -\sqrt{9 - x^2}\) in opišite njen graf.</p><div class="na-nalogi"><p>\(9 - x^2 \ge 0\)</p><p>\(-3 \le x \le 3\)</p><p>\(D_f = [-3, 3]\)</p><p>\(y = -\sqrt{9 - x^2}\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + y^2 = 9\), \(y \le 0\)</p><p>spodnja polkrožnica, \(r = 3\)</p></div></li>
+              <li><p class="korak">Določite definicijsko območje funkcije \(f(x) = \sqrt{25 - x^2}\) in opišite njen graf.</p><div class="na-nalogi"><p>\(25 - x^2 \ge 0\)</p><p>\(-5 \le x \le 5\)</p><p>\(D_f = [-5, 5]\)</p><p>\(y = \sqrt{25 - x^2}\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + y^2 = 25\), \(y \ge 0\)</p><p>zgornja polkrožnica, \(r = 5\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -395,35 +564,69 @@
             <h4>Premaknjena lega</h4>
             <p>Elipsa s središčem \(S(p, q)\): \(\dfrac{(x - p)^2}{a^2} + \dfrac{(y - q)^2}{b^2} = 1\). Temena in gorišči dobimo tako, da podatke iz središčne lege premaknemo za \((p, q)\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Podatki elipse iz enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za elipso \(9x^2 + 25y^2 = 225\) določite polosi, gorišči, temena in numerično ekscentričnost.</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-11">
+              <h4>Naloga 11: Podatki elipse iz enačbe</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je enačba elipse, sprašujejo po podatkih ali skici.</p><ul class="kljucne"><li>„polosi“</li><li>„gorišči“</li><li>„ekscentričnost“</li><li>„narišite elipso“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za elipso \(9x^2 + 25y^2 = 225\) določite polosi, gorišči, temena in numerično ekscentričnost.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Deli z desno stranjo, da dobiš osnovno obliko.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1\).</p></div></li>
               <li><p class="korak">Preberi polosi. Večji imenovalec pove, na kateri osi sta gorišči.</p><div class="na-nalogi"><p>\(a = 5\), \(b = 3\), gorišči na osi \(x\).</p></div></li>
               <li><p class="korak">Izračunaj \(e\) in gorišči.</p><div class="na-nalogi"><p>\(e = \sqrt{25 - 9} = 4\): \(F_1(-4, 0)\), \(F_2(4, 0)\).</p></div></li>
               <li><p class="korak">Zapiši temena in \(\varepsilon\).</p><div class="na-nalogi"><p>\(A_{1,2}(\pm 5, 0)\), \(B_{1,2}(0, \pm 3)\), \(\varepsilon = \frac{4}{5}\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(4x^2 + y^2 = 16\)</p><p>\(\frac{x^2}{4} + \frac{y^2}{16} = 1\): \(a = 2\), \(b = 4\), gorišči na osi \(y\): \(e = 2\sqrt{3}\), \(F(0, \pm 2\sqrt{3})\), \(\varepsilon = \frac{\sqrt{3}}{2}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(\frac{x^2}{169} + \frac{y^2}{144} = 1\)</p><p>\(e = 5\), \(F(\pm 5, 0)\), \(\varepsilon = \frac{5}{13}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\frac{(x - 1)^2}{25} + \frac{(y + 2)^2}{9} = 1\)</p><p>\(S(1, -2)\), \(e = 4\): \(F_1(-3, -2)\), \(F_2(5, -2)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za elipso \(4x^2 + y^2 = 16\) določite polosi, gorišči, temena in numerično ekscentričnost.</p><div class="na-nalogi"><p>\(4x^2 + y^2 = 16\) <span class="nn-op">/ \(: 16\)</span></p><p>\(\dfrac{x^2}{4} + \dfrac{y^2}{16} = 1\)</p><p>\(a = 2\) (os \(x\)), \(b = 4\) (os \(y\), daljša)</p><p>temena \((\pm 2, 0)\), \((0, \pm 4)\)</p><p>\(e = \sqrt{16 - 4} = 2\sqrt{3}\)</p><p>gorišči \(F(0, \pm 2\sqrt{3})\)</p><p>\(\varepsilon = \dfrac{2\sqrt{3}}{4} = \dfrac{\sqrt{3}}{2}\)</p></div></li>
+              <li><p class="korak">Za elipso \(16x^2 + 25y^2 = 400\) določite polosi, gorišči, temena in numerično ekscentričnost.</p><div class="na-nalogi"><p>\(16x^2 + 25y^2 = 400\) <span class="nn-op">/ \(: 400\)</span></p><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1\)</p><p>\(a = 5\), \(b = 4\)</p><p>temena \((\pm 5, 0)\), \((0, \pm 4)\)</p><p>\(e = \sqrt{25 - 16} = 3\)</p><p>gorišči \(F(\pm 3, 0)\)</p><p>\(\varepsilon = \dfrac{3}{5}\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Enačba elipse iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Elipsa v središčni legi ima gorišči \(F(\pm 3, 0)\) in gre skozi točko \(T(0, 4)\). Zapišite njeno enačbo.</p></div>
+            <div class="tip-naloge" id="tip-12">
+              <h4>Naloga 12: Enačba elipse iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> poznamo nekaj podatkov (gorišča, temena, točke, \(\varepsilon\)), iščemo enačbo.</p><ul class="kljucne"><li>„zapišite enačbo elipse“</li><li>„gre skozi točko“</li><li>„numerična ekscentričnost je“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Elipsa v središčni legi ima gorišči \(F(\pm 3, 0)\) in gre skozi točko \(T(0, 4)\). Zapišite njeno enačbo.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši obliko enačbe (kje ležita gorišči).</p><div class="na-nalogi"><p>Gorišči na osi \(x\): \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\), \(a &gt; b\).</p></div></li>
               <li><p class="korak">Iz podatkov preberi, kar lahko neposredno.</p><div class="na-nalogi"><p>\(e = 3\). Točka \(T(0, 4)\) je teme na osi \(y\), zato \(b = 4\).</p></div></li>
               <li><p class="korak">Manjkajočo polos izračunaj iz \(e^2 = a^2 - b^2\) (ali vstavi točko v enačbo).</p><div class="na-nalogi"><p>\(a^2 = e^2 + b^2 = 9 + 16 = 25\).</p></div></li>
               <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(a = 10\), \(\varepsilon = 0{,}6\), gorišči na osi \(x\).</p><p>\(e = 6\), \(b^2 = 64\): \(\frac{x^2}{100} + \frac{y^2}{64} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Teme \((4, 0)\), elipsa gre skozi \((2, 3)\).</p><p>\(\frac{4}{16} + \frac{9}{b^2} = 1\), \(b^2 = 12\): \(\frac{x^2}{16} + \frac{y^2}{12} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Središče \((2, 1)\), \(a = 4\) vodoravno, \(b = 2\).</p><p>\(\frac{(x - 2)^2}{16} + \frac{(y - 1)^2}{4} = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Elipsa v središčni legi ima gorišči \(F(\pm 4, 0)\) in gre skozi točko \(T(0, 3)\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(e = 4\)</p><p>\(T(0, 3)\) je teme na osi \(y\): \(b = 3\)</p><p>\(a^2 = b^2 + e^2 = 9 + 16 = 25\)</p><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1\)</p></div></li>
+              <li><p class="korak">Elipsa v središčni legi ima gorišči \(F(\pm 6, 0)\) in gre skozi točko \(T(0, 8)\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(e = 6\)</p><p>\(b = 8\)</p><p>\(a^2 = 64 + 36 = 100\)</p><p>\(\dfrac{x^2}{100} + \dfrac{y^2}{64} = 1\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-13">
+              <h4>Naloga 13: Elipsa iz polosi in ekscentričnosti</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana sta velika polos \(a\) in numerična ekscentričnost \(\varepsilon\).</p><ul class="kljucne"><li>„numerična ekscentričnost“</li><li>„velika polos“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo elipse v središčni legi z \(a = 10\) in \(\varepsilon = 0{,}6\), gorišči ležita na osi \(x\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz \(\varepsilon = \frac{e}{a}\) izračunaj \(e\).</p><div class="na-nalogi"><p>\(e = \varepsilon a = 0{,}6 \cdot 10 = 6\)</p></div></li>
+              <li><p class="korak">Iz \(e^2 = a^2 - b^2\) izračunaj \(b^2\).</p><div class="na-nalogi"><p>\(b^2 = a^2 - e^2 = 100 - 36 = 64\)</p></div></li>
+              <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{100} + \dfrac{y^2}{64} = 1\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo elipse v središčni legi z \(a = 5\) in \(\varepsilon = 0{,}8\), gorišči ležita na osi \(x\).</p><div class="na-nalogi"><p>\(e = 0{,}8 \cdot 5 = 4\)</p><p>\(b^2 = 25 - 16 = 9\)</p><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo elipse v središčni legi z \(a = 13\) in \(\varepsilon = \frac{5}{13}\), gorišči ležita na osi \(x\).</p><div class="na-nalogi"><p>\(e = \frac{5}{13} \cdot 13 = 5\)</p><p>\(b^2 = 169 - 25 = 144\)</p><p>\(\dfrac{x^2}{169} + \dfrac{y^2}{144} = 1\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-14">
+              <h4>Naloga 14: Elipsa skozi dano točko</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano je teme na osi \(x\) in še ena točka na elipsi.</p><ul class="kljucne"><li>„teme elipse“</li><li>„gre skozi točko“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Elipsa v središčni legi ima teme v točki \((4, 0)\) in gre skozi točko \(T(2, 3)\). Zapišite njeno enačbo.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz temena preberi \(a\).</p><div class="na-nalogi"><p>\(a = 4\)</p><p>\(\dfrac{x^2}{16} + \dfrac{y^2}{b^2} = 1\)</p></div></li>
+              <li><p class="korak">Vstavi točko \(T\) in izračunaj \(b^2\).</p><div class="na-nalogi"><p>\(\dfrac{4}{16} + \dfrac{9}{b^2} = 1\)</p><p>\(\dfrac{9}{b^2} = \dfrac{3}{4}\) <span class="nn-op">/ \(\cdot 4b^2\)</span></p><p>\(36 = 3b^2\)</p><p>\(b^2 = 12\)</p></div></li>
+              <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{16} + \dfrac{y^2}{12} = 1\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Elipsa v središčni legi ima teme v točki \((5, 0)\) in gre skozi točko \(T(3, \frac{16}{5})\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(a = 5\)</p><p>\(\dfrac{9}{25} + \dfrac{256}{25b^2} = 1\)</p><p>\(\dfrac{256}{25b^2} = \dfrac{16}{25}\) <span class="nn-op">/ \(\cdot 25b^2\)</span></p><p>\(256 = 16b^2\)</p><p>\(b^2 = 16\)</p><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1\)</p></div></li>
+              <li><p class="korak">Elipsa v središčni legi ima teme v točki \((6, 0)\) in gre skozi točko \(T(3, 2\sqrt{3})\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(a = 6\)</p><p>\(\dfrac{9}{36} + \dfrac{12}{b^2} = 1\)</p><p>\(\dfrac{12}{b^2} = \dfrac{3}{4}\) <span class="nn-op">/ \(\cdot 4b^2\)</span></p><p>\(48 = 3b^2\)</p><p>\(b^2 = 16\)</p><p>\(\dfrac{x^2}{36} + \dfrac{y^2}{16} = 1\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -500,50 +703,117 @@
 </figure>
             <p><strong>Zrcaljenje stožnice.</strong> Pri zrcaljenju čez simetralo lihih kvadrantov \(y = x\) v enačbi zamenjamo \(x\) in \(y\). Pri zrcaljenju čez \(y = -x\) zamenjamo \(x \to -y\), \(y \to -x\); pri stožnicah v središčni legi dobimo isto kot pri \(y = x\). Čez os \(x\) zamenjamo \(y \to -y\), čez os \(y\) pa \(x \to -x\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Podatki hiperbole iz enačbe</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za hiperbolo \(9x^2 - 16y^2 = 144\) določite polosi, temeni, gorišči, ekscentričnost in asimptoti.</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-15">
+              <h4>Naloga 15: Podatki hiperbole iz enačbe</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je enačba z razliko kvadratov.</p><ul class="kljucne"><li>„asimptoti hiperbole“</li><li>„gorišči“, „temeni“</li><li>„narišite hiperbolo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za hiperbolo \(9x^2 - 16y^2 = 144\) določite polosi, temeni, gorišči, ekscentričnost in asimptoti.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Deli z desno stranjo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{16} - \dfrac{y^2}{9} = 1\).</p></div></li>
               <li><p class="korak">Preberi polosi in ugotovi realno os (kje je plus).</p><div class="na-nalogi"><p>\(a = 4\), \(b = 3\), realna os je os \(x\): temeni \((\pm 4, 0)\).</p></div></li>
               <li><p class="korak">Izračunaj \(e\), gorišči in \(\varepsilon\).</p><div class="na-nalogi"><p>\(e = \sqrt{16 + 9} = 5\): \(F(\pm 5, 0)\), \(\varepsilon = \frac{5}{4}\).</p></div></li>
               <li><p class="korak">Zapiši asimptoti (za skico pravokotnik \(2a \times 2b\)).</p><div class="na-nalogi"><p>\(y = \pm\frac{3}{4}x\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 - y^2 = 9\)</p><p>Enakoosna, \(a = b = 3\), \(e = 3\sqrt{2}\), asimptoti \(y = \pm x\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(4y^2 - x^2 = 36\)</p><p>\(-\frac{x^2}{36} + \frac{y^2}{9} = 1\): realna os \(y\), temeni \((0, \pm 3)\), \(e = 3\sqrt{5}\), \(F(0, \pm 3\sqrt{5})\), asimptoti \(y = \pm\frac{1}{2}x\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(\frac{x^2}{25} - \frac{y^2}{144} = 1\)</p><p>\(e = 13\), \(\varepsilon = \frac{13}{5}\), asimptoti \(y = \pm\frac{12}{5}x\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za hiperbolo \(x^2 - y^2 = 9\) določite polosi, temeni, gorišči, ekscentričnost in asimptoti.</p><div class="na-nalogi"><p>\(x^2 - y^2 = 9\) <span class="nn-op">/ \(: 9\)</span></p><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{9} = 1\)</p><p>\(a = b = 3\)</p><p>temeni \((\pm 3, 0)\)</p><p>\(e = \sqrt{9 + 9} = 3\sqrt{2}\)</p><p>gorišči \(F(\pm 3\sqrt{2}, 0)\)</p><p>\(\varepsilon = \dfrac{3\sqrt{2}}{3} = \sqrt{2}\)</p><p>asimptoti \(y = \pm x\)</p></div></li>
+              <li><p class="korak">Za hiperbolo \(4x^2 - 9y^2 = 36\) določite polosi, temeni, gorišči, ekscentričnost in asimptoti.</p><div class="na-nalogi"><p>\(4x^2 - 9y^2 = 36\) <span class="nn-op">/ \(: 36\)</span></p><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{4} = 1\)</p><p>\(a = 3\), \(b = 2\)</p><p>temeni \((\pm 3, 0)\)</p><p>\(e = \sqrt{9 + 4} = \sqrt{13}\)</p><p>gorišči \(F(\pm\sqrt{13}, 0)\)</p><p>\(\varepsilon = \dfrac{\sqrt{13}}{3}\)</p><p>asimptoti \(y = \pm\frac{2}{3}x\)</p></div></li>
+              <li><p class="korak">Za hiperbolo \(\frac{x^2}{25} - \frac{y^2}{144} = 1\) določite polosi, temeni, gorišči, ekscentričnost in asimptoti.</p><div class="na-nalogi"><p>\(a = 5\), \(b = 12\)</p><p>temeni \((\pm 5, 0)\)</p><p>\(e = \sqrt{25 + 144} = 13\)</p><p>gorišči \(F(\pm 13, 0)\)</p><p>\(\varepsilon = \dfrac{13}{5}\)</p><p>asimptoti \(y = \pm\frac{12}{5}x\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Enačba hiperbole iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hiperbola v središčni legi ima gorišči \(F(\pm 5, 0)\) in asimptoti \(y = \pm\frac{4}{3}x\). Zapišite njeno enačbo.</p></div>
+            <div class="tip-naloge" id="tip-16">
+              <h4>Naloga 16: Enačba hiperbole iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani so gorišči, temeni, asimptoti ali točka, iščemo enačbo.</p><ul class="kljucne"><li>„zapišite enačbo hiperbole“</li><li>„asimptoti sta“</li><li>„enakoosna hiperbola“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hiperbola v središčni legi ima gorišči \(F(\pm 5, 0)\) in asimptoti \(y = \pm\frac{4}{3}x\). Zapišite njeno enačbo.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši obliko enačbe.</p><div class="na-nalogi"><p>Gorišči na osi \(x\): \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1\).</p></div></li>
               <li><p class="korak">Podatke prevedi v enačbe za \(a\) in \(b\).</p><div class="na-nalogi"><p>\(\frac{b}{a} = \frac{4}{3}\), torej \(b = \frac{4}{3}a\), in \(e = 5\).</p></div></li>
               <li><p class="korak">Uporabi \(e^2 = a^2 + b^2\).</p><div class="na-nalogi"><p>\(25 = a^2 + \frac{16}{9}a^2 = \frac{25}{9}a^2\), \(a^2 = 9\), \(b^2 = 16\).</p></div></li>
               <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{16} = 1\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Temeni \((\pm 2, 0)\), skozi \(T(4, 3)\).</p><p>\(\frac{16}{4} - \frac{9}{b^2} = 1\), \(b^2 = 3\): \(\frac{x^2}{4} - \frac{y^2}{3} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(a = 3\), \(\varepsilon = \frac{5}{3}\), realna os \(x\).</p><p>\(e = 5\), \(b = 4\): \(\frac{x^2}{9} - \frac{y^2}{16} = 1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Enakoosna, realna os \(x\), skozi \((5, 4)\).</p><p>\(x^2 - y^2 = a^2 = 9\).</p></div>
-              <div class="primer"><p><strong>Primer 4:</strong> Hiperbolo \(\frac{x^2}{9} - \frac{y^2}{4} = 1\) prezrcalimo čez simetralo lihih kvadrantov. Zapišite enačbo prezrcaljene hiperbole in njeni gorišči.</p><p>Zamenjamo \(x\) in \(y\): \(\frac{y^2}{9} - \frac{x^2}{4} = 1\).</p><p>\(e^2 = 9 + 4 = 13\). Prvotni gorišči \((\pm\sqrt{13}, 0)\) preideta v \(F(0, \pm\sqrt{13})\) na osi \(y\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Hiperbola v središčni legi ima gorišči \(F(\pm 10, 0)\) in asimptoti \(y = \pm\frac{3}{4}x\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(e = 10\)</p><p>\(\frac{b}{a} = \frac{3}{4} \Rightarrow b = \frac{3}{4}a\)</p><p>\(a^2 + b^2 = e^2\): \(a^2 + \frac{9}{16}a^2 = 100\)</p><p>\(\frac{25}{16}a^2 = 100\) <span class="nn-op">/ \(\cdot \frac{16}{25}\)</span></p><p>\(a^2 = 64\), \(a = 8\)</p><p>\(b = 6\), \(b^2 = 36\)</p><p>\(\dfrac{x^2}{64} - \dfrac{y^2}{36} = 1\)</p></div></li>
+              <li><p class="korak">Hiperbola v središčni legi ima gorišči \(F(\pm\sqrt{13}, 0)\) in asimptoti \(y = \pm\frac{2}{3}x\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(e^2 = 13\)</p><p>\(b = \frac{2}{3}a\)</p><p>\(a^2 + \frac{4}{9}a^2 = 13\)</p><p>\(\frac{13}{9}a^2 = 13\) <span class="nn-op">/ \(\cdot \frac{9}{13}\)</span></p><p>\(a^2 = 9\), \(a = 3\)</p><p>\(b = 2\), \(b^2 = 4\)</p><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{4} = 1\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Presečišča dveh stožnic v središčni legi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča elipse \(x^2 + 4y^2 = 20\) in hiperbole \(x^2 - y^2 = 5\).</p></div>
+            <div class="tip-naloge" id="tip-17">
+              <h4>Naloga 17: Hiperbola skozi dano točko</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta temeni in še ena točka na hiperboli.</p><ul class="kljucne"><li>„temeni hiperbole“</li><li>„gre skozi točko“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hiperbola v središčni legi ima temeni \((\pm 2, 0)\) in gre skozi točko \(T(4, 3)\). Zapišite njeno enačbo.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz temen preberi \(a\).</p><div class="na-nalogi"><p>\(a = 2\)</p><p>\(\dfrac{x^2}{4} - \dfrac{y^2}{b^2} = 1\)</p></div></li>
+              <li><p class="korak">Vstavi točko \(T\) in izračunaj \(b^2\).</p><div class="na-nalogi"><p>\(\dfrac{16}{4} - \dfrac{9}{b^2} = 1\)</p><p>\(4 - \dfrac{9}{b^2} = 1\)</p><p>\(\dfrac{9}{b^2} = 3\) <span class="nn-op">/ \(\cdot b^2\)</span></p><p>\(9 = 3b^2\)</p><p>\(b^2 = 3\)</p></div></li>
+              <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{4} - \dfrac{y^2}{3} = 1\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Hiperbola v središčni legi ima temeni \((\pm 1, 0)\) in gre skozi točko \(T(2, 3)\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(a = 1\)</p><p>\(\dfrac{4}{1} - \dfrac{9}{b^2} = 1\)</p><p>\(\dfrac{9}{b^2} = 3\) <span class="nn-op">/ \(\cdot b^2\)</span></p><p>\(b^2 = 3\)</p><p>\(x^2 - \dfrac{y^2}{3} = 1\)</p></div></li>
+              <li><p class="korak">Hiperbola v središčni legi ima temeni \((\pm 3, 0)\) in gre skozi točko \(T(5, \frac{8}{3})\). Zapišite njeno enačbo.</p><div class="na-nalogi"><p>\(a = 3\)</p><p>\(\dfrac{25}{9} - \dfrac{64}{9b^2} = 1\)</p><p>\(\dfrac{64}{9b^2} = \dfrac{16}{9}\) <span class="nn-op">/ \(\cdot 9b^2\)</span></p><p>\(64 = 16b^2\)</p><p>\(b^2 = 4\)</p><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{4} = 1\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-18">
+              <h4>Naloga 18: Hiperbola iz polosi in ekscentričnosti</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana sta realna polos \(a\) in numerična ekscentričnost \(\varepsilon\).</p><ul class="kljucne"><li>„numerična ekscentričnost“</li><li>„realna polos“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo hiperbole v središčni legi z \(a = 3\) in \(\varepsilon = \frac{5}{3}\), realna os je os \(x\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz \(\varepsilon = \frac{e}{a}\) izračunaj \(e\).</p><div class="na-nalogi"><p>\(e = \varepsilon a = \frac{5}{3} \cdot 3 = 5\)</p></div></li>
+              <li><p class="korak">Iz \(e^2 = a^2 + b^2\) izračunaj \(b^2\).</p><div class="na-nalogi"><p>\(b^2 = e^2 - a^2 = 25 - 9 = 16\)</p></div></li>
+              <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(\dfrac{x^2}{9} - \dfrac{y^2}{16} = 1\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo hiperbole v središčni legi z \(a = 4\) in \(\varepsilon = \frac{5}{4}\), realna os je os \(x\).</p><div class="na-nalogi"><p>\(e = \frac{5}{4} \cdot 4 = 5\)</p><p>\(b^2 = 25 - 16 = 9\)</p><p>\(\dfrac{x^2}{16} - \dfrac{y^2}{9} = 1\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo hiperbole v središčni legi z \(a = 5\) in \(\varepsilon = \frac{13}{5}\), realna os je os \(x\).</p><div class="na-nalogi"><p>\(e = \frac{13}{5} \cdot 5 = 13\)</p><p>\(b^2 = 169 - 25 = 144\)</p><p>\(\dfrac{x^2}{25} - \dfrac{y^2}{144} = 1\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-19">
+              <h4>Naloga 19: Zrcaljenje hiperbole čez simetralo lihih kvadrantov</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> hiperbolo prezrcalimo čez premico \(y = x\).</p><ul class="kljucne"><li>„prezrcalimo“</li><li>„simetrala lihih kvadrantov“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Hiperbolo \(\frac{x^2}{9} - \frac{y^2}{4} = 1\) prezrcalimo čez simetralo lihih kvadrantov. Zapišite enačbo prezrcaljene hiperbole in njeni gorišči.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Pri zrcaljenju čez \(y = x\) zamenjaš \(x\) in \(y\).</p><div class="na-nalogi"><p>\(\dfrac{y^2}{9} - \dfrac{x^2}{4} = 1\)</p></div></li>
+              <li><p class="korak">Izračunaj \(e\) prvotne hiperbole.</p><div class="na-nalogi"><p>\(e^2 = 9 + 4 = 13\)</p><p>\(e = \sqrt{13}\)</p><p>prvotni gorišči \((\pm\sqrt{13}, 0)\)</p></div></li>
+              <li><p class="korak">Tudi gorišči zamenjata koordinati.</p><div class="na-nalogi"><p>nova gorišča \(F(0, \pm\sqrt{13})\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Hiperbolo \(\frac{x^2}{16} - \frac{y^2}{9} = 1\) prezrcalimo čez simetralo lihih kvadrantov. Zapišite enačbo prezrcaljene hiperbole in njeni gorišči.</p><div class="na-nalogi"><p>\(\dfrac{y^2}{16} - \dfrac{x^2}{9} = 1\)</p><p>\(e = \sqrt{16 + 9} = 5\)</p><p>prvotni gorišči \((\pm 5, 0)\)</p><p>nova gorišča \(F(0, \pm 5)\)</p></div></li>
+              <li><p class="korak">Hiperbolo \(\frac{x^2}{4} - \frac{y^2}{12} = 1\) prezrcalimo čez simetralo lihih kvadrantov. Zapišite enačbo prezrcaljene hiperbole in njeni gorišči.</p><div class="na-nalogi"><p>\(\dfrac{y^2}{4} - \dfrac{x^2}{12} = 1\)</p><p>\(e = \sqrt{4 + 12} = 4\)</p><p>prvotni gorišči \((\pm 4, 0)\)</p><p>nova gorišča \(F(0, \pm 4)\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-20">
+              <h4>Naloga 20: Presečišča dveh stožnic v središčni legi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dani sta dve stožnici, iščemo skupne točke.</p><ul class="kljucne"><li>„presečišča stožnic“</li><li>„skupne točke krožnice in parabole“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča elipse \(x^2 + 4y^2 = 20\) in hiperbole \(x^2 - y^2 = 5\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi, katera kombinacija enačb odpravi eno neznanko.</p><div class="na-nalogi"><p>Obe enačbi imata le \(x^2\) in \(y^2\). Odštejemo drugo od prve.</p></div></li>
               <li><p class="korak">Izračunaj eno neznanko.</p><div class="na-nalogi"><p>\(5y^2 = 15\), \(y^2 = 3\).</p></div></li>
               <li><p class="korak">Vstavi nazaj in preveri smiselnost (kvadrat ne sme biti negativen).</p><div class="na-nalogi"><p>\(x^2 = 5 + 3 = 8 &gt; 0\).</p></div></li>
               <li><p class="korak">Zapiši vsa presečišča (vse kombinacije predznakov).</p><div class="na-nalogi"><p>\((\pm 2\sqrt{2}, \pm\sqrt{3})\), štiri točke.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + y^2 = 9\), \(x^2 - y^2 = 1\)</p><p>\(x^2 = 5\), \(y^2 = 4\): \((\pm\sqrt{5}, \pm 2)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 + y^2 = 20\), \(y^2 = 8x\)</p><p>\(x^2 + 8x - 20 = 0\): \(x = 2\) ali \(x = -10\). Pri \(x = -10\) bi bil \(y^2 = -80\), kar ni smiselno. Presečišči \((2, \pm 4)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(x^2 + y^2 = 4\), \(x^2 - y^2 = 9\)</p><p>\(x^2 = 6{,}5\), \(y^2 = -2{,}5 &lt; 0\): stožnici se ne sekata.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte presečišča krožnice \(x^2 + y^2 = 9\) in hiperbole \(x^2 - y^2 = 1\).</p><div class="na-nalogi"><p>seštejemo enačbi: \(2x^2 = 10\)</p><p>\(x^2 = 5\)</p><p>\(y^2 = 9 - 5 = 4\)</p><p>\(x = \pm\sqrt{5}\), \(y = \pm 2\)</p><p>presečišča \((\pm\sqrt{5}, \pm 2)\) (štiri točke)</p></div></li>
+              <li><p class="korak">Izračunajte presečišča elipse \(x^2 + 2y^2 = 6\) in hiperbole \(x^2 - y^2 = 3\).</p><div class="na-nalogi"><p>odštejemo enačbi: \(3y^2 = 3\)</p><p>\(y^2 = 1\)</p><p>\(x^2 = 3 + 1 = 4\)</p><p>\(x = \pm 2\), \(y = \pm 1\)</p><p>presečišča \((\pm 2, \pm 1)\) (štiri točke)</p></div></li>
+              <li><p class="korak">Izračunajte presečišča krožnice \(x^2 + y^2 = 4\) in hiperbole \(x^2 - y^2 = 9\).</p><div class="na-nalogi"><p>seštejemo enačbi: \(2x^2 = 13\)</p><p>\(x^2 = 6{,}5\)</p><p>\(y^2 = 4 - 6{,}5 = -2{,}5 &lt; 0\)</p><p>ni rešitve: stožnici se ne sekata</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-21">
+              <h4>Naloga 21: Presečišča krožnice in parabole</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> ena enačba ima \(y^2\) samo v prvi potenci \(x\), zato vstavimo \(y^2\).</p><ul class="kljucne"><li>„presečišča krožnice in parabole“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte presečišča krožnice \(x^2 + y^2 = 20\) in parabole \(y^2 = 8x\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz parabole vstavi \(y^2\) v enačbo krožnice.</p><div class="na-nalogi"><p>\(x^2 + 8x = 20\)</p><p>\(x^2 + 8x - 20 = 0\)</p></div></li>
+              <li><p class="korak">Reši kvadratno enačbo.</p><div class="na-nalogi"><p>\((x - 2)(x + 10) = 0\)</p><p>\(x_1 = 2\), \(x_2 = -10\)</p></div></li>
+              <li><p class="korak">Izračunaj \(y\) in zavrzi rešitve z \(y^2 &lt; 0\).</p><div class="na-nalogi"><p>\(x = 2\): \(y^2 = 16\), \(y = \pm 4\)</p><p>\(x = -10\): \(y^2 = -80\), ni rešitve</p><p>presečišči \((2, 4)\) in \((2, -4)\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte presečišča krožnice \(x^2 + y^2 = 5\) in parabole \(y^2 = 4x\).</p><div class="na-nalogi"><p>\(x^2 + 4x = 5\)</p><p>\(x^2 + 4x - 5 = 0\)</p><p>\((x - 1)(x + 5) = 0\)</p><p>\(x = 1\): \(y^2 = 4\), \(y = \pm 2\)</p><p>\(x = -5\): \(y^2 = -20\), ni rešitve</p><p>presečišči \((1, 2)\) in \((1, -2)\)</p></div></li>
+              <li><p class="korak">Izračunajte presečišča krožnice \(x^2 + y^2 = 12\) in parabole \(y^2 = x\).</p><div class="na-nalogi"><p>\(x^2 + x = 12\)</p><p>\(x^2 + x - 12 = 0\)</p><p>\((x - 3)(x + 4) = 0\)</p><p>\(x = 3\): \(y^2 = 3\), \(y = \pm\sqrt{3}\)</p><p>\(x = -4\): \(y^2 = -4\), ni rešitve</p><p>presečišči \((3, \sqrt{3})\) in \((3, -\sqrt{3})\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -586,49 +856,124 @@
 <figcaption>Parabola \(y^2 = 8x\): \(p = 4\), gorišče \(G(2, 0)\), vodnica \(x = -2\). Točka \(T(2, 4)\) je enako oddaljena od gorišča in od vodnice.</figcaption>
 </figure>
             <p>Če je os parabole os \(y\), zamenjamo vlogi spremenljivk: \(x^2 = 2py\), gorišče \(G\left(0, \frac{p}{2}\right)\), vodnica \(y = -\frac{p}{2}\). Graf kvadratne funkcije \(y = ax^2\) je taka parabola z \(2p = \frac{1}{a}\).</p>
+            <h4>Od definicije do enačbe parabole</h4>
+            <p>Iz geometrijske definicije dobimo enačbo tako, da vzamemo poljubno točko \(T(x, y)\) in pogoj zapišemo z razdaljami. Potrebujemo dve formuli:</p>
+            <ul>
+              <li>razdalja med točkama: \(d(T, A) = \sqrt{(x - x_A)^2 + (y - y_A)^2}\),</li>
+              <li>razdalja do vodoravne premice \(y = k\) je \(|y - k|\), do navpične premice \(x = k\) pa \(|x - k|\).</li>
+            </ul>
+            <p>Enačbo nato kvadriramo, da se znebimo korena in absolutne vrednosti, in poenostavimo. Na primer: točke, ki so od \(S(0, 0)\) oddaljene 2, so \(\sqrt{x^2 + y^2} = 2\), po kvadriranju \(x^2 + y^2 = 4\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Gorišče in vodnica parabole</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za parabolo \(y^2 = 12x\) določite gorišče in vodnico ter jo narišite.</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-22">
+              <h4>Naloga 22: Gorišče in vodnica parabole</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> samo ena spremenljivka je na kvadrat.</p><ul class="kljucne"><li>„gorišče parabole“</li><li>„vodnica“</li><li>„parameter p“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za parabolo \(y^2 = 12x\) določite gorišče in vodnico ter jo narišite.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Primerjaj z \(y^2 = 2px\) (ali \(x^2 = 2py\)) in izračunaj \(p\).</p><div class="na-nalogi"><p>\(2p = 12\), \(p = 6\).</p></div></li>
               <li><p class="korak">Gorišče.</p><div class="na-nalogi"><p>\(G\left(\frac{p}{2}, 0\right) = G(3, 0)\).</p></div></li>
               <li><p class="korak">Vodnica.</p><div class="na-nalogi"><p>\(x = -3\).</p></div></li>
               <li><p class="korak">Za skico izračunaj točki nad in pod goriščem.</p><div class="na-nalogi"><p>Pri \(x = 3\): \(y^2 = 36\), točki \((3, \pm 6)\). Odprta v desno.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(y^2 = -8x\)</p><p>\(p = -4\), \(G(-2, 0)\), vodnica \(x = 2\), odprta v levo.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 = 4y\)</p><p>\(p = 2\), \(G(0, 1)\), vodnica \(y = -1\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(y = \frac{1}{8}x^2\)</p><p>\(x^2 = 8y\): \(G(0, 2)\), vodnica \(y = -2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za parabolo \(y^2 = -8x\) določite gorišče in vodnico.</p><div class="na-nalogi"><p>\(2p = -8 \Rightarrow p = -4\)</p><p>gorišče \(G\left(\frac{p}{2}, 0\right) = (-2, 0)\)</p><p>vodnica \(x = -\frac{p}{2} = 2\)</p><p>\(p &lt; 0\): odprta v levo</p></div></li>
+              <li><p class="korak">Za parabolo \(y^2 = 20x\) določite gorišče in vodnico.</p><div class="na-nalogi"><p>\(2p = 20 \Rightarrow p = 10\)</p><p>gorišče \(G(5, 0)\)</p><p>vodnica \(x = -5\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-13">
-              <h4>Tip 13: Enačba parabole iz podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Parabola v temenski legi ima za os simetrije os \(x\) in gre skozi točko \(T(2, -4)\). Zapišite njeno enačbo, gorišče in vodnico.</p></div>
+            <div class="tip-naloge" id="tip-23">
+              <h4>Naloga 23: Gorišče in vodnica parabole \(x^2 = 2py\)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> na kvadrat je \(x\), parabola je odprta navzgor ali navzdol.</p><ul class="kljucne"><li>„gorišče parabole“</li><li>„vodnica“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za parabolo \(x^2 = 4y\) določite gorišče in vodnico.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Primerjaj z \(x^2 = 2py\) in izračunaj \(p\).</p><div class="na-nalogi"><p>\(2p = 4 \Rightarrow p = 2\)</p></div></li>
+              <li><p class="korak">Gorišče leži na osi \(y\): \(G\left(0, \frac{p}{2}\right)\).</p><div class="na-nalogi"><p>\(G(0, 1)\)</p></div></li>
+              <li><p class="korak">Vodnica je vodoravna: \(y = -\frac{p}{2}\).</p><div class="na-nalogi"><p>\(y = -1\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za parabolo \(x^2 = -12y\) določite gorišče in vodnico.</p><div class="na-nalogi"><p>\(2p = -12 \Rightarrow p = -6\)</p><p>\(G(0, -3)\)</p><p>vodnica \(y = 3\)</p><p>odprta navzdol</p></div></li>
+              <li><p class="korak">Za parabolo \(y = \frac{1}{8}x^2\) določite gorišče in vodnico.</p><div class="na-nalogi"><p>\(y = \frac{1}{8}x^2\) <span class="nn-op">/ \(\cdot 8\)</span></p><p>\(x^2 = 8y\)</p><p>\(2p = 8 \Rightarrow p = 4\)</p><p>\(G(0, 2)\)</p><p>vodnica \(y = -2\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-24">
+              <h4>Naloga 24: Enačba parabole iz podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano je gorišče, vodnica ali točka parabole s temenom v izhodišču.</p><ul class="kljucne"><li>„zapišite enačbo parabole“</li><li>„gorišče je v“</li><li>„vodnica je“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Parabola v temenski legi ima za os simetrije os \(x\) in gre skozi točko \(T(2, -4)\). Zapišite njeno enačbo, gorišče in vodnico.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izberi obliko po osi simetrije.</p><div class="na-nalogi"><p>Os \(x\): \(y^2 = 2px\).</p></div></li>
               <li><p class="korak">Iz podatka izračunaj \(p\).</p><div class="na-nalogi"><p>\((-4)^2 = 2p \cdot 2\), \(p = 4\).</p></div></li>
               <li><p class="korak">Zapiši enačbo.</p><div class="na-nalogi"><p>\(y^2 = 8x\).</p></div></li>
               <li><p class="korak">Zapiši gorišče in vodnico.</p><div class="na-nalogi"><p>\(G(2, 0)\), vodnica \(x = -2\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Gorišče \(G(-3, 0)\).</p><p>\(\frac{p}{2} = -3\), \(p = -6\): \(y^2 = -12x\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Vodnica \(y = 5\).</p><p>\(x^2 = 2py\), \(-\frac{p}{2} = 5\), \(p = -10\): \(x^2 = -20y\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Os \(x\), skozi \((3, 3)\).</p><p>\(9 = 6p\), \(p = \frac{3}{2}\): \(y^2 = 3x\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Parabola v temenski legi ima za os simetrije os \(x\) in gre skozi točko \(T(3, 3)\). Zapišite njeno enačbo, gorišče in vodnico.</p><div class="na-nalogi"><p>\(y^2 = 2px\)</p><p>\(T(3, 3)\): \(9 = 2p \cdot 3\)</p><p>\(9 = 6p \Rightarrow p = \frac{3}{2}\)</p><p>\(y^2 = 3x\)</p><p>gorišče \(G\left(\frac{3}{4}, 0\right)\)</p><p>vodnica \(x = -\frac{3}{4}\)</p></div></li>
+              <li><p class="korak">Parabola v temenski legi ima za os simetrije os \(x\) in gre skozi točko \(T(-2, 4)\). Zapišite njeno enačbo, gorišče in vodnico.</p><div class="na-nalogi"><p>\(y^2 = 2px\)</p><p>\(T(-2, 4)\): \(16 = 2p \cdot (-2)\)</p><p>\(16 = -4p \Rightarrow p = -4\)</p><p>\(y^2 = -8x\)</p><p>gorišče \(G(-2, 0)\)</p><p>vodnica \(x = 2\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-14">
-              <h4>Tip 14: Problemska naloga s stožnico <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-25">
+              <h4>Naloga 25: Parabola iz gorišča</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dano je gorišče parabole v temenski legi.</p><ul class="kljucne"><li>„gorišče parabole je“</li><li>„teme v izhodišču“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Parabola s temenom v izhodišču ima gorišče \(G(-3, 0)\). Zapišite njeno enačbo in vodnico.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Gorišče je na osi \(x\), zato \(y^2 = 2px\) z \(G\left(\frac{p}{2}, 0\right)\).</p><div class="na-nalogi"><p>\(\frac{p}{2} = -3\)</p><p>\(p = -6\)</p></div></li>
+              <li><p class="korak">Zapiši enačbo in vodnico.</p><div class="na-nalogi"><p>\(y^2 = 2 \cdot (-6)x = -12x\)</p><p>vodnica \(x = 3\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Parabola s temenom v izhodišču ima gorišče \(G(5, 0)\). Zapišite njeno enačbo in vodnico.</p><div class="na-nalogi"><p>\(\frac{p}{2} = 5\)</p><p>\(p = 10\)</p><p>\(y^2 = 20x\)</p><p>vodnica \(x = -5\)</p></div></li>
+              <li><p class="korak">Parabola s temenom v izhodišču ima gorišče \(G(\frac{1}{2}, 0)\). Zapišite njeno enačbo in vodnico.</p><div class="na-nalogi"><p>\(\frac{p}{2} = \frac{1}{2}\)</p><p>\(p = 1\)</p><p>\(y^2 = 2x\)</p><p>vodnica \(x = -\frac{1}{2}\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-26">
+              <h4>Naloga 26: Parabola kot množica točk (iz definicije)</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisane so točke, enako oddaljene od dane točke in dane premice; iščemo enačbo.</p><ul class="kljucne"><li>„množica točk“</li><li>„enako oddaljene od“</li><li>„oddaljene za“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(0, 2)\) in od premice \(y = -2\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Vzemi poljubno točko \(T(x, y)\) in pogoj zapiši z razdaljami.</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{x^2 + (y - 2)^2}\)</p><p>razdalja do premice \(y = -2\): \(|y + 2|\)</p><p>\(\sqrt{x^2 + (y - 2)^2} = |y + 2|\)</p></div></li>
+              <li><p class="korak">Kvadriraj, da se znebiš korena in absolutne vrednosti.</p><div class="na-nalogi"><p>\(\sqrt{x^2 + (y - 2)^2} = |y + 2|\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + y^2 - 4y + 4 = y^2 + 4y + 4\)</p></div></li>
+              <li><p class="korak">Poenostavi.</p><div class="na-nalogi"><p>\(x^2 + y^2 - 4y + 4 = y^2 + 4y + 4\) <span class="nn-op">/ \(- y^2 - 4\)</span></p><p>\(x^2 - 4y = 4y\) <span class="nn-op">/ \(+4y\)</span></p><p>\(x^2 = 8y\)</p></div></li>
+              <li><p class="korak">Prepoznaj krivuljo.</p><div class="na-nalogi"><p>na kvadrat je le \(x\) (\(C = 0\))</p><p>parabola</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(0, -1)\) in od premice \(y = 1\).</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{x^2 + (y + 1)^2}\)</p><p>razdalja do premice: \(|y - 1|\)</p><p>\(\sqrt{x^2 + (y + 1)^2} = |y - 1|\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + y^2 + 2y + 1 = y^2 - 2y + 1\) <span class="nn-op">/ \(- y^2 - 1\)</span></p><p>\(x^2 + 2y = -2y\) <span class="nn-op">/ \(-2y\)</span></p><p>\(x^2 = -4y\)</p><p>parabola</p></div></li>
+              <li><p class="korak">Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(3, 0)\) in od premice \(x = -3\).</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{(x - 3)^2 + y^2}\)</p><p>razdalja do premice: \(|x + 3|\)</p><p>\(\sqrt{(x - 3)^2 + y^2} = |x + 3|\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 - 6x + 9 + y^2 = x^2 + 6x + 9\) <span class="nn-op">/ \(- x^2 - 9\)</span></p><p>\(-6x + y^2 = 6x\) <span class="nn-op">/ \(+6x\)</span></p><p>\(y^2 = 12x\)</p><p>parabola</p></div></li>
+              <li><p class="korak">Zapišite enačbo množice vseh točk, ki so enako oddaljene od točke \(G(-2, 0)\) in od premice \(x = 2\).</p><div class="na-nalogi"><p>\(d(T, G) = \sqrt{(x + 2)^2 + y^2}\)</p><p>razdalja do premice: \(|x - 2|\)</p><p>\(\sqrt{(x + 2)^2 + y^2} = |x - 2|\) <span class="nn-op">/ \(^2\)</span></p><p>\(x^2 + 4x + 4 + y^2 = x^2 - 4x + 4\) <span class="nn-op">/ \(- x^2 - 4\)</span></p><p>\(4x + y^2 = -4x\) <span class="nn-op">/ \(-4x\)</span></p><p>\(y^2 = -8x\)</p><p>parabola</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-27">
+              <h4>Naloga 27: Problemska naloga s parabolo (antena) <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je predmet v obliki paraboloida, iščemo lego gorišča.</p><ul class="kljucne"><li>„satelitska antena“, „žaromet“</li><li>„sprejemnik v gorišču“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Satelitska antena ima obliko paraboloida s premerom 80 cm in globino 10 cm. Kako daleč od temena mora biti sprejemnik, da bo v gorišču?</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je predmet iz vsakdanjega življenja v obliki stožnice.</p><ul class="kljucne"><li>„antena“, „žaromet“, „lok mostu“</li><li>„obok“, „tir planeta“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Postavi koordinatni sistem tako, da je stožnica v temenski ali središčni legi.</p><div class="na-nalogi"><p>Teme v izhodišču, os antene je os \(x\): \(y^2 = 2px\).</p></div></li>
               <li><p class="korak">Podatke iz besedila zapiši kot točke na krivulji.</p><div class="na-nalogi"><p>Rob antene: \(x = 10\), \(y = 40\), točka \((10, 40)\).</p></div></li>
               <li><p class="korak">Vstavi in izračunaj neznani parameter.</p><div class="na-nalogi"><p>\(1600 = 20p\), \(p = 80\).</p></div></li>
               <li><p class="korak">Odgovori na vprašanje z enotami.</p><div class="na-nalogi"><p>Gorišče \(\frac{p}{2} = 40\), sprejemnik je 40 cm od temena.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Lok mostu je parabola, širok 40 m in visok 10 m. Kako visok je 10 m od sredine?</p><p>Teme v izhodišču: \(x^2 = 2py\), točka \((20, -10)\): \(p = -20\), \(x^2 = -40y\). Pri \(x = 10\) je \(y = -2{,}5\), višina \(10 - 2{,}5 = 7{,}5\) m.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Obok je polovica elipse, širok 10 m in visok 3 m. Kako visok je 4 m od sredine?</p><p>\(\frac{x^2}{25} + \frac{y^2}{9} = 1\), pri \(x = 4\): \(y = 3 \cdot \frac{3}{5} = 1{,}8\) m.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Satelitska antena ima obliko paraboloida s premerom 60 cm in globino 9 cm. Kako daleč od temena mora biti sprejemnik?</p><div class="na-nalogi"><p>teme v izhodišču: \(y^2 = 2px\)</p><p>rob antene: \(T(9, 30)\)</p><p>\(900 = 2p \cdot 9\)</p><p>\(p = 50\)</p><p>gorišče \(\frac{p}{2} = 25\)</p><p>sprejemnik je 25 cm od temena</p></div></li>
+              <li><p class="korak">Satelitska antena ima obliko paraboloida s premerom 120 cm in globino 15 cm. Kako daleč od temena mora biti sprejemnik?</p><div class="na-nalogi"><p>\(y^2 = 2px\)</p><p>rob antene: \(T(15, 60)\)</p><p>\(3600 = 2p \cdot 15\)</p><p>\(p = 120\)</p><p>gorišče \(\frac{p}{2} = 60\)</p><p>sprejemnik je 60 cm od temena</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-28">
+              <h4>Naloga 28: Problemska naloga z elipso <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> oblika je polovica elipse (obok, predor), iščemo višino.</p><ul class="kljucne"><li>„obok“</li><li>„polovica elipse“</li><li>„predor“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Obok je polovica elipse, širok 10 m in visok 3 m. Kako visok je 4 m od sredine?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Postavi koordinatni sistem: središče elipse na sredini tal.</p><div class="na-nalogi"><p>\(a = \frac{10}{2} = 5\), \(b = 3\)</p><p>\(\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1\)</p></div></li>
+              <li><p class="korak">Vstavi \(x\) in izračunaj \(y\).</p><div class="na-nalogi"><p>\(\dfrac{16}{25} + \dfrac{y^2}{9} = 1\)</p><p>\(\dfrac{y^2}{9} = \dfrac{9}{25}\) <span class="nn-op">/ \(\cdot 9\)</span></p><p>\(y^2 = \dfrac{81}{25}\)</p><p>\(y = \dfrac{9}{5} = 1{,}8\)</p></div></li>
+              <li><p class="korak">Odgovori.</p><div class="na-nalogi"><p>obok je 4 m od sredine visok 1,8 m</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Predor ima obliko polovice elipse, širok je 12 m in visok 4 m. Kako visok je 3 m od sredine?</p><div class="na-nalogi"><p>\(a = 6\), \(b = 4\)</p><p>\(\dfrac{x^2}{36} + \dfrac{y^2}{16} = 1\)</p><p>\(\dfrac{9}{36} + \dfrac{y^2}{16} = 1\)</p><p>\(\dfrac{y^2}{16} = \dfrac{3}{4}\) <span class="nn-op">/ \(\cdot 16\)</span></p><p>\(y^2 = 12\)</p><p>\(y = 2\sqrt{3} \approx 3{,}46\) m</p></div></li>
+              <li><p class="korak">Obok je polovica elipse, širok 20 m in visok 6 m. Kako visok je 8 m od sredine?</p><div class="na-nalogi"><p>\(a = 10\), \(b = 6\)</p><p>\(\dfrac{x^2}{100} + \dfrac{y^2}{36} = 1\)</p><p>\(\dfrac{64}{100} + \dfrac{y^2}{36} = 1\)</p><p>\(\dfrac{y^2}{36} = \dfrac{36}{100}\) <span class="nn-op">/ \(\cdot 36\)</span></p><p>\(y^2 = 12{,}96\)</p><p>\(y = 3{,}6\) m</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -688,35 +1033,40 @@
 </figure></div>
             <p>Iz razvite enačbe pridemo do teh oblik z dopolnjevanjem do popolnega kvadrata, enako kot pri krožnici in elipsi.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-15">
-              <h4>Tip 15: Premaknjena hiperbola <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče, temeni, gorišči in asimptoti hiperbole \(9x^2 - 4y^2 - 18x - 16y - 43 = 0\).</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-29">
+              <h4>Naloga 29: Premaknjena hiperbola <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> koeficienta pri \(x^2\) in \(y^2\) imata nasprotna predznaka, v enačbi so tudi linearni členi.</p><ul class="kljucne"><li>„središče hiperbole“</li><li>„asimptoti“ pri razviti enačbi</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite središče, temeni, gorišči in asimptoti hiperbole \(9x^2 - 4y^2 - 18x - 16y - 43 = 0\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Združi člene in izpostavi koeficienta pri kvadratih.</p><div class="na-nalogi"><p>\(9(x^2 - 2x) - 4(y^2 + 4y) = 43\).</p></div></li>
               <li><p class="korak">Dopolni do popolnih kvadratov.</p><div class="na-nalogi"><p>\(9(x - 1)^2 - 9 - 4(y + 2)^2 + 16 = 43\), torej \(9(x - 1)^2 - 4(y + 2)^2 = 36\).</p></div></li>
               <li><p class="korak">Deli z desno stranjo in preberi \(S\), \(a\), \(b\).</p><div class="na-nalogi"><p>\(\dfrac{(x - 1)^2}{4} - \dfrac{(y + 2)^2}{9} = 1\): \(S(1, -2)\), \(a = 2\), \(b = 3\), \(e = \sqrt{13}\).</p></div></li>
               <li><p class="korak">Podatke iz središčne lege premakni za \((1, -2)\).</p><div class="na-nalogi"><p>Temeni \((-1, -2)\), \((3, -2)\); gorišči \((1 \pm \sqrt{13}, -2)\); asimptoti \(y + 2 = \pm\frac{3}{2}(x - 1)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(\frac{(x + 2)^2}{9} - \frac{(y - 1)^2}{16} = 1\)</p><p>\(S(-2, 1)\), \(e = 5\), gorišči \((-7, 1)\), \((3, 1)\), asimptoti \(y - 1 = \pm\frac{4}{3}(x + 2)\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(x^2 - 4x - y^2 = 0\)</p><p>\((x - 2)^2 - y^2 = 4\): \(S(2, 0)\), \(a = b = 2\), asimptoti \(y = \pm(x - 2)\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> \(-\frac{(x - 1)^2}{9} + \frac{(y - 2)^2}{16} = 1\)</p><p>Realna os navpična: temeni \((1, 6)\), \((1, -2)\), \(e = 5\), gorišči \((1, 7)\), \((1, -3)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite središče, temeni, gorišči in asimptoti hiperbole \(x^2 - 4y^2 - 2x - 3 = 0\).</p><div class="na-nalogi"><p>\((x - 1)^2 - 1 - 4y^2 - 3 = 0\) <span class="nn-op">/ \(+4\)</span></p><p>\((x - 1)^2 - 4y^2 = 4\)</p><p>\((x - 1)^2 - 4y^2 = 4\) <span class="nn-op">/ \(: 4\)</span></p><p>\(\dfrac{(x - 1)^2}{4} - y^2 = 1\)</p><p>središče \(S(1, 0)\)</p><p>\(a = 2\), \(b = 1\)</p><p>temeni \((-1, 0)\), \((3, 0)\)</p><p>\(e = \sqrt{4 + 1} = \sqrt{5}\)</p><p>gorišči \((1 \pm \sqrt{5}, 0)\)</p><p>asimptoti \(y = \pm\frac{1}{2}(x - 1)\)</p></div></li>
+              <li><p class="korak">Določite središče, temeni, gorišči in asimptoti hiperbole \(x^2 - 4x - y^2 = 0\).</p><div class="na-nalogi"><p>\((x - 2)^2 - 4 - y^2 = 0\) <span class="nn-op">/ \(+4\)</span></p><p>\((x - 2)^2 - y^2 = 4\)</p><p>\((x - 2)^2 - y^2 = 4\) <span class="nn-op">/ \(: 4\)</span></p><p>\(\dfrac{(x - 2)^2}{4} - \dfrac{y^2}{4} = 1\)</p><p>središče \(S(2, 0)\)</p><p>\(a = b = 2\)</p><p>temeni \((0, 0)\), \((4, 0)\)</p><p>\(e = \sqrt{4 + 4} = 2\sqrt{2}\)</p><p>gorišči \((2 \pm 2\sqrt{2}, 0)\)</p><p>asimptoti \(y = \pm(x - 2)\)</p></div></li>
+              <li><p class="korak">Določite središče, temeni, gorišči in asimptoti hiperbole \(4x^2 - y^2 + 8x + 4y - 4 = 0\).</p><div class="na-nalogi"><p>\(4(x^2 + 2x) - (y^2 - 4y) - 4 = 0\)</p><p>\(4(x + 1)^2 - 4 - (y - 2)^2 + 4 - 4 = 0\) <span class="nn-op">/ \(+4\)</span></p><p>\(4(x + 1)^2 - (y - 2)^2 = 4\)</p><p>\(4(x + 1)^2 - (y - 2)^2 = 4\) <span class="nn-op">/ \(: 4\)</span></p><p>\((x + 1)^2 - \dfrac{(y - 2)^2}{4} = 1\)</p><p>središče \(S(-1, 2)\)</p><p>\(a = 1\), \(b = 2\)</p><p>temeni \((-2, 2)\), \((0, 2)\)</p><p>\(e = \sqrt{1 + 4} = \sqrt{5}\)</p><p>gorišči \((-1 \pm \sqrt{5}, 2)\)</p><p>asimptoti \(y - 2 = \pm 2(x + 1)\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-16">
-              <h4>Tip 16: Premaknjena parabola <span class="badge-vr">VR</span></h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite teme, gorišče in vodnico parabole \(y^2 - 2y - 4x - 7 = 0\).</p></div>
+            <div class="tip-naloge" id="tip-30">
+              <h4>Naloga 30: Premaknjena parabola <span class="badge-vr">VR</span></h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> le ena spremenljivka je na kvadrat, v enačbi so tudi linearni členi.</p><ul class="kljucne"><li>„teme parabole“</li><li>„gorišče in vodnica“ pri razviti enačbi</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite teme, gorišče in vodnico parabole \(y^2 - 2y - 4x - 7 = 0\).</p></div>
+              <ol class="postopek">
               <li><p class="korak">Člene s kvadrirano spremenljivko pusti na levi, ostalo prenesi na desno.</p><div class="na-nalogi"><p>\(y^2 - 2y = 4x + 7\).</p></div></li>
               <li><p class="korak">Dopolni do popolnega kvadrata in desno stran izpostavi.</p><div class="na-nalogi"><p>\((y - 1)^2 - 1 = 4x + 7\), \((y - 1)^2 = 4(x + 2)\).</p></div></li>
               <li><p class="korak">Preberi teme in \(p\).</p><div class="na-nalogi"><p>Teme \(T(-2, 1)\), \(2p = 4\), \(p = 2\).</p></div></li>
               <li><p class="korak">Gorišče in vodnica: premakni podatke iz temenske lege.</p><div class="na-nalogi"><p>\(G(-2 + 1, 1) = G(-1, 1)\), vodnica \(x = -3\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> \(x^2 + 4x - 8y + 12 = 0\)</p><p>\((x + 2)^2 = 8(y - 1)\): teme \((-2, 1)\), \(p = 4\), \(G(-2, 3)\), vodnica \(y = -1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> \(y = x^2 - 4x + 3\)</p><p>\((x - 2)^2 = y + 1\): teme \((2, -1)\), \(p = \frac{1}{2}\), \(G\left(2, -\frac{3}{4}\right)\), vodnica \(y = -\frac{5}{4}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Teme \((1, 2)\), gorišče \((4, 2)\).</p><p>\(\frac{p}{2} = 3\), \(p = 6\): \((y - 2)^2 = 12(x - 1)\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite teme, gorišče in vodnico parabole \(y^2 + 4y - 8x + 12 = 0\).</p><div class="na-nalogi"><p>\(y^2 + 4y = 8x - 12\)</p><p>\((y + 2)^2 - 4 = 8x - 12\) <span class="nn-op">/ \(+4\)</span></p><p>\((y + 2)^2 = 8x - 8\)</p><p>\((y + 2)^2 = 8(x - 1)\)</p><p>teme \((1, -2)\)</p><p>\(2p = 8 \Rightarrow p = 4\)</p><p>gorišče \((1 + 2, -2) = (3, -2)\)</p><p>vodnica \(x = 1 - 2 = -1\)</p></div></li>
+              <li><p class="korak">Določite teme, gorišče in vodnico parabole \(y^2 - 6y - 2x + 7 = 0\).</p><div class="na-nalogi"><p>\(y^2 - 6y = 2x - 7\)</p><p>\((y - 3)^2 - 9 = 2x - 7\) <span class="nn-op">/ \(+9\)</span></p><p>\((y - 3)^2 = 2x + 2\)</p><p>\((y - 3)^2 = 2(x + 1)\)</p><p>teme \((-1, 3)\)</p><p>\(2p = 2 \Rightarrow p = 1\)</p><p>gorišče \(\left(-1 + \frac{1}{2}, 3\right) = \left(-\frac{1}{2}, 3\right)\)</p><p>vodnica \(x = -1 - \frac{1}{2} = -\frac{3}{2}\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -776,72 +1126,43 @@
               <li>parabola \(y^2 = 2px\): \(p = 2kn\).</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-17">
-              <h4>Tip 17: Tangenta v dani točki stožnice <span class="badge-vr">VR</span></h4>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-31">
+              <h4>Naloga 31: Tangenta na elipso v dani točki <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je točka, ki leži na elipsi.</p><ul class="kljucne"><li>„tangenta v točki“</li><li>„dotikališče je“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapišite enačbo tangente na elipso \(x^2 + 4y^2 = 8\) v točki \(T(2, y_0)\), \(y_0 &gt; 0\).</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je točka, ki leži na stožnici.</p><ul class="kljucne"><li>„tangenta v točki“</li><li>„dotikališče je“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Izračunaj manjkajočo koordinato točke (in preveri, da leži na stožnici).</p><div class="na-nalogi"><p>\(4 + 4y_0^2 = 8\), \(y_0 = 1\): \(T(2, 1)\).</p></div></li>
               <li><p class="korak">Stožnico zapiši v osnovni obliki in preberi parametre.</p><div class="na-nalogi"><p>\(\frac{x^2}{8} + \frac{y^2}{2} = 1\): \(a^2 = 8\), \(b^2 = 2\).</p></div></li>
               <li><p class="korak">Vstavi v formulo za tangento.</p><div class="na-nalogi"><p>\(\frac{2x}{8} + \frac{1 \cdot y}{2} = 1\).</p></div></li>
               <li><p class="korak">Poenostavi in preveri, da gre skozi \(T\).</p><div class="na-nalogi"><p>\(x + 2y = 4\); \(2 + 2 = 4\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Krožnica \(x^2 + y^2 = 25\), \(T(3, 4)\)</p><p>\(3x + 4y = 25\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Parabola \(y^2 = 8x\), \(T(2, 4)\)</p><p>\(p = 4\): \(4y = 4(x + 2)\), \(y = x + 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Hiperbola \(\frac{x^2}{4} - \frac{y^2}{3} = 1\), \(T(4, 3)\)</p><p>\(\frac{4x}{4} - \frac{3y}{3} = 1\): \(x - y = 1\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapišite enačbo tangente na elipso \(x^2 + 2y^2 = 6\) v točki \(T(2, y_0)\), \(y_0 &gt; 0\).</p><div class="na-nalogi"><p>\(4 + 2y_0^2 = 6\)</p><p>\(y_0^2 = 1\), \(y_0 = 1\): \(T(2, 1)\)</p><p>\(x^2 + 2y^2 = 6\) <span class="nn-op">/ \(: 6\)</span></p><p>\(\dfrac{x^2}{6} + \dfrac{y^2}{3} = 1\): \(a^2 = 6\), \(b^2 = 3\)</p><p>\(\dfrac{2x}{6} + \dfrac{1 \cdot y}{3} = 1\)</p><p>\(\dfrac{x}{3} + \dfrac{y}{3} = 1\) <span class="nn-op">/ \(\cdot 3\)</span></p><p>\(x + y = 3\)</p><p>preizkus: \(2 + 1 = 3\)</p></div></li>
+              <li><p class="korak">Zapišite enačbo tangente na elipso \(4x^2 + y^2 = 8\) v točki \(T(1, y_0)\), \(y_0 &gt; 0\).</p><div class="na-nalogi"><p>\(4 + y_0^2 = 8\)</p><p>\(y_0^2 = 4\), \(y_0 = 2\): \(T(1, 2)\)</p><p>\(4x^2 + y^2 = 8\) <span class="nn-op">/ \(: 8\)</span></p><p>\(\dfrac{x^2}{2} + \dfrac{y^2}{8} = 1\): \(a^2 = 2\), \(b^2 = 8\)</p><p>\(\dfrac{1 \cdot x}{2} + \dfrac{2y}{8} = 1\)</p><p>\(\dfrac{x}{2} + \dfrac{y}{4} = 1\) <span class="nn-op">/ \(\cdot 4\)</span></p><p>\(2x + y = 4\)</p><p>preizkus: \(2 + 2 = 4\)</p></div></li>
+              </ol>
             </div>
-            <div class="tip-naloge" id="tip-18">
-              <h4>Tip 18: Tangenta z dano smerjo ali iz dane točke <span class="badge-vr">VR</span></h4>
+            <div class="tip-naloge" id="tip-32">
+              <h4>Naloga 32: Tangenta na krožnico z dano smerjo <span class="badge-vr">VR</span></h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> poznamo smer tangente (vzporedna dani premici), iščemo enačbi tangent.</p><ul class="kljucne"><li>„tangenti, vzporedni premici“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Določite tangenti na krožnico \(x^2 + y^2 = 20\), ki sta vzporedni premici \(y = 2x\).</p></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> poznamo smerni koeficient tangente ali točko zunaj stožnice.</p><ul class="kljucne"><li>„tangenta, vzporedna premici“</li><li>„tangenti iz točke“</li><li>„pravokotna na premico“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Zapiši tangento z neznanim parametrom.</p><div class="na-nalogi"><p>Vzporedna z \(y = 2x\): \(y = 2x + n\).</p></div></li>
               <li><p class="korak">Vstavi v enačbo stožnice.</p><div class="na-nalogi"><p>\(x^2 + (2x + n)^2 = 20\), \(5x^2 + 4nx + n^2 - 20 = 0\).</p></div></li>
               <li><p class="korak">Postavi \(D = 0\) (ali uporabi pogoj dotikališča) in reši.</p><div class="na-nalogi"><p>\(16n^2 - 20(n^2 - 20) = 0\), \(n^2 = 100\), \(n = \pm 10\).</p></div></li>
               <li><p class="korak">Zapiši tangenti (po želji še dotikališči).</p><div class="na-nalogi"><p>\(y = 2x + 10\) z dotikališčem \((-4, 2)\) in \(y = 2x - 10\) z dotikališčem \((4, -2)\).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Tangenta na \(y^2 = 4x\) s smernim koeficientom 1.</p><p>\(p = 2 = 2 \cdot 1 \cdot n\), \(n = 1\): \(y = x + 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Tangenti na \(\frac{x^2}{9} + \frac{y^2}{4} = 1\) skozi \(T(0, 3)\).</p><p>\(y = kx + 3\): \(9 = 9k^2 + 4\), \(k = \pm\frac{\sqrt{5}}{3}\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Tangenti na \(x^2 - y^2 = 3\) s \(k = 2\).</p><p>\(n^2 = 3 \cdot 4 - 3 = 9\): \(y = 2x \pm 3\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Določite tangenti na krožnico \(x^2 + y^2 = 5\), ki sta vzporedni premici \(y = 2x\).</p><div class="na-nalogi"><p>\(y = 2x + n\)</p><p>\(x^2 + (2x + n)^2 = 5\)</p><p>\(5x^2 + 4nx + n^2 - 5 = 0\)</p><p>\(D = 16n^2 - 20(n^2 - 5) = 0\)</p><p>\(-4n^2 + 100 = 0\)</p><p>\(n^2 = 25\), \(n = \pm 5\)</p><p>\(y = 2x + 5\) in \(y = 2x - 5\)</p></div></li>
+              <li><p class="korak">Določite tangenti na krožnico \(x^2 + y^2 = 10\), ki sta vzporedni premici \(y = 3x\).</p><div class="na-nalogi"><p>\(y = 3x + n\)</p><p>\(x^2 + (3x + n)^2 = 10\)</p><p>\(10x^2 + 6nx + n^2 - 10 = 0\)</p><p>\(D = 36n^2 - 40(n^2 - 10) = 0\)</p><p>\(-4n^2 + 400 = 0\)</p><p>\(n^2 = 100\), \(n = \pm 10\)</p><p>\(y = 3x + 10\) in \(y = 3x - 10\)</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„katero krivuljo predstavlja enačba“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„množica točk“, „enako oddaljene od“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„zapišite enačbo krožnice“, „premer AB“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„središče in polmer“ pri razviti enačbi</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>krožnica in premica: „presečišča“, „lega“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„narišite množico točk“ z neenačbo, polkrožnica, tetiva</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„polosi“, „gorišči elipse“, „ekscentričnost“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>„zapišite enačbo elipse“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„asimptoti“, „gorišči hiperbole“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„zapišite enačbo hiperbole“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„presečišča stožnic“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>„gorišče in vodnica parabole“</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                  <tr><td>„zapišite enačbo parabole“</td><td><a href="#tip-13">Tip 13</a></td></tr>
-                  <tr><td>antena, lok mostu, obok</td><td><a href="#tip-14">Tip 14</a></td></tr>
-                  <tr><td>hiperbola z linearnimi členi, „središče hiperbole“</td><td><a href="#tip-15">Tip 15</a></td></tr>
-                  <tr><td>parabola z linearnimi členi, „teme parabole“</td><td><a href="#tip-16">Tip 16</a></td></tr>
-                  <tr><td>„tangenta v točki“</td><td><a href="#tip-17">Tip 17</a></td></tr>
-                  <tr><td>„tangenta, vzporedna premici“, „tangenti iz točke“</td><td><a href="#tip-18">Tip 18</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -874,6 +1195,19 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/matematika/snov/funkcije/kotne_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Kotne funkcije</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/matematika/snov/zaporedja_vrste/zaporedja_vrste_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Zaporedja in vrste</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

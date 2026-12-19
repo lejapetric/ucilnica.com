@@ -24,11 +24,11 @@
 <header class="page-header">
           <span class="page-eyebrow">Informatika · Snov · 4.4</span>
           <h1>Delo s podatki</h1>
-          <p>Podatke obdelujemo s programi, ki jih zapišemo kot algoritme, hranimo jih v podatkovnih bazah, računamo z njimi v preglednicah in na njihovi podlagi odločamo. To poglavje prinese največ nalog s postopki: sledenje algoritmom, pisanje programov, načrtovanje tabel, formule in odločitvene modele. Pod razlago so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Podatke obdelujemo s programi, ki jih zapišemo kot algoritme, hranimo jih v podatkovnih bazah, računamo z njimi v preglednicah in na njihovi podlagi odločamo. To poglavje prinese največ nalog s postopki: sledenje algoritmom, pisanje programov, načrtovanje tabel, formule in odločitvene modele. Pod razlago so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>11</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>22</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~70 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>70 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -60,7 +60,6 @@
             <li><a href="#sklop-9"><span class="kazalo-st">9</span> Diagram E-R iz opisa</a></li>
             <li><a href="#sklop-10"><span class="kazalo-st">10</span> Funkcije v preglednicah</a></li>
             <li><a href="#sklop-11"><span class="kazalo-st">11</span> Odločitveno drevo in pravila</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -81,22 +80,24 @@
             <p><strong>Namen</strong> obdelave je pridobiti informacije za delo in odločanje hitreje, natančneje in ceneje kot ročno. <strong>Kakovostna obdelava</strong> je točna (pravilni vhodni podatki in postopek; „smeti noter, smeti ven“), pravočasna, zanesljiva, varna (zaščita podatkov), ekonomična (stroški manjši od koristi) in prijazna uporabniku (razumljiv izhod).</p>
             <p><strong>Program</strong> je zaporedje ukazov, ki računalniku natančno pove, kako naj podatke obdela. Računalnik brez programa ne zna ničesar. <strong>Programiranje</strong> je izdelava programov: od razumevanja problema prek algoritma do kode, preizkušanja in dokumentiranja.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Vhod, obdelava in izhod</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trgovina želi na koncu dneva izvedeti, koliko je zaslužila in katerega izdelka mora naročiti. Določi vhodne podatke, obdelavo in izhodne podatke. Kaj se zgodi, če blagajničarka napačno vnese ceno?</p></div>
+              <h4>Naloga 1: Vhod, obdelava in izhod</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je postopek, ki ga je treba razčleniti na vhod, obdelavo in izhod, ali presoditi kakovost obdelave.</p><ul class="kljucne"><li>„vhodni podatki“</li><li>„izhodni podatki“</li><li>„obdelava“</li><li>„kakovostna obdelava“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trgovina želi na koncu dneva izvedeti, koliko je zaslužila in katerega izdelka mora naročiti. Določi vhodne podatke, obdelavo in izhodne podatke. Kaj se zgodi, če blagajničarka napačno vnese ceno?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi, kaj želimo izvedeti (izhod).</p><div class="na-nalogi"><p>Dnevni zaslužek in seznam izdelkov z nizko zalogo.</p></div></li>
               <li><p class="korak">Določi, kateri podatki so za to potrebni (vhod).</p><div class="na-nalogi"><p>Prodani izdelki s količinami in cenami, nabavne cene, začetne zaloge, najmanjša dovoljena zaloga.</p></div></li>
               <li><p class="korak">Opiši obdelavo, ki vhod pretvori v izhod.</p><div class="na-nalogi"><p>Seštej prihodke, odštej nabavno vrednost; od zaloge odštej prodano in izberi izdelke pod mejo.</p></div></li>
               <li><p class="korak">Presodi kakovost: napaka na vhodu da napačen izhod.</p><div class="na-nalogi"><p>Napačna cena pokvari zaslužek; pomaga branje črtne kode namesto ročnega vnosa.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj je vhod in kaj izhod pri navigaciji v avtu?</p><p>Vhod: cilj, položaj GPS, zemljevid, promet. Izhod: pot in navodila.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kdaj obdelava ni ekonomična?</p><p>Ko stane več, kot prinese (na primer drag sistem za nekaj podatkov letno).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Šola želi ob koncu leta izpisati spričevala. Določi vhod, obdelavo in izhod.</p><div class="na-nalogi"><p>spričevala z ocenami in uspehom <span class="nn-op">/ izhod</span></p><p>ocene pri predmetih, podatki o dijakih <span class="nn-op">/ vhod</span></p><p>za vsakega dijaka zaokroži zaključne ocene, izračunaj uspeh <span class="nn-op">/ obdelava</span></p><p>napačna ocena pomeni napačno spričevalo <span class="nn-op">/ kakovost</span></p></div></li>
+              <li><p class="korak">Knjižnica želi poslati opomine za zamujene knjige. Določi vhod, obdelavo in izhod.</p><div class="na-nalogi"><p>seznam članov z zamudami in zneski <span class="nn-op">/ izhod</span></p><p>izposoje z datumi, današnji datum, cenik <span class="nn-op">/ vhod</span></p><p>izberi izposoje z rokom pred danes, izračunaj zamudnino <span class="nn-op">/ obdelava</span></p><p>napačen datum vrnitve pomeni napačen opomin <span class="nn-op">/ kakovost</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -132,30 +133,33 @@
             <h4>Analiza in vrednotenje</h4>
             <p>Algoritem <strong>analiziramo</strong> tako, da ga izvedemo na primerih (sledenje s tabelo vrednosti spremenljivk), preverimo robne primere (prazen vhod, enaki podatki, negativna števila) in ocenimo <strong>zahtevnost</strong>: koliko korakov potrebuje v odvisnosti od količine podatkov. Linearno iskanje med \(n\) elementi potrebuje do \(n\) primerjav, dvojiško iskanje v urejenem seznamu (vedno pogledamo sredino in zavržemo polovico) pa le okoli \(\log_2 n\). Med pravilnimi algoritmi je boljši tisti, ki je hitrejši, porabi manj pomnilnika in je razumljivejši.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Sledenje algoritmu (diagram poteka)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izvedi algoritem z zgornjega diagrama poteka za \(a = 48\) in \(b = 18\). Zapiši vrednosti spremenljivk po vsakem koraku. Kaj algoritem izračuna?</p></div>
+              <h4>Naloga 2: Sledenje algoritmu (diagram poteka)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podan je diagram poteka, psevdokoda ali opis korakov in vhodni podatki; sprašujejo, kaj algoritem vrne, kolikokrat se zanka ponovi ali kaj algoritem počne.</p><ul class="kljucne"><li>„izvedi algoritem“</li><li>„kaj izpiše“</li><li>„kolikokrat se ponovi“</li><li>„tabela vrednosti“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izvedi algoritem z zgornjega diagrama poteka za \(a = 48\) in \(b = 18\). Zapiši vrednosti spremenljivk po vsakem koraku. Kaj algoritem izračuna?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Nariši tabelo s stolpcem za vsako spremenljivko in za pogoj.</p><div class="na-nalogi"><p>Stolpci: a, b, a ≠ b?, a &gt; b?</p></div></li>
               <li><p class="korak">Pojdi po diagramu korak za korakom, pri vsakem pogoju zapiši da/ne in nove vrednosti.</p><div class="na-nalogi">
             <div class="tabela-wrap"><table class="tabela"><thead><tr><th>a</th><th>b</th><th>a ≠ b?</th><th>a &gt; b?</th></tr></thead><tbody>
             <tr><td>48</td><td>18</td><td>da</td><td>da</td></tr><tr><td>30</td><td>18</td><td>da</td><td>da</td></tr><tr><td>12</td><td>18</td><td>da</td><td>ne</td></tr><tr><td>12</td><td>6</td><td>da</td><td>da</td></tr><tr><td>6</td><td>6</td><td>ne</td><td></td></tr></tbody></table></div></div></li>
               <li><p class="korak">Ko pogoj zanke ne velja več, preberi izhod in poveži rezultat s pomenom.</p><div class="na-nalogi"><p>Izpiše 6, kar je največji skupni delitelj števil 48 in 18. Zanka se je izvedla štirikrat.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj se zgodi z algoritmom, če vnesemo \(a = 5\), \(b = 0\)?</p><p>\(a\) se nikoli ne zmanjša na 0, zanka se ne konča: algoritem ni končen za ta vhod, treba je preveriti vhodne podatke.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolikokrat se izvede zanka „za i od 1 do 10 s korakom 3“?</p><p>Štirikrat (1, 4, 7, 10).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izvedi isti algoritem za \(a = 35\), \(b = 14\).</p><div class="na-nalogi"><p>35, 14: \(a \gt b\), \(a = 21\) <span class="nn-op">/ da, da</span></p><p>21, 14: \(a \gt b\), \(a = 7\) <span class="nn-op">/ da, da</span></p><p>7, 14: \(a \lt b\), \(b = 7\) <span class="nn-op">/ da, ne</span></p><p>7, 7: \(a = b\), izpiše 7 <span class="nn-op">/ ne</span></p></div></li>
+              <li><p class="korak">Izvedi isti algoritem za \(a = 12\), \(b = 20\).</p><div class="na-nalogi"><p>12, 20: \(b = 8\) <span class="nn-op">/ da, ne</span></p><p>12, 8: \(a = 4\) <span class="nn-op">/ da, da</span></p><p>4, 8: \(b = 4\) <span class="nn-op">/ da, ne</span></p><p>4, 4: izpiše 4 <span class="nn-op">/ ne</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Sestavi algoritem in diagram poteka</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Sestavi algoritem, ki prebere število \(n\) in nato \(n\) števil ter izpiše največje med njimi. Nariši diagram poteka.</p></div>
+              <h4>Naloga 3: Sestavi algoritem in diagram poteka</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je problem; zahtevajo algoritem z besedami, psevdokodo ali diagramom poteka.</p><ul class="kljucne"><li>„sestavi algoritem“</li><li>„nariši diagram poteka“</li><li>„zapiši postopek“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Sestavi algoritem, ki prebere število \(n\) in nato \(n\) števil ter izpiše največje med njimi. Nariši diagram poteka.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi vhod, izhod in spremenljivke, ki jih potrebuješ.</p><div class="na-nalogi"><p>Vhod: n in n števil. Izhod: največje. Spremenljivke: x (trenutno število), naj (največje doslej), i (števec).</p></div></li>
               <li><p class="korak">Reši problem ročno na majhnem primeru in opazuj, kaj ponavljaš.</p><div class="na-nalogi"><p>Za 4, 9, 2: kandidat 4; 9 je večje, kandidat 9; 2 ni večje. Ponavljamo: preberi, primerjaj, morda zamenjaj.</p></div></li>
               <li><p class="korak">Zapiši korake z gradniki (zaporedje, odločitev, zanka) in nastavi začetne vrednosti.</p><div class="na-nalogi"><p>Prvo število je začetni kandidat (ne 0, ker so lahko vsa števila negativna). Zanka teče, dokler ni prebranih n števil.</p></div></li>
@@ -164,23 +168,26 @@
 <figcaption>Algoritem za največje izmed n števil: prvo število je začetni kandidat, vsako naslednje primerjamo s kandidatom.</figcaption>
 </figure></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Algoritem, ki ugotovi, ali je leto prestopno.</p><p>Prestopno, če je deljivo s 400, ali pa deljivo s 4 in ne s 100.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Algoritem, ki sešteje števke števila.</p><p>Dokler je število večje od 0: vsoti prištej ostanek pri deljenju z 10, število celoštevilsko deli z 10.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Sestavi algoritem, ki prebere \(n\) števil in izpiše najmanjše.</p><div class="na-nalogi"><p>vhod n, števila; izhod najmanjše <span class="nn-op">/ vhod, izhod</span></p><p>min = prvo število, i = 1 <span class="nn-op">/ začetne vrednosti</span></p><p>dokler \(i \lt n\): vnesi x; če \(x \lt\) min, min = x; i = i + 1 <span class="nn-op">/ zanka</span></p><p>izpiši min <span class="nn-op">/ izhod</span></p></div></li>
+              <li><p class="korak">Sestavi algoritem, ki prebere \(n\) števil in izpiše, koliko je pozitivnih.</p><div class="na-nalogi"><p>vhod n, števila; izhod število pozitivnih <span class="nn-op">/ vhod, izhod</span></p><p>st = 0, i = 0 <span class="nn-op">/ začetne vrednosti</span></p><p>dokler \(i \lt n\): vnesi x; če \(x \gt 0\), st = st + 1; i = i + 1 <span class="nn-op">/ zanka</span></p><p>izpiši st <span class="nn-op">/ izhod</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Analiza in vrednotenje algoritma</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V telefonskem imeniku je 1000 urejenih imen. Koliko primerjav potrebujemo v najslabšem primeru z linearnim in koliko z dvojiškim iskanjem? Kateri algoritem je boljši in kdaj ga lahko uporabimo?</p></div>
+              <h4>Naloga 4: Analiza in vrednotenje algoritma</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> primerjata se dva algoritma, ali pa sprašujejo po številu korakov, pravilnosti ali pomanjkljivostih algoritma.</p><ul class="kljucne"><li>„koliko korakov, primerjav“</li><li>„kateri algoritem je boljši“</li><li>„analiziraj“</li><li>„ovrednoti“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V telefonskem imeniku je 1000 urejenih imen. Koliko primerjav potrebujemo v najslabšem primeru z linearnim in koliko z dvojiškim iskanjem? Kateri algoritem je boljši in kdaj ga lahko uporabimo?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Za vsak algoritem ugotovi, koliko korakov naredi v odvisnosti od \(n\) (najslabši primer).</p><div class="na-nalogi"><p>Linearno: vsako ime posebej, do 1000 primerjav. Dvojiško: vsaka primerjava prepolovi del, \(2^{10} = 1024 \ge 1000\), torej do 10 primerjav.</p></div></li>
               <li><p class="korak">Preveri pogoje za uporabo in robne primere.</p><div class="na-nalogi"><p>Dvojiško iskanje deluje le na urejenem seznamu; linearno na vsakem.</p></div></li>
               <li><p class="korak">Ovrednoti in utemelji.</p><div class="na-nalogi"><p>Za urejen imenik je dvojiško iskanje mnogo hitrejše; če podatki niso urejeni in iščemo le enkrat, je linearno preprostejše.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko primerjav potrebuje dvojiško iskanje med milijonom elementov?</p><p>Okoli 20 (\(2^{20} \approx 10^6\)).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Algoritem za povprečje deli vsoto z \(n\). Kateri robni primer manjka?</p><p>\(n = 0\) (deljenje z nič).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Seznam ima 500 urejenih elementov. Koliko primerjav v najslabšem primeru?</p><div class="na-nalogi"><p>linearno: 500 <span class="nn-op">/ vsak element</span></p><p>\(2^9 = 512 \ge 500\) <span class="nn-op">/ potenca 2</span></p><p>dvojiško: 9 <span class="nn-op">/ \(\log_2 n\)</span></p></div></li>
+              <li><p class="korak">Seznam ima 4000 urejenih elementov. Koliko primerjav v najslabšem primeru?</p><div class="na-nalogi"><p>linearno: 4000 <span class="nn-op">/ vsak element</span></p><p>\(2^{12} = 4096 \ge 4000\) <span class="nn-op">/ potenca 2</span></p><p>dvojiško: 12 <span class="nn-op">/ \(\log_2 n\)</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -228,21 +235,23 @@
 </figure>
             <p>Prevedeni program teče hitreje in ga lahko razdelimo brez izvorne kode, a ga moramo po vsaki spremembi znova prevesti, in deluje le na izbranem sistemu. Tolmačen program je prenosljiv in priročen za preizkušanje (spremembo takoj poženemo), a teče počasneje in na računalniku mora biti tolmač. C in C++ sta običajno prevajana, Python in JavaScript tolmačena; Java se prevede v vmesno kodo, ki jo izvaja navidezni stroj.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Način programiranja, prevajalnik ali tolmač</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Spletna stran ob kliku na gumb preveri izpolnjen obrazec. Kateri način programiranja je to? Podjetje želi prodajati program, ne da bi kupci videli izvorno kodo, in želi, da teče čim hitreje. Ali naj uporabi prevajalnik ali tolmač?</p></div>
+              <h4>Naloga 5: Način programiranja, prevajalnik ali tolmač</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je program ali zahteva, iščejo način programiranja, vrsto jezika ali primerjavo prevajalnika in tolmača.</p><ul class="kljucne"><li>„objektno, dogodkovno, strukturirano“</li><li>„prevajalnik, tolmač“</li><li>„strojni jezik, višji jezik“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Spletna stran ob kliku na gumb preveri izpolnjen obrazec. Kateri način programiranja je to? Podjetje želi prodajati program, ne da bi kupci videli izvorno kodo, in želi, da teče čim hitreje. Ali naj uporabi prevajalnik ali tolmač?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči ključno značilnost opisa: odziv na dogodke, objekti, pravila, funkcije, zaporedje ukazov.</p><div class="na-nalogi"><p>„Ob kliku“ je odziv na dogodek: dogodkovno programiranje (tipično skriptni jezik JavaScript).</p></div></li>
               <li><p class="korak">Za prevajalnik in tolmač primerjaj zahteve s prednostmi.</p><div class="na-nalogi"><p>Hitrost in skrita koda sta prednosti prevedenega programa.</p></div></li>
               <li><p class="korak">Odgovori in utemelji.</p><div class="na-nalogi"><p>Prevajalnik: kupci dobijo le strojno kodo, ki teče hitro.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Razred Avto ima lastnosti barva in hitrost ter metodo pospeši. Kateri način programiranja?</p><p>Objektni.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je tolmač priročen pri učenju programiranja?</p><p>Spremembo takoj poženeš in vidiš rezultat, napaka se pokaže v vrstici, kjer nastane.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Program ob vnosu pravila „če je ura po 20:00, prižgi luč“ sklepa sam. Kateri način programiranja? Prevajalnik ali tolmač za hitro preizkušanje?</p><div class="na-nalogi"><p>pravila in sklepanje <span class="nn-op">/ logično programiranje</span></p><p>hitro preizkušanje <span class="nn-op">/ tolmač</span></p><p>sprememba takoj vidna <span class="nn-op">/ utemeljitev</span></p></div></li>
+              <li><p class="korak">Program je zaporedje ukazov s funkcijami. Kateri način? Kaj izbereš za igro, ki mora teči čim hitreje?</p><div class="na-nalogi"><p>zaporedje ukazov, funkcije <span class="nn-op">/ proceduralno</span></p><p>hitrost <span class="nn-op">/ prevajalnik</span></p><p>strojna koda teče hitreje <span class="nn-op">/ utemeljitev</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -284,14 +293,15 @@ print("Nad povprečjem:", nad)</code></pre>
             </ul>
             <p>Program preizkusimo s <strong>testnimi primeri</strong>, za katere vnaprej poznamo rezultat, vključno z robnimi primeri. Rezultat ovrednotimo: ali je smiseln, ali so enote prave, ali program obravnava napačne vnose.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Napiši program</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši program, ki bere cela števila, dokler uporabnik ne vnese 0, in nato izpiše, koliko je bilo vnesenih sodih števil in kolikšna je njihova vsota.</p></div>
+              <h4>Naloga 6: Napiši program</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisano je, kaj naj program prebere in izpiše; zahtevajo kodo v poljubnem jeziku.</p><ul class="kljucne"><li>„napiši program“</li><li>„zapiši v programskem jeziku“</li><li>„napiši funkcijo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši program, ki bere cela števila, dokler uporabnik ne vnese 0, in nato izpiše, koliko je bilo vnesenih sodih števil in kolikšna je njihova vsota.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi vhod, izhod in spremenljivke z začetnimi vrednostmi.</p><div class="na-nalogi"><p>Vhod: števila do 0. Izhod: število sodih in njihova vsota. Spremenljivki <code class="k">st = 0</code>, <code class="k">vsota = 0</code>.</p></div></li>
               <li><p class="korak">Izberi vrsto zanke: <code class="k">for</code>, ko poznaš število ponovitev; <code class="k">while</code>, ko se ponavlja do pogoja.</p><div class="na-nalogi"><p>Število vnosov ni znano, zato <code class="k">while</code>, ki teče, dokler vnos ni 0.</p></div></li>
               <li><p class="korak">Zapiši telo zanke z odločitvami, nato izpis po zanki.</p><div class="na-nalogi">
@@ -306,17 +316,16 @@ while x != 0:
 print("Sodih:", st, "vsota:", vsota)</code></pre></div></li>
               <li><p class="korak">Preizkusi s primerom, ki ga izračunaš ročno.</p><div class="na-nalogi"><p>Vnos 3, 4, 10, 7, 0: sodih 2, vsota 14.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Funkcija, ki vrne, ali je leto prestopno.</p>
-<pre class="koda"><code>def prestopno(leto):
-    return leto % 400 == 0 or (leto % 4 == 0 and leto % 100 != 0)</code></pre></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Izpiši poštevanko števila 7 do 10.</p>
-<pre class="koda"><code>for i in range(1, 11):
-    print(7, "*", i, "=", 7 * i)</code></pre></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Napiši program, ki bere števila do 0 in izpiše največje.</p><div class="na-nalogi"><p><code class="k">x = int(input())</code> <span class="nn-op">/ prvi vnos</span></p><p><code class="k">naj = x</code> <span class="nn-op">/ začetni kandidat</span></p><p><code class="k">while x != 0:</code> <span class="nn-op">/ do 0</span></p><p><code class="k">&nbsp;&nbsp;if x &gt; naj: naj = x</code> <span class="nn-op">/ primerjava</span></p><p><code class="k">&nbsp;&nbsp;x = int(input())</code> <span class="nn-op">/ nov vnos</span></p><p><code class="k">print(naj)</code> <span class="nn-op">/ izpis</span></p></div></li>
+              <li><p class="korak">Napiši program, ki bere števila do 0 in izpiše povprečje.</p><div class="na-nalogi"><p><code class="k">vsota = 0; n = 0</code> <span class="nn-op">/ začetne vrednosti</span></p><p><code class="k">x = int(input())</code> <span class="nn-op">/ prvi vnos</span></p><p><code class="k">while x != 0:</code> <span class="nn-op">/ do 0</span></p><p><code class="k">&nbsp;&nbsp;vsota += x; n += 1</code> <span class="nn-op">/ seštevanje, štetje</span></p><p><code class="k">&nbsp;&nbsp;x = int(input())</code> <span class="nn-op">/ nov vnos</span></p><p><code class="k">if n &gt; 0: print(vsota / n)</code> <span class="nn-op">/ brez deljenja z 0</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Kaj izpiše program</h4>
+              <h4>Naloga 7: Kaj izpiše program</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podana je koda, sprašujejo po izpisu, vrednosti spremenljivke ali številu ponovitev.</p><ul class="kljucne"><li>„kaj izpiše“</li><li>„kolikšna je vrednost“</li><li>„kolikokrat se izvede“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kaj izpiše program?</p>
 <pre class="koda"><code>x = 1
 s = 0
@@ -324,33 +333,35 @@ while x &lt; 20:
     s = s + x
     x = x * 3
 print(x, s)</code></pre></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podana je koda, sprašujejo po izpisu, vrednosti spremenljivke ali številu ponovitev.</p><ul class="kljucne"><li>„kaj izpiše“</li><li>„kolikšna je vrednost“</li><li>„kolikokrat se izvede“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Napravi tabelo spremenljivk z začetnimi vrednostmi.</p><div class="na-nalogi"><p>\(x = 1\), \(s = 0\).</p></div></li>
               <li><p class="korak">Pred vsakim obhodom preveri pogoj zanke, nato izvedi stavke v vrstnem redu in zapiši nove vrednosti.</p><div class="na-nalogi"><p>\(1 &lt; 20\): \(s = 1\), \(x = 3\). \(3 &lt; 20\): \(s = 4\), \(x = 9\). \(9 &lt; 20\): \(s = 13\), \(x = 27\). \(27 &lt; 20\) ne velja.</p></div></li>
               <li><p class="korak">Izpiši tisto, kar zahteva <code class="k">print</code>, v pravem vrstnem redu.</p><div class="na-nalogi"><p>Izpiše <code class="k">27 13</code>.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj izpiše <code class="k">print(17 // 5, 17 % 5)</code>?</p><p><code class="k">3 2</code>.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolikokrat se izvede <code class="k">for i in range(2, 11, 2)</code>?</p><p>Petkrat (2, 4, 6, 8, 10).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kaj izpiše: <code class="k">x = 2; s = 0; while x &lt; 30: s += x; x *= 2</code>, nato <code class="k">print(x, s)</code>?</p><div class="na-nalogi"><p>\(x = 2\), \(s = 0\) <span class="nn-op">/ začetek</span></p><p>\(s = 2\), \(x = 4\); \(s = 6\), \(x = 8\) <span class="nn-op">/ 1., 2. obhod</span></p><p>\(s = 14\), \(x = 16\); \(s = 30\), \(x = 32\) <span class="nn-op">/ 3., 4. obhod</span></p><p>\(32 \lt 30\) ne velja: izpiše <code class="k">32 30</code> <span class="nn-op">/ izpis</span></p></div></li>
+              <li><p class="korak">Kaj izpiše: <code class="k">s = 0; for i in range(1, 6, 2): s += i</code>, nato <code class="k">print(s)</code>?</p><div class="na-nalogi"><p>i = 1, 3, 5 <span class="nn-op">/ range(1, 6, 2)</span></p><p>\(s = 1 + 3 + 5\) <span class="nn-op">/ seštevanje</span></p><p>izpiše <code class="k">9</code> <span class="nn-op">/ izpis</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Poišči in popravi napako</h4>
+              <h4>Naloga 8: Poišči in popravi napako</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> program ne deluje ali vrne napačen rezultat; iščejo vzrok, vrsto napake ali popravek.</p><ul class="kljucne"><li>„poišči napako“</li><li>„popravi program“</li><li>„skladenjska, logična napaka“</li><li>„testni primer“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Program naj bi izpisal vsoto števil od 1 do 10, a izpiše 45. Poišči napako, določi njeno vrsto in jo popravi.</p>
 <pre class="koda"><code>vsota = 0
 for i in range(1, 10):
     vsota = vsota + i
 print(vsota)</code></pre></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> program ne deluje ali vrne napačen rezultat; iščejo vzrok, vrsto napake ali popravek.</p><ul class="kljucne"><li>„poišči napako“</li><li>„popravi program“</li><li>„skladenjska, logična napaka“</li><li>„testni primer“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Ali se program zažene? Če ne, išči skladenjsko napako (dvopičje, zamik, oklepaji, narekovaji).</p><div class="na-nalogi"><p>Zažene se; skladnja je pravilna.</p></div></li>
               <li><p class="korak">Ali se ustavi z napako med izvajanjem? Če ne, gre za logično napako: primerjaj pričakovani in dejanski rezultat.</p><div class="na-nalogi"><p>Pričakujemo 55, dobimo 45; manjka 10. Logična napaka.</p></div></li>
               <li><p class="korak">Sledi kodi na majhnem primeru in poišči mesto, kjer se rezultat odmakne.</p><div class="na-nalogi"><p><code class="k">range(1, 10)</code> da števila od 1 do 9; zgornja meja ni vključena. Popravek: <code class="k">range(1, 11)</code>.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> <code class="k">if x &gt; 0</code> brez dvopičja.</p><p>Skladenjska napaka; program se ne zažene.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> <code class="k">povp = vsota / n</code>, ko je \(n = 0\).</p><p>Izvajalna napaka (deljenje z nič); pred deljenjem preveri <code class="k">n &gt; 0</code>.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Program naj izpiše produkt števil od 1 do 5, a izpiše 0. Napaka?</p><div class="na-nalogi"><p>zažene se <span class="nn-op">/ ni skladenjska</span></p><p>0 namesto 120 <span class="nn-op">/ logična</span></p><p><code class="k">p = 0</code> na začetku <span class="nn-op">/ vzrok</span></p><p>popravek <code class="k">p = 1</code> <span class="nn-op">/ popravek</span></p></div></li>
+              <li><p class="korak">Program za vsoto sodih od 2 do 10 izpiše 20. Napaka?</p><div class="na-nalogi"><p>pričakujemo 30, manjka 10 <span class="nn-op">/ logična</span></p><p><code class="k">range(2, 10, 2)</code> ne vključi 10 <span class="nn-op">/ vzrok</span></p><p>popravek <code class="k">range(2, 11, 2)</code> <span class="nn-op">/ popravek</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -404,38 +415,42 @@ print(vsota)</code></pre></div>
             </ul>
             <p>Zapisi so v tabeli shranjeni v vrstnem redu vnosa. <strong>Indeks</strong> (indeksna datoteka) je ločen urejen seznam vrednosti izbranega polja s kazalci na zapise, podobno kot stvarno kazalo v knjigi. Z njim baza hitro najde in razvrsti zapise, ne da bi preurejala tabelo; vsak indeks pa porabi prostor in upočasni vnos.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Načrtuj tabele, ključe in tipe podatkov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Šolska knjižnica želi bazo o članih, knjigah in izposojah. Določi tabele, polja z njihovimi tipi, primarne in tuje ključe. Zakaj ne zadošča ena sama tabela z vsemi podatki?</p></div>
+              <h4>Naloga 9: Načrtuj tabele, ključe in tipe podatkov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je sistem, za katerega je treba zasnovati bazo; ali pa je dana tabela, ki ji je treba določiti ključ ali tipe polj.</p><ul class="kljucne"><li>„primarni ključ“</li><li>„tuji ključ“</li><li>„tip podatka“</li><li>„zasnuj tabele“</li><li>„povezava 1 : N“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Šolska knjižnica želi bazo o članih, knjigah in izposojah. Določi tabele, polja z njihovimi tipi, primarne in tuje ključe. Zakaj ne zadošča ena sama tabela z vsemi podatki?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči entitete; vsaka postane tabela.</p><div class="na-nalogi"><p>Član, Knjiga, Izposoja.</p></div></li>
               <li><p class="korak">Za vsako tabelo naštej polja in tip vsakega.</p><div class="na-nalogi"><p>Član: ŠtIzkaznice (število), Ime, Priimek, Razred (znakovno). Knjiga: IdKnjige (število), Naslov, Avtor, ISBN (znakovno), Leto (število). Izposoja: IdIzposoje (število), ŠtIzkaznice, IdKnjige (število), DatumIzposoje, DatumVrnitve (datum), Vrnjena (logično).</p></div></li>
               <li><p class="korak">Vsaki tabeli določi primarni ključ (enoličen, neprazen, nespremenljiv).</p><div class="na-nalogi"><p>ŠtIzkaznice, IdKnjige, IdIzposoje. ISBN ni primeren, ker ima knjižnica lahko več izvodov iste knjige.</p></div></li>
               <li><p class="korak">Povezave 1 : N uredi s tujim ključem na strani N; povezavo M : N razbij z vmesno tabelo.</p><div class="na-nalogi"><p>Član in Knjiga sta v povezavi M : N; vmesna tabela Izposoja ima tuja ključa ŠtIzkaznice in IdKnjige. Ena tabela bi podatke o članu ponavljala pri vsaki izposoji (podvajanje, neskladja).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kateri tip izbereš za poštno številko?</p><p>Znakovni (z njo ne računamo).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je indeks smiseln na polju Priimek?</p><p>Po priimku pogosto iščemo in razvrščamo; indeks to pospeši.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Videoteka: filmi, člani, izposoje. Določi tabele in ključe.</p><div class="na-nalogi"><p>Film (IdFilma PK, Naslov, Leto) <span class="nn-op">/ tabela</span></p><p>Član (IdČlana PK, Ime, Priimek) <span class="nn-op">/ tabela</span></p><p>Izposoja (IdIzposoje PK, IdFilma FK, IdČlana FK, Datum) <span class="nn-op">/ vmesna tabela</span></p><p>Film M : N Član <span class="nn-op">/ razlog za vmesno tabelo</span></p></div></li>
+              <li><p class="korak">Šola: dijaki, predmeti, ocene. Določi tabele in ključe.</p><div class="na-nalogi"><p>Dijak (IdDijaka PK, Ime, Razred) <span class="nn-op">/ tabela</span></p><p>Predmet (IdPredmeta PK, Naziv) <span class="nn-op">/ tabela</span></p><p>Ocena (IdOcene PK, IdDijaka FK, IdPredmeta FK, Ocena, Datum) <span class="nn-op">/ vmesna tabela</span></p><p>Dijak M : N Predmet <span class="nn-op">/ razlog</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Poizvedba s pogoji</h4>
+              <h4>Naloga 10: Poizvedba s pogoji</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podana je tabela in pogoji (lahko z IN, ALI, NE); iščejo zapise, ki jih vrne poizvedba, ali pogoj za dani rezultat.</p><ul class="kljucne"><li>„poizvedba“</li><li>„izberi zapise“</li><li>„pogoj, kriterij“</li><li>„IN, ALI“</li></ul></div>
+
               <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Iz tabele Dijaki izberi zapise, za katere velja: letnik = 4 IN (kraj = „Kranj“ ALI ocena ≥ 4).</p>
             <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Ime</th><th>Letnik</th><th>Ocena</th><th>Kraj</th></tr></thead><tbody>
             <tr><td>Ana</td><td>4</td><td>5</td><td>Kranj</td></tr><tr><td>Bor</td><td>3</td><td>5</td><td>Kranj</td></tr><tr><td>Cene</td><td>4</td><td>3</td><td>Škofja Loka</td></tr><tr><td>Dana</td><td>4</td><td>4</td><td>Tržič</td></tr><tr><td>Eva</td><td>4</td><td>2</td><td>Kranj</td></tr><tr><td>Filip</td><td>2</td><td>4</td><td>Tržič</td></tr></tbody></table></div></div>
-              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podana je tabela in pogoji (lahko z IN, ALI, NE); iščejo zapise, ki jih vrne poizvedba, ali pogoj za dani rezultat.</p><ul class="kljucne"><li>„poizvedba“</li><li>„izberi zapise“</li><li>„pogoj, kriterij“</li><li>„IN, ALI“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+              <ol class="postopek">
               <li><p class="korak">Razčleni pogoj; najprej izračunaj oklepaje. IN zahteva, da veljata oba dela, ALI vsaj eden.</p><div class="na-nalogi"><p>Zapis mora biti iz 4. letnika in hkrati izpolniti vsaj eno: Kranj ali ocena vsaj 4.</p></div></li>
               <li><p class="korak">Preveri vsak zapis posebej.</p><div class="na-nalogi"><p>Ana: 4, Kranj, da. Bor: 3. letnik, ne. Cene: ne Kranj, ocena 3, ne. Dana: ocena 4, da. Eva: Kranj, da. Filip: 2. letnik, ne.</p></div></li>
               <li><p class="korak">Zapiši rezultat (in po potrebi razvrstitev ali izbrana polja).</p><div class="na-nalogi"><p>Ana, Dana, Eva.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj vrne pogoj letnik = 4 IN kraj = „Kranj“ IN ocena ≥ 4?</p><p>Samo Ano.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zapiši pogoj za dijake, ki niso iz Kranja in imajo oceno 5.</p><p>NE kraj = „Kranj“ IN ocena = 5 (rezultat: nihče).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pogoj: letnik = 3 ALI (kraj = „Kranj“ IN ocena = 5). Kdo ustreza (Ana 4, Kranj, 5; Bor 3, Bled, 2; Eva 4, Kranj, 3)?</p><div class="na-nalogi"><p>Ana: ni 3. letnik; Kranj in 5 <span class="nn-op">/ da</span></p><p>Bor: 3. letnik <span class="nn-op">/ da</span></p><p>Eva: ni 3. letnik; ocena 3 <span class="nn-op">/ ne</span></p><p>Ana, Bor <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">Pogoj: NE kraj = „Kranj“ IN ocena ≥ 3. Kdo ustreza (Ana Kranj 5, Bor Bled 2, Cene Jesenice 4)?</p><div class="na-nalogi"><p>Ana: Kranj <span class="nn-op">/ ne</span></p><p>Bor: ocena 2 <span class="nn-op">/ ne</span></p><p>Cene: ni Kranj, 4 <span class="nn-op">/ da</span></p><p>Cene <span class="nn-op">/ rezultat</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -501,49 +516,55 @@ print(vsota)</code></pre></div>
 </figure></div>
             <p>Grafikon mora imeti naslov, označene osi z enotami in legendo, kadar je podatkovnih nizov več. Os vrednosti naj se praviloma začne pri 0, sicer so razlike videti večje, kot so.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Formule in kopiranje formul</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V stolpcu B so cene izdelkov brez DDV (B2:B6), v stolpcu C količine, v celici F1 stopnja DDV 22 %. Zapiši formulo v D2 za znesek z DDV tako, da jo lahko kopiraš navzdol. Zapiši formulo za skupni znesek in za oznako „popust“, če je znesek nad 100 €.</p></div>
+              <h4>Naloga 11: Formule in kopiranje formul</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisana je razporeditev podatkov v preglednici, iščejo formulo, rezultat formule ali obliko formule po kopiranju.</p><ul class="kljucne"><li>„zapiši formulo“</li><li>„kopiramo v celico“</li><li>„absolutni naslov“</li><li>„SUM, IF, COUNTIF“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V stolpcu B so cene izdelkov brez DDV (B2:B6), v stolpcu C količine, v celici F1 stopnja DDV 22 %. Zapiši formulo v D2 za znesek z DDV tako, da jo lahko kopiraš navzdol. Zapiši formulo za skupni znesek in za oznako „popust“, če je znesek nad 100 €.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši izračun za prvo vrstico z naslovi celic.</p><div class="na-nalogi"><p>Znesek = cena · količina · (1 + DDV): <code class="k">=B2*C2*(1+F1)</code>.</p></div></li>
               <li><p class="korak">Ugotovi, katere celice se pri kopiranju ne smejo premakniti, in jih zakleni z $.</p><div class="na-nalogi"><p>F1 je ista za vse: <code class="k">=B2*C2*(1+$F$1)</code>. V D3 postane <code class="k">=B3*C3*(1+$F$1)</code>.</p></div></li>
               <li><p class="korak">Za povzetke uporabi funkcije nad območjem, za odločitve IF.</p><div class="na-nalogi"><p><code class="k">=SUM(D2:D6)</code>; v E2 <code class="k">=IF(D2&gt;100;"popust";"")</code>.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Formulo <code class="k">=A1+$B$1+C$1</code> kopiramo iz D1 v E3. Kako se glasi?</p><p><code class="k">=B3+$B$1+D$1</code>.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko dijakov v B2:B30 ima oceno 5?</p><p><code class="k">=COUNTIF(B2:B30;5)</code>.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Formulo <code class="k">=$A1*B$2</code> kopiramo iz C3 v E5. Kako se glasi?</p><div class="na-nalogi"><p>premik: 2 stolpca, 2 vrstici <span class="nn-op">/ odmik</span></p><p><code class="k">$A</code> ostane, 1 → 3 <span class="nn-op">/ stolpec zaklenjen</span></p><p>B → D, <code class="k">$2</code> ostane <span class="nn-op">/ vrstica zaklenjena</span></p><p><code class="k">=$A3*D$2</code> <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">Formulo <code class="k">=A1+$B$1+C$1</code> kopiramo iz D1 v E3. Kako se glasi?</p><div class="na-nalogi"><p>premik: 1 stolpec, 2 vrstici <span class="nn-op">/ odmik</span></p><p>A1 → B3 <span class="nn-op">/ nič zaklenjeno</span></p><p><code class="k">$B$1</code> ostane, C$1 → D$1 <span class="nn-op">/ zaklenjeno</span></p><p><code class="k">=B3+$B$1+D$1</code> <span class="nn-op">/ rezultat</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Analiza kaj-če</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prevoz za izlet stane 450 €, vstopnina 8 € na osebo. V preglednici je število udeležencev v B1, cena na osebo v B3. Zapiši formulo za B3 in izračunaj ceno za 30 in za 25 udeležencev. Najmanj koliko jih mora biti, da cena ne preseže 20 €?</p></div>
+              <h4>Naloga 12: Analiza kaj-če</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo, kako se rezultat spremeni ob spremembi vhoda, ali kakšen mora biti vhod za želeni rezultat.</p><ul class="kljucne"><li>„kaj če“</li><li>„kako se spremeni“</li><li>„najmanj koliko“</li><li>„iskanje cilja“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prevoz za izlet stane 450 €, vstopnina 8 € na osebo. V preglednici je število udeležencev v B1, cena na osebo v B3. Zapiši formulo za B3 in izračunaj ceno za 30 in za 25 udeležencev. Najmanj koliko jih mora biti, da cena ne preseže 20 €?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši model kot formulo, odvisno od vhodne celice.</p><div class="na-nalogi"><p><code class="k">B3 = 450/B1 + 8</code>.</p></div></li>
               <li><p class="korak">Spremeni vhod in odčitaj rezultat.</p><div class="na-nalogi"><p>30 oseb: \(450/30 + 8 = 23\) €. 25 oseb: \(18 + 8 = 26\) €.</p></div></li>
               <li><p class="korak">Za ciljno vrednost uporabi iskanje cilja ali reši neenačbo; zaokroži v smeri, ki izpolni pogoj.</p><div class="na-nalogi"><p>\(450/n + 8 \le 20 \Rightarrow n \ge 37{,}5\), torej najmanj 38 udeležencev.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj se zgodi s ceno, če se prevoz podraži na 540 € pri 30 osebah?</p><p>\(18 + 8 = 26\) €.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je za analizo kaj-če primernejša preglednica kot baza?</p><p>Formule se ob vsaki spremembi takoj preračunajo.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Najem dvorane 300 €, pogostitev 12 € na osebo. Cena za 20 oseb in najmanjše število za ceno do 25 €?</p><div class="na-nalogi"><p><code class="k">B3 = 300/B1 + 12</code> <span class="nn-op">/ model</span></p><p>\(\frac{300}{20} + 12 = 27\) € <span class="nn-op">/ 20 oseb</span></p><p>\(\frac{300}{n} + 12 \le 25 \Rightarrow n \ge 23{,}1\) <span class="nn-op">/ neenačba</span></p><p>najmanj 24 oseb <span class="nn-op">/ zaokroži navzgor</span></p></div></li>
+              <li><p class="korak">Avtobus 600 €, vstopnina 10 €. Cena za 40 oseb in najmanjše število za ceno do 22 €?</p><div class="na-nalogi"><p>\(\frac{600}{40} + 10 = 25\) € <span class="nn-op">/ 40 oseb</span></p><p>\(\frac{600}{n} + 10 \le 22 \Rightarrow n \ge 50\) <span class="nn-op">/ neenačba</span></p><p>najmanj 50 oseb <span class="nn-op">/ rezultat</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-13">
-              <h4>Tip 13: Izbira grafikona ter preglednice ali baze</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Katero vrsto grafikona izbereš za: (a) povprečno mesečno temperaturo skozi leto, (b) delež glasov strank na volitvah, (c) število dijakov v posameznih razredih? Šola želi voditi podatke o 800 dijakih, njihovih ocenah in odsotnostih, do katerih dostopajo vsi učitelji. Preglednica ali baza?</p></div>
+              <h4>Naloga 13: Izbira grafikona ter preglednice ali baze</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisani so podatki in namen prikaza ali obdelave; iščejo primeren grafikon ali orodje.</p><ul class="kljucne"><li>„kateri grafikon“</li><li>„histogram, lomljenka, krožni“</li><li>„preglednica ali podatkovna baza“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Katero vrsto grafikona izbereš za:</p><p class="izjave-seznam">(a) povprečno mesečno temperaturo skozi leto<br>(b) delež glasov strank na volitvah<br>(c) število dijakov v posameznih razredih? Šola želi voditi podatke o 800 dijakih, njihovih ocenah in odsotnostih, do katerih dostopajo vsi učitelji. Preglednica ali baza?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi, kaj želiš pokazati: spreminjanje skozi čas, deleže celote ali primerjavo med skupinami.</p><div class="na-nalogi"><p>(a) čas, (b) deleži, (c) primerjava.</p></div></li>
               <li><p class="korak">Izberi grafikon: čas lomljenka, deleži krožni, primerjava stolpčni.</p><div class="na-nalogi"><p>(a) lomljenka, (b) krožni, (c) stolpčni grafikon (histogram).</p></div></li>
               <li><p class="korak">Za orodje presodi količino, povezanost podatkov in število uporabnikov.</p><div class="na-nalogi"><p>Veliko povezanih podatkov (dijaki, ocene, odsotnosti), hkratni dostop več učiteljev, varnost: podatkovna baza.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Zakaj krožni grafikon ni primeren za temperature skozi leto?</p><p>Temperature niso deleži celote.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Družinski proračun za en mesec?</p><p>Preglednica: malo podatkov, računanje, grafikoni.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kateri grafikon za: a) število obiskovalcev po mesecih, b) deleže glasov strank, c) višine dijakov po razredih?</p><div class="na-nalogi"><p>a) čas <span class="nn-op">/ lomljenka</span></p><p>b) deleži celote <span class="nn-op">/ krožni</span></p><p>c) primerjava skupin <span class="nn-op">/ stolpčni</span></p></div></li>
+              <li><p class="korak">Preglednica ali baza: a) evidenca 10 000 strank z naročili, b) izračun obresti kredita?</p><div class="na-nalogi"><p>a) veliko povezanih podatkov, več uporabnikov <span class="nn-op">/ baza</span></p><p>b) malo podatkov, računanje, kaj-če <span class="nn-op">/ preglednica</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -585,22 +606,24 @@ print(vsota)</code></pre></div>
             </ul>
             <p>Model gradimo tako: določimo cilj, kriterije in jih uredimo v drevo, določimo uteži (skupaj 100 %) in merske lestvice, ocenimo variante, izračunamo skupne ocene, z <strong>analizo kaj-če</strong> (občutljivosti) preverimo, ali se odločitev spremeni ob drugačnih utežeh, in utemeljimo končno odločitev. Model lahko spreminjamo: dodamo kriterij, spremenimo utež ali oceno.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-14">
-              <h4>Tip 14: Večparametrski odločitveni model</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izbiramo prenosnik. Kriteriji in uteži: cena 40 %, zmogljivost 30 %, teža 20 %, baterija 10 %. Ocene (1 do 5, večja je boljša): A (3, 5, 2, 3), B (5, 3, 4, 4), C (4, 4, 5, 2). Kateri prenosnik izberemo? Ali se odločitev spremeni, če zamenjamo uteži cene in zmogljivosti?</p></div>
+              <h4>Naloga 14: Večparametrski odločitveni model</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> izbira med več variantami po več kriterijih z utežmi; zahtevajo izračun, odločitev, analizo kaj-če ali gradnjo modela.</p><ul class="kljucne"><li>„kriteriji, uteži“</li><li>„odločitveni model“</li><li>„variante“</li><li>„analiza kaj-če“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izbiramo prenosnik. Kriteriji in uteži: cena 40 %, zmogljivost 30 %, teža 20 %, baterija 10 %. Ocene (1 do 5, večja je boljša): A (3, 5, 2, 3), B (5, 3, 4, 4), C (4, 4, 5, 2). Kateri prenosnik izberemo? Ali se odločitev spremeni, če zamenjamo uteži cene in zmogljivosti?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preveri, da so uteži skupaj 100 % in da so ocene na isti lestvici (večja je boljša; pri ceni nižja cena dobi višjo oceno).</p><div class="na-nalogi"><p>\(0{,}4 + 0{,}3 + 0{,}2 + 0{,}1 = 1\).</p></div></li>
               <li><p class="korak">Za vsako varianto izračunaj uteženo vsoto.</p><div class="na-nalogi"><p>A: \(0{,}4 \cdot 3 + 0{,}3 \cdot 5 + 0{,}2 \cdot 2 + 0{,}1 \cdot 3 = 3{,}4\). B: \(2{,}0 + 0{,}9 + 0{,}8 + 0{,}4 = 4{,}1\). C: \(1{,}6 + 1{,}2 + 1{,}0 + 0{,}2 = 4{,}0\).</p></div></li>
               <li><p class="korak">Izberi varianto z najvišjo oceno.</p><div class="na-nalogi"><p>Prenosnik B.</p></div></li>
               <li><p class="korak">Analiza kaj-če: spremeni uteži ali ocene in ponovno izračunaj.</p><div class="na-nalogi"><p>Cena 30 %, zmogljivost 40 %: A 3,6, B 3,9, C 4,0. Zmaga C. Odločitev je občutljiva na uteži, saj sta B in C skoraj izenačena; o utežeh se je treba dobro premisliti.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj pomeni, da je model neobčutljiv na spremembo uteži?</p><p>Ista varianta zmaga pri različnih utežeh, zato je odločitev zanesljiva.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kako v preglednici izračunaš uteženo vsoto za varianto v vrstici 3, če so uteži v B1:E1?</p><p><code class="k">=SUMPRODUCT($B$1:$E$1;B3:E3)</code> ali <code class="k">=$B$1*B3+$C$1*C3+$D$1*D3+$E$1*E3</code>.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kriteriji: cena 50 %, kakovost 30 %, dostava 20 %. A (4, 3, 5), B (3, 5, 4). Kateri?</p><div class="na-nalogi"><p>\(0{,}5 + 0{,}3 + 0{,}2 = 1\) <span class="nn-op">/ uteži</span></p><p>A: \(0{,}5 \cdot 4 + 0{,}3 \cdot 3 + 0{,}2 \cdot 5 = 3{,}9\) <span class="nn-op">/ utežena vsota</span></p><p>B: \(0{,}5 \cdot 3 + 0{,}3 \cdot 5 + 0{,}2 \cdot 4 = 3{,}8\) <span class="nn-op">/ utežena vsota</span></p><p>izberemo A <span class="nn-op">/ najvišja</span></p></div></li>
+              <li><p class="korak">Ista naloga, uteži cena 30 %, kakovost 50 %. Kateri?</p><div class="na-nalogi"><p>A: \(0{,}3 \cdot 4 + 0{,}5 \cdot 3 + 0{,}2 \cdot 5 = 3{,}7\) <span class="nn-op">/ utežena vsota</span></p><p>B: \(0{,}3 \cdot 3 + 0{,}5 \cdot 5 + 0{,}2 \cdot 4 = 4{,}2\) <span class="nn-op">/ utežena vsota</span></p><p>izberemo B: odločitev je občutljiva na uteži <span class="nn-op">/ kaj-če</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -668,14 +691,15 @@ for i in range(1, len(t)):  # primerjava s prejšnjim elementom
 # dež od konca 3. do konca 7. minute: skupno[6] - skupno[2] = 38 - 19 = 19</code></pre>
             <p>Splošno pravilo učinkovitosti: izogibaj se ponavljanju istega računanja v zanki; zanka v zanki čez \(n\) elementov pomeni okoli \(n^2\) korakov, ena zanka okoli \(n\).</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-15">
-              <h4>Tip 15: Napiši funkcijo nad seznamom</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši funkcijo <code class="k">VrsticniGrafikon(meritve)</code>, ki za vsako vrednost izpiše toliko pik, kot je vrednost manj ena, in nato zvezdico. Za [3, 1] izpiše <code class="k">..*</code> in <code class="k">*</code>.</p></div>
+              <h4>Naloga 15: Napiši funkcijo nad seznamom</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podana je glava funkcije in seznam kot parameter; funkcija naj vrne ali izpiše rezultat za vsak element ali za ves seznam.</p><ul class="kljucne"><li>„napišite funkcijo“</li><li>„kot parameter dobi tabelo“</li><li>„vrne“</li><li>„izpiše“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Napiši funkcijo <code class="k">VrsticniGrafikon(meritve)</code>, ki za vsako vrednost izpiše toliko pik, kot je vrednost manj ena, in nato zvezdico. Za [3, 1] izpiše <code class="k">..*</code> in <code class="k">*</code>.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Razberi parametre in ali naj funkcija <em>vrne</em> ali <em>izpiše</em>.</p><div class="na-nalogi"><p>Parameter je seznam; funkcija izpisuje.</p></div></li>
               <li><p class="korak">Izberi zanko čez elemente in zapiši, kaj se zgodi z enim elementom (preizkusi na primeru iz besedila).</p><div class="na-nalogi"><p>Za vrednost 12: 11 pik in zvezdica.</p></div></li>
               <li><p class="korak">Zapiši kodo, pazi na zamike in robne primere.</p><div class="na-nalogi">
@@ -685,24 +709,18 @@ for i in range(1, len(t)):  # primerjava s prejšnjim elementom
             print(".", end="")
         print("*")</code></pre></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Funkcija, ki vrne indeks najmanjšega elementa.</p>
-<pre class="koda"><code>def najmanjsi(t):
-    k = 0
-    for i in range(1, len(t)):
-        if t[i] &lt; t[k]:
-            k = i
-    return k</code></pre></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Funkcija <code class="k">kolicina_dezja(i, j)</code>, ki sešteje meritve od i-te do j-te minute (minute štejemo od 1).</p>
-<pre class="koda"><code>def kolicina_dezja(i, j):
-    return sum(meritve[i - 1:j])</code></pre></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Funkcija, ki vrne indeks najmanjšega elementa.</p><div class="na-nalogi"><p><code class="k">def najmanjsi(t):</code> <span class="nn-op">/ parameter seznam</span></p><p><code class="k">&nbsp;&nbsp;k = 0</code> <span class="nn-op">/ kandidat</span></p><p><code class="k">&nbsp;&nbsp;for i in range(1, len(t)):</code> <span class="nn-op">/ ostali</span></p><p><code class="k">&nbsp;&nbsp;&nbsp;&nbsp;if t[i] &lt; t[k]: k = i</code> <span class="nn-op">/ primerjava</span></p><p><code class="k">&nbsp;&nbsp;return k</code> <span class="nn-op">/ vrne</span></p></div></li>
+              <li><p class="korak">Funkcija, ki za vsako vrednost izpiše toliko zvezdic.</p><div class="na-nalogi"><p><code class="k">def zvezdice(t):</code> <span class="nn-op">/ parameter seznam</span></p><p><code class="k">&nbsp;&nbsp;for m in t:</code> <span class="nn-op">/ vsak element</span></p><p><code class="k">&nbsp;&nbsp;&nbsp;&nbsp;print("*" * m)</code> <span class="nn-op">/ izpis vrstice</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-16">
-              <h4>Tip 16: Delo z nizi, ord in chr</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>A ima kodo 65, a kodo 97. a) Zapiši kode B, C, b, c dvojiško. b) Napiši funkcijo, ki vrne niz z vsemi malimi črkami spremenjenimi v velike, ostale znake pa pusti.</p></div>
+              <h4>Naloga 16: Delo z nizi, ord in chr</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> obdelati je treba besedilo znak za znakom, šifrirati ali preveriti zapis (naslov, kodo).</p><ul class="kljucne"><li>„ord, chr“</li><li>„črka“</li><li>„niz, podniz“</li><li>„preveri, ali je zapis veljaven“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>A ima kodo 65, a kodo 97. a) Zapiši kode B, C, b, c dvojiško. b) Napiši funkcijo, ki vrne niz z vsemi malimi črkami spremenjenimi v velike, ostale znake pa pusti.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Kode zaporednih črk se povečujejo za 1; mala = velika + 32.</p><div class="na-nalogi"><p>B = 66 = 01000010, C = 67 = 01000011, b = 98 = 01100010, c = 99 = 01100011.</p></div></li>
               <li><p class="korak">Pojdi čez niz z zanko in sestavljaj nov niz.</p><div class="na-nalogi">
 <pre class="koda"><code>def velike(niz):
@@ -715,19 +733,18 @@ for i in range(1, len(t)):  # primerjava s prejšnjim elementom
     return nov</code></pre></div></li>
               <li><p class="korak">Preizkusi na primeru z različnimi znaki.</p><div class="na-nalogi"><p><code class="k">velike("Ab3c")</code> → <code class="k">"AB3C"</code>.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj vrne <code class="k">"BUTALE"[2:5]</code>?</p><p><code class="k">"TAL"</code> (indeksi 2, 3, 4).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko je pojavitev posamezne črke v „MIHECMANCA“ v abecednem vrstnem redu?</p>
-<pre class="koda"><code>s = "MIHECMANCA"
-for c in sorted(set(s)):
-    print(c, s.count(c))     # A 2, C 2, E 1, H 1, I 1, M 2, N 1</code></pre></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kode D, d dvojiško? Kaj vrne <code class="k">chr(ord("g") - 32)</code>?</p><div class="na-nalogi"><p>D = 68 = 01000100 <span class="nn-op">/ 65 + 3</span></p><p>d = 100 = 01100100 <span class="nn-op">/ 68 + 32</span></p><p>ord("g") = 103, 103 − 32 = 71 <span class="nn-op">/ velika črka</span></p><p>"G" <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">Funkcija, ki prešteje velike črke v nizu.</p><div class="na-nalogi"><p><code class="k">def stej_velike(niz):</code> <span class="nn-op">/ parameter</span></p><p><code class="k">&nbsp;&nbsp;st = 0</code> <span class="nn-op">/ števec</span></p><p><code class="k">&nbsp;&nbsp;for z in niz:</code> <span class="nn-op">/ vsak znak</span></p><p><code class="k">&nbsp;&nbsp;&nbsp;&nbsp;if "A" &lt;= z &lt;= "Z": st += 1</code> <span class="nn-op">/ pogoj</span></p><p><code class="k">&nbsp;&nbsp;return st</code> <span class="nn-op">/ vrne</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-17">
-              <h4>Tip 17: Učinkovitejši program (kumulativne vsote)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Meritve dežja po minutah: [6, 9, 4, 7, 4, 5, 3, 1]. Dopolni tabelo skupno = [6, 15, 19, 26, _, _, _, _], napiši učinkovito funkcijo <code class="k">izracunaj_skupno</code> in funkcijo, ki z enim odštevanjem vrne dež med i-to in j-to minuto.</p></div>
+              <h4>Naloga 17: Učinkovitejši program (kumulativne vsote)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> isti račun se ponavlja velikokrat, naloga zahteva „čim bolj učinkovito“ rešitev ali vnaprej naračunane odgovore.</p><ul class="kljucne"><li>„čim bolj učinkovito“</li><li>„vnaprej naračuna“</li><li>„le z enim odštevanjem“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Meritve dežja po minutah: [6, 9, 4, 7, 4, 5, 3, 1]. Dopolni tabelo skupno = [6, 15, 19, 26, _, _, _, _], napiši učinkovito funkcijo <code class="k">izracunaj_skupno</code> in funkcijo, ki z enim odštevanjem vrne dež med i-to in j-to minuto.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vsak naslednji element je prejšnja vsota plus nova meritev.</p><div class="na-nalogi"><p>26 + 4 = 30, 30 + 5 = 35, 35 + 3 = 38, 38 + 1 = 39.</p></div></li>
               <li><p class="korak">Funkcijo zapiši z enim prehodom (brez ponovnega seštevanja od začetka).</p><div class="na-nalogi"><p>Glej <code class="k">izracunaj_skupno</code> zgoraj: ena zanka, n seštevanj.</p></div></li>
               <li><p class="korak">Vsota od i-te do j-te minute je razlika dveh vnaprej izračunanih vsot.</p><div class="na-nalogi">
@@ -736,9 +753,10 @@ for c in sorted(set(s)):
         return skupno[j - 1]
     return skupno[j - 1] - skupno[i - 2]</code></pre></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko dežja je padlo od konca 3. do konca 7. minute?</p><p>Meritve 4., 5., 6. in 7. minute: \(7 + 4 + 5 + 3 = 19\) (= 38 − 19).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je dvojna zanka za iskanje para z vsoto 10 počasna pri milijon elementih?</p><p>Pregleda okoli \(n^2 = 10^{12}\) parov; z urejenim seznamom ali množico obiskanih vrednosti zadošča okoli \(n\) korakov.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Meritve [2, 5, 1, 4, 3]. Izračunaj skupno in dež od 2. do 4. minute.</p><div class="na-nalogi"><p>skupno = [2, 7, 8, 12, 15] <span class="nn-op">/ prejšnja + nova</span></p><p>od 2. do 4.: skupno[3] − skupno[0] <span class="nn-op">/ razlika</span></p><p>\(12 - 2 = 10\) <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">Meritve [3, 0, 6, 2, 1, 4]. Izračunaj skupno in dež od 3. do 6. minute.</p><div class="na-nalogi"><p>skupno = [3, 3, 9, 11, 12, 16] <span class="nn-op">/ prejšnja + nova</span></p><p>od 3. do 6.: skupno[5] − skupno[1] <span class="nn-op">/ razlika</span></p><p>\(16 - 3 = 13\) <span class="nn-op">/ rezultat</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -767,36 +785,40 @@ for c in sorted(set(s)):
             <h4>Podvajanje</h4>
             <p>Če se podatek o entiteti ponavlja v drugi tabeli (naslov kupca pri vsaki prodaji), ga odstranimo in ga dosežemo prek tujega ključa. Podvajanje povzroča neskladja (kupec spremeni naslov, popravimo le nekaj vrstic) in porablja prostor. <strong>Metamodel</strong> (metazapis) baze opisuje njeno zgradbo: tabele, polja, tipe, ključe in razmerja, ne pa podatkov samih.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-18">
-              <h4>Tip 18: Nariši ali dopolni diagram E-R</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izobraževalni center: tečaj (ime, cena, stopnja izobrazbe, trajanje) se lahko večkrat razpiše (datum začetka, lokacija, ur na dan). Razpisani tečaj vodi vedno isti predavatelj (priimek, ime, naslov, področje), en predavatelj vodi več razpisov. Udeleženec (priimek, ime, izobrazba, rojstvo, naslov) gre na več razpisanih tečajev in dobi oceno. Določi razmerja, števnosti, primarne in tuje ključe.</p></div>
+              <h4>Naloga 18: Nariši ali dopolni diagram E-R</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> daljši besedilni opis sistema in zahteva po diagramu E-R, števnostih ali ključih.</p><ul class="kljucne"><li>„diagram E-R“</li><li>„števnost“</li><li>„primarni, tuji ključ“</li><li>„razrešite N : M“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izobraževalni center: tečaj (ime, cena, stopnja izobrazbe, trajanje) se lahko večkrat razpiše (datum začetka, lokacija, ur na dan). Razpisani tečaj vodi vedno isti predavatelj (priimek, ime, naslov, področje), en predavatelj vodi več razpisov. Udeleženec (priimek, ime, izobrazba, rojstvo, naslov) gre na več razpisanih tečajev in dobi oceno. Določi razmerja, števnosti, primarne in tuje ključe.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izpiši entitete z atributi.</p><div class="na-nalogi"><p>Tečaj, RazpisaniTečaj, Predavatelj, Udeleženec.</p></div></li>
               <li><p class="korak">Za vsak par, ki ga opis povezuje, določi števnost z dvema vprašanjema.</p><div class="na-nalogi"><p>Tečaj 1 : N RazpisaniTečaj; Predavatelj 1 : N RazpisaniTečaj; Udeleženec M : N RazpisaniTečaj.</p></div></li>
               <li><p class="korak">Razreši M : N z vmesno entiteto in vanjo prestavi atribute razmerja.</p><div class="na-nalogi"><p>Vpis (IDudeleženca FK, IDrazpisa FK, ocena); Udeleženec 1 : N Vpis, RazpisaniTečaj 1 : N Vpis.</p></div></li>
               <li><p class="korak">Vsaki entiteti dodaj primarni ključ, na strani N pa tuji ključ.</p><div class="na-nalogi"><p>PK: IDtečaja, IDrazpisa, IDpredavatelja, IDudeleženca, v Vpisu sestavljeni (IDudeleženca, IDrazpisa). FK v RazpisaniTečaj: IDtečaja, IDpredavatelja.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Pacient in zdravnik: pacient obišče več zdravnikov, zdravnik pregleda več pacientov.</p><p>M : N; vmesna entiteta Pregled (IDpacienta FK, IDzdravnika FK, datum, diagnoza).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Cesta in križišče: na križišče je priključenih več cest, cesta poteka skozi več križišč.</p><p>M : N; vmesna tabela Priključek (IDceste, IDkrižišča).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Šola: dijak je v enem razredu, razred ima več dijakov; dijak obiskuje več krožkov. Števnosti in ključi?</p><div class="na-nalogi"><p>Razred 1 : N Dijak <span class="nn-op">/ FK IdRazreda v Dijaku</span></p><p>Dijak M : N Krožek <span class="nn-op">/ vmesna entiteta</span></p><p>Članstvo (IdDijaka FK, IdKrožka FK) <span class="nn-op">/ razrešitev</span></p><p>PK: IdRazreda, IdDijaka, IdKrožka, sestavljeni v Članstvu <span class="nn-op">/ ključi</span></p></div></li>
+              <li><p class="korak">Pacient obišče več zdravnikov, zdravnik pregleda več pacientov; pregled ima datum in diagnozo.</p><div class="na-nalogi"><p>Pacient M : N Zdravnik <span class="nn-op">/ števnost</span></p><p>Pregled (IdPacienta FK, IdZdravnika FK, datum, diagnoza) <span class="nn-op">/ vmesna entiteta</span></p><p>atributa razmerja v Pregledu <span class="nn-op">/ datum, diagnoza</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-19">
-              <h4>Tip 19: Sestavljeni ključ in podvajanje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V tabeli Prodaja so atributi IDkupca, IDizdelka, datum, količina, pošta_stranke in naslov. Zakaj bi želeli sestavljen primarni ključ? Kaj je narobe s pošto in naslovom?</p></div>
+              <h4>Naloga 19: Sestavljeni ključ in podvajanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo, zakaj ali kdaj uporabimo sestavljeni ključ, kateri atributi so odveč ali kaj pove metamodel.</p><ul class="kljucne"><li>„sestavljeni ključ“</li><li>„podvojen“</li><li>„enolično določa“</li><li>„metamodel“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V tabeli Prodaja so atributi IDkupca, IDizdelka, datum, količina, pošta_stranke in naslov. Zakaj bi želeli sestavljen primarni ključ? Kaj je narobe s pošto in naslovom?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči najmanjšo kombinacijo atributov, ki je enolična za vsak zapis.</p><div class="na-nalogi"><p>Isti kupec isti izdelek kupi večkrat, a ne istega dne v istem zapisu: (IDkupca, IDizdelka, datum).</p></div></li>
               <li><p class="korak">Utemelji: brez umetnega ključa, tuji ključi že obstajajo.</p><div class="na-nalogi"><p>Sestavljeni ključ prepreči dvojni vnos iste prodaje in ne potrebuje dodatnega polja.</p></div></li>
               <li><p class="korak">Atribute, ki opisujejo drugo entiteto, prestavi tja.</p><div class="na-nalogi"><p>Pošta in naslov opisujeta kupca, sta že v tabeli Kupci; v Prodaji ju odstranimo in ju dobimo prek IDkupca.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj določa primarni ključ in za kaj ga uporabljamo?</p><p>Enolično določa zapis; uporabljamo ga za iskanje zapisa, za indeks in za povezovanje tabel (nanj kaže tuji ključ).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kakšna je povezava med primarnim in sestavljenim ključem?</p><p>Sestavljeni ključ je primarni ključ, ki ga sestavlja več atributov.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Tabela Ocena: IdDijaka, IdPredmeta, datum, ocena, razred_dijaka. Ključ? Kaj je narobe?</p><div class="na-nalogi"><p>(IdDijaka, IdPredmeta, datum) <span class="nn-op">/ sestavljeni ključ</span></p><p>razred_dijaka opisuje dijaka <span class="nn-op">/ podvajanje</span></p><p>prestavi v tabelo Dijaki <span class="nn-op">/ popravek</span></p></div></li>
+              <li><p class="korak">Tabela Rezervacija: IdGosta, IdSobe, datum_prihoda, telefon_gosta. Ključ? Kaj je narobe?</p><div class="na-nalogi"><p>(IdSobe, datum_prihoda) <span class="nn-op">/ sestavljeni ključ</span></p><p>telefon opisuje gosta <span class="nn-op">/ podvajanje</span></p><p>prestavi v tabelo Gostje <span class="nn-op">/ popravek</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -828,7 +850,7 @@ for c in sorted(set(s)):
             <h4>Kopiranje in absolutni naslovi</h4>
             <p>Pred kopiranjem formule vprašaj: kateri del se mora premikati in kateri ostati? Celico s stalnim podatkom (stopnja DDV v E2, popust v B1) zakleni z <code class="k">$E$2</code>; obseg, ki je za vse vrstice isti, tudi: <code class="k">=COUNTIF($C$4:$H$9;5)</code>. Pri kopiranju v desno se spreminjajo stolpci, navzdol vrstice; <code class="k">$C4</code> zaklene le stolpec, <code class="k">C$4</code> le vrstico.</p>
             <h4>Formule, ki se sklicujejo na druge celice s formulo</h4>
-            <p>Ko formulo z relativnim naslovom kopiramo navzgor ali navzdol, se sklic premika skupaj z njo. Primer: v B6 je <code class="k">=IF(A6&gt;10;A6;A6+B7)</code> in v A6 je 1. Kopija v B5 je <code class="k">=IF(A5&gt;10;A5;A5+B6)</code>. Ker so A2 do A5 tudi 1, dobimo od spodaj navzgor: B6 = 1 + B7 (prazna = 0) = 1, B5 = 1 + 1 = 2, …, B2 = 5. Pri takih nalogah računaj od celice, ki ne odvisi od nobene druge, proti iskani.</p>
+            <p>Ko formulo z relativnim naslovom kopiramo navzgor ali navzdol, se sklic premika skupaj z njo. Primer: v B6 je <code class="k">=IF(A6&gt;10;A6;A6+B7)</code> in v A6 je 1. Kopija v B5 je <code class="k">=IF(A5&gt;10;A5;A5+B6)</code>. Ker so A2 do A5 tudi 1, dobimo od spodaj navzgor: B6 = 1 + B7 (prazna = 0) = 1, B5 = 1 + 1 = 2, …, B2 = 5. Pri takih nalogah računaj od celice, ki ni odvisna od nobene druge, proti iskani.</p>
                       <h4>Datum in čas <span class="badge-vr">Razširitev</span></h4>
             <p>Preglednica hrani datum kot <strong>zaporedno število dni</strong> (v Excelu je 1. 1. 1900 dan 1), čas pa kot <strong>del dneva</strong> (12:00 je 0,5). Zato lahko z datumi računamo: <code class="k">=B2-A2</code> da število dni med datumoma, <code class="k">=A2+30</code> datum čez 30 dni. Razlika časov <code class="k">=B2-A2</code> da del dneva; v ure jo pretvorimo z množenjem s 24.</p>
             <div class="tabela-wrap"><table class="tabela"><thead><tr><th>Funkcija</th><th>Vrne</th></tr></thead><tbody>
@@ -845,35 +867,39 @@ for c in sorted(set(s)):
             <h4>Imena celic in sklici na druge liste <span class="badge-vr">Razširitev</span></h4>
             <p>Celici ali obsegu lahko damo <strong>ime</strong> (npr. <code class="k">DDV</code> za celico s stopnjo davka). Formula <code class="k">=B2*DDV</code> je bolj berljiva, ime pa se pri kopiranju obnaša kot absolutni naslov. Na celico na drugem delovnem listu se sklicujemo z imenom lista in klicajem: <code class="k">=Cenik!B3</code>, na obseg <code class="k">=SUM(Januar!C2:C31)</code>. Če ime lista vsebuje presledek, ga damo v enojne narekovaje: <code class="k">='Prodaja 2025'!A1</code>.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-20">
-              <h4>Tip 20: Pogojne in statistične funkcije</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V C4:H9 so ocene (vsaka vrstica predmet, vsak stolpec ocenjevanje). a) V I4 povprečna ocena predmeta (kopiramo navzdol). b) V J4 število ocen predmeta. c) V C10 število petic pri ocenjevanju (kopiramo v desno). d) V C11 število negativnih ocen vseh predmetov.</p></div>
+              <h4>Naloga 20: Pogojne in statistične funkcije</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po formuli, ki nekaj prešteje, sešteje ali povpreči, pogosto s pogojem in za kopiranje.</p><ul class="kljucne"><li>„koliko celic“</li><li>„če velja … izpiše“</li><li>„sešteje tiste“</li><li>„da jo bo lahko kopiral“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>V C4:H9 so ocene (vsaka vrstica predmet, vsak stolpec ocenjevanje). a) V I4 povprečna ocena predmeta (kopiramo navzdol). b) V J4 število ocen predmeta. c) V C10 število petic pri ocenjevanju (kopiramo v desno). d) V C11 število negativnih ocen vseh predmetov.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Izberi funkcijo: štetje s pogojem COUNTIF, vsota s pogojem SUMIF, izbira med vrednostma IF.</p><div class="na-nalogi"><p>a) AVERAGE, b) COUNT, c) in d) COUNTIF.</p></div></li>
               <li><p class="korak">Zapiši obseg za prvo celico in pogoj (kot besedilo v narekovajih, če vsebuje primerjavo).</p><div class="na-nalogi"><p>a) <code class="k">=AVERAGE(C4:H4)</code>, b) <code class="k">=COUNT(C4:H4)</code>, c) <code class="k">=COUNTIF(C4:C9;5)</code>, d) <code class="k">=COUNTIF(C4:H9;1)</code>.</p></div></li>
               <li><p class="korak">Premisli kopiranje in zakleni, kar se ne sme premikati.</p><div class="na-nalogi"><p>a) do c) kopiramo, obsegi se morajo premikati, $ ni potreben. d) je ena sama celica.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> V F5 izpiši „DA“, če je zaloga v D5 manjša od 3, sicer „NE“.</p><p><code class="k">=IF(D5&lt;3;"DA";"NE")</code></p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Seštej prodajne cene (F6:F15) artiklov, ki imajo rok uporabe v E6:E15 krajši od 30 dni.</p><p><code class="k">=SUMIF(E6:E15;"&lt;30";F6:F15)</code></p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ocene v B2:B30. Povprečje, število petic, število negativnih.</p><div class="na-nalogi"><p><code class="k">=AVERAGE(B2:B30)</code> <span class="nn-op">/ povprečje</span></p><p><code class="k">=COUNTIF(B2:B30;5)</code> <span class="nn-op">/ petice</span></p><p><code class="k">=COUNTIF(B2:B30;1)</code> <span class="nn-op">/ negativne</span></p></div></li>
+              <li><p class="korak">Cene v C2:C20, zaloga v D2:D20. Vsota cen artiklov z zalogo pod 5 in „NAROČI“ v E2.</p><div class="na-nalogi"><p><code class="k">=SUMIF(D2:D20;"&lt;5";C2:C20)</code> <span class="nn-op">/ vsota s pogojem</span></p><p><code class="k">=IF(D2&lt;5;"NAROČI";"")</code> <span class="nn-op">/ odločitev</span></p><p>E2 kopiramo navzdol, $ ni potreben <span class="nn-op">/ kopiranje</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-21">
-              <h4>Tip 21: Besedilne funkcije in sestavljanje besedila</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Stara koda artikla je v A6 (na primer OVS1234), ime v B6. Nova koda naj bo prva dva znaka stare kode in zadnja dva znaka. V H6 naj piše „Nova koda artikla Ovseni kosmiči je OV34.“.</p></div>
+              <h4>Naloga 21: Besedilne funkcije in sestavljanje besedila</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> iz besedila je treba izrezati del (začetek, konec, sredino) ali sestaviti stavek iz vsebine celic.</p><ul class="kljucne"><li>„prvi znaki“</li><li>„zadnji znak“</li><li>„sestavljena iz“</li><li>„izpiše besedilo“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Stara koda artikla je v A6 (na primer OVS1234), ime v B6. Nova koda naj bo prva dva znaka stare kode in zadnja dva znaka. V H6 naj piše „Nova koda artikla Ovseni kosmiči je OV34.“.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Za vsak del izberi LEFT, RIGHT ali MID (z začetnim mestom in dolžino).</p><div class="na-nalogi"><p><code class="k">LEFT(A6;2)</code> = OV, <code class="k">RIGHT(A6;2)</code> = 34.</p></div></li>
               <li><p class="korak">Dele združi z <code class="k">&amp;</code>, stalno besedilo zapiši v narekovajih.</p><div class="na-nalogi"><p>Nova koda v G6: <code class="k">=LEFT(A6;2)&amp;RIGHT(A6;2)</code>.</p></div></li>
               <li><p class="korak">Za stavek dodaj presledke in ločila v narekovajih.</p><div class="na-nalogi"><p><code class="k">="Nova koda artikla "&amp;B6&amp;" je "&amp;G6&amp;"."</code></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Drugi in zadnji znak kode v A6?</p><p><code class="k">=MID(A6;2;1)&amp;RIGHT(A6;1)</code></p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj <code class="k">SUM(D3:D5;C4:E4)</code> vrne več od vsote vseh petih različnih celic?</p><p>Celica D4 je v obeh obsegih in je prišteta dvakrat.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koda v A2 (npr. KRU2024), ime v B2. Nova koda: prvi trije in zadnja dva znaka. Stavek v D2.</p><div class="na-nalogi"><p><code class="k">LEFT(A2;3)</code> = KRU <span class="nn-op">/ začetek</span></p><p><code class="k">RIGHT(A2;2)</code> = 24 <span class="nn-op">/ konec</span></p><p><code class="k">C2 =LEFT(A2;3)&amp;RIGHT(A2;2)</code> <span class="nn-op">/ združi</span></p><p><code class="k">="Koda za "&amp;B2&amp;" je "&amp;C2&amp;"."</code> <span class="nn-op">/ stavek</span></p></div></li>
+              <li><p class="korak">Ime v A2, priimek v B2. Zapiši inicialki (npr. A. N.).</p><div class="na-nalogi"><p><code class="k">LEFT(A2;1)</code> <span class="nn-op">/ prva črka imena</span></p><p><code class="k">LEFT(B2;1)</code> <span class="nn-op">/ prva črka priimka</span></p><p><code class="k">=LEFT(A2;1)&amp;". "&amp;LEFT(B2;1)&amp;"."</code> <span class="nn-op">/ združi</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -895,14 +921,15 @@ for c in sorted(set(s)):
             <p><strong>Izločitveni kriterij</strong> je tak, da ena njegova vrednost varianto izloči ne glede na vse druge: pri izbiri živali za družino z alergikom je „ima dlako = da“ vedno nesprejemljivo. V tabeli pravil to pokažemo tako, da je pri tej vrednosti rezultat vedno „neprimerno“, ne glede na ostale stolpce.</p>
             <p><strong>Občutljivost</strong> modela (koliko variant loči) povečamo z več vrednostmi na merskih lestvicah, z dodatnimi kriteriji ali s podrobnejšimi pravili. Rezultate variant pogosto primerjamo na <strong>radarskem (polarnem) grafikonu</strong>, kjer ima vsak kriterij svojo os.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-22">
-              <h4>Tip 22: Drevo kriterijev in izločitveni kriterij</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Družina s tremi otroki, od katerih je eden alergičen na dlako, izbira domačo žival. Določi cilje, vsaj pet kriterijev, nariši drevo kriterijev, določi izločitveni kriterij in ga utemelji s tabelo pravil.</p></div>
+              <h4>Naloga 22: Drevo kriterijev in izločitveni kriterij</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je realen odločitveni problem; zahtevajo cilje, kriterije, drevo, lestvice ali pravila.</p><ul class="kljucne"><li>„cilji odločanja“</li><li>„drevo kriterijev“</li><li>„izločitveni kriterij“</li><li>„tabela odločitvenih pravil“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Družina s tremi otroki, od katerih je eden alergičen na dlako, izbira domačo žival. Določi cilje, vsaj pet kriterijev, nariši drevo kriterijev, določi izločitveni kriterij in ga utemelji s tabelo pravil.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Zapiši tri cilje.</p><div class="na-nalogi"><p>Zdravje družine, primernost za otroke, nizki stroški.</p></div></li>
               <li><p class="korak">Iz ciljev izpelji merljive kriterije in jih združi v drevo.</p><div class="na-nalogi"><p>Zdravje: dlaka (da/ne), higiena (slaba/dobra). Otroci: prijaznost (nizka/srednja/visoka), nevarnost (da/ne). Stroški: nakup (€), hrana na mesec (€). Koren: Primernost živali.</p></div></li>
               <li><p class="korak">Poišči kriterij, katerega ena vrednost vedno izloči varianto.</p><div class="na-nalogi"><p>Dlaka = da.</p></div></li>
@@ -914,50 +941,14 @@ for c in sorted(set(s)):
               <tr><td>ne</td><td>dobra</td><td>primerno</td></tr>
             </tbody></table></div></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko pravil ima tabela za kriterij z dvema podkriterijema s 3 in 4 vrednostmi?</p><p>\(3 \cdot 4 = 12\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kako povečaš občutljivost modela za izbiro avtomobila?</p><p>Lestvico porabe razdeliš iz dveh na pet vrednosti in dodaš kriterij varnosti.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izbira avtomobila za družino. Cilji, kriteriji, izločitveni kriterij.</p><div class="na-nalogi"><p>varnost, prostornost, stroški <span class="nn-op">/ cilji</span></p><p>zračne blazine, sedeži, prtljažnik, poraba, cena <span class="nn-op">/ kriteriji</span></p><p>število sedežev \(\lt 5\) <span class="nn-op">/ izločitveni</span></p><p>v tabeli pravil vedno „neprimerno“ <span class="nn-op">/ utemeljitev</span></p></div></li>
+              <li><p class="korak">Izbira stanovanja za študenta. Cilji, kriteriji, izločitveni kriterij.</p><div class="na-nalogi"><p>bližina, stroški, udobje <span class="nn-op">/ cilji</span></p><p>oddaljenost od fakultete, najemnina, velikost, internet <span class="nn-op">/ kriteriji</span></p><p>najemnina nad proračunom <span class="nn-op">/ izločitveni</span></p><p>v tabeli pravil vedno „neprimerno“ <span class="nn-op">/ utemeljitev</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„vhodni podatki“, „izhodni podatki“, „obdelava“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„izvedi algoritem“, „diagram poteka“ (podan)</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„sestavi algoritem“, „nariši diagram poteka“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„koliko primerjav“, „kateri algoritem je boljši“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„objektno, dogodkovno“, „prevajalnik ali tolmač“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„napiši program“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„kaj izpiše program“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>„poišči napako“, „popravi program“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„primarni ključ“, „tip podatka“, „zasnuj tabele“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„poizvedba“, „izberi zapise“, „IN, ALI“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„formula“, „kopiramo v celico“, „$“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>„kaj če“, „iskanje cilja“</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                  <tr><td>„kateri grafikon“, „preglednica ali baza“</td><td><a href="#tip-13">Tip 13</a></td></tr>
-                  <tr><td>„kriteriji, uteži“, „odločitveni model“</td><td><a href="#tip-14">Tip 14</a></td></tr>
-                <tr><td>„napišite funkcijo“, „ki kot parameter dobi tabelo“, „vrne“</td><td><a href="#tip-15">Tip 15</a></td></tr>
-                  <tr><td>„ord“, „chr“, „podniz“, „velike črke“, „niz“</td><td><a href="#tip-16">Tip 16</a></td></tr>
-                  <tr><td>„čim bolj učinkovito“, „vnaprej naračunaj“, „skupno“</td><td><a href="#tip-17">Tip 17</a></td></tr>
-                <tr><td>„diagram E-R“, „števnost“, „razrešite N:M“, „tuji ključi“</td><td><a href="#tip-18">Tip 18</a></td></tr>
-                  <tr><td>„sestavljeni ključ“, „podvojeni atributi“, „metamodel“</td><td><a href="#tip-19">Tip 19</a></td></tr>
-                <tr><td>„IF“, „COUNTIF“, „SUMIF“, „formula, ki jo lahko kopiramo“</td><td><a href="#tip-20">Tip 20</a></td></tr>
-                  <tr><td>„LEFT, RIGHT, MID“, „sestavi besedilo“, „nova koda“</td><td><a href="#tip-21">Tip 21</a></td></tr>
-                <tr><td>„drevo kriterijev“, „izločitveni kriterij“, „odločitvena pravila“, „merska lestvica“</td><td><a href="#tip-22">Tip 22</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -965,13 +956,13 @@ for c in sorted(set(s)):
           </div>
           <div class="info-card">
             <ul>
-              <li>Pri iskanju največjega elementa začneš s 0 namesto s prvim elementom (napačno pri samih negativnih številih).</li>
+              <li>Pri iskanju največjega elementa začneš z 0 namesto s prvim elementom (napačno pri samih negativnih številih).</li>
               <li>Pozabiš, da <code class="k">range(a, b)</code> ne vključi števila b.</li>
               <li>Pri sledenju zanki preveriš pogoj po izvedbi telesa namesto pred njo.</li>
               <li>Za primarni ključ izbereš ime, ISBN ali drugo neenolično polje.</li>
               <li>Telefonsko številko shraniš kot število (izgubi se vodilna ničla).</li>
               <li>Pri kopiranju formule ne zakleneš celice s stalno vrednostjo ($).</li>
-              <li>Pri odločitvenem modelu pri ceni višji ceni daš višjo oceno ali uteži ne seštejejo v 100 %.</li>
+              <li>Pri odločitvenem modelu višji ceni daš višjo oceno ali uteži ne seštejejo v 100 %.</li>
             </ul>
           </div>
         </section>
@@ -987,6 +978,15 @@ for c in sorted(set(s)):
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/informatika/snov/predstavitev_informacije/predstavitev_informacije_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Predstavitev informacije</strong></span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

@@ -31,7 +31,7 @@ export default function ({ serija, pojmi, vprasanja }) {
     [2, "Kaj najprej naredimo, če nam kislina pljusne v oko?", "oko takoj in dolgo spiramo s tekočo vodo", ["oko nevtraliziramo z bazo", "oko zavežemo", "počakamo, da mine"], "Spiranje z veliko vode vsaj 15 minut, nato zdravniška pomoč."],
     [2, "Kako vohamo snov v laboratoriju?", "s pahljanjem hlapov z roko proti nosu", ["neposredno nad posodo", "ne vohamo nikoli, niti s pahljanjem", "z globokim vdihom"], "Z roko pahljamo pare proti sebi, nikoli ne vdihnemo neposredno."],
     [2, "Kam zavržemo ostanke organskih topil?", "v posebej označeno posodo za odpadna topila", ["v odtok", "v koš za smeti", "jih izlijemo na prostem"], "Organska topila so nevarni odpadki."],
-    [2, "Kako segrevamo tekočino v epruveti?", "poševno, z odprtino stran od sebe in drugih", ["navpično nad plamenom", "z zamaško na epruveti", "z odprtino proti sebi"], "Tako preprečimo, da bi vrela tekočina brizgnila v koga."],
+    [2, "Kako segrevamo tekočino v epruveti?", "poševno, z odprtino stran od sebe in drugih", ["navpično nad plamenom", "z zamaškom na epruveti", "z odprtino proti sebi"], "Tako preprečimo, da bi vrela tekočina brizgnila v koga."],
     [2, "Katera oznaka na steklovini pomeni, da je umerjena na izliv?", "Ex", ["In", "TD", "A"], "Ex pomeni, da izlije označeno prostornino; In pomeni, da jo vsebuje."],
     [3, "S katerim pripomočkom najnatančneje odmerimo 25,00 mL raztopine?", "polnilna pipeta", ["merilni valj", "čaša", "erlenmajerica"], "Polnilna pipeta ima najmanjšo napako."],
     [3, "Kako ločimo zmes vode in olja?", "z lijem ločnikom", ["s filtracijo", "z destilacijo pri 100 °C", "s kristalizacijo"], "Tekočini se ne mešata in imata različni gostoti."],

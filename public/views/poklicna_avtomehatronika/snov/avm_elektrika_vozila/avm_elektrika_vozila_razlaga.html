@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Električni sistem vozila — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Električni sistem vozila za poklicno maturo iz avtomehatronike: Akumulator, alternator, zaganjalnik, električne sheme, merjenje z multimetrom.">
+  <meta name="description" content="Električni sistem vozila za poklicno maturo iz avtomehatronike: akumulator, alternator, zaganjalnik, električne sheme, merjenje z multimetrom.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Akumulator, alternator, zaganjalnik</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Meritve in sheme</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -64,21 +63,26 @@
             <ul>
               <li><strong>akumulator</strong> 12 V: 6 celic po 2,1 V; kapaciteta [Ah], zagonski tok [A, EN]; polnjen 12,6–12,8 V, pod 12,2 V izpraznjen; v vozilih s start-stop AGM ali EFB,</li>
               <li><strong>alternator</strong>: trifazni generator z diodnim mostičem, regulator drži 13,8–14,6 V,</li>
-              <li><strong>zaganjalnik</strong>: enosmerni motor s elektromagnetnim stikalom in zobnikom v vztrajnik (velik tok, 100–300 A),</li>
+              <li><strong>zaganjalnik</strong>: enosmerni motor z elektromagnetnim stikalom in zobnikom v vztrajnik (velik tok, 100–300 A),</li>
               <li>odklop akumulatorja: najprej <strong>minus</strong>, priklop najprej <strong>plus</strong>.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Diagnoza praznjenja akumulatorja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Akumulator je zjutraj prazen. Kako preveriš mirovni tok?</p></div>
+              <h4>Naloga 1: Diagnoza praznjenja akumulatorja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »mirovni tok«, »praznjenje«.</p><ul class="kljucne"><li>„akumulator“</li><li>„meritev“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Akumulator je zjutraj prazen. Kako preveriš mirovni tok?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Vozilo v mirovanje.</p><div class="na-nalogi"><p>Zakleni, počakaj, da se krmilniki uspavajo (do 30 min).</p></div></li>
               <li><p class="korak">Ampermeter zaporedno na minus pol.</p><div class="na-nalogi"><p>Dovoljeno do okoli 50 mA.</p></div></li>
               <li><p class="korak">Iskanje porabnika.</p><div class="na-nalogi"><p>Izvleci varovalke eno po eno in opazuj tok.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Akumulator vozila z alarmom je zjutraj prazen.</p><div class="na-nalogi"><p>zakleni, počakaj 30 min, da se krmilniki uspavajo <span class="nn-op">/ mirovanje</span></p><p>izmerjeno 180 mA &gt; 50 mA → prevelik mirovni tok <span class="nn-op">/ ampermeter na minus pol</span></p><p>brez varovalke radia tok pade na 30 mA → krivec je radio <span class="nn-op">/ iskanje porabnika</span></p></div></li>
+              <li><p class="korak">Akumulator je po vikendu prazen.</p><div class="na-nalogi"><p>zakleni, počakaj 30 min, da se krmilniki uspavajo <span class="nn-op">/ mirovanje</span></p><p>izmerjeno 400 mA &gt; 50 mA → prevelik mirovni tok <span class="nn-op">/ ampermeter na minus pol</span></p><p>brez varovalke luči prtljažnika tok pade na 25 mA → stikalo pokrova <span class="nn-op">/ iskanje porabnika</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -107,39 +111,27 @@
             </div>
             <p>Oznake sponk (DIN 72552): 30 stalni plus, 15 plus po vžigu, 31 masa, 50 zaganjalnik.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Upornost žarnice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Žarnica 55 W, 12 V. Tok in upornost?</p></div>
+              <h4>Naloga 2: Upornost žarnice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »izračunaj tok«, »upornost«.</p><ul class="kljucne"><li>„Ohmov zakon“</li><li>„moč“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Žarnica 55 W, 12 V. Tok in upornost?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Tok.</p><div class="na-nalogi"><p>I = 55/12 ≈ 4,6 A.</p></div></li>
               <li><p class="korak">Upornost v obratovanju.</p><div class="na-nalogi"><p>R = 12/4,6 ≈ 2,6 Ω.</p></div></li>
               <li><p class="korak">Opomba.</p><div class="na-nalogi"><p>Hladna nitka ima manjšo upornost.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Žarnica 21 W, 12 V. Tok in upornost?</p><div class="na-nalogi"><p>I = 21 / 12 = 1,75 A <span class="nn-op">/ I = P / U</span></p><p>R = 12 / 1,75 ≈ 6,9 Ω <span class="nn-op">/ R = U / I</span></p><p>hladna nitka ima manjšo upornost <span class="nn-op">/ opomba</span></p></div></li>
+              <li><p class="korak">Žarnica 5 W, 12 V. Tok in upornost?</p><div class="na-nalogi"><p>I = 5 / 12 ≈ 0,42 A <span class="nn-op">/ I = P / U</span></p><p>R = 12 / 0,42 ≈ 28,8 Ω <span class="nn-op">/ R = U / I</span></p><p>hladna nitka ima manjšo upornost <span class="nn-op">/ opomba</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Diagnoza praznjenja akumulatorja</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Upornost žarnice</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -153,6 +145,19 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_avtomehatronika/snov/avm_zavore_krmilje/avm_zavore_krmilje_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Zavore, krmilje in vzmetenje</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_avtomehatronika/snov/avm_elektronika_diagnostika/avm_elektronika_diagnostika_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Senzorji, aktuatorji, vodila in diagnostika</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
 
       </div>

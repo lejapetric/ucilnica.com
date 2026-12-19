@@ -3,13 +3,19 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { PAKETI } from "../utils/dostop.js";
 
-// Tipi šol: srednja strokovna šola → poklicna matura, gimnazija → splošna matura.
-export const TIPI_SOL = ["gimnazija", "srednja_strokovna"];
+// Tipi šol: srednja strokovna šola → poklicna matura, gimnazija → splošna matura,
+// neznano = uporabnik vrste šole (še) ni izbral (privzeto ob registraciji).
+export const TIPI_SOL = ["neznano", "gimnazija", "srednja_strokovna"];
 export const RAVNI = ["osnovna", "visja"];
 
 const uporabnikSchema = new mongoose.Schema(
   {
-    ime: { type: String, required: true, trim: true, maxlength: 100 },
+    // Uporabniško ime (prikaz na strani); edinstvenost ne glede na velike/male črke
+    // zagotavlja uporabniskoImeKljuc (nastavi se samodejno).
+    uporabniskoIme: { type: String, trim: true, maxlength: 30 },
+    uporabniskoImeKljuc: { type: String, index: { unique: true, sparse: true } },
+    // Ime, priimek in starost se ob registraciji ne vpisujejo več (ostanejo pri starejših računih).
+    ime: { type: String, trim: true, maxlength: 100, default: "" },
     priimek: { type: String, trim: true, maxlength: 100, default: "" },
     starost: { type: Number, min: 10, max: 120 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
@@ -20,6 +26,9 @@ const uporabnikSchema = new mongoose.Schema(
     // sha256 žetona iz povezave v e-pošti (sam žeton gre samo v e-pošto)
     potrditevHash: { type: String, select: false, index: { sparse: true } },
     potrditevVelja: { type: Date, select: false },
+    // Pozabljeno geslo: sha256 enkratnega žetona iz e-pošte in do kdaj velja (1 ura)
+    ponastavitevHash: { type: String, select: false, index: { sparse: true } },
+    ponastavitevVelja: { type: Date, select: false },
     // Poveča se ob spremembi gesla: vse prej izdane prijave (piškotki) prenehajo veljati
     sejaVerzija: { type: Number, default: 0 },
     // Blokiran račun se ne more prijaviti (nastavi admin); ob blokiranju se odjavi z vseh naprav
@@ -28,10 +37,12 @@ const uporabnikSchema = new mongoose.Schema(
     blokiranOb: Date,
     // Zadnji obisk strani (na ~10 minut natančno), za število aktivnih uporabnikov na admin strani
     zadnjiObisk: { type: Date, index: true },
+    // Skupni aktivni čas na strani v sekundah (od začetka merjenja), za admin stran
+    casNaStrani: { type: Number, default: 0 },
 
     // Profil
     slika: { type: String, maxlength: 120_000 }, // data:image/jpeg;base64,… (pomanjšana v brskalniku)
-    tipSole: { type: String, enum: TIPI_SOL, default: "gimnazija" },
+    tipSole: { type: String, enum: TIPI_SOL, default: "neznano" },
     letnik: { type: Number, min: 1, max: 4 },
     letoMature: { type: Number, min: 2000, max: 2100 },
     ravenMatematike: { type: String, enum: RAVNI },
@@ -87,6 +98,8 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.gesloHash;
         delete ret.potrditevHash;
         delete ret.potrditevVelja;
+        delete ret.ponastavitevHash;
+        delete ret.ponastavitevVelja;
         delete ret.obdelanaPlacila;
         delete ret.stripeKupec;
         delete ret.podatkiZaRacun;
@@ -95,12 +108,21 @@ const uporabnikSchema = new mongoose.Schema(
         delete ret.blokiranRazlog;
         delete ret.blokiranOb;
         delete ret.zadnjiObisk;
+        delete ret.casNaStrani;
         delete ret.__v;
+        delete ret.uporabniskoImeKljuc;
         return ret;
       },
     },
   }
 );
+
+// ključ za edinstvenost (male črke) sledi uporabniškemu imenu
+uporabnikSchema.path("uporabniskoIme").set(function (v) {
+  const ime = typeof v === "string" ? v.trim() : v;
+  this.uporabniskoImeKljuc = ime ? ime.toLowerCase() : undefined;
+  return ime;
+});
 
 uporabnikSchema.methods.nastaviGeslo = async function (geslo) {
   this.gesloHash = await bcrypt.hash(geslo, 12);

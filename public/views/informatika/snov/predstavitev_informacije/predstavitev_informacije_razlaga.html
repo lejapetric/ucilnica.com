@@ -24,11 +24,11 @@
 <header class="page-header">
           <span class="page-eyebrow">Informatika · Snov · 4.3</span>
           <h1>Predstavitev informacije</h1>
-          <p>Ista informacija je lahko zapisana z besedilom, sliko, zvokom ali videom. Tu je, kako računalnik zapiše vsako od teh oblik, koliko prostora zapis potrebuje, kako ga zgostimo in kako informacijo kakovostno predstavimo v dokumentu, na prosojnicah in na spletu. Pod razlago so vsi tipi nalog, ki se pojavijo pri tem sklopu.</p>
+          <p>Ista informacija je lahko zapisana z besedilom, sliko, zvokom ali videom. Tu je, kako računalnik zapiše vsako od teh oblik, koliko prostora zapis potrebuje, kako ga zgostimo in kako informacijo kakovostno predstavimo v dokumentu, na prosojnicah in na spletu. Pod razlago so vse vrste nalog, ki se pojavijo pri tem sklopu.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>9</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>17</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~60 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>60 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -60,7 +60,6 @@
             <li><a href="#sklop-7"><span class="kazalo-st">7</span> Predstavitev na svetovnem spletu</a></li>
             <li><a href="#sklop-8"><span class="kazalo-st">8</span> Zapis števil v računalniku</a></li>
             <li><a href="#sklop-9"><span class="kazalo-st">9</span> HTML v praksi: poti, obrazci, večpredstavnost</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -101,49 +100,55 @@
           <h4>Koliko bitov potrebujemo za znak</h4>
 <p>Če ima abeceda \(N\) različnih znakov, za zapis enega znaka potrebujemo najmanj \(k\) bitov, kjer je \(2^k \ge N\). Primer z mature: zapis DNA ima le štiri znake A, C, G in T, zato zadoščata <strong>2 bita na nukleotid</strong> (00, 01, 10, 11). Z ASCII-črkami (8 bitov na znak) je zapis 16 milijard nukleotidov velik 16 GB, z 2 bitoma pa le 4 GB, kar je 4-krat manj in lahko gre v delovni pomnilnik. Za 26 črk potrebujemo 5 bitov (\(2^5 = 32\)), za 10 števk 4 bite.</p>
             </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Pretvarjanje med številskimi sistemi</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pretvori desetiško število 214 v dvojiški in šestnajstiški zapis. Koliko je \(1011\,0011_2\) desetiško?</p></div>
+              <h4>Naloga 1: Pretvarjanje med številskimi sistemi</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> število je zapisano v enem sistemu, iščejo zapis v drugem; ali pa gre za barvo v zapisu #RRGGBB.</p><ul class="kljucne"><li>„dvojiško, binarno“</li><li>„šestnajstiško, heksadecimalno“</li><li>„pretvori“</li><li>„#FF8000“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Iz desetiškega v dvojiško: deli z 2 in zapisuj ostanke; preberi jih od zadnjega proti prvemu.</p><div class="na-nalogi"><p>214 : 2 = 107 (0), 107 : 2 = 53 (1), 53 : 2 = 26 (1), 26 : 2 = 13 (0), 13 : 2 = 6 (1), 6 : 2 = 3 (0), 3 : 2 = 1 (1), 1 : 2 = 0 (1). Torej \(214 = 1101\,0110_2\).</p></div></li>
-              <li><p class="korak">Iz dvojiškega v šestnajstiško: bite od desne razdeli v skupine po štiri in vsako zapiši z eno števko.</p><div class="na-nalogi"><p>\(1101 = 13 = \text{D}\), \(0110 = 6\), torej \(214 = \text{D6}_{16}\).</p></div></li>
-              <li><p class="korak">Iz dvojiškega v desetiško: seštej vrednosti mest (128, 64, 32, 16, 8, 4, 2, 1), kjer je enica.</p><div class="na-nalogi"><p>\(1011\,0011_2 = 128 + 32 + 16 + 2 + 1 = 179\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Pretvori desetiško število 214 v dvojiški in šestnajstiški zapis. Koliko je \(1011\,0011_2\) desetiško?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Iz desetiškega v dvojiško: deli z 2, ostanke beri od spodaj navzgor.</p><div class="na-nalogi"><p>214 : 2 = 107, ostanek 0 <span class="nn-op">/ 1. ostanek</span></p><p>107 : 2 = 53, ostanek 1</p><p>53 : 2 = 26 (1), 26 : 2 = 13 (0)</p><p>13 : 2 = 6 (1), 6 : 2 = 3 (0)</p><p>3 : 2 = 1 (1), 1 : 2 = 0 (1) <span class="nn-op">/ zadnji ostanek</span></p><p>\(214 = 1101\,0110_2\) <span class="nn-op">/ beri navzgor</span></p></div></li>
+              <li><p class="korak">Iz dvojiškega v šestnajstiško: skupine po 4 bite.</p><div class="na-nalogi"><p>\(1101 = 13 = \text{D}\), \(0110 = 6\) <span class="nn-op">/ skupini</span></p><p>\(214 = \text{D6}_{16}\) <span class="nn-op">/ rezultat</span></p></div></li>
+              <li><p class="korak">Iz dvojiškega v desetiško: seštej vrednosti mest z enico.</p><div class="na-nalogi"><p>\(1011\,0011_2 = 128 + 32 + 16 + 2 + 1\) <span class="nn-op">/ mesta z 1</span></p><p>\(= 179\) <span class="nn-op">/ vsota</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Katera barva je #FF8000?</p><p>R = FF = 255, G = 80 = 128, B = 00 = 0: oranžna.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Koliko je največje število, ki ga zapišemo z 8 biti?</p><p>\(1111\,1111_2 = 255\) (vseh vrednosti je 256).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Pretvori 75 v dvojiško in šestnajstiško.</p><div class="na-nalogi"><p>75 : 2 = 37 (1), 37 : 2 = 18 (1), 18 : 2 = 9 (0) <span class="nn-op">/ ostanki</span></p><p>9 : 2 = 4 (1), 4 : 2 = 2 (0), 2 : 2 = 1 (0), 1 : 2 = 0 (1) <span class="nn-op">/ ostanki</span></p><p>\(75 = 100\,1011_2\) <span class="nn-op">/ beri navzgor</span></p><p>\(0100 = 4\), \(1011 = \text{B}\): \(4\text{B}_{16}\) <span class="nn-op">/ skupine po 4</span></p></div></li>
+              <li><p class="korak">Koliko je \(\text{3F}_{16}\) desetiško in dvojiško?</p><div class="na-nalogi"><p>\(3 \cdot 16 + 15 = 63\) <span class="nn-op">/ desetiško</span></p><p>\(3 = 0011\), \(\text{F} = 1111\) <span class="nn-op">/ vsaka števka 4 biti</span></p><p>\(0011\,1111_2\) <span class="nn-op">/ dvojiško</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Posnetek ali opis, izbira oblike zapisa</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za vsak primer določi, ali je bolje uporabiti posnetek ali opis, in predlagaj obliko zapisa: (a) logotip šole, ki bo na vizitkah in na velikem plakatu; (b) fotografija razreda; (c) skladba za klavir, ki jo bo predvajal računalnik; (d) pogodba, ki je ne smejo spreminjati.</p></div>
+              <h4>Naloga 2: Posnetek ali opis, izbira oblike zapisa</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisana je vsebina in njen namen, iščejo primeren način predstavitve ali obliko datoteke.</p><ul class="kljucne"><li>„posnetek ali opis“</li><li>„v kateri obliki shraniš“</li><li>„MIME“</li><li>„utemelji izbiro“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za vsak primer določi, ali je bolje uporabiti posnetek ali opis, in predlagaj obliko zapisa:</p><p class="izjave-seznam">(a) logotip šole, ki bo na vizitkah in na velikem plakatu<br>(b) fotografija razreda<br>(c) skladba za klavir, ki jo bo predvajal računalnik<br>(d) pogodba, ki je ne smejo spreminjati.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ali vsebina izvira iz resničnega sveta (fotografija, govor) ali jo lahko opišemo z liki, notami, znaki?</p><div class="na-nalogi"><p>(a) logotip so liki, (b) fotografija je resnični prizor, (c) note je mogoče opisati, (d) besedilo.</p></div></li>
               <li><p class="korak">Upoštevaj namen: povečevanje, tisk, splet, urejanje, nespremenljivost.</p><div class="na-nalogi"><p>(a) se mora povečevati brez izgube, (d) mora ostati nespremenjen.</p></div></li>
               <li><p class="korak">Izberi obliko in jo utemelji.</p><div class="na-nalogi"><p>(a) opis, vektorsko (SVG, PDF); (b) posnetek, JPEG; (c) opis, MIDI; (d) PDF, po možnosti z elektronskim podpisom.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Katera zvrst MIME je spletna stran?</p><p><code class="k">text/html</code>.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je odprti standard boljša izbira za dolgoročno hrambo?</p><p>Opis zapisa je javen, zato ga bodo programi znali brati tudi, ko izvirnega programa ne bo več.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Posnetek ali opis: a) zemljevid poti za tisk v velikem formatu, b) posnetek predavanja, c) tabela ocen za oddajo.</p><div class="na-nalogi"><p>a) opis: vektorsko (SVG, PDF) <span class="nn-op">/ povečevanje</span></p><p>b) posnetek: MP4 <span class="nn-op">/ resnični svet</span></p><p>c) opis: PDF <span class="nn-op">/ nespremenljivost</span></p></div></li>
+              <li><p class="korak">Posnetek ali opis: a) fotografija dogodka za splet, b) shema vezja, c) zvonjenje telefona iz not.</p><div class="na-nalogi"><p>a) posnetek: JPEG <span class="nn-op">/ resnični prizor</span></p><p>b) opis: SVG <span class="nn-op">/ liki</span></p><p>c) opis: MIDI <span class="nn-op">/ note</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Zgoščevanje in razmerje stiskanja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vrstica črno-bele slike je <code class="k">BBBBBBBBCCCBBBBBBBBBBBBB</code> (B bela, C črna točka). Zapiši jo s kodiranjem ponovitev in izračunaj razmerje stiskanja, če vsak znak zavzame en bajt. Ali je to zgoščevanje izgubno?</p></div>
+              <h4>Naloga 3: Zgoščevanje in razmerje stiskanja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> sprašujejo po zgoščenem zapisu, razmerju velikosti pred in po stiskanju, ali po razliki med izgubnim in brezizgubnim stiskanjem.</p><ul class="kljucne"><li>„stisni, zgosti“</li><li>„razmerje stiskanja“</li><li>„izgubno, brezizgubno“</li><li>„RLE, ZIP“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Poišči zaporedja enakih znakov in vsako zapiši kot število ponovitev in znak.</p><div class="na-nalogi"><p>8 B, 3 C, 13 B: <code class="k">8B3C13B</code>.</p></div></li>
-              <li><p class="korak">Preštej velikost pred in po stiskanju ter izračunaj razmerje.</p><div class="na-nalogi"><p>Pred: 24 B, po: 7 B; razmerje \(24 : 7 \approx 3{,}4 : 1\).</p></div></li>
-              <li><p class="korak">Ugotovi, ali se izvirnik da natančno obnoviti.</p><div class="na-nalogi"><p>Da, zato je brezizgubno.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Vrstica črno-bele slike je <code class="k">BBBBBBBBCCCBBBBBBBBBBBBB</code> (B bela, C črna točka). Zapiši jo s kodiranjem ponovitev in izračunaj razmerje stiskanja, če vsak znak zavzame en bajt. Ali je to zgoščevanje izgubno?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Poišči zaporedja enakih znakov.</p><div class="na-nalogi"><p>8 B, 3 C, 13 B <span class="nn-op">/ čete</span></p><p><code class="k">8B3C13B</code> <span class="nn-op">/ zapis</span></p></div></li>
+              <li><p class="korak">Izračunaj razmerje stiskanja.</p><div class="na-nalogi"><p>pred: 24 B, po: 7 B <span class="nn-op">/ velikosti</span></p><p>\(24 : 7 \approx 3{,}4 : 1\) <span class="nn-op">/ razmerje</span></p></div></li>
+              <li><p class="korak">Ugotovi, ali se izvirnik obnovi natančno.</p><div class="na-nalogi"><p>da: brezizgubno <span class="nn-op">/ vrsta</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Fotografija ima nestisnjena 24 MB, kot JPEG 3 MB. Kolikšno je razmerje stiskanja?</p><p>\(8 : 1\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj RLE slabo stisne fotografijo?</p><p>V fotografiji se sosednje točke skoraj vedno razlikujejo, zato ni dolgih ponovitev.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Vrstica CCCCCBBBBBBBBBBBBBBBCCCC. Zapiši s ponovitvami in razmerje.</p><div class="na-nalogi"><p>5 C, 15 B, 4 C <span class="nn-op">/ čete</span></p><p><code class="k">5C15B4C</code>: 7 B <span class="nn-op">/ zapis</span></p><p>\(24 : 7 \approx 3{,}4 : 1\) <span class="nn-op">/ razmerje</span></p></div></li>
+              <li><p class="korak">Fotografija ima nestisnjena 24 MB, kot JPEG 3 MB. Razmerje?</p><div class="na-nalogi"><p>\(\frac{24}{3} = 8\) <span class="nn-op">/ izvirna : stisnjena</span></p><p>\(8 : 1\), izgubno <span class="nn-op">/ razmerje, vrsta</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -182,36 +187,39 @@
             </ul>
             <p><strong>Tabela</strong> je primerna za podatke, ki jih primerjamo po več lastnostih; imeti mora naslov, glavo stolpcev in enote. Pri daljših besedilih uporabljamo <strong>navajanje virov</strong> (literatura po dogovorjenem standardu), <strong>kazala</strong> (vsebine, slik, stvarno kazalo), sprotne opombe in samodejno številčenje. <strong>Spajanje dokumentov</strong> (zlivanje pošte) združi vzorčni dopis s seznamom naslovnikov (iz preglednice ali baze) in izdela osebno pismo za vsakega. <strong>Namizno založništvo</strong> so programi (na primer Scribus, Adobe InDesign) za natančno postavitev časopisov, revij, letakov in knjig za tisk.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Velikost besedila v kodni tabeli</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko bajtov zavzame beseda „Čebelica“ v kodni tabeli Windows-1250, v UTF-8 in v UTF-16? Ali jo lahko zapišemo v ASCII?</p></div>
+              <h4>Naloga 4: Velikost besedila v kodni tabeli</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podano je besedilo ali število znakov in kodna tabela, iščejo velikost zapisa ali število znakov, ki jih tabela zmore.</p><ul class="kljucne"><li>„ASCII“</li><li>„UTF-8, Unicode“</li><li>„koliko bajtov“</li><li>„šumniki“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Preštej znake (tudi presledke in ločila) in posebej znake zunaj ASCII.</p><div class="na-nalogi"><p>8 znakov, od tega en (Č) zunaj ASCII.</p></div></li>
-              <li><p class="korak">Določi velikost vsakega znaka v izbrani tabeli.</p><div class="na-nalogi"><p>Windows-1250: vsi po 1 B. UTF-8: znaki ASCII 1 B, Č 2 B. UTF-16: vsi po 2 B.</p></div></li>
-              <li><p class="korak">Seštej.</p><div class="na-nalogi"><p>Windows-1250: 8 B; UTF-8: \(7 + 2 = 9\) B; UTF-16: 16 B. V ASCII ni mogoče, ker ASCII nima črke Č.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko bajtov zavzame beseda „Čebelica“ v kodni tabeli Windows-1250, v UTF-8 in v UTF-16? Ali jo lahko zapišemo v ASCII?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preštej znake in znake zunaj ASCII.</p><div class="na-nalogi"><p>„Čebelica“: 8 znakov <span class="nn-op">/ vsi znaki</span></p><p>Č zunaj ASCII <span class="nn-op">/ poseben znak</span></p></div></li>
+              <li><p class="korak">Seštej po tabelah.</p><div class="na-nalogi"><p>Windows-1250: \(8 \cdot 1 = 8\) B <span class="nn-op">/ 1 B na znak</span></p><p>UTF-8: \(7 \cdot 1 + 2 = 9\) B <span class="nn-op">/ Č 2 B</span></p><p>UTF-16: \(8 \cdot 2 = 16\) B <span class="nn-op">/ 2 B na znak</span></p><p>ASCII: ni mogoče, nima Č <span class="nn-op">/ ASCII</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko prostora potrebuje 2000 znakov angleškega besedila v ASCII?</p><p>2000 B (vsak znak v 1 B).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Na spletni strani se namesto „š“ pokaže „Å¡“. Zakaj?</p><p>Besedilo je zapisano v UTF-8, brskalnik pa ga bere kot drugo kodno tabelo; v glavi strani je treba navesti <code class="k">&lt;meta charset="UTF-8"&gt;</code>.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Koliko bajtov zavzame „Žabica“ v Windows-1250, UTF-8, UTF-16?</p><div class="na-nalogi"><p>6 znakov, Ž zunaj ASCII <span class="nn-op">/ štetje</span></p><p>Windows-1250: 6 B <span class="nn-op">/ 1 B</span></p><p>UTF-8: \(5 + 2 = 7\) B <span class="nn-op">/ Ž 2 B</span></p><p>UTF-16: 12 B <span class="nn-op">/ 2 B</span></p></div></li>
+              <li><p class="korak">Koliko bajtov zavzame „šolski čas“ v UTF-8?</p><div class="na-nalogi"><p>10 znakov s presledkom <span class="nn-op">/ štetje</span></p><p>š in č zunaj ASCII <span class="nn-op">/ posebna</span></p><p>\(8 \cdot 1 + 2 \cdot 2 = 12\) B <span class="nn-op">/ UTF-8</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-5">
-              <h4>Tip 5: Slogi, predloge in spajanje dokumentov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dijak piše 30 strani dolgo seminarsko nalogo s poglavji, slikami in viri. Mentor želi, da so vsi naslovi poglavij modri in da je na začetku kazalo vsebine. Šola pa želi vsem 150 staršem poslati vabilo z njihovim imenom. Opiši najprimernejši postopek za oboje.</p></div>
+              <h4>Naloga 5: Slogi, predloge in spajanje dokumentov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je daljši dokument ali množično pošiljanje, iščejo primeren način oblikovanja, samodejna kazala ali osebna pisma.</p><ul class="kljucne"><li>„slog“</li><li>„predloga“</li><li>„kazalo vsebine“</li><li>„spajanje, zlivanje pošte“</li><li>„logične in fizične sestavine“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Dijak piše 30 strani dolgo seminarsko nalogo s poglavji, slikami in viri. Mentor želi, da so vsi naslovi poglavij modri in da je na začetku kazalo vsebine. Šola pa želi vsem 150 staršem poslati vabilo z njihovim imenom. Opiši najprimernejši postopek za oboje.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi logično zgradbo dokumenta (naslovi, odstavki, napisi slik).</p><div class="na-nalogi"><p>Naslovi poglavij in podpoglavij, navadni odstavki, napisi slik, seznam virov.</p></div></li>
               <li><p class="korak">Vsaki logični sestavini dodeli slog; spremembe videza delaj v slogu, ne neposredno.</p><div class="na-nalogi"><p>Naslovom dodeli Naslov 1 in Naslov 2; barvo spremeni v slogu Naslov 1, in vsi naslovi postanejo modri.</p></div></li>
               <li><p class="korak">Uporabi samodejne funkcije: kazalo, napise, navajanje virov.</p><div class="na-nalogi"><p>Kazalo vsebine izdela program iz slogov naslovov in ga posodobi s klikom.</p></div></li>
               <li><p class="korak">Za množična osebna pisma uporabi spajanje: vzorčni dopis + seznam podatkov.</p><div class="na-nalogi"><p>Vabilo z oznakami polj (ime, priimek), seznam staršev v preglednici, spajanje izdela 150 pisem.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Ali je „pisava Arial 12 pt“ logična ali fizična sestavina?</p><p>Fizična.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj podjetje uporablja predlogo za dopise?</p><p>Vsi dopisi so enotni (logotip, glava, slogi) in hitreje izdelani.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Dijak piše diplomsko s 50 slikami; vse napise slik želi oštevilčiti in imeti seznam slik. Postopek?</p><div class="na-nalogi"><p>logična zgradba: napisi slik <span class="nn-op">/ sestavina</span></p><p>vstavi napis (samodejna številka) <span class="nn-op">/ napisi</span></p><p>seznam slik iz napisov <span class="nn-op">/ samodejno</span></p></div></li>
+              <li><p class="korak">Društvo pošlje 300 članom potrdilo o plačilu članarine z zneskom. Postopek?</p><div class="na-nalogi"><p>vzorčni dopis s polji ime, znesek <span class="nn-op">/ dopis</span></p><p>seznam članov v preglednici <span class="nn-op">/ podatki</span></p><p>spajanje izdela 300 potrdil <span class="nn-op">/ spajanje</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -262,50 +270,56 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-6">
-              <h4>Tip 6: Velikost slike</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko prostora zavzame nestisnjena slika z ločljivostjo 1920 × 1080 in 24-bitno barvno globino? Koliko bi zavzela, če bi bila v 256 sivinah? Shranjena kot JPEG zavzame 0,8 MB; kolikšno je razmerje stiskanja?</p></div>
+              <h4>Naloga 6: Velikost slike</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podana sta ločljivost in barvna globina ali število barv; iščejo velikost datoteke, število barv ali razmerje stiskanja.</p><ul class="kljucne"><li>„ločljivost“</li><li>„barvna globina“</li><li>„koliko barv“</li><li>„velikost nestisnjene slike“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Izračunaj število točk.</p><div class="na-nalogi"><p>\(1920 \cdot 1080 = 2\,073\,600\) točk.</p></div></li>
-              <li><p class="korak">Določi bite na točko. Iz števila barv \(n\) dobiš \(k = \log_2 n\) (zaokroženo navzgor).</p><div class="na-nalogi"><p>24 bitov = 3 B; 256 sivin: \(\log_2 256 = 8\) bitov = 1 B.</p></div></li>
-              <li><p class="korak">Pomnoži in pretvori v ustrezno enoto.</p><div class="na-nalogi"><p>\(2\,073\,600 \cdot 3\ \text{B} = 6\,220\,800\ \text{B} \approx 6{,}2\ \text{MB}\); v sivinah \(2{,}1\ \text{MB}\).</p></div></li>
-              <li><p class="korak">Razmerje stiskanja: izvirna velikost proti stisnjeni.</p><div class="na-nalogi"><p>\(6{,}2/0{,}8 \approx 7{,}8 : 1\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko prostora zavzame nestisnjena slika z ločljivostjo 1920 × 1080 in 24-bitno barvno globino? Koliko bi zavzela, če bi bila v 256 sivinah? Shranjena kot JPEG zavzame 0,8 MB; kolikšno je razmerje stiskanja?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izračunaj število točk.</p><div class="na-nalogi"><p>\(1920 \cdot 1080 = 2\,073\,600\) točk <span class="nn-op">/ š · v</span></p></div></li>
+              <li><p class="korak">Določi bajte na točko.</p><div class="na-nalogi"><p>24 bitov = 3 B <span class="nn-op">/ barve</span></p><p>256 sivin: \(\log_2 256 = 8\) bitov = 1 B <span class="nn-op">/ sivine</span></p></div></li>
+              <li><p class="korak">Pomnoži.</p><div class="na-nalogi"><p>\(2\,073\,600 \cdot 3 \approx 6{,}2\ \text{MB}\) <span class="nn-op">/ barvna</span></p><p>\(2\,073\,600 \cdot 1 \approx 2{,}1\ \text{MB}\) <span class="nn-op">/ sivinska</span></p></div></li>
+              <li><p class="korak">Razmerje stiskanja.</p><div class="na-nalogi"><p>\(\frac{6{,}2}{0{,}8} \approx 7{,}8 : 1\) <span class="nn-op">/ izvirna : JPEG</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko barv omogoča 16-bitna barvna globina?</p><p>\(2^{16} = 65\,536\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Ikona 32 × 32 točk s 16 barvami?</p><p>4 biti na točko: \(32 \cdot 32 \cdot 4 = 4096\) bitov = 512 B.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Ikona 32 × 32 točk s 16 barvami.</p><div class="na-nalogi"><p>\(32 \cdot 32 = 1024\) točk <span class="nn-op">/ š · v</span></p><p>\(\log_2 16 = 4\) biti <span class="nn-op">/ biti na točko</span></p><p>\(1024 \cdot 4 = 4096\) bitov = 512 B <span class="nn-op">/ velikost</span></p></div></li>
+              <li><p class="korak">Slika 800 × 600, 24-bitna barva.</p><div class="na-nalogi"><p>\(800 \cdot 600 = 480\,000\) točk <span class="nn-op">/ š · v</span></p><p>3 B na točko <span class="nn-op">/ 24 bitov</span></p><p>\(480\,000 \cdot 3 = 1\,440\,000\ \text{B} \approx 1{,}4\ \text{MB}\) <span class="nn-op">/ velikost</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-7">
-              <h4>Tip 7: Ločljivost in velikost odtisa</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fotografija ima 3000 × 2000 točk. Kako velika bo natisnjena pri 300 dpi? Ali je primerna za plakat velikosti 60 × 40 cm?</p></div>
+              <h4>Naloga 7: Ločljivost in velikost odtisa</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podano je število točk in gostota tiska v dpi, ali velikost odtisa; iščejo velikost v cm, potrebno ločljivost ali dpi.</p><ul class="kljucne"><li>„dpi“</li><li>„natisnemo“</li><li>„palec“</li><li>„kakovost tiska“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Število točk deli z dpi, da dobiš dolžino v palcih.</p><div class="na-nalogi"><p>\(3000/300 = 10\) palcev, \(2000/300 = 6{,}67\) palca.</p></div></li>
-              <li><p class="korak">Pretvori v centimetre (krat 2,54).</p><div class="na-nalogi"><p>\(25{,}4\ \text{cm} \times 16{,}9\ \text{cm}\).</p></div></li>
-              <li><p class="korak">Za drugo velikost izračunaj, koliko dpi ostane, in presodi.</p><div class="na-nalogi"><p>60 cm = 23,6 palca: \(3000/23{,}6 = 127\ \text{dpi}\). Za plakat, ki ga gledamo z razdalje, je to še sprejemljivo, od blizu bodo točke vidne.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Fotografija ima 3000 × 2000 točk. Kako velika bo natisnjena pri 300 dpi? Ali je primerna za plakat velikosti 60 × 40 cm?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Točke deli z dpi.</p><div class="na-nalogi"><p>\(\frac{3000}{300} = 10\) palcev <span class="nn-op">/ širina</span></p><p>\(\frac{2000}{300} = 6{,}67\) palca <span class="nn-op">/ višina</span></p></div></li>
+              <li><p class="korak">Pretvori v cm.</p><div class="na-nalogi"><p>\(10 \cdot 2{,}54 = 25{,}4\) cm, \(6{,}67 \cdot 2{,}54 = 16{,}9\) cm <span class="nn-op">/ · 2,54</span></p></div></li>
+              <li><p class="korak">Za plakat izračunaj dpi.</p><div class="na-nalogi"><p>\(\frac{60}{2{,}54} = 23{,}6\) palca <span class="nn-op">/ širina plakata</span></p><p>\(\frac{3000}{23{,}6} \approx 127\) dpi <span class="nn-op">/ premalo od blizu</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko točk potrebuje slika za tisk 10 × 15 cm pri 300 dpi?</p><p>\(3{,}94 \cdot 300 \approx 1181\) in \(5{,}91 \cdot 300 \approx 1772\) točk.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj logotipa ne povečamo iz majhne rastrske slike?</p><p>Robovi postanejo nazobčani; logotip naj bo vektorski.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Slika 2400 × 1800 točk pri 300 dpi. Velikost odtisa?</p><div class="na-nalogi"><p>\(\frac{2400}{300} = 8\), \(\frac{1800}{300} = 6\) palcev <span class="nn-op">/ : dpi</span></p><p>\(8 \cdot 2{,}54 = 20{,}3\) cm, \(6 \cdot 2{,}54 = 15{,}2\) cm <span class="nn-op">/ · 2,54</span></p></div></li>
+              <li><p class="korak">Koliko točk za tisk 10 × 15 cm pri 300 dpi?</p><div class="na-nalogi"><p>\(\frac{10}{2{,}54} = 3{,}94\), \(\frac{15}{2{,}54} = 5{,}91\) palca <span class="nn-op">/ cm v palce</span></p><p>\(3{,}94 \cdot 300 \approx 1181\), \(5{,}91 \cdot 300 \approx 1772\) <span class="nn-op">/ · dpi</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-8">
-              <h4>Tip 8: Izbira vrste slike, barvnega modela in oblike zapisa</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za spletno stran društva potrebuješ: (a) logotip s prosojnim ozadjem, (b) fotografije s prireditve, (c) posnetek zaslona s navodili. Za tiskani letak pa iste slike. Izberi vrsto, obliko zapisa in barvni model.</p></div>
+              <h4>Naloga 8: Izbira vrste slike, barvnega modela in oblike zapisa</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dana je vrsta slike in namen (splet, tisk, urejanje), iščejo primerno obliko zapisa, rastrsko ali vektorsko obliko ali barvni model.</p><ul class="kljucne"><li>„JPEG, PNG, GIF, SVG“</li><li>„RGB ali CMYK“</li><li>„rastrska ali vektorska“</li><li>„za splet, za tisk“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za spletno stran društva potrebuješ:</p><p class="izjave-seznam">(a) logotip s prosojnim ozadjem<br>(b) fotografije s prireditve<br>(c) posnetek zaslona z navodili. Za tiskani letak pa iste slike. Izberi vrsto, obliko zapisa in barvni model.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Določi vrsto vsebine: fotografija, risba z ostrimi robovi, logotip.</p><div class="na-nalogi"><p>(a) logotip, (b) fotografije, (c) zaslonska slika z besedilom.</p></div></li>
               <li><p class="korak">Izberi obliko: fotografija JPEG, ostri robovi in prosojnost PNG, povečljivo vektorsko SVG ali PDF.</p><div class="na-nalogi"><p>(a) SVG ali PNG, (b) JPEG, (c) PNG (JPEG bi zameglil črke).</p></div></li>
               <li><p class="korak">Izberi barvni model: zaslon RGB, tisk CMYK; za tisk še dovolj dpi.</p><div class="na-nalogi"><p>Splet RGB; za letak pretvori v CMYK, fotografije s 300 dpi, logotip vektorsko (PDF).</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Zakaj ni dobro fotografije shraniti kot GIF?</p><p>GIF ima največ 256 barv, fotografija pa jih ima mnogo več.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolikšne so vrednosti RGB za rumeno?</p><p>(255, 255, 0), #FFFF00.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Za letak šole potrebuješ logotip, fotografijo stavbe in shemo urnika.</p><div class="na-nalogi"><p>logotip: vektorsko, PDF <span class="nn-op">/ povečljiv</span></p><p>fotografija: JPEG, 300 dpi <span class="nn-op">/ tisk</span></p><p>vse v CMYK <span class="nn-op">/ tisk</span></p></div></li>
+              <li><p class="korak">Za spletno trgovino potrebuješ fotografije izdelkov, ikone s prosojnim ozadjem in logotip.</p><div class="na-nalogi"><p>fotografije: JPEG <span class="nn-op">/ fotografija</span></p><p>ikone: PNG <span class="nn-op">/ prosojnost</span></p><p>logotip: SVG, RGB <span class="nn-op">/ splet</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -391,22 +405,24 @@
               <li><strong>MIDI</strong>: opis glasbe (katera nota, kateri inštrument, kdaj, kako glasno); zelo majhna datoteka, zvok ustvari sintetizator. Govora ne more zapisati.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-9">
-              <h4>Tip 9: Velikost zvočnega posnetka</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skladba traja 3 minute. Koliko prostora zavzame nestisnjen stereo posnetek s frekvenco vzorčenja 44,1 kHz in 16 biti na vzorec? Koliko zavzame kot MP3 z bitno hitrostjo 128 kb/s?</p></div>
+              <h4>Naloga 9: Velikost zvočnega posnetka</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podani so frekvenca vzorčenja, biti na vzorec, kanali in čas, ali bitna hitrost; iščejo velikost datoteke ali čas, ki gre na medij.</p><ul class="kljucne"><li>„frekvenca vzorčenja“</li><li>„bitov na vzorec“</li><li>„stereo, mono“</li><li>„kb/s“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Čas pretvori v sekunde, frekvenco v Hz.</p><div class="na-nalogi"><p>\(t = 180\ \text{s}\), \(f = 44\,100\ \text{Hz}\).</p></div></li>
-              <li><p class="korak">Pomnoži frekvenco, bite na vzorec, kanale in čas; dobiš bite.</p><div class="na-nalogi"><p>\(44\,100 \cdot 16 \cdot 2 \cdot 180 = 254\,016\,000\ \text{b}\).</p></div></li>
-              <li><p class="korak">Deli z 8 za bajte in pretvori v MB.</p><div class="na-nalogi"><p>\(31\,752\,000\ \text{B} \approx 31{,}8\ \text{MB}\).</p></div></li>
-              <li><p class="korak">Pri stisnjenem zapisu pomnoži bitno hitrost s časom.</p><div class="na-nalogi"><p>\(128\,000 \cdot 180/8 = 2\,880\,000\ \text{B} \approx 2{,}9\ \text{MB}\), okoli 11-krat manj.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Skladba traja 3 minute. Koliko prostora zavzame nestisnjen stereo posnetek s frekvenco vzorčenja 44,1 kHz in 16 biti na vzorec? Koliko zavzame kot MP3 z bitno hitrostjo 128 kb/s?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Čas v sekunde, frekvenca v Hz.</p><div class="na-nalogi"><p>\(t = 180\ \text{s}\), \(f = 44\,100\ \text{Hz}\) <span class="nn-op">/ enote</span></p></div></li>
+              <li><p class="korak">Pomnoži frekvenco, bite, kanale, čas.</p><div class="na-nalogi"><p>\(44\,100 \cdot 16 \cdot 2 \cdot 180 = 254\,016\,000\ \text{b}\) <span class="nn-op">/ \(f \cdot b \cdot k \cdot t\)</span></p></div></li>
+              <li><p class="korak">Deli z 8.</p><div class="na-nalogi"><p>\(31\,752\,000\ \text{B} \approx 31{,}8\ \text{MB}\) <span class="nn-op">/ bajti</span></p></div></li>
+              <li><p class="korak">Za MP3 pomnoži bitno hitrost s časom.</p><div class="na-nalogi"><p>\(\frac{128\,000 \cdot 180}{8} = 2\,880\,000\ \text{B} \approx 2{,}9\ \text{MB}\) <span class="nn-op">/ stisnjeno</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko ur govora (mono, 8 kHz, 8 bitov) gre na 1 GB?</p><p>\(8000\ \text{B/s}\): \(10^9/8000 = 125\,000\ \text{s} \approx 35\ \text{h}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je datoteka MIDI tako majhna?</p><p>Vsebuje le opis not, ne posnetka zvoka.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Posnetek 2 min, mono, 22,05 kHz, 8 bitov. Velikost?</p><div class="na-nalogi"><p>\(t = 120\ \text{s}\) <span class="nn-op">/ enote</span></p><p>\(22\,050 \cdot 8 \cdot 1 \cdot 120 = 21\,168\,000\ \text{b}\) <span class="nn-op">/ \(f \cdot b \cdot k \cdot t\)</span></p><p>\(\frac{21\,168\,000}{8} = 2\,646\,000\ \text{B} \approx 2{,}6\ \text{MB}\) <span class="nn-op">/ bajti</span></p></div></li>
+              <li><p class="korak">Podkast 40 min v MP3 s 64 kb/s. Velikost?</p><div class="na-nalogi"><p>\(t = 2400\ \text{s}\) <span class="nn-op">/ enote</span></p><p>\(64\,000 \cdot 2400 = 153\,600\,000\ \text{b}\) <span class="nn-op">/ hitrost · čas</span></p><p>\(\frac{153\,600\,000}{8} = 19{,}2\ \text{MB}\) <span class="nn-op">/ bajti</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -435,21 +451,23 @@
             <h4>Sodejna (interaktivna) predstavitev</h4>
             <p>Pri sodejni predstavitvi uporabnik vpliva na potek: izbira poti (spletna stran, interaktivni video, e-učbenik), odgovarja na vprašanja, upravlja simulacijo. Bolj pritegne in omogoča učenje lastnim tempom, a je zahtevnejša za izdelavo.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-10">
-              <h4>Tip 10: Velikost videa in bitna hitrost</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko prostora zavzame minuta nestisnjenega videa z ločljivostjo 1920 × 1080, 24-bitnimi barvami in 25 sličicami na sekundo (brez zvoka)? Koliko zavzame, če ga stisnemo na bitno hitrost 8 Mb/s?</p></div>
+              <h4>Naloga 10: Velikost videa in bitna hitrost</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podani so ločljivost, barvna globina, sličice na sekundo in trajanje, ali bitna hitrost; iščejo velikost ali čas prenosa.</p><ul class="kljucne"><li>„sličic na sekundo“</li><li>„fps“</li><li>„bitna hitrost“</li><li>„nestisnjen video“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Izračunaj velikost ene sličice (kot pri sliki).</p><div class="na-nalogi"><p>\(1920 \cdot 1080 \cdot 3\ \text{B} = 6{,}22\ \text{MB}\).</p></div></li>
-              <li><p class="korak">Pomnoži s številom sličic: fps × čas v sekundah.</p><div class="na-nalogi"><p>\(25 \cdot 60 = 1500\) sličic; \(6{,}22\ \text{MB} \cdot 1500 = 9330\ \text{MB} \approx 9{,}3\ \text{GB}\).</p></div></li>
-              <li><p class="korak">Pri stisnjenem videu pomnoži bitno hitrost s časom in deli z 8.</p><div class="na-nalogi"><p>\(8 \cdot 10^6 \cdot 60/8 = 6 \cdot 10^7\ \text{B} = 60\ \text{MB}\), razmerje stiskanja okoli 155 : 1.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Koliko prostora zavzame minuta nestisnjenega videa z ločljivostjo 1920 × 1080, 24-bitnimi barvami in 25 sličicami na sekundo (brez zvoka)? Koliko zavzame, če ga stisnemo na bitno hitrost 8 Mb/s?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Velikost ene sličice.</p><div class="na-nalogi"><p>\(1920 \cdot 1080 \cdot 3\ \text{B} \approx 6{,}22\ \text{MB}\) <span class="nn-op">/ š · v · B</span></p></div></li>
+              <li><p class="korak">Pomnoži s številom sličic.</p><div class="na-nalogi"><p>\(25 \cdot 60 = 1500\) sličic <span class="nn-op">/ fps · t</span></p><p>\(6{,}22 \cdot 1500 \approx 9330\ \text{MB} \approx 9{,}3\ \text{GB}\) <span class="nn-op">/ velikost</span></p></div></li>
+              <li><p class="korak">Stisnjeni video.</p><div class="na-nalogi"><p>\(\frac{8 \cdot 10^6 \cdot 60}{8} = 60\ \text{MB}\) <span class="nn-op">/ hitrost · t : 8</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko minut videa z bitno hitrostjo 5 Mb/s gre na 4,7 GB velik DVD?</p><p>\(4{,}7 \cdot 10^9 \cdot 8/5 \cdot 10^6 = 7520\ \text{s} \approx 125\ \text{min}\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj se video s hitrim gibanjem slabše stisne?</p><p>Zaporedne sličice se bolj razlikujejo, zato je treba zapisati več sprememb.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">10 s videa 1280 × 720, 24 bitov, 30 fps, nestisnjeno.</p><div class="na-nalogi"><p>\(1280 \cdot 720 \cdot 3 = 2\,764\,800\ \text{B}\) <span class="nn-op">/ sličica</span></p><p>\(30 \cdot 10 = 300\) sličic <span class="nn-op">/ fps · t</span></p><p>\(2\,764\,800 \cdot 300 \approx 829\ \text{MB}\) <span class="nn-op">/ velikost</span></p></div></li>
+              <li><p class="korak">Koliko minut videa s 5 Mb/s gre na 4,7 GB?</p><div class="na-nalogi"><p>\(4{,}7 \cdot 10^9 \cdot 8 = 3{,}76 \cdot 10^{10}\ \text{b}\) <span class="nn-op">/ v bite</span></p><p>\(\frac{3{,}76 \cdot 10^{10}}{5 \cdot 10^6} = 7520\ \text{s}\) <span class="nn-op">/ : hitrost</span></p><p>\(\approx 125\) min <span class="nn-op">/ pretvorba</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -486,22 +504,24 @@
               <li>preglednost: kazalo ali zgradba, na koncu povzetek in viri.</li>
             </ul>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-11">
-              <h4>Tip 11: Ovrednoti in izboljšaj prosojnice</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prosojnica ima rumeno ozadje s svetlo rumenim naslovom, devet alinej celih povedi v pisavi 12 pt, vsaka alineja prileti z drugo animacijo in zvokom. Oceni kakovost in predlagaj izboljšave. Kako bi zagotovil, da imajo vse prosojnice enak logotip in pisavo?</p></div>
+              <h4>Naloga 11: Ovrednoti in izboljšaj prosojnice</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisana ali prikazana je prosojnica ali predstavitev, iščejo napake, izboljšave ali vlogo vodilne prosojnice.</p><ul class="kljucne"><li>„ovrednoti prosojnico“</li><li>„vodilna prosojnica“</li><li>„naslovna prosojnica“</li><li>„gradniki prosojnice“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Prosojnica ima rumeno ozadje s svetlo rumenim naslovom, devet alinej celih povedi v pisavi 12 pt, vsaka alineja prileti z drugo animacijo in zvokom. Oceni kakovost in predlagaj izboljšave. Kako bi zagotovil, da imajo vse prosojnice enak logotip in pisavo?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Preveri besedilo: količina, velikost pisave, berljivost.</p><div class="na-nalogi"><p>Devet celih povedi je preveč, 12 pt je premajhna pisava.</p></div></li>
               <li><p class="korak">Preveri barve in kontrast.</p><div class="na-nalogi"><p>Svetlo rumeno na rumenem je skoraj neberljivo.</p></div></li>
               <li><p class="korak">Preveri animacije, zvok in slike: ali podpirajo vsebino.</p><div class="na-nalogi"><p>Različne animacije z zvoki motijo in ne prispevajo k vsebini.</p></div></li>
               <li><p class="korak">Predlagaj izboljšave in enoten videz prek vodilne prosojnice.</p><div class="na-nalogi"><p>Razdeli na dve prosojnici z največ šestimi ključnimi besedami, pisava 24 pt ali več, temno besedilo na svetlem ozadju, ena enotna animacija brez zvoka. Logotip in pisavo nastavi na vodilni prosojnici.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj sodi na naslovno prosojnico?</p><p>Naslov, avtor, datum in priložnost.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kdaj je smiselno v prosojnico vstaviti tabelo in kdaj grafikon?</p><p>Tabelo za natančne vrednosti, grafikon za prikaz razmerij ali trendov.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Prosojnica: temno modro besedilo na črnem ozadju, ena fotografija čez vse besedilo.</p><div class="na-nalogi"><p>slab kontrast <span class="nn-op">/ barve</span></p><p>slika prekriva besedilo <span class="nn-op">/ slike</span></p><p>svetlo ozadje, slika ob besedilu <span class="nn-op">/ izboljšava</span></p></div></li>
+              <li><p class="korak">Prosojnica: 15 vrstic tabele s številkami v 10 pt.</p><div class="na-nalogi"><p>preveč podatkov, premajhna pisava <span class="nn-op">/ besedilo</span></p><p>grafikon namesto tabele <span class="nn-op">/ prikaz</span></p><p>pisava vsaj 24 pt, največ 6 vrstic <span class="nn-op">/ izboljšava</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -567,7 +587,7 @@
               </table>
             </div>
           <h4>Tabele v HTML</h4>
-<p>Tabelo zapišemo z oznako <code>&lt;table&gt;</code>. Vsako vrstico obdamo z <code>&lt;tr&gt;</code> (table row), celice v njej pa z <code>&lt;td&gt;</code> (table data) ali, za naslovne celice, z <code>&lt;th&gt;</code> (table header; brskalnik jih izpiše krepko in na sredini). Tabela se gradi <strong>po vrsticah</strong>: v vsaki vrstici morajo celice skupaj pokriti enako število stolpcev. Atribut <code>border="1"</code> nariše obrobe. Celico čez več stolpcev razširimo z <code>colspan="2"</code>, čez več vrstic z <code>rowspan="2"</code>; v vrsticah, ki jih celica prekrije, te celice ne pišemo še enkrat. V celico lahko postavimo karkoli: seznam, sliko, povezavo, prelom vrstice <code>&lt;br&gt;</code>.</p>
+<p>Tabelo zapišemo z oznako <code>&lt;table&gt;</code>. Vsako vrstico obdamo z <code>&lt;tr&gt;</code> (table row), celice v njej pa z <code>&lt;td&gt;</code> (table data) ali, za naslovne celice, z <code>&lt;th&gt;</code> (table header; brskalnik jih izpiše krepko in na sredini). Tabela se gradi <strong>po vrsticah</strong>: v vsaki vrstici morajo celice skupaj pokriti enako število stolpcev. Atribut <code>border="1"</code> nariše obrobe. Celico čez več stolpcev razširimo s <code>colspan="2"</code>, čez več vrstic z <code>rowspan="2"</code>; v vrsticah, ki jih celica prekrije, te celice ne pišemo še enkrat. V celico lahko postavimo karkoli: seznam, sliko, povezavo, prelom vrstice <code>&lt;br&gt;</code>.</p>
 <pre><code>&lt;table border="1"&gt;
   &lt;tr&gt; &lt;th colspan="2"&gt;Jedilnik tedna&lt;/th&gt; &lt;/tr&gt;
   &lt;tr&gt;
@@ -582,14 +602,15 @@
 </figure>
 <p>Postopek pri nalogi »dopolni kodo«: (1) preštej stolpce v najširši vrstici; (2) za vsako vrstico napiši <code>&lt;tr&gt;</code> in toliko celic, da je vsota stolpcev (s <code>colspan</code>) enaka; (3) preveri, da je vsaka oznaka zaprta v obratnem vrstnem redu, kot je bila odprta. Povezavo na e-poštni naslov zapišemo z <code>&lt;a href="mailto:kuharica@sola.si"&gt;</code>.</p>
             </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-12">
-              <h4>Tip 12: Zapis ali popravek kode HTML</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapiši kodo HTML, ki prikaže naslov prve ravni „Urnik“, pod njim oštevilčen seznam s predmetoma Matematika in Informatika ter povezavo „Šolska stran“ na naslov https://www.sola.si.</p></div>
+              <h4>Naloga 12: Zapis ali popravek kode HTML</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> opisan je želeni prikaz strani ali dana koda z napako; zahtevajo ustrezne značke ali popravek.</p><ul class="kljucne"><li>„zapiši kodo HTML“</li><li>„katero značko“</li><li>„popravi napako“</li><li>„kaj prikaže brskalnik“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Zapiši kodo HTML, ki prikaže naslov prve ravni „Urnik“, pod njim oštevilčen seznam s predmetoma Matematika in Informatika ter povezavo „Šolska stran“ na naslov https://www.sola.si.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Razčleni želeni prikaz na logične dele (naslov, odstavek, seznam, slika, povezava, tabela).</p><div class="na-nalogi"><p>Naslov prve ravni, urejen seznam z dvema elementoma, povezava.</p></div></li>
               <li><p class="korak">Vsakemu delu izberi značko in potrebne atribute.</p><div class="na-nalogi"><p><code class="k">h1</code>; <code class="k">ol</code> z dvema <code class="k">li</code>; <code class="k">a</code> z atributom <code class="k">href</code>.</p></div></li>
               <li><p class="korak">Zapiši kodo; vsaka odprta značka mora biti zaprta v pravilnem vrstnem redu (gnezdenje).</p><div class="na-nalogi">
@@ -600,24 +621,27 @@
 &lt;/ol&gt;
 &lt;a href="https://www.sola.si"&gt;Šolska stran&lt;/a&gt;</code></pre></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj je narobe: <code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/p&gt;&lt;/strong&gt;</code>?</p><p>Značke se prekrivajo; pravilno je <code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/strong&gt;&lt;/p&gt;</code>.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Čemu služi atribut <code class="k">alt</code> pri sliki?</p><p>Nadomestno besedilo, ki ga prebere bralnik zaslona ali se prikaže, če se slika ne naloži.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapiši kodo: odstavek „Dobrodošli“, slika logo.png z alt „Logo“, neoštevilčen seznam z dvema elementoma.</p><div class="na-nalogi"><p><code class="k">&lt;p&gt;Dobrodošli&lt;/p&gt;</code> <span class="nn-op">/ odstavek</span></p><p><code class="k">&lt;img src="logo.png" alt="Logo"&gt;</code> <span class="nn-op">/ slika</span></p><p><code class="k">&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code> <span class="nn-op">/ seznam</span></p></div></li>
+              <li><p class="korak">Popravi: <code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/p&gt;&lt;/strong&gt;</code>.</p><div class="na-nalogi"><p>značke se prekrivajo <span class="nn-op">/ gnezdenje</span></p><p>najprej zapri notranjo <span class="nn-op">/ pravilo</span></p><p><code class="k">&lt;p&gt;Zelo &lt;strong&gt;pomembno&lt;/strong&gt;&lt;/p&gt;</code> <span class="nn-op">/ popravek</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-13">
-              <h4>Tip 13: Spletni naslov, iskanje in vrednotenje spletnih virov</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za seminarsko nalogo o podnebnih spremembah si našel članek na strani https://blog-o-vsem.com/klima/resnica.html brez avtorja in datuma. Določi dele naslova. Ali je vir zanesljiv? Kako bi poiskal boljše vire in kako boš uporabil sliko z drugega spletišča?</p></div>
+              <h4>Naloga 13: Spletni naslov, iskanje in vrednotenje spletnih virov</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je spletni naslov ali vir, iščejo dele naslova, oceno zanesljivosti, način iskanja ali pravilno uporabo tujih vsebin.</p><ul class="kljucne"><li>„spletni naslov, URL“</li><li>„zanesljivost vira“</li><li>„iskalnik“</li><li>„avtorske pravice“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Za seminarsko nalogo o podnebnih spremembah si našel članek na strani https://blog-o-vsem.com/klima/resnica.html brez avtorja in datuma. Določi dele naslova. Ali je vir zanesljiv? Kako bi poiskal boljše vire in kako boš uporabil sliko z drugega spletišča?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Razčleni naslov na protokol, domeno, pot in datoteko.</p><div class="na-nalogi"><p>Protokol https, domena blog-o-vsem.com, pot /klima/, datoteka resnica.html.</p></div></li>
               <li><p class="korak">Preveri avtorja, ustanovo, datum, vire in neodvisno potrditev.</p><div class="na-nalogi"><p>Brez avtorja in datuma, osebni blog, brez navedenih virov: vir ni zanesljiv.</p></div></li>
               <li><p class="korak">Predlagaj boljše iskanje (natančni izrazi, uradne ustanove, strokovni članki).</p><div class="na-nalogi"><p>Iskanje <code class="k">"podnebne spremembe" site:arso.gov.si</code> ali poročila IPCC.</p></div></li>
               <li><p class="korak">Za tuje vsebine preveri licenco in navedi vir.</p><div class="na-nalogi"><p>Sliko uporabi le, če licenca to dovoljuje (na primer CC BY), in navedi avtorja ter vir.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kaj pomeni licenca CC BY-NC?</p><p>Uporaba je dovoljena z navedbo avtorja, a ne v komercialne namene.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Navedi dve značilnosti dobre spletne navigacije.</p><p>Enotna na vseh straneh; vedno je jasno, kje si, in povezava na domačo stran.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Članek na https://www.arso.gov.si/vreme/napovedi/index.html. Deli naslova in zanesljivost?</p><div class="na-nalogi"><p>protokol https <span class="nn-op">/ protokol</span></p><p>domena www.arso.gov.si <span class="nn-op">/ domena</span></p><p>pot /vreme/napovedi/, datoteka index.html <span class="nn-op">/ pot</span></p><p>uradna državna ustanova: zanesljiv <span class="nn-op">/ vrednotenje</span></p></div></li>
+              <li><p class="korak">Video na neznanem kanalu brez virov trdi, da 5G širi bolezni. Je vir zanesljiv?</p><div class="na-nalogi"><p>avtor neznan, brez virov <span class="nn-op">/ preverba</span></p><p>ni neodvisne potrditve <span class="nn-op">/ preverba</span></p><p>ni zanesljiv; poišči strokovne vire <span class="nn-op">/ vrednotenje</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -657,35 +681,39 @@
             </ul>
             <p>Posledice: decimalnega števila 0,1 ni mogoče natančno zapisati dvojiško (je periodično), zato v Pythonu <code class="k">0.1 + 0.2</code> da <code class="k">0.30000000000000004</code>. Če seštejemo zelo veliko in zelo majhno število (<code class="k">1e17 + 1</code>), se majhno izgubi, ker zanj ni dovolj mest v mantisi. Števil s plavajočo vejico zato ne primerjamo z <code class="k">==</code>, ampak preverimo, ali je razlika dovolj majhna. Cela števila (<code class="k">int</code>) so v Pythonu natančna in poljubno velika.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-14">
-              <h4>Tip 14: Predznačena števila in dvojiški komplement</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Osembitni register vsebuje 10101110. a) Katero število je to nepredznačeno? b) Katero v dvojiškem komplementu? c) Zapiši −20 v osembitnem dvojiškem komplementu.</p></div>
+              <h4>Naloga 14: Predznačena števila in dvojiški komplement</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podan je zapis z določenim številom bitov; sprašujejo po vrednosti, obsegu ali zapisu negativnega števila.</p><ul class="kljucne"><li>„k-bitni register“</li><li>„predznačeno“</li><li>„dvojiški komplement“</li><li>„najmanjše, največje število“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Seštej vrednosti enic: 128, 64, 32, 16, 8, 4, 2, 1.</p><div class="na-nalogi"><p>\(128 + 32 + 8 + 4 + 2 = 174\).</p></div></li>
-              <li><p class="korak">V dvojiškem komplementu ima levi bit vrednost \(-2^{k-1}\).</p><div class="na-nalogi"><p>\(-128 + 32 + 8 + 4 + 2 = -82\) (ali \(174 - 256\)).</p></div></li>
-              <li><p class="korak">Za −x: zapiši x, obrni bite, prištej 1.</p><div class="na-nalogi"><p>20 = 00010100 → 11101011 → <strong>11101100</strong>. Preverba: \(-128 + 64 + 32 + 8 + 4 = -20\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Osembitni register vsebuje 10101110. a) Katero število je to nepredznačeno? b) Katero v dvojiškem komplementu? c) Zapiši −20 v osembitnem dvojiškem komplementu.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Nepredznačeno: seštej vrednosti enic.</p><div class="na-nalogi"><p>\(1010\,1110_2 = 128 + 32 + 8 + 4 + 2\) <span class="nn-op">/ mesta</span></p><p>\(= 174\) <span class="nn-op">/ vsota</span></p></div></li>
+              <li><p class="korak">Dvojiški komplement: levi bit je \(-128\).</p><div class="na-nalogi"><p>\(-128 + 32 + 8 + 4 + 2 = -82\) <span class="nn-op">/ ali \(174 - 256\)</span></p></div></li>
+              <li><p class="korak">Za \(-20\): zapiši 20, obrni bite, prištej 1.</p><div class="na-nalogi"><p>\(20 = 0001\,0100\) <span class="nn-op">/ dvojiško</span></p><p>\(1110\,1011\) <span class="nn-op">/ obrni</span></p><p>\(1110\,1100\) <span class="nn-op">/ + 1</span></p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Kateri obseg ima 16-bitni predznačeni zapis v dvojiškem komplementu?</p><p>Od \(-2^{15} = -32\,768\) do \(2^{15} - 1 = 32\,767\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Senzor meri odmik gladine od 0 cm v obe smeri od −100 do +100 cm na 1 cm natančno. Koliko bitov potrebujemo?</p><p>201 vrednost, \(2^8 = 256 \ge 201\), torej 8 bitov (dvojiški komplement pokrije −128 do 127).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Zapiši \(-45\) v osembitnem dvojiškem komplementu.</p><div class="na-nalogi"><p>\(45 = 0010\,1101\) <span class="nn-op">/ dvojiško</span></p><p>\(1101\,0010\) <span class="nn-op">/ obrni</span></p><p>\(1101\,0011\) <span class="nn-op">/ + 1</span></p><p>preverba: \(-128 + 64 + 16 + 2 + 1 = -45\) <span class="nn-op">/ preverba</span></p></div></li>
+              <li><p class="korak">Katero število je \(1111\,0110\) v dvojiškem komplementu?</p><div class="na-nalogi"><p>\(-128 + 64 + 32 + 16 + 4 + 2\) <span class="nn-op">/ mesta</span></p><p>\(= -10\) <span class="nn-op">/ vsota</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-15">
-              <h4>Tip 15: Stalna in plavajoča vejica, napake zaokroževanja</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Program izpiše <code class="k">x = 1e17</code>, <code class="k">y = 1</code>, <code class="k">print(x + y - x)</code> in dobi 0. Zakaj ne 1? Kaj bi se zgodilo pri <code class="k">x = 10**17</code> (celo število)?</p></div>
+              <h4>Naloga 15: Stalna in plavajoča vejica, napake zaokroževanja</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> računalnik vrne „napačen“ rezultat pri decimalnih ali zelo velikih številih, ali pa sprašujejo po prednostih stalne oziroma plavajoče vejice.</p><ul class="kljucne"><li>„plavajoča vejica“</li><li>„stalna vejica“</li><li>„nepričakovan rezultat“</li><li>„natančnost“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Program izpiše <code class="k">x = 1e17</code>, <code class="k">y = 1</code>, <code class="k">print(x + y - x)</code> in dobi 0. Zakaj ne 1? Kaj bi se zgodilo pri <code class="k">x = 10**17</code> (celo število)?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Ugotovi, ali gre za realno število (plavajoča vejica) ali celo število.</p><div class="na-nalogi"><p><code class="k">1e17</code> je realno število (float).</p></div></li>
               <li><p class="korak">Primerjaj velikosti: mantisa ima okoli 16 mest; manjše število se izgubi, če je za več kot toliko redov manjše.</p><div class="na-nalogi"><p>\(10^{17} + 1\) bi potreboval 18 mest, enica se zaokroži stran; \(x + y = x\), zato je razlika 0.</p></div></li>
               <li><p class="korak">Predlagaj rešitev: cela števila, stalna vejica ali drug vrstni red računanja.</p><div class="na-nalogi"><p>S celim številom <code class="k">10**17</code> je rezultat natančno 1.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Koliko je 0101,1100 v zapisu s stalno vejico (4 biti za vejico)?</p><p>\(5 + 0{,}5 + 0{,}25 = 5{,}75\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zakaj je pogoj <code class="k">0.1 + 0.2 == 0.3</code> neresničen?</p><p>0,1 in 0,2 dvojiško nista zapisani natančno; vsota se od 0,3 razlikuje v zadnjem mestu. Primerjamo z <code class="k">abs(a - b) &lt; 1e-9</code>.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Program izpiše <code class="k">1e16 + 1 - 1e16</code> in dobi 0. Zakaj?</p><div class="na-nalogi"><p><code class="k">1e16</code> je float <span class="nn-op">/ vrsta števila</span></p><p>\(10^{16} + 1\) potrebuje 17 mest, mantisa ima okoli 16 <span class="nn-op">/ natančnost</span></p><p>enica se izgubi <span class="nn-op">/ zaokrožitev</span></p></div></li>
+              <li><p class="korak">Koliko je 0011,1010 s stalno vejico (4 biti za vejico)?</p><div class="na-nalogi"><p>\(0011 = 3\) <span class="nn-op">/ celi del</span></p><p>\(1010 = 0{,}5 + 0{,}125\) <span class="nn-op">/ decimalni del</span></p><p>\(3{,}625\) <span class="nn-op">/ vsota</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -741,29 +769,32 @@
             <h4>HTML in XML</h4>
             <p>HTML (HyperText Markup Language) ima vnaprej določene značke za prikaz strani v brskalniku. XML (eXtensible Markup Language) je jezik za zapis in prenos <strong>podatkov</strong>: „razširljiv“ pomeni, da značke (in njihovo zgradbo) določimo sami, npr. <code class="k">&lt;knjiga&gt;&lt;naslov&gt;Butalci&lt;/naslov&gt;&lt;/knjiga&gt;</code>. XML je strožji: vsaka značka mora biti zaprta, razlikuje velike in male črke, ima en korenski element.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-16">
-              <h4>Tip 16: Relativni in absolutni naslov datoteke</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Projekt ima mape projekt/strani/sestavek (v njej index.html), projekt/css (style.css) in projekt/dodatki/video (predstavitev.mp4). Dopolni <code class="k">&lt;link href="…"&gt;</code> in <code class="k">&lt;video src="…"&gt;</code> tako, da deluje tudi, ko projekt premaknemo. V kateri mapi je <code class="k">../../logo.gif</code>?</p></div>
+              <h4>Naloga 16: Relativni in absolutni naslov datoteke</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> narisano je drevo map; sprašujejo po poti do datoteke, po tem, kam kaže dana pot, ali kaj ostane pravilno, ko projekt premaknemo.</p><ul class="kljucne"><li>„drevesna struktura map“</li><li>„relativni (odvisni) naslov“</li><li>„absolutni (neodvisni) naslov“</li><li>„ne glede na premik“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Projekt ima mape projekt/strani/sestavek (v njej index.html), projekt/css (style.css) in projekt/dodatki/video (predstavitev.mp4). Dopolni <code class="k">&lt;link href="…"&gt;</code> in <code class="k">&lt;video src="…"&gt;</code> tako, da deluje tudi, ko projekt premaknemo. V kateri mapi je <code class="k">../../logo.gif</code>?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Poišči mapo trenutne strani in mapo ciljne datoteke ter njuno najnižjo skupno mapo.</p><div class="na-nalogi"><p>Stran: projekt/strani/sestavek. Slog: projekt/css. Skupna mapa: projekt.</p></div></li>
               <li><p class="korak">Za vsak korak navzgor do skupne mape napiši <code class="k">../</code>.</p><div class="na-nalogi"><p>sestavek → strani → projekt: <code class="k">../../</code>.</p></div></li>
               <li><p class="korak">Dodaj pot navzdol do datoteke.</p><div class="na-nalogi"><p><code class="k">../../css/style.css</code> in <code class="k">../../dodatki/video/predstavitev.mp4</code>.</p></div></li>
               <li><p class="korak">Pri dani poti hodi obratno: vsak <code class="k">../</code> je ena mapa višje od trenutne strani.</p><div class="na-nalogi"><p>Iz sestavek dve mapi višje: logo.gif je v mapi <strong>projekt</strong>.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Absolutni naslov slike na strežniku sola.si v mapi /projekt/slike?</p><p><code class="k">https://sola.si/projekt/slike/slika1.jpg</code>; ostane pravilen, če stran premaknemo, ne pa, če premaknemo sliko.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Katera datoteka se odpre pri <code class="k">https://gimnazija.si/predstavitev/</code>?</p><p>index.html v mapi predstavitev.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Stran je v projekt/a/b/index.html, slika v projekt/slike/x.png. Relativna pot?</p><div class="na-nalogi"><p>skupna mapa: projekt <span class="nn-op">/ skupna mapa</span></p><p>b → a → projekt: <code class="k">../../</code> <span class="nn-op">/ navzgor</span></p><p><code class="k">../../slike/x.png</code> <span class="nn-op">/ navzdol</span></p></div></li>
+              <li><p class="korak">Stran je v projekt/strani/index.html, slog v projekt/strani/css/s.css. Relativna pot?</p><div class="na-nalogi"><p>skupna mapa: strani <span class="nn-op">/ skupna mapa</span></p><p>ni korakov navzgor <span class="nn-op">/ brez ../</span></p><p><code class="k">css/s.css</code> <span class="nn-op">/ navzdol</span></p></div></li>
+              </ol>
             </div>
 
             <div class="tip-naloge" id="tip-17">
-              <h4>Tip 17: Dopolni ali popravi kodo HTML (obrazec, meni, večpredstavnost)</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na sliki je prijavni obrazec: polje za uporabniško ime, polje za geslo (skrito), izbira letnika iz spustnega seznama in gumb Prijava. Napiši kodo HTML.</p></div>
+              <h4>Naloga 17: Dopolni ali popravi kodo HTML (obrazec, meni, večpredstavnost)</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> podana je slika strani in nepopolna koda, ali pa koda, ki se ne prikaže pravilno.</p><ul class="kljucne"><li>„dopolnite kodo“</li><li>„obrazec“</li><li>„spustni meni“</li><li>„kaj prikaže brskalnik“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Na sliki je prijavni obrazec: polje za uporabniško ime, polje za geslo (skrito), izbira letnika iz spustnega seznama in gumb Prijava. Napiši kodo HTML.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Za vsak element na sliki izberi značko (in pri <code class="k">input</code> pravi <code class="k">type</code>).</p><div class="na-nalogi"><p>Ime: <code class="k">input type="text"</code>; geslo: <code class="k">type="password"</code>; letnik: <code class="k">select</code> z <code class="k">option</code>; gumb: <code class="k">type="submit"</code>.</p></div></li>
               <li><p class="korak">Ovij vse v <code class="k">&lt;form&gt;</code> in vsakemu polju daj <code class="k">name</code>.</p><div class="na-nalogi">
 <pre class="koda"><code>&lt;form action="prijava.php" method="post"&gt;
@@ -777,45 +808,14 @@
 &lt;/form&gt;</code></pre></div></li>
               <li><p class="korak">Preveri zapiranje značk, gnezdenje in poti.</p><div class="na-nalogi"><p>Vsaka odprta značka (razen praznih <code class="k">input</code>, <code class="k">br</code>, <code class="k">img</code>) je zaprta v obratnem vrstnem redu.</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5>
-              <div class="primer"><p><strong>Primer 1:</strong> Naslov strani je le v <code class="k">&lt;title&gt;</code>, na strani pa se ne prikaže. Popravek?</p><p>V <code class="k">&lt;body&gt;</code> dodaj <code class="k">&lt;h1&gt;Izdelki dijakov&lt;/h1&gt;</code>; seznama ne gnezdi v <code class="k">&lt;h2&gt;</code>.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Zapiši neokrajšani imeni HTML in XML. Kaj v XML razširjamo?</p><p>HyperText Markup Language, eXtensible Markup Language; razširjamo nabor značk (sami določimo značke in zgradbo podatkov).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Obrazec: e-pošta, sporočilo v večvrstičnem polju, gumb Pošlji.</p><div class="na-nalogi"><p><code class="k">&lt;form action="poslji.php" method="post"&gt;</code> <span class="nn-op">/ obrazec</span></p><p><code class="k">&lt;input type="email" name="posta"&gt;</code> <span class="nn-op">/ e-pošta</span></p><p><code class="k">&lt;textarea name="sporocilo"&gt;&lt;/textarea&gt;</code> <span class="nn-op">/ večvrstično</span></p><p><code class="k">&lt;input type="submit" value="Pošlji"&gt;&lt;/form&gt;</code> <span class="nn-op">/ gumb, zapri</span></p></div></li>
+              <li><p class="korak">Video posnetek.mp4 s kontrolami.</p><div class="na-nalogi"><p><code class="k">&lt;video src="posnetek.mp4" controls&gt;</code> <span class="nn-op">/ značka, atribut</span></p><p><code class="k">&lt;/video&gt;</code> <span class="nn-op">/ zapri</span></p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„dvojiško“, „šestnajstiško“, „#RRGGBB“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>„posnetek ali opis“, „v kateri obliki shraniš“, „MIME“</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„stisni“, „razmerje stiskanja“, „izgubno“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„ASCII“, „UTF-8“, „koliko bajtov besedilo“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                  <tr><td>„slog“, „predloga“, „kazalo“, „spajanje“</td><td><a href="#tip-5">Tip 5</a></td></tr>
-                  <tr><td>„ločljivost“, „barvna globina“, „velikost slike“</td><td><a href="#tip-6">Tip 6</a></td></tr>
-                  <tr><td>„dpi“, „natisnemo v velikosti“</td><td><a href="#tip-7">Tip 7</a></td></tr>
-                  <tr><td>„JPEG ali PNG“, „RGB ali CMYK“, „vektorska“</td><td><a href="#tip-8">Tip 8</a></td></tr>
-                  <tr><td>„frekvenca vzorčenja“, „stereo“, „MP3“</td><td><a href="#tip-9">Tip 9</a></td></tr>
-                  <tr><td>„sličic na sekundo“, „bitna hitrost videa“</td><td><a href="#tip-10">Tip 10</a></td></tr>
-                  <tr><td>„prosojnica“, „vodilna prosojnica“</td><td><a href="#tip-11">Tip 11</a></td></tr>
-                  <tr><td>„koda HTML“, „značka“</td><td><a href="#tip-12">Tip 12</a></td></tr>
-                  <tr><td>„URL“, „zanesljiv vir“, „avtorske pravice“</td><td><a href="#tip-13">Tip 13</a></td></tr>
-                <tr><td>„predznačeno število“, „dvojiški komplement“, „k-bitni register“</td><td><a href="#tip-14">Tip 14</a></td></tr>
-                  <tr><td>„stalna, plavajoča vejica“, „nepričakovana vsota“, „prekoračitev“</td><td><a href="#tip-15">Tip 15</a></td></tr>
-                <tr><td>„relativni, absolutni naslov“, „drevesna struktura map“, „../“</td><td><a href="#tip-16">Tip 16</a></td></tr>
-                  <tr><td>„obrazec“, „spustni meni“, „vgradi video“, „poveži slog CSS“, „XML“</td><td><a href="#tip-17">Tip 17</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -834,17 +834,19 @@
           </div>
         </section>
 
-        <section class="subsection">
-          <div class="subsection-head">
-            <h2>Naslednje poglavje</h2>
-          </div>
-          <div class="link-list">
-            <a class="link-item" href="/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html">
-              <span class="link-item-text"><strong>4.4 Delo s podatki</strong><small>Algoritmi, programiranje, podatkovne baze, preglednice, odločanje</small></span>
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/informatika/snov/informacijska_tehnologija/informacijska_tehnologija_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Informacijska tehnologija</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/informatika/snov/delo_s_podatki/delo_s_podatki_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Delo s podatki</strong></span>
               <span class="arrow">→</span>
             </a>
-          </div>
-        </section>
+        </nav>
+
+
 
       </div>
     </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Regulacije, robotika in vzdrževanje — razlaga za poklicno maturo | Učilnica.com</title>
-  <meta name="description" content="Regulacije, robotika in vzdrževanje za poklicno maturo iz mehatronike: Krmiljenje in regulacija, regulacijska zanka, P, I, D, roboti, varnost, vzdrževanje.">
+  <meta name="description" content="Regulacije, robotika in vzdrževanje za poklicno maturo iz mehatronike: krmiljenje in regulacija, regulacijska zanka, P, I, D, roboti, varnost, vzdrževanje.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
             <div class="page-meta-item"><strong>2</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Regulacija</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Robotika in vzdrževanje</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -75,17 +74,22 @@
             </div>
             <p>Dvopoložajni regulator (termostat): vklop/izklop s histerezo.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Opiši regulacijsko zanko</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Opiši regulacijo temperature v peči.</p></div>
+              <h4>Naloga 1: Opiši regulacijsko zanko</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »regulacijska zanka«.</p><ul class="kljucne"><li>„regulacija“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Opiši regulacijo temperature v peči.</p></div>
+              <ol class="postopek">
               <li><p class="korak">Regulirana veličina in senzor.</p><div class="na-nalogi"><p>Temperatura, termočlen ali Pt100.</p></div></li>
               <li><p class="korak">Regulator in pogrešek.</p><div class="na-nalogi"><p>Želeno 200 °C, izmerjeno 190 °C, pogrešek 10 °C → PID.</p></div></li>
               <li><p class="korak">Postavni člen.</p><div class="na-nalogi"><p>Moč grelca prek tiristorskega regulatorja.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Opiši regulacijo nivoja vode v rezervoarju.</p><div class="na-nalogi"><p>nivo, ultrazvočni ali tlačni senzor <span class="nn-op">/ veličina, senzor</span></p><p>želeno 2,0 m, izmerjeno 1,6 m, pogrešek 0,4 m → PI <span class="nn-op">/ regulator, pogrešek</span></p><p>ventil na dotoku ali črpalka s frekvenčnim pretvornikom <span class="nn-op">/ postavni člen</span></p></div></li>
+              <li><p class="korak">Opiši regulacijo hitrosti tekočega traku.</p><div class="na-nalogi"><p>hitrost, enkoder <span class="nn-op">/ veličina, senzor</span></p><p>želeno 1,5 m/s, izmerjeno 1,4 m/s, pogrešek 0,1 m/s → PI <span class="nn-op">/ regulator, pogrešek</span></p><p>frekvenčni pretvornik motorja <span class="nn-op">/ postavni člen</span></p></div></li>
               </ol>
             </div>
           </div>
@@ -104,39 +108,27 @@
             <p>Koordinatni sistemi: svetovni, bazni, orodja (TCP). Varnost: ograja, svetlobne zavese, varnostna stikala, zasilni izklop, zmanjšana hitrost pri učenju.</p>
             <p>Vzdrževanje: <strong>korektivno</strong> (po okvari), <strong>preventivno</strong> (po intervalu), <strong>prediktivno</strong> (po stanju: vibracije, temperatura), TPM.</p>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
 
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Načrtuj vzdrževanje</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako bi uvedel prediktivno vzdrževanje na ležaju motorja?</p></div>
+              <h4>Naloga 2: Načrtuj vzdrževanje</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> »vzdrževanje«, »prediktivno«.</p><ul class="kljucne"><li>„vzdrževanje“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kako bi uvedel prediktivno vzdrževanje na ležaju motorja?</p></div>
+              <ol class="postopek">
               <li><p class="korak">Merjena veličina.</p><div class="na-nalogi"><p>Vibracije in temperatura ležaja.</p></div></li>
               <li><p class="korak">Meja in alarm.</p><div class="na-nalogi"><p>Trend nad mejo → nalog za zamenjavo.</p></div></li>
               <li><p class="korak">Prednost.</p><div class="na-nalogi"><p>Zamenjava pred okvaro, brez nepotrebnih menjav.</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Prediktivno vzdrževanje zobniškega gonila.</p><div class="na-nalogi"><p>vibracije, temperatura olja, kovinski delci v olju <span class="nn-op">/ merjena veličina</span></p><p>trend nad mejo → nalog za pregled <span class="nn-op">/ meja, alarm</span></p><p>popravilo pred okvaro, brez nepotrebnih menjav <span class="nn-op">/ prednost</span></p></div></li>
+              <li><p class="korak">Prediktivno vzdrževanje hidravličnega agregata.</p><div class="na-nalogi"><p>tlak, temperatura, onesnaženost olja <span class="nn-op">/ merjena veličina</span></p><p>trend nad mejo → nalog za menjavo filtra ali olja <span class="nn-op">/ meja, alarm</span></p><p>popravilo pred okvaro, brez nepotrebnih menjav <span class="nn-op">/ prednost</span></p></div></li>
               </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>Opiši regulacijsko zanko</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>Načrtuj vzdrževanje</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -150,6 +142,15 @@
             </ul>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_mehatronika/snov/meh_plk_senzorji/meh_plk_senzorji_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Krmilniki, senzorji in HMI</strong></span>
+            </a>
+        </nav>
+
 
 
       </div>

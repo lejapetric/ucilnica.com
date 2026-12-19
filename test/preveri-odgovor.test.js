@@ -39,3 +39,41 @@ test("vse naloge v naloge.json so veljavne", () => {
     assert.doesNotThrow(() => preveriOdgovor(n.odgovor, ""), `${n.id}: neznan tip odgovora`);
   }
 });
+
+test("več števil hkrati ni pravilen odgovor (ugibanje)", () => {
+  const odg = { tip: "stevilo", vrednost: 4 };
+  assert.equal(preveriOdgovor(odg, "4 ali 8"), false);
+  assert.equal(preveriOdgovor(odg, "8 ali 4"), false);
+  assert.equal(preveriOdgovor(odg, "4 8"), false);
+  assert.equal(preveriOdgovor(odg, "4 vrstice"), true);
+  assert.equal(preveriOdgovor(odg, "x = 4"), true);
+});
+test("vnosi, ki jih stran sama prikaže: tisočice, enote, π, koreni, ±", () => {
+  const st = (vrednost, extra = {}) => ({ tip: "stevilo", vrednost, ...extra });
+  assert.ok(preveriOdgovor(st(45360), "45 360"));
+  assert.ok(preveriOdgovor(st(10776.18, { toleranca: 0.005 }), "10 776,18"));
+  assert.ok(!preveriOdgovor(st(12), "1 2"));
+  assert.ok(preveriOdgovor(st(120, { enota: "cm³" }), "120 cm³"));
+  assert.ok(preveriOdgovor(st(120, { enota: "cm³" }), "120000 mm³"));
+  assert.ok(preveriOdgovor(st(144760, { toleranca: 1, enota: "J" }), "144,76 kJ"));
+  assert.ok(preveriOdgovor(st(144760, { toleranca: 1, enota: "J" }), "144,76", { rezultat: "144,76 kJ" }));
+  assert.ok(!preveriOdgovor(st(144760, { toleranca: 1, enota: "J" }), "144,76 m"));
+  assert.ok(preveriOdgovor(st(100 * Math.PI, { toleranca: 0.01 }), "100π"));
+  assert.ok(preveriOdgovor(st(-8 * Math.sqrt(6), { toleranca: 0.01 }), "−8√6"));
+  assert.ok(preveriOdgovor(st(-8), "−8√6", { rezultat: "\\(-8\\sqrt{6}\\)" }));
+  assert.ok(preveriOdgovor(st(1.28, { toleranca: 0.0128, enota: "s" }), "1,3", { rezultat: "1,3 s" }));
+  assert.ok(preveriOdgovor(st(18), "112°18'", { rezultat: "\\(112°\\,18'\\)" }));
+  assert.ok(preveriOdgovor(st(0.0000079, { toleranca: 1e-8 }), "7,9·10⁻⁶"));
+  const pm = { tip: "mnozica", elementi: ["4", "-4"] };
+  for (const v of ["±4", "4 -4", "x1 = -4, x2 = 4", "{−4; 4}"]) assert.ok(preveriOdgovor(pm, v), v);
+  assert.ok(!preveriOdgovor(pm, "4"));
+  assert.ok(preveriOdgovor({ tip: "mnozica", elementi: ["4", "5"] }, "4 5"));
+});
+
+test("besedilo: sprejet je tudi celoten prikazani izraz", () => {
+  const odg = { tip: "besedilo", sprejemljivi: ["l'"] };
+  assert.ok(preveriOdgovor(odg, "l’école", { rezultat: "l'école" }));
+  assert.ok(!preveriOdgovor(odg, "la école", { rezultat: "l'école" }));
+  assert.ok(preveriOdgovor({ tip: "besedilo", sprejemljivi: ["TAATCG"] }, "3'-TAATCG-5'", { rezultat: "3'-TAATCG-5'" }));
+});
+

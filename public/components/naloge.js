@@ -22,6 +22,7 @@ function oznaciStanje(card, stanje) {
 }
 
 async function naloziNapredek(predmet) {
+  if (!(await window.piflarJaz?.())) return false; // gost: napredka ni
   const res = await fetch(`/api/napredek?${new URLSearchParams({ vir: "vaja", ...(predmet ? { predmet } : {}) })}`).catch(() => null);
   if (!res?.ok) return false;
   for (const z of await res.json()) if (z.stanje) napredek.set(z.naloga, z.stanje);

@@ -5,6 +5,7 @@
 ## Pribor in tehnike
 bireta, pipeta, merilna bučka :: natančne prostornine :: titracija: bireta + erlenmajerica
 filtracija, destilacija, kristalizacija :: ločevanje zmesi :: sol iz morske vode: izparevanje
+@ titracija_pribor :: natančna steklovina: bireta, pipeta, merilna bučka
 ## Načrtovanje poskusa
 neodvisna spremenljivka :: tisto, kar spreminjamo :: temperatura
 odvisna spremenljivka :: tisto, kar merimo :: hitrost reakcije
@@ -32,6 +33,7 @@ skupina :: enako število valenčnih e⁻ :: 17. skupina: halogeni
 perioda :: število lupin :: Na v 3. periodi
 polmer atoma :: narašča navzdol, pada v desno :: Cs največji
 ionizacijska energija, elektronegativnost :: naraščata navzgor in v desno :: F najbolj elektronegativen
+@ ps_trendi :: več lupin: večji delec; večji naboj jedra v periodi: manjši delec
 ! Pri ionih prehodnih kovin najprej odvzamemo 4s elektrone.
 
 === kemijske_vezi
@@ -46,6 +48,7 @@ Lewisova formula :: vsi valenčni e⁻, oktet :: CO₂: O=C=O
 VSEPR: 2 linearna, 3 trikotna, 4 tetraedrična :: elektronski pari se odbijajo :: CH₄ tetraeder, 109,5°
 prosti pari stisnejo kot :: NH₃ piramida 107°, H₂O kotna 104,5° :: CO₂ linearna
 polarna molekula :: polarne vezi + nesimetrična oblika :: H₂O polarna, CO₂ nepolarna
+@ oblike_molekul :: VSEPR: štejemo vezi in proste pare okoli osrednjega atoma
 ## Imenovanje
 predpone mono, di, tri, tetra :: binarne spojine nekovin :: N₂O₅: didušikov pentoksid
 ion kovine + anion :: ionske spojine :: FeCl₃: železov(III) klorid
@@ -70,6 +73,7 @@ empirična formula :: razmerje množin elementov :: 40 % C, 6,7 % H, 53,3 % O: C
 \(V = n V_m\) :: \(V_m = 22{,}4\) l/mol (0 °C, 101 kPa) :: 2 mol: 44,8 l
 \(pV = nRT\) :: plinska enačba, \(R = 8{,}31\) J/(mol K) :: 1 mol, 300 K, 100 kPa: 24,9 l
 \(M = \frac{\rho RT}{p}\) :: molska masa iz gostote :: večja gostota: večja \(M\)
+@ avogadro_posode :: Avogadrov zakon: enake prostornine plinov imajo enako \(n\)
 ! V plinsko enačbo: Pa, m³, K.
 
 === kemijska_reakcija
@@ -84,8 +88,9 @@ prebitni reaktant :: ostane; računaj iz omejujočega :: 4 g H₂ + 16 g O₂: O
 \(\Delta H < 0\) :: eksotermna (sprošča toploto) :: gorenje
 \(\Delta H > 0\) :: endotermna (porablja toploto) :: razpad CaCO₃
 termokemijska enačba :: \(\Delta H\) za zapisane množine :: C + O₂ → CO₂, \(\Delta H = -394\) kJ
+@ ekso_endo :: produkti pod reaktanti: \(\Delta H \lt 0\); nad njimi: \(\Delta H \gt 0\)
 ## Hessov zakon in vezne energije
-\(\Delta H_r = \sum \Delta H_{tv}(\text{prod}) - \sum \Delta H_{tv}(\text{reakt})\) :: iz tvornih entalpij :: elementi imajo \(\Delta H_{tv} = 0\)
+\(\Delta H_r = \sum \Delta H_{tv}(\text{prod}) - \sum \Delta H_{tv}(\text{reakt})\) :: iz tvorbenih entalpij :: elementi imajo \(\Delta H_{tv} = 0\)
 \(\Delta H_r = \sum E_{vez}(\text{pretrgane}) - \sum E_{vez}(\text{nastale})\) :: iz veznih energij :: H₂ + Cl₂ → 2 HCl: \(436 + 243 - 2 \cdot 432 = -185\) kJ
 Hessov zakon :: \(\Delta H\) ni odvisna od poti :: seštevanje enačb (in njihovih \(\Delta H\))
 ! Pri obratni reakciji \(\Delta H\) zamenja predznak.
@@ -95,12 +100,13 @@ Hessov zakon :: \(\Delta H\) ni odvisna od poti :: seštevanje enačb (in njihov
 podobno se topi v podobnem :: polarno v polarnem :: NaCl v vodi, olje v bencinu
 topnost (g/100 g vode) :: nasičena raztopina :: krivulja topnosti
 topnost plinov :: pada s temperaturo :: topla gazirana pijača hitro izgubi CO₂
+@ topnostne_krivulje :: topnost večine soli s temperaturo narašča (NaCl skoraj ne)
 ## Sestava
 \(w = \frac{m_{topljenca}}{m_{raztopine}}\) :: masni delež :: 10 g soli v 90 g vode: 10 %
 \(c = \frac{n}{V}\) :: množinska koncentracija (mol/l) :: 0,2 mol v 0,5 l: 0,4 M
 \(\gamma = \frac{m}{V}\) :: masna koncentracija (g/l) :: \(\gamma = cM\)
 \(c = \frac{w \rho}{M}\) :: pretvarjanje :: 36 % HCl, \(\rho = 1{,}18\) g/ml: \(c = 11{,}6\) M
-\(c_1 V_1 = c_2 V_2\) :: redčenje :: 100 ml 2 M v 400 ml: 0,5 M
+\(c_1 V_1 = c_2 V_2\) :: redčenje :: 100 ml 2 M razredčimo na 400 ml: 0,5 M
 ## Hidratacija
 ioni obdani z vodo :: raztapljanje ionskih snovi :: Na⁺(aq), Cl⁻(aq)
 \(\Delta H_{raz} = \Delta H_{mreže} + \Delta H_{hidr}\) :: toplota raztapljanja :: NH₄NO₃ ohlaja
@@ -116,11 +122,13 @@ temperatura, koncentracija, površina :: povečajo hitrost :: prah gori hitreje 
 ## Katalizatorji
 znižajo \(E_a\) :: ne porabijo se, ne spremenijo \(\Delta H\) :: MnO₂ pri razpadu H₂O₂
 encimi :: biološki katalizatorji, specifični :: amilaza razgrajuje škrob
+@ energijski_diagram_kat :: nižja \(E_a\): večji delež trkov je uspešnih
 ! Katalizator ne premakne ravnotežja.
 
 === kemijsko_ravnotezje
 ## Ravnotežje
 ⇌ :: obe reakciji tečeta enako hitro :: N₂ + 3 H₂ ⇌ 2 NH₃
+@ ravnotezje_c_t :: v ravnotežju \(v_{\text{naprej}} = v_{\text{nazaj}}\)
 ## Konstanta
 \(K_c = \frac{[C]^c [D]^d}{[A]^a [B]^b}\) :: produkti / reaktanti :: \(K_c = \frac{[\text{NH}_3]^2}{[\text{N}_2][\text{H}_2]^3}\)
 trdne snovi in voda :: ne nastopajo v \(K_c\) :: CaCO₃(s) ⇌ CaO(s) + CO₂: \(K_c = [\text{CO}_2]\)
@@ -144,6 +152,7 @@ močna kislina :: popolnoma protolizira :: HCl, HNO₃, H₂SO₄
 ## Titracija
 \(n_{kisline} = n_{baze}\) (enoprotonski) :: ekvivalentna točka :: 20 ml 0,1 M HCl porabi 20 ml 0,1 M NaOH
 indikator :: menja barvo v območju pH :: fenolftalein: brezbarven → roza
+@ titracijska_krivulja :: indikator izberi tako, da preskok leži v navpičnem delu krivulje
 ## Ionske reakcije
 nastanek oborine, plina, vode :: ionska enačba brez ionov opazovalcev :: Ag⁺ + Cl⁻ → AgCl(s)
 ## Soli
@@ -168,6 +177,7 @@ izenači oddane in sprejete e⁻ :: polreakcije :: MnO₄⁻ + 8 H⁺ + 5 e⁻ �
 redoks vrsta :: bolj negativen \(E^\circ\): močnejši reducent :: Zn izpodrine Cu iz raztopine
 \(E = E^\circ_{katoda} - E^\circ_{anoda}\) :: napetost člena :: Daniell: \(0{,}34 - (-0{,}76) = 1{,}10\) V
 anoda: oksidacija, katoda: redukcija :: velja za vse člene :: korozija: Fe se oksidira
+@ galvanski_clen :: elektroni tečejo od anode (Zn) h katodi (Cu)
 ## Elektroliza
 \(m = \frac{I t M}{z F}\) :: Faradayev zakon, \(F = 96\,500\) As/mol :: 2 A, 965 s, Cu²⁺: 0,64 g
 katoda (−): redukcija kationov :: talina NaCl: Na na katodi, Cl₂ na anodi :: voda: H₂ in O₂
@@ -180,6 +190,7 @@ redukcija oksidov :: s C, CO ali elektrolizo :: Fe₂O₃ + 3 CO → 2 Fe + 3 CO
 1. skupina, 1 valenčni e⁻ :: zelo reaktivne, ioni M⁺ :: Li, Na, K
 2 M + 2 H₂O → 2 MOH + H₂ :: z vodo :: reaktivnost narašča navzdol
 barva plamena :: Li rdeča, Na rumena, K vijolična :: preverjanje ionov
+@ alkalijske_talisca :: večji atom: šibkejša kovinska vez, laže odda e⁻
 ## Halogeni
 17. skupina, 7 valenčnih e⁻ :: dvoatomne molekule X₂ :: F₂, Cl₂, Br₂, I₂
 reaktivnost pada navzdol :: močnejši izpodrine šibkejšega :: Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂
@@ -191,6 +202,7 @@ AgCl bela, AgBr rumenkasta, AgI rumena :: dokaz halogenidov :: oborine s srebrom
 s, p, d, f blok :: po zadnji podlupini :: Fe: d-blok
 kovinski oksidi bazični :: Na₂O + H₂O → 2 NaOH :: nekovinski kisli: SO₃ + H₂O → H₂SO₄
 amfoterni :: reagirajo s kislinami in bazami :: Al₂O₃, ZnO
+@ pse_bloki :: bloki s, p, d, f; v periodi od leve proti desni oksidi postajajo kislejši
 ## Prehodni elementi
 več oksidacijskih stanj :: obarvane spojine :: Fe²⁺ zelen, Fe³⁺ rumenorjav, Cu²⁺ moder
 katalizatorji :: Fe pri Haberju, V₂O₅ pri H₂SO₄ :: Pt v avtomobilih
@@ -202,12 +214,13 @@ ligandi :: NH₃, H₂O, Cl⁻, CN⁻ :: heksaakva, tetraamin
 === elementi_spojine_tehnologije
 ## Aluminij
 pasivacija :: zaščitna plast Al₂O₃ :: ne korodira naprej
-elektroliza boksita :: pridobivanje :: veliko električne energije
+elektroliza glinice (Al₂O₃) v kriolitu :: pridobivanje iz boksita :: veliko električne energije
 ## Kisline
 H₂SO₄ :: kontaktni postopek, dehidrira :: S → SO₂ → SO₃ → H₂SO₄
 HNO₃ :: Ostwaldov postopek, oksidant :: NH₃ → NO → NO₂ → HNO₃
 H₃PO₄ :: gnojila, živila :: kokakola
 HClO, HClO₄ :: klorove kisline :: belilo
+@ kisline_postopki :: \(n(\text{S}) = n(\text{H}_2\text{SO}_4)\), \(n(\text{NH}_3) = n(\text{HNO}_3)\)
 ## Biološki elementi in okolje
 C, H, O, N, P, S :: makroelementi v živih bitjih :: Fe v hemoglobinu
 NPK gnojila :: dušik, fosfor, kalij :: evtrofikacija voda
@@ -225,19 +238,21 @@ nanotehnologija :: delci 1–100 nm :: grafen, nanocevke
 molekulska, racionalna, skeletna :: zapisi :: C₂H₆O: CH₃CH₂OH
 ## Funkcionalne skupine
 –OH alkohol (-ol), –CHO aldehid (-al) :: kisikove skupine :: etanol, etanal
-C=O keton (-on), –COOH kislina (-ojska) :: :: propanon, etanojska kislina
-–COO– ester, –NH₂ amin :: :: metil etanoat, metanamin
+C=O keton (-on), –COOH kislina (-ojska) :: kisikove skupine :: propanon, etanojska kislina
+–COO– ester, –NH₂ amin :: kisikova in dušikova skupina :: metil etanoat, metanamin
 poimenovanje :: najdaljša veriga, najnižji lokanti :: 2-metilbutan
 ## Izomerija
 strukturna :: enaka formula, druga veriga ali položaj :: butan in 2-metilpropan
 cis/trans (geometrijska) :: okoli dvojne vezi :: cis-but-2-en
 optična :: kiralni C s štirimi različnimi skupinami :: mlečna kislina
-! Lokante izberi tako, da je vsota najmanjša.
+@ cis_trans :: cis-trans: na vsakem C dvojne vezi dva različna substituenta
+! Lokante izberi tako, da je ob prvi razliki lokant čim manjši.
 
 === organske_reakcije
 ## Cepitev vezi
 homolitska :: nastanejo radikali :: Cl₂ → 2 Cl·
 heterolitska :: nastanejo ioni :: nukleofil (bogat z e⁻), elektrofil (reven z e⁻)
+@ cepitev_vezi :: homolitska da radikale, heterolitska ione
 ## Vrste reakcij
 adicija :: na dvojno vez :: CH₂=CH₂ + Br₂ → CH₂Br–CH₂Br
 substitucija :: zamenjava atoma :: CH₄ + Cl₂ → CH₃Cl + HCl (svetloba)
@@ -260,6 +275,7 @@ nitriranje, halogeniranje :: elektrofilna substitucija :: C₆H₆ + Br₂ → C
 ## Viri in gorenje
 nafta, zemeljski plin :: frakcijska destilacija, kreking :: bencin
 popolno gorenje → CO₂ + H₂O :: nepopolno → CO, saje :: CH₄ + 2 O₂ → CO₂ + 2 H₂O
+@ destilacija_nafte :: frakcijska destilacija: ločevanje po vrelišču
 ! Benzen ne razbarva bromovice.
 
 === halogenirani_ogljikovodiki
@@ -267,8 +283,9 @@ popolno gorenje → CO₂ + H₂O :: nepopolno → CO, saje :: CH₄ + 2 O₂ �
 R–X :: halogen na ogljiku :: CH₃Cl klorometan
 polarna vez C–X :: C je delno pozitiven :: napad nukleofila
 ## Reakcije
-nukleofilna substitucija :: X zamenja OH⁻ :: CH₃Br + OH⁻ → CH₃OH + Br⁻
-eliminacija :: z bazo v alkoholu nastane alken :: 2-brombutan → but-2-en
+nukleofilna substitucija :: OH⁻ zamenja X :: CH₃Br + OH⁻ → CH₃OH + Br⁻
+eliminacija :: z bazo v alkoholu nastane alken :: 2-bromobutan → but-2-en
+@ halogenoalkan_reakcije :: hitrost: R–I \(\gt\) R–Br \(\gt\) R–Cl; terciarni \(\gt\) sekundarni \(\gt\) primarni
 ## Okolje
 freoni (CFC) :: tanjšajo ozonski plašč :: prepovedani
 topila, PVC, teflon :: uporaba :: kloroform
@@ -280,6 +297,7 @@ R–OH :: primarni, sekundarni, terciarni :: propan-2-ol je sekundarni
 oksidacija primarnih :: → aldehid → karboksilna kislina :: terciarni se ne oksidirajo
 fenol :: OH na benzenu, šibko kisel :: C₆H₅OH
 eter R–O–R :: nizko vrelišče :: dietil eter
+@ oksidacija_alkoholov :: primarni → aldehid → kislina, sekundarni → keton
 ## Aldehidi in ketoni
 R–CHO / R–CO–R :: karbonilna skupina :: etanal / propanon
 Tollensov, Fehlingov reagent :: dokaz aldehidov :: srebrno zrcalo
@@ -304,17 +322,19 @@ H₂N–CHR–COOH :: amino in karboksilna skupina :: glicin (R = H)
 ion dvojček :: H₃N⁺–CHR–COO⁻ :: v vodni raztopini
 ## Peptidi in proteini
 peptidna vez –CO–NH– :: kondenzacija aminokislin :: dipeptid + H₂O
-primarna, sekundarna, terciarna, kvaterna :: zgradba proteinov :: α-vijačnica, β-ploskev
+primarna, sekundarna, terciarna, kvartarna :: zgradba proteinov :: α-vijačnica, β-ploskev
 denaturacija :: toplota, kisline, težke kovine :: kuhanje jajca
-biuretna reakcija :: dokaz proteinov (vijolično) :: Cu²⁺ v bazičnem
+biuretska reakcija :: dokaz proteinov (vijolično) :: Cu²⁺ v bazičnem
+@ peptidna_vez :: \(n\) aminokislin: \(n - 1\) peptidnih vezi in molekul vode
 ! Peptidna vez nastane s kondenzacijo (izstopi voda).
 
 === polimeri
 ## Polimerizacija
 adicijska :: monomeri z dvojno vezjo :: eten → polieten
-kondenzacijska :: izstopi mala molekula (voda) :: najlon, poliester
+kondenzacijska :: izstopi majhna molekula (voda) :: najlon, poliester
 ## Vrste
 naravni :: škrob, celuloza, proteini, DNK, kavčuk :: celuloza v bombažu
 sintezni :: PE, PVC, PS, PET, najlon :: PET plastenke
 termoplasti / duroplasti :: se mehčajo / se ne :: PE / bakelit
+@ polimeri_mreze :: zamreženost verig določa lastnosti
 ! Recikliranje termoplastov je lažje.

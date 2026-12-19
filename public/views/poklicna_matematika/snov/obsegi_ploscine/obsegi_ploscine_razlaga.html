@@ -27,8 +27,8 @@
           <p>Obseg in ploščina likov: paralelogram, trikotnik, trapez, deltoid, pravilni večkotnik, krog, krožni izsek in lok. Formule so priložene poli, pomembno pa je, da veš, kateri podatek je katera črka. Pod razlago vsakega podpoglavja so vsi tipi nalog z univerzalnim postopkom in primeri.</p>
           <div class="page-meta">
             <div class="page-meta-item"><strong>2</strong><span>Podpoglavij</span></div>
-            <div class="page-meta-item"><strong>4</strong><span>Tipov nalog</span></div>
-            <div class="page-meta-item"><strong>~10 min</strong><span>Branja</span></div>
+            <div class="page-meta-item"><strong>6</strong><span>Tipov nalog</span></div>
+            <div class="page-meta-item"><strong>10 min</strong><span>Branja</span></div>
           </div>
         </header>
 
@@ -48,7 +48,6 @@
           <ol>
             <li><a href="#sklop-1"><span class="kazalo-st">1</span> Ploščine geometrijskih likov, Heronova formula</a></li>
             <li><a href="#sklop-2"><span class="kazalo-st">2</span> Polmer trikotniku včrtanega in očrtanega kroga</a></li>
-            <li><a href="#kljuc"><span class="kazalo-st">?</span> Ključ: kateri tip naloge je to?</a></li>
           </ol>
         </nav>
 
@@ -174,47 +173,83 @@
             <p>Obseg kroga \(o = 2\pi r\), ploščina \(S = \pi r^2\). Krožni izsek s središčnim kotom \(\alpha\) je \(\frac{\alpha}{360°}\) celega kroga, zato \(S_i = \frac{\pi r^2 \alpha}{360°}\) in dolžina loka \(l = \frac{2\pi r \alpha}{360°}\). Izsek lahko zapišemo tudi kot \(S_i = \frac{l r}{2}\).</p>
             <div class="pazi"><strong>Pazi:</strong> enote za ploščino so kvadratne: \(1\ \text{m}^2 = 100\ \text{dm}^2 = 10\,000\ \text{cm}^2\), \(1\ \text{a} = 100\ \text{m}^2\), \(1\ \text{ha} = 10\,000\ \text{m}^2\).</div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
             <div class="tip-naloge" id="tip-1">
-              <h4>Tip 1: Ploščina trikotnika</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trikotnik ima stranice 13 cm, 14 cm in 15 cm. Izračunajte ploščino in višino na najdaljšo stranico.</p></div>
+              <h4>Naloga 1: Ploščina trikotnika</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> iščejo ploščino (ali iz ploščine stranico/višino) trikotnika.</p><ul class="kljucne"><li>„ploščina trikotnika“</li><li>„stranice merijo“</li><li>„oklepata kot“</li><li>„višina na stranico“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Preglej podatke in izberi formulo: stranica in višina \(\frac{a v_a}{2}\), dve stranici in kot \(\frac{ab\sin\gamma}{2}\), tri stranice Heron.</p><div class="na-nalogi"><p>Dane so tri stranice: Heronova formula.</p></div></li>
-              <li><p class="korak">Pri Heronovi formuli izračunaj \(s\), nato \(s - a\), \(s - b\), \(s - c\).</p><div class="na-nalogi"><p>\(s = \frac{13 + 14 + 15}{2} = 21\); \(s - a = 8\), \(s - b = 7\), \(s - c = 6\).</p></div></li>
-              <li><p class="korak">Izračunaj ploščino.</p><div class="na-nalogi"><p>\(S = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84\ \text{cm}^2\).</p></div></li>
-              <li><p class="korak">Če iščeš višino: \(v_a = \frac{2S}{a}\). Rezultat zapiši z enoto.</p><div class="na-nalogi"><p>\(v_{15} = \frac{2 \cdot 84}{15} = 11{,}2\) cm.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trikotnik ima stranice 13 cm, 14 cm in 15 cm. Izračunajte ploščino in višino na najdaljšo stranico.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Preglej podatke in izberi formulo: stranica in višina \(\frac{a v_a}{2}\), dve stranici in kot \(\frac{ab\sin\gamma}{2}\), tri stranice Heron.</p><div class="na-nalogi"><p>dane so tri stranice: Heronova formula</p></div></li>
+              <li><p class="korak">Pri Heronovi formuli izračunaj \(s\), nato \(s - a\), \(s - b\), \(s - c\).</p><div class="na-nalogi"><p>\(s = \frac{13 + 14 + 15}{2} = 21\)</p><p>\(s - a = 8\), \(s - b = 7\), \(s - c = 6\)</p></div></li>
+              <li><p class="korak">Izračunaj ploščino.</p><div class="na-nalogi"><p>\(S = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056}\)</p><p>\(S = 84\ \text{cm}^2\)</p></div></li>
+              <li><p class="korak">Višina: \(v_a = \frac{2S}{a}\).</p><div class="na-nalogi"><p>\(v_{15} = \frac{2 \cdot 84}{15} = 11{,}2\) cm</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Stranici 6 cm in 10 cm oklepata kot \(30°\). Kolikšna je ploščina?</p><p>\(\frac{6 \cdot 10 \cdot \sin 30°}{2} = 15\ \text{cm}^2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolikšna je ploščina enakostraničnega trikotnika s stranico 4 cm?</p><p>\(\frac{16\sqrt{3}}{4} = 4\sqrt{3} \approx 6{,}93\ \text{cm}^2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Trikotnik ima ploščino \(30\ \text{cm}^2\) in stranico 12 cm. Kolikšna je višina na to stranico?</p><p>\(v = \frac{60}{12} = 5\) cm.</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Trikotnik ima stranici 6 cm in 10 cm, ki oklepata kot \(30°\). Izračunajte ploščino in višino na stranico 10 cm.</p><div class="na-nalogi"><p>dve stranici in kot: \(S = \frac{ab\sin\gamma}{2}\)</p><p>\(S = \frac{6 \cdot 10 \cdot \sin 30°}{2} = 15\ \text{cm}^2\)</p><p>\(v_{10} = \frac{2 \cdot 15}{10} = 3\) cm</p></div></li>
+              <li><p class="korak">Enakostranični trikotnik ima stranico 4 cm. Izračunajte ploščino in višino.</p><div class="na-nalogi"><p>\(S = \frac{a^2\sqrt3}{4} = \frac{16\sqrt3}{4}\)</p><p>\(S = 4\sqrt3 \approx 6{,}93\ \text{cm}^2\)</p><p>\(v = \frac{2S}{a} = 2\sqrt3 \approx 3{,}46\) cm</p></div></li>
+              <li><p class="korak">Trikotnik ima stranice 5 cm, 5 cm in 6 cm. Izračunajte ploščino in višino na stranico 6 cm.</p><div class="na-nalogi"><p>\(s = 8\); \(s - a = 3\), \(s - b = 3\), \(s - c = 2\)</p><p>\(S = \sqrt{8 \cdot 3 \cdot 3 \cdot 2} = \sqrt{144} = 12\ \text{cm}^2\)</p><p>\(v_6 = \frac{2 \cdot 12}{6} = 4\) cm</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-2">
-              <h4>Tip 2: Ploščina štirikotnika ali sestavljenega lika</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Romb ima stranico 10 cm in eno diagonalo 12 cm. Kolikšna je njegova ploščina?</p></div>
+              <h4>Naloga 2: Ploščina štirikotnika ali sestavljenega lika</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> paralelogram, trapez, romb ali lik na sliki, sestavljen iz več delov.</p><ul class="kljucne"><li>„ploščina trapeza“</li><li>„osenčeni lik“</li><li>„zemljišče oblike“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Prepoznaj lik in zapiši formulo.</p><div class="na-nalogi"><p>Romb: \(S = \frac{e f}{2}\). Manjka diagonala \(f\).</p></div></li>
-              <li><p class="korak">Manjkajočo dolžino izračunaj s Pitagorovim izrekom ali kotnimi funkcijami.</p><div class="na-nalogi"><p>Polovici diagonal in stranica tvorijo pravokotni trikotnik: \(\frac{f}{2} = \sqrt{100 - 36} = 8\), \(f = 16\) cm.</p></div></li>
-              <li><p class="korak">Izračunaj. Sestavljen lik razreži na znane like ali ga dopolni do večjega in odštej.</p><div class="na-nalogi"><p>\(S = \frac{12 \cdot 16}{2} = 96\ \text{cm}^2\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Romb ima stranico 10 cm in eno diagonalo 12 cm. Kolikšna je njegova ploščina?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Prepoznaj lik in zapiši formulo.</p><div class="na-nalogi"><p>romb: \(S = \frac{e f}{2}\); manjka diagonala \(f\)</p></div></li>
+              <li><p class="korak">Manjkajočo dolžino izračunaj s Pitagorovim izrekom ali kotnimi funkcijami.</p><div class="na-nalogi"><p>\(\frac{f}{2} = \sqrt{10^2 - 6^2} = 8\)</p><p>\(f = 16\) cm</p></div></li>
+              <li><p class="korak">Izračunaj (sestavljen lik razreži na znane like ali ga dopolni in odštej).</p><div class="na-nalogi"><p>\(S = \frac{12 \cdot 16}{2} = 96\ \text{cm}^2\)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Trapez ima osnovnici 10 in 6 ter višino 4. Kolikšna je ploščina?</p><p>\(\frac{(10 + 6) \cdot 4}{2} = 32\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Paralelogram ima stranici 8 in 5 ter kot \(45°\). Kolikšna je ploščina?</p><p>\(8 \cdot 5 \sin 45° = 20\sqrt{2} \approx 28{,}3\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Iz kvadrata s stranico 10 izrežemo pravokotni trikotnik s katetama 4 in 6. Koliko ostane?</p><p>\(100 - 12 = 88\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Trapez ima osnovnici 10 cm in 6 cm ter višino 4 cm. Kolikšna je ploščina?</p><div class="na-nalogi"><p>\(S = \frac{(a + c) v}{2}\)</p><p>\(S = \frac{(10 + 6) \cdot 4}{2} = 32\ \text{cm}^2\)</p></div></li>
+              <li><p class="korak">Paralelogram ima stranici 8 cm in 5 cm ter kot \(45°\). Kolikšna je ploščina?</p><div class="na-nalogi"><p>\(S = ab\sin\alpha\)</p><p>\(S = 8 \cdot 5 \cdot \frac{\sqrt2}{2} = 20\sqrt2 \approx 28{,}3\ \text{cm}^2\)</p></div></li>
+              <li><p class="korak">Iz kvadrata s stranico 10 cm izrežemo pravokotni trikotnik s katetama 4 cm in 6 cm. Kolikšna ploščina ostane?</p><div class="na-nalogi"><p>kvadrat: \(10^2 = 100\ \text{cm}^2\)</p><p>trikotnik: \(\frac{4 \cdot 6}{2} = 12\ \text{cm}^2\)</p><p>\(S = 100 - 12 = 88\ \text{cm}^2\)</p></div></li>
+              </ol>
             </div>
             <div class="tip-naloge" id="tip-3">
-              <h4>Tip 3: Krog, krožni izsek, odsek in kolobar</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte ploščino krožnega odseka s polmerom 6 cm in središčnim kotom \(60°\).</p></div>
+              <h4>Naloga 3: Krožni odsek</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> kos pice, vrtni sektor, osenčen del kroga, ura, lok.</p><ul class="kljucne"><li>„izsek“</li><li>„lok“</li><li>„osenčeni del“</li><li>„kolobar“</li><li>„središčni kot“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Določi polmer in središčni kot \(\alpha\) (pri uri je ena ura \(30°\)).</p><div class="na-nalogi"><p>\(r = 6\) cm, \(\alpha = 60°\).</p></div></li>
-              <li><p class="korak">Izračunaj izsek \(\frac{\pi r^2 \alpha}{360°}\) (lok bi bil \(\frac{\pi r \alpha}{180°}\)).</p><div class="na-nalogi"><p>\(\frac{36\pi \cdot 60°}{360°} = 6\pi\ \text{cm}^2\).</p></div></li>
-              <li><p class="korak">Odsek je izsek minus enakokraki trikotnik \(\frac{r^2 \sin\alpha}{2}\).</p><div class="na-nalogi"><p>Trikotnik: \(\frac{36 \sin 60°}{2} = 9\sqrt{3}\). Odsek: \(6\pi - 9\sqrt{3} \approx 3{,}26\ \text{cm}^2\).</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Izračunajte ploščino krožnega odseka s polmerom 6 cm in središčnim kotom \(60°\).</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi polmer in središčni kot \(\alpha\).</p><div class="na-nalogi"><p>\(r = 6\) cm, \(\alpha = 60°\)</p></div></li>
+              <li><p class="korak">Izračunaj izsek \(\frac{\pi r^2 \alpha}{360°}\).</p><div class="na-nalogi"><p>\(\frac{36\pi \cdot 60°}{360°} = 6\pi\ \text{cm}^2\)</p></div></li>
+              <li><p class="korak">Odsek je izsek minus enakokraki trikotnik \(\frac{r^2\sin\alpha}{2}\).</p><div class="na-nalogi"><p>trikotnik: \(\frac{36\sin 60°}{2} = 9\sqrt3\)</p><p>odsek: \(6\pi - 9\sqrt3 \approx 3{,}26\ \text{cm}^2\)</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Kolikšna je dolžina loka s polmerom 9 cm in kotom \(40°\)?</p><p>\(\frac{\pi \cdot 9 \cdot 40°}{180°} = 2\pi \approx 6{,}28\) cm.</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Kolobar ima polmera 5 in 3. Kolikšna je ploščina?</p><p>\(\pi(25 - 9) = 16\pi\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kolikšno ploščino pokrije minutni kazalec dolžine 10 cm v 20 minutah?</p><p>\(\alpha = 120°\): \(\frac{100\pi}{3} \approx 104{,}7\ \text{cm}^2\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Izračunajte ploščino krožnega odseka s polmerom 4 cm in središčnim kotom \(90°\).</p><div class="na-nalogi"><p>izsek: \(\frac{16\pi \cdot 90°}{360°} = 4\pi\)</p><p>trikotnik: \(\frac{16\sin 90°}{2} = 8\)</p><p>odsek: \(4\pi - 8 \approx 4{,}57\ \text{cm}^2\)</p></div></li>
+              <li><p class="korak">Izračunajte ploščino krožnega odseka s polmerom 10 cm in središčnim kotom \(120°\).</p><div class="na-nalogi"><p>izsek: \(\frac{100\pi \cdot 120°}{360°} = \frac{100\pi}{3} \approx 104{,}72\)</p><p>trikotnik: \(\frac{100\sin 120°}{2} \approx 43{,}30\)</p><p>odsek: \(\approx 61{,}42\ \text{cm}^2\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-4">
+              <h4>Naloga 4: Dolžina loka in ploščina izseka</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> dan je polmer in središčni kot (ali čas na uri); iščemo lok ali izsek.</p><ul class="kljucne"><li>„dolžina loka“</li><li>„kazalec v 20 minutah“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kolikšno ploščino pokrije minutni kazalec dolžine 10 cm v 20 minutah?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Določi središčni kot (minutni kazalec: \(6°\) na minuto).</p><div class="na-nalogi"><p>\(\alpha = 20 \cdot 6° = 120°\)</p></div></li>
+              <li><p class="korak">Uporabi formulo za izsek \(\frac{\pi r^2 \alpha}{360°}\) (lok: \(\frac{\pi r \alpha}{180°}\)).</p><div class="na-nalogi"><p>\(S = \frac{100\pi \cdot 120°}{360°}\)</p><p>\(S = \frac{100\pi}{3} \approx 104{,}7\ \text{cm}^2\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kolikšna je dolžina loka s polmerom 9 cm in središčnim kotom \(40°\)?</p><div class="na-nalogi"><p>\(l = \frac{\pi r \alpha}{180°}\)</p><p>\(l = \frac{\pi \cdot 9 \cdot 40°}{180°} = 2\pi\)</p><p>\(l \approx 6{,}28\) cm</p></div></li>
+              <li><p class="korak">Kolikšna je ploščina krožnega izseka s polmerom 6 cm in kotom \(150°\)?</p><div class="na-nalogi"><p>\(S = \frac{36\pi \cdot 150°}{360°}\)</p><p>\(S = 15\pi \approx 47{,}1\ \text{cm}^2\)</p></div></li>
+              </ol>
+            </div>
+            <div class="tip-naloge" id="tip-5">
+              <h4>Naloga 5: Ploščina kolobarja</h4>
+              <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> lik med dvema koncentričnima krožnicama.</p><ul class="kljucne"><li>„kolobar“</li><li>„podložka“</li></ul></div>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Kolobar ima polmera 5 cm in 3 cm. Kolikšna je njegova ploščina?</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Od ploščine večjega kroga odštej ploščino manjšega.</p><div class="na-nalogi"><p>\(S = \pi R^2 - \pi r^2 = \pi(R^2 - r^2)\)</p></div></li>
+              <li><p class="korak">Vstavi in izračunaj.</p><div class="na-nalogi"><p>\(S = \pi(25 - 9) = 16\pi \approx 50{,}3\ \text{cm}^2\)</p></div></li>
+              </ol>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Podložka ima zunanji premer 10 mm in je široka 1 mm. Kolikšna je njena ploščina?</p><div class="na-nalogi"><p>\(R = 5\) mm, \(r = 5 - 1 = 4\) mm</p><p>\(S = \pi(25 - 16) = 9\pi \approx 28{,}3\ \text{mm}^2\)</p></div></li>
+              <li><p class="korak">Kolobar ima ploščino \(20\pi\ \text{cm}^2\) in zunanji polmer 6 cm. Kolikšen je notranji polmer?</p><div class="na-nalogi"><p>\(\pi(36 - r^2) = 20\pi\)</p><p>\(r^2 = 16\)</p><p>\(r = 4\) cm</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -268,43 +303,26 @@
               </table>
             </div>
           </div>
-          <div class="sklop-naloge">
-            <h3>Tipi nalog v tem sklopu</h3>
-            <div class="tip-naloge" id="tip-4">
-              <h4>Tip 4: Polmer včrtanega ali očrtanega kroga</h4>
-              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trikotnik ima stranice 13 cm, 14 cm in 15 cm. Izračunajte polmera včrtanega in očrtanega kroga.</p></div>
+          <div class="sklop-naloge naloge-v2 kljucne--brez">
+            <h3>Vrste nalog v tem sklopu</h3>
+            <div class="tip-naloge" id="tip-6">
+              <h4>Naloga 6: Polmer včrtanega ali očrtanega kroga</h4>
               <div class="prepoznaj"><p><strong>Kako prepoznaš:</strong> „včrtan“, „očrtan“ krog trikotnika; dane so stranice.</p><ul class="kljucne"><li>„trikotniku včrtan krog“</li><li>„očrtan krog“</li><li>„polmer“</li></ul></div>
-              <h5>Univerzalni postopek</h5><ol class="postopek">
-              <li><p class="korak">Izračunaj ploščino \(S\) (najpogosteje Heron) in polobseg \(s\).</p><div class="na-nalogi"><p>\(s = 21\), \(S = 84\ \text{cm}^2\) (glej <a href="#tip-1">Tip 1</a>).</p></div></li>
-              <li><p class="korak">Včrtani krog: \(r = \frac{S}{s}\).</p><div class="na-nalogi"><p>\(r = \frac{84}{21} = 4\) cm.</p></div></li>
-              <li><p class="korak">Očrtani krog: \(R = \frac{abc}{4S}\). Pri pravokotnem trikotniku je hitreje \(R = \frac{c}{2}\).</p><div class="na-nalogi"><p>\(R = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336} = 8{,}125\) cm.</p></div></li>
+
+              <div class="tip-naloga"><span class="tip-naloga-oznaka">Naloga</span><p>Trikotnik ima stranice 13 cm, 14 cm in 15 cm. Izračunajte polmera včrtanega in očrtanega kroga.</p></div>
+              <ol class="postopek">
+              <li><p class="korak">Izračunaj ploščino \(S\) (najpogosteje Heron) in polobseg \(s\).</p><div class="na-nalogi"><p>\(s = 21\), \(S = 84\ \text{cm}^2\) (glej <a href="#tip-1">Naloga 1</a>)</p></div></li>
+              <li><p class="korak">Včrtani krog: \(r = \frac{S}{s}\).</p><div class="na-nalogi"><p>\(r = \frac{84}{21} = 4\) cm</p></div></li>
+              <li><p class="korak">Očrtani krog: \(R = \frac{abc}{4S}\) (pri pravokotnem trikotniku \(R = \frac{c}{2}\)).</p><div class="na-nalogi"><p>\(R = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336}\)</p><p>\(R = 8{,}125\) cm</p></div></li>
               </ol>
-              <h5>Še nekaj primerov</h5><div class="primer"><p><strong>Primer 1:</strong> Kateti merita 6 in 8. Kolikšna sta \(r\) in \(R\)?</p><p>\(c = 10\), \(R = 5\). \(S = 24\), \(s = 12\), \(r = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 2:</strong> Trikotnik ima \(S = 30\) in obseg 30. Kolikšen je \(r\)?</p><p>\(s = 15\), \(r = 2\).</p></div>
-              <div class="primer"><p><strong>Primer 3:</strong> Kolikšen je \(R\) enakostraničnega trikotnika s stranico 6?</p><p>\(R = \frac{a\sqrt{3}}{3} = 2\sqrt{3}\).</p></div>
+              <h5>Še nekaj primerov</h5><ol class="postopek primeri">
+              <li><p class="korak">Kateti pravokotnega trikotnika merita 6 cm in 8 cm. Izračunajte polmera včrtanega in očrtanega kroga.</p><div class="na-nalogi"><p>\(c = 10\), \(S = 24\), \(s = 12\)</p><p>\(r = \frac{24}{12} = 2\) cm</p><p>\(R = \frac{c}{2} = 5\) cm</p></div></li>
+              <li><p class="korak">Enakostranični trikotnik ima stranico 6 cm. Izračunajte polmera včrtanega in očrtanega kroga.</p><div class="na-nalogi"><p>\(S = 9\sqrt3\), \(s = 9\)</p><p>\(r = \frac{9\sqrt3}{9} = \sqrt3\) cm</p><p>\(R = \frac{6 \cdot 6 \cdot 6}{4 \cdot 9\sqrt3} = \frac{6}{\sqrt3} = 2\sqrt3\) cm</p></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section class="subsection" id="kljuc">
-          <div class="subsection-head">
-            <h2>Ključ: kateri tip naloge je to?</h2>
-            <p>Poišči besedo iz navodila naloge in skoči na pravi postopek.</p>
-          </div>
-          <div class="info-card">
-            <div class="tabela-wrap">
-              <table class="tabela">
-                <thead><tr><th>V besedilu naloge piše …</th><th>Tip</th></tr></thead>
-                <tbody>
-                  <tr><td>„ploščina trikotnika“, tri stranice, „oklepata kot“</td><td><a href="#tip-1">Tip 1</a></td></tr>
-                  <tr><td>trapez, romb, paralelogram, sestavljen lik</td><td><a href="#tip-2">Tip 2</a></td></tr>
-                  <tr><td>„izsek“, „lok“, „osenčeni del kroga“, „kolobar“</td><td><a href="#tip-3">Tip 3</a></td></tr>
-                  <tr><td>„včrtan“, „očrtan krog“</td><td><a href="#tip-4">Tip 4</a></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
 
         <section class="subsection">
           <div class="subsection-head">
@@ -312,7 +330,7 @@
           </div>
           <div class="info-card">
             <ul>
-              <li>Pri pretvarjanju ploščine deliš s 100 namesto s 100 za vsak korak enote (\(1\,\text{m}^2 = 10\,000\,\text{cm}^2\)).</li>
+              <li>Pri pretvarjanju ploščine deliš (množiš) z 10 namesto s 100 za vsak korak enote (\(1\,\text{m}^2 = 10\,000\,\text{cm}^2\)).</li>
               <li>Pri ploščini trikotnika pozabiš na \(\frac{1}{2}\).</li>
               <li>Za krožni izsek uporabiš premer namesto polmera.</li>
               <li>Pri trapezu vzameš krak namesto višine.</li>
@@ -342,6 +360,19 @@
             </a>
           </div>
         </section>
+
+        <!-- ============ PREJŠNJE / NASLEDNJE POGLAVJE ============ -->
+        <nav class="poglavja-nav" aria-label="Poglavja">
+            <a class="link-item poglavja-nav-prej" href="/views/poklicna_matematika/snov/trikotnik_kotne/trikotnik_kotne_razlaga.html">
+              <span class="arrow">←</span>
+              <span class="link-item-text"><small>Prejšnje poglavje</small><strong>Pravokotni trikotnik, sinusni in kosinusni izrek</strong></span>
+            </a>
+            <a class="link-item poglavja-nav-naprej" href="/views/poklicna_matematika/snov/povrsine_prostornine/povrsine_prostornine_razlaga.html">
+              <span class="link-item-text"><small>Naslednje poglavje</small><strong>Površine in prostornine teles</strong></span>
+              <span class="arrow">→</span>
+            </a>
+        </nav>
+
 
       </div>
     </div>

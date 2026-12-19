@@ -2,7 +2,9 @@
 """List s formulami na maturi na vrhu strani snovi (matematika, fizika).
 
 Na vsako stran z razlago snovi (views/<predmet>/snov/.../<slug>_razlaga.html) takoj pod
-glavo vstavi blok s sliko uradnega lista s formulami iz izpitne pole RIC. Formule, ki jih
+glavo vstavi blok z uradnim listom s formulami iz izpitne pole RIC. Pri matematiki je list
+prepisan v HTML (list_html.py); snov, ki ne rabi nobene formule z lista, bloka nima.
+Pri fiziki je blok slika strani. Formule, ki jih
 dijak rabi pri tej snovi, so označene z nežnim markerjem. Če so vse na eni strani lista,
 se pokaže samo ta stran, sicer obe. Pri matematiki ima blok stikalo osnovna / višja raven.
 
@@ -14,6 +16,9 @@ Zagon:  python3 tools/formule-matura/vstavi.py
 """
 import pathlib
 import re
+
+import list_html
+
 
 KOREN = pathlib.Path(__file__).resolve().parents[2]
 VIEWS = KOREN / "public" / "views"
@@ -235,14 +240,19 @@ def _plosca(strani_lista, vnosi, kljuci, ime, razred=""):
 
 
 def blok_matematika(kljuci):
-    plosca_or = _plosca(["or-03"], MAT_OR, kljuci, "osnovno raven", " lf-plosca-or")
-    plosca_vr = _plosca(["vr-03", "vr-04"], MAT_VR, kljuci, "višjo raven", " lf-plosca-vr")
+    """List s formulami v HTML (list_html.py). Če snov ne rabi nobene formule, bloka ni."""
+    if not (list_html.ima_formule(list_html.OR, kljuci) or list_html.ima_formule(list_html.VR, kljuci)):
+        return ""
+    plosca_or = list_html.plosca(list_html.OR, kljuci, "osnovno raven", " lf-plosca-or")
+    plosca_vr = list_html.plosca(list_html.VR, kljuci, "višjo raven", " lf-plosca-vr")
+    opis = ('Ta list dobiš priložen izpitni poli. Z <span class="lf-legenda"><span class="lf-vzorec">'
+            '</span>označenimi</span> formulami rešuješ spodnje naloge.')
     return f"""{ZACETEK}
         <section class="list-formul" aria-labelledby="lf-naslov">
           <div class="lf-glava">
             <div>
               <h2 id="lf-naslov">List s formulami na maturi</h2>
-              <p>Ta list dobiš priložen izpitni poli. <span class="lf-legenda"><span class="lf-vzorec"></span>Označene</span> formule uporabljaš v tej snovi.</p>
+              <p>{opis}</p>
             </div>
             <div class="lf-raven" role="radiogroup" aria-label="Raven">
               <input type="radio" name="lf-raven" id="lf-or" checked><label for="lf-or">Osnovna raven</label>
@@ -274,7 +284,10 @@ def blok_fizika(kljuci):
 
 def vstavi(pot, blok):
     t = pot.read_text(encoding="utf8")
-    if ZACETEK in t:
+    if not blok:
+        # snov ne rabi nobene formule z lista: razdelek odstranimo
+        t = re.sub(r"\n*\s*" + re.escape(ZACETEK) + r".*?" + re.escape(KONEC), "", t, flags=re.S)
+    elif ZACETEK in t:
         t = re.sub(re.escape(ZACETEK) + r".*?" + re.escape(KONEC), lambda _: blok, t, flags=re.S)
     else:
         i = t.index('<header class="page-header">')
