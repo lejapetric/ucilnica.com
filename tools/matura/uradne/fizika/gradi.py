@@ -3,6 +3,8 @@
 #
 # Vsak rok je v svoji datoteki r<leto>_<rok>[_2].py z LETO, ROK, [IZVEDBA], DATUM, RIC (povezave na PDF),
 # POLA1 (35 nalog izbirnega tipa) in POLA2 (6 strukturiranih nalog po 15 točk, kandidat izbere 3).
+# Starejši roki imajo drugačno zgradbo (zgradba() spodaj): 2004–2011 pola 1 s 40 nalogami, pola 2 s 5 nalogami,
+# kandidat jih izbere 4 (105 minut). Rok jo lahko nastavi tudi sam z N1, N2, TOCKE2, IZBERI, CAS2.
 # Gradniki so isti kot pri vadbenih polah (tools/matura/fizika/gradi.py), le odgovori se ne premešajo:
 #   M(poglavje, vprasanje, [A, B, C, D], "C", razlaga, slika)
 #   S(naslov, [poglavja], uvod, [P(...), ...], slika)            P(tocke, besedilo, rezultat, razlaga, slika)
@@ -85,6 +87,13 @@ def opis(besedilo):
     return f'<p class="mn-opis-slike"><em>Slika v uradni poli:</em> {g.oblikuj(besedilo)}</p>'
 
 
+def zgradba(leto):
+    """Zgradba izpita po letih: do 2011 pola 1 s 40 nalogami in 5 strukturiranih nalog (izberi 4, 105 minut)."""
+    if leto <= 2011:
+        return {"N1": 40, "N2": 5, "TOCKE2": 10, "IZBERI": 4, "CAS2": 105}
+    return {"N1": 35, "N2": 6, "TOCKE2": 15, "IZBERI": 3, "CAS2": 90}
+
+
 def zgradi(pot):
     ns = runpy.run_path(pot, init_globals={"M": M, "S": S, "P": P, "tab_izbire": tab_izbire, "opis": opis,
                                            "tabela": g.tabela, "graf": g.graf,
@@ -95,19 +104,22 @@ def zgradi(pot):
     skupno = {"predmet": "fizika", "raven": "enotna", "leto": leto, "rok": rok, "izvedba": izvedba, "datum": datum,
               "ocenjevanje": ric.get("ocenjevanje")}
     pola1, pola2 = ns["POLA1"], ns["POLA2"]
-    assert len(pola1) == 35, f"{pot}: pola 1 ima {len(pola1)} nalog"
-    assert len(pola2) == 6, f"{pot}: pola 2 ima {len(pola2)} nalog"
-    g.TOCKE_STRUKTURIRANE = 15
+    z = {**zgradba(leto), **{k: ns[k] for k in ("N1", "N2", "TOCKE2", "IZBERI", "CAS2") if k in ns}}
+    n1, n2, t2, izberi, cas2 = z["N1"], z["N2"], z["TOCKE2"], z["IZBERI"], z["CAS2"]
+    assert len(pola1) == n1, f"{pot}: pola 1 ima {len(pola1)} nalog (pričakovanih {n1})"
+    assert len(pola2) == n2, f"{pot}: pola 2 ima {len(pola2)} nalog (pričakovanih {n2})"
+    g.TOCKE_STRUKTURIRANE = t2
     return [{
         "id": f"ric-fizika-{leto}-{rok}{pripona}-1", **skupno, "stevilka": 1, "pdf": ric.get(1),
         "naslov": f"Fizika, {opis_roka}, izpitna pola 1",
-        "navodilo": f"90 minut, 35 nalog izbirnega tipa, vsaka je vredna 1 točko (35 točk). {PRIPOMOCKI}",
+        "navodilo": f"90 minut, {n1} nalog izbirnega tipa, vsaka je vredna 1 točko ({n1} točk). {PRIPOMOCKI}",
         "vir": VIR.format(opis=f"fizika, {opis_roka}, izpitna pola 1"),
         "naloge": [{"id": str(i + 1), **g.izbirna(n)} for i, n in enumerate(pola1)],
     }, {
         "id": f"ric-fizika-{leto}-{rok}{pripona}-2", **skupno, "stevilka": 2, "pdf": ric.get(2),
         "naslov": f"Fizika, {opis_roka}, izpitna pola 2",
-        "navodilo": f"90 minut, 6 strukturiranih nalog po 15 točk, izberite in rešite 3 (45 točk). {PRIPOMOCKI}",
+        "navodilo": f"{cas2} minut, {n2} strukturiranih nalog po {t2} točk, izberite in rešite "
+                    f"{izberi} ({izberi * t2} točk). {PRIPOMOCKI}",
         "vir": VIR.format(opis=f"fizika, {opis_roka}, izpitna pola 2"),
         "naloge": [{"id": str(i + 1), **g.strukturirana(i + 1, s)} for i, s in enumerate(pola2)],
     }]
